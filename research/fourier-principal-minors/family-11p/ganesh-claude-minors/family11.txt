@@ -1,0 +1,16 @@
+1. Principal minors of F_11: 29 orbits of nonempty subsets under the affine group of Z_11; norms recovered modulo a product of 9 primes (largest norm 1890591424712781041871514584574319778449301246603238034051).
+   Prime support of the norms: [3, 11, 23, 67, 199, 419]
+   3 divides the norm for 2 orbits, subset sizes [5, 6], e.g. T = [0, 1, 2, 4, 7]
+   11 divides the norm for 28 orbits, subset sizes [2, 3, 4, 5, 6, 7, 8, 9, 10, 11], e.g. T = [0, 1]
+   23 divides the norm for 10 orbits, subset sizes [3, 4, 5, 6, 7, 8], e.g. T = [0, 1, 3]
+   67 divides the norm for 2 orbits, subset sizes [4, 7], e.g. T = [0, 1, 2, 5]
+   199 divides the norm for 2 orbits, subset sizes [5, 6], e.g. T = [0, 1, 2, 3, 6]
+   419 divides the norm for 2 orbits, subset sizes [5, 6], e.g. T = [0, 1, 2, 4, 5]
+2. Exceptional primes other than 11: singular subsets per chart and covering chains of at most p nested subsets
+   p = 3: residue field 3^5, 2 charts; singular subsets per chart [22, 22], sizes [5, 6]; covering chain: [[0, 1, 2, 4, 5, 7], [0, 1, 2, 4, 7]]  =>  not decided in this presentation
+          other presentation, base 3 above 11: residue field 11^2, 1 charts, 7 principal minors of F_3 each; singular: 0  =>  P(33) holds by ordinary lifting
+   p = 23: residue field 23^1, 10 charts; singular subsets per chart [110, 110, 110, 110, 110, 110, 110, 110, 110, 110], sizes [3, 4, 5, 6, 7, 8]; covering chain: none  =>  P(253) holds
+   p = 67: residue field 67^1, 10 charts; singular subsets per chart [22, 22, 22, 22, 22, 22, 22, 22, 22, 22], sizes [4, 7]; covering chain: none  =>  P(737) holds
+   p = 199: residue field 199^1, 10 charts; singular subsets per chart [22, 22, 22, 22, 22, 22, 22, 22, 22, 22], sizes [5, 6]; covering chain: none  =>  P(2189) holds
+   p = 419: residue field 419^1, 10 charts; singular subsets per chart [22, 22, 22, 22, 22, 22, 22, 22, 22, 22], sizes [5, 6]; covering chain: none  =>  P(4609) holds
+3. Conclusion: P(11p) holds for every prime p other than 11 (primes outside the support by lifting, the others by part 2).
