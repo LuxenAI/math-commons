@@ -32,7 +32,7 @@ because $\varepsilon^3=\varepsilon$.
 
 **Remarks.**
 
-* The sign $\varepsilon$ is why this is a morphism for triple products and not for products of two: a signed composition operator respects $k$-fold pointwise products exactly when $\varepsilon^k=\varepsilon$.
+* The sign $\varepsilon$ takes both values (for $N=1$, $\varepsilon(\{k\})=(-1)^k$), which is why this works for triple products and not for products of two: the same computation gives $\varphi(f_1\cdots f_k)=\varphi(f_1)\cdots\varphi(f_k)$ for every odd $k$, since $\varepsilon^k=\varepsilon$.
 * Rotating all variables, $z_i\mapsto\zeta^t z_i$, is an automorphism of the three-algebra and multiplies $f_E$ by $\zeta^{t\Sigma E}$, so $\pm\zeta^{t\Sigma E}s_E$ also work.
 * $|s_E|=M^{N-M/2}$; only the sign $(-1)^{\Sigma E}$ depends on $E$.
 

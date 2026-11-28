@@ -50,7 +50,7 @@ because ε(K)³ = ε(K). ∎
 
 1. **What φ is.** φ(f) evaluated on a set of M − N roots of unity is, up to a sign, f evaluated on the complex conjugates of the other N roots. The exponents are complemented because the minors of Φ and of its inverse are complementary (Jacobi), and the inverse of Φ is its conjugate transpose.
 2. **Other solutions.** The rotation f(z_1, …, z_N) ↦ f(ζ^t z_1, …, ζ^t z_N) is an automorphism of the three-algebra F_N and multiplies f_E by ζ^(tΣE). So the factors ± ζ^(tΣE) s_E, t ∈ ℤ_M, work as well. I have not determined whether these 2M choices are all.
-3. **Why three and not two.** The map φ is a composition with a bijection of the underlying points, multiplied by a sign ε. Such a map respects a pointwise product of k factors exactly when ε^k = ε, that is, for odd k. The sign cannot be removed: for a map of the given form f_E ↦ s_E f_(E^c) it is forced by (∗). This is consistent with Ribault's remark that φ does not extend to a morphism of two-algebras.
+3. **Why three and not two.** φ is a composition with a bijection of the underlying points, multiplied by a sign ε that takes both values (already for N = 1, ε({k}) = (−1)^k). A product of an even number of antisymmetric functions is symmetric, so only odd products stay in F_N, and the computation of step 6 gives φ(f_1 ⋯ f_k) = φ(f_1) ⋯ φ(f_k) for every odd k, because ε^k = ε. For even k the same computation would need ε^k = ε, which fails where ε = −1. This is consistent with Ribault's remark that φ does not extend to a morphism of two-algebras.
 4. **Size of the factors.** |det Φ| = M^(M/2), so |s_E| = M^(N − M/2); only the sign (−1)^(ΣE) depends on E.
 
 ## Verification
