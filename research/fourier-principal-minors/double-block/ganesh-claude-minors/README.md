@@ -10,7 +10,7 @@ It does not prove P(105). What is still missing is stated in [What remains](#wha
 
 1. **Theorem 2.** Let K contain S × B, with β = |B|, and let all fibres of K outside S lie in one of them, B′, with σ = |B′| ≤ β. If d_S ≠ 0 and, in some chart, the level sets of K other than S are not singular, then D_K ≠ 0 and v(D_K) = e + (q − 1)(β − σ) v_𝔮(d_S). Here S is a level set of multiplicity β − σ, singular or not.
 2. **Proposition 1.** An identity behind it: D_K = D_(K_in) · det(R_S ⊗ P_B + ϱ), the determinant taken over the part of K outside S, with K_in the part over S and ϱ built from deflated minors.
-3. **Consequence for the window.** If S is singular in the chart and β > σ, then v(D_K) ≥ e + q − 1, so every window coefficient vanishes in that chart. This proves one half of the equivalence observed in the higher-order report: a double block is always window-blind. The other half is still an observation.
+3. **Consequence for the window** (Remark 2, Proposition 3). If S is singular in the chart and β > σ, the window polynomial of K is identically zero in that chart. This proves one half of the equivalence observed in the higher-order report: a double block is always window-blind. The other half is still an observation.
 4. **Validation.** The identity holds modulo a prime on 60 of 60 random sets. The valuation of Theorem 2, computed 11-adically on base 10 above 11, is as predicted on 180 of 180 double blocks, half of them not nested, with multiplicity 1, 2 and 3. ⟨REFEREE⟩
 5. **Order 105.** Exactly 191 075 971 044 795 138 index sets (2^57.41) have a double block for C; all satisfy the hypotheses, so their minors are nonzero. This includes the 2^56.93 sets that the higher-order report left open.
 
@@ -94,6 +94,14 @@ For R = C = K_out, consider the pair (I₀, I₀) with I₀^a = {0, …, c_a −
 2. **Blindness.** If d_S ∈ 𝔮 and β > σ, then v(D_K) ≥ e + q − 1, and by Theorem A(iv) of the higher-order report every window coefficient of order at most q − 2 vanishes in that chart. So a double block around a singular set is always window-blind, and its minor is nonzero all the same.
 3. **(H2) cannot be weakened to "few elements outside S".** If the fibres outside S are not inside one of them, Step C has fillings with more nonempty levels than the standard one, and the valuation is smaller: in the contrast run of `db_check.py` it is e + 1 or e + 2. Those sets are seen by the window instead.
 4. The proof never uses that B′ is or is not inside B. The term that carries the valuation is the one in which the part outside S is filled in the standard way, and each of its σ levels cancels one of the β factors d_S that come from K_in.
+
+## Proposition 3 (the window polynomial of a double block is zero)
+
+Assume (H1) and (H2) with β > σ, and d_S ∈ 𝔮. Then the window polynomial 𝒫_K(τ) = det(η̄^(aa′) E(τbb′)) of K in the chart 𝔮 is identically zero.
+
+*Proof.* The matrix F̄_M[S, S] over 𝔽 is singular; let κ ≠ 0 be in its kernel. The matrix (E(τbb′)) with b ∈ B′ and b′ ∈ B has σ rows and β > σ columns, so there is y ≠ 0 in 𝔽(τ)^B with Σ_(b′∈B) E(τbb′) y_(b′) = 0 for all b ∈ B′. Let x be the vector on K with x_(a′,b′) = κ_(a′) y_(b′) on S × B and 0 elsewhere. The row (a, b) of the matrix of 𝒫_K applied to x is (Σ_(a′∈S) η̄^(aa′) κ_(a′)) · (Σ_(b′∈B) E(τbb′) y_(b′)). The first factor vanishes for a ∈ S. For a ∉ S one has b ∈ K_a ⊆ B′, and the second factor vanishes. So the matrix has a nonzero kernel vector over 𝔽(τ). ∎
+
+This is stronger than Remark 2: all coefficients vanish, not only those in the window, and (H3) is not needed. It also suggests a weaker form of the open half of the classification that may be easier to attack: for a member K of the order-105 family without a double block, is the matrix (η̄^(aa′) E(τbb′)) restricted to K nonsingular over 𝔽(τ) in at least one of the two charts? (The open statement itself asks for a nonzero coefficient within the window.) Proposition 3 was added after the referee pass started and has not been checked by it.
 
 ## Validation
 
