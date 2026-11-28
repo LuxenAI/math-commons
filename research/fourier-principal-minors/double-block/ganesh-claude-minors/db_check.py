@@ -7,7 +7,10 @@
   2. Theorem 2 on base 10 above 11, 11-adically: for double blocks, nested and
      not, of multiplicity delta = beta - sigma = 1, 2, 3, the valuation of D_K
      is e + 10 * delta * v_11(d_S).  As a contrast, sets that satisfy every
-     hypothesis except that the fibres outside S lie in one of them.
+     hypothesis except that the fibres outside S lie in one of them: with
+     |U| = beta (U the union of these fibres) the theorem says nothing; with
+     |U| < beta part (ii) gives a lower bound and Proposition 3 a zero window
+     polynomial.
   3. Order 105: the exact number of index sets with a double block, by
      multiplicity, and a sample of them with the minor evaluated modulo a
      prime l = 1 (mod 105).
@@ -167,6 +170,50 @@ def part2(rng, binary):
         n, ", ".join("%d in %d sets" % kv for kv in sorted(dist.items()))))
 
 
+    # part (ii) and Proposition 3: union U of the fibres outside S with sigma < |U| < beta
+    dist = {}
+    n = tries = 0
+    while n < 40 and tries < 6000:
+        tries += 1
+        ch, eta, sing = rng.choice(data)
+        S = rng.choice(sing)
+        sigma = rng.randint(1, 2)
+        beta = sigma + rng.choice([2, 3])
+        fib, B, Bp = sample_double(rng, M, Q, S, sigma, beta, rng.random() < 0.5, rng.randint(2, 3), spoil=True)
+        union = set()
+        for a in fib:
+            if a not in S:
+                union |= set(fib[a])
+        e = ho.excess(fib)
+        vS = pc.level_minor_valuation(eta, S)
+        bound = e + (Q - 1) * (beta - len(union)) * vS
+        if len(union) != sigma + 1 or max(len(fib[a]) for a in fib if a not in S) != sigma or not hypotheses(ch, fib, S, sigma, beta) or bound + 3 * Q > limit:
+            continue
+        v = pc.minor_valuation(eta, fib)
+        assert v is None or v >= bound
+        assert all(x < 0 for x in ho.window_c(binary, ch, [fib], Q - 1)[0])
+        key = "not determined" if v is None else v - bound
+        dist[key] = dist.get(key, 0) + 1
+        n += 1
+    print("   Theorem 2(ii) and Proposition 3, %d sets with S x B inside K, multiplicity beta - sigma = 2 or 3, and union U of the fibres outside S of sigma + 1 < beta elements: window coefficients of order <= 9 all zero, v(D_K) >= e + 10 (beta - |U|) v_11(d_S) in all; excess over this bound: %s" % (
+        n, ", ".join("%s in %d sets" % kv for kv in sorted(dist.items(), key=lambda kv: str(kv[0])))))
+
+
+def count_outside(q, n_fibres, s, usize):
+    """Number of n_fibres-tuples of subsets of Z_q, all of size <= s, at least one of
+    size s, whose union has exactly usize elements."""
+    subsets = [m for m in range(1 << q) if bin(m).count("1") <= s]
+    state = {(0, False): 1}
+    for _ in range(n_fibres):
+        nxt = {}
+        for (u, top), c in state.items():
+            for m in subsets:
+                key = (u | m, top or bin(m).count("1") == s)
+                nxt[key] = nxt.get(key, 0) + c
+        state = nxt
+    return sum(c for (u, top), c in state.items() if top and bin(u).count("1") == usize)
+
+
 def part3(rng):
     M, Q = 15, 7
     C = [3, 5, 6, 9, 10, 12]
@@ -181,6 +228,16 @@ def part3(rng):
     tot = sum(by_delta.values())
     print("   exact number by multiplicity delta of C: %s" % "; ".join("%d: %d (2^%.2f)" % (d, by_delta[d], log2(by_delta[d])) for d in sorted(by_delta)))
     print("   total %d (2^%.2f); every one of them satisfies the hypotheses of Theorem 2, so its minor is nonzero" % (tot, log2(tot)))
+    weak = {}
+    for s in range(1, Q):
+        cache = {u: count_outside(Q, 9, s, u) for u in range(s, Q + 1)}
+        assert cache[s] == comb(Q, s) * ((2 ** s) ** 9 - (2 ** s - 1) ** 9)
+        for delta in range(2, Q - s + 1):
+            over = comb(Q, s + delta) * ((2 ** (Q - s - delta)) ** 6 - (2 ** (Q - s - delta) - 1) ** 6)
+            weak[delta] = weak.get(delta, 0) + over * sum(cache[u] for u in range(s + 1, s + delta))
+    wtot = sum(weak.values())
+    print("   index sets with C x B inside K, |B| = s + delta, whose fibres outside C are not inside one of them but have a union of fewer than s + delta elements (window polynomial zero by Proposition 3, minor not decided): %s; total %d (2^%.2f)" % (
+        "; ".join("delta = %d: %d (2^%.2f)" % (d, weak[d], log2(weak[d])) for d in sorted(weak)), wtot, log2(wtot)))
     mod = ho.ModN(M, Q)
     charts = so.charts(M, Q)
     n = zero = 0
