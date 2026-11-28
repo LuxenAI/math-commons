@@ -4,12 +4,12 @@ A gated research pipeline that runs **Claude Code and Codex** on open mathematic
 
 screen → map → explore → draft → review → formalize (Lean) → publish
 
-It was reverse-engineered from [solved-conjectures](docs/reverse-engineering.md), a GPT-6.2 Astra / Codex pipeline that published hundreds of results in nine days. It keeps that pipeline's verification habits and replaces its weak points with machine-checked gates:
+The design draws on Cinna Davis’s public result dossiers, Danus’s fact graph and fresh verification sessions. The [design notes](docs/reverse-engineering.md#research-behind-the-context-design) link the original sources to the choices here.
 - **Independence:** review and verification come from the other runtime.
 - **Hash binding:** each verdict is bound to the exact proof hash.
 - **Pinned Lean statement:** the statement is audited, then pinned by fingerprint.
 - **Computed labels:** the verification label is derived from receipts.
-- **Fresh sessions:** every step starts from a small capsule instead of a growing transcript.
+- **Fresh sessions:** each worker receives the target and the evidence for its role. Operators can expand one graph node into its full report.
 
 ```mermaid
 flowchart TB
@@ -21,7 +21,7 @@ flowchart TB
     A1[screen · map · explore · adversary · draft · repair · formalize]
     A2[review · audit-statement · verify-certificate]
   end
-  Orchestrator -- prompt = preamble + role + statement + capsule + pack --> Roles
+  Orchestrator -- prompt = role prompt + target + selected evidence --> Roles
   A1 -. author runtime .-> X[(campaign files)]
   A2 -. other runtime .-> X
   X --> V1[certificate receipts] & V2[Lean gate receipt] & V3[review records]
@@ -36,12 +36,17 @@ node harness/bin/discover.mjs new my-target --title "…" --source https://arxiv
 $EDITOR campaigns/my-target/STATEMENT.md                     # exact statement, source, conventions, scope
 node harness/bin/discover.mjs run my-target --until review --max-steps 20
 node harness/bin/discover.mjs status my-target               # gate checks and the next action
-cat campaigns/my-target/CAPSULE.md                           # everything you need to resume
+node harness/bin/discover.mjs graph my-target                 # evidence overview for the operator
+node harness/bin/discover.mjs graph my-target --node claims   # follow a listed ID to the proof and its dependencies
 ```
 
 Finding a target: `discover scout --area "spectral graph theory" --count 6`. The screen stage then rejects prior resolutions and low-impact targets.
 
 Working inside an interactive Claude Code or Codex session: `discover step my-target --runtime manual --as claude-interactive` writes the step's prompt. Do the step, then `discover record my-target <run-id>`. The `discovery-loop` skill explains this in both tools.
+
+## How a step works
+
+Preview with `discover next SLUG` and `discover pack SLUG --role ROLE`. A worker runs the cheapest test that decides its assigned question, writes the full evidence at a stable path, and returns a short result and locator. The orchestrator checks the files and chooses the next step. A failed test belongs in the attempt record with its first obstruction and a condition for revisiting it. A reviewer starts fresh with the manuscript and its cited evidence. The [context guide](docs/context-economy.md) walks through both sides of a handoff.
 
 ## What each stage must produce
 

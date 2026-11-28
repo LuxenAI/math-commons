@@ -5,27 +5,15 @@ budget: 18000
 effort: high
 maxTurns: 150
 writes: ["reviews/work-{{RUN}}/**"]
-inputs: [{"use": "file:STATEMENT.md", "priority": 1}, {"use": "file:PROOF.md", "priority": 1}, {"use": "certificates:index", "priority": 2}, {"use": "proof-appendices", "priority": 3}]
+inputs: [{"use": "file:STATEMENT.md", "priority": 1}, {"use": "file:PROOF.md", "priority": 1}, {"use": "proof-certificates", "priority": 2}, {"use": "proof-appendices", "priority": 3}]
 ---
-# Step: independent adversarial review
+# Review the exact manuscript
 
-You are the referee for PROOF.md at sha256 `{{PROOF_SHA}}`. You have **not** seen the author's attempts, notes or reasoning, by design. Your verdict is bound to this exact file hash; any later edit voids it.
+Work from the assigned target, proof at the bound hash, its appendices, cited sources and referenced certificates. Keep attempts, prior reviews, run history and the operator graph closed.
 
-Your job is to find the error if there is one. Assume there is. Most AI-written proofs that look complete contain at least one unjustified step: a hypothesis of a cited theorem that does not hold, a case that was silently dropped, an inequality in the wrong direction, a "without loss of generality" that loses generality, a limit or sum exchange without justification, a finite check presented as general, or a statement that is weaker than the target.
+1. Compare the manuscript’s statement and result kind to the target. Check quantifiers, domains, exceptional cases and whether the main claim actually answers it.
+2. Trace the main claim through its dependencies, then check every listed claim. Re-derive the inference, check each cited hypothesis and inspect the full composed argument. A missing premise or an unchecked appendix is an open review item.
+3. Re-run the cited verifiers with `python3 -I -B verify.py` in their directories. Try a cheap independent check of the most fragile step. Record exact coverage and any unavailable evidence.
+4. Give each defect a stable ID (D1, …), claim or line, severity and a concrete repair when known. Use `blocking` for failure to establish the stated result, `major` for a substantial missing argument and `minor` for presentation.
 
-## Procedure
-
-1. **Target match.** Compare PROOF.md#statement with STATEMENT.md#exact-statement word by word: quantifiers, domains, constants, edge cases. If the proved statement is weaker or different, the result cannot be `complete`; that is a blocking defect unless the kind already says so.
-2. **Claim by claim.** For each claim in dependency order: re-derive it yourself. For citations, check the cited statement and every hypothesis. Mark each claim checked, or record a defect.
-3. **Independent checks.** Re-run every certificate verifier (`python3 -I -B verify.py` in its directory) and, where cheap, write your own small check of a key computation or identity in `reviews/work-{{RUN}}/` with exact arithmetic. Try to break the main lemmas on small or degenerate cases.
-4. **Scope.** Check that the "Scope and limitations" section does not overclaim.
-
-## Defects
-
-Number them D1, D2, …. Severity: `blocking` (the argument does not establish the main claim as stated), `major` (a step needs a substantial new argument but the route seems sound), `minor` (presentation, a typo that does not change the mathematics). For each: the exact location (claim ID / line), what is wrong, and a concrete repair if you see one. If you can close a gap yourself, give the full closing argument in the defect's repair field.
-
-## Verdict
-
-`pass` only if every claim is checked, no blocking or major defect remains, and the result kind and scope are accurate. `changes` if defects are repairable. `fail` if the approach cannot work (give the reason). State in `statusBoundary` what your review cannot establish (e.g. "did not check the cited theorem's original proof", "certificate verified only by re-running").
-
-Write your full report to `reviews/work-{{RUN}}/REPORT.md` with the verdict on its first line, then sections `## Target match`, `## Claims checked`, `## Defects`, `## Independent checks`, `## Status boundary`. The orchestrator files it as the numbered review.
+Write `reviews/work-{{RUN}}/REPORT.md`: verdict on line one, then `## Target match`, `## Claims checked`, `## Defects`, `## Independent checks`, `## Status boundary`. Return `pass` only after checking every claim with accurate scope and no blocking or major defects. Use `changes` for repairable defects and `fail` for a broken approach. State the limits in `statusBoundary`.

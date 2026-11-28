@@ -6,6 +6,14 @@ Forensic reading of github.com/1337isnot1337/solved-conjectures on 2026-11-27 (m
 
 Everything below was read from public GitHub data only. Nothing was run from that repository, and nothing was written to it. Strength of evidence is marked **strong**, **moderate** or **none**.
 
+## Research behind the context design
+
+| Public source | Adaptation in Math Commons |
+|---|---|
+| Cinna Davis organizes individual results around a short index linking the argument and audit. Project guidance calls for explicit scope and source checks. [Example result](https://github.com/1337isnot1337/solved-conjectures/tree/main/results/xu-zhou-laplacian-diameter) · [Project guidance](https://github.com/1337isnot1337/solved-conjectures/blob/main/AGENTS.md) | A brief campaign entry point links to independently inspectable proof, attempt and evidence nodes. These public artifacts document outputs and conventions. The private execution prompts are outside this comparison. |
+| Danus describes workers submitting claims with dependencies, stateless verification, gap-directed repair and a final check of the composed argument. [Danus, §2](https://arxiv.org/html/2607.06447v1) | Expose dependencies and dependents. Ask the reviewer to trace the main claim through the manuscript and to verify cited hypotheses. Our graph indexes recorded claims at every status, including open ones. Review and receipt gates decide their standing. |
+| Anthropic describes just-in-time retrieval, structured notes and focused fresh sessions. [Effective context engineering for AI agents](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents) | Keep full reports on disk, select inputs by role and fetch sections when a decision depends on them. Compare assembled prompt sizes on identical evidence separately from live research outcomes. |
+
 ## 1. Who and what runs it
 
 **The model and runtime.**
