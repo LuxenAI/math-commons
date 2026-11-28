@@ -9,7 +9,7 @@ inputs: [{"use": "file:STATEMENT.md", "priority": 1}, {"use": "promising-attempt
 ---
 # Step: write the complete argument
 
-Turn the promising attempts into one complete, checkable document. A referee who has never seen the attempts must be able to verify every step from PROOF.md, the cited sources and the certificates alone.
+Start at the proposed main claim. Trace the premises needed to prove it, then write them in dependency order. Include an exact locator for each source, certificate or appendix. A fresh referee must be able to reconstruct the composed argument from these artifacts. If a premise remains open, give the strongest justified result kind.
 
 ## PROOF.md structure (the gate parses it)
 

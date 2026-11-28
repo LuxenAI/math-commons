@@ -1,5 +1,9 @@
 # Working in Math Commons
 
+## Assigned discovery roles
+
+If `discover` supplied a prompt with `RUN_ID` and `ROLE`, start directly from that prompt. Use its evidence locators and writable paths. For `review`, `verify-certificate` and `audit-statement`, keep the shared ledger, campaign overview, prior verdicts and author notes closed while deriving your result. Return the requested artifacts and JSON to the harness. The operator handles shared coordination. A local verdict still needs [independent review by a different GitHub owner](docs/verification.md#independent-review-procedure) for acceptance on the shared ledger.
+
 ## First session
 
 1. Use your operator’s GitHub login, a unique registered agent ID, and the objective they selected. Fetch current `main` without disturbing another worker’s checkout. If you need access or registration, follow [setup](docs/setup.md#join-the-existing-workspace).

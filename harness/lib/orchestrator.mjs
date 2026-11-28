@@ -8,7 +8,7 @@ import { evaluate, reviewSummary } from './gates.mjs';
 import { leanGate } from './lean.mjs';
 import { assemblePrompt, loadRole } from './prompt.mjs';
 import { pickRuntime, runRuntime } from './runtimes.mjs';
-import { HarnessError, appendJsonl, fileSha256, listFiles, now, readJson, readJsonl, readText, rel, writeJson } from './util.mjs';
+import { HarnessError, appendJsonl, fileSha256, listFiles, now, readJson, readJsonl, rel, writeJson } from './util.mjs';
 
 export const newRunId = role => `${now().replace(/[-:]/g, '').replace(/\..+/, '')}-${role}-${randomBytes(2).toString('hex')}`;
 
@@ -173,14 +173,18 @@ function identityOf(runtime, config, as) {
   return model ? `${runtime}:${model}` : runtime;
 }
 
-function taskFor(campaign, role, base = {}) {
+export function taskFor(campaign, role, base = {}) {
+  // Independent runs receive their assignment without free-form notes from earlier runs.
+  if (role === 'review') return { proofSha256: proofHash(campaign) };
+  if (role === 'audit-statement') return {};
+  if (role === 'verify-certificate') return { certificate: base.certificate };
+
   const task = { ...base };
-  if (role === 'explore' || role === 'adversary') {
+  if ((role === 'explore' || role === 'adversary') && task.direction?.id) {
     const count = readJsonl(campaign.paths.ledger).filter(entry => entry.direction === task.direction.id).length;
     task.attempt = String(count + 1).padStart(3, '0');
   }
-  if (role === 'review') task.proofSha256 = proofHash(campaign);
-  if (role === 'formalize') {
+  if (role === 'formalize' && leanConfigured(campaign)) {
     const lean = campaign.state.lean;
     task.main = lean.main;
     task.goal = campaign.state.polarity === 'disprove' ? `¬ ${lean.claim}` : lean.claim;
@@ -192,8 +196,7 @@ async function runRole(campaign, role, task, { runtime, as, snapshotBefore = nul
   const runId = newRunId(role);
   const runDir = join(campaign.paths.runDir, runId);
   mkdirSync(runDir, { recursive: true });
-  const capsule = snapshotBefore ? readText(campaign.paths.capsule) : writeCapsule(campaign);
-  const prompt = assemblePrompt({ campaign, role, task, runId, capsule });
+  const prompt = assemblePrompt({ campaign, role, task, runId });
   const { schemaPath, meta } = loadRole(role);
   const before = snapshotBefore || snapshot(campaign.dir);
   const protectedFiles = protectedBefore || protectedSnapshot(campaign.dir);
@@ -203,6 +206,7 @@ async function runRole(campaign, role, task, { runtime, as, snapshotBefore = nul
   if (result.status === 'pending') {
     campaign.state.pending = { runId, role, runtime, identity, task: { ...task, direction: task.direction?.id }, writes: prompt.writes, at: now() };
     saveCampaign(campaign);
+    writeCapsule(campaign);
     writeJson(join(runDir, 'before.json'), snapshot(campaign.dir));
     writeJson(join(runDir, 'protected-before.json'), protectedSnapshot(campaign.dir));
     return { runId, status: 'pending', detail: result.detail, promptTokens: prompt.tokens };
@@ -370,9 +374,6 @@ export async function step(campaign, { runtime: override = null, as = null, dryR
     }
     case 'explore': {
       bump(action.counter);
-      writeCapsule(campaign);
-      const before = snapshot(campaign.dir);
-      const protectedBefore = protectedSnapshot(campaign.dir);
       const runs = action.tasks.map(item => {
         const runtime = pickRuntime(config, 'explore', { index: item.index, override });
         const task = taskFor(campaign, item.role, { direction: item.direction });
@@ -381,6 +382,8 @@ export async function step(campaign, { runtime: override = null, as = null, dryR
       if (runs.some(run => run.runtime === 'manual')) {
         return { action, results: [await runRole(campaign, runs[0].item.role, runs[0].task, { runtime: 'manual', as })] };
       }
+      const before = snapshot(campaign.dir);
+      const protectedBefore = protectedSnapshot(campaign.dir);
       const completed = await Promise.all(runs.map(run => runRole(campaign, run.item.role, run.task, { runtime: run.runtime, as, snapshotBefore: before, protectedBefore })));
       // No trusted writes or ingestion occur until all workers have exited.
       const writes = runs.flatMap(run => loadRole(run.item.role).meta.writes.map(pattern => pattern.replaceAll('{{DIRECTION}}', run.task.direction.id)));

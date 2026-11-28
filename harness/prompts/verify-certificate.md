@@ -7,16 +7,10 @@ maxTurns: 60
 writes: ["certificates/{{CERTIFICATE}}/verify.py", "certificates/{{CERTIFICATE}}/manifest.json", "certificates/{{CERTIFICATE}}/VERIFIER.md"]
 inputs: [{"use": "file:STATEMENT.md", "priority": 1}, {"use": "certificate", "priority": 1}]
 ---
-# Step: write an independent verifier for one certificate
+# Independently verify one certificate
 
-Another run produced `certificates/{{CERTIFICATE}}/`. Write a verifier that would catch a mistake in that run. You have deliberately **not** been shown the generator's reasoning; do not open the generator script except to learn the file format if `manifest.json` does not describe it.
+Use the exact target, assigned certificate’s data, claim, format and limits. Derive a checklist in `certificates/{{CERTIFICATE}}/VERIFIER.md` before writing code. Keep generator code, author reasoning, receipts and earlier verdicts closed. If essential format information is missing, identify the missing field and report the verification gap.
 
-## Requirements
+Write `verify.py` in that directory using Python 3.9+ standard library, integers and `fractions.Fraction`. Exclude floats, `math` and numpy. Parse `certificate.json`, check conventions against the target, and check every condition. Include a deliberately corrupted in-memory negative control and assert that it fails. Print each check, print `VERIFIED` and exit 0 on success, or print the failure and exit 1.
 
-1. Derive what must be checked from the exact statement and the manifest's `claim`, not from the generator. Write it down first in `VERIFIER.md` as a checklist: each condition of the statement the certificate must satisfy.
-2. `verify.py`: Python 3.9+ standard library only; integers and `fractions.Fraction`; no floats, no `math` module, no numpy. Parse `certificate.json`, check every condition, print one line per check with its result, print `VERIFIED` and exit 0 only if every check passes; otherwise print the failure and exit 1. Keep it short and readable: a referee will read every line.
-3. Check the conventions (indexing, simple vs multi-graphs, closed vs open intervals) against STATEMENT.md, not against the generator.
-4. Include at least one negative control: a deliberately corrupted copy of the data (in memory) that the verifier must reject, and assert that it does.
-5. Set `verifier.path` to `verify.py` and `verifier.command` to `["python3", "-I", "-B", "verify.py"]` in `manifest.json`; set `verifier.runId` to the run ID of this step. Do not modify the certificate data.
-
-Then run it once yourself and report the outcome. The orchestrator re-runs it and writes the receipt; a verifier that passes only on your machine fails the gate.
+Set only the verifier metadata in the existing manifest to `path: "verify.py"`, `command: ["python3", "-I", "-B", "verify.py"]` and this step’s run ID. Preserve the data. Run the command and report its actual outcome. The orchestrator reruns it and records the receipt.

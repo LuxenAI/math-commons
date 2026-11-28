@@ -1,6 +1,6 @@
 # Campaign {{SLUG}}: rules for agents working in this directory
 
-This directory is one discovery campaign run by `harness/bin/discover.mjs`. Start from `CAPSULE.md`; it is regenerated after every step and points to everything else by locator.
+This directory is one discovery campaign run by `harness/bin/discover.mjs`. Operators resume with `discover next {{SLUG}}` and `discover graph {{SLUG}}`. Workers start with their assigned prompt. For independent review, certificate verification or statement audit, keep the operator capsule, graph, previous verdicts and authors’ exploratory notes closed. Follow the role’s evidence locators.
 
 - Do not edit `campaign.json`, `CAPSULE.md`, `screen.json`, `directions.json`, `ledger.jsonl`, `runs.jsonl`, `receipts/`, `reviews/review-*`, or any `receipt.json`. The orchestrator owns them.
 - `STATEMENT.md` is frozen after screening. Changing it sends the campaign back to screening.

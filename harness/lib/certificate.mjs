@@ -95,17 +95,21 @@ export async function certify(campaign, name, command, { timeoutMinutes = 30 } =
   return receipt;
 }
 
-export function certificateStatus(campaign) {
+export function certificateStatus(campaign, name = null) {
   const root = campaign.paths.certificates;
   if (!existsSync(root)) return {};
   const status = {};
   for (const entry of readdirSync(root, { withFileTypes: true })) {
-    if (!entry.isDirectory()) continue;
+    if (!entry.isDirectory() || (name !== null && entry.name !== name)) continue;
     const dir = join(root, entry.name);
     const receiptPath = join(dir, RECEIPT);
     if (!existsSync(receiptPath)) { status[entry.name] = { ok: false, reason: 'missing (run discover certify)' }; continue; }
     const receipt = readJson(receiptPath);
     if (receipt.status !== 'pass') { status[entry.name] = { ok: false, reason: `failing (exit ${receipt.exitCode})`, receipt }; continue; }
+    if (!receipt.files || typeof receipt.files !== 'object' || Array.isArray(receipt.files)) {
+      status[entry.name] = { ok: false, reason: 'unbound (receipt has no file hash map)', receipt };
+      continue;
+    }
     const current = hashTree(dir);
     const changed = Object.keys({ ...current, ...receipt.files }).filter(path => current[path] !== receipt.files[path]);
     status[entry.name] = changed.length

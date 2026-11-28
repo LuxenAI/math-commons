@@ -2,13 +2,14 @@
 import { spawnSync } from 'node:child_process';
 import { existsSync, statSync } from 'node:fs';
 import { join, resolve } from 'node:path';
-import { STAGES, TERMINAL, campaignsRoot, createCampaign, listCampaigns, loadCampaign, loadConfig, saveCampaign, transition, usageTotals } from '../lib/campaign.mjs';
+import { STAGES, TERMINAL, campaignDir, campaignsRoot, createCampaign, listCampaigns, loadCampaign, loadConfig, paths, saveCampaign, transition, usageTotals } from '../lib/campaign.mjs';
 import { writeCapsule } from '../lib/capsule.mjs';
-import { certify } from '../lib/certificate.mjs';
+import { certificateDir, certify } from '../lib/certificate.mjs';
 import { evaluate, verificationLabel } from '../lib/gates.mjs';
+import { campaignGraph, formatGraph } from '../lib/graph.mjs';
 import { syncRuntime } from '../lib/install.mjs';
 import { leanGate } from '../lib/lean.mjs';
-import { campaignLeanGate, newRunId, nextAction, recordManual, runLoop, step } from '../lib/orchestrator.mjs';
+import { campaignLeanGate, newRunId, nextAction, recordManual, runLoop, step, taskFor } from '../lib/orchestrator.mjs';
 import { assemblePrompt, loadRole } from '../lib/prompt.mjs';
 import { openPullRequest, publish } from '../lib/publish.mjs';
 import { reconcile, reconcileMarkdown, writeReconcile } from '../lib/reconcile.mjs';
@@ -32,6 +33,8 @@ Campaign lifecycle (stages: ${STAGES.join(' → ')}; terminal: rejected, parked)
 
 Context economy
   capsule SLUG                        Rebuild and print CAPSULE.md (deterministic, no model)
+  graph SLUG [--proof-only [--proof-sha HASH]] [--node ID] [--page N] [--json]
+                                      Browse one page of campaign records and their evidence links
   pack SLUG --role R [--direction D] [--certificate C] [--print]
                                       Assemble a role prompt and show its token manifest
   show LOCATOR                        Print one section: path#heading or path:L10-L40
@@ -108,6 +111,16 @@ async function main(argv) {
       return out(all.length ? all.map(statusLine).join('\n') : `No campaigns under ${config.campaignRoot}/. Start one: discover new SLUG --title T`);
     }
     case 'capsule': return out(writeCapsule(campaign()));
+    case 'graph': {
+      const proofOnly = flags['proof-only'];
+      if (proofOnly !== undefined && proofOnly !== true) throw new HarnessError('USAGE', '--proof-only takes no value');
+      if (!rest[0]) throw new HarnessError('USAGE', 'graph needs a campaign slug');
+      const slug = rest[0], dir = campaignDir(config, slug);
+      // Independent review reads the manuscript even when the operator ledger is unavailable.
+      const target = proofOnly ? { config, slug, dir, paths: paths(dir) } : campaign();
+      const result = campaignGraph(target, { node: flags.node, page: flags.page, proofOnly, proofSha: flags['proof-sha'] });
+      return flags.json ? json(result) : out(formatGraph(result));
+    }
     case 'next': return json(nextAction(campaign()));
     case 'gate': {
       const c = campaign();
@@ -120,9 +133,21 @@ async function main(argv) {
     case 'pack': {
       const c = campaign();
       if (!flags.role) throw new HarnessError('USAGE', 'pack needs --role');
-      const directions = existsSync(c.paths.directions) ? readJson(c.paths.directions).directions : [];
-      const task = { direction: directions.find(item => item.id === flags.direction) || directions[0], certificate: flags.certificate, attempt: 'NNN' };
-      const prompt = assemblePrompt({ campaign: c, role: flags.role, task, runId: 'preview', capsule: writeCapsule(c) });
+      const base = {};
+      if (['explore', 'adversary'].includes(flags.role)) {
+        const directions = existsSync(c.paths.directions) ? readJson(c.paths.directions).directions : [];
+        base.direction = flags.direction
+          ? directions.find(item => item.id === flags.direction)
+          : directions.find(item => (item.kind === 'adversarial') === (flags.role === 'adversary'));
+        if (flags.direction && !base.direction) throw new HarnessError('BAD_DIRECTION', `Unknown direction: ${flags.direction}`);
+      }
+      if (flags.role === 'verify-certificate' && flags.certificate !== undefined) {
+        if (typeof flags.certificate !== 'string') throw new HarnessError('USAGE', '--certificate needs a name');
+        if (!existsSync(certificateDir(c, flags.certificate))) throw new HarnessError('NO_CERTIFICATE', `Unknown certificate: ${flags.certificate}`);
+        base.certificate = flags.certificate;
+      }
+      const task = taskFor(c, flags.role, base);
+      const prompt = assemblePrompt({ campaign: c, role: flags.role, task, runId: 'preview' });
       if (flags.print) return out(prompt.text);
       return out([`${flags.role}: ~${prompt.tokens} tokens total; pack ${prompt.pack.used}/${prompt.pack.budget}`, ...prompt.pack.included.map(item => `  + ${item.title} (~${item.tokens})`), ...prompt.pack.omitted.map(item => `  - omitted ${item.locator} (~${item.tokens})`), `  writes: ${prompt.writes.join(', ')}`].join('\n'));
     }
