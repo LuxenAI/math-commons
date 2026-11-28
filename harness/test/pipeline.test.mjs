@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { test } from 'node:test';
 import { loadCampaign } from '../lib/campaign.mjs';
 import { evaluate, reviewSummary, verificationLabel } from '../lib/gates.mjs';
-import { nextAction, recordManual, runLoop, step } from '../lib/orchestrator.mjs';
+import { nextAction, recordManual, runLoop, step, taskFor } from '../lib/orchestrator.mjs';
 import { reconcile } from '../lib/reconcile.mjs';
 import { readJson, readJsonl } from '../lib/util.mjs';
 import { FAKE_RUNTIME, REAL_LAKE, eulerCampaign, tempConfig, withEnv } from './helpers.mjs';
@@ -58,6 +58,11 @@ test('a fixture campaign runs from screening to publication', { timeout: 600_000
   const runs = readJsonl(done.paths.runs);
   assert.ok(runs.length >= 10);
   assert.ok(runs.every(run => run.status === 'ok' && run.usage?.inputTokens > 0));
+  for (const run of runs.filter(run => ['verify-certificate', 'review', 'audit-statement'].includes(run.role))) {
+    const prompt = readFileSync(join(done.paths.runDir, run.runId, 'prompt.md'), 'utf8');
+    assert.doesNotMatch(prompt, /^TASK:|Known false since Euler|Every claim checked; the counterexample is exact|infinitely many composite values/m);
+    assert.equal(taskFor(done, run.role, { note: 'Earlier verdict', certificate: 'euler-forty' }).note, undefined);
+  }
   assert.ok(readFileSync(done.paths.capsule, 'utf8').length < 6000 * 4);
   assert.deepEqual(reconcile(config).blockers, []);
 });

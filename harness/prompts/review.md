@@ -9,7 +9,7 @@ inputs: [{"use": "file:STATEMENT.md", "priority": 1}, {"use": "file:PROOF.md", "
 ---
 # Review the exact manuscript
 
-Work from the assigned target, proof at the bound hash, its appendices, cited sources and referenced certificates. Keep attempts, prior reviews, run history and the operator graph closed.
+Work from the assigned target, proof at the bound hash, its appendices, cited sources and referenced certificates. For a large proof, use `discover graph {{SLUG}} --proof-only --proof-sha {{PROOF_SHA}} --node claims`, then expand a claim ID. Keep attempts, prior reviews, run history and the unrestricted graph closed.
 
 1. Compare the manuscript’s statement and result kind to the target. Check quantifiers, domains, exceptional cases and whether the main claim actually answers it.
 2. Trace the main claim through its dependencies, then check every listed claim. Re-derive the inference, check each cited hypothesis and inspect the full composed argument. A missing premise or an unchecked appendix is an open review item.

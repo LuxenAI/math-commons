@@ -15,6 +15,6 @@ Use `node harness/bin/discover.mjs` from the repo root for the commands below.
 | Where is the full argument? | `outline FILE` for exact anchors; `show FILE#anchor` or `show FILE:L30-L50` |
 | What will this worker receive? | `pack SLUG --role ROLE`, with `--direction ID` or `--certificate NAME` when applicable |
 
-A worker begins with the assigned prompt. Independent reviewers, statement auditors and certificate verifiers follow only the sources named by their role. Reserve the operator graph, previous verdicts and cross-direction history for coordination.
+A worker begins with the assigned prompt. Independent reviewers, statement auditors and certificate verifiers follow only the sources named by their role. For a long proof the reviewer can use `graph SLUG --proof-only --proof-sha HASH --node claims`, then expand a claim with the same flags. Reserve the unrestricted graph, previous verdicts and cross-direction history for coordination.
 
 Put full proofs, scripts and reports at stable paths. Give a long artifact a `<!-- digest -->…<!-- /digest -->` of at most ten lines covering result, evidence level, scope and next locator. On handoff record the first unresolved claim or failed premise and the next decisive test. Revisit a killed direction when you can state what has changed. The orchestrator refreshes the capsule from recorded artifacts.
