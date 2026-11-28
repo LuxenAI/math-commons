@@ -1,0 +1,135 @@
+exact_check.py: independent check of the 11p-family report
+
+(a) norms N(d_T) for all 2047 nonempty T in Z_11, exact over Z, no CRT
+  regular-representation determinant = product of ten conjugates for all 2047 T: True
+  self-test: singletons 1, pairs 11, full set 11^55: True
+  all norms positive: True; all norms <= |T|^(5|T|): True; largest norm has 58 digits (report: 58)
+  CRT certificate of the report: (2^30)^9 > 4 * 11^55 = 4 * max |T|^(5|T|): True
+  complement identity N(d_(T^c)) * 11^(10|T|) = 11^55 * N(d_T) for all proper T: True
+  orbits of the affine group on nonempty subsets: 29 (report: 29); orbit sizes 1:1 11:2 22:2 55:12 110:12
+  norm constant on every orbit (checked on all 2047 T): True
+  distinct norm values: 29; all factor completely by trial division below 10^5: True
+  prime support of the norms: [3, 11, 23, 67, 199, 419]
+  report: [3, 11, 23, 67, 199, 419] -> CONFIRMED
+      3 divides N(d_T) for   44 subsets in  2 orbits; sizes (size:count) 5:22 6:22; exponents (exp:count) 5:44
+     11 divides N(d_T) for 2036 subsets in 28 orbits; sizes (size:count) 2:55 3:165 4:330 5:462 6:462 7:330 8:165 9:55 10:11 11:1; exponents (exp:count) 1:55 3:165 6:330 10:462 15:462 21:330 28:165 36:55 45:11 55:1
+     23 divides N(d_T) for  880 subsets in 10 orbits; sizes (size:count) 3:110 4:165 5:165 6:165 7:165 8:110; exponents (exp:count) 1:660 2:220
+     67 divides N(d_T) for  220 subsets in  2 orbits; sizes (size:count) 4:110 7:110; exponents (exp:count) 1:220
+    199 divides N(d_T) for  220 subsets in  2 orbits; sizes (size:count) 5:110 6:110; exponents (exp:count) 1:220
+    419 divides N(d_T) for  220 subsets in  2 orbits; sizes (size:count) 5:110 6:110; exponents (exp:count) 1:220
+  small primes 2, 5, 7, 13 dividing some norm: none
+  summary (a): support confirmed, 29 orbits, invariance, bound
+
+(b) exceptional primes p = 1 (mod 11): singular subsets for each root, chains
+  p = 23: roots of order 11: [2, 4, 8, 16, 9, 18, 13, 3, 6, 12]
+    Gaussian elimination in F_p = exact d_T at x = w for all 2047 T and 10 roots: True; product over roots = N(d_T) mod p: True
+    root w^1  =   2: 110 singular subsets, sizes 4:33 5:33 6:11 7:11 8:22, digest a50c97e755c3
+    root w^2  =   4: 110 singular subsets, sizes 3:22 4:11 5:11 6:33 7:33, digest 71560a291120
+    root w^3  =   8: 110 singular subsets, sizes 4:33 5:33 6:11 7:11 8:22, digest 4696fe29451b
+    root w^4  =  16: 110 singular subsets, sizes 4:33 5:33 6:11 7:11 8:22, digest e029df7d59a9
+    root w^5  =   9: 110 singular subsets, sizes 4:33 5:33 6:11 7:11 8:22, digest 24e9402e04b0
+    root w^6  =  18: 110 singular subsets, sizes 3:22 4:11 5:11 6:33 7:33, digest 63caec576855
+    root w^7  =  13: 110 singular subsets, sizes 3:22 4:11 5:11 6:33 7:33, digest a94322a5c53c
+    root w^8  =   3: 110 singular subsets, sizes 3:22 4:11 5:11 6:33 7:33, digest cb5a431e0b02
+    root w^9  =   6: 110 singular subsets, sizes 4:33 5:33 6:11 7:11 8:22, digest df67fbf7148e
+    root w^10 =  12: 110 singular subsets, sizes 3:22 4:11 5:11 6:33 7:33, digest efee01266a09
+    Sing(w^k) = u.Sing(w^(k u^2)) and Sing(w^(-k)) = complements of Sing(w^k): True
+    singular subsets for the first root: 0124 0234 1235 1345 2346 2456 0157 3457 0267 3567 1268 4568 1378 4678 0129 0459 2379 5679 2489 0789 5789 013a 123a 046a 156a 018a 348a 678a 029a 359a 079a 189a 689a 01237 01347 03467 04567 01348 12348 12458 04578 14578 15678 12459 23459 23569 01489 01589 15689 25689 26789 0126a 0236a 2356a 3456a 0237a 3467a 0378a 0478a 0159a 1259a 1269a 2679a 3679a 0489a 3789a 012456 123567 234678 012789 345789 01345a 01678a 02349a 05679a 12389a 45689a 0124678 0125679 0234789 1235789 013567a 014568a 123678a 024569a 034579a 134589a 234689a 01234679 01345679 01234689 02345689 01356789 02356789 0123568a 0234568a 0123578a 1234578a 0245678a 1245678a 0124579a 1234579a 0124679a 1345679a 0134689a 0135689a 0235789a 0245789a 1246789a 1346789a
+    subsets singular for at least one root: 880; p | N(d_T) exactly for these: True
+    number of roots at which a singular subset is singular (roots:subsets): 1:660 2:220; v_p(N(d_T)) (v:subsets): 1:660 2:220
+    strict inclusions between singular subsets: 25520; largest number of roots covered by one chain: 8 of 10
+      e.g. 023[roots 2] < 0234[roots 1] < 02346[roots 3,8] < 023456[roots 6] < 0234568[roots 4,7] < 01234568[roots 9]
+    covering chain: none (dynamic programme); depth-first search (544610 nodes): no covering chain; report: none
+  p = 67: roots of order 11: [9, 14, 59, 62, 22, 64, 40, 25, 24, 15]
+    Gaussian elimination in F_p = exact d_T at x = w for all 2047 T and 10 roots: True; product over roots = N(d_T) mod p: True
+    root w^1  =   9:  22 singular subsets, sizes 7:22, digest de38cc34458b
+    root w^2  =  14:  22 singular subsets, sizes 4:22, digest 9937e4346a38
+    root w^3  =  59:  22 singular subsets, sizes 7:22, digest bd3e6c0415b7
+    root w^4  =  62:  22 singular subsets, sizes 7:22, digest bd95858ffa54
+    root w^5  =  22:  22 singular subsets, sizes 7:22, digest bb586a07d505
+    root w^6  =  64:  22 singular subsets, sizes 4:22, digest f89a43493252
+    root w^7  =  40:  22 singular subsets, sizes 4:22, digest bdd46d9af4b5
+    root w^8  =  25:  22 singular subsets, sizes 4:22, digest a5bc199612d9
+    root w^9  =  24:  22 singular subsets, sizes 7:22, digest ca7a97e3faf4
+    root w^10 =  15:  22 singular subsets, sizes 4:22, digest cca4bfe59803
+    Sing(w^k) = u.Sing(w^(k u^2)) and Sing(w^(-k)) = complements of Sing(w^k): True
+    singular subsets for the first root: 0134568 0234578 0123569 1245679 0123589 1345689 0146789 0346789 023457a 123467a 012458a 012478a 035678a 235678a 123469a 013479a 013679a 245679a 023689a 025689a 125789a 145789a
+    subsets singular for at least one root: 220; p | N(d_T) exactly for these: True
+    number of roots at which a singular subset is singular (roots:subsets): 1:220; v_p(N(d_T)) (v:subsets): 1:220
+    strict inclusions between singular subsets: 1320; largest number of roots covered by one chain: 2 of 10
+      e.g. 0236[roots 10] < 0123467[roots 9]
+    covering chain: none (dynamic programme); depth-first search (1958 nodes): no covering chain; report: none
+  p = 199: roots of order 11: [18, 125, 61, 103, 63, 139, 114, 62, 121, 188]
+    Gaussian elimination in F_p = exact d_T at x = w for all 2047 T and 10 roots: True; product over roots = N(d_T) mod p: True
+    root w^1  =  18:  22 singular subsets, sizes 5:22, digest 22a972b362d5
+    root w^2  = 125:  22 singular subsets, sizes 6:22, digest 2c7e273e9209
+    root w^3  =  61:  22 singular subsets, sizes 5:22, digest adcae965727f
+    root w^4  = 103:  22 singular subsets, sizes 5:22, digest 75b0e71f4d5a
+    root w^5  =  63:  22 singular subsets, sizes 5:22, digest 629caf7637c1
+    root w^6  = 139:  22 singular subsets, sizes 6:22, digest 86e95593d2a3
+    root w^7  = 114:  22 singular subsets, sizes 6:22, digest 497eb8b161ef
+    root w^8  =  62:  22 singular subsets, sizes 6:22, digest 5ef9b79a5e71
+    root w^9  = 121:  22 singular subsets, sizes 5:22, digest 078ae1687e53
+    root w^10 = 188:  22 singular subsets, sizes 6:22, digest 44676346ef34
+    Sing(w^k) = u.Sing(w^(k u^2)) and Sing(w^(-k)) = complements of Sing(w^k): True
+    singular subsets for the first root: 02347 03457 01248 13458 14568 04678 01259 12359 24569 25679 04789 15789 1236a 2346a 0137a 3567a 0148a 3678a 0269a 0379a 1589a 2689a
+    subsets singular for at least one root: 220; p | N(d_T) exactly for these: True
+    number of roots at which a singular subset is singular (roots:subsets): 1:220; v_p(N(d_T)) (v:subsets): 1:220
+    strict inclusions between singular subsets: 110; largest number of roots covered by one chain: 2 of 10
+      e.g. 01236[roots 5] < 012356[roots 6]
+    covering chain: none (dynamic programme); depth-first search (506 nodes): no covering chain; report: none
+  p = 419: roots of order 11: [13, 169, 102, 69, 59, 348, 334, 152, 300, 129]
+    Gaussian elimination in F_p = exact d_T at x = w for all 2047 T and 10 roots: True; product over roots = N(d_T) mod p: True
+    root w^1  =  13:  22 singular subsets, sizes 6:22, digest 675b942072e4
+    root w^2  = 169:  22 singular subsets, sizes 5:22, digest 2f1fd2a0e2e2
+    root w^3  = 102:  22 singular subsets, sizes 6:22, digest 0028a4f60727
+    root w^4  =  69:  22 singular subsets, sizes 6:22, digest 71b413d72722
+    root w^5  =  59:  22 singular subsets, sizes 6:22, digest 1a6fc2ef709e
+    root w^6  = 348:  22 singular subsets, sizes 5:22, digest 062cb92b8df4
+    root w^7  = 334:  22 singular subsets, sizes 5:22, digest af3b1557ce17
+    root w^8  = 152:  22 singular subsets, sizes 5:22, digest 2e9842eb19cd
+    root w^9  = 300:  22 singular subsets, sizes 6:22, digest 6aac10488405
+    root w^10 = 129:  22 singular subsets, sizes 5:22, digest da03c2dc8d48
+    Sing(w^k) = u.Sing(w^(k u^2)) and Sing(w^(-k)) = complements of Sing(w^k): True
+    singular subsets for the first root: 012467 013567 123578 124678 012679 015679 023489 234689 023789 235789 01356a 02456a 01568a 04568a 12378a 12678a 02459a 13459a 04579a 34579a 13489a 34689a
+    subsets singular for at least one root: 220; p | N(d_T) exactly for these: True
+    number of roots at which a singular subset is singular (roots:subsets): 1:220; v_p(N(d_T)) (v:subsets): 1:220
+    strict inclusions between singular subsets: 0; largest number of roots covered by one chain: 1 of 10
+      e.g. 01245[roots 8]
+    covering chain: none (dynamic programme); depth-first search (506 nodes): no covering chain; report: none
+  summary (b): singular subsets per root 110, 22, 22, 22 as in the report; most roots covered by one chain: 8 of 10 for p = 23, 2 of 10 for p = 67, 2 of 10 for p = 199, 1 of 10 for p = 419; covering chain exists for none of the four primes
+
+(c) p = 3
+  monic quintic divisors of Phi_11 mod 3 (low degree first): [[2, 2, 1, 2, 0, 1], [2, 0, 1, 2, 1, 1]]
+  their product is Phi_11 mod 3: True; neither has a factor of degree 1 or 2 (irreducible): True
+  Gaussian elimination in F_3[x]/(h) = exact d_T reduced mod (3, h), all 2047 T, both h: True
+  chart h1: 22 singular subsets, sizes 5:22
+    01247 03567 02348 12358 04568 14678 13459 01269 23469 15679 03789 25789 0136a 2456a 1237a 3457a 0158a 2678a 0259a 0479a 1489a 3689a
+  chart h2: 22 singular subsets, sizes 6:22
+    012457 023567 123568 134678 013459 234679 012689 045689 013789 245789 01346a 12456a 02348a 01578a 34578a 02678a 02359a 12379a 04679a 15679a 12489a 35689a
+  sizes over both charts: [5, 6] (report: 5, 6; note that each chart has a single size)
+  subsets singular in some chart: 44; 3 | N(d_T) exactly for these: True; charts per subset 1:44; v_3(N) 5:44
+  the singular subsets of one chart are the complements of those of the other: True
+  covering chain: exists; comparable pairs (one subset per chart): 22; e.g. 01247[chart 1] < 012457[chart 2]
+  the chain of the report, 01247 < 012457: covering (01247 singular in chart 1, 012457 in chart 2)
+  base 3 above 11: residue field F_11[x]/(x^2 + x + 1)
+    minors (T, value a + b x, exact norm in Z[zeta_3]): 0: 1+0x, N=1; 1: 0+1x, N=1; 01: 10+1x, N=3; 2: 0+1x, N=1; 02: 10+1x, N=3; 12: 10+9x, N=3; 012: 8+5x, N=27
+    x^2+x+1 irreducible mod 11 (one chart, 121 elements): True; all 7 minors nonzero: True; all norms are powers of 3: True
+  summary (c): 2 charts, 22 singular subsets per chart, covering chain exists in Z_11 x Z_3, no singular minor of F_3 above 11: as in the report
+
+(d) end-to-end: principal minors of F_(11p) modulo a prime l = 1 (mod 11p); the criterion is not used
+  order 33 = 11 * 3, l = 2305843009213694017: 1000 index sets, sizes 2 to 33
+    200 uniformly random sets: number of charts above 3 with a singular level set (charts:sets) 0:196 1:4
+    800 sets built on singular chains (best chain covers 2 of 2 charts): (charts:sets) 2:800
+    minors nonzero modulo l: 1000 of 1000; needed the second prime: 0; zero modulo both primes: 0
+  order 253 = 11 * 23, l = 2305843009213700881: 400 index sets, sizes 2 to 72
+    200 uniformly random sets: number of charts above 23 with a singular level set (charts:sets) 0:59 1:65 2:48 3:26 4:2
+    200 sets built on singular chains (best chain covers 8 of 10 charts): (charts:sets) 2:49 3:38 4:8 8:105
+    minors nonzero modulo l: 400 of 400; needed the second prime: 0; zero modulo both primes: 0
+  order 737 = 11 * 67, l = 2305843009213711463: 400 index sets, sizes 2 to 72
+    200 uniformly random sets: number of charts above 67 with a singular level set (charts:sets) 0:154 1:44 2:2
+    200 sets built on singular chains (best chain covers 2 of 10 charts): (charts:sets) 2:200
+    minors nonzero modulo l: 400 of 400; needed the second prime: 0; zero modulo both primes: 0
+  summary (d): every sampled minor of F_33, F_253, F_737 is nonzero
+
+all checks passed
