@@ -5,19 +5,12 @@ budget: 9000
 effort: high
 maxTurns: 80
 writes: ["STATEMENT_REVIEW.md", "formal/.harness-statement-tests/**"]
-inputs: [{"use": "file:STATEMENT.md", "priority": 1}, {"use": "lean:statement", "priority": 1}, {"use": "section:STATEMENT_REVIEW.md#formalization-notes", "priority": 2}]
+inputs: [{"use": "file:STATEMENT.md", "priority": 1}, {"use": "lean:statement", "priority": 1}]
 ---
-# Step: audit the Lean statement against the source
+# Independently compare Lean and the source
 
-Decide whether `formal/**/Statement.lean` says exactly what STATEMENT.md#exact-statement says. You did not write it. Its fingerprint will be pinned on your verdict, and every later proof will be checked against it, so an error here silently invalidates the whole formal result.
+Read the source, the proposed Lean statement, and the definitions it actually uses. Construct your own mapping before consulting any author interpretation. Keep earlier audits, the operator graph and formalization notes closed.
 
-## Procedure
-
-1. Build a table in `STATEMENT_REVIEW.md` under `## Audit`: `| Source condition or quantity | Literal Lean representation | Match | Note |` with one row for every quantifier, domain, hypothesis, constant, convention and conclusion. Match is `exact`, `stronger`, `weaker` or `different`.
-2. Check every project definition the statement uses (the context pack lists them): does it mean what its name suggests on all inputs, including 0, empty sets, degenerate cases?
-3. Vacuity tests: argue (or check with small `example`s or `#eval` in `formal/.harness-statement-tests/`, which the gate never imports) that the hypotheses are satisfiable and that the conclusion is not trivially true or false for a wrong reason. For a known small case of the source, confirm the Lean statement gives the same answer.
-4. Polarity: if the campaign disproves the statement, `¬ Claim` must be the negation of the source statement, not of a variant.
-
-## Verdict
-
-`faithful` only if every row is `exact` (or a documented, harmless notational difference). Otherwise `needs-change` with the precise fix, or `unfaithful` if the formal statement targets a different problem. First line of `## Audit`: `**Verdict:** <verdict>`.
+1. Check each quantifier, domain, hypothesis, constant, convention and conclusion against its literal Lean representation. Follow definitions through edge cases including zero and empty structures.
+2. Test satisfiability and at least one known small case when applicable. Scratch examples belong in `formal/.harness-statement-tests/`. For a disproof check that `¬ Claim` negates the exact target.
+3. Record your independent `## Audit` in `STATEMENT_REVIEW.md`, preserving the existing author section. Begin the section with `**Verdict:** <verdict>`, then a table `| Source condition or quantity | Literal Lean representation | Match | Note |`. Use `exact`, `stronger`, `weaker` or `different` for each row. Mark `faithful` only when every row agrees up to harmless notation. Otherwise specify the fix for `needs-change` or identify the different theorem for `unfaithful`.

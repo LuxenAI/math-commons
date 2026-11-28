@@ -1,93 +1,58 @@
-# Context economy: fewer input tokens, more useful output
+# Context and evidence retrieval
 
 <!-- digest -->
-Every model run is a fresh session that starts from about 2–25k tokens of deliberately chosen context instead of a growing transcript. Four mechanisms do the work:
-1. A deterministic capsule (≤ `context.capsuleTokens`, default 1,500) that replaces history.
-2. Role-specific context packs with token budgets, priorities and graceful degradation (full → producer digest → outline → locator).
-3. Prompts ordered for prefix caching.
-4. Outputs written to files with only locators returned.
-Agents fetch anything else on demand with `discover show|outline|changed`.
+Operators resume from the next action and a compact graph. Each worker receives a fresh, role-specific prompt. Full reports, proofs, receipts and negative results remain available at their original paths. Use one node or file section to answer the next question.
 <!-- /digest -->
 
-## Why fresh sessions
+## Resume from a question
 
-Long research sessions get worse as they grow: earlier dead ends stay in context, the window fills with tool output, and resumption after a crash or limit hit loses everything. solved-conjectures handled this with an hourly continuation prompt pointing at a NEXT.md file. This harness makes that the only mode:
-- every role run uses `--no-session-persistence` (Claude) or `--ephemeral` (Codex);
-- continuity lives in files the orchestrator maintains.
+Run these examples from the repository root. Substitute your campaign slug and IDs printed by the graph. Pagination keeps large directories and high-degree nodes manageable.
 
-A run that dies costs only that run. `discover step` resumes from the record.
+```sh
+node harness/bin/discover.mjs next my-target
+node harness/bin/discover.mjs graph my-target
+node harness/bin/discover.mjs graph my-target --node claims --page 1
+node harness/bin/discover.mjs graph my-target --node claim:C3 --json
+```
 
-## 1. The capsule (`CAPSULE.md`)
+For “why is C3 true?”, follow a dependency or evidence locator. For “what would a change to C3 invalidate?”, follow its dependents, then inspect the current proof and receipts. For “why did we stop?”, expand a direction and its attempt. Use the exact heading or line locator printed by the graph. `discover outline FILE` lists headings, extents and estimated sizes. `discover show FILE#anchor` and `discover show FILE:L20-L40` open the underlying text. `discover changed SLUG --since <git-ref>` lists changes since a handoff.
 
-`lib/capsule.mjs` builds it after every step **from files, without a model**, so it is free and cannot drift from the record. It holds:
-- stage, status, polarity and the computed label;
-- the statement (truncated, with its hash and frozen state);
-- claims with status and dependencies;
-- certificate and review status;
-- each direction with its last attempt;
-- **Do not retry**: the last eight failed or killed approaches, with their failure points;
-- next action: the stage's standing instruction plus the first failing gate checks with their fixes;
-- the last transition and the budget.
+The graph is an on-demand view of campaign artifacts. Node links express recorded relationships. A claim's status comes from the manuscript, and a certificate's check concerns its stated finite claim. The stage gates and independent reviews establish which evidence the campaign may publish. An absent artifact or unresolved link calls for inspecting the source or recording a gap.
 
-Over budget, it drops sections in a fixed order (Do not retry, Directions, Certificates, Reviews, Claims) and leaves a pointer. A human or an interactive agent resumes by reading this one file.
+## What goes into a prompt
 
-## 2. Context packs
+The shared instructions and role procedure come first for prefix reuse. The target, role context and selected material follow. Run bindings and writable paths come last. `discover pack SLUG --role ROLE` previews the estimated size and omissions. Add `--print` to inspect the full assembled prompt. Provide `--direction ID` or `--certificate NAME` for an assigned worker. Estimates describe the harness prompt only. Tool output, provider instructions, cache hits and actual usage belong to the runtime record.
 
-Each prompt's frontmatter lists `inputs` with priorities and a token `budget`. `buildPack` in `lib/prompt.mjs` resolves them:
+| Reader | Start with | Expand when needed |
+|---|---|---|
+| Operator resuming a campaign | `next`, `graph` or the generated `CAPSULE.md` | One direction, attempt, claim, certificate or evidence node |
+| Explorer or adversary | Target, assigned test and relevant attempt summaries | The obstruction, cited theorem or boundary case that decides the test |
+| Drafter or repairer | Promising results or current defects and manuscript | Evidence for a named claim and the claims depending on it |
+| Independent reviewer | Exact target and current proof | Hash-bound manuscript graph, proof appendices, cited primary sources and referenced certificates |
+| Independent certificate verifier | Target and assigned certificate claim, format and data path | Its exact input data and source definitions |
+| Independent Lean statement auditor | Source target and proposed Lean statement | Definitions in the statement’s closure and small fidelity checks |
 
-| Input | Resolves to |
-|---|---|
-| `file:PATH`, `section:PATH#anchor` | the file or one section |
-| `digest:PATH`, `outline:PATH` | the producer's digest block, or headings with line ranges and token costs |
-| `direction` | this worker's direction JSON only |
-| `ledger:direction` | the last 10 attempts on this direction, one line each |
-| `promising-attempts` | full text of up to 4 live promising attempts (shrinks to one-liners) |
-| `certificates:index` | one line per certificate: receipt state, claim, not-claimed, verify command |
-| `certificate` | one certificate's manifest and file list (for the verifier, never the generator's reasoning) |
-| `reviews:defects` | open blocking/major defects with suggested repairs, then minors |
-| `lean:statement`, `lean:receipt`, `lean:project` | the statement files with the pin and closure; the last gate failures and build tail; the project layout |
+An independent session stays within the last three rows as applicable. The full operator capsule, graph and earlier verdicts are available in the shared checkout; role prompts control what the harness supplies. For a large manuscript an independent reviewer can use `discover graph SLUG --proof-only --proof-sha HASH --node claims`, then expand `claim:C3` with the same flags. This view derives its links from that manuscript alone. A hash mismatch means the assigned artifact changed. The manuscript itself may contain author notes or a revision history. Record any exposure that affects independence and hand the review to a fresh session when required.
 
-Items are added by priority. An item that does not fit is replaced by its producer digest, then its outline, then left out and listed under "Available on demand" with its token cost. `discover pack SLUG --role R` shows the exact manifest before you spend anything.
+## Writing a durable handoff
 
-**Independence by construction.** The pack is also the isolation boundary:
-- the reviewer's inputs exclude attempts, the ledger and the map;
-- the verifier sees only the certificate and the statement.
+Keep the full argument or failed construction in its report. Put the precise result, evidence level, scope and next locator in a short digest near the top. Use stable claim IDs and cite dependencies in the proof table. Link case analyses under `proof/` from the corresponding claim. Record the first failed premise, its witness and what would justify reopening that route. The next worker can then pick up one test without reading the transcript.
 
-So the cheaper prompt is also the more independent one.
+For oversized inputs use the prompt’s on-demand locator and inspect relevant sections in order. A proof review can finish only after all claims and needed evidence are checked. If evidence is unavailable, return the specific gap. A digest is a navigation aid. The source artifact carries the argument.
 
-## 3. Prompt layout for caching
+## Measured prompt size
 
-`assemblePrompt` orders every prompt as follows:
+The offline Euler fixture reached publication in 11 role runs on both revisions. Summing the initial prompts gave **25,797** estimated tokens at [the baseline](https://github.com/g4nesh/math-commons/commit/2760f57ef530c37acaae56d94b52c49e8c5a8f2e) and **13,910** with this design, a **46.1% reduction**. The two reviews went from 5,497 combined to 3,062. These counts cover assembled prompts. Tool reads during real research, provider billing and proof quality require separate measurement.
 
-1. The shared preamble (static).
-2. The role prompt (static per role).
-3. Campaign constants: the exact statement (changes only at screening).
-4. The capsule (changes per step).
-5. The context pack.
-6. The step header (run ID, role, write scope, task).
+To repeat in each checkout, keep the generated campaign and sum its per-run estimates. The harness estimates a prompt as its UTF-8 byte length divided by four, rounded up.
 
-Anthropic and OpenAI both cache by prefix. Repeated runs of a role on a campaign therefore share everything up to the capsule, and runs of the same role across campaigns share the first two blocks. A unit test asserts that two runs share the prefix byte for byte.
-
-## 4. Output discipline
-
-- Roles write long content to files in their scope and return a small JSON object (strict schema). Nothing large returns through the orchestrator, so the user's own session stays small too.
-- Artifacts over a page start with a `<!-- digest -->` block (≤ 10 lines). The draft gate requires one in PROOF.md. Packs prefer digests when budgets are tight.
-- Attempts and reviews start with a one-line outcome/verdict, so a reader can stop after one line.
-- Files stay under `context.maxArtifactBytes` (200 KiB, the GitHub preview limit); `reconcile` flags violations. Split long case analyses into `proof/<topic>.md`.
-
-## 5. On-demand retrieval
-
-| Command | Use |
-|---|---|
-| `discover show campaigns/X/PROOF.md#c4` | one section by heading anchor |
-| `discover show campaigns/X/attempts/D1/002.md:L40-L80` | a line range |
-| `discover outline FILE` | headings with line ranges and token estimates, before reading anything long |
-| `discover changed X --since 2026-11-27T10:00` or `--since <git-ref>` | what changed since you last looked |
-| `discover capsule X` | rebuild and print the capsule |
-
-## 6. Maximising useful output per token
-
-- **Effort routing.** Configure `runtimes.*.effort` globally and `effort:` per role. Bookkeeping (capsule, gates, receipts, publication) costs no model tokens at all.
-- **Small, decisive first tests.** Every direction carries a falsification test that runs first, so bad directions die cheaply. The "Do not retry" list stops re-exploration.
-- **One complete pass beats several partial ones.** The repair prompt asks for every defect to be fixed in one edit, because each PROOF.md edit voids all reviews.
-- **Budgets.** `budget.tokens` per campaign; `step` refuses model runs past it. `runs.jsonl` holds runtime-reported usage (input including cache, output, cached input) from the existing Math Commons collectors.
+```sh
+fixture_dir=$(mktemp -d)
+DISCOVER_FORCE_FAKE_LAKE=1 DISCOVER_TEST_KEEP="$fixture_dir" node --test \
+  --test-name-pattern 'a fixture campaign runs from screening to publication' harness/test/pipeline.test.mjs
+python3 - "$fixture_dir" <<'PY'
+import json, pathlib, sys
+runs = sorted(pathlib.Path(sys.argv[1]).glob("**/.runs/*/meta.json"))
+print(len(runs), "runs,", sum(json.loads(p.read_text())["promptTokens"] for p in runs), "estimated tokens")
+PY
+```
