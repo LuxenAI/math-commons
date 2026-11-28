@@ -1,0 +1,211 @@
+exact_check.py -- independent check of the 13p-family report
+
+(a) minors of F_13 as exact elements of Z[x]/(x^13 - 1), all 8191 subsets
+ok    g_T agrees with the Leibniz expansion on 263 subsets (sizes 1 to 9)
+ok    coefficients: g_T(1) = 0 for |T| >= 2, sum |c_j| <= |T|! and same parity (so |c_j| <= |T|!), all 8191
+ok    g_(uT+t)(x) = x^(t^2|T| + 2ut sum T) g_T(x^(u^2)) in Z[x]/(x^13-1): 6000 random (T,u,t)
+      (the same with u in place of u^2, any root of unity: holds for only 91 of 5462 samples with u != 1 and 2 <= |T| <= 11; so the exponent u^2 is needed)
+ok    norms: product of 12 conjugates in Z[x]/(x^13-1) = Bareiss determinant of multiplication on Z[x]/Phi_13, all 8191
+ok    0 < N(d_T) <= |T|^(6|T|) (Hadamard) for all 8191; N(d_T) is never 0
+ok    largest norm is N(det F_13) = 13^78, 87 digits (report: 87 digits)
+ok    affine group of Z_13: 73 orbits on nonempty subsets (report: 73)
+ok    the norm is constant on every orbit (checked on all 8191 subsets, not on a sample)
+ok    all 71 distinct norms factor completely by trial division below 10^6 (every prime factor found is < 10^12 with no divisor below 10^6, hence prime)
+      support found:   [3, 5, 13, 29, 53, 79, 131, 313, 443, 521, 599, 677, 911, 1223, 1327, 2081, 5591, 6553, 131561]
+      support claimed: [3, 5, 13, 29, 53, 79, 131, 313, 443, 521, 599, 677, 911, 1223, 1327, 2081, 5591, 6553, 131561]
+ok    prime support of the norms equals the claimed set of 19 primes
+      subsets T with p | N(d_T):  3: 1196, 5: 156, 13: 8178, 29: 104, 53: 1716, 79: 1248, 131: 312, 313: 312, 443: 312, 521: 312, 599: 312, 677: 312, 911: 312, 1223: 312, 1327: 312, 2081: 624, 5591: 312, 6553: 312, 131561: 312
+      orbit table (representative; orbit size; norm):
+        {0}; 13; 1
+        {0,1}; 78; 13
+        {0,1,2}; 78; 13^3
+        {0,1,3}; 156; 13^3 * 53
+        {0,1,4}; 52; 3^6 * 13^3
+        {0,1,2,3}; 78; 13^6
+        {0,1,2,4}; 156; 13^6 * 79
+        {0,1,3,4}; 78; 13^6 * 53^2
+        {0,1,2,5}; 156; 13^6 * 599
+        {0,1,3,5}; 156; 13^6 * 1327
+        {0,2,3,5}; 39; 5^4 * 13^6
+        {0,1,4,6}; 52; 3^9 * 13^6
+        {0,1,2,3,4}; 78; 13^10
+        {0,1,2,3,5}; 156; 3^3 * 13^10
+        {0,1,2,4,5}; 156; 13^10 * 911
+        {0,1,2,3,6}; 156; 13^10 * 1223
+        {0,1,2,4,6}; 156; 13^10 * 2081
+        {0,1,3,4,6}; 156; 13^10 * 53 * 443
+        {0,2,3,4,6}; 78; 13^10 * 53^2
+        {0,1,3,5,6}; 39; 5^8 * 13^10
+        {0,1,2,4,7}; 156; 13^10 * 53 * 521
+        {0,2,3,4,7}; 156; 13^10 * 53 * 79
+        {0,1,2,3,4,5}; 78; 13^15
+        {0,1,2,3,4,6}; 156; 3^3 * 13^15
+        {0,1,2,3,5,6}; 156; 13^15 * 6553
+        {0,1,2,4,5,6}; 78; 13^15 * 53^2
+        {0,1,2,3,4,7}; 156; 13^15 * 79
+        {0,1,2,3,5,7}; 156; 13^15 * 677
+        {0,1,2,4,5,7}; 156; 3^3 * 13^15 * 2081
+        {0,1,3,4,5,7}; 156; 13^15 * 79 * 313
+        {0,2,3,4,5,7}; 78; 13^15
+        {0,1,2,4,6,7}; 156; 13^15 * 131561
+        {0,1,2,3,4,8}; 156; 13^15 * 131^2
+        {0,1,2,3,5,8}; 156; 13^15 * 5591
+        {0,1,2,4,5,8}; 52; 13^15 * 29^3
+        {0,1,3,5,7,8}; 26; 3^12 * 13^15
+        {0,1,2,3,4,5,6}; 78; 13^21
+        {0,1,2,3,4,5,7}; 156; 3^3 * 13^21
+        {0,1,2,3,4,6,7}; 156; 13^21 * 79
+        {0,1,2,3,5,6,7}; 156; 13^21 * 131^2
+        {0,1,2,3,4,5,8}; 156; 13^21 * 6553
+        {0,1,2,3,4,6,8}; 156; 13^21 * 677
+        {0,1,2,3,5,6,8}; 156; 13^21 * 5591
+        {0,1,2,4,5,6,8}; 156; 13^21 * 131561
+        {0,2,3,4,5,6,8}; 78; 13^21
+        {0,1,2,3,5,7,8}; 156; 13^21 * 79 * 313
+        {0,1,3,4,5,7,8}; 26; 3^12 * 13^21
+        {0,1,2,4,6,7,8}; 78; 13^21 * 53^2
+        {0,1,2,3,4,6,9}; 156; 3^3 * 13^21 * 2081
+        {0,1,2,3,5,6,9}; 52; 13^21 * 29^3
+        {0,1,2,3,4,5,6,7}; 78; 13^28
+        {0,1,2,3,4,5,6,8}; 156; 3^3 * 13^28
+        {0,1,2,3,4,5,7,8}; 156; 13^28 * 1223
+        {0,1,2,3,4,6,7,8}; 156; 13^28 * 2081
+        {0,1,2,3,5,6,7,8}; 78; 13^28 * 53^2
+        {0,1,2,3,4,5,6,9}; 156; 13^28 * 911
+        {0,1,2,3,4,6,7,9}; 156; 13^28 * 53 * 521
+        {0,1,3,4,5,6,7,9}; 156; 13^28 * 53 * 79
+        {0,1,2,3,4,5,8,9}; 156; 13^28 * 53 * 443
+        {0,1,2,4,5,7,8,9}; 39; 5^8 * 13^28
+        {0,1,2,3,4,5,6,7,8}; 78; 13^36
+        {0,1,2,3,4,5,6,7,9}; 156; 13^36 * 79
+        {0,1,2,3,4,5,6,8,9}; 156; 13^36 * 599
+        {0,1,2,3,4,5,7,8,9}; 156; 13^36 * 1327
+        {0,1,2,3,4,5,6,7,10}; 78; 13^36 * 53^2
+        {0,1,2,4,5,6,7,8,10}; 52; 3^9 * 13^36
+        {0,2,3,4,5,6,7,8,10}; 39; 5^4 * 13^36
+        {0,1,2,3,4,5,6,7,8,9}; 78; 13^45
+        {0,1,2,3,4,5,6,7,8,10}; 156; 13^45 * 53
+        {0,1,2,3,4,5,6,7,9,10}; 52; 3^6 * 13^45
+        {0,1,2,3,4,5,6,7,8,9,10}; 78; 13^55
+        {0,1,2,3,4,5,6,7,8,9,10,11}; 13; 13^66
+        {0,1,2,3,4,5,6,7,8,9,10,11,12}; 1; 13^78
+ok    p = 2 (inert, order 12 mod 13): no d_T is divisible by p, checked on coefficients (orders 26)
+ok    p = 7 (inert, order 12 mod 13): no d_T is divisible by p, checked on coefficients (orders 91)
+ok    p = 11 (inert, order 12 mod 13): no d_T is divisible by p, checked on coefficients (orders 143)
+ok    split primes [157, 547, 859, 937, 1093, 1171, 1249, 1301, 1483] outside the support: no singular subset at any of the 12 roots
+      time so far 6.5 s (minors 2.5 s)
+
+(b) exceptional primes: singular subsets per chart, covering chains
+ok    the support primes that are 1 mod 13 are the fifteen named in the task
+  p = 53: singular subsets per root [208, 156, 208, 208, 156, 156, 156, 156, 208, 208, 156, 208]
+      distinct singular subsets 1716 (sizes [3, 4, 5, 6, 7, 8, 9, 10]), singular at two or more roots: 468
+ok    p = 53: counts per chart match the report (156 or 208)
+ok    p = 53: 4368 direct determinants mod p equal g_T(root) (all singular pairs, as many nonsingular); {T : p | N(d_T)} = subsets singular at some root (1716)
+ok    p = 53: NO covering chain (lattice DP, poset bitset DP, chart DFS with 1145 nodes agree); a single chain covers at most 8 of 12 roots, e.g. {5,9,12} < {5,8,9,12} < {5,8,9,10,12} < {2,5,8,9,10,11,12} < {2,5,7,8,9,10,11,12} < {2,5,6,7,8,9,10,11,12}
+  p = 79: singular subsets per root [156, 52, 156, 156, 52, 52, 52, 52, 156, 156, 52, 156]
+      distinct singular subsets 1248 (sizes [4, 5, 6, 7, 8, 9]), singular at two or more roots: 0
+ok    p = 79: counts per chart match the report (52 or 156)
+ok    p = 79: 2496 direct determinants mod p equal g_T(root) (all singular pairs, as many nonsingular); {T : p | N(d_T)} = subsets singular at some root (1248)
+ok    p = 79: NO covering chain (lattice DP, poset bitset DP, chart DFS with 261 nodes agree); a single chain covers at most 6 of 12 roots, e.g. {5,7,8,9} < {5,7,8,9,12} < {5,7,8,9,11,12} < {5,6,7,8,9,11,12} < {3,5,6,7,8,9,11,12} < {3,5,6,7,8,9,10,11,12}
+  p = 131: singular subsets per root [0, 52, 0, 0, 52, 52, 52, 52, 0, 0, 52, 0]
+      distinct singular subsets 312 (sizes [6, 7]), singular at two or more roots: 0
+ok    p = 131: counts per chart match the report (0 or 52, six charts each)
+ok    p = 131: 864 direct determinants mod p equal g_T(root) (all singular pairs, as many nonsingular); {T : p | N(d_T)} = subsets singular at some root (312)
+ok    p = 131: NO covering chain (lattice DP, poset bitset DP, chart DFS with 0 nodes agree); a single chain covers at most 1 of 12 roots, e.g. {5,6,7,9,10,11,12}
+  p = 313: singular subsets per root [0, 52, 0, 0, 52, 52, 52, 52, 0, 0, 52, 0]
+      distinct singular subsets 312 (sizes [6, 7]), singular at two or more roots: 0
+ok    p = 313: counts per chart match the report (0 or 52, six charts each)
+ok    p = 313: 864 direct determinants mod p equal g_T(root) (all singular pairs, as many nonsingular); {T : p | N(d_T)} = subsets singular at some root (312)
+ok    p = 313: NO covering chain (lattice DP, poset bitset DP, chart DFS with 0 nodes agree); a single chain covers at most 1 of 12 roots, e.g. {5,7,8,9,11,12}
+  p = 443: singular subsets per root [0, 52, 0, 0, 52, 52, 52, 52, 0, 0, 52, 0]
+      distinct singular subsets 312 (sizes [5, 8]), singular at two or more roots: 0
+ok    p = 443: counts per chart match the report (0 or 52, six charts each)
+ok    p = 443: 864 direct determinants mod p equal g_T(root) (all singular pairs, as many nonsingular); {T : p | N(d_T)} = subsets singular at some root (312)
+ok    p = 443: NO covering chain (lattice DP, poset bitset DP, chart DFS with 0 nodes agree); a single chain covers at most 2 of 12 roots, e.g. {3,4,7,8,9} < {3,4,7,8,9,10,11,12}
+  p = 521: singular subsets per root [0, 52, 0, 0, 52, 52, 52, 52, 0, 0, 52, 0]
+      distinct singular subsets 312 (sizes [5, 8]), singular at two or more roots: 0
+ok    p = 521: counts per chart match the report (0 or 52, six charts each)
+ok    p = 521: 864 direct determinants mod p equal g_T(root) (all singular pairs, as many nonsingular); {T : p | N(d_T)} = subsets singular at some root (312)
+ok    p = 521: NO covering chain (lattice DP, poset bitset DP, chart DFS with 0 nodes agree); a single chain covers at most 2 of 12 roots, e.g. {5,8,10,11,12} < {3,5,6,8,9,10,11,12}
+  p = 599: singular subsets per root [0, 52, 0, 0, 52, 52, 52, 52, 0, 0, 52, 0]
+      distinct singular subsets 312 (sizes [4, 9]), singular at two or more roots: 0
+ok    p = 599: counts per chart match the report (0 or 52, six charts each)
+ok    p = 599: 864 direct determinants mod p equal g_T(root) (all singular pairs, as many nonsingular); {T : p | N(d_T)} = subsets singular at some root (312)
+ok    p = 599: NO covering chain (lattice DP, poset bitset DP, chart DFS with 0 nodes agree); a single chain covers at most 2 of 12 roots, e.g. {7,10,11,12} < {3,4,6,7,8,9,10,11,12}
+  p = 677: singular subsets per root [0, 52, 0, 0, 52, 52, 52, 52, 0, 0, 52, 0]
+      distinct singular subsets 312 (sizes [6, 7]), singular at two or more roots: 0
+ok    p = 677: counts per chart match the report (0 or 52, six charts each)
+ok    p = 677: 864 direct determinants mod p equal g_T(root) (all singular pairs, as many nonsingular); {T : p | N(d_T)} = subsets singular at some root (312)
+ok    p = 677: NO covering chain (lattice DP, poset bitset DP, chart DFS with 0 nodes agree); a single chain covers at most 2 of 12 roots, e.g. {4,6,8,9,10,11} < {4,6,8,9,10,11,12}
+  p = 911: singular subsets per root [52, 0, 52, 52, 0, 0, 0, 0, 52, 52, 0, 52]
+      distinct singular subsets 312 (sizes [5, 8]), singular at two or more roots: 0
+ok    p = 911: counts per chart match the report (0 or 52, six charts each)
+ok    p = 911: 864 direct determinants mod p equal g_T(root) (all singular pairs, as many nonsingular); {T : p | N(d_T)} = subsets singular at some root (312)
+ok    p = 911: NO covering chain (lattice DP, poset bitset DP, chart DFS with 0 nodes agree); a single chain covers at most 2 of 12 roots, e.g. {7,8,10,11,12} < {3,6,7,8,9,10,11,12}
+  p = 1223: singular subsets per root [52, 0, 52, 52, 0, 0, 0, 0, 52, 52, 0, 52]
+      distinct singular subsets 312 (sizes [5, 8]), singular at two or more roots: 0
+ok    p = 1223: counts per chart match the report (0 or 52, six charts each)
+ok    p = 1223: 864 direct determinants mod p equal g_T(root) (all singular pairs, as many nonsingular); {T : p | N(d_T)} = subsets singular at some root (312)
+ok    p = 1223: NO covering chain (lattice DP, poset bitset DP, chart DFS with 0 nodes agree); a single chain covers at most 2 of 12 roots, e.g. {5,8,9,10,11} < {4,5,7,8,9,10,11,12}
+  p = 1327: singular subsets per root [0, 52, 0, 0, 52, 52, 52, 52, 0, 0, 52, 0]
+      distinct singular subsets 312 (sizes [4, 9]), singular at two or more roots: 0
+ok    p = 1327: counts per chart match the report (0 or 52, six charts each)
+ok    p = 1327: 864 direct determinants mod p equal g_T(root) (all singular pairs, as many nonsingular); {T : p | N(d_T)} = subsets singular at some root (312)
+ok    p = 1327: NO covering chain (lattice DP, poset bitset DP, chart DFS with 0 nodes agree); a single chain covers at most 2 of 12 roots, e.g. {7,9,11,12} < {3,4,5,7,8,9,10,11,12}
+  p = 2081: singular subsets per root [52, 52, 52, 52, 52, 52, 52, 52, 52, 52, 52, 52]
+      distinct singular subsets 624 (sizes [5, 6, 7, 8]), singular at two or more roots: 0
+ok    p = 2081: counts per chart match the report (52 each)
+ok    p = 2081: 1248 direct determinants mod p equal g_T(root) (all singular pairs, as many nonsingular); {T : p | N(d_T)} = subsets singular at some root (624)
+ok    p = 2081: NO covering chain (lattice DP, poset bitset DP, chart DFS with 53 nodes agree); a single chain covers at most 2 of 12 roots, e.g. {6,8,10,11,12} < {4,5,6,8,9,10,11,12}
+  p = 5591: singular subsets per root [0, 52, 0, 0, 52, 52, 52, 52, 0, 0, 52, 0]
+      distinct singular subsets 312 (sizes [6, 7]), singular at two or more roots: 0
+ok    p = 5591: counts per chart match the report (0 or 52, six charts each)
+ok    p = 5591: 864 direct determinants mod p equal g_T(root) (all singular pairs, as many nonsingular); {T : p | N(d_T)} = subsets singular at some root (312)
+ok    p = 5591: NO covering chain (lattice DP, poset bitset DP, chart DFS with 0 nodes agree); a single chain covers at most 2 of 12 roots, e.g. {4,7,9,10,11,12} < {4,6,7,9,10,11,12}
+  p = 6553: singular subsets per root [52, 0, 52, 52, 0, 0, 0, 0, 52, 52, 0, 52]
+      distinct singular subsets 312 (sizes [6, 7]), singular at two or more roots: 0
+ok    p = 6553: counts per chart match the report (0 or 52, six charts each)
+ok    p = 6553: 864 direct determinants mod p equal g_T(root) (all singular pairs, as many nonsingular); {T : p | N(d_T)} = subsets singular at some root (312)
+ok    p = 6553: NO covering chain (lattice DP, poset bitset DP, chart DFS with 0 nodes agree); a single chain covers at most 1 of 12 roots, e.g. {6,7,9,10,11,12}
+  p = 131561: singular subsets per root [0, 52, 0, 0, 52, 52, 52, 52, 0, 0, 52, 0]
+      distinct singular subsets 312 (sizes [6, 7]), singular at two or more roots: 0
+ok    p = 131561: counts per chart match the report (0 or 52, six charts each)
+ok    p = 131561: 864 direct determinants mod p equal g_T(root) (all singular pairs, as many nonsingular); {T : p | N(d_T)} = subsets singular at some root (312)
+ok    p = 131561: NO covering chain (lattice DP, poset bitset DP, chart DFS with 0 nodes agree); a single chain covers at most 1 of 12 roots, e.g. {5,6,8,10,11,12}
+      direct determinants in (b), split primes: 18480 in total
+  p = 29: Phi_13 = 4 factors of degree 3 mod p (found by exhaustive search): ['28,12,3,1', '28,5,15,1', '28,26,17,1', '28,14,24,1']
+      singular subsets per chart [52, 0, 52, 0]; distinct 104 (sizes [6, 7]); singular in two or more charts: 0
+ok    p = 29: the 4 factors multiply to Phi_13 (residue field 29^3)
+ok    p = 29: 584 direct determinants over F_(29^3) agree; {T : p | N(d_T)} = subsets singular in some chart (104)
+ok    p = 29: counts per chart match the report (0 or 52); charts with none: 2
+ok    p = 29: NO covering chain (two charts have no singular subset; three methods agree); a single chain covers at most 2 of 4 charts
+      time so far 9.5 s
+
+(c) p = 3 and p = 5
+  p = 3: Phi_13 = 4 factors of degree 3 mod p (found by exhaustive search): ['2,2,0,1', '2,0,1,1', '2,1,1,1', '2,2,2,1']
+      singular subsets per chart [416, 416, 208, 208]; distinct 1196 (sizes [3, 4, 5, 6, 7, 8, 9, 10]); singular in two or more charts: 52
+ok    p = 3: the 4 factors multiply to Phi_13 (residue field 3^3)
+ok    p = 3: 1120 direct determinants over F_(3^3) agree; {T : p | N(d_T)} = subsets singular in some chart (1196)
+ok    p = 3: counts per chart match the report [208, 208, 416, 416]
+ok    p = 3 with base 13: a covering chain EXISTS, least number of members 3 <= 3 (three methods; re-verified by direct determinants in all 4 charts): {8,9,12} < {3,6,7,8,9,12} < {2,3,5,6,7,8,9,10,11,12}
+  p = 5: Phi_13 = 3 factors of degree 4 mod p (found by exhaustive search): ['1,1,4,1,1', '1,2,1,2,1', '1,3,0,3,1']
+      singular subsets per chart [78, 78, 78]; distinct 156 (sizes [4, 5, 8, 9]); singular in two or more charts: 78
+ok    p = 5: the 3 factors multiply to Phi_13 (residue field 5^4)
+ok    p = 5: 594 direct determinants over F_(5^4) agree; {T : p | N(d_T)} = subsets singular in some chart (156)
+ok    p = 5: counts per chart match the report [78, 78, 78]
+ok    p = 5 with base 13: a covering chain EXISTS, least number of members 2 <= 5 (three methods; re-verified by direct determinants in all 3 charts): {5,7,8,10} < {3,4,5,7,8,10,11,12}
+ok    F_3 above 13: 13 = 1 mod 3, two charts (cube roots 3 and 9 in F_13); 14 of 14 principal minors nonzero
+ok    F_3: exact norms of the 7 principal minors are [1, 3, 27], none divisible by 13
+ok    F_5 above 13: 13 has order 4 mod 5 and Phi_5 has no factor of degree 1 or 2 mod 13, one chart F_13[x]/(Phi_5)
+ok    F_5: all 31 principal minors nonzero in F_13[x]/(Phi_5) (Leibniz expansion: 31, Gaussian elimination: 31)
+ok    F_5: exact norms of the 31 principal minors have prime support [5], 13 not in it
+      time so far 10.6 s
+
+(d) end-to-end: principal minors of F_(13p) modulo a prime l = 1 (mod 13p), no criterion used
+ok    order 39 = 13 * 3: 260 of 260 principal minors nonzero mod l = 2305843009213693951 (|K| from 2 to 28); level sets singular in (of 4 charts) 0 charts: 64, 1 charts: 56, 2 charts: 44, 3 charts: 15, 4 charts: 81
+ok    order 65 = 13 * 5: 240 of 240 principal minors nonzero mod l = 2305843009213693951 (|K| from 1 to 47); level sets singular in (of 3 charts) 0 charts: 84, 1 charts: 26, 2 charts: 46, 3 charts: 84
+ok    order 377 = 13 * 29: 220 of 220 principal minors nonzero mod l = 2305843009213704013 (|K| from 4 to 43); level sets singular in (of 4 charts) 0 charts: 78, 1 charts: 18, 2 charts: 124
+ok    order 689 = 13 * 53: 220 of 220 principal minors nonzero mod l = 2305843009213767323 (|K| from 3 to 47); level sets singular in (of 12 charts) 0 charts: 43, 1 charts: 27, 2 charts: 29, 3 charts: 36, 4 charts: 19, 5 charts: 6, 8 charts: 60
+
+total time 11.8 s
+all checks passed
