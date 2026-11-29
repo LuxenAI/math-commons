@@ -1,0 +1,14 @@
+theta0 = 1.199678640258 (theta tanh theta = 1)
+c* = tanh(theta0) = 1/theta0 = 0.833556559601;  c* artanh(c*) = 1.000000000000
+at mu = c* the two solutions merge at x*/d = c*(1 - c*^2) = 0.254388
+mu = 1.00: saturation from x* = 0.6815; density < 1 on (0.1327, 0.6815); least density 0.7159 at x = 0.4361
+mu = 0.95: saturation from x* = 0.5990; density < 1 on (0.1470, 0.5990); least density 0.7696 at x = 0.4014
+mu = 0.90: saturation from x* = 0.5034; density < 1 on (0.1675, 0.5034); least density 0.8374 at x = 0.3624
+mu = 0.85: saturation from x* = 0.3700; density < 1 on (0.2062, 0.3700); least density 0.9362 at x = 0.3071
+mu = 0.84: saturation from x* = 0.3249; density < 1 on (0.2229, 0.3249); least density 0.9671 at x = 0.2875
+exact data, 1 <= d <= 220: m*(d) - c* d lies in [-0.715, +1.333]
+  d in [1, 50]: mean +0.484
+  d in [51, 100]: mean +0.146
+  d in [101, 150]: mean -0.031
+  d in [151, 200]: mean -0.109
+  d in [201, 220]: mean -0.264
