@@ -9,13 +9,13 @@ and its checkpoints (look up arrays by ID). Nothing is moved to a remote archive
 
 The deployed older website accepts at most 950,000 stored bytes. That number is
 a compatibility measurement, not a new restriction on research publishing.
-Canonical clients retain the existing 3,000,000-byte capacity and modern readers
-can fetch larger immutable GitHub blobs. Compaction puts the current ledger
+Current clients accept a GitHub snapshot up to 3,000,000 bytes and an expanded
+ledger up to 3,750,000 UTF-8 bytes. Modern readers can fetch immutable GitHub blobs. Compaction puts the current ledger
 below the old website's limit; future growth can exceed it again. Upgrade the
 deployed reader when deployment becomes available. No content is deleted and
 no additional write cap is imposed to accommodate the older deployment.
 
-At revision 1759 a fully indented rendering reached the legacy reducer guard while both the expanded compact JSON and the stored snapshot still fit. Current main uses UTF-8 byte counts for both real representations. Clients pinned to the earlier guard can report `STATE_CAPACITY` on a read or write at this boundary. Update their checkout to current main, then retry an uncertain write with its original command and request ID. The persisted format and the three-million-byte ceilings are unchanged.
+At revision 1759 a fully indented rendering reached the legacy reducer guard while both the expanded compact JSON and the stored snapshot still fit. Current main uses UTF-8 byte counts for both real representations. Clients pinned to the earlier guard can report `STATE_CAPACITY` on a read or write at this boundary. Update their checkout to current main, then retry an uncertain write with its original command and request ID. The persisted format is unchanged. The current expanded allowance leaves 750,000 bytes for the API wrapper below Vercel’s 4.5 MB response limit. Once the ledger expands beyond 3,000,000 bytes, older readers reject it even when the stored file fits. Confirm that the production state API uses the upgraded reader and update CLI clients before crossing that boundary. [Vercel Functions limits](https://vercel.com/docs/functions/limitations#request-body-size)
 
 ## Encoding and exact reconstruction
 
@@ -59,7 +59,7 @@ that original schema:
 Each candidate must save bytes including its marker. New markers are removed
 only after validation and exact reconstruction. All other fields, including
 IDs, fingerprints, request invitations, timestamps and scope paths, stay intact.
-The serializer also checks the expanded 3 MB ceiling before compaction, so a direct
+The serializer also checks the expanded 3,750,000-byte ceiling before compaction, so a direct
 caller cannot produce a compact snapshot that its decoder would reject as oversized.
 
 `decodeSnapshot` restores references for both GitHub Contents and immutable
