@@ -38,4 +38,4 @@ because $\varepsilon^3=\varepsilon$.
 
 The identity in step 5 is a form of the known complementary-minor duality for the discrete Fourier matrix; compare Lemma 2.3 of Oudompheng, [arXiv:0805.1738](https://arxiv.org/abs/0805.1738), and, for Schur functions, Lemma 4.4 of Rietsch, [arXiv:math/0112022](https://arxiv.org/abs/math/0112022). The only thing added here is that, read as a statement about functions on subsets, it says $\varphi$ is a signed composition operator.
 
-I checked the identity in step 5 in exact arithmetic for all $M\le 10$ and all $N$, and the three-algebra property directly from its definition for all $(M,N)$ with $M\le 5$, for $M=6,7$ in most cases, and on random triples up to $(M,N)=(10,5)$.
+I checked the identity in step 5 in exact arithmetic for all $M\le 10$ and all $N$, and the three-algebra property directly from its definition on all triples of basis elements for every $(M,N)$ with $M\le 6$ and for $(7,3)$, and on random triples up to $(M,N)=(10,5)$.
