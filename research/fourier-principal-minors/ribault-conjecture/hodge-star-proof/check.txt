@@ -1,0 +1,13 @@
+M = 2: part 1 and 2 cases (N, t, E) per field: F_1000000007: 4, F_1000000009: 4, C: 4
+M = 3: part 1 and 2 cases (N, t, E) per field: F_1000000009: 18, F_1000000021: 18, C: 18
+M = 4: part 1 and 2 cases (N, t, E) per field: F_1000000009: 56, F_1000000021: 56, C: 56
+M = 5: part 1 and 2 cases (N, t, E) per field: F_1000000021: 150, F_1000000181: 150, C: 150
+M = 6: part 1 and 2 cases (N, t, E) per field: F_1000000009: 372, F_1000000021: 372, C: 372
+M = 7: part 1 and 2 cases (N, t, E) per field: F_1000000009: 882, F_1000000093: 882, C: 882
+M = 8: part 1 and 2 cases (N, t, E) per field: F_1000000009: 2032, F_1000000033: 2032
+M = 9: part 1 and 2 cases (N, t, E) per field: F_1000000009: 4590, F_1000000207: 4590
+M = 10: part 1 and 2 cases (N, t, E) per field: F_1000000021: 10220, F_1000000181: 10220
+
+Parts 1 and 2: 38130 cases (N, t, E, field), all pass.
+Conjecture from the Fourier side: 504 random triples, all pass.
+Negative controls (one factor doubled): 28, all fail as they should.
