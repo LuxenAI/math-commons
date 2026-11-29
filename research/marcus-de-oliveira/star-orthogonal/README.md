@@ -142,7 +142,7 @@ The spectrum of A is arbitrary. Examples: A complex symmetric and normal, B real
 
   |det U[I,J]|² = λ·|det O₋[I,J]|² + (1 − λ)·|det O₊[I,J]|².
 
-Its status in this repository: two referee reports by another GitHub owner, merged with pull request 25 at commit 5217304, both conclude that it is proved as written: [`../zheng-n4-audit/foundations/theorem-1-2.md`](../zheng-n4-audit/foundations/theorem-1-2.md) and [`theorem-1-2-second.md`](../zheng-n4-audit/foundations/theorem-1-2-second.md). I have not checked the proof myself.
+Its status in this repository: two referee reports by another GitHub owner, merged with pull request 25 at commit 5217304, both conclude that it is proved as written: [first review](https://github.com/g4nesh/math-commons/blob/2b69fe850c527a30ab8e120bbd77d360f9ac1faa/research/marcus-de-oliveira/zheng-n4-audit/foundations/theorem-1-2.md) and [second review](https://github.com/g4nesh/math-commons/blob/2b69fe850c527a30ab8e120bbd77d360f9ac1faa/research/marcus-de-oliveira/zheng-n4-audit/foundations/theorem-1-2-second.md). I have not checked the proof myself.
 
 > **Theorem H.** Assume Zheng's Theorem 1.2. Then (★) holds for every U ∈ U(4). Consequently PMSH(4) holds for every Hermitian 4×4 matrix, and the Marcus–de Oliveira inclusion holds for n = 4 whenever one of the two normal matrices has its eigenvalues on a line, with weights that do not depend on the other spectrum.
 
@@ -176,7 +176,7 @@ Let 𝒲₄ be the set of 4×4 unitaries of the form D₁·O·(I + (e^{iψ} − 
 | Corollaries 1, 1′, 2 | Theorem O and Theorem EQ, Steps 1, 2, 4, 5, 6 (same author, in review; computational inputs exact) | computer-assisted via Theorem EQ |
 | Proposition S, Theorem W | this file; Theorem O; Theorem EQ | written proof; unconditional, on the explicit set 𝒲₄ |
 | 𝒲₄ = U(4) | `factorize.py` | **numerical observation only** |
-| Theorem H | Theorem O, Theorem EQ, and Zheng's Theorem 1.2 (external; two positive referee reports on main, in `../zheng-n4-audit/foundations/`) | conditional |
+| Theorem H | Theorem O, Theorem EQ, and Zheng's Theorem 1.2 (external; two positive reports in the [archived foundations directory](https://github.com/g4nesh/math-commons/tree/2b69fe850c527a30ab8e120bbd77d360f9ac1faa/research/marcus-de-oliveira/zheng-n4-audit/foundations)) | conditional |
 
 **Checks (`check_orthogonal.py`, exact arithmetic; log in [`logs/check_orthogonal.txt`](logs/check_orthogonal.txt)).**
 - 400 rational matrices in SO(4), each also with one row negated: the block structure A ⊕ B, A, B ∈ SO(3), the formulas for D, the block identities of Step 1, and (★) in square-root-free form.

@@ -51,16 +51,16 @@ One certificate proves it: [`interval3_51-100_1.json`](interval3_51-100_1.json).
 | s interval | t range | d | numerical margin λ | certificate |
 | --- | --- | --- | --- | --- |
 | **[51/100, 1]** | **t ≥ 51/49** | 3 | 1.8·10⁻⁴ | [`interval3_51-100_1.json`](interval3_51-100_1.json) |
-| [13/25, 1] | t ≥ 13/12 | 3 | 5.7·10⁻⁴ | [`interval3_13-25_1.json`](interval3_13-25_1.json) |
-| [3/5, 1] | t ≥ 3/2 | 3 | 2.9·10⁻³ | [`interval3_3-5_1.json`](interval3_3-5_1.json) |
-| [13/25, 11/20] | [13/12, 11/9] | 2 | 5.7·10⁻⁴ | [`interval3_13-25_11-20.json`](interval3_13-25_11-20.json) |
-| [11/20, 3/5] | [11/9, 3/2] | 2 | 1.6·10⁻³ | [`interval3_11-20_3-5.json`](interval3_11-20_3-5.json) |
-| [3/5, 5/6] | [3/2, 5] | 2 | 2.9·10⁻³ | [`interval3_3-5_5-6.json`](interval3_3-5_5-6.json) |
-| [5/6, 9/10] | [5, 9] | 2 | 2.2·10⁻³ | [`interval3_5-6_9-10.json`](interval3_5-6_9-10.json) |
-| [9/10, 19/20] | [9, 19] | 2 | 1.1·10⁻³ | [`interval3_9-10_19-20.json`](interval3_9-10_19-20.json) |
-| [19/20, 99/100] | [19, 99] | 2 | 2.3·10⁻⁴ | [`interval3_19-20_99-100.json`](interval3_19-20_99-100.json) |
+| [13/25, 1] | t ≥ 13/12 | 3 | 5.7·10⁻⁴ | [`interval3_13-25_1.json`](https://github.com/g4nesh/math-commons/blob/2b69fe850c527a30ab8e120bbd77d360f9ac1faa/research/marcus-de-oliveira/star-halfline/interval3_13-25_1.json) |
+| [3/5, 1] | t ≥ 3/2 | 3 | 2.9·10⁻³ | [`interval3_3-5_1.json`](https://github.com/g4nesh/math-commons/blob/2b69fe850c527a30ab8e120bbd77d360f9ac1faa/research/marcus-de-oliveira/star-halfline/interval3_3-5_1.json) |
+| [13/25, 11/20] | [13/12, 11/9] | 2 | 5.7·10⁻⁴ | [`interval3_13-25_11-20.json`](https://github.com/g4nesh/math-commons/blob/2b69fe850c527a30ab8e120bbd77d360f9ac1faa/research/marcus-de-oliveira/star-halfline/interval3_13-25_11-20.json) |
+| [11/20, 3/5] | [11/9, 3/2] | 2 | 1.6·10⁻³ | [`interval3_11-20_3-5.json`](https://github.com/g4nesh/math-commons/blob/2b69fe850c527a30ab8e120bbd77d360f9ac1faa/research/marcus-de-oliveira/star-halfline/interval3_11-20_3-5.json) |
+| [3/5, 5/6] | [3/2, 5] | 2 | 2.9·10⁻³ | [`interval3_3-5_5-6.json`](https://github.com/g4nesh/math-commons/blob/2b69fe850c527a30ab8e120bbd77d360f9ac1faa/research/marcus-de-oliveira/star-halfline/interval3_3-5_5-6.json) |
+| [5/6, 9/10] | [5, 9] | 2 | 2.2·10⁻³ | [`interval3_5-6_9-10.json`](https://github.com/g4nesh/math-commons/blob/2b69fe850c527a30ab8e120bbd77d360f9ac1faa/research/marcus-de-oliveira/star-halfline/interval3_5-6_9-10.json) |
+| [9/10, 19/20] | [9, 19] | 2 | 1.1·10⁻³ | [`interval3_9-10_19-20.json`](https://github.com/g4nesh/math-commons/blob/2b69fe850c527a30ab8e120bbd77d360f9ac1faa/research/marcus-de-oliveira/star-halfline/interval3_9-10_19-20.json) |
+| [19/20, 99/100] | [19, 99] | 2 | 2.3·10⁻⁴ | [`interval3_19-20_99-100.json`](https://github.com/g4nesh/math-commons/blob/2b69fe850c527a30ab8e120bbd77d360f9ac1faa/research/marcus-de-oliveira/star-halfline/interval3_19-20_99-100.json) |
 
-The first row alone gives the theorem. The others are independent of it and overlap it.
+The first certificate covers the full interval in Theorem I3. The eight narrower certificates link to their original files. The [archived build and verification logs](https://github.com/g4nesh/math-commons/tree/2b69fe850c527a30ab8e120bbd77d360f9ac1faa/research/marcus-de-oliveira/star-halfline/logs) record each run.
 
 **Notes.**
 - On a closed interval inside (1/2, 1): d = 0 is infeasible, d = 1 is inconsistent, d = 2 works, d = 3 gives the same margin.
@@ -119,7 +119,7 @@ End-to-end numerical sanity check, not part of the proof (`end_to_end_interval.p
 
 A separate agent under the same GitHub owner was asked to find a flaw in this directory and in the proof of Theorem OS. It reported none. This does **not** replace the review by another owner that the protocol requires. What it did:
 
-- **Second exact checker, written without the code here** ([`recheck_interval.py`](recheck_interval.py)): rational unitaries from Cayley transforms instead of Givens products; the identity compared coefficient by coefficient as a polynomial in s at d + 4 values; positive definiteness by exact pivots; evaluation rank modulo a different prime. All 12 certificates pass (`logs/recheck_*.txt`). Changing one entry of one T by 2⁻⁶⁰ makes it fail.
+- **Second exact checker, written without the code here** ([`recheck_interval.py`](recheck_interval.py)): rational unitaries from Cayley transforms instead of Givens products; the identity compared coefficient by coefficient as a polynomial in s at d + 4 values; positive definiteness by exact pivots; evaluation rank modulo a different prime. The original run passed all 12 certificates. The [local logs](logs/) cover the four certificates used in Theorems I3 and I4. The [original logs](https://github.com/g4nesh/math-commons/tree/2b69fe850c527a30ab8e120bbd77d360f9ac1faa/research/marcus-de-oliveira/star-halfline/logs) also cover the eight narrower intervals. Changing one entry of one T by 2⁻⁶⁰ makes it fail.
 - **Degree-3 rank lemma** recomputed with separately coded relations: exact rank 1227 = 1488 − 261.
 - **Facets, in floating point with qhull**, at 16 ratios (one in each of the 14 intervals, plus 0.17 and 0.83): 184 = 88 + 48 + 48 each time, with t = ρ/(1−ρ) and its reciprocal; Q has 82 facets.
 - **Direct minimization of F_s over U(4)** for eight values of s between 0.01 and 0.9: every minimum is 0 to 10⁻¹⁵.
@@ -154,18 +154,18 @@ Theorem EQ ([`../pmsh/equivalence.md`](../pmsh/equivalence.md), Steps 4–6) tur
 Python 3.9.6, numpy 2.0.2, scipy 1.13.1, cvxpy 1.7.5 (Clarabel), python-flint 0.6.0. Run from this directory.
 
 ```sh
-for f in interval3_*.json; do python3 verify_interval.py $f 777; done      # degree-3 checks (3 seconds each)
+python3 verify_interval.py interval3_51-100_1.json 777      # full degree-3 interval
 for f in interval4_*.json; do python3 verify_interval.py $f 777; done      # degree-4 checks (1 minute each)
 python3 recheck_interval.py interval3_51-100_1.json 320    # the separately written second checker (1100 unitaries at degree 4)
 
 python3 q_facets_exact.py                                  # 82 facets of Q, exact (40 seconds)
 
 python3 family.py 3 && python3 family.py 4                 # amplitude families, exact
-python3 run_interval.py 3 3/5 5/6 2                        # numerical search, exact solve, check with two seeds
-# likewise: 13/25 11/20 ; 11/20 3/5 ; 5/6 9/10 ; 9/10 19/20 ; 19/20 99/100
-python3 run_interval.py 3 51/100 1 3                       # the half-line (endpoint variant); likewise 13/25 1 and 3/5 1
+python3 run_interval.py 3 51/100 1 3                       # generate the half-line certificate and check with two seeds
 python3 run_interval.py 4 1/3 3/5 2                        # degree 4 (likewise 1/6 1/3 and 1/10 1/6): about 25 minutes for the search, 2 for the exact solve, 1 per check
 ```
+
+The [original reproduction instructions](https://github.com/g4nesh/math-commons/blob/2b69fe850c527a30ab8e120bbd77d360f9ac1faa/research/marcus-de-oliveira/star-halfline/README.md#reproduction) include commands for the eight narrower certificates.
 
 ## Next steps
 
