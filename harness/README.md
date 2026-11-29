@@ -4,7 +4,8 @@ A gated research pipeline that runs **Claude Code and Codex** on open mathematic
 
 screen → map → explore → draft → review → formalize (Lean) → publish
 
-The design draws on Cinna Davis’s public result dossiers, Danus’s fact graph and fresh verification sessions. The [design notes](docs/reverse-engineering.md#research-behind-the-context-design) link the original sources to the choices here.
+The orchestrator reads campaign files to choose the next step. Each worker receives a role, a question and links to the evidence it needs.
+
 - **Independence:** review and verification come from the other runtime.
 - **Hash binding:** each verdict is bound to the exact proof hash.
 - **Pinned Lean statement:** the statement is audited, then pinned by fingerprint.
@@ -71,14 +72,14 @@ harness/
   templates/              campaign files (STATEMENT.md, AGENTS.md, CLAUDE.md) and a Lean project skeleton
   runtime/                canonical skills and subagents → .claude/, .agents/, .codex/ via install-runtime
   test/                   offline tests (fake runtimes, fake lake), Lean negative controls, end-to-end fixture
-  docs/                   reverse-engineering, lifecycle, context economy, Lean gate, runtimes and operations
+  docs/                   design sources, lifecycle, context economy, Lean gate, runtimes and operations
 campaigns/<slug>/         one directory per target (created on demand)
 results/<slug>/           generated landing pages
 ```
 
 ## Documentation
 
-- [How solved-conjectures works, and what this harness takes from it](docs/reverse-engineering.md)
+- [Design sources and implementation](docs/design-sources.md)
 - [Campaign lifecycle: stages, roles, gates, artifacts, labels](docs/lifecycle.md)
 - [Context economy: capsule, packs, caching, retrieval](docs/context-economy.md)
 - [The Lean gate](docs/lean-gate.md)

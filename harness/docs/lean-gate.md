@@ -12,7 +12,7 @@ The statement and every project definition it uses are fingerprinted and pinned 
 
 ## Why statement-first
 
-An unsound kernel is rarely the problem with AI-written Lean. The usual failure is a **correct proof of the wrong statement**: a dropped hypothesis, `ℕ` where the source means positive integers, a finite range, or a helper definition that makes the claim vacuous. solved-conjectures handled this with prose source audits. Here the statement is a separate, pinned artifact:
+Lean can accept a proof of a statement that differs from the source. A change from positive integers to `ℕ`, a dropped hypothesis or a finite range can change the result. The harness records the statement separately so a reviewer can check it before proof work begins.
 
 1. **formalize-statement** writes `def Claim : Prop` and the definitions it needs in `formal/<Root>/Statement.lean`, and nothing else.
 2. The gate runs once to compute the statement **fingerprint**. This is the SHA-256 of the canonical JSON of three things: the toolchain, `Claim`'s type, and the kernel type and value of every project-local constant that `Claim` reaches transitively (definitions, opaque definitions, inductives and their constructors). Ownership comes from the declaration's source module, not its namespace, including helpers in imported local modules. The namespace limits only the separate hygiene inventory.

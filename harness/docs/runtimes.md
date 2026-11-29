@@ -107,7 +107,7 @@ Skills load on demand by description. Subagents run when invoked, for example "u
 
 ## Scheduled continuation
 
-solved-conjectures ran an hourly continuation pointed at NEXT.md. The equivalent here is a scheduled `discover run SLUG --max-steps N`. Each worker starts from its assigned role context. The orchestrator reads the saved campaign state on resumption:
+A scheduled invocation of `discover run SLUG --max-steps N` resumes the saved campaign. The orchestrator reads its current stage and gives each worker the evidence for its next step.
 
 ```sh
 # cron, launchd, a Claude Code /loop or a Codex automation
