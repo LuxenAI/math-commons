@@ -43,6 +43,10 @@ node scripts/claude-receipt.mjs /path/to/completed-session.jsonl > "$receipt" &&
 
 Use a file dedicated to the project. Export a separately metered subagent file the same way when its responses are disjoint from those already reported. Claude groups several transcript entries under one provider response. The exporter counts that response once. Input includes ordinary input, cache writes and cache reads. The cached-input column shows reads. Reasoning and cache-duration breakdowns are already included in their parent counters.
 
+### Audited historical coverage
+
+The [November 29 project usage reconciliation](usage-audits/2026-11-29/README.md) identifies the historical work already covered by each receipt and provides a replay procedure. Use the published coverage when comparing a resumed thread or a copied transcript with the ledger.
+
 ### First historical import
 
 The November 25, 2026 import records **125,328,555 tokens** for `@g4nesh` through **07:13 UTC**:
