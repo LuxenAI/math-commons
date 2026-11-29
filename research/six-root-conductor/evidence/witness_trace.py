@@ -34,3 +34,5 @@ if __name__ == '__main__':
     verify(1820, [13*e for e in [5, 7, 45, 63, 125]] + [140])
     # i*(zeta_6 + zeta_7 + zeta_7^2 + zeta_7^4) plus zeta_13^(+-1).
     verify(1092, [273+182, 273+156, 273+312, 273+624, 84, 1092-84])
+    # i*(zeta_6 + zeta_5 + zeta_5^-1) plus the quadratic period of 7.
+    verify(420, [105+70, 105+84, 105-84, 60, 120, 240])
