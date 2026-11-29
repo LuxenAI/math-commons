@@ -1,0 +1,6 @@
+6-term halves of (R11:R3) up to rotation: 756
+[B-ii n=8  D6+2] cores 756, configurations 4034091600, largest modular |PG| among full counts 240, hits above 36: 494868
+[B-ii n=8  D6+2] classification: {('modular |PG|', 96, 'M', 2310, 'not short'): 89760, ('modular |PG|', 48, 'M', 2310, 'not short'): 364320, 'false positive or zero': 4, ('modular |PG|', 240, 'M', 2310, 'not short'): 24288, ('modular |PG|', 60, 'M', 462, 'not short'): 6072, ('modular |PG|', 40, 'M', 330, 'not short'): 4088, ('modular |PG|', 48, 'M', 770, 'not short'): 5280, ('modular |PG|', 120, 'M', 770, 'not short'): 1056}
+[B-ii n=8  D6+2] COUNTEREXAMPLE CANDIDATES: 0
+[B-ii n=8  D6+2] time 915.9s
+python3 -B attackB.py ii  2179.54s user 23.86s system 240% cpu 15:15.99 total

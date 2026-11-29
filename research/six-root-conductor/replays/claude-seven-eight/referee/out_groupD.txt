@@ -1,0 +1,8 @@
+[7_D3_4free_420] N=420 phi=96 primeorder=17 core=3 nfree=4 bound=24 syms=48 reps=28 L1=2147482681 L2=1073754361
+[7_D3_4free_420] configurations 348217520, full counts 1127065, largest modular |PG| 96, top of histogram {96: 760, 48: 6027, 24: 11240, 16: 1266, 12: 36512, 8: 10543}
+[7_D3_4free_420] COUNTEREXAMPLE CANDIDATES (|PG| > 24, not shown to be non-shortest): 0
+[7_D3_4free_420] time 9.9s
+[7_y_2free_27720] N=27720 phi=5760 primeorder=75 core=5 nfree=2 bound=24 syms=2880 reps=114 L1=2147412961 L2=1073734201
+[7_y_2free_27720] configurations 3160080, full counts 861887, largest modular |PG| 2880, top of histogram {2880: 5, 1440: 5, 960: 5, 720: 9, 480: 10, 288: 5}
+[7_y_2free_27720] COUNTEREXAMPLE CANDIDATES (|PG| > 24, not shown to be non-shortest): 0
+[7_y_2free_27720] time 18.3s

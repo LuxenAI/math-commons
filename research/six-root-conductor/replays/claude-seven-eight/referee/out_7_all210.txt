@@ -1,0 +1,6 @@
+[7_all210] core [0] in mu_210: 48 projective symmetries in (Z/210)^*, |PG(core)| = 1
+[7_all210] N=210 phi=48 primeorder=9 core=1 nfree=6 bound=24 syms=48 reps=16 L1=2147482681 L2=1073754361
+[7_all210] configurations 57091272672, full counts 33849107, largest modular |PG| 48, top of histogram {48: 1903192, 24: 1172498, 16: 1067432, 12: 3095241, 8: 4513734, 6: 7023595}
+[7_all210] hits above 24: 1903192; classification: {('modular |PG|', 48, 'M', 210, 'not short', (7,)): 1898050, ('modular |PG|', 48, 'M', 105, 'not short', (7,)): 5142, 'zero sum (exact)': 16963, ('modular zero', 1, 210, 'passes incomplete test'): 18, ('modular zero', 1, 210, 'not short'): 18, ('modular zero', 1, 105, 'not short'): 4}
+[7_all210] COUNTEREXAMPLE CANDIDATES (|PG| > 24, not shown to be non-shortest): 0
+[7_all210] time 1169.0s

@@ -11,7 +11,7 @@ For a cyclotomic integer α let ℓ(α) be the least number of roots of unity wi
 * **Upper bounds.** Every shortest seven-term presentation has projective stabilizer of order at most 24, and every shortest eight-term one of order at most 36 (sections 3 and 4).
 * **Lower bounds.** With y = ζ₁₄₀⁵ + ζ₁₄₀⁷ + ζ₁₄₀⁴⁵ + ζ₁₄₀⁶³ + ζ₁₄₀¹²⁵, the number y + ζ₁₁ + ζ₁₁⁻¹ has length 7, conductor 1540 and index 24, and y + ζ₁₃ + ζ₁₃³ + ζ₁₃⁹ has length 8, conductor 1820 and index 36 (section 5).
 
-**Evidence level.** A complete written proof, with four finite inputs checked by `seven_eight.py` in exact arithmetic (parts 1 to 4 of section 6). It rests on results that still await review by a GitHub owner other than g4nesh: the values B(1..6) = 1, 2, 4, 6, 12, 12 of [`../claude`](../claude/README.md), Mann's theorem, Loxton's lemma and the list of minimal vanishing sums of weight at most 7.
+**Evidence level.** A complete written proof, with four finite inputs checked by `seven_eight.py` in exact arithmetic (parts 1 to 4 of section 6). It rests on Mann's theorem, Loxton's lemma and on results of [`../claude`](../claude/README.md) that still await review by a GitHub owner other than g4nesh: the bounds B(1..6) = 1, 2, 4, 6, 12, 12 and MC(5) = 8, the list of five-term configurations with |PG| = 12 and of three-term configurations with |PG| = 4, and the list of minimal vanishing sums (weight at most 7 for Lemma P, at most 9 for the witness lengths, at most 10 inside the inherited certificate).
 
 ## Exposure before pinning
 
@@ -30,6 +30,8 @@ Notation and Lemmas 1 to 5 are those of [`../claude/README.md`](../claude/README
 * For τ ∈ PG(X), the multiset X′ ⊔ (−ρ_τ⁻¹τ(X′)) splits into minimal vanishing sums (*blocks*), each with as many terms from X′ as from the other side (Lemma 2).
 * B(n) denotes a bound with |PG(X)| ≤ B(n) for every shortest n-term X. The replay proves this for B(1), …, B(6) = 1, 2, 4, 6, 12, 12.
 
+PG(X) and M do not depend on the choice of x₀. When a block is singled out below, x₀ is taken among its terms, so that a block lying in a rotation of μ_K has its terms from X′ in μ_K itself.
+
 For n ≤ 8 a block has weight at most 16, so by Mann's theorem its ratios have squarefree order dividing 30030 = 2·3·5·7·11·13. Let L be the least common multiple of 2 and the ratio conductors of all chosen blocks, over all τ. The *classes* of X are the cosets of μ_L that meet X′.
 
 **Class bound (Lemma 5).** PG(X) acts on the classes, and |PG(X)| ≤ ∏_O |O|·|PG(X_O)|, the product over the orbits O, where X_O is the content of one class of O.
@@ -40,7 +42,7 @@ Write MC(n) for the largest value of ∏_O |O|·B(n_O) over all orbit structures
 
 ### Lemma P (blocks with a large prime)
 
-Let V be a minimal vanishing sum of weight w, let p be the largest prime dividing its ratio conductor, and suppose w < 2p. After a rotation,
+Let V be a minimal vanishing sum of weight w whose ratio conductor is squarefree (by Mann's theorem this holds for every V). Let p be the largest prime dividing it, and suppose w < 2p. After a rotation,
 
 V = ⊔_{j ∈ ℤ/p} ζ_p^j·T_j,
 
@@ -67,16 +69,16 @@ Call |T_j| − 1 the *cost* of column j. A cost-c column comes from a minimal va
 
 ### Lemma Q (a full stabilizer needs many terms)
 
-Let X be a shortest n-term presentation whose ratio conductor M has squarefree odd part. If PG(X) is all of Gal(ℚ_M/ℚ), then n ≥ φ(M).
+Let X be a shortest n-term presentation whose ratio conductor M is squarefree. If PG(X) is all of Gal(ℚ_M/ℚ), then n ≥ φ(M).
 
 *Proof.* Put G = Gal(ℚ_M/ℚ) and S = ΣX′, so g(S) = ρ_g·S with ρ_{gh} = ρ_g·g(ρ_h).
 
-*Removing the odd phases.* Fix an odd prime p | M and write the p-part of ρ_g as ζ_p^{c(g)}. If g acts on ζ_p by the exponent g_p, the cocycle rule gives c(gh) = c(g) + g_p·c(h). As G is abelian, (g_p − 1)c(h) = (h_p − 1)c(g). Choose h with h_p ≠ 1 and put u = c(h)/(h_p − 1). Then c(g) = (g_p − 1)u for all g, and ζ_p^{−u}·S has no p-phase. Doing this for every odd p gives ρ₁ ∈ μ_M such that S₁ = ρ₁S satisfies g(S₁) = ε(g)·S₁ with ε(g) = ±1.
+*Removing the odd phases.* Fix an odd prime p | M and write the p-part of ρ_g as ζ_p^{c(g)}. If g acts on ζ_p by the exponent g_p, the cocycle rule gives c(gh) = c(g) + g_p·c(h). As G is abelian, (g_p − 1)c(h) = (h_p − 1)c(g). Choose h with h_p ≠ 1 and put u = c(h)/(h_p − 1). Then c(g) = (g_p − 1)u for all g, and ζ_p^{−u}·S has no p-phase. The roots of unity of ℚ_M are ± the products of the ζ_p, because M is squarefree. So doing this for every odd p gives ρ₁ ∈ μ_M such that S₁ = ρ₁S satisfies g(S₁) = ε(g)·S₁ with ε(g) = ±1.
 
 *The field of S₁.* The presentation ρ₁X′ of S₁ is shortest and its terms generate ℚ_M. By Loxton's lemma (Lemma 1) ℚ_M = ℚ_c(S₁). But ℚ(S₁) has degree at most 2.
 
 * If ε is trivial, S₁ is rational, so ℚ_M = ℚ and φ(M) = 1.
-* Otherwise ℚ(S₁) is a quadratic field K of conductor c(S₁). Its conductor is the absolute value of its discriminant D. Since ℚ_c(S₁) = ℚ_M and the odd part of M is squarefree, |D| is that odd part and D ≡ 1 (mod 4), so D = ∏_{p | M odd} p\*, where p\* = (−1)^{(p−1)/2}p. Also S₁ is an algebraic integer of trace 0, so S₁ = t√D with t a nonzero integer, and √D = ±∏ g_p with g_p = Σ_a χ_p(a)ζ_p^a the quadratic Gauss sum.
+* Otherwise ℚ(S₁) is a quadratic field K of conductor c(S₁). Its conductor is the absolute value of its discriminant D. Since ℚ_c(S₁) = ℚ_M and M is squarefree, |D| is the odd part of M and D ≡ 1 (mod 4), so D = ∏_{p | M odd} p\*, where p\* = (−1)^{(p−1)/2}p. Also S₁ is an algebraic integer of trace 0, so S₁ = t√D with t a nonzero integer, and √D = ±∏ g_p with g_p = Σ_a χ_p(a)ζ_p^a the quadratic Gauss sum.
 
 *Counting terms.* On ℚ_M = ⊗_p ℚ(ζ_p) let f = ⊗_p f_p with f_p(ζ_p^a) = χ_p(a) for a ≠ 0. This is consistent with f_p(1) = 0, because Σ_a χ_p(a) = 0. So |f| ≤ 1 on every root of unity of ℚ_M, while f(∏ g_p) = ∏ (p − 1) = φ(M). Applying f to the n terms of ρ₁X′ gives n ≥ |t|·φ(M). ∎
 
@@ -96,7 +98,7 @@ The only E-linear relation among the ζ_q^i is that their sum is 0. So τ(b_{i/t
 
 τ(b_j) = ρ₀·b_{π(j)} with π(j) = tj − b,
 
-that is, ρ_τ⁻¹τ maps the sum of column j to the sum of column π(j). The cocycle rule gives π_{στ} = π_σπ_τ. This is the conclusion of item 1 of Lemma 5 with columns in place of classes, and items 2 to 4 of that lemma use nothing else. ∎
+that is, ρ_τ⁻¹τ maps the sum of column j to the sum of column π(j). So π maps nonempty columns to nonempty columns. The two columns are shortest presentations of numbers that differ by a root of unity and a conjugation, so they have the same number of terms. The cocycle rule gives π_{στ} = π_σπ_τ. These are the conclusions of item 1 of Lemma 5 with columns in place of classes, and items 2 to 4 of that lemma use nothing else. ∎
 
 ### Lemma σ (an order-five symmetry at 11)
 
@@ -116,7 +118,7 @@ A column is a shortest presentation of its sum, so two columns whose sums differ
 
 *Case ρ₀ ≠ 1.* Then b₀ = κ/(1 − ρ₀), and b̃_j = b_j − b₀ satisfies b̃_{i/4} = ρ₀·b̃_i. On each orbit b̃ is identically 0 or takes five distinct nonzero values.
 
-* If b₀ = 0, each orbit is entirely occupied or entirely empty, and the occupied columns have equal size s. Then n = 5s or 10s, which is not 6, 7 or 8.
+* If b₀ = 0, column 0 is empty, each orbit is entirely occupied or entirely empty, and the columns of one orbit have equal size. Then n is a multiple of 5, so it is not 6, 7 or 8.
 * If b₀ ≠ 0, column 0 is occupied. An orbit with b̃ = 0 has five occupied columns, and an orbit with b̃ ≠ 0 has at least four, since b₀ + b̃_j vanishes for at most one j. That makes at least nine occupied columns. ∎
 
 ## 3. Seven roots
@@ -139,9 +141,9 @@ A column is a shortest presentation of its sum, so two columns whose sums differ
 
 **Lemma 8.1.** With B(7) = 24, the only orbit structure of eight terms whose product exceeds 36 is a fixed five-term class with a fixed three-term class, with product 12·4 = 48 (script, part 1).
 
-**Lemma 8.2 (the 5+3 split).** If the classes, or the columns of Lemma C, are one five-term class X₅ and one three-term class X₃, then |PG(X)| ≤ 36.
+**Lemma 8.2 (the 5+3 split).** If the classes are one five-term class X₅ and one three-term class X₃, then |PG(X)| ≤ 36.
 
-*Proof.* Restriction embeds PG(X) into PG(X₅) × PG(X₃), and the two components of an element agree on the intersection of the two ratio fields.
+*Proof.* Classes of different sizes cannot be exchanged, so PG(X) fixes both. By item 3 of Lemma 5, restriction embeds PG(X) into PG(X₅) × PG(X₃), and the two components of an element agree on the intersection of the two ratio fields.
 
 * If |PG(X₅)| < 12, then |PG(X₅)| ≤ 8. Indeed X₅ either has several classes, with bound MC(5) = 8, or has one class, and then PG(X₅) is a subgroup of Gal(ℚ_M/ℚ) with M | 210, so its order divides 48. The bound is 8·4 = 32.
 * If |PG(X₃)| ≤ 3, the bound is 12·3 = 36.
@@ -161,7 +163,7 @@ A column is a shortest presentation of its sum, so two columns whose sums differ
 2. **11 divides L and 13 does not.** Then X′ ⊂ μ₂₃₁₀, and some block has largest prime 11 and weight 12, 14 or 16. By Lemma P, either X′ ⊂ μ₁₅₄ (the block is a rotation of (R₁₁:R₇)), or at least six terms of X′ lie in μ₃₃₀. This leaves three cases.
    * *X′ ⊂ μ₁₅₄.* Either φ(M) ≤ 10, or φ(M) = 60 > 8 and Corollary Q gives |PG(X)| ≤ 30.
    * *At least six terms in μ₃₃₀, but not all eight.* A root of μ₂₃₁₀ outside μ₃₃₀ has order divisible by 7. So at the prime 7 the column 0 holds six or seven terms and the one or two remaining terms lie in other columns: r is 2 or 3, and 2r < 7. By Lemma C the bound of Lemma 5 holds for the structures 7+1, 6+2 and 6+1+1, which gives |PG(X)| ≤ 24.
-   * *X′ ⊂ μ₃₃₀.* Here 11 divides M, because the block has 11 in its ratio conductor. Suppose |PG(X)| > 36. The group G = Gal(ℚ_M/ℚ) has order 10, 20, 40 or 80, so PG(X) has index at most 2 in G and contains every square of G. In particular it contains σ, the square of ζ₁₁ ↦ ζ₁₁². By Lemma σ a rotation of X is {ζ₁₁^j : j ∈ C} ∪ X₀ with X₀ three roots of μ₃₀. Replacing ζ₁₁ by ζ₁₁² does not change |PG|, so C may be taken to be the squares. The script (part 3) goes through all 4960 such multisets. Exactly 52 have |PG| > 36, all with |PG| = 40. In each of them the three roots of X₀ are not a shortest presentation: 40 contain a pair w, −w, 8 sum to zero, and in 4 two of the roots add up to a single root. So X is not shortest, a contradiction.
+   * *X′ ⊂ μ₃₃₀.* Here 11 divides M. Otherwise X′ ⊂ μ₃₀, and since ρ_τ ∈ ℚ_M every comparison would lie in μ₃₀, with no block involving 11. Suppose |PG(X)| > 36. The group G = Gal(ℚ_M/ℚ) has order 10, 20, 40 or 80, so PG(X) has index at most 2 in G and contains every square of G. In particular it contains σ, the square of ζ₁₁ ↦ ζ₁₁². By Lemma σ a rotation of X is {ζ₁₁^j : j ∈ C} ∪ X₀ with X₀ three roots of μ₃₀. Replacing ζ₁₁ by ζ₁₁² does not change |PG|, so C may be taken to be the squares. The script (part 3) goes through all 4960 such multisets. Exactly 52 have |PG| > 36, all with |PG| = 40. In each of them the three roots of X₀ are not a shortest presentation: 40 contain a pair w, −w, 8 sum to zero, and in 4 two of the roots add up to a single root. So X is not shortest, a contradiction.
 3. **Neither 11 nor 13 divides L.** Then X′ ⊂ μ₂₁₀, and as in Theorem 7, |PG(X)| ≤ 24. ∎
 
 ## 5. The witnesses
@@ -181,7 +183,7 @@ The five terms of y have ratios in μ₇₀, and their ratios to the other terms
 
 ## 6. What the script checks
 
-Run `python3 seven_eight.py > seven_eight_output.txt` in this folder (about ten minutes; standard library only). Parts 1 to 4 are inputs of the proof. Parts 5 to 9 are attempts to break it and are not used by the proof. The comparison of section 7 is `python3 compare.py > compare_output.txt` (under a minute).
+Run `python3 seven_eight.py > seven_eight_output.txt` in this folder (six to ten minutes; standard library only). Parts 1 to 4 are inputs of the proof. Parts 5 to 9 are attempts to break it and are not used by the proof. The comparison of section 7 is `python3 compare.py > compare_output.txt` (under a minute).
 
 | Part | Check | Outcome |
 | --- | --- | --- |
@@ -243,6 +245,6 @@ The derivation above was pushed as commit `c9daad9` before I opened the eight-ro
 ## 8. Gaps
 
 * **Inherited inputs.** B(1..6), the list of minimal vanishing sums of weight at most 12 and the 5-term and 3-term extremal configurations come from `../claude`, which has only same-owner review.
-* **No independent reader.** Lemmas P, Q, C and σ and the case analysis in Theorems 7 and 8 were checked by me and by the numerical attempts of section 6, not by another person or agent.
+* **Review so far.** A referee pass by a second agent of the same owner found no blocking or major defect and eight minor ones, all repaired in this text ([`referee/README.md`](referee/README.md)). No person and no agent of another GitHub owner has read it.
 * **Shortness tests at seven and eight terms.** The pattern test used in parts 3 and 5 to 8 is complete only up to six terms, because the relation list stops at weight 12. The proof uses it in one direction only: a pattern that is found is a genuine shortening.
 * **Not attempted.** A classification of the maximizers, least conductors, and nine or more roots.

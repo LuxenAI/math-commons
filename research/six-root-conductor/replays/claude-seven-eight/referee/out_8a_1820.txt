@@ -1,0 +1,6 @@
+[8a_1820] core [65, 91, 585, 819, 1625] in mu_1820: 288 projective symmetries in (Z/1820)^*, |PG(core)| = 12
+[8a_1820] N=1820 phi=576 primeorder=23 core=5 nfree=3 bound=36 syms=288 reps=28 L1=2147492621 L2=1073758141
+[8a_1820] configurations 46399080, full counts 328662, largest modular |PG| 144, top of histogram {144: 1298, 72: 1318, 48: 900, 36: 1865, 24: 3890, 18: 1}
+[8a_1820] hits above 36: 3516; classification: {('modular |PG|', 144, 'M', 1820, 'not short', (3, 5)): 430, ('modular |PG|', 144, 'M', 1820, 'not short', (1, 7)): 438, ('modular |PG|', 48, 'M', 1820, 'not short', (2, 6)): 900, ('modular |PG|', 72, 'M', 1820, 'not short', (2, 6)): 880, ('modular |PG|', 144, 'M', 1820, 'not short', (2, 6)): 430, ('modular |PG|', 72, 'M', 910, 'not short', (8,)): 438}
+[8a_1820] COUNTEREXAMPLE CANDIDATES (|PG| > 36, not shown to be non-shortest): 0
+[8a_1820] time 5.8s

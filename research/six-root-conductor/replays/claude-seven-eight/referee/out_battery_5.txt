@@ -1,0 +1,28 @@
+[5_all420_b8] core [0] in mu_420: 96 projective symmetries in (Z/420)^*, |PG(core)| = 1
+[5_all420_b8] N=420 phi=96 primeorder=17 core=1 nfree=4 bound=8 syms=96 reps=24 L1=2147482681 L2=1073754361
+[5_all420_b8] configurations 298472160, full counts 3178547, largest modular |PG| 96, top of histogram {96: 67752, 48: 45464, 32: 5944, 24: 47322, 16: 43396, 12: 105226}
+[5_all420_b8] hits above 8: 315104; classification: {('modular |PG|', 96, 'M', 420, 'not short', (2, 3)): 44882, ('modular |PG|', 48, 'M', 210, 'not short', (5,)): 24420, ('modular |PG|', 48, 'M', 140, 'not short', (2, 3)): 5778, ('modular |PG|', 24, 'M', 84, 'not short', (2, 3)): 2788, ('modular |PG|', 24, 'M', 70, 'not short', (5,)): 3192, ('modular |PG|', 16, 'M', 60, 'not short', (2, 3)): 1646, ('modular |PG|', 12, 'M', 42, 'not short', (5,)): 1678, ('modular |PG|', 12, 'M', 28, 'not short', (2, 3)): 322, ('modular |PG|', 12, 'M', 420, 'not short', (1, 4)): 29160, ('modular |PG|', 12, 'M', 210, 'not short', (5,)): 17486, ('modular |PG|', 12, 'M', 84, 'not short', (1, 4)): 912, ('modular |PG|', 12, 'M', 21, 'not short', (5,)): 60, ('modular |PG|', 16, 'M', 420, 'not short', (2, 3)): 25792, ('modular |PG|', 48, 'M', 420, 'not short', (2, 3)): 8996, ('modular |PG|', 24, 'M', 210, 'not short', (5,)): 6830, ('modular |PG|', 12, 'M', 84, 'not short', (2, 3)): 940, ('modular |PG|', 96, 'M', 420, 'not short', (1, 4)): 22870, ('modular |PG|', 48, 'M', 140, 'not short', (1, 4)): 2958, ('modular |PG|', 24, 'M', 84, 'not short', (1, 4)): 1438, ('modular |PG|', 16, 'M', 60, 'not short', (1, 4)): 862, ('modular |PG|', 12, 'M', 28, 'not short', (1, 4)): 162, ('modular |PG|', 12, 'M', 420, 'not short', (2, 3)): 50212, ('modular |PG|', 24, 'M', 420, 'not short', (2, 3)): 23320, ('modular |PG|', 32, 'M', 420, 'not short', (2, 3)): 5944, ('modular |PG|', 24, 'M', 420, 'not short', (1, 4)): 8444, ('modular |PG|', 16, 'M', 420, 'not short', (1, 4)): 8120, ('modular |PG|', 48, 'M', 420, 'not short', (1, 4)): 3108, ('modular |PG|', 16, 'M', 210, 'not short', (5,)): 6072, ('modular |PG|', 12, 'M', 140, 'not short', (2, 3)): 2220, ('modular |PG|', 24, 'M', 140, 'not short', (2, 3)): 864, ('
+[5_all420_b8] COUNTEREXAMPLE CANDIDATES (|PG| > 8, not shown to be non-shortest): 8
+     (12, 70, 'short', [5], [0, 6, 120, 174, 360])
+     (12, 70, 'short', [5], [0, 60, 180, 318, 402])
+     (12, 70, 'short', [5], [0, 84, 102, 162, 282])
+     (12, 70, 'short', [5], [0, 84, 222, 342, 402])
+     (12, 70, 'short', [5], [0, 6, 66, 252, 306])
+     (12, 70, 'short', [5], [0, 60, 66, 180, 234])
+     (12, 70, 'short', [5], [0, 60, 246, 300, 414])
+     (12, 70, 'short', [5], [0, 60, 78, 162, 300])
+[5_all420_b8] time 18.5s
+[5_all210_b8] core [0] in mu_210: 48 projective symmetries in (Z/210)^*, |PG(core)| = 1
+[5_all210_b8] N=210 phi=48 primeorder=9 core=1 nfree=4 bound=8 syms=48 reps=16 L1=2147482681 L2=1073754361
+[5_all210_b8] configurations 25049920, full counts 242362, largest modular |PG| 48, top of histogram {48: 24624, 24: 10264, 16: 6400, 12: 20418, 8: 24192, 6: 29122}
+[5_all210_b8] hits above 8: 61706; classification: {('modular |PG|', 48, 'M', 210, 'not short', (5,)): 24420, ('modular |PG|', 24, 'M', 70, 'not short', (5,)): 3192, ('modular |PG|', 12, 'M', 42, 'not short', (5,)): 1678, ('modular |PG|', 12, 'M', 210, 'not short', (5,)): 17486, ('modular |PG|', 12, 'M', 21, 'not short', (5,)): 60, ('modular |PG|', 24, 'M', 210, 'not short', (5,)): 6830, ('modular |PG|', 16, 'M', 210, 'not short', (5,)): 6072, ('modular |PG|', 48, 'M', 105, 'not short', (5,)): 204, ('modular |PG|', 12, 'M', 105, 'not short', (5,)): 454, ('modular |PG|', 16, 'M', 105, 'not short', (5,)): 328, ('modular |PG|', 24, 'M', 105, 'not short', (5,)): 242, ('modular |PG|', 12, 'M', 70, 'not short', (5,)): 732, ('exact |PG|', 12, 'M', 70, 'short', (5,)): 8, 'zero sum (exact)': 203}
+[5_all210_b8] COUNTEREXAMPLE CANDIDATES (|PG| > 8, not shown to be non-shortest): 8
+     (12, 70, 'short', [5], [0, 3, 60, 87, 180])
+     (12, 70, 'short', [5], [0, 30, 90, 159, 201])
+     (12, 70, 'short', [5], [0, 42, 51, 81, 141])
+     (12, 70, 'short', [5], [0, 42, 111, 171, 201])
+     (12, 70, 'short', [5], [0, 3, 33, 126, 153])
+     (12, 70, 'short', [5], [0, 30, 33, 90, 117])
+     (12, 70, 'short', [5], [0, 30, 123, 150, 207])
+     (12, 70, 'short', [5], [0, 30, 39, 81, 150])
+[5_all210_b8] time 3.7s

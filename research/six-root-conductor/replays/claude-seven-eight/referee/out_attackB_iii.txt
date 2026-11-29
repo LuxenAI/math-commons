@@ -1,0 +1,7 @@
+6-term halves of (R11:R3) up to rotation: 756
+7-term halves of the 46 weight-14 relations up to rotation: 30594
+[B-iii n=8 D7+1] cores 30594, configurations 70672140, largest modular |PG| among full counts 20, hits above 36: 0
+[B-iii n=8 D7+1] classification: {}
+[B-iii n=8 D7+1] COUNTEREXAMPLE CANDIDATES: 0
+[B-iii n=8 D7+1] time 34.4s
+python3 -B attackB.py iii  90.05s user 58.15s system 418% cpu 35.373 total

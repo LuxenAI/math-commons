@@ -1,0 +1,46 @@
+[8_T13_y_0] core [65, 91, 585, 819, 1625, 140, 420, 1260] in mu_1820: 36 projective symmetries in (Z/1820)^*, |PG(core)| = 36
+[8_T13_y_0] N=1820 phi=576 primeorder=23 core=8 nfree=0 bound=35 syms=36 reps=95 L1=2147492621 L2=1073758141
+[8_T13_y_0] configurations 0, full counts 10, largest modular |PG| 36, top of histogram {36: 10}
+[8_T13_y_0] hits above 35: 10; classification: {('exact |PG|', 36, 'M', 1820, 'short', (3, 5)): 10}
+[8_T13_y_0] COUNTEREXAMPLE CANDIDATES (|PG| > 35, not shown to be non-shortest): 10
+     (36, 1820, 'short', [3, 5], [65, 91, 585, 819, 1625, 140, 420, 1260])
+     (36, 1820, 'short', [3, 5], [65, 91, 585, 819, 1625, 140, 420, 1260])
+     (36, 1820, 'short', [3, 5], [65, 91, 585, 819, 1625, 140, 420, 1260])
+     (36, 1820, 'short', [3, 5], [65, 91, 585, 819, 1625, 140, 420, 1260])
+     (36, 1820, 'short', [3, 5], [65, 91, 585, 819, 1625, 140, 420, 1260])
+     (36, 1820, 'short', [3, 5], [65, 91, 585, 819, 1625, 140, 420, 1260])
+     (36, 1820, 'short', [3, 5], [65, 91, 585, 819, 1625, 140, 420, 1260])
+     (36, 1820, 'short', [3, 5], [65, 91, 585, 819, 1625, 140, 420, 1260])
+     (36, 1820, 'short', [3, 5], [65, 91, 585, 819, 1625, 140, 420, 1260])
+     (36, 1820, 'short', [3, 5], [65, 91, 585, 819, 1625, 140, 420, 1260])
+[8_T13_y_0] time 0.3s
+[7_D6_1free_120120] core [20020, 10920, 32760, 43680, 54600, 98280] in mu_120120: 11520 projective symmetries in (Z/120120)^*, |PG(core)| = 10
+[7_D6_1free_120120] N=120120 phi=23040 primeorder=139 core=6 nfree=1 bound=24 syms=11520 reps=152 L1=2147024881 L2=1073992921
+[7_D6_1free_120120] configurations 152, full counts 143, largest modular |PG| 10, top of histogram {10: 17, 5: 39, 1: 87}
+[7_D6_1free_120120] hits above 24: 0; classification: {}
+[7_D6_1free_120120] COUNTEREXAMPLE CANDIDATES (|PG| > 24, not shown to be non-shortest): 0
+[7_D6_1free_120120] time 261.3s
+[7_M420_1free_120120] core [50050, 54054, 6006, 17160, 34320, 68640] in mu_120120: 2880 projective symmetries in (Z/120120)^*, |PG(core)| = 12
+[7_M420_1free_120120] N=120120 phi=23040 primeorder=139 core=6 nfree=1 bound=24 syms=2880 reps=336 L1=2147024881 L2=1073992921
+[7_M420_1free_120120] configurations 336, full counts 288, largest modular |PG| 12, top of histogram {12: 10, 6: 30, 4: 16, 3: 66, 2: 58, 1: 108}
+[7_M420_1free_120120] hits above 24: 0; classification: {}
+[7_M420_1free_120120] COUNTEREXAMPLE CANDIDATES (|PG| > 24, not shown to be non-shortest): 0
+[7_M420_1free_120120] time 58.7s
+[7_P13_1free_60060] core [4620, 13860, 18480, 41580, 46200, 55440] in mu_60060: 5760 projective symmetries in (Z/60060)^*, |PG(core)| = 6
+[7_P13_1free_60060] N=60060 phi=11520 primeorder=75 core=6 nfree=1 bound=24 syms=5760 reps=144 L1=2147625481 L2=1073992921
+[7_P13_1free_60060] configurations 144, full counts 134, largest modular |PG| 12, top of histogram {12: 1, 6: 47, 1: 86}
+[7_P13_1free_60060] hits above 24: 0; classification: {}
+[7_P13_1free_60060] COUNTEREXAMPLE CANDIDATES (|PG| > 24, not shown to be non-shortest): 0
+[7_P13_1free_60060] time 12.5s
+[8_W7_1free_60060] core [2145, 3003, 19305, 27027, 53625, 5460, 54600] in mu_60060: 576 projective symmetries in (Z/60060)^*, |PG(core)| = 24
+[8_W7_1free_60060] N=60060 phi=11520 primeorder=75 core=7 nfree=1 bound=36 syms=576 reps=456 L1=2147625481 L2=1073992921
+[8_W7_1free_60060] configurations 456, full counts 328, largest modular |PG| 24, top of histogram {24: 8, 12: 44, 6: 36, 4: 16, 3: 60, 2: 84}
+[8_W7_1free_60060] hits above 36: 0; classification: {}
+[8_W7_1free_60060] COUNTEREXAMPLE CANDIDATES (|PG| > 36, not shown to be non-shortest): 0
+[8_W7_1free_60060] time 7.0s
+[7_P11_2free_4620] core [420, 1260, 1680, 2100, 3780] in mu_4620: 480 projective symmetries in (Z/4620)^*, |PG(core)| = 5
+[7_P11_2free_4620] N=4620 phi=960 primeorder=37 core=5 nfree=2 bound=24 syms=480 reps=72 L1=2147509981 L2=1073766541
+[7_P11_2free_4620] configurations 332640, full counts 61474, largest modular |PG| 480, top of histogram {480: 3, 240: 9, 120: 9, 80: 3, 60: 9, 40: 9}
+[7_P11_2free_4620] hits above 24: 48; classification: {('modular |PG|', 60, 'M', 462, 'not short', (7,)): 6, ('modular |PG|', 30, 'M', 154, 'not short', (7,)): 6, ('modular |PG|', 480, 'M', 4620, 'not short', (2, 5)): 3, ('modular |PG|', 40, 'M', 220, 'not short', (2, 5)): 3, ('modular |PG|', 240, 'M', 2310, 'not short', (7,)): 6, ('modular |PG|', 120, 'M', 770, 'not short', (7,)): 6, ('modular |PG|', 240, 'M', 1540, 'not short', (2, 5)): 3, ('modular |PG|', 40, 'M', 330, 'not short', (7,)): 6, ('modular |PG|', 120, 'M', 924, 'not short', (2, 5)): 3, ('modular |PG|', 60, 'M', 308, 'not short', (2, 5)): 3, ('modular |PG|', 80, 'M', 660, 'not short', (2, 5)): 3}
+[7_P11_2free_4620] COUNTEREXAMPLE CANDIDATES (|PG| > 24, not shown to be non-shortest): 0
+[7_P11_2free_4620] time 0.7s

@@ -1,0 +1,4 @@
+scan
+tmp/
+sym_*.txt
+__pycache__/

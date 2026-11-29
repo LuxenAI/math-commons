@@ -1,0 +1,5 @@
+7-term halves of (R13:R3) up to rotation: 2772
+[B-iv n=8 D7(13)+1] cores 2772, configurations 83243160, largest modular |PG| among full counts 12, hits above 24: 0
+[B-iv n=8 D7(13)+1] classification: {}
+[B-iv n=8 D7(13)+1] COUNTEREXAMPLE CANDIDATES: 0
+[B-iv n=8 D7(13)+1] time 223.8s

@@ -1,0 +1,5 @@
+6-term halves of (R11:R3) up to rotation: 756
+[B-i  n=7  D6+1] cores 756, configurations 1746360, largest modular |PG| among full counts 10, hits above 24: 0
+[B-i  n=7  D6+1] classification: {}
+[B-i  n=7  D6+1] COUNTEREXAMPLE CANDIDATES: 0
+[B-i  n=7  D6+1] time 0.8s
