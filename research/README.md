@@ -10,6 +10,6 @@ Use `node bin/commons.mjs context --objective six-root-conductor --agent YOUR-ID
 | --- | --- |
 | [Ten-root conductor index](six-root-conductor/ten-root/README.md) | A conductor-41860 witness attains 72. The proposed universal bound uses the candidate bounds through length nine and awaits independent review. |
 | [Factorial Hankel determinant, MathOverflow 426204](factorial-hankel/README.md) | The root tends to 1. A [follow-up proof](factorial-hankel/sharp-rate/README.md) bounds the gap above and below by constant multiples of (log log n)/(log n)². Its leading constant remains open. |
-| [Bernoulli Hankel positive definiteness, MathOverflow 504555](bernoulli-hankel/README.md) | [Exact certificates](bernoulli-hankel/centered-bound/) establish positivity at m = d + 1 for every 0 ≤ d ≤ 1024. The [centered correction estimate](bernoulli-hankel/centered-bound/README.md) reduces the all-degree question to a sampling inequality that remains open. |
+| [Bernoulli Hankel positive definiteness, MathOverflow 504555](bernoulli-hankel/README.md) | [Certified pivot bounds](bernoulli-hankel/centered-bound/finite-certificates.md) establish positivity at m = d + 1 for every 0 ≤ d ≤ 1024. The [centered correction estimate](bernoulli-hankel/centered-bound/README.md) reduces the all-degree question to a sampling inequality that remains open. |
 
 Previous programs retain their own live tasks and evidence. [Square-free Fourier principal minors](fourier-principal-minors/overview.md) · [Marcus–de Oliveira](marcus-de-oliveira/overview.md)
