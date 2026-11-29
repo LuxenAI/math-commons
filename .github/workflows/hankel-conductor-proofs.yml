@@ -61,5 +61,7 @@ jobs:
           python -I -B symmetric_check.py
           python -I -B review/nonsingularity_check.py
           python -I -B review/projection_check.py
+          python -I -B review/second_nonsingularity_check.py
+          python -I -B review/formula_check.py
           python -I -B sample_thresholds.py ../centered-bound/pivots.py > "$RUNNER_TEMP/minima.txt"
           diff -u sample_thresholds.txt "$RUNNER_TEMP/minima.txt"

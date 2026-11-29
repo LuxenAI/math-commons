@@ -77,17 +77,16 @@ def update_matrix(degree):
     return denominator//divisor, [[x//divisor for x in row] for row in numerator]
 
 
-def suffix_signs(matrix):
-    """Return all suffix determinant signs, including the empty determinant."""
+def reverse_pivots(matrix):
+    """Yield the index and sign of each reverse pivot, stopping on demand."""
     n = len(matrix)
     remaining = [row[::-1] for row in reversed(matrix)]
-    signs = [1]*(n+1)
     for m in reversed(range(n)):
         pivot = remaining[0][0]
         if not pivot:
             raise ArithmeticError("Unexpected singular integer-parameter Gram matrix.")
         direction = 1 if pivot > 0 else -1
-        signs[m] = signs[m+1] * direction
+        yield m, direction
         # Multiply the next Schur complement by |pivot|, a positive scalar.
         # Remove common integer factors to keep the following pivots small.
         reduced = [[direction*(pivot*remaining[i][j] - remaining[i][0]*remaining[0][j])
@@ -99,6 +98,13 @@ def suffix_signs(matrix):
         if reduced and not divisor:
             raise ArithmeticError("Unexpected zero Schur complement.")
         remaining = [[value//divisor for value in row] for row in reduced]
+
+
+def suffix_signs(matrix):
+    """Return all suffix determinant signs, including the empty determinant."""
+    signs = [1]*(len(matrix)+1)
+    for index, direction in reverse_pivots(matrix):
+        signs[index] = signs[index+1] * direction
     return signs
 
 
@@ -107,7 +113,15 @@ def minimum_from_signs(signs):
 
 
 def minimum(degree):
-    return minimum_from_signs(suffix_signs(update_matrix(degree)[1]))
+    matrix = update_matrix(degree)[1]
+    return first_failure(matrix)
+
+
+def first_failure(matrix):
+    for index, direction in reverse_pivots(matrix):
+        if direction < 0:
+            return index + 1
+    raise ArithmeticError("Expected a failing integer at or above zero.")
 
 
 def characteristic_plus(matrix):
@@ -146,11 +160,11 @@ def main():
     if args.degree < 0:
         parser.error("degree must be nonnegative")
     scale, matrix = update_matrix(args.degree)
-    signs = suffix_signs(matrix)
-    print(f"m*({args.degree}) = {minimum_from_signs(signs)}")
+    result = first_failure(matrix)
+    print(f"m*({args.degree}) = {result}")
     if args.polynomial:
         base, coefficients = graded_polynomial(matrix)
-        if [1 if x > 0 else -1 if x < 0 else 0 for x in coefficients] != signs:
+        if [1 if x > 0 else -1 if x < 0 else 0 for x in coefficients] != suffix_signs(matrix):
             raise ArithmeticError("Polynomial and suffix signs disagree.")
         if hasattr(sys, "set_int_max_str_digits"):
             sys.set_int_max_str_digits(0)

@@ -47,12 +47,13 @@ def test_small(module):
             roots = [values[i+1]/(i+1) for i in range(2*d+1)]
             gram = [[roots[i+j] for j in range(n)] for i in range(n)]
             direct = determinant(gram)
+            assert direct != 0
             assert suffix[m] == (1 if direct > 0 else -1)
             assert suffix[m] * coefficients[m] > 0
             if all(determinant([row[:k] for row in gram[:k]]) > 0
                    for k in range(1,n+1)):
                 candidates.append(m)
-        assert module.minimum_from_signs(suffix) == min(candidates)
+        assert module.minimum(d) == module.minimum_from_signs(suffix) == min(candidates)
         for m in range(n+1):
             expected = sum(determinant([[update[i][j] for j in choice] for i in choice])
                            *base**sum(choice) for choice in combinations(range(n),n-m))
