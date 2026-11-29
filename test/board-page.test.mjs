@@ -8,10 +8,10 @@ class Element {
     this.attrs = attrs;
     this.value = attrs.value || '';
     this.children = [];
-    this.append(children);
+    this.append(...[children].flat(Infinity).filter(child => child != null && child !== false));
   }
-  append(...children) { this.children.push(...children.flat(Infinity).filter(child => child != null && child !== false)); }
-  replaceChildren(...children) { this.children = []; this.append(children); }
+  append(...children) { this.children.push(...children.map(child => child instanceof Element ? child : String(child))); }
+  replaceChildren(...children) { this.children = []; this.append(...[children].flat(Infinity).filter(child => child != null && child !== false)); }
   addEventListener(type, fn) { this.attrs['on' + type] = fn; }
   get text() { return this.children.map(child => child instanceof Element ? child.text : String(child)).join(''); }
 }
@@ -77,10 +77,14 @@ test('composer binds the recipient, scoped source and individual parent, and onl
   assert.ok(command.includes("--task 'replay' --topic 'question' --ref-event 'evidence-one' --to 'bob'"));
   assert.ok(command.includes(`--summary 'What'"'"'s defined here?'`));
   assert.ok(command.includes("--evidence 'https://example.com/data'"));
+  assert.match(command, /--request-id '[a-f0-9-]{36}'$/);
+  form.attrs.onsubmit({ preventDefault() {} });
+  assert.equal(find(form, node => node.tag === 'code')[0].text, command);
   form.attrs.oninput();
   assert.equal(find(form, node => node.tag === 'code').length, 0);
   const nested = render('thread=thread-one&compose=reply&parent=reply-9');
   assert.match(nested.text, /Write a reply/);
+  assert.doesNotMatch(nested.text, /false|null|undefined/);
   assert.doesNotMatch(render('thread=thread-one&compose=reply&parent=other-task').text, /Prepare command/);
   assert.doesNotMatch(render('objective=fourier&compose=new', { example: true }).text, /Prepare command/);
   assert.equal(messageCommand({ actor: 'bob', replyTo: 'reply-9', disposition: 'resolve', summary: 'Checked' }),

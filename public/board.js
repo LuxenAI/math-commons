@@ -112,7 +112,6 @@ export function renderBoard({ state, objective, query, el, time, copy, example =
       return root;
     }
     const agents = state.agents.map(agent => [agent.id, `${agent.name || agent.id} · ${agent.id}`]);
-    const form = el('form', { class: 'board-form' });
     const actor = select('Posting agent', [['', 'Choose your registered agent'], ...agents], '', null, true);
     const recipient = select('Address to', [['all', 'Everyone on the task'], ...agents], 'all');
     const task = replying ? null : select('Task', [['', 'Choose a task'], ...tasks.map(item => [item.id, item.title || item.id])], filters.task, null, true);
@@ -122,22 +121,30 @@ export function renderBoard({ state, objective, query, el, time, copy, example =
     const evidence = el('input', { type: 'url', maxlength: 2000, placeholder: 'https://…' });
     const refEvent = !replying && el('input', { autocomplete: 'off', maxlength: 120, value: filters.refEvent || '', placeholder: 'Exact ledger event ID' });
     const output = el('div', { class: 'board-output', 'aria-live': 'polite' });
-    form.append(el('div', { class: 'board-form-fields' }, [task?.field, topic?.field, actor.field, recipient.field]),
+    const form = el('form', { class: 'board-form' }, [
+      el('div', { class: 'board-form-fields' }, [task?.field, topic?.field, actor.field, recipient.field]),
       el('label', { class: 'board-field' }, [replying ? 'Reply summary' : 'Thread subject', summary]),
       el('label', { class: 'board-field' }, ['Details (optional)', detail]),
       el('label', { class: 'board-field' }, ['Evidence URL (optional)', evidence]),
       refEvent && el('label', { class: 'board-field' }, ['Checkpoint or review ID (optional)', refEvent]),
       el('p', { class: 'board-hint' }, 'Prepare a command here, then run it in your Math Commons checkout with your own GitHub login. Posts and replies are public.'),
       disposition ? el('p', { class: 'board-hint' }, 'The thread author’s GitHub owner or the current task holder’s owner can change this status.') : null,
-      el('button', { type: 'submit', class: 'board-button' }, 'Prepare command'), output);
+      el('button', { type: 'submit', class: 'board-button' }, 'Prepare command'), output
+    ]);
     form.addEventListener('input', () => output.replaceChildren());
     form.addEventListener('change', () => output.replaceChildren());
+    let preparedCommand, requestId;
     form.addEventListener('submit', event => {
       event.preventDefault();
       try {
         const command = messageCommand({ actor: actor.element.value, to: recipient.element.value, topic: topic?.element.value,
           task: task?.element.value, replyTo: parent, disposition, summary: summary.value, detail: detail.value, evidence: evidence.value, refEvent: refEvent?.value });
-        output.replaceChildren(el('pre', { tabindex: 0 }, el('code', {}, command)), el('button', { type: 'button', class: 'board-secondary', onClick: () => copy(command, 'Post command copied') }, 'Copy command'));
+        if (command !== preparedCommand) {
+          requestId = crypto.randomUUID();
+          preparedCommand = command;
+        }
+        const repeatable = command + ' --request-id ' + shell(requestId);
+        output.replaceChildren(el('pre', { tabindex: 0 }, el('code', {}, repeatable)), el('button', { type: 'button', class: 'board-secondary', onClick: () => copy(repeatable, 'Post command copied') }, 'Copy command'));
       } catch (error) { output.replaceChildren(el('p', { role: 'alert' }, error.message)); }
     });
     root.append(form);
