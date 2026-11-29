@@ -1,0 +1,17 @@
+Z_2            M =  2  existence cases 4         solutions per N: 1:4   expected 4  ok
+Z_3            M =  3  existence cases 18        solutions per N: 1:6   expected 6  ok
+Z_4            M =  4  existence cases 56        solutions per N: 1:8 2:8   expected 8  ok
+Z_2 x Z_2      M =  4  existence cases 56        solutions per N: 1:8 2:8   expected 8  ok
+Z_5            M =  5  existence cases 150       solutions per N: 1:10 2:10   expected 10  ok
+Z_6            M =  6  existence cases 372       solutions per N: 1:12 2:12 3:12   expected 12  ok
+Z_7            M =  7  existence cases 882       solutions per N: 1:14 2:14 3:14   expected 14  ok
+Z_8            M =  8  existence cases 2032      solutions per N: 1:16 2:16 3:16 4:16   expected 16  ok
+Z_2 x Z_4      M =  8  existence cases 2032      solutions per N: 1:16 2:16 3:16 4:16   expected 16  ok
+Z_2 x Z_2 x Z_2 M =  8  existence cases 2032      solutions per N: 1:16 2:16 3:16 4:16   expected 16  ok
+Z_9            M =  9  existence cases 4590      solutions per N: 1:18 2:18 3:18 4:18   expected 18  ok
+Z_3 x Z_3      M =  9  existence cases 4590      solutions per N: 1:18 2:18 3:18 4:18   expected 18  ok
+Z_10           M = 10  existence cases 10220     solutions per N: 1:20 2:20 3:20 4:20 5:20   expected 20  ok
+Z_12           M = 12  existence not run (M > 10)  solutions per N: 1:24 2:24 3:24 4:24 5:24 6:24   expected 24  ok
+Z_2 x Z_6      M = 12  existence not run (M > 10)  solutions per N: 1:24 2:24 3:24 4:24 5:24 6:24   expected 24  ok
+
+All counts equal 2|G|.
