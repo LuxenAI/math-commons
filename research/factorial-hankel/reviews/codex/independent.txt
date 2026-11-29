@@ -1,0 +1,10 @@
+zero 0 0.000000000000
+zero 1 0.250000000000
+zero 2 0.349206349206
+zero 3 0.406145484950
+zero 10 0.550066829760
+zero 18 0.604364904442
+c1..c6 1, 3, 20/3, 164/15, 3537/205, 127845/5371
+canonical rational digest n=18 0242ca1b7fa24b51e5b0f1c0d5ff294872fdbf4c4e03ec8d1ff3bcc34f2ec1dc
+two independent model Gram checks passed through n=21
+rational certificates pass for 0.8, 23.7, 7.51, and 1.27484<t*<1.27485
