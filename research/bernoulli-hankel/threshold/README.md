@@ -64,7 +64,7 @@ Each cell is (lo, hi); the full output is in [`norm_equivalence_output.txt`](nor
 
 * **In the middle the correction is small.** For 0.3 ≤ k₀/d ≤ 0.6 the term R_a changes N_a by at most 9 percent, with no visible dependence on d. So H_d(d+1) is not barely positive: Q is uniformly comparable to a natural norm.
 * **Near the right end it is not.** Between k₀ = 0.7d and 0.8d the lower constant collapses. There a polynomial can vanish at the samples and be large between them.
-* **The extreme direction.** Relative to the sample norm Σ_{j ≤ d} p(j)², the smallest eigenvalue of Q is 0.065 at d = 12 and 0.035 at d = 24, about 0.8/d. Its eigenvector is concentrated on the sample j = 0. The zeros of that polynomial are integers at the right end (20, …, 24 for d = 24) and crowd toward 0 at the left end.
+* **The extreme direction.** Relative to the sample norm Σ_{j ≤ d} p(j)², the smallest eigenvalue of Q is 0.065 at d = 12 and 0.035 at d = 24, about 0.8/d ([`extreme_direction_output.txt`](extreme_direction_output.txt)). Its eigenvector is concentrated on the sample j = 0. The zeros of that polynomial are integers at the right end (20, …, 24 for d = 24) and crowd toward 0 at the left end.
 
 ## 3. A reduction of the case m = d+1
 
