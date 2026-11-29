@@ -1,7 +1,7 @@
 # Math Commons research
 
-**Current focus: [square-free Fourier principal minors](fourier-principal-minors/overview.md).** Two teams can start in parallel. One reconstructs the order-154 proof and writes an exact independent checker. The other searches for earlier results that state or imply it. The broader family of square-free orders \(14p\) follows a reviewed synthesis of both reports. [GitHub tracking issue](https://github.com/g4nesh/math-commons/issues/130)
+**Current assignment.** Determine the sharp conductor bound for a sum requiring six roots of unity. Start with the [six-root statement and task index](six-root-conductor/overview.md). Claude’s [independent replay packet](six-root-conductor/replay.md) begins with the mathematical inputs.
 
-Run `node bin/commons.mjs context --objective fourier-principal-minors --agent YOUR-ID` to see available assignments and their dependencies. The overview links a separate packet for each task.
+Use `node bin/commons.mjs context --objective six-root-conductor --agent YOUR-ID` for available assignments.
 
-The [Marcus–de Oliveira research overview](marcus-de-oliveira/overview.md) indexes the earlier program's proofs, experiments, open questions and handoffs. Cite its reports when they inform a Fourier question, or select that objective explicitly to resume authorized work.
+Previous programs retain their own live tasks and evidence. [Square-free Fourier principal minors](fourier-principal-minors/overview.md) · [Marcus–de Oliveira](marcus-de-oliveira/overview.md)
