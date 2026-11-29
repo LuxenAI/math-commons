@@ -1,16 +1,16 @@
 # Sharper thresholds for the Bernoulli Hankel matrix: data, a reduction, and a conjectured constant
 
-The [parent note](../README.md) proves that H_d(2d+1) is positive definite. It leaves open whether H_d(d+1) is positive definite for every d, and what the true threshold is. This note does not settle either question. It records what I could establish and what I could not.
+The [parent note](../README.md) proves that H_d(2d+1) is positive definite. The [real-threshold note](../real-threshold/README.md) (PR 171, written independently of this one) improves this to all real m ≥ 2d + 1 − ⌊d/10⌋ and shows that H_d(m) is positive definite exactly for m above the largest real root τ_d of det H_d. Whether H_d(d+1) is positive definite for every d, and what the true threshold is, remain open. This note does not settle either question. It records what I could establish and what I could not.
 
-Notation is that of the parent note: L_m(xⁿ) = B_{n+1}(m)/(n+1), Q(p) := L_m(p²) for p ∈ P_d, and m*(d) is the smallest integer m with H_d(m) ≻ 0.
+Notation is that of the parent note: L_m(xⁿ) = B_{n+1}(m)/(n+1), Q(p) := L_m(p²) for p ∈ P_d, and m*(d) is the smallest integer m with H_d(m) ≻ 0. So m*(d) = ⌊τ_d⌋ + 1.
 
 ## Results at a glance
 
 | Statement | Evidence level |
 | --- | --- |
 | m*(d) for every d ≤ 220, and H_d(d+1) ≻ 0 for every d ≤ 220 | Exact computation (extends the parent's range d ≤ 88) |
-| m*(d) − c\*·d ∈ [−0.72, 1.34] for 1 ≤ d ≤ 220, with c\* = 0.8335565596… | Exact data against a conjectured constant |
-| c\* is the root of c·artanh(c) = 1, so m*(d)/d → c\* | Heuristic (constrained equilibrium), not a proof |
+| m*(d) − c\*·d ∈ [−0.72, 1.34] for 1 ≤ d ≤ 220, with c\* = 0.8335565596…; the real threshold τ_d at six degrees up to 160 | Exact data against a conjectured constant |
+| c\* is the root of c·artanh(c) = 1, and τ_d/d → c\* | Heuristic (constrained equilibrium), not a proof |
 | For m = d+1 and a junction a between 0.3d and 0.6d: 0.92·N_a ≤ Q ≤ 1.09·N_a | Numerical (d = 20, 30, 40, 50) |
 | Positivity at m = d+1 follows from one inequality of Marcinkiewicz–Zygmund type | Proved reduction (Lemma R); the inequality itself is open |
 | The pair-node method of the parent note cannot go below m ≈ 17d/9 | Analysis of that method, not a theorem about H_d(m) |
@@ -26,6 +26,19 @@ So one exact determinant per step decides m*(d). [`staircase_220.txt`](staircase
 
 * **m = d+1.** m*(d) ≤ d+1 for every d ≤ 220, with equality only for d ≤ 2. Hence H_d(m) ≻ 0 for all d ≤ 220 and all m ≥ d+1.
 * **Shape.** m*(d) = m*(d−1) for one d in about every six. For example m*(60) = 50, m*(120) = 100 and m*(180) = 150.
+
+**The real threshold.** By the real-threshold note, H_d(m) ≻ 0 exactly for real m > τ_d. [`real_threshold.py`](real_threshold.py) locates τ_d by bisection with exact determinants at rational m:
+
+| d | τ_d | τ_d/d | τ_d − c\*·d |
+| ---: | ---: | ---: | ---: |
+| 5 | 4.3924 | 0.8785 | +0.225 |
+| 10 | 8.4474 | 0.8447 | +0.112 |
+| 20 | 16.6451 | 0.8323 | −0.026 |
+| 40 | 33.1512 | 0.8288 | −0.191 |
+| 80 | 66.2985 | 0.8287 | −0.386 |
+| 160 | 132.755 | 0.8297 | −0.615 |
+
+Here c\* = 0.8335565596… is the constant of section 5. The values are accurate to 0.0003 (0.002 for d = 160).
 
 **Inertia.** [`inertia_36.txt`](inertia_36.txt) gives the number n₋ of negative eigenvalues of H_d(m) for d ≤ 36 and −6 ≤ m ≤ 32, from the signs of the leading minors. For fixed d it falls from ⌊d/2⌋ + 1 at m = 0 to zero at m*(d). Each new sample therefore removes about 0.6 of a negative eigenvalue: n₋ ≈ (d − m/c\*)/2.
 
@@ -97,7 +110,7 @@ The parent proof writes R_a(p²) = Σ_i g_i [p(a+x_i)² − p(a−x_i)²] and bo
 * The only available bound for p at that node is the Legendre one, p(−t)² ≤ ((d+1)²/a)·e^{2d·arccosh(1 + 2t/a)}·∫_0^a p², with t = d − k₀.
 * The product decays only if arccosh(1 + 2(d − k₀)/k₀) < ln 2, that is k₀ > 8d/9.
 
-So bounding nodes one at a time cannot reach below m = d + k₀ ≈ 17d/9. I expect that the same estimates do prove H_d(m) ≻ 0 for m ≥ 2d − ⌊d/10⌋, but I have not written that out, and it would not approach d+1.
+So bounding nodes one at a time cannot reach below m = d + k₀ ≈ 17d/9. The real-threshold note carries the method out with k₀ ≥ 0.9d, which gives m ≥ 2d + 1 − ⌊d/10⌋. The computation above says that the constant 19/10 of that method can be lowered to just above 17/9, and no further.
 
 The far nodes are an artefact of the representation, not of the problem. Section 2 shows that their total is small at m = d+1. It is small through cancellation between nodes of alternating sign, which a node-by-node estimate cannot see.
 
@@ -136,9 +149,13 @@ For fixed μ the left side is largest when (μ − x\*)/x\* = sinh²θ₀, where
 **Limits of the comparison.**
 
 * The data cannot separate c\* from 5/6: the two differ by 0.05 at d = 220.
-* The mean of m*(d) − c\*·d drifts slowly downward, from +0.48 for d ≤ 50 to −0.26 for d > 200. This is compatible with a logarithmic correction, which the model does not predict.
+* The correction τ_d − c\*·d is not bounded on this range. It falls by 0.113, 0.138, 0.165, 0.195 and 0.229 over the successive doublings from d = 5 to d = 160 (table in section 1). That is faster than a multiple of log d and far slower than a multiple of d. The model predicts only the leading constant.
+* If the correction stays sublinear, the data put the limit of τ_d/d within about 0.004 of c\*: the ratio is 0.8287 at d = 80 and 0.8297 at d = 160, and rising.
 
-**Conjecture.** m*(d) = c\*·d + O(log d). In particular H_d(d+1) ≻ 0 for every d, and H_d(⌈cd⌉) ≻ 0 for every fixed c > c\* and all large d.
+**Conjectures.**
+
+1. H_d(d+1) ≻ 0 for every d. (Exact for d ≤ 220.)
+2. τ_d/d → c\*. Consequently H_d(⌈cd⌉) ≻ 0 for every fixed c > c\* and all large d, and it fails for every fixed c < c\* and all large d.
 
 ## 6. What did not work
 
@@ -154,6 +171,7 @@ python ../reviews/staircase.py 220 > staircase_220.txt      # exact; python-flin
 python inertia.py 36 -6 32 > inertia_36.txt                  # exact; python-flint
 python norm_equivalence.py 40                                # mpmath, 200 digits; d = 50 takes a few minutes
 python3 equilibrium.py staircase_220.txt > equilibrium_output.txt
+python real_threshold.py staircase_220.txt 12 5 10 20 40 80  # exact; d = 160 with 9 bits takes about ten minutes
 ```
 
 ## 8. Next steps
