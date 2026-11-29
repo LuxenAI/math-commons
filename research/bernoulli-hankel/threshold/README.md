@@ -1,5 +1,7 @@
 # Sharper thresholds for the Bernoulli Hankel matrix: data, a reduction, and a conjectured constant
 
+**Update to this historical note.** The $m=d+1$ conjecture stated below now has an all-degree proof using shifted power sums. The sampling inequality proposed here and the asymptotic threshold conjecture remain open. [All-degree proof](../shifted-sums/README.md) · [Sharper diagonal result](../shifted-sums/diagonal.md)
+
 The [parent note](../README.md) proves that H_d(2d+1) is positive definite. The [real-threshold note](../real-threshold/README.md) (PR 171, written independently of this one) improves this to all real m ≥ 2d + 1 − ⌊d/10⌋ and shows that H_d(m) is positive definite exactly for m above the largest real root τ_d of det H_d. Whether H_d(d+1) is positive definite for every d, and what the true threshold is, remain open. This note does not settle either question. It records what I could establish and what I could not.
 
 **November 29, 2026 follow-up.** The exact minimum m*(d) is tabulated here through d = 220. A subsequent certificate establishes positivity at the particular value m = d + 1 for every 0 ≤ d ≤ 1024. The uniform centered correction bound proves the first estimate in §3 for d ≥ 14. The remaining sampling inequality is open in arbitrary degree. [Finite certificates](../centered-bound/finite-certificates.md) · [Correction bound and sampling inequality (1)](../centered-bound/README.md)

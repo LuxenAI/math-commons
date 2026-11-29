@@ -6,6 +6,7 @@ on:
       - '.github/workflows/hankel-conductor-proofs.yml'
       - 'research/factorial-hankel/**'
       - 'research/bernoulli-hankel/centered-bound/**'
+      - 'research/bernoulli-hankel/shifted-sums/**'
       - 'research/six-root-conductor/ten-root/**'
   push:
     branches: [main]
@@ -13,6 +14,7 @@ on:
       - '.github/workflows/hankel-conductor-proofs.yml'
       - 'research/factorial-hankel/**'
       - 'research/bernoulli-hankel/centered-bound/**'
+      - 'research/bernoulli-hankel/shifted-sums/**'
       - 'research/six-root-conductor/ten-root/**'
 permissions:
   contents: read
@@ -35,6 +37,12 @@ jobs:
           diff -u reviews/codex/independent.txt "$RUNNER_TEMP/factorial.txt"
       - name: Replay the ten-root witness and partition enumeration
         run: python -I -B research/six-root-conductor/ten-root/check.py
+      - name: Check all-degree Bernoulli identities and the diagonal bound
+        working-directory: research/bernoulli-hankel/shifted-sums
+        run: |
+          python -I -B check.py
+          python -I -B diagonal_check.py
+          python -I -B review/bern-shift-cold-check.py
       - name: Replay the centered estimate and finite Bernoulli certificates
         working-directory: research/bernoulli-hankel/centered-bound
         run: |

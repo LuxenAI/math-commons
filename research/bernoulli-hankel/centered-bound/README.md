@@ -15,6 +15,8 @@ $$
 
 Indeed $k\le d+1$ and $b=k-1/2$. The [junction identity](../README.md#1-three-identities) gives $L_{d+1}(p^2)=\int_0^b p^2+\sum_{j=k}^d p(j)^2+R_b(p^2)$. The strict correction bound and (1) give strict positivity. The auxiliary integration endpoint $a$ is a real parameter; only the junction $b$ must be a half-integer. An all-degree proof of (1) is open. The range $d<14$ for the original positivity question is already covered by the exact staircase in the threshold note.
 
+A subsequent [all-degree proof of Bernoulli positivity](../shifted-sums/README.md) uses an averaging identity and leaves the sampling inequality (1) open.
+
 A separate [finite certificate](finite-certificates.md) proves the original positivity target for every degree through 1024 and tests (1) at six powers of two through 1024.
 
 ## A bound for every interval
