@@ -62,7 +62,7 @@ So the rotation ε in α = εΣX′ only selects a subgroup of PG(X). Every twis
 
 **Lemma 4′ (PG depends only on the number).** Let X and Y be shortest representations with ΣY = η·ΣX for a root of unity η. Then ℚ_M(X) = ℚ_M(Y) and PG(X) = PG(Y). The same holds when ΣY is a Galois conjugate of ΣX.
 
-*Proof.* Normalize so that 1 ∈ X′ and 1 ∈ Y′. Both Y′ and η′X′ are shortest representations of the same number (η′ a root of unity). By Lemma 1 they generate the same field, so ℚ_M(Y) = ℚ(η′)·ℚ_M(X). By symmetry the two fields are equal. The defining condition of PG is invariant under rotation, and PG is unchanged by conjugation because Galois groups of cyclotomic fields are abelian. ∎
+*Proof.* Normalize so that 1 ∈ X′ and 1 ∈ Y′. Both Y′ and η′X′ are shortest representations of the same number (η′ a root of unity). By Lemma 1 their terms generate the same field, so ℚ_M(Y) = ℚ(η′)·ℚ_M(X) ⊇ ℚ_M(X). Exchanging X and Y gives the reverse inclusion, so the two fields are equal and contain η′. The defining condition of PG is invariant under rotation, and PG is unchanged by conjugation because Galois groups of cyclotomic fields are abelian. ∎
 
 **Lemma 5 (classes).** Let X be a shortest n-term representation.
 
@@ -70,21 +70,22 @@ For each τ ∈ PG(X), with τ(ΣX′) = ρ_τ ΣX′:
 
 * Y_τ = ρ_τ⁻¹τ(X′) is again shortest.
 * Fix a block decomposition of X′ ⊔ (−Y_τ) as in Lemma 2.
-* Let L be 2 times the product of all primes that divide the ratio conductor of at least one chosen block. By Lemma 3, L divides 2310.
+
+Let L be the least common multiple of 2 and the ratio conductors of all chosen blocks, taken over every τ ∈ PG(X). So L is one number for the whole group. By Lemma 3 each ratio conductor is squarefree with prime factors at most 11, so L divides 2310.
 
 Call the cosets of μ_L that meet X′ the *classes* of X. Then:
 
-1. Every block lies in one class and is balanced (Lemma 2), so x ↦ ρ_τ⁻¹τ(x) permutes the classes and preserves their sizes. If κ′ = φ_τ(κ) is the image class, then ΣX_κ′ = ρ_τ⁻¹τ(ΣX_κ). This defines an action of PG(X) on the set Λ of classes. Let A be its image in Sym(Λ) and PG₀ its kernel.
-2. A is abelian, so it acts regularly on each orbit O. Hence |A| ≤ ∏_O |O|.
+1. Every block lies in one class and is balanced (Lemma 2), so x ↦ ρ_τ⁻¹τ(x) permutes the classes and preserves their sizes. If λ = φ_τ(κ) is the image class, then ΣX_λ = ρ_τ⁻¹τ(ΣX_κ). Since ρ_στ = ρ_σ·σ(ρ_τ), these permutations compose: φ_σφ_τ = φ_στ. This defines an action of PG(X) on the set Λ of classes. Let A be its image in Sym(Λ) and PG₀ its kernel.
+2. A is abelian. For an orbit O let A_O be the image of A in Sym(O). It is abelian and transitive, hence regular, so |A_O| = |O|. The group A can have a kernel on a single orbit, but it acts faithfully on Λ, so it embeds in ∏_O A_O. Hence |A| ≤ ∏_O |O|.
 3. Restriction embeds PG₀ into ∏_O PG(X_κO), with one class κ_O per orbit.
-   * For τ ∈ PG₀ and X_κ = ε_κ X_κ′, we get τ(ΣX_κ′) = (ρ_τ ε_κ/τ(ε_κ)) ΣX_κ′, so the restriction of τ lies in PG(X_κ).
-   * If every restriction is trivial, then τ(ε_κ) = ρ_τ ε_κ for all κ. So τ fixes every ratio of terms, and τ = 1 on ℚ_M.
-   * Classes in one orbit have the same PG, by item 1 and Lemma 4′.
+   * For τ ∈ PG₀ and X_κ = ε_κ X_κ′, we get τ(ΣX_κ′) = (ρ_τ ε_κ/τ(ε_κ)) ΣX_κ′, so the restriction of τ to ℚ_M(X_κ) lies in PG(X_κ).
+   * Classes in one orbit have the same ratio field and the same PG. If λ = φ_σ(κ), then X_λ and ρ_σ⁻¹σ(X_κ) are shortest representations of the same number by item 1, and Lemma 4′ applies. So one class per orbit determines the restriction to every class of that orbit.
+   * Suppose the restriction of τ to ℚ_M(X_κO) is trivial for every orbit O. By the previous point τ is then trivial on ℚ_M(X_κ) for every class κ. So τ(ΣX_κ′) = ΣX_κ′ ≠ 0, and τ(ε_κ) = ρ_τ ε_κ for all κ. Every term of X′ is ε_κ·u with u ∈ X_κ′ fixed by τ. So τ multiplies every term by ρ_τ, fixes every ratio of terms, and τ = 1 on ℚ_M.
 4. Each class content X_κ is shortest, being a sub-multiset of a shortest X.
 
 Hence |PG(X)| ≤ ∏_O |O| · |PG(X_κO)|.
 
-**Lemma 6 (one class).** Suppose X has a single class. Then X′ ⊂ μ_L, and every prime of L occurs in a chosen block. Minimal vanishing sums of weight ≤ 12 involving 11 are R₁₁ (odd weight, so never balanced) and (R₁₁:R₃), of weight 12 (§4.1). Those involving 7 have weight 7 or more, so a balanced one has weight 8, 10 or 12. Up to rotation, X is therefore in one of three families:
+**Lemma 6 (one class).** Suppose X has a single class. Then X′ ⊂ μ_L, and every odd prime of L divides the ratio conductor of a chosen block. Minimal vanishing sums of weight ≤ 12 involving 11 are R₁₁ (odd weight, so never balanced) and (R₁₁:R₃), of weight 12 (§4.1). Those involving 7 have weight 7 or more, so a balanced one has weight 8, 10 or 12. Up to rotation, X is therefore in one of three families:
 
 * **(A)** n = 6 and X is a 6-term half of an (R₁₁:R₃) sum;
 * **(B)** 7 | L | 210 and X = D ∪ C, where D is a j-term half (4 ≤ j ≤ n) of a minimal vanishing sum of weight 2j that involves 7 but not 11, and C is any multiset of n − j elements of μ₂₁₀;
@@ -125,7 +126,7 @@ The 420 example is of the second kind: the three singletons ζ₇, ζ₇², ζ�
 * **Exact arithmetic.** In `cyclo.py`, an exponent e mod 2310 stands for ∏_p ζ_p^(e mod p). A sum is zero exactly when its coordinate vector in the tensor basis of ⊗_p ℚ(ζ_p) is zero; that vector has length 480.
 * **Modular filter.** The search first reduces modulo primes ℓ ≡ 1 (mod 2310), using a 61-bit prime and a 59-bit prime. An exact equality survives reduction. So "t(ΣX)/ΣX is not a 2310-th root of unity mod ℓ" proves t ∉ PG(X).
 * **Confirmation.** Every counted member of PG is confirmed with exact vectors.
-* **Safe skipping.** The modular count over (ℤ/level)^* is |PG|·φ(level)/φ(M) ≥ |PG|, so skipping configurations whose count is below the threshold is safe.
+* **Safe skipping.** The modular count over (ℤ/level)^* is at least |PG|·φ(level)/φ(M), which is at least |PG|. A modular match need not be an exact one, so the count can only be too large. Skipping configurations whose count is below the threshold is therefore safe.
 * **Shortness test.** `is_minimal` is an exact combinatorial test. X fails to be shortest exactly when some sub-multiset is a rotation of a part, larger than half, of a minimal vanishing sum of weight ≤ 2n − 1. The proof is in the `core.py` docstring.
 
 ### 3.2 Search sizes
@@ -176,7 +177,11 @@ This test is not part of the proof. It draws 20 000 structured 6-term multisets 
 * **Comparison.** See [comparison.md](comparison.md): every `d6-proof` certificate reproduces, and I found no disagreement.
 * **PR 161.** [pr161-review.md](pr161-review.md) is a same-owner review of the enumeration-free proof, the sharp one-coset bound 8 and the equality classification. It found no error.
 * **Least conductors.** [least-conductors.md](least-conductors.md) is an exhaustive search that confirms PR 161's least-conductor table (140, 420, 924, 420, 780) and the complete list at conductor 140.
-* **Ledger.** The coordination ledger returned `STATE_CAPACITY` during this run. This README and the pull request are the public record until the ledger is archived.
+* **Corrections after review.** The same-owner referee report in [reviews/universal-bound](../../reviews/universal-bound/README.md#other-defects-and-clarifications) (PR 168) reviewed this file at sha256 `48baa866…eb119` and found three local defects, D2 to D4. All three are fixed here; none changes a number or a conclusion.
+  * D2: Lemma 5 defined L as "2 times the product of the primes of the block ratio conductors". For a cancelling block {x, −x} that counts the prime 2 twice. L is now the least common multiple of 2 and all chosen block ratio conductors, over every τ.
+  * D3: Lemma 5 said A acts regularly on each orbit. The correct statement uses the image of A on each orbit. The kernel step now says explicitly why one class per orbit is enough (equal ratio fields, from Lemma 4′).
+  * D4: the modular count is a lower-bound statement, "at least |PG|·φ(level)/φ(M)", not an equality. The text and the comment in `core.py` now say so. The code was already using the safe direction, and only that comment changed.
+* **Ledger.** The coordination ledger returned `STATE_CAPACITY` during the first run. It accepted writes again after PR 158, and the checkpoints are recorded there.
 
 ## Reproduce
 
