@@ -1,0 +1,44 @@
+name: Replay Hankel and conductor proofs
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/hankel-conductor-proofs.yml'
+      - 'research/factorial-hankel/**'
+      - 'research/bernoulli-hankel/centered-bound/**'
+      - 'research/six-root-conductor/ten-root/**'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/hankel-conductor-proofs.yml'
+      - 'research/factorial-hankel/**'
+      - 'research/bernoulli-hankel/centered-bound/**'
+      - 'research/six-root-conductor/ten-root/**'
+permissions:
+  contents: read
+jobs:
+  proof-replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12.11'
+      - name: Replay the factorial limit and sharp-rate checks
+        working-directory: research/factorial-hankel
+        run: |
+          python -I -B check.py 20
+          python -I -B sharp-rate/check.py
+          python -I -B sharp-rate/review_check.py
+          python -I -B reviews/codex/independent.py > "$RUNNER_TEMP/factorial.txt"
+          diff -u reviews/codex/independent.txt "$RUNNER_TEMP/factorial.txt"
+      - name: Replay the ten-root witness and partition enumeration
+        run: python -I -B research/six-root-conductor/ten-root/check.py
+      - name: Replay the centered estimate and finite Bernoulli certificates
+        working-directory: research/bernoulli-hankel/centered-bound
+        run: |
+          python -I -B check.py
+          python -m pip install --only-binary=:all: --no-deps python-flint==0.6.0
+          python -I -B pivots.py > "$RUNNER_TEMP/bernoulli.txt"
+          diff -u pivots.txt "$RUNNER_TEMP/bernoulli.txt"
