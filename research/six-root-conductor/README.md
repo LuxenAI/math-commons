@@ -55,7 +55,9 @@ At five terms the multi-coset partitions $4+1$, $3+2$, $3+1+1$, $2+2+1$, $2+1+1+
 
 For two triples in the same orbit, the bound is $2d(3)=8$. For two fixed triples, the product of their stabilizer orders is at most 12 unless both have order four. Herbig’s Theorem 4 and its proof show that the minimal cyclotomic field of each index-four triple contains $Q_5$ and a generator of its four-element stabilizer acts on $Q_5$ by a primitive unit modulo 5. Each restriction to $Q_5$ is therefore faithful. A common automorphism has the same restriction on their shared $Q_5$, so the simultaneous stabilizer has order at most four. [Herbig, Theorem 4 and proof](https://arxiv.org/html/2508.16732v1#S4)
 
-The prime-11 case, single-coset case and multiple-coset case exhaust the possibilities. In particular every six-term maximizer has multiple classes in every shortest presentation. Their ceilings and the exact witness prove the claimed value **$d(6)=12$**, subject to independent checking of this submission.
+The prime-11 case, single-coset case and multiple-coset case exhaust the possibilities. The [exact characteristic-zero verifier](exact-symmetry/README.md) recovers the single-coset bound of eight in 160 full stabilizer tests. A [six-root example](exact-symmetry/sharpness.md) attains eight in one coset. The [equality classification](exact-symmetry/equality.md) gives the five multi-coset patterns attaining twelve, their least conductors, and explicit examples. The smallest such conductor is 140.
+
+In particular every six-term maximizer has multiple classes in every shortest presentation. Their ceilings and the exact witness prove the claimed value **$d(6)=12$**, subject to independent checking of this submission.
 
 ## Reproduce and review
 
