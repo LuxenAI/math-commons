@@ -25,7 +25,7 @@ The z_sigma do not depend on U. So, at second order, a lifted contact gives a vi
 | `run_lift.py direct 503 150`, `direct 509 400 adv_s508.json,edge_s501.json,vertex_s502.json` | U0 expm(eps K) with eps in {0.02, 0.1, 0.3}, then toolkit `smooth_maximize` and `polish`, rescored with the robust hull | 550 runs, 272,615 objective evaluations, max float m 2.5e-13; the top 5 of each run are negative at 60 digits (down to -1.9e-21); all end at generalized permutations |
 | `hp_lift.py 50` | 50-digit rebuild of 4 representative lifts | d is on the edge line to 1e-52; lambda_max = -1.94e-4, -1.1e-7, -1.98e-9, -7.0e-11; the nearest other permutation gap is -3.0e-5, -5.2e-8, -8.4e-10, -2.9e-13 |
 
-`adv_s507_tol1e-9.json` is a superseded run with a loose boundary tolerance. Its "positive" lambda values (up to 1e-7) all sit at lifts that are strictly inside by exactly the tolerance, and they stay negative at 50 digits.
+The [superseded seed-507 run](https://github.com/g4nesh/math-commons/blob/a31866d4cd0c1cbdbb183fa97730e3bbc83d5568/research/marcus-de-oliveira/optimizer-search/lifted/out/adv_s507_tol1e-9.json) used a loose boundary tolerance. Its "positive" lambda values (up to 1e-7) all sit at lifts that are strictly inside by exactly the tolerance, and they stay negative at 50 digits.
 
 ## Finding
 

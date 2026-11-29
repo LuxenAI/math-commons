@@ -47,7 +47,7 @@ All 148 fall into two classes:
    either a further exact spectral condition is needed or this is a near miss at the 1e-17 level.
    This class is not on the toolkit's list of trivial sets.
 
-A joint (U and spectra) version, `refine_joint_hp.py`, was also run on this example. Newton
+The [archived joint Newton test](https://github.com/g4nesh/math-commons/blob/a31866d4cd0c1cbdbb183fa97730e3bbc83d5568/research/marcus-de-oliveira/optimizer-search/joint5/refine_joint_hp.py) varied both U and the spectra on this example. Newton
 diverged because the maximum is not smooth in the spectra: splitting a_i + b_j away from 0 moves
 one of the coincident z outward in both directions. Its output was discarded.
 
@@ -55,7 +55,7 @@ one of the coincident z outward in both directions. Its output was discarded.
 
 - `joint5.py`: driver with start families haar, ostar (O* plus a 1 x 1 block, rotated by expm(eps K) with eps from 0.05 to 0.8), circle, line, cluster, roots, herm and mixed. Restart r uses `default_rng([seed, r])`. Each `runs/*.json` holds a summary (with the exact command), one row per restart, and the 40 best configurations at full double precision.
 - `hpcheck.py RUN.json K DPS`: runs hp_margin on the K best configurations.
-- `refine_hp.py`, `refine_joint_hp.py`: high-precision Newton tests described above.
+- `refine_hp.py` runs the fixed-spectra, high-precision Newton test described above.
 - `aggregate.py` writes `summary.json`. `classify_contacts.py` writes `contacts/classification.json`.
 
 ## Not covered
