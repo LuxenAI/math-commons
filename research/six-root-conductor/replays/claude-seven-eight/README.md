@@ -11,7 +11,7 @@ For a cyclotomic integer α let ℓ(α) be the least number of roots of unity wi
 * **Upper bounds.** Every shortest seven-term presentation has projective stabilizer of order at most 24, and every shortest eight-term one of order at most 36 (sections 3 and 4).
 * **Lower bounds.** With y = ζ₁₄₀⁵ + ζ₁₄₀⁷ + ζ₁₄₀⁴⁵ + ζ₁₄₀⁶³ + ζ₁₄₀¹²⁵, the number y + ζ₁₁ + ζ₁₁⁻¹ has length 7, conductor 1540 and index 24, and y + ζ₁₃ + ζ₁₃³ + ζ₁₃⁹ has length 8, conductor 1820 and index 36 (section 5).
 
-**Evidence level.** A complete written proof, with three finite inputs checked by `seven_eight.py` in exact arithmetic. It rests on results that still await review by a GitHub owner other than g4nesh: the values B(1..6) = 1, 2, 4, 6, 12, 12 of [`../claude`](../claude/README.md), Mann's theorem, Loxton's lemma and the list of minimal vanishing sums of weight at most 7.
+**Evidence level.** A complete written proof, with four finite inputs checked by `seven_eight.py` in exact arithmetic (parts 1 to 4 of section 6). It rests on results that still await review by a GitHub owner other than g4nesh: the values B(1..6) = 1, 2, 4, 6, 12, 12 of [`../claude`](../claude/README.md), Mann's theorem, Loxton's lemma and the list of minimal vanishing sums of weight at most 7.
 
 ## Exposure before pinning
 
@@ -76,7 +76,7 @@ Let X be a shortest n-term presentation whose ratio conductor M has squarefree o
 *The field of S₁.* The presentation ρ₁X′ of S₁ is shortest and its terms generate ℚ_M. By Loxton's lemma (Lemma 1) ℚ_M = ℚ_c(S₁). But ℚ(S₁) has degree at most 2.
 
 * If ε is trivial, S₁ is rational, so ℚ_M = ℚ and φ(M) = 1.
-* Otherwise ℚ(S₁) is a quadratic field K of conductor c(S₁). Since ℚ_c(S₁) = ℚ_M with M squarefree in its odd part, the discriminant of K is D = ∏_{p | M odd} p\*, where p\* = (−1)^{(p−1)/2}p. Also S₁ is an algebraic integer of trace 0, so S₁ = t√D with t a nonzero integer, and √D = ±∏ g_p with g_p = Σ_a χ_p(a)ζ_p^a the quadratic Gauss sum.
+* Otherwise ℚ(S₁) is a quadratic field K of conductor c(S₁). Its conductor is the absolute value of its discriminant D. Since ℚ_c(S₁) = ℚ_M and the odd part of M is squarefree, |D| is that odd part and D ≡ 1 (mod 4), so D = ∏_{p | M odd} p\*, where p\* = (−1)^{(p−1)/2}p. Also S₁ is an algebraic integer of trace 0, so S₁ = t√D with t a nonzero integer, and √D = ±∏ g_p with g_p = Σ_a χ_p(a)ζ_p^a the quadratic Gauss sum.
 
 *Counting terms.* On ℚ_M = ⊗_p ℚ(ζ_p) let f = ⊗_p f_p with f_p(ζ_p^a) = χ_p(a) for a ≠ 0. This is consistent with f_p(1) = 0, because Σ_a χ_p(a) = 0. So |f| ≤ 1 on every root of unity of ℚ_M, while f(∏ g_p) = ∏ (p − 1) = φ(M). Applying f to the n terms of ρ₁X′ gives n ≥ |t|·φ(M). ∎
 
@@ -161,7 +161,7 @@ A column is a shortest presentation of its sum, so two columns whose sums differ
 2. **11 divides L and 13 does not.** Then X′ ⊂ μ₂₃₁₀, and some block has largest prime 11 and weight 12, 14 or 16. By Lemma P, either X′ ⊂ μ₁₅₄ (the block is a rotation of (R₁₁:R₇)), or at least six terms of X′ lie in μ₃₃₀. This leaves three cases.
    * *X′ ⊂ μ₁₅₄.* Either φ(M) ≤ 10, or φ(M) = 60 > 8 and Corollary Q gives |PG(X)| ≤ 30.
    * *At least six terms in μ₃₃₀, but not all eight.* A root of μ₂₃₁₀ outside μ₃₃₀ has order divisible by 7. So at the prime 7 the column 0 holds six or seven terms and the one or two remaining terms lie in other columns: r is 2 or 3, and 2r < 7. By Lemma C the bound of Lemma 5 holds for the structures 7+1, 6+2 and 6+1+1, which gives |PG(X)| ≤ 24.
-   * *X′ ⊂ μ₃₃₀.* Suppose |PG(X)| > 36. The group G = Gal(ℚ_M/ℚ) has order 10, 20, 40 or 80, so PG(X) has index at most 2 in G and contains every square of G. In particular it contains σ, the square of ζ₁₁ ↦ ζ₁₁². By Lemma σ a rotation of X is {ζ₁₁^j : j ∈ C} ∪ X₀ with X₀ three roots of μ₃₀. Replacing ζ₁₁ by ζ₁₁² does not change |PG|, so C may be taken to be the squares. The script (part 3) goes through all 4960 such multisets. Exactly 52 have |PG| > 36, all with |PG| = 40. In each of them the three roots of X₀ are not a shortest presentation: 40 contain a pair w, −w, 8 sum to zero, and in 4 two of the roots add up to a single root. So X is not shortest, a contradiction.
+   * *X′ ⊂ μ₃₃₀.* Here 11 divides M, because the block has 11 in its ratio conductor. Suppose |PG(X)| > 36. The group G = Gal(ℚ_M/ℚ) has order 10, 20, 40 or 80, so PG(X) has index at most 2 in G and contains every square of G. In particular it contains σ, the square of ζ₁₁ ↦ ζ₁₁². By Lemma σ a rotation of X is {ζ₁₁^j : j ∈ C} ∪ X₀ with X₀ three roots of μ₃₀. Replacing ζ₁₁ by ζ₁₁² does not change |PG|, so C may be taken to be the squares. The script (part 3) goes through all 4960 such multisets. Exactly 52 have |PG| > 36, all with |PG| = 40. In each of them the three roots of X₀ are not a shortest presentation: 40 contain a pair w, −w, 8 sum to zero, and in 4 two of the roots add up to a single root. So X is not shortest, a contradiction.
 3. **Neither 11 nor 13 divides L.** Then X′ ⊂ μ₂₁₀, and as in Theorem 7, |PG(X)| ≤ 24. ∎
 
 ## 5. The witnesses
