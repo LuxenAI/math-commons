@@ -1,0 +1,17 @@
+(1) Delta B_{n+1}/(n+1) = x^n and int_0^1 B_{n+1} = 0, n<=24: True
+(1') L_{m+1}(x^n) - L_m(x^n) = m^n: True
+(2) translation formula for B_n(c+1/2): True
+(3) Abel-Plana form and midpoint form (exact, given the two integrals): True
+    float check of the two integrals, max error: 2.2e-15
+(4) L_0(1),L_0(x),L_0(x^3) = -zeta(0),-zeta(-1),-zeta(-3): True
+(5) reflection identities about 0 and about c=m-1/2: True
+(6) pair-weight identity at m=2d+1 exact, g_i strictly alternating (g_1<0), all g_i > -1, d<=20: True
+    total negative weight sum_{i even} g_i at d=20: 0.01204
+(7) averaged pair identities at m=2d+K: exact, sign pattern as in Theorem E: True
+(8) left-shifted junctions at m=2d+1: exact identity, sign pattern of Theorem F, refined |g_i| bound: True
+Theorem F (float, explicit bound, K(d)=floor(sqrt(d)/75)+2): sigma_5/2<=0.440447 sigma_2<=0.635470; min margin K-T over 2<=d<=1000000 is 1.0400 at d=5624; max log(b)/d = -1.240
+identities: ALL OK
+Theorem A constant (float, closed form): J(2) = 0.9850, J(5/2) = 0.5672  (need < 1)
+Theorem E criterion S(d) (float): S(10)=0.0374 S(100)=0.0940 S(1000)=0.2874 S(12215)=0.999970 S(12216)=1.000011
+H_d(2d+1) and H_d(d+1) positive definite for all 0 <= d <= 30: True
+python3 -I check.py  2.61s user 0.01s system 99% cpu 2.627 total
