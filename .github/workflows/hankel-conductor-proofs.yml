@@ -8,6 +8,7 @@ on:
       - 'research/bernoulli-hankel/centered-bound/**'
       - 'research/bernoulli-hankel/shifted-sums/**'
       - 'research/bernoulli-hankel/integer-minimum/**'
+      - 'research/bernoulli-hankel/limiting-ratio/**'
       - 'research/six-root-conductor/ten-root/**'
   push:
     branches: [main]
@@ -17,6 +18,7 @@ on:
       - 'research/bernoulli-hankel/centered-bound/**'
       - 'research/bernoulli-hankel/shifted-sums/**'
       - 'research/bernoulli-hankel/integer-minimum/**'
+      - 'research/bernoulli-hankel/limiting-ratio/**'
       - 'research/six-root-conductor/ten-root/**'
 permissions:
   contents: read
@@ -68,3 +70,10 @@ jobs:
           python -I -B review/formula_check.py
           python -I -B sample_thresholds.py ../centered-bound/pivots.py > "$RUNNER_TEMP/minima.txt"
           diff -u sample_thresholds.txt "$RUNNER_TEMP/minima.txt"
+      - name: Check the identities and constant in the limiting-ratio proof
+        working-directory: research/bernoulli-hankel/limiting-ratio
+        run: |
+          python -I -B lower_check.py
+          python -I -B finite_upper_check.py
+          python -I -B review/joint_check.py
+          python -I -B review/upper_check.py

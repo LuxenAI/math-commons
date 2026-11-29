@@ -16,7 +16,7 @@ Given a degree $d\ge0$, how small can an integer $m$ be while the Hankel matrix 
 
 At each smaller neighbor the first $d$ pivots are positive and the final pivot is strictly negative. At the stated minimum all $d+1$ pivots are positive. The computation uses exact rational moments and outward-rounded interval arithmetic, aborting if any interval contains zero. The rank-one positive update then rules out every earlier integer. [Certificate output](sample_thresholds.txt) · [Earlier complete table through degree 220](../threshold/staircase_220.txt)
 
-**What is open.** Does $m_*(d)/d$ have a limit? The existing model predicts the solution of $c\operatorname{artanh}(c)=1$, about $0.83355656$. The evidence above neither proves existence nor identifies the constant. Even if the prediction holds, no fixed affine rounding rule $\lfloor\alpha d+\beta\rfloor$ or $\lceil\alpha d+\beta\rceil$ reproduces all the integer answers. [Model](../threshold/README.md#5-a-heuristic-for-the-threshold-constant) · [Four exact counterexample values](formula.md#practical-exact-evaluation)
+**Limiting ratio.** A [two-sided proof](../limiting-ratio/README.md) now shows that $m_*(d)/d$ converges to the unique solution of $c\operatorname{artanh}(c)=1$, about $0.83355656$. This proves the leading term predicted in the [earlier model](../threshold/README.md#5-a-heuristic-for-the-threshold-constant). The size of the next-order correction remains open. [Four exact values excluding every fixed affine rounding rule](formula.md#practical-exact-evaluation)
 
 ## Replay
 
