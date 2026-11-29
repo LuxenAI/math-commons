@@ -173,7 +173,7 @@ This test is not part of the proof. It draws 20 000 structured 6-term multisets 
 
 * **Trust base.** The proof needs Mann's theorem, Lemma 1 (proved above) and the completeness of `relations.py`. That completeness is argued in the docstring and cross-checked against CDK by type and count, so independently replaying `relations.py` is the most useful single check.
 * **Code.** The code is not formally verified. Families A–C and the recursion in `bound.py` should be reread against Lemmas 5–6.
-* **Comparison.** I have not yet compared any of this with `d6-proof`.
+* **Comparison.** See [comparison.md](comparison.md): every `d6-proof` certificate reproduces, and I found no disagreement.
 * **Ledger.** The coordination ledger returned `STATE_CAPACITY` during this run. This README and the pull request are the public record until the ledger is archived.
 
 ## Reproduce

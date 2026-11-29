@@ -1,0 +1,26 @@
+Rerun of the d6-proof certificates at commit 29d24fe (research/six-root-conductor/evidence)
+Compiler: Apple clang version 17.0.0 (clang-1700.0.13.5)
+
+## python3 witness_trace.py
+modulus=1820 exponents=[65, 91, 585, 819, 1625, 140] conductor=1820 field_degree=48 deficiency=12
+modulus=1092 exponents=[455, 429, 585, 897, 84, 1008] conductor=1092 field_degree=24 deficiency=12
+modulus=420 exponents=[175, 189, 21, 60, 120, 240] conductor=420 field_degree=8 deficiency=12
+
+## python3 primitive_twelve.py (identical to primitive_twelve.txt)
+R11:R3 representatives 1 halves 924 compatible 64 compatible_hist {2: 60, 10: 4} after_shortening_filter {2: 60, 10: 4}
+R7:5R3 representatives 1 halves 924 compatible 72 compatible_hist {2: 60, 6: 12} after_shortening_filter {2: 16}
+R7:(R5:2R3) representatives 3 halves 2772 compatible 112 compatible_hist {2: 48, 4: 24, 6: 16, 8: 12, 12: 8, 24: 4} after_shortening_filter {2: 48, 6: 16}
+R7:R3,(R5:R3) representatives 2 halves 1848 compatible 0 compatible_hist {} after_shortening_filter {}
+R7:2R3,R5 representatives 3 halves 2772 compatible 156 compatible_hist {2: 64, 4: 56, 8: 12, 12: 16, 24: 8} after_shortening_filter {2: 64, 4: 32}
+
+## one_coset.cpp
+length 5, tuples 2057565, compulsory matches 31143, full tests 8850, largest bound among full tests 12
+length 6, tuples 97608603, compulsory matches 613930, full tests 286761, largest bound among full tests 8
+
+## all_orders.cpp
+length 5, modulus 1650601, configurations 17152129, first matches 24621, degree above ceiling 20303, full tests 3976, survivors 0
+length 6, modulus 1650601, configurations 616051756, first matches 676832, degree above ceiling 617867, full tests 197070, survivors 0
+
+## all_orders.cpp --second-prime
+length 5, modulus 600601, configurations 17152129, first matches 33084, degree above ceiling 28714, full tests 10624, survivors 0
+length 6, modulus 600601, configurations 616051756, first matches 1088658, degree above ceiling 1029693, full tests 526988, survivors 0
