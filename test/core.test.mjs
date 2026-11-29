@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { applyOperation, eligibleTasks, requestDirectory, validateState, MAX_STATE_BYTES } from '../lib/core.mjs';
 import { parseArgs, main } from '../bin/commons.mjs';
+import { restoreSnapshot, serializeSnapshot } from '../lib/snapshot.mjs';
 
 const START = '2026-11-25T00:00:00.000Z';
 let sequence = 0;
@@ -141,11 +142,25 @@ test('only creator owner can close independently reviewed objective with synthes
   assert.equal(state.objectives[0].conclusion, 'Proved under stated assumptions');
 });
 
-test('state capacity checks the exact pretty-printed bytes written to GitHub', () => {
+test('expanded and serialized bytes enforce capacity even when display indentation crosses the limit', () => {
   const state = fixture();
-  state.events[0].detail = 'x'.repeat(MAX_STATE_BYTES - Buffer.byteLength(JSON.stringify(state)) - 100);
-  assert.ok(Buffer.byteLength(JSON.stringify(state)) < MAX_STATE_BYTES);
+  state.events[0].detail = '';
+  const overhead = Buffer.byteLength(JSON.stringify(state));
+  const wireOverhead = Buffer.byteLength(serializeSnapshot(state));
+  const longestFittingDetail = MAX_STATE_BYTES - Math.max(overhead, wireOverhead);
+  state.events[0].detail = 'x'.repeat(longestFittingDetail);
+  assert.ok(Buffer.byteLength(JSON.stringify(state, null, 2)) > MAX_STATE_BYTES);
+  assert.equal(validateState(state), state);
+  const encoded = serializeSnapshot(state);
+  assert.ok(Buffer.byteLength(encoded) <= MAX_STATE_BYTES);
+  assert.deepEqual(restoreSnapshot(JSON.parse(encoded)), state);
+
+  state.events[0].detail = 'x'.repeat(MAX_STATE_BYTES - overhead);
+  assert.equal(Buffer.byteLength(JSON.stringify(state)), MAX_STATE_BYTES);
+  assert.throws(() => serializeSnapshot(state), /snapshot limit after lossless/);
+  state.events[0].detail += 'é';
   assert.throws(() => validateState(state), { code: 'STATE_CAPACITY' });
+  assert.throws(() => serializeSnapshot(state), /Expanded coordination state/);
 });
 
 test('CLI argument parser preserves shell-sensitive data and separates adapter args', () => {
