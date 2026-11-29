@@ -153,6 +153,17 @@ def halves(j, need_prime, forbid_prime):
     return sorted(d for d in out if is_minimal(list(d)))
 
 
+def halves_all(j, allowed):
+    """Shortest j-term halves of minimal vanishing sums of weight 2j whose
+    primes all lie in `allowed` (used by coset210.py)."""
+    out = set()
+    for rel in RELS.get(2 * j, []):
+        if set(primes_used(rel)) <= set(allowed):
+            for D in combinations(rel, j):
+                out.add(canon(D))
+    return sorted(d for d in out if is_minimal(list(d)))
+
+
 def scan(family, Xs, level, threshold, results, n):
     """Exact |PG| for every minimal X whose modular count reaches threshold."""
     ts = [lift_unit(t, level) for t in range(1, level + 1) if gcd(t, level) == 1]

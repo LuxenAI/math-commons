@@ -1,0 +1,9 @@
+shortest halves in mu_210 by size: {3: 12, 4: 64, 5: 300, 6: 13320}
+  after j = 3: visited 18787440, passed prefilter 97512, exact shortest orders {2: 116, 4: 6}
+  after j = 4: visited 20205360, passed prefilter 117696, exact shortest orders {2: 116, 3: 8, 4: 6, 6: 4}
+  after j = 5: visited 20268360, passed prefilter 118536, exact shortest orders {2: 116, 3: 8, 4: 6, 6: 4}
+  after j = 6: visited 20281680, passed prefilter 118848, exact shortest orders {2: 116, 3: 8, 4: 6, 6: 4}
+configurations visited: 20281680
+shortest configurations with exact stabilizer > 8: 0
+largest exact stabilizer among shortest survivors: 6
+python3 coset210.py  309.02s user 1.14s system 99% cpu 5:11.91 total
