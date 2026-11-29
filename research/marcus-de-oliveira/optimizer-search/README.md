@@ -269,6 +269,8 @@ It does not show the following:
 
 Use Python 3 with NumPy, SciPy, SymPy and mpmath. For a bounded replay, run `python -I -B test_toolkit.py` from [lib/](lib/) for 45 checks. From [joint5/](joint5/), run `python -I -B hpcheck.py runs/cA_0.4.json 4 60`. All four archived positive floating-point margins become negative at 60 digits.
 
+The original edge-Hessian point records are archived for [dimension six](https://github.com/g4nesh/math-commons/blob/a31866d4cd0c1cbdbb183fa97730e3bbc83d5568/research/marcus-de-oliveira/optimizer-search/joint67/runs/n6_edgehess_s611.json) and [dimension seven](https://github.com/g4nesh/math-commons/blob/a31866d4cd0c1cbdbb183fa97730e3bbc83d5568/research/marcus-de-oliveira/optimizer-search/joint67/runs/n7_edgehess_s711.json). The dimension-six run recorded 6,345 points before the concyclic-spectrum filter was added. Applying that filter to the original samples leaves [4,713 points](joint67/runs/n6_edgehess_s611_nonconcyclic.json). The current script applies the filter during generation.
+
 The longer examples below run from their named folders. Use a scratch checkout because several commands overwrite archived outputs. The joint search files store the command and seed in their summaries. Structured runs record their arguments in `argv`; the [structured report](structured/README.md) documents historical code differences. The Hermitian runs record seeds and options in their summaries, with batch arguments in the [list files](hermitian/). Time-limited searches can complete different numbers of restarts on different machines.
 
 ```
@@ -292,8 +294,9 @@ python joint67.py 6 generic,ostar,dft,tensor,dsum,edge 3000 601 runs/n6_free_s60
 python joint67.py 6 generic,ostar,dft,tensor,dsum,edge 3000 602 runs/n6_constr_s602.json --dperm 0.15 --dblock 0.15 --sep 0.05 --mu 10000 --time 300
 python joint67.py 7 generic,ostar,dft,tensor,dsum,edge 3000 701 runs/n7_free_s701.json --sep 0.02 --time 330
 python joint67.py 7 generic,ostar,dft,tensor,dsum,edge 3000 702 runs/n7_constr_s702.json --dperm 0.15 --dblock 0.15 --sep 0.05 --mu 10000 --time 360
-python edgehess.py 6 1000 611 runs/n6_edgehess_s611.json --time 200
-python edgehess.py 7 1000 711 runs/n7_edgehess_s711.json --time 220
+# Fresh time-limited runs with the current concyclic-spectrum filter
+python edgehess.py 6 1000 611 runs/n6_edgehess_replay.json --time 200
+python edgehess.py 7 1000 711 runs/n7_edgehess_replay.json --time 220
 python hpcheck.py hp_checked_configs.json runs/n6_free_s601.json runs/n6_constr_s602.json runs/n7_free_s701.json runs/n7_constr_s702.json
 
 # lifted/
