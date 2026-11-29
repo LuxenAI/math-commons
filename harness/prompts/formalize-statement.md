@@ -7,20 +7,10 @@ maxTurns: 100
 writes: ["formal/**", "STATEMENT_REVIEW.md"]
 inputs: [{"use": "file:STATEMENT.md", "priority": 1}, {"use": "section:PROOF.md#statement", "priority": 1}, {"use": "section:MAP.md#objects-and-conventions", "priority": 2}, {"use": "lean:project", "priority": 2}]
 ---
-# Step: formalize the statement only (no proof yet)
+# Encode the statement for an independent audit
 
-Write the Lean 4 statement of the target as a definition `def Claim : Prop := …` in `formal/<Root>/Statement.lean`, plus any definitions it needs in the same namespace. **Do not prove anything in this step.** A separate auditor (another model) will compare your statement with the source; after it passes, its fingerprint is pinned and the proof must prove exactly that `Claim` (or `¬ Claim` for a disproof).
+Define `Claim : Prop` in `formal/<Root>/Statement.lean`. Use the pinned toolchain and project dependencies. Mirror the source’s quantifiers, domains and conventions, including boundary cases. Prefer existing transparent definitions or introduce minimal definitions in the campaign namespace. Document consequential ambiguities for the auditor.
 
-## Why statement-first
+Keep the statement free of `sorry`, `axiom`, `opaque`, custom syntax, instance overrides or tricks with `noncomputable`. Leave `formal/<Root>/Main.lean` containing only `import <Root>.Statement`. Run `lake build`.
 
-The commonest way an AI formalization goes wrong is not an unsound proof but a proof of the wrong statement: a missing hypothesis, `ℕ` where the source means positive integers, `≤` for `<`, a finite range where the source quantifies over all `n`, a definition that makes the claim vacuous. Fixing the statement before proving removes the temptation to adjust it to whatever is provable.
-
-## Rules
-
-- Use the pinned toolchain in `formal/lean-toolchain` and the dependencies in `formal/lakefile.toml`. Prefer Mathlib definitions when the project depends on Mathlib; otherwise define minimal, transparent versions and keep them in the campaign namespace (the auditor sees every project definition the statement uses).
-- Literal fidelity over elegance: mirror the source's quantifiers and domains. If the source has an ambiguity, write a comment naming the reading you chose and why.
-- No `sorry`, `axiom`, `opaque`, `noncomputable` tricks, custom syntax or instance overrides in the statement files.
-- `lake build` must succeed. Add `formal/<Root>/Main.lean` containing only `import <Root>.Statement` for now.
-- Write `STATEMENT_REVIEW.md` draft section `## Formalization notes` (the auditor completes the rest): a table `| Source condition | Lean representation | Note |` with one row per hypothesis, quantifier and convention.
-
-Return the Lean configuration: modules (e.g. `["Root.Main"]`), claim (`Root.Claim`), main (`Root.main`, the theorem the next step will prove), namespace (`Root`), and any required endpoint names.
+Write a table under `## Formalization notes` in `STATEMENT_REVIEW.md` using `| Source condition | Lean representation | Note |`. Return modules, claim name, main theorem name, namespace and required endpoints. A fresh auditor checks the statement before its fingerprint is pinned.

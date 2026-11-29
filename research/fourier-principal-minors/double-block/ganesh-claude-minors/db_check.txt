@@ -1,0 +1,20 @@
+1. Proposition 1 modulo a prime l = 1 (mod N)
+   Z_15 x Z_7: identity holds modulo 1000000891 in 20 of 20 random sets
+   Z_10 x Z_11: identity holds modulo 1000000321 in 20 of 20 random sets
+   Z_21 x Z_5: identity holds modulo 1000000891 in 20 of 20 random sets
+2. Theorem 2 on base 10 above 11, 11-adically (precision 11^12)
+   delta = 1, nested (B' inside B): 30 sets, v(D_K) = e + 10 * delta * v_11(d_S) in all; window coefficients of order <= 9 all zero in this chart for 30
+   delta = 1, not nested: 30 sets, v(D_K) = e + 10 * delta * v_11(d_S) in all; window coefficients of order <= 9 all zero in this chart for 30
+   delta = 2, nested (B' inside B): 30 sets, v(D_K) = e + 10 * delta * v_11(d_S) in all; window coefficients of order <= 9 all zero in this chart for 30
+   delta = 2, not nested: 30 sets, v(D_K) = e + 10 * delta * v_11(d_S) in all; window coefficients of order <= 9 all zero in this chart for 30
+   delta = 3, nested (B' inside B): 30 sets, v(D_K) = e + 10 * delta * v_11(d_S) in all; window coefficients of order <= 9 all zero in this chart for 30
+   delta = 3, not nested: 30 sets, v(D_K) = e + 10 * delta * v_11(d_S) in all; window coefficients of order <= 9 all zero in this chart for 30
+   total 180 double blocks
+   contrast, 40 sets with S x B inside K and |B| = sigma + 1, but the fibres outside S not inside one of them (their union has sigma + 1 elements): v(D_K) - e = 1 in 38 sets, 2 in 2 sets
+   Theorem 2(ii) and Proposition 3, 40 sets with S x B inside K, multiplicity beta - sigma = 2 or 3, and union U of the fibres outside S of sigma + 1 < beta elements: window coefficients of order <= 9 all zero, v(D_K) >= e + 10 (beta - |U|) v_11(d_S) in all; excess over this bound: 1 in 39 sets, 6 in 1 sets
+3. Order 105: index sets with a double block for C (C x B inside K, |B| = s + delta = least fibre size over C; fibres outside C inside one of them, of size s)
+   exact number by multiplicity delta of C: 1: 190163408541556373 (2^57.40); 2: 909669954957134 (2^49.69); 3: 2886752885947 (2^41.39); 4: 5788651820 (2^32.43); 5: 6739845 (2^22.68); 6: 4018 (2^11.97); 7: 1 (2^0.00)
+   total 191075971044795138 (2^57.41); every one of them satisfies the hypotheses of Theorem 2, so its minor is nonzero
+   index sets with C x B inside K, |B| = s + delta, whose fibres outside C are not inside one of them but have a union of fewer than s + delta elements (window polynomial zero by Proposition 3, minor not decided): delta = 2: 353196561379539990 (2^58.29); delta = 3: 95280324931064280 (2^56.40); delta = 4: 3295421992451190 (2^51.55); delta = 5: 7133213615010 (2^42.70); delta = 6: 130434150 (2^26.96); total 451779441647104620 (2^58.65)
+   2000 random double blocks that are not nested (multiplicity 1, 2, 3; levels 1..5): minor zero modulo 1000000891 in 0
+all checks passed

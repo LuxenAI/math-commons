@@ -1,0 +1,41 @@
+1. Principal minors of F_13: 73 affine orbits of nonempty subsets; norms recovered modulo a product of 11 primes (largest norm has 87 digits).
+   Prime support of the norms: [3, 5, 13, 29, 53, 79, 131, 313, 443, 521, 599, 677, 911, 1223, 1327, 2081, 5591, 6553, 131561]
+   3: 12 orbits, subset sizes [3, 4, 5, 6, 7, 8, 9, 10]
+   5: 4 orbits, subset sizes [4, 5, 8, 9]
+   13: 72 orbits, subset sizes [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]
+   29: 2 orbits, subset sizes [6, 7]
+   53: 14 orbits, subset sizes [3, 4, 5, 6, 7, 8, 9, 10]
+   79: 8 orbits, subset sizes [4, 5, 6, 7, 8, 9]
+   131: 2 orbits, subset sizes [6, 7]
+   313: 2 orbits, subset sizes [6, 7]
+   443: 2 orbits, subset sizes [5, 8]
+   521: 2 orbits, subset sizes [5, 8]
+   599: 2 orbits, subset sizes [4, 9]
+   677: 2 orbits, subset sizes [6, 7]
+   911: 2 orbits, subset sizes [5, 8]
+   1223: 2 orbits, subset sizes [5, 8]
+   1327: 2 orbits, subset sizes [4, 9]
+   2081: 4 orbits, subset sizes [5, 6, 7, 8]
+   5591: 2 orbits, subset sizes [6, 7]
+   6553: 2 orbits, subset sizes [6, 7]
+   131561: 2 orbits, subset sizes [6, 7]
+2. Exceptional primes other than 13
+   p = 3: residue field 3^3, 4 charts; singular subsets per chart [416, 208, 416, 208], sizes [3, 4, 5, 6, 7, 8, 9, 10]; covering chain: exists; other presentation, base 3 above 13: 0 singular principal minors  =>  P(39) holds
+   p = 5: residue field 5^4, 3 charts; singular subsets per chart [78, 78, 78], sizes [4, 5, 8, 9]; covering chain: exists; other presentation, base 5 above 13: 0 singular principal minors  =>  P(65) holds
+   p = 29: residue field 29^3, 4 charts; singular subsets per chart [0, 52, 0, 52], sizes [6, 7]; covering chain: none  =>  P(377) holds
+   p = 53: residue field 53^1, 12 charts; singular subsets per chart [156, 156, 208, 156, 156, 208, 208, 156, 208, 208, 156, 208], sizes [3, 4, 5, 6, 7, 8, 9, 10]; covering chain: none  =>  P(689) holds
+   p = 79: residue field 79^1, 12 charts; singular subsets per chart [52, 156, 156, 156, 52, 52, 52, 156, 156, 156, 52, 52], sizes [4, 5, 6, 7, 8, 9]; covering chain: none  =>  P(1027) holds
+   p = 131: residue field 131^1, 12 charts; singular subsets per chart [52, 0, 0, 52, 0, 52, 52, 0, 0, 52, 52, 0], sizes [6, 7]; covering chain: none  =>  P(1703) holds
+   p = 313: residue field 313^1, 12 charts; singular subsets per chart [52, 52, 52, 0, 0, 0, 52, 0, 52, 0, 0, 52], sizes [6, 7]; covering chain: none  =>  P(4069) holds
+   p = 443: residue field 443^1, 12 charts; singular subsets per chart [0, 0, 52, 0, 52, 52, 52, 0, 52, 52, 0, 0], sizes [5, 8]; covering chain: none  =>  P(5759) holds
+   p = 521: residue field 521^1, 12 charts; singular subsets per chart [0, 52, 52, 52, 52, 52, 0, 0, 52, 0, 0, 0], sizes [5, 8]; covering chain: none  =>  P(6773) holds
+   p = 599: residue field 599^1, 12 charts; singular subsets per chart [0, 0, 52, 52, 52, 52, 52, 0, 0, 0, 52, 0], sizes [4, 9]; covering chain: none  =>  P(7787) holds
+   p = 677: residue field 677^1, 12 charts; singular subsets per chart [0, 0, 0, 52, 52, 52, 0, 52, 0, 52, 52, 0], sizes [6, 7]; covering chain: none  =>  P(8801) holds
+   p = 911: residue field 911^1, 12 charts; singular subsets per chart [0, 0, 52, 52, 0, 0, 52, 0, 52, 52, 0, 52], sizes [5, 8]; covering chain: none  =>  P(11843) holds
+   p = 1223: residue field 1223^1, 12 charts; singular subsets per chart [0, 52, 52, 52, 0, 0, 52, 52, 0, 0, 0, 52], sizes [5, 8]; covering chain: none  =>  P(15899) holds
+   p = 1327: residue field 1327^1, 12 charts; singular subsets per chart [0, 52, 0, 52, 0, 52, 0, 52, 52, 0, 52, 0], sizes [4, 9]; covering chain: none  =>  P(17251) holds
+   p = 2081: residue field 2081^1, 12 charts; singular subsets per chart [52, 52, 52, 52, 52, 52, 52, 52, 52, 52, 52, 52], sizes [5, 6, 7, 8]; covering chain: none  =>  P(27053) holds
+   p = 5591: residue field 5591^1, 12 charts; singular subsets per chart [0, 0, 52, 52, 52, 0, 52, 0, 0, 0, 52, 52], sizes [6, 7]; covering chain: none  =>  P(72683) holds
+   p = 6553: residue field 6553^1, 12 charts; singular subsets per chart [0, 52, 52, 0, 52, 52, 0, 0, 52, 52, 0, 0], sizes [6, 7]; covering chain: none  =>  P(85189) holds
+   p = 131561: residue field 131561^1, 12 charts; singular subsets per chart [0, 0, 52, 0, 0, 0, 52, 0, 52, 52, 52, 52], sizes [6, 7]; covering chain: none  =>  P(1710293) holds
+3. P(13 p) holds for every prime p other than 13.

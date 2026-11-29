@@ -1,35 +1,14 @@
 ---
 name: discovery-loop
-description: Drive a Math Commons discovery campaign (screen → map → explore → draft → review → formalize → publish) with harness/bin/discover.mjs, either autonomously with claude/codex runtimes or step by step inside this interactive session. Use when asked to start, continue, resume or check a campaign on an open conjecture, or to run "the harness".
+description: Start, resume or inspect a Math Commons mathematical discovery campaign with harness/bin/discover.mjs, using Claude Code, Codex or one manual role at a time.
 ---
 
 # Discovery loop
 
-The harness owns state, gates and routing; you supply mathematics one step at a time. Never hand-edit `campaign.json`, `CAPSULE.md`, ledgers, receipts or review records.
+**Operator.** From the repo root use `npm run --silent discover -- next SLUG` to see the next action. The CLI examples below abbreviate this prefix to `discover`. On a handoff, inspect `discover graph SLUG` and follow one relevant node. The full reports stay in the campaign. For new work, run `discover reconcile` first, then `discover new SLUG --title "…" --source URL` and fill `STATEMENT.md`.
 
-## Orient (cheap)
+**Worker.** Start from your assigned step prompt. Test one direction’s falsifier, save the evidence or first obstruction, and name the next action. Draft and review follow the proof’s claim dependencies. A fresh reviewer, certificate verifier or statement auditor reads only its role inputs and the evidence they reference. Use a fresh session with an eligible identity for independent work.
 
-```sh
-node harness/bin/discover.mjs status            # all campaigns
-node harness/bin/discover.mjs status SLUG       # gate checks + the next action
-cat campaigns/SLUG/CAPSULE.md                    # the only state you need to start
-```
+**Run.** `discover pack SLUG --role ROLE` previews context without a model. For manual work, `discover step SLUG --runtime manual --as ID` assigns the next action. If it produces a run, use its `prompt.md` and `schema.json`, write only the assigned artifacts and `.runs/RUN/answer.json`, then `discover record SLUG RUN`. For an authorized autonomous run, set a stage and step bound, e.g. `discover run SLUG --until review --max-steps 20`.
 
-Expand a locator only when the next decision needs it: `discover show campaigns/SLUG/PROOF.md#c3`, `discover outline FILE`.
-
-## Run
-
-- Autonomous, bounded: `node harness/bin/discover.mjs run SLUG --until review --max-steps 20`. It stops at a stage, a parked/rejected campaign, a pending manual run, three failed runs or the token budget.
-- One step: `discover step SLUG`. See what it would do first: `discover next SLUG`.
-- Inside this session (no subprocess model): `discover step SLUG --runtime manual --as claude-interactive`, read `campaigns/SLUG/.runs/RUN/prompt.md`, do exactly that step (write only the listed paths), write the JSON answer to `.runs/RUN/answer.json` matching `.runs/RUN/schema.json`, then `discover record SLUG RUN`.
-  - Do not review your own draft in the same session: independence is checked by identity. Use a subagent (math-referee) or the other runtime for reviews.
-
-## New campaign
-
-`discover new SLUG --title "..." --source URL` then fill `STATEMENT.md` (exact statement, source with statement number, conventions, scope) before the screen step. Use `discover scout --area "..."` to find candidates; the screen gate rejects prior resolutions and low-impact targets.
-
-## When something stops
-
-- `parked`: read the last history line in the capsule; fix the cause, then `discover set SLUG stage STAGE --reason "..."`.
-- Gate failures name the file and fix: `discover gate SLUG`.
-- Before a new target: `discover reconcile` and finish any reviewed-but-unpublished campaign first.
+**Resume or stop.** Check `discover next SLUG` for pending work and `discover gate SLUG` for the failing condition. Finish a pending manual run before starting another. A parked campaign keeps its reports and recorded reason. After resolving the cause an operator can use `discover set SLUG stage STAGE --reason "…"`. The orchestrator owns campaign state, ledgers and receipts.

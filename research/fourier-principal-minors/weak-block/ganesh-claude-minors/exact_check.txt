@@ -1,0 +1,97 @@
+exact_check.py -- Theorem W of the weak-block report; exact valuations in (Z/q^r)[zeta_q]
+bound = e + (q-1)(beta-sigma-1) v_q(d_S) + 1; 'equality' means v(D_K) = bound
+
+0. arithmetic: ring identities, product against schoolbook, inverses, det_val against a Laplace
+   expansion on matrices with entries of mixed valuation, Lemma 0(a): 2976 tests passed
+   v(D_K) by elimination against the valuation of Bird's division-free determinant, index sets
+   with 11 to 17 elements on bases 10/11 and 12/13: 15/15 agree
+
+1. base 10 above 11, charts eta = 2, 6, 7, 8 mod 11, r = 12; S x B in K, random B, U, fibres
+ 1a. random sets under (W1)-(W3), S among the singular sets of the chart (sizes 3, 7 or 4, 6)
+  sets: 432  (hypotheses (W1)-(W3) verified from K: 432)
+  (sigma, beta-sigma): sets/Q!=0 -> (1,2): 64/63, (1,3): 48/45, (2,2): 92/59, (2,3): 76/37, (3,2): 76/41, (3,3): 76/45
+  fibres outside S -> sets: 2: 104, 3: 120, 4: 104, 5: 104;  |S| -> sets: 3: 200, 4: 200, 6: 16, 7: 16;  v_q(d_S) -> sets: 1: 432
+  single fibre of size sigma: 74;  several, all of equal sum: 57;  different sums but Q = 0: 11
+  U not inside B: 408;  some fibre over S larger than B: 233;  S+L singular in the chart: 12 (Q != 0 in 6)
+  row sums of Cof.E = d_(S+L) d_S = 0 mod q: 432/432;  Q = -1/2 sum Cof E (s_a - s_a')^2 mod q: 432/432
+  largest pivot valuation 15, precision (q-1) r = 120
+  v(D_K) >= e + (q-1)(beta-sigma-1) v_q(d_S) + 1: 432/432
+  Q != 0: 290 sets, equality in 290;   Q = 0: 142 sets, equality in 0
+  Q = 0, excess over the bound -> sets: 1: 113, 2: 20, 3: 1, 5: 1, 6: 1, 9: 2, 11: 1, 13: 1, 19: 2
+  equality <=> Q != 0: 432/432
+ 1b. the same with S + L singular in the chart too (L = T minus S for singular S < T)
+  sets: 64  (hypotheses (W1)-(W3) verified from K: 64)
+  (sigma, beta-sigma): sets/Q!=0 -> (1,2): 8/8, (1,3): 8/8, (2,2): 12/7, (2,3): 12/7, (3,2): 12/7, (3,3): 12/7
+  fibres outside S -> sets: 2: 8, 3: 24, 4: 8, 5: 24;  |S| -> sets: 3: 32, 4: 32;  v_q(d_S) -> sets: 1: 64
+  single fibre of size sigma: 0;  several, all of equal sum: 19;  different sums but Q = 0: 1
+  U not inside B: 62;  some fibre over S larger than B: 31;  S+L singular in the chart: 64 (Q != 0 in 44)
+  row sums of Cof.E = d_(S+L) d_S = 0 mod q: 64/64;  Q = -1/2 sum Cof E (s_a - s_a')^2 mod q: 64/64
+  largest pivot valuation 15, precision (q-1) r = 120
+  v(D_K) >= e + (q-1)(beta-sigma-1) v_q(d_S) + 1: 64/64
+  Q != 0: 44 sets, equality in 44;   Q = 0: 20 sets, equality in 0
+  Q = 0, excess over the bound -> sets: 1: 1, 9: 2, 10: 1, 11: 1, 12: 3, 13: 6, 14: 1, 15: 1, 19: 4
+  equality <=> Q != 0: 64/64
+   time so far 21 s
+
+2. base 12 above 13, charts eta = 2, 6, 7, 11 mod 13, r = 8
+  sets: 158  (hypotheses (W1)-(W3) verified from K: 158)
+  (sigma, beta-sigma): sets/Q!=0 -> (1,2): 28/25, (1,3): 21/19, (2,2): 32/15, (2,3): 34/18, (3,2): 20/7, (3,3): 23/14
+  fibres outside S -> sets: 2: 40, 3: 50, 4: 36, 5: 32;  |S| -> sets: 3: 37, 4: 19, 5: 74, 6: 23, 7: 5;  v_q(d_S) -> sets: 1: 158
+  single fibre of size sigma: 25;  several, all of equal sum: 25;  different sums but Q = 0: 10
+  U not inside B: 153;  some fibre over S larger than B: 75;  S+L singular in the chart: 38 (Q != 0 in 25)
+  row sums of Cof.E = d_(S+L) d_S = 0 mod q: 158/158;  Q = -1/2 sum Cof E (s_a - s_a')^2 mod q: 158/158
+  largest pivot valuation 17, precision (q-1) r = 96
+  v(D_K) >= e + (q-1)(beta-sigma-1) v_q(d_S) + 1: 158/158
+  Q != 0: 98 sets, equality in 98;   Q = 0: 60 sets, equality in 0
+  Q = 0, excess over the bound -> sets: 1: 35, 2: 4, 3: 2, 4: 1, 5: 1, 9: 3, 10: 1, 11: 6, 12: 1, 14: 2, 15: 1, 16: 2, 23: 1
+  equality <=> Q != 0: 158/158
+   time so far 30 s
+
+3. base 18 above 19, charts eta = 2, 3 mod 19, r = 6; S of size 5, 6 with v_19(d_S) = 2, and of size 4
+  sets: 52  (hypotheses (W1)-(W3) verified from K: 52)
+  (sigma, beta-sigma): sets/Q!=0 -> (1,2): 15/13, (1,3): 9/8, (2,2): 15/6, (2,3): 6/3, (3,2): 5/3, (3,3): 2/1
+  fibres outside S -> sets: 2: 18, 3: 18, 4: 16;  |S| -> sets: 4: 12, 5: 21, 6: 19;  v_q(d_S) -> sets: 1: 12, 2: 40
+  single fibre of size sigma: 8;  several, all of equal sum: 6;  different sums but Q = 0: 4
+  U not inside B: 52;  some fibre over S larger than B: 23;  S+L singular in the chart: 3 (Q != 0 in 2)
+  row sums of Cof.E = d_(S+L) d_S = 0 mod q: 52/52;  Q = -1/2 sum Cof E (s_a - s_a')^2 mod q: 52/52
+  largest pivot valuation 41, precision (q-1) r = 108
+  v(D_K) >= e + (q-1)(beta-sigma-1) v_q(d_S) + 1: 52/52
+  Q != 0: 34 sets, equality in 34;   Q = 0: 18 sets, equality in 0
+  Q = 0, excess over the bound -> sets: 1: 12, 2: 2, 17: 1, 35: 3
+  equality <=> Q != 0: 52/52
+   time so far 36 s
+
+4. probes outside the hypotheses, base 10 above 11 (reported only; they do not enter the verdict)
+ 4a. |U| = sigma + 1 = beta (S of multiplicity one), levels k >= beta and k < sigma - 1 not singular;
+     the formula of Theorem W then reads v(D_K) >= e + 1, equality <=> Q != 0
+  sets: 200  (hypotheses (W1)-(W3) verified from K: 0)
+  (sigma, beta-sigma): sets/Q!=0 -> (1,1): 48/45, (2,1): 76/38, (3,1): 76/39
+  fibres outside S -> sets: 2: 44, 3: 52, 4: 52, 5: 52;  |S| -> sets: 3: 100, 4: 100;  v_q(d_S) -> sets: 1: 200
+  single fibre of size sigma: 41;  several, all of equal sum: 26;  different sums but Q = 0: 11
+  U not inside B: 200;  some fibre over S larger than B: 111;  S+L singular in the chart: 6 (Q != 0 in 6)
+  row sums of Cof.E = d_(S+L) d_S = 0 mod q: 200/200;  Q = -1/2 sum Cof E (s_a - s_a')^2 mod q: 200/200
+  largest pivot valuation 13, precision (q-1) r = 120
+  v(D_K) >= e + (q-1)(beta-sigma-1) v_q(d_S) + 1: 200/200
+  Q != 0: 122 sets, equality in 122;   Q = 0: 78 sets, equality in 0
+  Q = 0, excess over the bound -> sets: 1: 56, 2: 15, 3: 2, 4: 2, 9: 3
+  equality <=> Q != 0: 200/200
+ 4b. |U| = sigma + 2 < beta: 216 sets; lower bound of part (ii) of the double-block report,
+     v(D_K) >= e + 10 (beta - sigma - 2) v_11(d_S): 216/216; excess over it, by the number of fibres of size sigma:
+       1 fibre(s) of size sigma -> excess: count  5: 3, 6: 2, 7: 1
+       2 fibre(s) of size sigma -> excess: count  4: 50, 5: 2, 11: 1
+       >= 3 fibre(s) of size sigma -> excess: count  3: 141, 4: 9, 5: 1, 7: 1, 8: 1, 11: 4
+ 4c. (W3) violated below: T_0 = S + (all points outside S) singular, sigma >= 2
+  sets: 64  (hypotheses (W1)-(W3) verified from K: 0)
+  (sigma, beta-sigma): sets/Q!=0 -> (2,2): 16/14, (2,3): 16/12, (3,2): 16/14, (3,3): 16/14
+  fibres outside S -> sets: 2: 32, 4: 32;  |S| -> sets: 3: 32, 4: 32;  v_q(d_S) -> sets: 1: 64
+  single fibre of size sigma: 7;  several, all of equal sum: 1;  different sums but Q = 0: 2
+  U not inside B: 61;  some fibre over S larger than B: 36;  S+L singular in the chart: 37 (Q != 0 in 35)
+  row sums of Cof.E = d_(S+L) d_S = 0 mod q: 64/64;  Q = -1/2 sum Cof E (s_a - s_a')^2 mod q: 64/64
+  largest pivot valuation 15, precision (q-1) r = 120
+  v(D_K) >= e + (q-1)(beta-sigma-1) v_q(d_S) + 1: 64/64
+  Q != 0: 54 sets, equality in 0;   Q = 0: 10 sets, equality in 0
+  Q = 0, excess over the bound -> sets: 1: 4, 2: 4, 11: 2
+  equality <=> Q != 0: 10/64
+
+summary: 0 ok, 1a ok, 1b ok, 2 ok, 3 ok;  sets under the hypotheses: 706;  run time 52 s
+all checks passed

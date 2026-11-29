@@ -1,0 +1,7 @@
+1. Theorem W on base 10 above 11, 11-adically (precision 11^12)
+   120 sets (sigma = 1, 2; beta - sigma = 2, 3; two to four fibres outside S): v(D_K) >= bound + 1 in all; Q != 0 in 93, and v(D_K) = bound + 1 exactly in those; Q = 0 in 27, with v(D_K) - bound = 10 in 1, 13 in 1, 2 in 21, 4 in 1, 5 in 2, 7 in 1
+2. Order 105: C x B inside K with |B| = s + 2, fibres outside C of largest size s and union of s + 1 elements
+   exact number: 353196561379539990 (2^58.29); by level s: 1: 2^46.07, 2: 2^52.63, 3: 2^56.29, 4: 2^57.42, 5: 2^55.84
+   uniform sample of 20000: Q != 0 in one of the two charts, hence minor nonzero by Theorem W: 10155 (50.77%); not decided: 8327 with a single fibre of size s outside C, 1518 with all fibres of size s outside C of equal sum, 0 other
+   minor modulo 1000000891 for the first 400 sampled sets: zero in 0
+all checks passed

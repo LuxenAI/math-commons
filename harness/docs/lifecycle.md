@@ -15,6 +15,8 @@ flowchart LR
   E & D & R & F -.->|retries exhausted| K[parked]
 ```
 
+For a handoff, `discover next SLUG` identifies the pending decision. `discover graph SLUG` opens an operator index of claims, attempts and evidence. A worker begins with its own role prompt. The [context guide](context-economy.md) gives the retrieval rules for each role.
+
 ## Campaign directory
 
 | Path | Written by | Notes |

@@ -19,7 +19,10 @@ export const CLAIM_STATUSES = ['proved', 'cited', 'computed', 'assumed', 'open']
 
 export function parseProof(path) {
   if (!existsSync(path)) return null;
-  const text = readText(path);
+  return parseProofText(readText(path));
+}
+
+export function parseProofText(text) {
   const headings = outline(text);
   const claimsHeading = headings.find(entry => entry.anchor === 'claims');
   const rows = claimsHeading ? tableRows(extract(text, { anchor: 'claims' })) : [];

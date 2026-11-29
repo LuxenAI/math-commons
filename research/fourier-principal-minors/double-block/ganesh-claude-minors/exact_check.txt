@@ -1,0 +1,57 @@
+(0) Self-test: valuation by elimination against a division-free determinant
+  280 random matrices over seven rings, valuation and value agree in 280
+(a) Lemma 0(a), 0(c): valuations of minors of F_q and of P_B in (Z/q^r)[zeta_q]
+  q= 2  (a1) minors of F_q (all): 5, valuation C(m,2) in 5
+         (a2) minors of P_B, m <= |B|, by the bordered determinant: 13, valuation C(m,2) in 13
+         (a3) P_B built entrywise for 2 sets B (integral in all): 80 minors, valuation C(m,2) in 80
+  q= 3  (a1) minors of F_q (all): 19, valuation C(m,2) in 19
+         (a2) minors of P_B, m <= |B|, by the bordered determinant: 100, valuation C(m,2) in 100
+         (a3) P_B built entrywise for 3 sets B (integral in all): 120 minors, valuation C(m,2) in 120
+  q= 5  (a1) minors of F_q (all): 251, valuation C(m,2) in 251
+         (a2) minors of P_B, m <= |B|, by the bordered determinant: 300, valuation C(m,2) in 300
+         (a3) P_B built entrywise for 5 sets B (integral in all): 200 minors, valuation C(m,2) in 200
+  q= 7  (a1) minors of F_q (all): 3431, valuation C(m,2) in 3431
+         (a2) minors of P_B, m <= |B|, by the bordered determinant: 300, valuation C(m,2) in 300
+         (a3) P_B built entrywise for 6 sets B (integral in all): 240 minors, valuation C(m,2) in 240
+  q=11  (a1) minors of F_q (random): 400, valuation C(m,2) in 400
+         (a2) minors of P_B, m <= |B|, by the bordered determinant: 300, valuation C(m,2) in 300
+         (a3) P_B built entrywise for 6 sets B (integral in all): 240 minors, valuation C(m,2) in 240
+  q=13  (a1) minors of F_q (random): 400, valuation C(m,2) in 400
+         (a2) minors of P_B, m <= |B|, by the bordered determinant: 300, valuation C(m,2) in 300
+         (a3) P_B built entrywise for 6 sets B (integral in all): 240 minors, valuation C(m,2) in 240
+(b0) Lemma 0(b): Z = L D L^T in a random enumeration, the formula for L, and the partial sums against P_B and R_B from their definitions, modulo l
+  q= 3  l=1000000000000159: 4 enumerations, 336 identities, 336 hold
+  q= 5  l=1000000000000091: 4 enumerations, 1320 identities, 1320 hold
+  q= 7  l=1000000000000037: 4 enumerations, 3360 identities, 3360 hold
+  q=11  l=1000000000000783: 4 enumerations, 12144 identities, 12144 hold
+  q=13  l=1000000000000223: 4 enumerations, 19656 identities, 19656 hold
+(b1) Proposition 1: D_K = D_(K_in) * det(R_S (x) P_B + rho) modulo l = 1 (mod N), all objects from their definitions
+  N=105 = 15* 7  l=1000000000003831: 30 sets, identity holds in 30 (skipped 0); K1 empty in 16, B = Z_q in 5, K_out empty in 1; rows of K_out with b in B: 114 (rho = 0 there); side identities 234 of 234
+  N=110 = 10*11  l=1000000000003841: 30 sets, identity holds in 30 (skipped 0); K1 empty in 11, B = Z_q in 5, K_out empty in 0; rows of K_out with b in B: 122 (rho = 0 there); side identities 242 of 242
+  N= 42 =  6* 7  l=1000000000000513: 30 sets, identity holds in 30 (skipped 0); K1 empty in 13, B = Z_q in 5, K_out empty in 2; rows of K_out with b in B: 60 (rho = 0 there); side identities 180 of 180
+  N=105 = 21* 5  l=1000000000003831: 20 sets, identity holds in 20 (skipped 0); K1 empty in 11, B = Z_q in 3, K_out empty in 0; rows of K_out with b in B: 62 (rho = 0 there); side identities 142 of 142
+(c) Theorem 2: v(D_K) = e + (q-1)(beta - sigma) v_q(d_S), exact valuations
+  base 10 above 11, chart eta = 2 mod 11: 40 singular sets with d_S != 0, (|S|, v_11(d_S)) -> count: {(3, 1): 20, (7, 1): 20}
+  base 10 above 11, chart eta = 6 mod 11: 40 singular sets with d_S != 0, (|S|, v_11(d_S)) -> count: {(3, 1): 20, (7, 1): 20}
+  base 10 above 11, chart eta = 7 mod 11: 80 singular sets with d_S != 0, (|S|, v_11(d_S)) -> count: {(4, 1): 40, (6, 1): 40}
+  base 10 above 11, chart eta = 8 mod 11: 80 singular sets with d_S != 0, (|S|, v_11(d_S)) -> count: {(4, 1): 40, (6, 1): 40}
+  subsets of Z_10 with d_T = 0 modulo 11^40 in some chart: 0
+  (c1) base 10 above 11, S singular, sigma <= 3, beta - sigma <= 3: 444 sets, formula holds in 444; 288 not nested; by beta-sigma {0: 111, 1: 111, 2: 111, 3: 111}; by sigma {0: 12, 1: 144, 2: 144, 3: 144}; by number of fibres outside S {0: 12, 1: 108, 2: 108, 3: 108, 4: 108}; |S| in [3, 4, 6, 7]; |K| up to 52; S is a level set of multiplicity other than beta - sigma in 0
+  (c2) base 10 above 11, S singular, larger blocks (sigma <= 6, beta <= 11): 21 sets, formula holds in 21; 7 not nested; by beta-sigma {1: 4, 2: 2, 4: 2, 5: 3, 6: 2, 7: 2, 8: 3, 9: 1, 10: 1, 11: 1}; by sigma {0: 3, 1: 3, 2: 3, 3: 1, 4: 4, 5: 4, 6: 3}; by number of fibres outside S {0: 3, 2: 18}; |S| in [3, 4]; |K| up to 51; S is a level set of multiplicity other than beta - sigma in 0
+  (c3) base 10 above 11, S not singular (prediction v = e): 78 sets, formula holds in 78; 36 not nested; by beta-sigma {0: 24, 1: 26, 2: 26, 3: 2}; by sigma {0: 6, 1: 24, 2: 24, 3: 24}; by number of fibres outside S {0: 6, 1: 36, 3: 36}; |S| in [1, 2, 3, 4, 5]; |K| up to 35; S is a level set of multiplicity other than beta - sigma in 32
+  (c6) Steps of the proof on 60 sets (base 10 above 11; P_B, R_B, R_S, rho from the definitions): A (e1 and v(D_Kin)) 60/60, B (v(rho) >= beta, all entries) 60/60, C (v(det Pi) = e_out - nu sigma) 60/60, D (same for Pi + rho) 60/60, E (v(D_K) = v(D_Kin) + v(det Sigma)) 60/60
+  base 12 above 13, two charts: singular S with d_S != 0 and |S| <= 5: [72, 96]; subsets with d_T = 0: 616 (excluded by (H3))
+  (c4) base 12 above 13, S singular: 54 sets, formula holds in 54; 24 not nested; by beta-sigma {0: 18, 1: 18, 2: 18}; by sigma {0: 6, 1: 24, 2: 24}; by number of fibres outside S {0: 6, 1: 24, 2: 24}; |S| in [4, 5]; |K| up to 26; S is a level set of multiplicity other than beta - sigma in 0
+  base 18 above 19, chart eta = 2 mod 19: 36 five-element S with v_19(d_S) >= 2 (values [2]), e.g. [[0, 1, 2, 5, 9], [0, 1, 2, 11, 15]]
+  (c5) base 18 above 19, v_19(d_S) = 2: 20 sets, formula holds in 20; 12 not nested; by beta-sigma {0: 2, 1: 12, 2: 6}; by sigma {0: 4, 1: 10, 2: 6}; by number of fibres outside S {0: 4, 1: 10, 2: 6}; |S| in [5]; |K| up to 25; S is a level set of multiplicity other than beta - sigma in 0
+(x) Outside the hypotheses of Theorem 2 (no claim is made there; reported only)
+  (x1) (H1), (H3) hold, sigma <= beta, S singular with v_11(d_S) = 1, but two different fibres of size sigma outside S; U = union of the fibres outside S, |U| = sigma + 1: 468 sets
+       beta - sigma = 1 (beta - |U| = 0): v(D_K) - e - 10(beta - |U|) -> count: {1: 349, 2: 4, 3: 2, 4: 3, 10: 2}
+       beta - sigma = 2 (beta - |U| = 1): v(D_K) - e - 10(beta - |U|) -> count: {1: 51, 2: 1, 4: 1, 5: 1}
+       beta - sigma = 3 (beta - |U| = 2): v(D_K) - e - 10(beta - |U|) -> count: {1: 53, 5: 1}
+       v(D_K) - e >= 10(beta - |U|) in 468 of 468; v(D_K) >= e + q - 1 (window-blind in the chart, although (H2) fails) in 110
+       beta - sigma = 1 (S a level set of multiplicity one): window-blind and S + A singular for some set A of points outside S: 2; window-blind, no such A: 0; not blind, some such A: 92; not blind, no such A: 266
+  (x2) (H1), (H3) as stated, fibres outside S inside one of them, but sigma > beta (then (H3) covers every level; the formula would give e - 10(sigma - beta)): 48 sets
+       sigma - beta = 1: v(D_K) - e -> count: {0: 24}
+       sigma - beta = 2: v(D_K) - e -> count: {0: 24}
+all checks passed
