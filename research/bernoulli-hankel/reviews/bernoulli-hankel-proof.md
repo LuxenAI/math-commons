@@ -65,8 +65,8 @@ The three cases in the README follow, including the block of consecutive left in
 
 | Program | Result |
 | --- | --- |
-| `check.py` (author) | Output identical to the committed `check.txt` |
-| `verify.py 88` (author) | Rerun in progress when this report was written; see the note under "Limits" |
+| `check.py` (author) | Output identical to the committed `check.txt` (`rerun_check.txt`) |
+| `verify.py 88` (author) | Run through d = 85 and then stopped; output identical to the first 89 lines of the committed `verify.txt` (`rerun_verify_85.txt`) |
 | `review_checks.py` (mine) | ALL PASS, output in `review_checks_output.txt` |
 | `staircase.py 120` (mine) | Output in `staircase_120.txt` |
 
@@ -110,7 +110,7 @@ Every implication in sections 1 to 6 was re-derived and holds. The only external
 
 * It is a reading by one reviewer plus exact recomputation, not a machine-checked proof.
 * I did not consult Szegő's book for Theorem 7.3.3; the statement is standard and was checked numerically.
-* The rerun of the author's `verify.py 88` (about 30 minutes) had reached d = 73 with no discrepancy when I wrote this. My own exact computation covers the same range independently.
+* I stopped the rerun of the author's `verify.py 88` after d = 85, which took about an hour here. The proof needs the exact computation only for d ≤ 85, since the analytic part starts at d = 86. The degrees 86 to 88 of that script were not rerun; my own exact computation covers them.
 * The review does not cover the unproved statement that H_d(d+1) is positive definite for all d, or the literature search.
 
 ## Reproduce
