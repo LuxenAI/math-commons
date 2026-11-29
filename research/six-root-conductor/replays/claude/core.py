@@ -177,7 +177,8 @@ def scan(family, Xs, level, threshold, results, n):
             if exact_zero(X):
                 continue  # vanishing sum: not a shortest representation
             raise RuntimeError(("nonzero sum vanishes mod l", X))
-        # c counts t mod level; |PG| = c * phi(M) / phi(level) <= c
+        # c counts the t mod level that pass the modular test, so
+        # c >= |PG| * phi(level) / phi(M) >= |PG| (a modular match may fail exactly)
         if c * 1 < threshold:
             continue
         key = canon(X)
