@@ -1,0 +1,10 @@
+M = 2: pointwise identity on 4 pairs (K, E), N = 1..1, modulo 1000000007 and 1000000009; three-algebra property on 8 triples; 2 family and control checks
+M = 3: pointwise identity on 18 pairs (K, E), N = 1..2, modulo 1000000009 and 1000000021; three-algebra property on 54 triples; 4 family and control checks
+M = 4: pointwise identity on 68 pairs (K, E), N = 1..3, modulo 1000000009 and 1000000021; three-algebra property on 344 triples; 6 family and control checks
+M = 5: pointwise identity on 250 pairs (K, E), N = 1..4, modulo 1000000021 and 1000000181; three-algebra property on 2250 triples; 8 family and control checks
+M = 6: pointwise identity on 922 pairs (K, E), N = 1..5, modulo 1000000009 and 1000000021; three-algebra property on 552 triples; 10 family and control checks
+M = 7: pointwise identity on 3430 pairs (K, E), N = 1..6, modulo 1000000009 and 1000000093; three-algebra property on 846 triples; 12 family and control checks
+M = 8: pointwise identity on 12868 pairs (K, E), N = 1..7, modulo 1000000009 and 1000000033; three-algebra property on 1224 triples; 8 family and control checks
+M = 9: pointwise identity on 48618 pairs (K, E), N = 1..8, modulo 1000000009 and 1000000207; three-algebra property on 0 triples; 0 family and control checks
+M = 10: pointwise identity on 184754 pairs (K, E), N = 1..9, modulo 1000000021 and 1000000181; three-algebra property on 0 triples; 0 family and control checks
+total: 250932 pairs, 5278 triples, 50 family and control checks; all checks passed
