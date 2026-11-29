@@ -1,0 +1,16 @@
+halves using 7 (minimal): {4: 40, 5: 300, 6: 13320}  halves of (R11:R3): 504
+1 {'C': [1, 1]}
+2 {'C': [2, 30]}
+3 {'C': [4, 465]}
+4 {'C': [0, 4960], 'B': [6, 40]}
+5 {'C': [0, 40920], 'B': [12, 8700]}
+6 {'C': [0, 278256], 'B': [0, 962520], 'A': [10, 504]}
+configurations at or above threshold (n, order, family): count
+   (1, 1, 'C') 1
+   (2, 1, 'C') 1
+   (2, 2, 'C') 13
+   (3, 4, 'C') 4
+   (4, 6, 'B') 4
+   (5, 12, 'B') 4
+   (6, 10, 'A') 4
+python3 core.py  54.14s user 0.41s system 97% cpu 55.668 total
