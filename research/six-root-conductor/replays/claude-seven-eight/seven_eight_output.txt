@@ -1,0 +1,57 @@
+1. class-structure bounds
+   n = 7: largest products [(24, ((2, 1), (1, 5))), (24, ((1, 5), (1, 2))), (24, ((1, 4), (1, 3))), (18, ((3, 1), (1, 4))), (16, ((4, 1), (1, 3)))]
+   n = 8: largest products [(48, ((1, 5), (1, 3))), (36, ((3, 1), (1, 5))), (36, ((1, 4), (1, 4))), (32, ((2, 1), (1, 3), (1, 3))), (32, ((1, 3), (1, 3), (1, 2))), (24, ((4, 1), (1, 4)))]
+   n = 8: structures above 36: [(48, ((1, 5), (1, 3)))]
+   n = 8: after the 5+3 refinement (README, Lemma 8.2: at most 36) the bound is 36
+2. inputs of the 5+3 refinement (from ../claude/core_results.json)
+   five-term configurations with |PG| = 12: 4 rotation classes, ratio conductors [70]
+   three-term configurations with |PG| = 4: 4 rotation classes, ratio conductors [30], restriction to Q(zeta_5) injective: True
+3. X = {zeta_11^j : j in (1,3,4,5,9)} plus n-5 roots of mu_30
+   n = 6: 30 multisets with nonzero sum, |PG| histogram {5: 28, 10: 2}
+          with |PG| > 12: 0; the extra terms contain a pair w, -w in 0 cases, sum to zero in 0, are otherwise not shortest in 0
+          among multisets that pass the pattern test for shortness: {5: 27, 10: 2}
+   n = 7: 465 multisets with nonzero sum, |PG| histogram {5: 415, 10: 36, 20: 6, 40: 8}
+          with |PG| > 24: 8; the extra terms contain a pair w, -w in 8 cases, sum to zero in 0, are otherwise not shortest in 0
+          among multisets that pass the pattern test for shortness: {5: 369, 10: 22, 20: 2}
+   n = 8: 4960 multisets with nonzero sum, |PG| histogram {5: 4516, 10: 346, 20: 46, 40: 52}
+          with |PG| > 36: 52; the extra terms contain a pair w, -w in 40 cases, sum to zero in 8, are otherwise not shortest in 4
+          among multisets that pass the pattern test for shortness: {5: 3179, 10: 116}
+4. witnesses
+   y + zeta_11 + zeta_11^-1: 7 terms, conductor 1540, index 24, Mann classes of sizes [2, 5], shortest: True  [ok]
+   y + zeta_13 + zeta_13^3 + zeta_13^9: 8 terms, conductor 1820, index 36, Mann classes of sizes [3, 5], shortest: True  [ok]
+5. Lemma Q (full projective stabilizer forces n >= phi(M)), brute force
+   mu_30, n <= 5: shortest multisets with full stabilizer, by (n, M): {(1, 1): 1, (2, 1): 1, (2, 6): 2, (3, 1): 1, (4, 1): 1, (4, 6): 2, (4, 10): 4, (5, 1): 1}; violations: 0
+   mu_42, n <= 5: shortest multisets with full stabilizer, by (n, M): {(1, 1): 1, (2, 1): 1, (2, 6): 2, (3, 1): 1, (4, 1): 1, (4, 6): 2, (5, 1): 1}; violations: 0
+6. seven-term halves of the weight-14 relations with 11 (exact |PG|)
+   157872 halves of 46 relations; |PG| histogram {1: 131680, 2: 21260, 4: 3860, 8: 40, 10: 1028, 20: 4}
+7. eight-term halves of the weight-16 relations with largest prime 11
+   cost-4 sets: 6, cost-5 sets: 15; relations with the special column at 0: 330 ({'5R3': 210, 'R5+2R3': 45, 'cost4+R3': 60, 'cost5': 15})
+   halves examined: 4247100; halves whose sum is fixed projectively by sigma (modular test): 7560
+   distinct survivors up to rotation: 1232
+   (|PG|, M, has the shape of Lemma sigma, passes the pattern test for shortness): count
+      (5, 110, True, False): 8
+      (5, 154, True, True): 24
+      (5, 165, True, False): 64
+      (5, 330, False, False): 400
+      (5, 330, True, False): 48
+      (5, 330, True, True): 256
+      (10, 66, False, False): 90
+      (10, 154, True, True): 12
+      (10, 330, False, False): 160
+      (10, 330, True, False): 16
+      (10, 330, True, True): 56
+      (20, 110, False, False): 10
+      (20, 330, False, False): 40
+      (20, 330, True, False): 16
+      (30, 154, True, True): 4
+      (40, 330, False, False): 20
+      (40, 330, True, False): 8
+   every survivor that passes the shortness test has the predicted shape and |PG| <= 36: True; largest |PG| among them: 30
+8. a six-term half of (R11:R3) plus one root delta
+   504 halves; 194480 configurations (all delta for halves with |PG| >= 2, all of mu_66 plus 40 random delta otherwise)
+   largest |PG| with delta in mu_66: 10; with delta outside mu_66: 5; cases with |PG(D + delta)| > |PG(D)| and delta outside mu_66: 0
+9. halves of (R13:R3) and (R13:R5)
+   (R13:R3): 3432 halves; modular counts of projective symmetries in Gal(Q_78) {1: 1680, 2: 1440, 4: 228, 6: 56, 12: 28}; exact count for one half with the largest modular count: 12
+   (R13:R5): 12870 halves; modular counts in Gal(Q_130) {1: 9696, 2: 1968, 4: 1008, 6: 16, 8: 132, 12: 16, 16: 30, 24: 4}; exact count for one half with the largest modular count: 24
+results: [True, True, True, True, True, True, True, True, True]
+ALL PASS
