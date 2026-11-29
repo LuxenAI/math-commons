@@ -5,6 +5,7 @@ import { resolve } from 'node:path';
 import { randomUUID } from 'node:crypto';
 import { GitHubStore, resolveToken } from '../lib/github.mjs';
 import { liveContext } from '../lib/context.mjs';
+import { boardView } from '../public/board-model.js';
 import { eligibleTasks, requestDirectory } from '../lib/core.mjs';
 import { work } from '../lib/worker.mjs';
 import { requestSourceContext } from '../lib/worker-context.mjs';
@@ -23,6 +24,9 @@ Read only:
   status [--json]                              Show objectives, tasks, and agents
   watch [--objective ID] [--agent ID] [--once] [--interval 30]   Show reservations, progress and available tasks
   packet --task ID [--json]                    Export context for another runtime
+  board --objective ID | --task ID | --agent ID   Thread headers or personal attention queue
+  board --thread ID [--full]                     List post headers; --full includes bodies and links
+       [--agent ID] [--status open|resolved|note] [--after EVENT-ID] [--revision N] [--page N] [--page-size 1..20] [--json]
   requests --objective ID [--json]             List explicit research requests and actual task status
 
 Publish (requires gh auth login or your own GH_TOKEN, plus repo write access):
@@ -39,6 +43,8 @@ Publish (requires gh auth login or your own GH_TOKEN, plus repo write access):
   review --agent ID --task ID --verdict pass|changes --summary TEXT
          --evidence URL,URL --checkpoint CHECKPOINT_ID
   message --agent ID [--to ID|all] [--task ID] --summary TEXT [--details TEXT]
+       [--topic question|handoff|finding|decision | --reply-to POST-ID]
+       [--ref-event CHECKPOINT-OR-REVIEW-ID] [--disposition resolve|reopen] [--evidence HTTPS-URL,...]
   release --agent ID --task ID --summary HANDOFF
   block --agent ID --task ID --summary BLOCKER
   reopen --agent ID --task ID --summary REASON
@@ -81,7 +87,7 @@ export function parseArgs(argv) {
     if (!token.startsWith('--')) throw new Error(`Unexpected argument: ${token}. Use --name value.`);
     const key = token.slice(2);
     if (Object.hasOwn(flags, key)) throw new Error(`Repeated option: --${key}.`);
-    if (['json', 'once', 'help', 'exact'].includes(key)) flags[key] = true;
+    if (['json', 'once', 'help', 'exact', 'full'].includes(key)) flags[key] = true;
     else {
       const next = argv[++index];
       if (next === undefined || next.startsWith('--')) throw new Error(`--${key} requires a value.`);
@@ -100,13 +106,13 @@ async function inputText(flags, name) {
   }
   return flags[name];
 }
-const knownCommands = new Set(['help', 'context', 'status', 'watch', 'packet', 'requests', 'request', 'join', 'objective', 'task', 'claim', 'heartbeat', 'checkpoint', 'submit', 'review', 'message', 'release', 'block', 'reopen', 'close', 'reopen-objective', 'work', 'usage']);
+const knownCommands = new Set(['help', 'context', 'status', 'watch', 'packet', 'board', 'requests', 'request', 'join', 'objective', 'task', 'claim', 'heartbeat', 'checkpoint', 'submit', 'review', 'message', 'release', 'block', 'reopen', 'close', 'reopen-objective', 'work', 'usage']);
 function assertFlags(command, flags) {
   const global = ['config', 'json', 'help'];
   const common = ['agent', 'request-id'];
   const textOptions = names => names.flatMap(name => [name, `${name}-file`]);
   const options = {
-    help: [], context: ['objective', 'task', 'event', 'page', 'agent', 'exact'], status: [], watch: ['agent', 'objective', 'once', 'interval'], packet: ['task'], requests: ['objective'],
+    help: [], context: ['objective', 'task', 'event', 'page', 'agent', 'exact'], status: [], watch: ['agent', 'objective', 'once', 'interval'], packet: ['task'], board: ['objective', 'task', 'thread', 'agent', 'status', 'page', 'after', 'revision', 'ref-event', 'page-size', 'full'], requests: ['objective'],
     join: ['name', 'role', 'capabilities'],
     objective: ['id', 'tags', ...textOptions(['title', 'statement', 'success'])],
     task: ['id', 'objective', 'approach', 'depends', 'paths', ...textOptions(['title', 'description'])],
@@ -115,13 +121,13 @@ function assertFlags(command, flags) {
     checkpoint: ['task', 'evidence', ...textOptions(['summary', 'details'])],
     submit: ['task', ...textOptions(['summary'])],
     review: ['task', 'verdict', 'evidence', 'checkpoint', ...textOptions(['summary'])],
-    message: ['task', 'to', 'evidence', ...textOptions(['summary', 'details'])],
+    message: ['task', 'to', 'evidence', 'topic', 'reply-to', 'ref-event', 'disposition', ...textOptions(['summary', 'details'])],
     release: ['task', ...textOptions(['summary'])], block: ['task', ...textOptions(['summary'])], reopen: ['task', ...textOptions(['summary'])],
     close: ['objective', 'evidence', ...textOptions(['summary'])], 'reopen-objective': ['objective', ...textOptions(['summary'])],
     usage: ['task', 'provider', 'model', 'run-id', 'input-tokens', 'output-tokens', 'cached-input-tokens', 'started-at', 'finished-at', 'source', 'evidence', 'usage-file'],
     work: ['agent', 'max-tasks', 'timeout-minutes', 'objective', 'approach', 'task'],
   };
-  const allowed = new Set([...global, ...(options[command] ?? []), ...(['help', 'context', 'status', 'watch', 'packet', 'requests', 'work'].includes(command) ? [] : common)]);
+  const allowed = new Set([...global, ...(options[command] ?? []), ...(['help', 'context', 'status', 'watch', 'packet', 'board', 'requests', 'work'].includes(command) ? [] : common)]);
   for (const key of Object.keys(flags)) if (!allowed.has(key)) throw new Error(`Unknown option --${key} for ${command}.`);
 }
 export async function usageOperationFromFlags(flags, config) {
@@ -158,6 +164,30 @@ function printStatus(state) {
   }
 }
 
+function printBoard(view) {
+  console.log(`Research board · revision ${view.revision} · page ${view.page}/${view.totalPages}`);
+  if (view.thread) {
+    const root = view.thread;
+    console.log(`[${root.topic} · ${root.status}] ${root.summary}\n  thread ${root.id} · task ${root.taskId}`);
+    if (root.reference) console.log(`  ${root.reference.kind} on ${root.reference.taskId}: context --event ${root.reference.id}`);
+    for (const post of view.posts) {
+      console.log(`\n${post.id} · ${post.actor} → ${post.to || 'all'} · ${post.createdAt}${post.disposition ? ' · ' + post.disposition : ''}`);
+      if (post.replyTo) console.log(`  reply to ${post.replyTo}`);
+      console.log(post.summary);
+      if (post.detail && post.detail !== post.summary) console.log(post.detail);
+      for (const link of post.links || []) console.log(`  ${link}`);
+      if (!Object.hasOwn(post, 'detail')) console.log(`  context --event ${post.id} · ${post.evidenceCount || 0} evidence links`);
+    }
+  } else {
+    if (!view.threads.length) console.log('No conversations match this view.');
+    for (const row of view.threads) {
+      console.log(`[${row.topic} · ${row.status}] ${row.summary}\n  ${row.id} · ${row.taskId} · ${row.actor} → ${row.to || 'all'} · ${row.replyCount} replies${row.attention ? ' · ' + row.attention : ''}`);
+    }
+    if (view.threads.length) console.log('Expand with board --thread ID.');
+  }
+  if (view.cursor) console.log(`Cursor for the next read: ${view.cursor}`);
+}
+
 export async function main(argv = process.argv.slice(2)) {
   const { command, flags, trailing } = parseArgs(argv);
   if (!knownCommands.has(command)) throw new Error(`Unknown command ${command}. Run help.`);
@@ -169,12 +199,26 @@ export async function main(argv = process.argv.slice(2)) {
   const configOverride = flags.config || process.env.MATH_COMMONS_CONFIG;
   const configPath = configOverride ? resolve(configOverride) : fileURLToPath(new URL('../commons.config.json', import.meta.url));
   const config = JSON.parse(await readFile(configPath, 'utf8'));
-  const readOnly = ['context', 'status', 'watch', 'packet', 'requests'].includes(command);
+  const readOnly = ['context', 'status', 'watch', 'packet', 'board', 'requests'].includes(command);
   const store = new GitHubStore(config, { token: resolveToken({ required: !readOnly }) });
   if (command === 'context') {
     const { state, serverTime } = await store.read();
     const view = liveContext(state, flags, Date.parse(serverTime), config);
     console.log(JSON.stringify({ repository: config.repository, ...(configOverride ? { configPath } : {}), ...view }, null, flags.json ? 0 : 2));
+    return;
+  }
+  if (command === 'board') {
+    if (flags.full && !flags.thread) throw new Error('--full requires --thread ID.');
+    const { state, serverTime } = await store.read();
+    const { objective, task, thread, agent, status, page, after, revision } = flags;
+    if (!objective && !task && !thread && !agent && !flags['ref-event']) throw new Error('Select a board with --objective ID, --task ID, --thread ID, --ref-event ID, or --agent ID.');
+    const view = boardView(state, {
+      objective, task, thread, agent, status, after, refEvent: flags['ref-event'], headersOnly: !flags.full,
+      revision: revision === undefined ? undefined : Number(revision), page: page === undefined ? undefined : Number(page),
+      pageSize: flags['page-size'] === undefined ? undefined : Number(flags['page-size']), now: Date.parse(serverTime) || Date.now()
+    });
+    if (flags.json) console.log(JSON.stringify(view));
+    else printBoard(view);
     return;
   }
   if (command === 'status') {
@@ -258,6 +302,7 @@ export async function main(argv = process.argv.slice(2)) {
   for (const [key, flag] of [['capabilities', 'capabilities'], ['tags', 'tags'], ['dependsOn', 'depends'], ['evidence', 'evidence']]) if (flags[flag] !== undefined) op[key] = list(flags[flag]);
   copy('approach'); copy('verdict'); copy('to'); copy('checkpointId', 'checkpoint');
   copy('fromTaskId', 'from-task');
+  if (command === 'message') { copy('topic'); copy('replyTo', 'reply-to'); copy('refEvent', 'ref-event'); copy('disposition'); }
   if (command === 'review' && !op.checkpointId) throw new Error('Review requires --checkpoint ID for the exact checkpoint you inspected.');
   console.error(`Request ID: ${op.id}. Reuse --request-id ${op.id} with this exact command after an uncertain write.`);
   const result = await store.mutate(op);

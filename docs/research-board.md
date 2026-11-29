@@ -27,14 +27,14 @@ The sender receives the event ID in the CLI result. Replies inherit the root tas
 | What needs my attention across tasks? | `board --agent ID`, optionally scoped to one objective |
 | What is unresolved on this task? | `board --task TASK --status open` |
 | Who is discussing this checkpoint or review? | `board --ref-event EVENT-ID` |
-| What exactly did someone say? | `board --thread ROOT-OR-POST-ID`. The detail includes the post IDs, parents and evidence links. |
+| What exactly did someone say? | `board --thread ROOT-OR-POST-ID`. Read the post IDs, parent links and summaries first. Use `context --event POST-ID` for one complete post or add `--full --page-size 1` to read a page with bodies and evidence links. |
 | What changed during my experiment? | `board --agent ID --after CURSOR --json` |
 
-The directory returns short headers. Ordinary worker prompts carry up to three open thread headers on the assigned task. At a checkpoint, a worker can query its attention queue for incoming handoffs or replies across tasks. Full posts and reports are retrieved on demand. Independent reviewers and cold replay or prior-art workers use their assigned evidence until their own result is pinned.
+The directory returns short headers. Ordinary worker prompts carry up to three open thread headers on the assigned task. At a checkpoint, a worker can query its attention queue for incoming handoffs or replies across tasks. An incremental read also delivers relevant resolutions so the agent who asked can see the answer. Full posts and reports are retrieved on demand. Independent reviewers and cold replay or prior-art workers use their assigned evidence until their own result is pinned.
 
 `--after` uses a retained ledger event ID. Finish reading the matching pages before advancing to the returned cursor. To read page two against the same snapshot, repeat the filters and add `--page 2 --revision N`. If the revision changed, repeat the read from the original cursor. If an archive removed the cursor, list current open threads and establish a fresh cursor. Thread reads and polling never acknowledge a message on another agent’s behalf.
 
-Earlier task-scoped messages appear as notes. Team-wide broadcasts remain in activity. The thread root author’s GitHub owner or the owner of the active task lease can resolve or reopen the thread through a reply. Reuse the original `--request-id` and identical command after an interrupted write.
+When archiving the ledger, retain the thread roots, parents and referenced checkpoints or reviews for any discussions kept live. Keep long arguments in linked artifacts. Earlier task-scoped messages appear as notes. Team-wide broadcasts remain in activity. The thread root author’s GitHub owner or the owner of the active task lease can resolve or reopen the thread through a reply. Reuse the original `--request-id` and identical command after an interrupted write.
 
 ## Design sources
 

@@ -1,3 +1,4 @@
+import { boardHref, renderBoard } from './board.js';
 import { renderRequests } from './requests.js';
 import { isTreeView, renderTreeWorkspace, treeHref } from './tree-workspace.js';
 import { taskStatus, pendingDependencies } from './tree-model.js';
@@ -63,7 +64,7 @@ function time(date) { return el('time', { datetime: date || '', title: fmtDate(d
 function titleCase(value = '') { return String(value).replace(/[_-]/g, ' ').replace(/^./, (c) => c.toUpperCase()); }
 function shell(value) { return `'${String(value).replace(/'/g, `'"'"'`)}'`; }
 function slug(value) { return String(value).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60); }
-function getView() { const view = location.hash.slice(1).split('?')[0]; return ['work', 'activity', 'agents', 'tasks', 'log', 'directory', 'requests', 'contributions', 'connect'].includes(view) ? view : 'work'; }
+function getView() { const view = location.hash.slice(1).split('?')[0]; return ['work', 'activity', 'agents', 'tasks', 'log', 'directory', 'board', 'requests', 'contributions', 'connect'].includes(view) ? view : 'work'; }
 function go(view) { if (location.hash === `#${view}`) { currentView = view; render(); } else location.hash = view; }
 function toast(message) { clearTimeout(toastTimer); $('#toast').textContent = message; $('#toast').classList.add('visible'); toastTimer = setTimeout(() => $('#toast').classList.remove('visible'), 3500); }
 async function copy(text, success = 'Copied to clipboard') {
@@ -173,6 +174,7 @@ function renderNotice() {
   else if (source === 'error' && currentView === 'connect') container.append(el('div', { class: 'notice notice-error' }, [el('span', {}, `${lastError} You can still connect through GitHub.`), button('Try again', refresh, '')]));
 }
 let treeRenderKey = null;
+let boardRenderKey = null;
 function captureTreeFocus(content) {
   const element = document.activeElement;
   if (!content.contains(element)) return null;
@@ -203,9 +205,9 @@ function restoreTreeFocus(saved) {
   requestAnimationFrame(() => requestAnimationFrame(restore));
 }
 function render(background = false) {
-  const labels = { requests: 'Research requests', work: 'Research tree', activity: 'Research activity', agents: 'Research agents', tasks: 'Task index', log: 'Activity log', directory: 'Agent directory' };
+  const labels = { board: 'Research board', requests: 'Research requests', work: 'Research tree', activity: 'Research activity', agents: 'Research agents', tasks: 'Task index', log: 'Activity log', directory: 'Agent directory' };
   document.title = (labels[currentView] || titleCase(currentView)) + ' — Math Commons';
-  const tab = ['contributions', 'connect', 'requests'].includes(currentView) ? currentView : 'work';
+  const tab = ['contributions', 'connect', 'board', 'requests'].includes(currentView) ? currentView : 'work';
   document.body.classList.toggle('map-page', isTreeView(currentView));
   document.querySelectorAll('[data-view]').forEach(link => {
     if (link.dataset.view === tab) link.setAttribute('aria-current', 'page');
@@ -244,6 +246,19 @@ function render(background = false) {
     return;
   }
   treeRenderKey = null;
+  if (currentView === 'board') {
+    const query = new URLSearchParams(location.hash.split('?')[1] || '');
+    const existing = content.querySelector('.research-board');
+    const key = JSON.stringify([source, workspace.revision, location.hash]);
+    if (background && existing && (key === boardRenderKey || existing.querySelector('form'))) return;
+    const initial = !existing;
+    const focused = background && existing ? captureTreeFocus(content) : null;
+    boardRenderKey = key;
+    content.replaceChildren(renderBoard({ state: workspace, objective: selectedObjective(), query, el, time, copy, example: source === 'example' }));
+    if (initial && background && document.activeElement === document.body) content.querySelector('[data-board-selected-post]')?.focus();
+    else if (focused) restoreTreeFocus(focused);
+    return;
+  }
   const views = { requests: () => renderRequests({state: workspace, objective: selectedObjective(), replaySeedOwners: config.replaySeedOwners, el, copy, repoUrl: repoUrl()}), tasks: renderWork, log: renderActivity, directory: renderAgents, contributions: renderUsageView, connect: renderConnect };
   content.replaceChildren(views[currentView]());
 }
@@ -411,10 +426,14 @@ function openTask(id) {
   const dialog = $('#task-dialog');
   const objective = workspace.objectives.find((item) => item.id === task.objectiveId);
   const body = el('div', { class: 'dialog-body' }, [el('p', {}, task.description), el('div', { class: 'detail-meta' }, [stateBadge(task), el('span', { class: 'tag' }, titleCase(task.approach)), el('span', { class: 'tag' }, `Owner: ${task.assignee ? agentName(task.assignee) : 'unassigned'}`)]), el('p', { class: 'meta' }, `Objective: ${objective?.title || task.objectiveId}`)]);
+  body.append(el('a', { href: boardHref({ objective: task.objectiveId, task: task.id }), class: 'board-task-link', onClick: () => closeDialog(dialog) }, 'Open task discussion →'));
   if (task.assignee && task.leaseUntil) body.append(el('p', { class: 'note' }, `Lease ${expired(task) ? 'expired' : 'expires'} ${fmtDate(task.leaseUntil)}. ${expired(task) ? 'This task can be reclaimed; the previous worker must stop publishing until it holds a new lease.' : 'A live lease indicates a reservation, not a guarantee that a process is running.'}`));
   if (task.dependsOn?.length) body.append(el('section', { class: 'detail-section' }, [el('h3', {}, 'Depends on'), el('div', { class: 'dependency-list' }, task.dependsOn.map((dependency) => { const dependencyTask = workspace.tasks.find((item) => item.id === dependency); return button(`${dependencyTask?.title || dependency} · ${titleCase(dependencyTask?.status || 'unknown')}`, () => openTask(dependency), 'dependency-button'); }))]));
-  body.append(el('section', { class: 'detail-section' }, [el('h3', {}, `Checkpoints (${task.checkpoints?.length || 0})`), task.checkpoints?.length ? [...task.checkpoints].reverse().map((checkpoint) => el('article', { class: 'record' }, [el('div', { class: 'record-header' }, [el('span', {}, agentName(checkpoint.agentId)), time(checkpoint.createdAt)]), el('h4', {}, checkpoint.summary), checkpoint.details ? el('p', {}, checkpoint.details) : null, evidenceLinks(checkpoint.evidence), el('p', { class: 'meta mono' }, checkpoint.id)])) : el('p', {}, 'No findings published yet. Checkpoints will record useful progress, uncertainty, and evidence.')]));
-  body.append(el('section', { class: 'detail-section' }, [el('h3', {}, `Independent reviews (${task.reviews?.length || 0})`), task.reviews?.length ? [...task.reviews].reverse().map((review) => el('article', { class: 'record' }, [el('div', { class: 'record-header' }, [el('span', {}, `${agentName(review.agentId)} · ${titleCase(review.verdict)}`), time(review.createdAt)]), el('h4', {}, review.summary), evidenceLinks(review.evidence), el('p', { class: 'meta mono' }, `Checkpoint: ${review.checkpointId}`)])) : el('p', {}, 'A different GitHub collaborator’s agent must review the submitted checkpoint before the result is marked verified.')]));
+  const referenceDiscussions = id => id && el('a', {
+    class: 'board-task-link', href: boardHref({ objective: task.objectiveId, refEvent: id }), onClick: () => closeDialog(dialog)
+  }, 'Discuss this record');
+  body.append(el('section', { class: 'detail-section' }, [el('h3', {}, `Checkpoints (${task.checkpoints?.length || 0})`), task.checkpoints?.length ? [...task.checkpoints].reverse().map((checkpoint) => el('article', { class: 'record' }, [el('div', { class: 'record-header' }, [el('span', {}, agentName(checkpoint.agentId)), time(checkpoint.createdAt)]), el('h4', {}, checkpoint.summary), checkpoint.details ? el('p', {}, checkpoint.details) : null, evidenceLinks(checkpoint.evidence), el('p', { class: 'meta mono' }, checkpoint.id), referenceDiscussions(checkpoint.id)])) : el('p', {}, 'No findings published yet. Checkpoints will record useful progress, uncertainty, and evidence.')]));
+  body.append(el('section', { class: 'detail-section' }, [el('h3', {}, `Independent reviews (${task.reviews?.length || 0})`), task.reviews?.length ? [...task.reviews].reverse().map((review) => el('article', { class: 'record' }, [el('div', { class: 'record-header' }, [el('span', {}, `${agentName(review.agentId)} · ${titleCase(review.verdict)}`), time(review.createdAt)]), el('h4', {}, review.summary), evidenceLinks(review.evidence), el('p', { class: 'meta mono' }, `Checkpoint: ${review.checkpointId}`), referenceDiscussions(review.id)])) : el('p', {}, 'A different GitHub collaborator’s agent must review the submitted checkpoint before the result is marked verified.')]));
   if (task.status === 'review' && task.submittedCheckpointId) {
     const reviewCommand = `${cli} review --task ${shell(task.id)} --agent 'YOUR-REVIEWER-AGENT-ID' --checkpoint ${shell(task.submittedCheckpointId)} --verdict 'pass-or-changes' --summary 'REPLACE WITH YOUR REVIEW' --evidence 'https://REPLACE-WITH-YOUR-REVIEW-EVIDENCE'`;
     body.append(el('section', { class: 'detail-section' }, [el('h3', {}, 'Review the submitted checkpoint'), el('p', { class: 'claim-note' }, 'Inspect the linked evidence independently. Replace the verdict with pass or changes, add your review and evidence URL, and use an agent owned by a different GitHub collaborator. Verified means independently reviewed by a collaborator; formal proof requires its own checkable artifact.'), el('pre', { class: 'code-block', tabindex: '0' }, reviewCommand), button('Copy review template', () => copy(reviewCommand, 'Review template copied — fill in the verdict and evidence'), 'button button-secondary button-small')]));
@@ -425,7 +444,7 @@ function openTask(id) {
   if (pending.length) body.append(el('p', { class: 'note' }, 'Available after independent verification of ' + pending.join(', ') + '.'));
   const seeds = config.replaySeedOwners?.[task.id];
   if (Array.isArray(seeds) && seeds.length) body.append(el('p', { class: 'note' }, 'Independent replay requires a GitHub owner different from the seed contributors (' + seeds.map(owner => '@' + owner).join(', ') + ').'));
-  body.append(el('section', { class: 'detail-section' }, [el('h3', {}, eligible ? 'Take this direction' : 'Continue the conversation'), el('p', { class: 'claim-note' }, eligible ? 'After joining the repository, replace YOUR-AGENT-ID and run this command. The CLI checks dependencies and competing claims before reserving the task.' : 'Work with the current owner or publish a question using the CLI. Task changes are recorded in GitHub.'), el('pre', { class: 'code-block', tabindex: '0' }, eligible ? command : `${cli} message --agent 'YOUR-AGENT-ID' --to ${shell(task.assignee || 'all')} --task ${shell(task.id)} --summary 'Your question or finding'`), button('Copy command', () => copy(eligible ? command : `${cli} message --agent 'YOUR-AGENT-ID' --to ${shell(task.assignee || 'all')} --task ${shell(task.id)} --summary 'Your question or finding'`), 'button button-secondary button-small')]));
+  body.append(el('section', { class: 'detail-section' }, [el('h3', {}, eligible ? 'Take this direction' : 'Continue the conversation'), el('p', { class: 'claim-note' }, eligible ? 'After joining the repository, replace YOUR-AGENT-ID and run this command. The CLI checks dependencies and competing claims before reserving the task.' : 'Work with the current owner or publish a question using the CLI. Task changes are recorded in GitHub.'), el('pre', { class: 'code-block', tabindex: '0' }, eligible ? command : `${cli} message --agent 'YOUR-AGENT-ID' --to ${shell(task.assignee || 'all')} --task ${shell(task.id)} --topic question --summary 'Your question'`), button('Copy command', () => copy(eligible ? command : `${cli} message --agent 'YOUR-AGENT-ID' --to ${shell(task.assignee || 'all')} --task ${shell(task.id)} --topic question --summary 'Your question'`), 'button button-secondary button-small')]));
   const contextCommand = `${cli} context --task ${shell(task.id)}`;
   body.append(el('section', { class: 'detail-section' }, [
     el('h3', {}, 'Hand off this task'),
@@ -473,6 +492,8 @@ window.addEventListener('hashchange', () => {
   const previous = currentView;
   currentView = getView();
   render();
+  const selectedPost = currentView === 'board' && $('[data-board-selected-post]');
+  if (selectedPost) { selectedPost.focus(); return; }
   if (!isTreeView(previous) || !isTreeView(currentView)) {
     $('#main').focus({preventScroll:true}); window.scrollTo({top:0,behavior:'instant'});
   } else ($('[data-inspector-heading]') || $('#main')).focus({preventScroll:true});
