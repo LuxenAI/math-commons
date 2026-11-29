@@ -55,7 +55,7 @@ because ε(K)³ = ε(K). ∎
 
 ## Verification
 
-`check.py` (output: [check.txt](check.txt)) works in prime fields 𝔽_ℓ with ℓ ≡ 1 (mod M), where ζ has order M and conjugation is ζ ↦ ζ⁻¹; every check is run modulo two primes near 10⁹.
+`check.py` (output: [check.txt](check.txt)) works in prime fields 𝔽_ℓ with ℓ ≡ 1 (mod M), where ζ has order M and conjugation is ζ ↦ ζ⁻¹. The pointwise identity is checked modulo two primes near 10⁹ for each M. The direct triple-product and control checks use the first prime.
 
 - **The identity (∗)** for every pair (K, E), all 2 ≤ M ≤ 10 and all 1 ≤ N ≤ M − 1: 250 932 pairs.
 - **The conjecture itself**, φ(f_(E1) f_(E2) f_(E3)) = φ(f_(E1)) φ(f_(E2)) φ(f_(E3)), with the product expanded in the basis by exact linear algebra: all triples when the basis has at most 10 elements and 40 random triples otherwise, for all M ≤ 8: 5 278 triples.

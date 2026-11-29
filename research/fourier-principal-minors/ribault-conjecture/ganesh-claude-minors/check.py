@@ -3,8 +3,8 @@
 
 All arithmetic is in a prime field F_l with l = 1 (mod M), where zeta is an
 element of order M and complex conjugation is zeta -> zeta^(-1).  An identity
-between elements of Z[zeta_M][1/M] holds modulo every such prime; each check is
-run for two primes.
+between elements of Z[zeta_M][1/M] holds modulo every such prime. The pointwise identity uses two
+primes per M. The direct triple-product and control checks use the first prime.
 
   1. The pointwise identity of the Theorem,
          s_E * f_(E^c)[K^c] = eps(K) * f_E[-K],
