@@ -58,6 +58,8 @@ The sign counts the transpositions of $R$. Over $\mathbb C$ this gives the follo
 
 Real factors exist exactly for $M\equiv1,2\bmod4$. Rational factors exist exactly for $M\equiv2\bmod4$ or $M$ an odd perfect square. Over a finite field $\mathbb F_q$ of odd characteristic prime to $M$, there are $2\gcd(M,q-1)$ choices if the displayed $C^2$ is a square in $\mathbb F_q$, and zero otherwise.
 
+As a direct test of descent, run **python3 check_descent.py**. It multiplies the original determinant polynomials modulo $z_i^M-1$ and tests every nonzero assignment against all basis triples in nine small examples. At $(M,N)=(5,1)$ over $\mathbb F_{19}$ it finds exactly **two** assignments among **1,889,568**, although the field has no primitive fifth root. At $(4,2)$ it finds zero over $\mathbb F_3$ and eight over $\mathbb F_5$. [Polynomial replay](check_descent.py)
+
 ## Verification and related work
 
 Run **python3 check_classification.py 12** from this directory. For all **66** pairs $2\le M\le12,\ 1\le N<M$, the verifier enumerates every possible signed image of $B$, divides by its nonzero anchor entries, and tests whether the forced vector permutes *all* rows up to sign. It works in $\mathbb F_{55441}$, checks primality by trial division and verifies each root order. Of **16,332** candidates, **1,144** survive, exactly the predicted rotations and signs. The computation uses no interval criterion. A complex signed-row match specializes to a modular one because all anchor denominators remain units, the Fourier compound remains nonsingular and its signed rows stay distinct. The proof handles arbitrary orders. [Replay code](check_classification.py) · [Full output](check_classification.txt)
