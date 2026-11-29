@@ -16,7 +16,7 @@ For a cyclotomic integer α let ℓ(α) be the least number of roots of unity wi
 ## Exposure before pinning
 
 * **Seven roots: not blind.** I read the seven-root candidate ([`../../seven-root/README.md`](../../seven-root/README.md), PR 170) on 2026-11-29 while surveying the repository, before I saw this task. I knew its witness, its table of partition bounds, its two-column argument for the twelve-term relation with 11 and its Gauss-sum functional.
-* **Eight roots: blind until the pin.** I did not open `../../eight-root/` or `../../nine-root/` before the derivation below was pushed. The eight-root witness, the 5+3 argument, Lemma C in its general form and Lemma σ were worked out here.
+* **Eight roots: blind until the pin.** I did not open `../../eight-root/` or `../../nine-root/` before the derivation below was pushed (commit `c9daad9`). I knew only that an eight-root candidate with value 36 and conductor 1820 existed, from task titles in the ledger. The eight-root witness, the 5+3 argument, Lemma C in its general form and Lemma σ were worked out here.
 * **Earlier exposure.** The phase-removal step and the Gauss-sum functional used in Lemma Q come from the exact-symmetry note that I reviewed in [`../claude/pr161-review.md`](../claude/pr161-review.md).
 
 Section 7 records the comparison made after the pin.
@@ -181,7 +181,7 @@ The five terms of y have ratios in μ₇₀, and their ratios to the other terms
 
 ## 6. What the script checks
 
-Run `python3 seven_eight.py > seven_eight_output.txt` in this folder (about ten minutes). Parts 1 to 4 are inputs of the proof. Parts 5 to 9 are attempts to break it and are not used by the proof.
+Run `python3 seven_eight.py > seven_eight_output.txt` in this folder (about ten minutes; standard library only). Parts 1 to 4 are inputs of the proof. Parts 5 to 9 are attempts to break it and are not used by the proof. The comparison of section 7 is `python3 compare.py > compare_output.txt` (under a minute).
 
 | Part | Check | Outcome |
 | --- | --- | --- |
@@ -202,7 +202,43 @@ Two remarks on parts 3 and 7.
 
 ## 7. Comparison with the candidates
 
-*To be added after this derivation is pinned.*
+The derivation above was pushed as commit `c9daad9` before I opened the eight-root candidate. This section was written afterwards. [`compare.py`](compare.py) and [`compare_output.txt`](compare_output.txt) hold the mechanical part.
+
+**Files compared.**
+
+| File | Commit | sha256 |
+| --- | --- | --- |
+| `seven-root/README.md` | `c0efb88` (PR 170) | `2d5057e0…6e871` |
+| `eight-root/README.md` | `323634d` (PR 172) | `0b9ad82a…e066a` |
+| `eight-root/one-coset.md` | `323634d` | `de07d56f…2c643` |
+| `eight-root/check.py` | `323634d` | `7cb4aab3…51f06` |
+
+**Verdict: no gap and no counterexample found.** The two derivations agree on the theorem, on the witnesses and on every intermediate bound that I could compare.
+
+| Item | Candidate | This folder | Agreement |
+| --- | --- | --- | --- |
+| Checkers | `seven-root/check.py`, `eight-root/check.py` | rerun here | Both exit 0 |
+| Partition bounds | 14 rows at seven, 21 rows at eight | script, part 1 | Identical, row by row |
+| Eight-root witness | i(P − ζ₅ − ζ₅⁻¹) + ζ₁₃ + ζ₁₃³ + ζ₁₃⁹ | y + ζ₁₃ + ζ₁₃³ + ζ₁₃⁹ | The same number up to ζ₁₈₂₀ ↦ ζ₁₈₂₀⁷⁹ |
+| Few occupied columns | "Sparse columns" | Lemma C | Same statement and proof |
+| Full Galois group | Gauss-sum functional after descending to a subfield by an explicit linear map | Lemma Q, using Loxton's lemma to fix the field | Same conclusion, different middle step |
+| 5+3 split | Common field ℚ(ζ₅); five-term classification and repaired triple argument | Lemma 8.2; ratio conductors 70 and 30 read from the replay's certificate | Same argument, independent inputs |
+| Blocks with 13 and 11 | Weights 14, 16 and 12, 14, 16 | Theorems 7 and 8 | Same case list |
+| One coset of μ₃₃₀ | Order-five subgroup at 11, then B′ = P + C, then a hand argument on 2C − 1 | Lemma σ, then enumeration of all 4960 choices of C | Same reduction; different last step |
+
+**What my enumeration adds to the level-330 lemma.** The candidate's `one-coset.md` and my Lemma σ reach the same family B′ = P + C. `compare.py` (part D) checks the candidate's two claims about it directly:
+
+* its conclusion: over all 4960 sums the intrinsic index D(x) is 5 or 10, well below 36;
+* its intermediate step: each of the 31 480 projective symmetries h has phase in μ₃₀, with h(C) = C when h preserves the squares modulo 11 and h(C) = 1 − C otherwise.
+
+**A difference of scope, not a disagreement.** The candidate's lemma bounds D(x) for every sum of at most eight roots in one coset, shortest or not. Mine bounds |PG(X)| for a shortest X. For a presentation that is not shortest, |PG| can be 40 (for example the squares plus 1, w, −w), while D(x) is only 5 there. The two statements are compatible, because |PG| is an upper bound for D only when it is computed in the ratio field of a shortest presentation.
+
+**Other observations.**
+
+* Within one class the largest values I saw at eight terms are 30, for four halves of (R₁₁:R₇) in μ₁₅₄ that pass the shortness test, and 24, for a half of (R₁₃:R₅). I found no single-class eight-term multiset above 30. So in these families the value 36 needs several classes, as in the witness (5+1+1+1). This is an observation about the families of section 6, not a theorem.
+* The candidates prove exact length from the upper bounds (an index of 36 is impossible below eight terms). Section 5 proves it without them, through Mann classes.
+
+**Not compared.** The nine-root candidate, the ten-root task, and the candidates' citations of `exact-symmetry/five-root.md`, which I had reviewed earlier in `../claude/pr161-review.md`.
 
 ## 8. Gaps
 

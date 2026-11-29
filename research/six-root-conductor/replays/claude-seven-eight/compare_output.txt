@@ -1,0 +1,14 @@
+A. the candidates' checkers
+   seven-root/check.py: exit code 0; first line: presentation terms=7, conductor=1540, degree=20, index=24
+   eight-root/check.py: exit code 0; first line: presentation terms=8, conductor=1820, degree=16, index=36
+B. partition bounds
+   n = 7: 14 partitions with at least two parts; tables identical: True; largest value 24
+   n = 8: 21 partitions with at least two parts; tables identical: True; largest value 48
+C. witnesses
+   eight roots: candidate exponents [140, 420, 715, 975, 1001, 1260, 1495, 1729]; mine [65, 91, 140, 420, 585, 819, 1260, 1625]; related by a unit and a rotation: (79, 0)
+   seven roots: both use exponents [55, 77, 495, 693, 1375, 140, 1400] of zeta_1540
+D. the level-330 lemma on B' = P + C
+   D1: intrinsic index D(x) over 4960 sums: histogram {5: 4832, 10: 128}
+   D2: 31480 projective symmetries in Gal(Q_330) in all; phase outside mu_30 for 0; of the other 31480, the predicted relation holds for 31480
+results: [True, True, True, True]
+ALL PASS
