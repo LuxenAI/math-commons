@@ -1,0 +1,15 @@
+i(z6 + z5 + z5^4) + z7 + z7^2 + z7^4: N = 420, |H| = 12, H = [1, 23, 107, 109, 121, 169, 263, 289, 323, 347, 361, 407]
+   searched 88831 short multisets against 12525171 others
+   conductor equals N: True;  representations with < 6 terms: 0
+   CHECK PASS
+i(z7 + z7^2 + z7^4 - z5 - z5^4): N = 140, |H| = 12, H = [1, 3, 9, 27, 29, 47, 81, 83, 87, 103, 109, 121]
+   searched 10011 short multisets against 10011 others
+   conductor equals N: True;  representations with < 5 terms: 0
+   CHECK PASS
+control (must FAIL with hits > 0):
+1 + z3 + z3^2 + z7 + z7^2 + z7^4: N = 420, |H| = 48, H = [1, 11, 23, 29, 37, 43, 53, 67, 71, 79, 107, 109, 113, 121, 127, 137, 149, 151, 163, 169, 179, 191, 193, 197, 211, 221, 233, 239, 247, 253, 263, 277, 281, 289, 317, 319, 323, 331, 337, 347, 359, 361, 373, 379, 389, 401, 403, 407]
+   searched 88831 short multisets against 12525171 others
+   conductor equals N: False;  representations with < 6 terms: 2208
+   CHECK FAIL
+ALL PASS
+python3 witness.py  12.68s user 0.18s system 94% cpu 13.664 total
