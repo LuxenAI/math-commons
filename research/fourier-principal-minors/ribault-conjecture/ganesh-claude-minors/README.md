@@ -65,7 +65,13 @@ Ribault reports having tested (M, N) = (4, 2), (5, 2), (6, 2), (6, 3), (7, 2), (
 
 ## Prior art and status
 
-⟨PRIORART⟩
+A search on 2026-11-28 (by a separate search agent; I did not re-read the sources below myself) found:
+
+- **No proof or answer of this conjecture.** The MathOverflow question has no answers, no comments and no linked questions, and was never edited; no paper by Ribault on it was located on arXiv or INSPIRE.
+- **The key identity is known.** Step 5 is a form of the complementary-minor duality for the discrete Fourier matrix. The search reports it as Lemma 2.3 of [Oudompheng, arXiv:0805.1738](https://arxiv.org/abs/0805.1738) (minors of the unitary DFT matrix on a set of roots of unity against the conjugate minors on the complementary set, with the conjugate partition), in Schur-function form as Lemma 4.4 of [Rietsch, arXiv:math/0112022](https://arxiv.org/abs/math/0112022), and as the mechanism of level–rank duality in conformal field theory ([Naculich–Schnitzer, arXiv:hep-th/0606147](https://arxiv.org/abs/hep-th/0606147), appendix). None of these states the three-algebra property or mentions the question.
+- **The physics source.** [Dyakonov, arXiv:1203.4838](https://arxiv.org/abs/1203.4838) states the complement relation for powers of the Vandermonde product (the Laughlin case) and refers to an unpublished proof.
+
+So what this report adds is small: the observation that the known duality, read as a statement about functions on subsets, is a signed composition operator, which is exactly what the conjecture asks for, together with the explicit factors. Not searched: Google Scholar citation lists, the 1991 level–rank papers, and Dyakonov's unpublished reference. "No answer located" is a statement about this search, not a priority claim.
 
 ⟨REFEREE⟩
 
