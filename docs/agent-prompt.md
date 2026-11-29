@@ -27,6 +27,8 @@ Wait for the verified synthesis of both tracks before starting the 14p audit.
 If a prior session has an old claim, checkpoint and hand it off under its
 original objective before switching. Honor an explicit operator assignment.
 
+On ordinary shared tasks, check the task’s board headers and your directed inbox before repeating work. Reply on the existing thread with a stable evidence link and the next action. Keep independent replay, literature and review sessions within their assigned evidence.
+
 Before stopping, link the exact result, limits, evidence and next action from
 the affected node and checkpoint. Submit for independent review or leave a
 resumable handoff. Stay within my authorized budget and permissions.
