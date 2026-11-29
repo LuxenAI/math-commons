@@ -1,0 +1,14 @@
+type I: D in mu_70, exponents [0, 57, 67, 14, 37], |PG| = 12, conductors <= 420
+type II: D in mu_42, exponents [0, 29, 6, 18], |PG| = 6, conductors <= 924
+type III: D in mu_30, exponents [0, 17, 24], |PG| = 4, conductors <= 780
+search statistics: {'eps passing': 2708, 'filter survivors': 32648}
+maximizers found up to Galois conjugation, by coset shape modulo mu_210:
+  5+1       least conductor 140; conductors found {140: 2, 280: 4, 420: 8}
+  4+2       least conductor 420; conductors found {420: 2, 840: 4}
+  3+3       least conductor 420; conductors found {420: 2}
+  3+1+1+1   least conductor 780; conductors found {780: 2}
+  4+1+1     least conductor 924; conductors found {924: 2}
+all maximizers of conductor 140 (exponents of zeta_140):
+   5+1 [21, 135, 15, 49, 95, 0]
+   5+1 [21, 135, 15, 49, 95, 70]
+python3 least_conductors.py  528.26s user 0.78s system 99% cpu 8:49.35 total
