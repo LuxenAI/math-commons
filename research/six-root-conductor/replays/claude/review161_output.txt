@@ -1,0 +1,18 @@
+1. examples of exact-symmetry/examples.py
+   five-term-component  N= 140 (conductor, degree, deficiency) = (140, 4, 12)  expected (140, 4, 12)
+   5+1                  N= 140 (conductor, degree, deficiency) = (140, 4, 12)  expected (140, 4, 12)
+   4+2                  N= 420 (conductor, degree, deficiency) = (420, 8, 12)  expected (420, 8, 12)
+   4+1+1                N= 924 (conductor, degree, deficiency) = (924, 20, 12)  expected (924, 20, 12)
+   3+3                  N= 420 (conductor, degree, deficiency) = (420, 8, 12)  expected (420, 8, 12)
+   3+1+1+1              N= 780 (conductor, degree, deficiency) = (780, 16, 12)  expected (780, 16, 12)
+   single-coset         N= 420 (conductor, degree, deficiency) = (420, 12, 8)  expected (420, 12, 8)
+2. twists of B = (sqrt(-7)+sqrt(5))/2
+   n = 1..44 (N <= 4000), two primitive twists each: criterion holds
+3. the 5+1 row eps*B + rho
+   146 cases: criterion and conductor formula hold
+4. sharp family alpha_n = i * xi * B
+   n = 7: (conductor, degree, deficiency) = (420, 12, 8), shortest: True
+   n = 11: (conductor, degree, deficiency) = (660, 20, 8), shortest: True
+   n = 13: (conductor, degree, deficiency) = (780, 24, 8)
+ALL PASS
+python3 review161.py  12.74s user 0.15s system 98% cpu 13.151 total
