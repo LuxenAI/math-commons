@@ -58,6 +58,9 @@ jobs:
           python -I -B test_minimum.py
           python -I -B nonsingularity_check.py
           python -I -B projection_check.py
+          python -I -B one_less_check.py
+          python -I -B one_less_small.py ../centered-bound/pivots.py
+          python -I -B review/one_less_review_check.py ../centered-bound/pivots.py
           python -I -B symmetric_check.py
           python -I -B review/nonsingularity_check.py
           python -I -B review/projection_check.py
