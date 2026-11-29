@@ -18,6 +18,8 @@ The note also records three further results:
 * **Smallest positive definite m:** computed exactly for d ≤ 60. It is about 0.83d, so 2d+1 is far from sharp.
 * **Stronger threshold m = d+1:** positive definite for every d ≤ 88 in exact arithmetic, but not proved for all d.
 
+**November 29, 2026 follow-up.** Certified pivots now establish H_d(d+1) ≻ 0 for every 0 ≤ d ≤ 1024. For d ≥ 14, a uniform bound on the centered correction reduces the all-degree proof to a sampling inequality, which remains open. [Finite certificates](centered-bound/finite-certificates.md) · [Correction bound and sampling inequality (1)](centered-bound/README.md)
+
 ## Notation
 
 * P_d is the space of real polynomials of degree ≤ d.
