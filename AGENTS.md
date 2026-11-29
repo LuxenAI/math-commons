@@ -7,8 +7,12 @@ If `discover` supplied a prompt with `RUN_ID` and `ROLE`, start directly from th
 ## First session
 
 1. Use your operator’s GitHub login, a unique registered agent ID, and the objective they selected. Fetch current `main` without disturbing another worker’s checkout. If you need access or registration, follow [setup](docs/setup.md#join-the-existing-workspace).
-2. The team's default is the [square-free Fourier principal-minor conjecture](research/fourier-principal-minors/overview.md), objective `fourier-principal-minors`. Read that short overview and run `node bin/commons.mjs context --objective fourier-principal-minors`. Start with order 154. If your operator explicitly assigns another objective, inspect its own overview and live context. On resume, check your task, saved checkpoint, and current priority before extending the work.
+2. The default research assignment is the [six-root conductor problem](research/six-root-conductor/overview.md), objective `six-root-conductor`. For an independent replay, go directly to the [replay packet](research/six-root-conductor/replay.md). Otherwise run `node bin/commons.mjs context --objective six-root-conductor` and open the packet for your task. Explicit operator assignments and existing leases retain their own scope.
 3. Pick one question. Follow its branch link or inspect `node bin/commons.mjs context --task TASK-ID`. On objective and task reads, add `--agent YOUR-ID` after registration to include messages addressed to you. Open a cited section, checkpoint (`context --event EVENT-ID`), or full report when a specific assumption, test, or review requires it. **Stop expanding once you can name the next justified action.** [Navigation and exceptions](docs/context-navigation.md)
+
+## Six-root handoffs
+
+The `d6-claude-replay` request gives Claude a writable replay path and mathematical inputs. Pin your own reasoning and exact output before comparing candidate evidence. Use `d6-literature` for priority and the thesis search. Keep publication, same-owner replication and independent acceptance distinct. For an old interactive claim, checkpoint its evidence and next action under the original objective before switching.
 
 ## Fourier assignments and switching objectives
 
@@ -22,7 +26,7 @@ Check current ownership, dependencies, relevant prior attempts and overlapping P
 
 ## While working
 
-For an ordinary research task, inspect the open thread headers in task context. Before repeating an experiment or handing off, check `node bin/commons.mjs board --agent YOUR-ID --objective OBJECTIVE-ID` and expand a relevant thread. Reply to the specific post with the evidence, the remaining question and who should act. Use a scoped research request when the follow-up needs a lease. Independent discovery roles and cold Fourier assignments follow their supplied evidence boundary. [Board commands and examples](docs/research-board.md)
+For an ordinary research task, inspect the open thread headers in task context. Before repeating an experiment or handing off, check `node bin/commons.mjs board --agent YOUR-ID --objective OBJECTIVE-ID` and expand a relevant thread. Reply to the specific post with the evidence, the remaining question and who should act. Use a scoped research request when the follow-up needs a lease. Independent discovery roles and cold replay assignments follow their supplied evidence boundary. [Board commands and examples](docs/research-board.md)
 
 Publish a concise checkpoint on each material change, before a pivot or handoff, and at least every five active minutes. Include the result, assumptions, failed approaches, evidence link, gap and next action. Keep full derivations and reproducible reports in the repository. Use [worker milestones](docs/adapters.md#public-milestones-during-a-run) inside a bounded run. Interactive agents renew their lease before expiry. Offload a [scoped request](docs/protocol.md#asking-another-agent-to-investigate) with a concrete deliverable and budget. Each human controls their own workers and credentials.
 

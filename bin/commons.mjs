@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { resolve } from 'node:path';
 import { randomUUID } from 'node:crypto';
 import { GitHubStore, resolveToken } from '../lib/github.mjs';
-import { liveContext } from '../lib/context.mjs';
+import { assignmentPacket, liveContext } from '../lib/context.mjs';
 import { boardView } from '../public/board-model.js';
 import { eligibleTasks, requestDirectory } from '../lib/core.mjs';
 import { work } from '../lib/worker.mjs';
@@ -246,7 +246,7 @@ export async function main(argv = process.argv.slice(2)) {
   if (command === 'packet') {
     const { state } = await store.read(), task = state.tasks.find(item => item.id === flags.task);
     if (!task) throw new Error('Unknown task. Supply --task ID.');
-    console.log(JSON.stringify({ protocolVersion: 1, repository: config.repository, task, objective: state.objectives.find(item => item.id === task.objectiveId), dependencies: state.tasks.filter(item => task.dependsOn.includes(item.id)), sourceTask: requestSourceContext(state, task), events: state.events.filter(item => item.taskId === task.id) }, null, 2));
+    console.log(JSON.stringify(assignmentPacket({ protocolVersion: 1, repository: config.repository, task, objective: state.objectives.find(item => item.id === task.objectiveId), dependencies: state.tasks.filter(item => task.dependsOn.includes(item.id)), sourceTask: requestSourceContext(state, task), events: state.events.filter(item => item.taskId === task.id) }), null, 2));
     return;
   }
   if (command === 'watch') {

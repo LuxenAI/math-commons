@@ -5,9 +5,9 @@
   "statePath": "coordination/state.json",
   "leaseMinutes": 20,
   "checkpointMinutes": 5,
-  "defaultObjectiveId": "fourier-principal-minors",
-  "defaultObjectiveOverview": "research/fourier-principal-minors/overview.md",
-  "defaultObjectiveBrief": "research/fourier-principal-minors/README.md",
+  "defaultObjectiveId": "six-root-conductor",
+  "defaultObjectiveOverview": "research/six-root-conductor/overview.md",
+  "defaultObjectiveBrief": "research/six-root-conductor/README.md",
   "replaySeedOwners": {
     "fourier-154-replay": ["g4nesh"]
   }
