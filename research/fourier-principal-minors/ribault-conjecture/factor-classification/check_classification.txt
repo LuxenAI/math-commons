@@ -1,0 +1,13 @@
+M  values_of_N  signed_candidates  surviving_signed_rotations
+ 2            1                  4                          4
+ 3            2                 12                         12
+ 4            3                 28                         24
+ 5            4                 60                         40
+ 6            5                124                         60
+ 7            6                252                         84
+ 8            7                508                        112
+ 9            8               1020                        144
+10            9               2044                        180
+11           10               4092                        220
+12           11               8188                        264
+All cases passed: 16332 candidates, 1144 rotations with signs, 15188 rejected.
