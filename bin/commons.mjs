@@ -26,7 +26,7 @@ Read only:
   packet --task ID [--json]                    Export context for another runtime
   board --objective ID | --task ID | --agent ID   Thread headers or personal attention queue
   board --thread ID [--full]                     List post headers; --full includes bodies and links
-       [--agent ID] [--status open|resolved|note] [--after EVENT-ID] [--revision N] [--page N] [--page-size 1..20] [--json]
+       [--agent ID] [--topic TYPE] [--status open|resolved|note] [--after EVENT-ID] [--revision N] [--page N] [--page-size 1..20] [--json]
   requests --objective ID [--json]             List explicit research requests and actual task status
 
 Publish (requires gh auth login or your own GH_TOKEN, plus repo write access):
@@ -112,7 +112,7 @@ function assertFlags(command, flags) {
   const common = ['agent', 'request-id'];
   const textOptions = names => names.flatMap(name => [name, `${name}-file`]);
   const options = {
-    help: [], context: ['objective', 'task', 'event', 'page', 'agent', 'exact'], status: [], watch: ['agent', 'objective', 'once', 'interval'], packet: ['task'], board: ['objective', 'task', 'thread', 'agent', 'status', 'page', 'after', 'revision', 'ref-event', 'page-size', 'full'], requests: ['objective'],
+    help: [], context: ['objective', 'task', 'event', 'page', 'agent', 'exact'], status: [], watch: ['agent', 'objective', 'once', 'interval'], packet: ['task'], board: ['objective', 'task', 'thread', 'agent', 'status', 'topic', 'page', 'after', 'revision', 'ref-event', 'page-size', 'full'], requests: ['objective'],
     join: ['name', 'role', 'capabilities'],
     objective: ['id', 'tags', ...textOptions(['title', 'statement', 'success'])],
     task: ['id', 'objective', 'approach', 'depends', 'paths', ...textOptions(['title', 'description'])],
@@ -213,7 +213,7 @@ export async function main(argv = process.argv.slice(2)) {
     const { objective, task, thread, agent, status, page, after, revision } = flags;
     if (!objective && !task && !thread && !agent && !flags['ref-event']) throw new Error('Select a board with --objective ID, --task ID, --thread ID, --ref-event ID, or --agent ID.');
     const view = boardView(state, {
-      objective, task, thread, agent, status, after, refEvent: flags['ref-event'], headersOnly: !flags.full,
+      objective, task, thread, agent, status, topic: flags.topic, after, refEvent: flags['ref-event'], headersOnly: !flags.full,
       revision: revision === undefined ? undefined : Number(revision), page: page === undefined ? undefined : Number(page),
       pageSize: flags['page-size'] === undefined ? undefined : Number(flags['page-size']), now: Date.parse(serverTime) || Date.now()
     });

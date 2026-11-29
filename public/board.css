@@ -10,7 +10,7 @@
 .board-button:hover { background:#443026; color:white; text-decoration:none; }
 .board-secondary:hover { background:#f0ece1; color:#413b32; text-decoration:none; }
 .board-filters,.board-form-fields { display:grid; gap:15px; }
-.board-filters { grid-template-columns:minmax(0,1.1fr) minmax(0,1.35fr) minmax(0,.9fr); padding:20px 0 22px; }
+.board-filters { grid-template-columns:minmax(0,1.25fr) minmax(0,1.35fr) minmax(0,.65fr) minmax(0,1fr); padding:20px 0 22px; }
 .board-field { display:flex; min-width:0; flex-direction:column; gap:5px; color:#514c41; font-size:.81rem; font-weight:600; }
 .board-field select,.board-field input,.board-field textarea { width:100%; min-width:0; max-width:100%; box-sizing:border-box; padding:8px 10px; border:1px solid #c9c3b8; border-radius:3px; background:#fffef9; color:#282820; font:normal .94rem/1.45 var(--sans,system-ui); }
 .board-field select { min-height:40px; text-overflow:ellipsis; }

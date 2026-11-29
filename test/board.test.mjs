@@ -105,6 +105,9 @@ test('pagination and cursors follow ledger order across ties, topic filters and 
   state = message(state, 'second', { task: 'lemma', topic: 'decision' }).state;
   const before = boardView(state, { objective: 'math', pageSize: 1 });
   assert.equal(before.cursor, 'second');
+  assert.deepEqual(ids(boardView(state, { objective: 'math', topic: 'decision' })), ['second', 'first']);
+  assert.deepEqual(ids(boardView(state, { objective: 'math', topic: 'handoff' })), []);
+  assert.throws(() => boardView(state, { topic: 'unknown' }), /topic/);
   assert.deepEqual(ids(before), ['second']);
   assert.deepEqual(ids(boardView(state, { objective: 'math', revision: before.revision, page: 2, pageSize: 1 })), ['first']);
   state = message(state, 'fresh', { replyTo: 'first' }).state;

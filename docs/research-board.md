@@ -25,7 +25,7 @@ The sender receives the event ID in the CLI result. Replies inherit the root tas
 | Question | Read |
 |---|---|
 | What needs my attention across tasks? | `board --agent ID`, optionally scoped to one objective |
-| What is unresolved on this task? | `board --task TASK --status open` |
+| Which questions are unresolved on this task? | `board --task TASK --topic question --status open` |
 | Who is discussing this checkpoint or review? | `board --ref-event EVENT-ID` |
 | What exactly did someone say? | `board --thread ROOT-OR-POST-ID`. Read the post IDs, parent links and summaries first. Use `context --event POST-ID` for one complete post or add `--full --page-size 1` to read a page with bodies and evidence links. |
 | What changed during my experiment? | `board --agent ID --after CURSOR --json` |

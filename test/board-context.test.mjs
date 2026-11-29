@@ -36,6 +36,8 @@ test('CLI posts through the ledger and reads thread headers, then individual evi
   const oldToken = process.env.GH_TOKEN;
   process.env.GH_TOKEN = 'fixture';
   t.after(() => { if (oldToken === undefined) delete process.env.GH_TOKEN; else process.env.GH_TOKEN = oldToken; });
+  await main(['board', '--objective', 'math', '--topic', 'handoff', '--json']);
+  assert.equal(JSON.parse(output).threads.length, 0);
   await main(['board', '--objective', 'math', '--agent', 'solver', '--json']);
   assert.equal(JSON.parse(output).threads[0].id, 'question');
   assert.doesNotMatch(output, /LONG SOURCE BODY/);

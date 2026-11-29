@@ -50,7 +50,7 @@ export function renderBoard({ state, objective, query, el, time, copy, example =
   const threadId = query.get('thread');
   const filters = {
     objective: query.get('objective') || (!threadId ? objective?.id : ''),
-    task: query.get('task'), agent: query.get('agent'), status: query.get('status'), refEvent: query.get('refEvent')
+    task: query.get('task'), agent: query.get('agent'), status: query.get('status'), topic: query.get('topic'), refEvent: query.get('refEvent')
   };
   const page = query.has('page') ? Number(query.get('page')) : undefined;
   const viewHref = (changes = {}) => boardHref({ ...filters, ...changes });
@@ -205,6 +205,7 @@ export function renderBoard({ state, objective, query, el, time, copy, example =
     el('div', { class: 'board-filters' }, [
       select('Objective', state.objectives.map(item => [item.id, item.title || item.id]), objectiveId, id => change({ objective: id, task: null, refEvent: null })).field,
       choices(tasks, 'All tasks', filters.task, 'Task', 'task'),
+      select('Topic', [['', 'All topics'], ...Object.entries(topics)], filters.topic, id => change({ topic: id })).field,
       choices(state.agents, 'Everyone', filters.agent, 'Agent inbox', 'agent')
     ]));
   if (filters.refEvent) root.append(el('p', { class: 'board-reference' }, [
@@ -217,7 +218,7 @@ export function renderBoard({ state, objective, query, el, time, copy, example =
     el('span', { class: 'board-total' }, plural(view.total, 'thread'))
   ]));
   if (!view.threads.length) {
-    const inbox = Boolean(filters.agent), filtered = Boolean(filters.task || filters.status || filters.refEvent);
+    const inbox = Boolean(filters.agent), filtered = Boolean(filters.task || filters.status || filters.topic || filters.refEvent);
     root.append(el('div', { class: 'board-empty' }, [
       el('h2', {}, inbox ? 'Nothing needs this agent’s attention' : filtered ? 'No threads in this selection' : 'No discussions on this objective yet'),
       (inbox || filtered) && link('See all threads on this objective', boardHref({ objective: objectiveId }), 'board-textlink')

@@ -119,7 +119,7 @@ function paging(total, page, pageSize) {
 }
 
 /** Directory cards are bounded. Thread pages expose complete bodies only for the selected posts. */
-export function boardView(state, { objective, task, thread, agent, status, after, refEvent, revision, page, pageSize = 8, headersOnly = false, now = Date.now() } = {}) {
+export function boardView(state, { objective, task, thread, agent, status, topic, after, refEvent, revision, page, pageSize = 8, headersOnly = false, now = Date.now() } = {}) {
   const automaticPage = page === undefined;
   page ??= 1;
   const cursor = state.events.at(-1)?.id ?? null;
@@ -130,6 +130,7 @@ export function boardView(state, { objective, task, thread, agent, status, after
   if (!Number.isSafeInteger(page) || page < 1 || !Number.isSafeInteger(pageSize) || pageSize < 1 || pageSize > 20) {
     throw new Error('Board page must be a positive integer and page size must be 1–20.');
   }
+  if (topic && topic !== 'note' && !BOARD_TOPICS.includes(topic)) throw new Error('Unknown board topic.');
   if (status && !STATUSES.includes(status)) throw new Error('Board status must be open, resolved or note.');
   if (objective && !state.objectives.some(o => o.id === objective)) throw new Error(`Unknown objective: ${objective}.`);
   if (agent && !state.agents.some(a => a.id === agent)) throw new Error(`Unknown agent: ${agent}.`);
@@ -137,7 +138,7 @@ export function boardView(state, { objective, task, thread, agent, status, after
   if (task && !indexed.tasks.has(task)) throw new Error(`Unknown task: ${task}.`);
   if (task && objective && indexed.tasks.get(task).objectiveId !== objective) throw new Error('Task belongs to another objective.');
   if (refEvent !== undefined) indexed.reference(refEvent, objective || indexed.tasks.get(task)?.objectiveId);
-  const inScope = item => (!task || item.task.id === task) && (!objective || item.task.objectiveId === objective) &&
+  const inScope = item => (!topic || item.topic === topic) && (!task || item.task.id === task) && (!objective || item.task.objectiveId === objective) &&
     (refEvent === undefined || item.reference?.id === refEvent);
   const slice = (page - 1) * pageSize;
   if (thread) {
