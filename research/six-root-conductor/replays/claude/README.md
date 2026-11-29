@@ -174,6 +174,7 @@ This test is not part of the proof. It draws 20 000 structured 6-term multisets 
 * **Trust base.** The proof needs Mann's theorem, Lemma 1 (proved above) and the completeness of `relations.py`. That completeness is argued in the docstring and cross-checked against CDK by type and count, so independently replaying `relations.py` is the most useful single check.
 * **Code.** The code is not formally verified. Families A–C and the recursion in `bound.py` should be reread against Lemmas 5–6.
 * **Comparison.** See [comparison.md](comparison.md): every `d6-proof` certificate reproduces, and I found no disagreement.
+* **PR 161.** [pr161-review.md](pr161-review.md) is a same-owner review of the enumeration-free proof, the sharp one-coset bound 8 and the equality classification. It found no error.
 * **Ledger.** The coordination ledger returned `STATE_CAPACITY` during this run. This README and the pull request are the public record until the ledger is archived.
 
 ## Reproduce
