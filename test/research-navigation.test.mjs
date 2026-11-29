@@ -31,19 +31,26 @@ test('every research branch is discoverable and its local evidence links resolve
   }
 });
 
-test('Fourier is the default and each agent enters its assigned scope', async () => {
+test('the default six-root objective and existing Fourier tasks route to their own guides', async () => {
   const config = JSON.parse(await readFile(resolve(root, 'commons.config.json'), 'utf8'));
-  assert.equal(config.defaultObjectiveId, 'fourier-principal-minors');
+  assert.equal(config.defaultObjectiveId, 'six-root-conductor');
   const guides = objectiveGuides(config.defaultObjectiveId, config);
   assert.ok((await stat(resolve(root, guides.overview))).isFile());
   assert.ok((await stat(resolve(root, guides.brief))).isFile());
   const start = (objectiveId, id) => researchPrompt({ task: { id, objectiveId }, agent: { id: 'reviewer' } });
-  for (const task of ['fourier-154-replay', 'fourier-154-prior-art', 'fourier-154-synthesis', 'fourier-14p-audit']) {
+  for (const [task, file] of [['d6-claude-replay', 'replay.md'], ['d6-literature', 'prior-art.md'], ['d6-proof', 'README.md']]) {
     const page = taskGuide(config.defaultObjectiveId, task);
+    assert.equal(page, 'research/six-root-conductor/' + file);
     assert.ok((await stat(resolve(root, page))).isFile());
     assert.ok(start(config.defaultObjectiveId, task).includes(page));
   }
-  const replayPrompt = start(config.defaultObjectiveId, 'fourier-154-replay');
+  const fourier = 'fourier-principal-minors';
+  for (const task of ['fourier-154-replay', 'fourier-154-prior-art', 'fourier-154-synthesis', 'fourier-14p-audit']) {
+    const page = taskGuide(fourier, task);
+    assert.ok((await stat(resolve(root, page))).isFile());
+    assert.ok(start(fourier, task).includes(page));
+  }
+  const replayPrompt = start(fourier, 'fourier-154-replay');
   assert.doesNotMatch(replayPrompt, /family-14p\/README|seed\.md/);
   const other = 'marcus-de-oliveira';
   assert.equal(objectiveGuides(other, config).overview, 'research/marcus-de-oliveira/overview.md');
