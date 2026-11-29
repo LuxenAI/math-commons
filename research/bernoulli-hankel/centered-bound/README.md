@@ -15,6 +15,8 @@ $$
 
 Indeed $k\le d+1$ and $b=k-1/2$. The [junction identity](../README.md#1-three-identities) gives $L_{d+1}(p^2)=\int_0^b p^2+\sum_{j=k}^d p(j)^2+R_b(p^2)$. The strict correction bound and (1) give strict positivity. The auxiliary integration endpoint $a$ is a real parameter; only the junction $b$ must be a half-integer. An all-degree proof of (1) is open. The range $d<14$ for the original positivity question is already covered by the exact staircase in the threshold note.
 
+A separate [finite certificate](finite-certificates.md) proves the original positivity target for every degree through 1024 and tests (1) at six powers of two through 1024.
+
 ## A bound for every interval
 
 Write $w(t)=(e^{2\pi t}+1)^{-1}$, $R_b(q)=-2\int_0^\infty\operatorname{Im}q(b+it)w(t)\,dt$, and let $\Theta_d(a)$ be the supremum of $|R_{a/2}(p^2)|/\int_0^a p^2$ for nonzero real $p$ of degree at most $d$. For any $a>2(d+1)/\pi$ we claim

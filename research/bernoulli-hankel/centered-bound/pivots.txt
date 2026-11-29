@@ -1,0 +1,54 @@
+sampling: d=32, m=33, all pivots positive
+sampling: d=64, m=65, all pivots positive
+sampling: d=128, m=129, all pivots positive
+sampling: d=256, m=257, all pivots positive
+sampling: d=512, m=513, all pivots positive
+sampling: d=1024, m=1025, all pivots positive
+d=200, m=194: first negative sampling pivot at 194; Bernoulli form positive
+Bernoulli: H_0(1) positive; target covered through 0
+Bernoulli: H_1(2) positive; target covered through 1
+Bernoulli: H_2(3) positive; target covered through 2
+Bernoulli: H_3(4) positive; target covered through 3
+Bernoulli: H_4(5) positive; target covered through 4
+Bernoulli: H_5(6) positive; target covered through 5
+Bernoulli: H_6(7) positive; target covered through 6
+Bernoulli: H_7(8) positive; target covered through 7
+Bernoulli: H_8(9) positive; target covered through 8
+Bernoulli: H_9(10) positive; target covered through 9
+Bernoulli: H_10(11) positive; target covered through 10
+Bernoulli: H_11(12) positive; target covered through 11
+Bernoulli: H_12(13) positive; target covered through 12
+Bernoulli: H_13(14) positive; target covered through 13
+Bernoulli: H_14(15) positive; target covered through 14
+Bernoulli: H_15(16) positive; target covered through 15
+Bernoulli: H_16(17) positive; target covered through 16
+Bernoulli: H_19(18) positive; target covered through 19
+Bernoulli: H_23(21) positive; target covered through 23
+Bernoulli: H_27(25) positive; target covered through 27
+Bernoulli: H_32(29) positive; target covered through 32
+Bernoulli: H_37(34) positive; target covered through 37
+Bernoulli: H_43(39) positive; target covered through 43
+Bernoulli: H_50(45) positive; target covered through 50
+Bernoulli: H_58(52) positive; target covered through 58
+Bernoulli: H_67(60) positive; target covered through 67
+Bernoulli: H_78(69) positive; target covered through 78
+Bernoulli: H_90(80) positive; target covered through 90
+Bernoulli: H_104(92) positive; target covered through 104
+Bernoulli: H_120(106) positive; target covered through 120
+Bernoulli: H_139(122) positive; target covered through 139
+Bernoulli: H_161(141) positive; target covered through 161
+Bernoulli: H_186(163) positive; target covered through 186
+Bernoulli: H_215(188) positive; target covered through 215
+Bernoulli: H_220(217) positive; target covered through 220
+Bernoulli: H_254(222) positive; target covered through 254
+Bernoulli: H_293(256) positive; target covered through 293
+Bernoulli: H_338(295) positive; target covered through 338
+Bernoulli: H_389(340) positive; target covered through 389
+Bernoulli: H_448(391) positive; target covered through 448
+Bernoulli: H_516(450) positive; target covered through 516
+Bernoulli: H_540(518) positive; target covered through 540
+Bernoulli: H_622(542) positive; target covered through 622
+Bernoulli: H_716(624) positive; target covered through 716
+Bernoulli: H_768(718) positive; target covered through 768
+Bernoulli: H_904(770) positive; target covered through 904
+Bernoulli: H_1024(906) positive; target covered through 1024
