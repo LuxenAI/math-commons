@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { applyOperation, eligibleTasks, requestDirectory, validateState, MAX_STATE_BYTES } from '../lib/core.mjs';
 import { parseArgs, main } from '../bin/commons.mjs';
-import { restoreSnapshot, serializeSnapshot } from '../lib/snapshot.mjs';
+import { MAX_EXPANDED_STATE_BYTES, restoreSnapshot, serializeSnapshot } from '../lib/snapshot.mjs';
 
 const START = '2026-11-25T00:00:00.000Z';
 let sequence = 0;
@@ -158,6 +158,8 @@ test('expanded and serialized bytes enforce capacity even when display indentati
   state.events[0].detail = 'x'.repeat(MAX_STATE_BYTES - overhead);
   assert.equal(Buffer.byteLength(JSON.stringify(state)), MAX_STATE_BYTES);
   assert.throws(() => serializeSnapshot(state), /snapshot limit after lossless/);
+  state.events[0].detail = 'x'.repeat(MAX_EXPANDED_STATE_BYTES - overhead);
+  assert.equal(validateState(state), state);
   state.events[0].detail += 'é';
   assert.throws(() => validateState(state), { code: 'STATE_CAPACITY' });
   assert.throws(() => serializeSnapshot(state), /Expanded coordination state/);
