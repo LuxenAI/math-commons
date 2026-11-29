@@ -18,7 +18,7 @@ The note also records three further results:
 * **Smallest positive definite m:** computed exactly for d ≤ 60. It is about 0.83d, so 2d+1 is far from sharp.
 * **Stronger threshold m = d+1:** positive definite for every d ≤ 88 in exact arithmetic, but not proved for all d.
 
-**Subsequent results.** An average of shifted finite sums proves $H_d(m)\succ0$ for every real $m\ge d+1$ in every degree. For $d\ge3$, even $m=d$ suffices. The earlier pivot certificates through degree 1024 and the centered sampling question are recorded separately. [All-degree proof](shifted-sums/README.md) · [Diagonal refinement](shifted-sums/diagonal.md) · [Finite certificates](centered-bound/finite-certificates.md)
+**Subsequent results.** An average of shifted finite sums proves $H_d(m)\succ0$ for every real $m\ge d+1$ in every degree. For $d\ge3$, even $m=d$ suffices. The smallest positive integer $m_*(d)$ giving positive definiteness satisfies $m_*(d)/d\to c$, where $c\approx0.8335565596$ is the unique root of $c\operatorname{artanh}(c)=1$ in $(0,1)$. [Limiting-ratio proof](limiting-ratio/README.md) · [All-degree proof](shifted-sums/README.md) · [Diagonal refinement](shifted-sums/diagonal.md) · [Finite certificates through degree 1024 and the centered sampling question](centered-bound/finite-certificates.md)
 
 ## Notation
 
