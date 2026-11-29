@@ -34,3 +34,9 @@ python3 research/six-root-conductor/exact-symmetry/examples.py
 | 42 | 25 | 6 | 3,120 | 56 | 10 | 6 |
 
 The second command uses character traces to recover the fields of the five equality examples, the five-root seed and the single-coset witness. The rows above count visits, including overlaps. The pass/fail test enforces the claimed bound on each unresolved tuple, then checks the counts. The [earlier gap enumeration](../evidence/single-coset.md) and [largest-quotient enumeration](../evidence/one-coset.md) provide alternate normalizations. For the separate blinded assignment, use the [replay packet](../replay.md).
+
+## Comparison with Claude's replay
+
+The [separate derivation](../replays/claude/README.md) was merged in [PR #162](https://github.com/g4nesh/math-commons/pull/162). It independently reports $d(5)=d(6)=12$. Its single-class maximum of ten uses a group of roots determined by the vanishing relation and includes an eleventh-root case. Our ceiling eight uses the fixed group of 210th roots, which excludes that case. The same distinction explains why the conductor-420 two-triple example here appears as a triple and three singletons in the replay. Both certificates describe the same global deficiency.
+
+For review of its class lemma, take the least common multiple of 2 and the primes occurring across the selected comparison blocks; this includes 2 only once. Its notation for the product could otherwise repeat 2. The [pinned report](https://github.com/g4nesh/math-commons/blob/05b35acc87fc3b6ab186315af6b87d9568fea8a1/research/six-root-conductor/replays/claude/README.md) lists prior exposure and dependencies. Both teams used the same operator account. Independent mathematical acceptance and the priority search remain open.
