@@ -7,6 +7,7 @@ on:
       - 'research/factorial-hankel/**'
       - 'research/bernoulli-hankel/centered-bound/**'
       - 'research/bernoulli-hankel/shifted-sums/**'
+      - 'research/bernoulli-hankel/integer-minimum/**'
       - 'research/six-root-conductor/ten-root/**'
   push:
     branches: [main]
@@ -15,6 +16,7 @@ on:
       - 'research/factorial-hankel/**'
       - 'research/bernoulli-hankel/centered-bound/**'
       - 'research/bernoulli-hankel/shifted-sums/**'
+      - 'research/bernoulli-hankel/integer-minimum/**'
       - 'research/six-root-conductor/ten-root/**'
 permissions:
   contents: read
@@ -50,3 +52,14 @@ jobs:
           python -m pip install --only-binary=:all: --no-deps python-flint==0.6.0
           python -I -B pivots.py > "$RUNNER_TEMP/bernoulli.txt"
           diff -u pivots.txt "$RUNNER_TEMP/bernoulli.txt"
+      - name: Verify the integer threshold formulas and proof identities
+        working-directory: research/bernoulli-hankel/integer-minimum
+        run: |
+          python -I -B test_minimum.py
+          python -I -B nonsingularity_check.py
+          python -I -B projection_check.py
+          python -I -B symmetric_check.py
+          python -I -B review/nonsingularity_check.py
+          python -I -B review/projection_check.py
+          python -I -B sample_thresholds.py ../centered-bound/pivots.py > "$RUNNER_TEMP/minima.txt"
+          diff -u sample_thresholds.txt "$RUNNER_TEMP/minima.txt"

@@ -1,0 +1,9 @@
+256 213 1 256
+256 212 -1 256
+m*(256)=213; all 257 pivots positive at 213, first negative pivot index 256 at 212.
+512 426 1 512
+512 425 -1 512
+m*(512)=426; all 513 pivots positive at 426, first negative pivot index 512 at 425.
+1024 853 1 1024
+1024 852 -1 1024
+m*(1024)=853; all 1025 pivots positive at 853, first negative pivot index 1024 at 852.
