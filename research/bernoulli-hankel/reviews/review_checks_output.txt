@@ -1,0 +1,16 @@
+1. Form M: L_m(x^n) = int_0^(m-1/2) x^n + R_(m-1/2)(x^n)
+  ok   m = 0..8, n = 0..40 (exact)
+2. Lemma 2: pair weights
+  ok   identity on x^n (n <= 2d) at a = 1/2, 7/2, -5/2, 2/3, 0; signs; decrease; bound (iii); d = 1..30 (exact)
+  ok   Lemma 1 with the pair weights, all junctions 0 <= k0 <= M, M = d+1 and 2d+1, d = 1..12 (exact)
+3. Theorem F as a matrix inequality
+  ok   54 pairs (d, K), d = 1..9, 1 <= K <= d+1, negative nodes included (exact)
+4. Section 5
+  ok   sigma_5/2 <= 0.440447 < 0.44045, sigma_2 <= 0.635470 < 0.63548, leading coefficient < 1/75 (float, tails by integrals)
+  ok   explicit bound < K for every 86 <= d <= 2*10^6; least margin 1.0400 at d = 5624 (float)
+  ok   T_K(d) < K by direct evaluation: T_1(5) = 0.0052, T_2(5) = 0.0068, T_1(10) = 0.0094, T_2(10) = 0.0095, T_1(20) = 0.0148, T_2(20) = 0.0148, T_1(40) = 0.0212, T_2(40) = 0.0216, T_1(60) = 0.0271, T_2(60) = 0.0275, T_1(86) = 0.0337, T_2(86) = 0.0341, T_1(100) = 0.0358, T_2(100) = 0.0359, T_1(120) = 0.0406, T_2(120) = 0.0406 (float)
+5. Lemmas 3 and 4, Theorem B
+  ok   Lemma 3 on 399 interior points and Lemma 4 for u = 0.001..0.170, d in {1, 2, 5, 17, 60, 200} (float)
+  ok   (sin t)^(1/2) |P_k(cos t)| < (2/(pi k))^(1/2) for k <= 400 on 1999 angles (float)
+  ok   H_d(1-m) = -S H_d(m) S for d <= 8, m <= 7 (exact)
+ALL PASS
