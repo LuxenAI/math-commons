@@ -42,7 +42,7 @@ class Field:
         return tuple(map(sum, zip(*vectors)))
 
     def projective_group(self, terms):
-        # n = 6p, so mu_n is the complete root-of-unity group of Q(zeta_n).
+        # All callers use even square-free n, so this lists every possible phase.
         rotations = {self.value(terms, shift=t) for t in range(self.n)}
         return [u for u in self.units if self.value(terms, unit=u) in rotations]
 
@@ -100,9 +100,21 @@ if __name__ == "__main__":
     for prime, ceiling in ((5, 4), (7, 6), (11, 10)):
         exceptional(prime, ceiling)
     orbit_tables()
+    field = Field(210)
+    residual = (
+        ((0, 1, 31, 91, 120, 150), 6),
+        ((0, 1, 42, 121, 151, 196), 6),
+        ((0, 2, 28, 84, 152, 196), 8),
+    )
+    for terms, expected_order in residual:
+        ratio_order = 210 // gcd(210, *terms)
+        order = len({u % ratio_order for u in field.projective_group(terms)})
+        print(f"sweep residual {terms}: exact projective order {order}")
+        assert order == expected_order
     cases = (
         (60, (25, 27, 39), (60, 2)),
         (140, (5, 7, 45, 63, 125), (140, 12)),
+        (140, (0, 5, 7, 45, 63, 125), (140, 12)),
         (420, (175, 189, 21, 60, 120, 240), (420, 12)),
     )
     for n, exponents, expected in cases:
