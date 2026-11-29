@@ -66,7 +66,7 @@ The two alternatives for hP, and the irredundant five-term relation that forces 
   * The triple rows force 60 and then a prime ≡ 1 (mod 3). At 420 the order-3 element would put the three singletons into one μ₂₁₀-coset.
   * The quadruple rows force 84 and then 5. At 840 the involution must swap the two singletons, and their quotient would have order 5.
 
-  I checked these arguments by reading only; no search confirms the lower bounds.
+  I first checked these arguments by reading. [least-conductors.md](least-conductors.md) now confirms all five lower bounds, and the conductor-140 list, by exhaustive search.
 
 ## 5. `sharp-family.md`: α_n of deficiency 8 at conductor 60n
 
@@ -81,7 +81,7 @@ The field computation is correct:
 ## Notes for the authors (minor; no change needed for correctness)
 
 * `structural.md` defines L_n for every square-free odd n but proves integral minimizers only for two primes. That suffices, since L is used only at 15, 21 and 35. Saying so explicitly would help a reader.
-* The "least conductor" column is proved by hand. A brute-force cross-check would be useful, for example over all 4+1+1 configurations with b of the h₄ shape at conductors 420 and 840.
+* The "least conductor" column was proved by hand. It is now cross-checked by exhaustive search in [least-conductors.md](least-conductors.md).
 
 ## Reproduce
 
