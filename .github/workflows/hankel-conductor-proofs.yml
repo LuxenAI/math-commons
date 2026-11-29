@@ -42,6 +42,7 @@ jobs:
         run: |
           python -I -B check.py
           python -I -B diagonal_check.py
+          python -I -B review/bern-shift-cold-check.py
       - name: Replay the centered estimate and finite Bernoulli certificates
         working-directory: research/bernoulli-hankel/centered-bound
         run: |
