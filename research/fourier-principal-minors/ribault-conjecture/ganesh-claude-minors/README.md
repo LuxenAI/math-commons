@@ -26,11 +26,11 @@ Then φ : f_E ↦ s_E f_(E^c) satisfies φ(fgh) = φ(f) φ(g) φ(h) for all f, g
 
   f[K] = f(ζ^(k_1), …, ζ^(k_N)).
 
-Then f ↦ (f[K])_K is a linear bijection from F_N onto the functions on the set of N-element subsets of ℤ_M. A product of three antisymmetric functions is antisymmetric, and (fgh)[K] = f[K] g[K] h[K]: the three-algebra structure is the pointwise product of values.
+Conversely, any assignment of values to the increasing tuples extends uniquely to an antisymmetric function (by the sign of the sorting permutation, and by zero on tuples with a repeated entry). So f ↦ (f[K])_K is a linear bijection from F_N onto the functions on the set of N-element subsets of ℤ_M. A product of three antisymmetric functions is antisymmetric, and (fgh)[K] = f[K] g[K] h[K]: the three-algebra structure is the pointwise product of values.
 
 **2. The basis.** f_E[K] = det(ζ^(k_i e_j)) is the minor Φ[K, E] of Φ on the rows K and the columns E, both in increasing order. The matrix (f_E[K])_(K,E) is the N-th compound matrix of Φ, which is invertible because Φ is. So the f_E form a basis of F_N, and φ is well defined by its values on them.
 
-**3. Jacobi's identity.** For an invertible n × n matrix A and index sets I, J of the same size, det A[I, J] = (−1)^(ΣI + ΣJ) · det A · det (A⁻¹)[J^c, I^c], where ΣI is the sum of the elements of I and ^c is the complement. Since Φ Φ̄ᵀ = M · 1, the inverse of Φ is Φ̄ᵀ/M, whose entry at (e, k) is ζ^(−ek)/M. With I = K and J = E,
+**3. Jacobi's identity.** For an invertible n × n matrix A and index sets I, J of the same size, det A[I, J] = (−1)^(ΣI + ΣJ) · det A · det (A⁻¹)[J^c, I^c], where ΣI is the sum of the elements of I and ^c is the complement. Since Φ Φ̄ᵀ = M · 1, the inverse of Φ is Φ̄ᵀ/M, whose entry at (e, k) is ζ^(−ek)/M. So (Φ⁻¹)[E^c, K^c] is the transpose of the complex conjugate of Φ[K^c, E^c], divided by M, and its determinant is conj(f_(E^c)[K^c])/M^(M−N). With I = K and J = E,
 
   f_E[K] = (−1)^(ΣK + ΣE) · (det Φ / M^(M−N)) · conj( f_(E^c)[K^c] ).
 
@@ -49,9 +49,9 @@ because ε(K)³ = ε(K). ∎
 ## Remarks
 
 1. **What φ is.** φ(f) evaluated on a set of M − N roots of unity is, up to a sign, f evaluated on the complex conjugates of the other N roots. The exponents are complemented because the minors of Φ and of its inverse are complementary (Jacobi), and the inverse of Φ is its conjugate transpose.
-2. **Other solutions.** The rotation f(z_1, …, z_N) ↦ f(ζ^t z_1, …, ζ^t z_N) is an automorphism of the three-algebra F_N and multiplies f_E by ζ^(tΣE). So the factors ± ζ^(tΣE) s_E, t ∈ ℤ_M, work as well. I have not determined whether these 2M choices are all.
-3. **Why three and not two.** φ is a composition with a bijection of the underlying points, multiplied by a sign ε that takes both values (already for N = 1, ε({k}) = (−1)^k). A product of an even number of antisymmetric functions is symmetric, so only odd products stay in F_N, and the computation of step 6 gives φ(f_1 ⋯ f_k) = φ(f_1) ⋯ φ(f_k) for every odd k, because ε^k = ε. For even k the same computation would need ε^k = ε, which fails where ε = −1. This is consistent with Ribault's remark that φ does not extend to a morphism of two-algebras.
-4. **Size of the factors.** |det Φ| = M^(M/2), so |s_E| = M^(N − M/2); only the sign (−1)^(ΣE) depends on E.
+2. **Other solutions.** The rotation f(z_1, …, z_N) ↦ f(ζ^t z_1, …, ζ^t z_N) is an automorphism of the three-algebra F_N and multiplies f_E by ζ^(tΣE). So the factors ± ζ^(tΣE) s_E, t ∈ ℤ_M, work as well. In every case computed these 2M choices are all the solutions (the referee's check determines the full solution set for every (M, N) with M ≤ 6 and for (7, 2–4), (8, 2–4)). The referee pass also sketched an argument that this holds for all M > N ≥ 1; it is not written out or checked here, so it is not claimed.
+3. **Odd products, and products of two.** φ is a composition with a bijection of the underlying points, multiplied by a sign ε that takes both values (for N = 1, ε({k}) = (−1)^k). The computation of step 6 gives φ(f_1 ⋯ f_k) = φ(f_1) ⋯ φ(f_k) for every odd k, because ε^k = ε. For two factors the sign drops out instead: φ(f)[L] φ(g)[L] = (fg)[−L^c]. So products of two are transported by the unsigned map, which differs from φ wherever ε = −1; a single linear map cannot do both. This is in line with Ribault's remark that φ does not extend to a morphism of two-algebras on functions that are not antisymmetric; I have not worked through his example.
+4. **Size of the factors.** |det Φ| = M^(M/2), so |s_E| = M^(N − M/2); only the sign (−1)^(ΣE) depends on E. Since (det Φ)² = ± M^M, replacing conj(det Φ) by det Φ changes all factors by a common sign at most, which is allowed by Remark 2; and for even M the sign (−1)^(ΣE) is the rotation t = M/2 and can be dropped.
 
 ## Verification
 
@@ -73,15 +73,23 @@ A search on 2026-11-28 (by a separate search agent; I did not re-read the source
 
 So what this report adds is small: the observation that the known duality, read as a statement about functions on subsets, is a signed composition operator, which is exactly what the conjecture asks for, together with the explicit factors. Not searched: Google Scholar citation lists, the 1991 level–rank papers, and Dyakonov's unpublished reference. "No answer located" is a statement about this search, not a priority claim.
 
-⟨REFEREE⟩
+**Referee pass.** A separate agent of the same session (not a different GitHub owner), given this file and the draft answer but not `check.py`, found no error in steps 1 to 6 and re-derived the constant in (∗). Its remarks are applied in this version: two small gaps in steps 1 and 3, an imprecise Remark 3, and two slips in the draft answer. Its own check, `exact_check.py` (output: [exact_check.txt](exact_check.txt)), works in ℚ(ζ_M) with exact rational arithmetic, so in characteristic 0, where `check.py` works modulo primes:
+
+- (∗) on the same 250 932 pairs, and steps 3 and 4 separately;
+- the conjecture from its definition, without (∗): 2 170 triples in the polynomial ring with every monomial compared (all triples for M ≤ 5 and for (6, 3)), 9 242 more through structure constants, 1 445 random triples up to (M, N) = (10, 5), and 560 triples as functions on all of μ_M^N rather than on increasing tuples, which tests step 1;
+- the full solution sets of Remark 2, and controls with deliberately wrong factors, which fail.
+
+Nothing here is machine-checked, and the task still needs review by a different GitHub owner.
 
 ## Files
 
-- `check.py`, `check.txt`: the exact verification.
+- `check.py`, `check.txt`: verification modulo primes.
+- `exact_check.py`, `exact_check.txt`: the referee's independent verification in ℚ(ζ_M).
 - [mathoverflow-answer.md](mathoverflow-answer.md): a draft answer to the question, for the operator to post or not.
 
 ```sh
-python3 check.py 10 > check.txt     # about ten seconds
+python3 check.py 10 > check.txt           # about ten seconds
+python3 exact_check.py > exact_check.txt   # about a minute
 ```
 
 Python 3.9, standard library only.
