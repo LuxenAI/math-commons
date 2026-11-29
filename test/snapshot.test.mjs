@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { gunzipSync } from 'node:zlib';
 import { createHash } from 'node:crypto';
-import { compactSnapshot, restoreSnapshot, serializeSnapshot, decodeSnapshot, MAX_STATE_BYTES, LEGACY_READER_MAX_BYTES } from '../lib/snapshot.mjs';
+import { compactSnapshot, restoreSnapshot, serializeSnapshot, decodeSnapshot, MAX_STATE_BYTES, MAX_EXPANDED_STATE_BYTES, LEGACY_READER_MAX_BYTES } from '../lib/snapshot.mjs';
 import { auditSnapshot } from '../scripts/audit-snapshot.mjs';
 
 function fixture() {
@@ -93,7 +93,7 @@ test('legacy size is only a measurement; canonical reads/writes retain the exist
   assert.equal(JSON.stringify(oversized), oversizedBefore);
 });
 
-test('a write rejects expanded UTF-8 history that would fit only after compaction', () => {
+test('the expanded UTF-8 limit permits larger histories that fit in the GitHub blob', async () => {
   const state = fixture();
   const checkpoint = state.tasks[0].checkpoints[0], event = state.events[0];
   const details = '🧮'.repeat(1000);
@@ -102,11 +102,18 @@ test('a write rejects expanded UTF-8 history that would fit only after compactio
   state.events = state.tasks[0].checkpoints.map(cp => ({ ...event, id: cp.id, detail: details }));
   const original = JSON.stringify(state);
   assert.ok(original.length < MAX_STATE_BYTES && Buffer.byteLength(original) > MAX_STATE_BYTES);
-  // Estimate the stored size with actual reference records generated below the limit.
-  const single = { ...state, tasks: [{ ...state.tasks[0], checkpoints: [state.tasks[0].checkpoints[0]] }], events: [state.events[0]] };
-  assert.ok(Buffer.byteLength(serializeSnapshot(single)) * count < MAX_STATE_BYTES);
-  assert.throws(() => serializeSnapshot(state), /3000000-byte snapshot limit/);
-  assert.equal(JSON.stringify(state), original);
+  state.padding = '';
+  state.padding = 'x'.repeat(MAX_EXPANDED_STATE_BYTES - Buffer.byteLength(JSON.stringify(state)));
+  const stored = serializeSnapshot(state);
+  assert.equal(Buffer.byteLength(JSON.stringify(state)), MAX_EXPANDED_STATE_BYTES);
+  assert.ok(Buffer.byteLength(stored) <= MAX_STATE_BYTES);
+  assert.deepEqual(await decodeSnapshot(metadata(stored)), state);
+
+  state.padding += 'x';
+  assert.throws(() => serializeSnapshot(state), /Expanded coordination state exceeds the 3750000-byte/);
+  const oversized = JSON.parse(stored);
+  oversized.padding += 'x';
+  await assert.rejects(decodeSnapshot(metadata(JSON.stringify(oversized))), /Expanded coordination state exceeds/);
 });
 
 test('the immutable real ledger round-trips exactly below the old production loader limit', async () => {
