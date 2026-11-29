@@ -129,9 +129,9 @@ is ≥ 0 for every V ∈ U(4), where D[S,T] = |det V[S,T]|². This is the form p
   - Some are interior, for example (E20) at singular values (1, 0.892, 0.854) with |det W| = 0.762. So any proof must be sharp at genuine blocks of U(5), not only on U(4).
   - On the zero set of Y₂₀, (E20) reduces to E(W) ≥ 0. Y₂₀ = 0 means f is a unit left singular vector of W: the unit singular pair (u, v) has u_a = 0 and v_γ = 0. A proof of E(W) ≥ 0 on that locus is a necessary first step.
 
-### Exploratory routes (`failed_routes.py`)
+### Exploratory routes
 
-The observations below were reported by the author, but `logs/failed_routes.txt` was not archived in this PR. They are not certified obstructions or completed replay evidence.
+The author reported the observations below without archiving the run output. Their status is exploratory. The [original checkout](https://github.com/g4nesh/math-commons/blob/04ea9de48612622c1fae8b4cee971fd446863f35/research/marcus-de-oliveira/pmsh-5/envelopes/README.md#reproduce) preserves the script and replay command.
 
 - **Corners in a singular value.** With the singular vectors fixed, the minimum over s₂ ∈ [0, 1] is often interior. So the reduction to s₂ ∈ {0, 1} fails line by line. The run count is not archived.
 - **A rank-one imaginary part.** This is the device of Theorem F.
@@ -156,7 +156,6 @@ The observations below were reported by the author, but `logs/failed_routes.txt`
 | [`interior_zeros.py`](interior_zeros.py) | zeros with 0.05 ≤ s₃ ≤ s₂ ≤ 0.95 |
 | [`closure.py`](closure.py) | Proposition M: unitarity of the closure, the mean-value identity, coverage |
 | [`hull_support.py`](hull_support.py) | support-function test of (H) |
-| [`failed_routes.py`](failed_routes.py) | singular-value corners; rank-one imaginary part |
 | `logs/` | archived outputs: `reduce_check.txt`, `interior_zeros.txt` and `closure.txt` |
 
 ## Reproduce
@@ -168,7 +167,6 @@ python3 reduce_check.py                 > logs/reduce_check.txt       # seconds
 python3 contraction_min.py 40 1         > logs/contraction_min.txt    # ~10 minutes
 python3 interior_zeros.py 40 2          > logs/interior_zeros.txt     # ~3 minutes
 python3 closure.py 40 3                 > logs/closure.txt            # ~5 minutes
-python3 failed_routes.py 1000 30 4      > logs/failed_routes.txt      # ~10 minutes
 for s in 11 12 13 14 15 16; do python3 hull_support.py $s 10 > logs/hull_support_$s.txt; done   # ~1 hour each, run in parallel
 ```
 

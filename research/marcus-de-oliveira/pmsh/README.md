@@ -62,7 +62,7 @@ The first-pass results R1–R7 below are unchanged. They were written by the sam
   The other three are printed by `python3 pmsh_facets.py 3,4,6,12`.
 
 **R4 (computational). The structure looks uniform in the spectrum.**
-- **Counts.** The projected polytope has 184 facets for all 10 spectra of `qtriv.py`, for a = (1,2,3,4), and for all 10 spectra completed in the sweep (`sweep_*.log`).
+- **Counts.** The projected polytope has 184 facets for all 10 spectra of `qtriv.py`, for a = (1,2,3,4), and for all 10 spectra completed in the first-pass sweep.
 - **Classification.** For a = (1,2,3,4) and for 9 of the 10 sweep spectra, the Farkas classification gives exactly the 96 simplicial facets as the hard ones.
 - **Maxima.** Every hard inequality has numerical max over U(4) ≤ 0, attained at permutation matrices. The largest value is −3·10⁻¹⁴. This used only 4 BFGS restarts per facet in the sweep (25 for a = (1,2,3,4)); the 192-restart adversarial search in `../minors/pmsh.md` is the stronger test.
 - **Caveats (numerical failures, not mathematical observations).**
@@ -102,10 +102,9 @@ python3 exact_rank.py                 # R1, exact
 python3 pmsh_facets.py 3,4,6,12       # R3, exact facet normals by orbit
 python3 classify.py 1,2,3,4           # R3, Farkas classification + numerical max over U(4)
 python3 qtriv.py; python3 qdelta.py   # R5 negative results
-python3 sweep.py 1 6 4                # R4: seeds 1..6 were started with these arguments; 10 spectra completed (sweep_*.log) before the workers were stopped; worker 4 crashed (qhull)
 python3 conv_ou.py 1 10               # R7 (seeds 1..3)
 ```
 
-Run logs are in [`logs/`](logs/) as `.txt` files (the repository ignores `*.log`, so until the second-pass commits they were missing from the repo). Solver warnings and local file paths were stripped from them. The sweep workers were stopped before writing JSON, so their logs are the record.
+The [exact enumeration](equivalence.md#computational-assistance) superseded the R4 facet-count sweep. The workers stopped before writing JSON. The [original checkout](https://github.com/g4nesh/math-commons/blob/b54bfd4013da51067c346c2cb3c94fc043d72418/research/marcus-de-oliveira/pmsh/README.md#reproduction) preserves their six logs, search script and replay command. The R7 run logs are in [`logs/`](logs/).
 
 **Compute:** about 2 process-hours, local (up to 9 parallel processes), within the 3 process-hours budgeted in this task's first checkpoint. No cloud or paid compute.
