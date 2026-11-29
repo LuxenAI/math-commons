@@ -62,7 +62,7 @@ N_a is a norm on P_d: an integral to the left of the junction and samples to the
 
 Each cell is (lo, hi); the full output is in [`norm_equivalence_output.txt`](norm_equivalence_output.txt).
 
-* **In the middle the correction is small.** For 0.3 ≤ k₀/d ≤ 0.6 the term R_a changes N_a by at most 9 percent, with no visible dependence on d. So H_d(d+1) is not barely positive: Q is uniformly comparable to a natural norm.
+* **In the middle the correction is small.** For 0.3 ≤ k₀/d ≤ 0.6 the term R_a changes N_a by at most 9 percent, with no visible dependence on d. So in this range H_d(d+1) is not barely positive: Q is comparable to a natural norm, with constants that do not move with d.
 * **Near the right end it is not.** Between k₀ = 0.7d and 0.8d the lower constant collapses. There a polynomial can vanish at the samples and be large between them.
 * **The extreme direction.** Relative to the sample norm Σ_{j ≤ d} p(j)², the smallest eigenvalue of Q is 0.065 at d = 12 and 0.035 at d = 24, about 0.8/d ([`extreme_direction_output.txt`](extreme_direction_output.txt)). Its eigenvector is concentrated on the sample j = 0. The zeros of that polynomial are integers at the right end (20, …, 24 for d = 24) and crowd toward 0 at the left end.
 
@@ -106,11 +106,11 @@ So (MZ) holds with a factor of about five to spare in this range. A proof of (MZ
 
 The parent proof writes R_a(p²) = Σ_i g_i [p(a+x_i)² − p(a−x_i)²] and bounds each node separately. A right node a + x_i is harmless only if it is a sample, which forces k₀ + d − 1 ≤ m − 1, that is k₀ ≤ m − d. The left nodes k₀ − i with i > k₀ are then negative numbers, outside the interval [0, a] of the integral.
 
-* The node furthest left, i = d, has weight at most γ_d/C(2d−1, d), which is about 4^{−d}.
+* The node furthest left, i = d, has weight at most γ_d/C(2d−1, d), which is 4^{−d} up to a power of d.
 * The only available bound for p at that node is the Legendre one, p(−t)² ≤ ((d+1)²/a)·e^{2d·arccosh(1 + 2t/a)}·∫_0^a p², with t = d − k₀.
 * The product decays only if arccosh(1 + 2(d − k₀)/k₀) < ln 2, that is k₀ > 8d/9.
 
-So bounding nodes one at a time cannot reach below m = d + k₀ ≈ 17d/9. The real-threshold note carries the method out with k₀ ≥ 0.9d, which gives m ≥ 2d + 1 − ⌊d/10⌋. The computation above says that the constant 19/10 of that method can be lowered to just above 17/9, and no further.
+So bounding nodes one at a time cannot reach below m = d + k₀ ≈ 17d/9. The real-threshold note carries the method out with k₀ ≥ 0.9d, which gives m ≥ 2d + 1 − ⌊d/10⌋. The computation above says that this method cannot go below 17/9, so its constant 19/10 is already close to the limit.
 
 The far nodes are an artefact of the representation, not of the problem. Section 2 shows that their total is small at m = d+1. It is small through cancellation between nodes of alternating sign, which a node-by-node estimate cannot see.
 
