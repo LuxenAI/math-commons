@@ -2,7 +2,7 @@
 
 Let ζₙ be a primitive nth root of unity. For a cyclotomic integer α, let ℓ(α) be the least number of complex roots of unity whose sum is α, allowing repetitions and arbitrary orders. Let c(α) be the least positive integer n such that α belongs to ℚ(ζₙ).
 
-**Determine the maximum of [ℚ(ζ_c(α)) : ℚ(α)] over all α with ℓ(α) = 6.** A solution must give a shortest six-term example attaining the claimed maximum and a bound covering all conductors. Herbig answered Hung and Tiep’s Question 5.2 in the negative and introduced this extremal function d(k). His 2025 paper gives the general finiteness bound and treats lengths through four. [Herbig, §§1, 4–6](https://arxiv.org/html/2508.16732v1)
+**Determine the maximum of $[\mathbb Q(\zeta_{c(\alpha)}):\mathbb Q(\alpha)]$ over all α with ℓ(α) = 6.** A solution must give a shortest six-term example attaining the claimed maximum and a bound covering all conductors. Herbig answered Hung and Tiep’s Question 5.2 in the negative and introduced this extremal function d(k). His 2025 preprint gives the general finiteness bound and treats lengths through four. [Herbig, §§1, 4–6](https://arxiv.org/html/2508.16732v1)
 
 | Live task | Start here |
 | --- | --- |
