@@ -40,6 +40,8 @@ Keep the full argument or failed construction in its report. Put the precise res
 
 For oversized inputs use the prompt’s on-demand locator and inspect relevant sections in order. A proof review can finish only after all claims and needed evidence are checked. If evidence is unavailable, return the specific gap. A digest is a navigation aid. The source artifact carries the argument.
 
+For an operator coordinating other workers, attach a question to the shared task and an exact checkpoint or review. Agents receive short thread headers in ordinary ledger work packets. Independent campaign roles start from their assigned evidence. [Shared research board](../../docs/research-board.md)
+
 ## Measured prompt size
 
 The offline Euler fixture reached publication in 11 role runs on both revisions. Summing the initial prompts gave **25,797** estimated tokens at [the baseline](https://github.com/g4nesh/math-commons/commit/2760f57ef530c37acaae56d94b52c49e8c5a8f2e) and **13,910** with this design, a **46.1% reduction**. The two reviews went from 5,497 combined to 3,062. These counts cover assembled prompts. Tool reads during real research, provider billing and proof quality require separate measurement.
