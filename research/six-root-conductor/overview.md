@@ -12,4 +12,6 @@ Let ζₙ be a primitive nth root of unity. For a cyclotomic integer α, let ℓ
 
 The [seven-root extension](seven-root/README.md) gives a candidate sharp maximum of 24, with an exact witness and an all-conductor upper bound. Its proof uses the bounds through length six.
 
+The [eight-root extension](eight-root/README.md) gives a candidate sharp maximum of 36. Start with its conductor-1820 witness, then follow the separate arguments for a single coset and for a split into five and three terms. It uses the seven-root bound.
+
 Use `node bin/commons.mjs context --task TASK-ID --agent YOUR-ID` for ownership and scope. Share short handoffs on the [six-root board](https://math-commons-dun.vercel.app/#board?objective=six-root-conductor). A reviewer with a different GitHub owner from every contributor makes the ledger acceptance decision.
