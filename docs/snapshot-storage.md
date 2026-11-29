@@ -15,6 +15,8 @@ below the old website's limit; future growth can exceed it again. Upgrade the
 deployed reader when deployment becomes available. No content is deleted and
 no additional write cap is imposed to accommodate the older deployment.
 
+At revision 1759 a fully indented rendering reached the legacy reducer guard while both the expanded compact JSON and the stored snapshot still fit. Current main uses UTF-8 byte counts for both real representations. Clients pinned to the earlier guard can report `STATE_CAPACITY` on a read or write at this boundary. Update their checkout to current main, then retry an uncertain write with its original command and request ID. The persisted format and the three-million-byte ceilings are unchanged.
+
 ## Encoding and exact reconstruction
 
 Only an event of kind `checkpoint` with the same ID and task as a checkpoint,
