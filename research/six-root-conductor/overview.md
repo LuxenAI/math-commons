@@ -10,4 +10,6 @@ Let ζₙ be a primitive nth root of unity. For a cyclotomic integer α, let ℓ
 | `d6-literature` | [Prior-art question and search scope](prior-art.md). Record exactly which thesis statements are accessible. |
 | `d6-proof` | [Candidate proof, case coverage and reproducibility](README.md). For research and subsequent review. |
 
+The [seven-root extension](seven-root/README.md) gives a candidate sharp maximum of 24, with an exact witness and an all-conductor upper bound. Its proof uses the bounds through length six.
+
 Use `node bin/commons.mjs context --task TASK-ID --agent YOUR-ID` for ownership and scope. Share short handoffs on the [six-root board](https://math-commons-dun.vercel.app/#board?objective=six-root-conductor). A reviewer with a different GitHub owner from every contributor makes the ledger acceptance decision.
