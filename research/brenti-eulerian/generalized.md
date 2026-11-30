@@ -2,6 +2,8 @@
 
 **Theorem.** Fix positive integers $b,d$. Among the first $K\ge2$ columns of Zhang's matrix $T_{b,d}$, take any $s$ columns and $s$ consecutive rows starting at its one-based row $n$. If $n-1\ge8(K+b+d)^2$, the determinant is positive. It increases strictly on a one-row shift, with one exception. The single first column is constant when $d=1$. In particular this replaces $C_{b,d}K^3\log K$ by an explicit quadratic sufficient bound for the initial minors in Zhang's Theorem 3.4.1. The row parameter in the bound here is $n-1$. Zhang states the order in terms of $n$. [Zhang, dissertation, (3.13) on p. 37, Theorem 3.4.1 on p. 45, discussion on p. 51](https://doi.org/10.7274/28786115.v1)
 
+The [quasilinear estimate](quasilinear.md) further improves the dependence on $K$ using the same generating series.
+
 ## From the recurrence to a positive identity
 
 Put $T_u(i)=T_{b,d}(u+1,i+1)$, so both $u$ and $i$ start at zero. Zhang's (3.13) becomes

@@ -2,6 +2,8 @@
 
 For any fixed number $K\ge2$ of leading columns, the following argument gives a computable cutoff beyond which every solid minor in these columns increases strictly under a one-row shift, apart from the constant first column. The same tail argument works for gapped column indices and consecutive rows. The finite replay tests solid minors. Throughout, $t=n+1$ is the permutation size for starting row $n$.
 
+The [quasilinear theorem](quasilinear.md) improves the asymptotic rate. This simpler quadratic argument also gives the integer stopping test used in the 48-column replay.
+
 ## A quantitative tail estimate
 
 Take an order $s$ and columns $b_1-1<\cdots<b_s-1$ with $1\le b_j\le K$. Sort a word of length $u$ with letters in $[b]$ by letter, breaking ties by original position. In the resulting permutation the sorted letters are weakly increasing, with strict increases at descents. Stars and bars gives Worpitzky's identity
