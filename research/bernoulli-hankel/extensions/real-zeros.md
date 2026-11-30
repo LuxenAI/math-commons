@@ -16,7 +16,11 @@ These $n$ crossings must be distinct. For every real $a$, the Bernoulli differen
 $$H_d(a+1)=H_d(a)+v(a)v(a)^T.$$
 The positive index can increase by at most one over this step. Indeed a positive subspace for the updated form intersects $v(a)^\perp$ in codimension at most one, and on that intersection both forms agree. If any two crossings, counted with nullity, were less than a unit apart, one could put both strictly inside $(a,a+1)$, with its endpoints nonsingular. Strict eigenvalue monotonicity for $G_d$ would make the positive index increase by at least two there. This contradicts the rank-one bound for $H_d$. [Bernoulli difference formula](https://dlmf.nist.gov/24.4.E1)
 
-Consequently the distinct crossing points $t_{d,1}<\cdots<t_{d,n}$ have gaps at least one. At any real $m$ their counts to the left, at $m$, and to the right are respectively the positive, zero, and negative indices of $H_d(m)$. A kernel at a crossing has dimension one. Each real determinant zero has odd algebraic multiplicity by its sign change. Whether all of them are simple as polynomial roots requires an additional argument. The proof counts distinct real zeros.
+Consequently the distinct crossing points $t_{d,1}<\cdots<t_{d,n}$ have gaps at least one. At any real $m$ their counts to the left, at $m$, and to the right are respectively the positive, zero, and negative indices of $H_d(m)$. A kernel at a crossing has dimension one. The algebraic multiplicity has a local formula. Fix a crossing $a$ and use a unit null vector of $G_d(a)$ as the first member of an orthonormal coefficient basis. Write $q(t)$ for its polynomial, let $\ell$ be its order of vanishing at $t=a$ (zero if $q(a)\ne0$), and write $q(a+u)=b u^\ell+O(u^{\ell+1})$ with $b\ne0$. In this fixed basis the top-left entry of $G_d(a+h)$ is
+$$
+\int_a^{a+h}q(t)^2\,dt=\frac{b^2}{2\ell+1}h^{2\ell+1}+O(h^{2\ell+2}).
+$$
+The cross entries are $O(h^{\ell+1})$ by the same integral formula. The complementary block is invertible at $a$ by nullity one and has bounded inverse near $a$. Its Schur-complement correction to the top-left entry is therefore $O(h^{2\ell+2})$. Multiplication by its nonzero determinant shows that $\det H_d$ has multiplicity exactly $2\ell+1$. When $d=0$ the empty complementary block contributes the factor one. In particular a crossing is simple precisely when $q(a)\ne0$. Whether every crossing meets this criterion remains open here.
 
 ## Reflection, interlacing and exact isolation
 
