@@ -1,24 +1,23 @@
-# The Bernoulli Hankel matrix H_d(2d+1) is positive definite
+# The positivity threshold for Bernoulli–Hilbert matrices
 
-**Question** ([MathOverflow 504555](https://mathoverflow.net/q/504555), J.-F. Coulombel, December 2025). Let B_n be the Bernoulli polynomials, with B_1(x) = x − ½, and let
+When is a Hankel matrix of Bernoulli polynomials positive definite? Jean-François Coulombel calls the following matrix the **Bernoulli–Hilbert matrix** $BH_d(m)$. We write $H_d(m)$ for the same matrix and use $B_1(x)=x-1/2$.
+$$
+H_d(m)=\left(\frac{B_{i+j+1}(m)}{i+j+1}\right)_{0\le i,j\le d}.
+$$
+It arises in constructing finite-difference operators that satisfy discrete integration by parts, also called summation by parts (SBP). Coulombel's $\rho_d$ is our $m_*(d)$, the smallest positive integer $m$ for which $H_d(m)$ is positive definite. [Coulombel, §7, Lemma 7.1 and equations (7.20)–(7.23)](https://hal.science/hal-05699271/document) · [Original MathOverflow question 504555](https://mathoverflow.net/q/504555)
 
-H_d(m) = ( B_{i+j+1}(m) / (i+j+1) )_{i,j = 0..d}.
+| Question | Result and evidence |
+| --- | --- |
+| Coulombel's weak conjecture, $\rho_d\le 2d+1$ | Proved in every degree. Sections 1–7 below give the original argument. [Reviewed version](https://github.com/g4nesh/math-commons/blob/57e646f633ef9f308d7bdcd2f5b6b6a87e3447ec/research/bernoulli-hankel/README.md) · [Different-owner review](reviews/bernoulli-hankel-proof.md) |
+| Coulombel's sharp conjecture, $\rho_d\le d+1$ | The shifted-power-sum proof works for every real $m\ge d+1$. Even $m=d$ suffices for $d\ge3$, and $m=d-1$ suffices exactly when $d\ge8$. [All-degree proof](shifted-sums/README.md) · [Diagonal bound](shifted-sums/diagonal.md) · [One below the diagonal](integer-minimum/one-less.md) |
+| How small can $m$ be? | The project proves $m_*(d)/d\to c$, where $c\operatorname{artanh}(c)=1$ and $c\approx0.83355656$. This asymptotic is a subsequent project result. [Threshold theorem](limiting-ratio/README.md) · [Exact evaluation](integer-minimum/README.md) |
+| What does this imply for finite differences? | Coulombel's conditional existence theorem now applies at every order, with a boundary block of size $2s$ and boundary order $2s-1$. [Hypotheses and derivation](extensions/summation-by-parts.md) |
 
-Is H_d(2d+1) positive definite for every d ≥ 0? The question comes from summation-by-parts operators. Its known facts are that H_d(m+1) − H_d(m) is positive semidefinite and that H_d(m) is positive definite for large m.
+The sharper threshold and subsequent extensions await review by a different GitHub owner. The original weak conjecture has a recorded independent review. [Threshold review packet](limiting-ratio/review/README.md) · [Extensions and reproduction](extensions/README.md)
 
-**Answer: yes.**
+<a id="the-bernoulli-hankel-matrix-h_d2d1-is-positive-definite"></a>
 
-**Theorem.** H_d(2d+1) ≻ 0 for every d ≥ 0.
-
-The proof is analytic for d ≥ 86. The range 0 ≤ d ≤ 88 is checked in exact rational arithmetic by two independent programs.
-
-The note also records three further results:
-
-* **Lower bound (Theorem B):** if H_d(m) ≻ 0 for an integer m ≥ 1, then m ≥ (d+2)/2.
-* **Smallest positive definite m:** computed exactly for d ≤ 60. It is about 0.83d, so 2d+1 is far from sharp.
-* **Stronger threshold m = d+1:** positive definite for every d ≤ 88 in exact arithmetic, but not proved for all d.
-
-**Subsequent results.** An average of shifted finite sums proves $H_d(m)\succ0$ for every real $m\ge d+1$ in every degree. For $d\ge3$, even $m=d$ suffices. The smallest positive integer $m_*(d)$ giving positive definiteness satisfies $m_*(d)/d\to c$, where $c\approx0.8335565596$ is the unique root of $c\operatorname{artanh}(c)=1$ in $(0,1)$. [Limiting-ratio proof](limiting-ratio/README.md) · [All-degree proof](shifted-sums/README.md) · [Diagonal refinement](shifted-sums/diagonal.md) · [Finite certificates through degree 1024 and the centered sampling question](centered-bound/finite-certificates.md)
+**Original theorem.** $H_d(2d+1)$ is positive definite for every integer $d\ge0$. The analytic proof below covers $d\ge86$. Two exact rational programs cover $0\le d\le88$. It also gives the necessary condition $m\ge(d+2)/2$ at positive integer parameters.
 
 ## Notation
 
@@ -222,11 +221,9 @@ Each entry is exact: the matrix is positive definite at m and not at m−1. This
   * *Gauss–Legendre nodes plus the nodes d+1..2d.* In exploratory runs, interpolatory weights there were positive only up to d = 16.
   * *Schur products.* (B_{i+j+1}(m)) is never positive semidefinite: its leading 2×2 minor is −c²/12 − 1/144. So a Schur product with the Hilbert matrix cannot help.
 * **What the proof uses.** It needs the integer samples d+1, …, 2d to absorb the negative pair weights. This is why it reaches 2d+1 and not d+1.
-* **m = d+1.** The data suggest that m = d+1 already suffices, and the true threshold is about 0.83d. Both remain open.
-* **Independent review.** The proof has not yet been reviewed by an independent reader.
+* **Later results.** The [shifted-sums proof](shifted-sums/README.md) gives the all-degree bound and the [threshold theorem](limiting-ratio/README.md) gives the leading constant. The [referee's report](reviews/bernoulli-hankel-proof.md) identifies the exact version reviewed for the original question.
 
 ## Prior art
 
-* **MathOverflow.** At the time of writing, MathOverflow 504555 has no answer. Its comments list the smallest positive definite m for d ≤ 19, note that no determinant formula is known, and give the asker's decomposition.
-* **Literature search.** A search of arXiv and the web found no treatment of positivity for these matrices.
-* **Nearest paper.** Jiu and Yin ([arXiv:2609.05827](https://arxiv.org/abs/2609.05827)) study Hankel determinants and J-fractions of the m = 0 sequence B_{k+1}/(k+1). That paper is about determinants, not the positivity question.
+* Coulombel defines the Bernoulli–Hilbert matrix in (7.20), states the sharp and weak conjectures in (7.22) and (7.23), and gives numerical evidence in Appendix B. Peter Taylor suggested the sharper bound in the earlier MathOverflow discussion. [Coulombel's paper](https://hal.science/hal-05699271/document) · [Original discussion](https://mathoverflow.net/q/504555)
+* Jiu and Yin study determinants and continued fractions of the specialized sequence at $m=0$. Their paper provides context for the determinant problem. [Jiu–Yin](https://arxiv.org/abs/2609.05827)

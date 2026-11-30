@@ -1,4 +1,6 @@
-# The limiting fraction for Bernoulli Hankel positivity
+# The asymptotic positivity threshold for Bernoulli–Hilbert matrices
+
+Coulombel denotes the smallest positive integer by $\rho_d$ in his work on summation-by-parts operators. The limit below refines his bounds (7.22) and (7.23). [Source and terminology](https://hal.science/hal-05699271/document)
 
 Let $m_*(d)$ be the smallest positive integer $m$ for which the matrix
 $$ H_d(m)=\left(\frac{B_{i+j+1}(m)}{i+j+1}\right)_{0\le i,j\le d} $$
