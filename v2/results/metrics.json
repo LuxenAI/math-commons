@@ -1,0 +1,107 @@
+{
+  "headline": "tokens per verified result",
+  "definition": "all input (uncached, cache-write, cache-read) plus output tokens reported by the runtimes, over every counted run, divided by runs labelled verified",
+  "overall": {
+    "runs": 3,
+    "verified": 3,
+    "refuted": 0,
+    "unverified": 0,
+    "tokens": 932066,
+    "cacheReadTokens": 747624,
+    "outputTokens": 12363,
+    "costUsd": 0.2164,
+    "costReported": 1,
+    "usageMissingRuns": 2,
+    "byRole": {
+      "audit-statement": {
+        "steps": 2,
+        "tokens": 225349
+      },
+      "attack": {
+        "steps": 6,
+        "tokens": 551980
+      },
+      "review": {
+        "steps": 2,
+        "tokens": 154737
+      }
+    },
+    "tokensPerVerified": 310689,
+    "solveRate": 1,
+    "cacheReadShare": 0.8021148716936354
+  },
+  "tracks": {
+    "benchmark": {
+      "runs": 3,
+      "verified": 3,
+      "refuted": 0,
+      "unverified": 0,
+      "tokens": 932066,
+      "cacheReadTokens": 747624,
+      "outputTokens": 12363,
+      "costUsd": 0.2164,
+      "costReported": 1,
+      "usageMissingRuns": 2,
+      "byRole": {
+        "audit-statement": {
+          "steps": 2,
+          "tokens": 225349
+        },
+        "attack": {
+          "steps": 6,
+          "tokens": 551980
+        },
+        "review": {
+          "steps": 2,
+          "tokens": 154737
+        }
+      },
+      "tokensPerVerified": 310689,
+      "solveRate": 1,
+      "cacheReadShare": 0.8021148716936354
+    },
+    "open": {
+      "runs": 0,
+      "verified": 0,
+      "refuted": 0,
+      "unverified": 0,
+      "tokens": 0,
+      "cacheReadTokens": 0,
+      "outputTokens": 0,
+      "costUsd": 0,
+      "costReported": 0,
+      "usageMissingRuns": 0,
+      "byRole": {},
+      "tokensPerVerified": null,
+      "solveRate": null,
+      "cacheReadShare": null
+    }
+  },
+  "excludedFixtureRuns": 0,
+  "runs": [
+    {
+      "problem": "abundancy-3",
+      "runId": "20261130-042525-7802",
+      "track": "benchmark",
+      "label": "verified",
+      "tokens": 384735,
+      "reasons": []
+    },
+    {
+      "problem": "frobenius-6-9-20",
+      "runId": "20261130-042510-4340",
+      "track": "benchmark",
+      "label": "verified",
+      "tokens": 294471,
+      "reasons": []
+    },
+    {
+      "problem": "frobenius-6-9-20",
+      "runId": "20261130-045646-6c56",
+      "track": "benchmark",
+      "label": "verified",
+      "tokens": 252860,
+      "reasons": []
+    }
+  ]
+}

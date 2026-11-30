@@ -1,0 +1,21 @@
+{
+  "id": "fc-erdos-661",
+  "track": "open",
+  "title": "Erdős Problem 661",
+  "statement": "Are there, for all large $n$, some points $x_1,\\ldots,x_n,y_1,\\ldots,y_n\\in \\mathbb{R}^2$ such that\nthe number of distinct distances $d(x_i,y_j)$ is\n$$o\\left(\\frac{n}{\\sqrt{\\log n}}\\right)?$$\n\nWe require all $2n$ points to be distinct; without any distinctness one could take all points\nequal and get a single distance. Writing $F(n)$ for the minimal number of such distances\n(`minimalCrossDistances ℝ² n`), the question asks whether $F(n) = o(n / \\sqrt{\\log n})$. This is\nequivalent to the existence, for all large $n$, of configurations whose count is at most $g(n)$\nfor some fixed $g(n) = o(n / \\sqrt{\\log n})$, since the infimum is attained.\n\nThe source adds that one can also ask this for points in $\\mathbb{R}^3$. Taken literally, the\nquestion is easy there, since a cubic grid of $2n$ points determines only $O(n^{2/3})$ distinct\ndistances, so we do not state it.",
+  "source": {
+    "url": "https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/ErdosProblems/661.lean",
+    "citation": "Erdős Problem #661, erdosproblems.com/661; google-deepmind/formal-conjectures, FormalConjectures/ErdosProblems/661.lean",
+    "license": "Apache-2.0 (formal-conjectures)"
+  },
+  "tags": [
+    "erdos-problems",
+    "formal-conjectures"
+  ],
+  "formal": {
+    "repo": "google-deepmind/formal-conjectures",
+    "commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "file": "FormalConjectures/ErdosProblems/661.lean",
+    "declaration": "Erdos661.erdos_661"
+  }
+}

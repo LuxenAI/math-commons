@@ -1,0 +1,15 @@
+{
+  "name": "math-commons-v2",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Verified math-research pipeline for Claude Code and Codex workers",
+  "license": "MIT",
+  "engines": { "node": ">=22" },
+  "bin": { "mc": "bin/mc.mjs" },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "doctor": "node bin/mc.mjs doctor",
+    "metrics": "node bin/mc.mjs metrics"
+  }
+}

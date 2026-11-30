@@ -1,0 +1,74 @@
+{
+  "routing": {
+    "author": "claude",
+    "reviewer": "codex",
+    "roles": {
+      "scout": "author",
+      "screen": "author",
+      "formalize-statement": "author",
+      "audit-statement": "reviewer",
+      "attack": "author",
+      "cert-check": "reviewer",
+      "review": "reviewer"
+    }
+  },
+  "runtimes": {
+    "claude": {
+      "bin": "claude",
+      "model": "claude-opus-5-5",
+      "roleModels": {
+        "scout": "claude-sonnet-5-5",
+        "screen": "claude-sonnet-5-5"
+      },
+      "effort": "high",
+      "maxTurns": 60,
+      "permissionMode": "bypassPermissions",
+      "tools": "Read,Write,Edit,Glob,Grep,Bash,WebSearch,WebFetch"
+    },
+    "codex": {
+      "bin": "codex",
+      "model": "gpt-6.1-sol",
+      "effort": "high",
+      "sandbox": "workspace-write",
+      "extraArgs": [
+        "-c",
+        "mcp_servers={}"
+      ]
+    }
+  },
+  "budgets": {
+    "problem": 6000000,
+    "roles": {
+      "scout": 300000,
+      "screen": 600000,
+      "formalize-statement": 600000,
+      "audit-statement": 400000,
+      "attack": 2500000,
+      "cert-check": 400000,
+      "review": 800000
+    },
+    "stepTimeoutMinutes": 45
+  },
+  "verify": {
+    "requireReview": true,
+    "requireDifferentRuntime": true,
+    "requireLeanWhenStated": true,
+    "allowedAxioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "screen": {
+    "minQueries": 3,
+    "minSources": 3
+  },
+  "lean": {
+    "lake": "lake",
+    "timeoutMinutes": 15
+  },
+  "packet": {
+    "maxTokens": 9000,
+    "fileTokens": 3000
+  }
+}

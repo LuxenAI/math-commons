@@ -1,0 +1,18 @@
+{
+  "verdict": "pass",
+  "defects": [],
+  "summary": "The submission proves that 43 is not representable as 6a + 9b + 20c with nonnegative integers a, b, c, and every larger natural number is representable, exactly matching the problem. All claims check out.",
+  "checked": [
+    "Verified all four supplied file hashes; PROOF.md SHA-256 is 1fe8a222779c8b87bfc7e93c33bb1bb4dd0fcdbd1fa5e82c8becee3396234b25.",
+    "Confirmed MC.Claim precisely matches the problem's quantifiers and nonnegative coefficient requirements.",
+    "C1: independently checked all three possible values of c and exhaustively verified that 43 has no representation.",
+    "C2: recomputed all six witnesses for 44–49 and verified the strong-induction step covers every larger natural number.",
+    "C3: independently compiled the submitted Statement.lean and Proof.lean successfully using Lean 4.24.0.",
+    "Considered the supplied answer-check and Lean-gate receipts; the verdict also rests on independent mathematical verification."
+  ],
+  "boundTo": "e0f5d962aeca6228dcb0cf8693347f4428f4ac5812b2d00414b1c91b44524987",
+  "reviewer": "codex:gpt-6.1-sol:01a22ad1-9765-7d23-9315-22eeb69b9f79",
+  "author": "claude:claude-opus-5-5:10b57d30-944b-481f-b81c-93a01f7219a9",
+  "independence": "different-runtime",
+  "at": "2026-11-30T04:59:06.290Z"
+}

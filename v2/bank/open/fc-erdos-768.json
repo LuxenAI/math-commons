@@ -1,0 +1,21 @@
+{
+  "id": "fc-erdos-768",
+  "track": "open",
+  "title": "Erdős Problem 768",
+  "statement": "Let $A \\subset \\mathbb{N}$ be the set of $n$ such that for every prime $p \\mid n$ there is\nsome $d \\mid n$ with $d>1$ and $d \\equiv 1 \\pmod p$. Is there a constant $c>0$ such that,\nfor all large $N$,\n$$\\frac{\\lvert A\\cap[1,N]\\rvert}{N}=\n\\exp\\big(-(c+o(1))\\sqrt{\\log N}\\log\\log N\\big)?$$",
+  "source": {
+    "url": "https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/ErdosProblems/768.lean",
+    "citation": "Erdős Problem #768, erdosproblems.com/768; google-deepmind/formal-conjectures, FormalConjectures/ErdosProblems/768.lean",
+    "license": "Apache-2.0 (formal-conjectures)"
+  },
+  "tags": [
+    "erdos-problems",
+    "formal-conjectures"
+  ],
+  "formal": {
+    "repo": "google-deepmind/formal-conjectures",
+    "commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "file": "FormalConjectures/ErdosProblems/768.lean",
+    "declaration": "Erdos768.erdos_768"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "id": "fc-erdos-540",
+  "track": "benchmark",
+  "title": "Erdős Problem 540 (yes/no)",
+  "statement": "Is it true that if $A\\subseteq \\mathbb{Z}/N\\mathbb{Z}$ has size $\\gg N^{1/2}$ then there exists\nsome non-empty $S\\subseteq A$ such that $\\sum_{n\\in S}n\\equiv 0\\pmod{N}$?",
+  "source": {
+    "url": "https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/ErdosProblems/540.lean",
+    "citation": "Erdős Problem #540, erdosproblems.com/540; google-deepmind/formal-conjectures, FormalConjectures/ErdosProblems/540.lean",
+    "license": "Apache-2.0 (formal-conjectures)"
+  },
+  "tags": [
+    "erdos-problems",
+    "formal-conjectures"
+  ],
+  "formal": {
+    "repo": "google-deepmind/formal-conjectures",
+    "commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "file": "FormalConjectures/ErdosProblems/540.lean",
+    "declaration": "Erdos540.erdos_540"
+  },
+  "answer": {
+    "kind": "boolean",
+    "salt": "84cdaf0882fbd825558722520605e785",
+    "commitment": "sha256:fb3ea5a225a83f287618ce7b6d9b4a989b8fd2d09dbe3c870fbf78b5dfb65827"
+  }
+}

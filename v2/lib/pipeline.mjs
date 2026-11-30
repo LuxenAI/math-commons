@@ -1,0 +1,459 @@
+import { cpSync, existsSync, readdirSync } from 'node:fs';
+import { isAbsolute, join, normalize, resolve } from 'node:path';
+import { leanInfo, loadProblem, statementSha } from './bank.mjs';
+import { certify, independence } from './certs.mjs';
+import { leanGate, scanStatement, statementFingerprint } from './lean.mjs';
+import { buildPacket } from './packet.mjs';
+import { runRole } from './runtimes.mjs';
+import { answerToLean, canonicalAnswer, scoreAnswer } from './score.mjs';
+import { McError, REPO_ROOT, appendJsonl, canonicalJson, ensureDir, fileSha256, now, randomHex, readJson, readText, rel, sha256, writeJson, writeText } from './util.mjs';
+import { writeResult } from './writeup.mjs';
+
+export const STAGES = ['scout', 'screen', 'attack', 'verify', 'writeup', 'done'];
+
+// ---------- runs ----------
+
+export function runDir(root, problemId, runId) { return join(root, 'runs', problemId, runId); }
+
+export function newRun(ctx, problemId, opts = {}) {
+  const problem = loadProblem(ctx.root, problemId);
+  const stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\..*/, '').replace('T', '-');
+  const runId = opts.runId || `${stamp}-${randomHex(2)}`;
+  const run = {
+    problem: problem.id, track: problem.track, runId,
+    createdAt: now(), stage: 'scout', status: 'running',
+    routing: { author: opts.author || ctx.config.routing.author, reviewer: opts.reviewer || ctx.config.routing.reviewer },
+    budget: { problem: opts.budget || problem.budget?.tokens || ctx.config.budgets.problem },
+    statementSha: null, steps: [], receipts: {}, label: null, reasons: [], pending: null,
+    fixture: (problem.tags || []).includes('fixture'),
+  };
+  run.dir = runDir(ctx.root, problem.id, runId);
+  saveRun(run);
+  return run;
+}
+
+export function saveRun(run) {
+  const { dir, ...state } = run;
+  writeJson(join(dir, 'state.json'), state);
+}
+
+export function loadRun(root, problemId, runId) {
+  const dir = runDir(root, problemId, runId);
+  const state = readJson(join(dir, 'state.json'));
+  if (!state) throw new McError('NO_RUN', `No run ${problemId}/${runId}`);
+  return { ...state, dir };
+}
+
+export function latestRun(root, problemId) {
+  const dir = join(root, 'runs', problemId);
+  if (!existsSync(dir)) return null;
+  const ids = readdirSync(dir).filter(name => existsSync(join(dir, name, 'state.json'))).sort();
+  return ids.length ? loadRun(root, problemId, ids.at(-1)) : null;
+}
+
+export const spentTokens = run => run.steps.reduce((sum, s) => sum + (s.usage?.totalTokens || 0), 0);
+
+// ---------- routing and model steps ----------
+
+export function routeRole(ctx, run, role) {
+  const choice = ctx.config.routing.roles[role] || 'author';
+  if (choice === 'author') return run.routing.author;
+  if (choice === 'reviewer') return run.routing.reviewer;
+  return choice;
+}
+
+function runtimeSettings(ctx, runtime, role) {
+  const base = ctx.config.runtimes?.[runtime] || {};
+  const model = base.roleModels?.[role] || base.model || null;
+  return { ...base, model };
+}
+
+async function modelStep(ctx, run, role, { files = [], notes = [], cwd, prepare = null }) {
+  const runtime = routeRole(ctx, run, role);
+  const settings = runtimeSettings(ctx, runtime, role);
+  const n = run.steps.length + 1;
+  const dir = join(run.dir, 'steps', `${String(n).padStart(2, '0')}-${role}`);
+  ensureDir(dir); ensureDir(cwd);
+  if (prepare) prepare(cwd);
+  const remaining = run.budget.problem - spentTokens(run);
+  const budgetTokens = Math.max(0, Math.min(ctx.config.budgets.roles[role] ?? Infinity, remaining));
+  const problem = loadProblem(ctx.root, run.problem);
+  const packet = buildPacket({ role, problem, statementSha: run.statementSha, files, notes, budgetTokens, cwd, config: ctx.config, root: ctx.root });
+  const schema = readJson(join(ctx.root, 'schemas', `${role}.json`));
+  const step = { n, stage: run.stage, role, runtime, model: settings.model, budgetTokens, packetTokensEstimate: packet.tokens, dir: rel(run.dir, dir), cwd: rel(run.dir, cwd), startedAt: now() };
+  ctx.log?.(`step ${n}: ${role} on ${runtime}${settings.model ? ` (${settings.model})` : ''}, budget ${budgetTokens.toLocaleString('en-US')} tokens`);
+  if (budgetTokens <= 0) {
+    Object.assign(step, { status: 'over-budget', usage: null, identity: null, detail: 'problem budget already spent', finishedAt: now() });
+    run.steps.push(step); saveRun(run);
+    return { step, answer: null };
+  }
+  const result = await runRole({
+    runtime, settings, prompt: packet.prompt, schema, cwd, runDir: dir, budgetTokens,
+    timeoutMs: (settings.timeoutMinutes || ctx.config.budgets.stepTimeoutMinutes || 45) * 60_000,
+    env: ctx.env || {},
+  });
+  Object.assign(step, { status: result.status, identity: result.identity || null, usage: result.usage || null, detail: result.detail || null, finishedAt: now() });
+  run.steps.push(step);
+  appendJsonl(join(run.dir, 'usage.jsonl'), { n, role, runtime, model: settings.model, status: result.status, usage: result.usage || null, at: step.finishedAt });
+  if (result.status === 'pending') run.pending = { n, role, cwd: rel(run.dir, cwd) };
+  saveRun(run);
+  return { step, answer: result.status === 'ok' ? result.answer : null };
+}
+
+// Manual or interactive-session steps: the operator wrote answer.json for the
+// pending step. Usage is unknown, so it stays null and the metric flags it.
+export function recordManual(run, answerFile, identity) {
+  if (!run.pending) throw new McError('NOTHING_PENDING', 'This run has no pending manual step');
+  const step = run.steps.find(s => s.n === run.pending.n);
+  const answer = readJson(answerFile);
+  if (!answer || typeof answer !== 'object') throw new McError('BAD_ANSWER', `${answerFile} is not a JSON object`);
+  writeJson(join(run.dir, step.dir, 'answer.json'), answer);
+  Object.assign(step, { status: 'ok', identity, usage: null, detail: 'recorded manually; usage not reported', finishedAt: now(), manualAnswer: true });
+  run.pending = null;
+  saveRun(run);
+  return { step, answer };
+}
+
+const stepAnswer = (run, step) => readJson(join(run.dir, step.dir, 'answer.json'));
+
+// Re-use the answer of a step that was recorded manually after a pending run.
+function resumable(run, role) {
+  const step = [...run.steps].reverse().find(s => s.role === role && s.stage === run.stage);
+  if (step?.status === 'ok' && step.manualAnswer && !step.consumed) { step.consumed = true; return { step, answer: stepAnswer(run, step) }; }
+  return null;
+}
+
+async function roleOnce(ctx, run, role, opts) {
+  return resumable(run, role) || modelStep(ctx, run, role, opts);
+}
+
+// ---------- stages ----------
+
+function leanToolchain(root) {
+  return (readText(join(root, 'templates', 'lean', 'lean-toolchain'), '') || '').trim();
+}
+
+async function stageScout(ctx, run, problem) {
+  // Bank records are complete, so scouting a run is pinning the exact text.
+  run.statementSha = statementSha(problem);
+  run.receipts.scout = { statementSha: run.statementSha, source: problem.source, pinnedAt: now(), tokens: 0 };
+  return { next: 'screen' };
+}
+
+async function ensureStatementAudit(ctx, run, problem) {
+  const lean = leanInfo(ctx.root, problem);
+  if (!lean) return { ok: true };
+  const problems = scanStatement(lean.text);
+  if (problems.length) return { ok: false, reason: `Lean statement rejected: ${problems.map(p => p.rule || p).join(', ')}` };
+  const fingerprint = statementFingerprint(lean.text, leanToolchain(ctx.root));
+  const pin = readJson(lean.pinFile);
+  if (!pin || pin.fingerprint !== fingerprint) writeJson(lean.pinFile, { fingerprint, statementFile: problem.lean.statement, toolchain: leanToolchain(ctx.root), pinnedAt: now() });
+  run.receipts.leanPin = { fingerprint };
+  let audit = readJson(lean.auditFile);
+  if (!audit || audit.fingerprint !== fingerprint || audit.verdict !== 'pass') {
+    const cwd = join(run.dir, 'audit');
+    const { step, answer } = await roleOnce(ctx, run, 'audit-statement', {
+      cwd,
+      prepare: dir => cpSync(lean.statementFile, join(dir, 'Statement.lean')),
+      files: [{ label: 'Lean statement', path: lean.statementFile, display: 'Statement.lean' }],
+      notes: [`The answer type is ${lean.answerType || 'none (Claim is a Prop)'}.`, 'The informal statement above is authoritative.'],
+    });
+    if (step.status === 'pending') return { pending: true };
+    if (!answer) return { ok: false, reason: `statement audit did not finish (${step.status})` };
+    audit = { verdict: answer.verdict, fingerprint, identity: step.identity, defects: answer.defects || [], summary: answer.summary || '', run: `${run.problem}/${run.runId}`, at: now() };
+    if (audit.verdict === 'pass') writeJson(lean.auditFile, audit);
+    else writeJson(join(run.dir, 'receipts', 'audit-failed.json'), audit);
+  }
+  run.receipts.audit = audit;
+  return audit.verdict === 'pass' ? { ok: true } : { ok: false, reason: `statement audit: ${audit.summary || 'fail'}` };
+}
+
+async function stageScreen(ctx, run, problem) {
+  if (problem.track === 'open') {
+    const screened = problem.screen?.status === 'eligible' && problem.screen?.statementSha === run.statementSha;
+    if (!screened) {
+      const { step, answer } = await roleOnce(ctx, run, 'screen', { cwd: join(run.dir, 'screen') });
+      if (step.status === 'pending') return { pending: true };
+      if (!answer) return { park: `screen did not finish (${step.status})` };
+      const queries = (answer.queries || []).length, sources = (answer.sources || []).length;
+      run.receipts.screen = { ...answer, identity: step.identity, at: now() };
+      const { minQueries, minSources } = ctx.config.screen;
+      if (answer.verdict !== 'eligible') return { park: `screen verdict ${answer.verdict}: ${answer.summary || ''}` };
+      if (queries < minQueries || sources < minSources) return { park: `screen recorded ${queries} queries and ${sources} sources (need ${minQueries} and ${minSources})` };
+    }
+  } else {
+    run.receipts.screen = { verdict: 'benchmark', detail: 'known-answer problem; answer committed as a salted hash', tokens: 0 };
+  }
+  const audit = await ensureStatementAudit(ctx, run, problem);
+  if (audit.pending) return { pending: true };
+  if (!audit.ok) return { park: audit.reason };
+  return { next: 'attack' };
+}
+
+function insideWork(work, path) {
+  if (!path || typeof path !== 'string' || isAbsolute(path)) return null;
+  const full = resolve(work, normalize(path));
+  return full.startsWith(resolve(work) + '/') ? full : null;
+}
+
+function prepareWork(ctx, run, problem) {
+  return dir => {
+    const lean = leanInfo(ctx.root, problem);
+    const lines = [`# ${problem.title}`, '', problem.statement.trim(), '', `Source: ${problem.source?.url || problem.source?.citation}`];
+    if (problem.track === 'benchmark') lines.push('', `Answer kind: ${problem.answer.kind}.`);
+    writeText(join(dir, 'PROBLEM.md'), lines.join('\n') + '\n');
+    if (lean) {
+      const leanDir = join(dir, 'lean');
+      const template = join(ctx.root, 'templates', lean.template === 'mathlib' ? 'lean-mathlib' : 'lean');
+      if (existsSync(template)) cpSync(template, leanDir, { recursive: true });
+      cpSync(lean.statementFile, join(leanDir, 'Statement.lean'));
+    }
+  };
+}
+
+async function stageAttack(ctx, run, problem) {
+  const work = join(run.dir, 'work');
+  const lean = leanInfo(ctx.root, problem);
+  const notes = [];
+  if (problem.track === 'benchmark') notes.push(`Benchmark problem: give the answer as the ${problem.answer.kind} kind. The harness scores it against a sealed commitment.`);
+  if (lean) notes.push(`A pinned Lean statement is in lean/Statement.lean (namespace MC). Prove it in lean/Proof.lean as \`theorem MCProof.main : MC.Claim${lean.answerType ? ` (<your answer> : ${lean.answerType})` : ''}\`, importing Statement. No sorry, axioms or native_decide. \`Claim\` is a def, so \`unfold MC.Claim\` (or \`show\`) before \`decide\` or \`omega\`. Check with \`cd lean && lake build\`.`);
+  const { step, answer } = await roleOnce(ctx, run, 'attack', {
+    cwd: work, prepare: existsSync(join(work, 'PROBLEM.md')) ? null : prepareWork(ctx, run, problem),
+    notes,
+  });
+  if (step.status === 'pending') return { pending: true };
+  if (!answer) return { verifyAnyway: false, park: `attack did not finish (${step.status}${step.detail ? `: ${step.detail}` : ''})` };
+  const record = { answer: answer.answer ?? null, kind: problem.answer?.kind || null, summary: answer.summary || '', confidence: answer.confidence ?? null, claims: answer.claims || [], author: step.identity };
+  if (problem.track === 'benchmark') {
+    try { record.canonical = canonicalAnswer(problem.answer.kind, answer.answer); } catch (error) { record.canonical = null; record.parseError = error.message; }
+  }
+  writeJson(join(work, 'ANSWER.json'), record);
+  // The commitment sits in the repo, and so do earlier runs of this problem (their
+  // ANSWER.json and RESULT.md). An attack whose transcript touches either is
+  // disqualified; run ids are matched bare so relative paths and listings count.
+  const stream = readText(join(run.dir, step.dir, 'stream.jsonl'), '') || '';
+  const earlier = readdirSync(join(run.dir, '..'), { withFileTypes: true })
+    .filter(d => d.isDirectory() && d.name !== run.runId && stream.includes(d.name))
+    .map(d => `runs/${run.problem}/${d.name}`);
+  const peeks = [...new Set([...(stream.match(/bank\/benchmark\/[a-z0-9-]+\.json/g) || []), ...earlier])];
+  run.receipts.peek = { flagged: peeks.length > 0, matches: peeks };
+  if (!existsSync(join(work, 'PROOF.md'))) writeText(join(work, 'PROOF.md'), `# Proof\n\n${answer.proof || '(the attack step wrote no PROOF.md)'}\n`);
+  const certificates = [];
+  for (const cert of answer.certificates || []) {
+    const data = insideWork(work, cert.dataFile);
+    if (data && existsSync(data)) certificates.push({ name: String(cert.name || 'cert').replace(/[^a-z0-9-]/gi, '-').slice(0, 40), dataFile: rel(work, data), claim: cert.claim || '', format: cert.format || '' });
+  }
+  run.attack = { step: step.n, identity: step.identity, certificates, leanProof: answer.leanProofFile && insideWork(work, answer.leanProofFile) ? answer.leanProofFile : (lean && existsSync(join(work, 'lean', 'Proof.lean')) ? 'lean/Proof.lean' : null) };
+  return { next: 'verify' };
+}
+
+const reviewHash = work => sha256(canonicalJson({
+  proof: existsSync(join(work, 'PROOF.md')) ? fileSha256(join(work, 'PROOF.md')) : null,
+  answer: existsSync(join(work, 'ANSWER.json')) ? fileSha256(join(work, 'ANSWER.json')) : null,
+}));
+
+async function stageVerify(ctx, run, problem) {
+  const work = join(run.dir, 'work');
+  const receiptsDir = join(run.dir, 'receipts');
+  const answerDoc = readJson(join(work, 'ANSWER.json'), {});
+  const author = run.attack?.identity;
+
+  // 1. Benchmark score: decisive and free, so it runs first.
+  if (problem.track === 'benchmark' && !run.receipts.score) {
+    const score = scoreAnswer(problem.answer, answerDoc.answer);
+    run.receipts.score = { ...score, at: now() };
+    writeJson(join(receiptsDir, 'score.json'), run.receipts.score);
+    saveRun(run);
+  }
+  if (run.receipts.score && !run.receipts.score.ok) return { next: 'writeup' };
+
+  // 2. Certificates: checker written by a different agent from the data format only.
+  run.receipts.certificates ||= {};
+  for (const cert of run.attack?.certificates || []) {
+    if (run.receipts.certificates[cert.name]?.status === 'pass') continue;
+    const cwd = join(run.dir, 'checkers', cert.name);
+    const { step, answer } = await roleOnce(ctx, run, 'cert-check', {
+      cwd,
+      prepare: dir => cpSync(join(work, cert.dataFile), join(dir, 'data' + (cert.dataFile.match(/\.[a-z0-9]+$/i)?.[0] || ''))),
+      notes: [`Certificate "${cert.name}": ${cert.claim}`, `Data format (from the author): ${cert.format || 'see the file'}`, 'You see only the statement, the claim and the data. Write the checker without trusting the author.'],
+    });
+    if (step.status === 'pending') return { pending: true };
+    const checker = answer && insideWork(cwd, answer.checkerFile);
+    if (!checker || !existsSync(checker)) { run.receipts.certificates[cert.name] = { status: 'error', detail: `no checker (${step.status})` }; continue; }
+    const receipt = await certify({
+      dataFile: join(work, cert.dataFile), checkerFile: checker, language: answer.language === 'node' ? 'node' : 'python',
+      claimText: cert.claim, authorIdentity: author, checkerIdentity: step.identity,
+      allowSameRuntime: !ctx.config.verify.requireDifferentRuntime, cwd,
+    });
+    run.receipts.certificates[cert.name] = receipt;
+    writeJson(join(receiptsDir, `cert-${cert.name}.json`), receipt);
+    saveRun(run);
+  }
+
+  // 3. Lean gate against the pinned, audited statement.
+  const lean = leanInfo(ctx.root, problem);
+  if (lean && !run.receipts.lean) {
+    const proofFile = run.attack?.leanProof ? join(work, run.attack.leanProof) : null;
+    if (!proofFile || !existsSync(proofFile)) run.receipts.lean = { status: 'missing', ok: false, detail: 'no Lean proof offered' };
+    else {
+      const answerLean = lean.answerType ? answerToLean(problem.answer?.kind, answerDoc.canonical) : null;
+      run.receipts.lean = await leanGate({
+        workDir: join(run.dir, 'lean-check'), statementFile: lean.statementFile, proofFile,
+        answerLean, answerType: lean.answerType, pin: readJson(lean.pinFile), audit: readJson(lean.auditFile),
+        proverIdentity: author, allowedAxioms: ctx.config.verify.allowedAxioms, lake: ctx.config.lean?.lake || 'lake',
+        timeoutMs: (ctx.config.lean?.timeoutMinutes || 15) * 60_000, template: lean.template,
+      });
+    }
+    writeJson(join(receiptsDir, 'lean.json'), run.receipts.lean);
+    saveRun(run);
+  }
+
+  // 4. Independent review bound to the exact files.
+  if (ctx.config.verify.requireReview && run.receipts.review?.boundTo !== reviewHash(work)) {
+    const boundTo = reviewHash(work);
+    const cwd = join(run.dir, 'review');
+    const files = [
+      { label: 'ANSWER.json', path: join(work, 'ANSWER.json'), display: 'ANSWER.json' },
+      { label: 'PROOF.md', path: join(work, 'PROOF.md'), display: 'PROOF.md' },
+    ];
+    if (lean) files.push({ label: 'Pinned Lean statement', path: lean.statementFile, display: 'Statement.lean' });
+    if (run.attack?.leanProof) files.push({ label: 'Lean proof', path: join(work, run.attack.leanProof), display: 'Proof.lean' });
+    const receiptLines = [];
+    if (run.receipts.score) receiptLines.push(`Answer check: ${run.receipts.score.ok ? 'matches the sealed answer' : 'does not match'}.`);
+    if (run.receipts.lean) receiptLines.push(`Lean gate: ${run.receipts.lean.status}${run.receipts.lean.checks ? ` (${run.receipts.lean.checks.filter(c => !c.ok).map(c => c.name).join(', ') || 'all checks passed'})` : ''}.`);
+    for (const [name, r] of Object.entries(run.receipts.certificates || {})) receiptLines.push(`Certificate ${name}: ${r.status}.`);
+    const { step, answer } = await roleOnce(ctx, run, 'review', {
+      cwd,
+      prepare: dir => { for (const f of files) if (existsSync(f.path)) cpSync(f.path, join(dir, f.display)); },
+      files, notes: [...receiptLines, 'You are the independent reviewer. The author will not see your reasoning before your verdict is recorded.'],
+    });
+    if (step.status === 'pending') return { pending: true };
+    if (answer) {
+      const ind = independence(author, step.identity);
+      run.receipts.review = { verdict: answer.verdict, defects: answer.defects || [], summary: answer.summary || '', checked: answer.checked || [], boundTo, reviewer: step.identity, author, independence: ind, at: now() };
+    } else run.receipts.review = { verdict: 'missing', detail: step.status, boundTo: null };
+    writeJson(join(receiptsDir, 'review.json'), run.receipts.review);
+    saveRun(run);
+  }
+  return { next: 'writeup' };
+}
+
+// ---------- labels ----------
+
+export function computeLabel(ctx, run, problem) {
+  const reasons = [];
+  const r = run.receipts;
+  const work = join(run.dir, 'work');
+  if (problem.track === 'benchmark') {
+    if (!r.score) reasons.push('no answer was scored');
+    else if (!r.score.ok) return { label: 'refuted', reasons: [`answer does not match the sealed answer (${r.score.detail || r.score.canonical})`] };
+  }
+  if (r.peek?.flagged) reasons.push(`attack transcript touches the answer commitment or an earlier run (${r.peek.matches.join(', ')})`);
+  if (run.parkReason) reasons.push(`parked at ${run.parkedAt}: ${run.parkReason}`);
+  else if (run.stage !== 'writeup' && run.stage !== 'done') reasons.push(`stopped at ${run.stage}`);
+  for (const [name, c] of Object.entries(r.certificates || {})) if (c.status !== 'pass') reasons.push(`certificate ${name}: ${c.status}`);
+  if (problem.lean && ctx.config.verify.requireLeanWhenStated) {
+    if (!r.lean) reasons.push('no Lean gate receipt');
+    else if (r.lean.status !== 'pass') reasons.push(`Lean gate ${r.lean.status}`);
+  }
+  if (ctx.config.verify.requireReview) {
+    const review = r.review;
+    if (!review || review.verdict !== 'pass') reasons.push(`review ${review?.verdict || 'missing'}`);
+    else {
+      if (existsSync(work) && review.boundTo !== reviewHash(work)) reasons.push('review is stale (files changed after review)');
+      if (review.independence === 'same-session') reasons.push('review came from the author session');
+      if (review.independence === 'same-runtime' && ctx.config.verify.requireDifferentRuntime) reasons.push('review came from the same runtime');
+      if ((review.defects || []).some(d => d.severity === 'blocking')) reasons.push('review lists a blocking defect');
+    }
+  }
+  if (run.steps.some(s => s.status === 'over-budget')) reasons.push('a step ran over budget');
+  return { label: reasons.length ? 'unverified' : 'verified', reasons };
+}
+
+// ---------- driver ----------
+
+export async function advance(ctx, run, { until = 'done' } = {}) {
+  const problem = loadProblem(ctx.root, run.problem);
+  const stop = STAGES.indexOf(until);
+  while (run.status === 'running' && STAGES.indexOf(run.stage) < Math.min(stop + 1, STAGES.indexOf('done'))) {
+    if (run.stage === 'writeup') {
+      Object.assign(run, computeLabel(ctx, run, problem));
+      run.tokens = spentTokens(run);
+      run.stage = 'done'; run.status = 'done'; run.finishedAt = now();
+      saveRun(run);
+      writeResult(ctx, run, problem);
+      break;
+    }
+    const handler = { scout: stageScout, screen: stageScreen, attack: stageAttack, verify: stageVerify }[run.stage];
+    const outcome = await handler(ctx, run, problem);
+    if (outcome.pending) { saveRun(run); return run; }
+    if (outcome.park) {
+      // A run that cannot continue still gets a write-up, so its tokens count.
+      run.parkReason = outcome.park;
+      ctx.log?.(`parked at ${run.stage}: ${outcome.park}`);
+      run.parkedAt = run.stage;
+      run.stage = 'writeup';
+      saveRun(run);
+      if (STAGES.indexOf(until) < STAGES.indexOf('writeup')) return run;
+      continue;
+    }
+    run.stage = outcome.next;
+    saveRun(run);
+    if (STAGES.indexOf(run.stage) > stop) break;
+  }
+  return run;
+}
+
+export async function runProblem(ctx, problemId, opts = {}) {
+  const run = newRun(ctx, problemId, opts);
+  ctx.log?.(`run ${run.problem}/${run.runId} (author ${run.routing.author}, reviewer ${run.routing.reviewer}, budget ${run.budget.problem.toLocaleString('en-US')} tokens)`);
+  return advance(ctx, run, opts);
+}
+
+export function context({ root = REPO_ROOT, config, log = null, env = {} }) {
+  return { root, config, log, env };
+}
+
+// Re-run the Lean gate for every committed run whose receipt passed (CI uses this
+// so a receipt in the repository is always reproducible on a clean toolchain).
+export async function recheckLean(ctx) {
+  const { mkdtempSync } = await import('node:fs');
+  const { tmpdir } = await import('node:os');
+  const out = [];
+  const runsRoot = join(ctx.root, 'runs');
+  if (!existsSync(runsRoot)) return out;
+  for (const problemId of readdirSync(runsRoot).sort()) {
+    for (const runId of readdirSync(join(runsRoot, problemId)).sort()) {
+      const state = readJson(join(runsRoot, problemId, runId, 'state.json'));
+      if (state?.receipts?.lean?.status !== 'pass') continue;
+      const problem = loadProblem(ctx.root, problemId);
+      const lean = leanInfo(ctx.root, problem);
+      const work = join(runsRoot, problemId, runId, 'work');
+      const answerDoc = readJson(join(work, 'ANSWER.json'), {});
+      const receipt = await leanGate({
+        workDir: mkdtempSync(join(tmpdir(), 'mc-recheck-')), statementFile: lean.statementFile, proofFile: join(work, state.attack.leanProof),
+        answerLean: lean.answerType ? answerToLean(problem.answer?.kind, answerDoc.canonical) : null, answerType: lean.answerType,
+        pin: readJson(lean.pinFile), audit: readJson(lean.auditFile), proverIdentity: state.attack.identity,
+        allowedAxioms: ctx.config.verify.allowedAxioms, lake: ctx.config.lean?.lake || 'lake',
+        timeoutMs: (ctx.config.lean?.timeoutMinutes || 15) * 60_000, template: lean.template,
+      });
+      out.push({ problem: problemId, runId, status: receipt.status, failed: (receipt.checks || []).filter(c => !c.ok).map(c => c.name) });
+    }
+  }
+  return out;
+}
+
+// Re-open a run that stopped on a transient failure (auth, network, a missing
+// review). Steps already recorded keep their usage, so the run's token count stays
+// the full cost of the problem.
+export async function resumeRun(ctx, run, { author = null, reviewer = null, until = 'done' } = {}) {
+  const reviewMissing = run.receipts?.review && run.receipts.review.verdict === 'missing';
+  const stage = run.parkedAt || (reviewMissing ? 'verify' : null);
+  if (!stage) throw new McError('NOT_RESUMABLE', `${run.problem}/${run.runId} did not stop on a failure (label ${run.label})`);
+  if (reviewMissing) delete run.receipts.review;
+  Object.assign(run, { stage, status: 'running', label: null, reasons: [], parkReason: null, parkedAt: null, resumedAt: now() });
+  if (author) run.routing.author = author;
+  if (reviewer) run.routing.reviewer = reviewer;
+  saveRun(run);
+  return advance(ctx, run, { until });
+}

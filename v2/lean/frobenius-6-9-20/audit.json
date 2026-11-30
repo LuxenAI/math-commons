@@ -1,0 +1,9 @@
+{
+  "verdict": "pass",
+  "fingerprint": "sha256:37539c6dd69ccdeb65f0018b9b9bcc4e92670ff702ad91714e42dcf0d832d56e",
+  "identity": "codex:gpt-6.1-sol:01a22ab3-1ba9-7302-81f5-978dedd4ff65",
+  "defects": [],
+  "summary": "MC.Claim exactly matches the informal statement: Nat coefficients enforce nonnegative integers, ans is not representable, and every strictly larger natural number is representable. Rep includes zero via a = b = c = 0. The conditions uniquely pin down the answer. No vacuity or forbidden content found.",
+  "run": "frobenius-6-9-20/20261130-042510-4340",
+  "at": "2026-11-30T04:25:27.007Z"
+}

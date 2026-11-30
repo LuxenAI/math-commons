@@ -1,0 +1,21 @@
+{
+  "id": "fc-erdos-5",
+  "track": "open",
+  "title": "Erdős Problem 5",
+  "statement": "Let $C\\geq 0$. Is there an infinite sequence of $n_i$ such that\n$$\\lim_{i\\to \\infty}\\frac{p_{n_i+1}-p_{n_i}}{\\log n_i}=C?$$\n\nWe formalise \"an infinite sequence of $n_i$\" as a strictly monotone sequence of indices\n`n : ℕ → ℕ`. Note that the numerator is the gap between the two *consecutive* primes\n$p_{n_i}$ and $p_{n_i+1}$, which is `primeGap (n i)`, and not the gap between the primes\nindexed by two consecutive members of the sequence.",
+  "source": {
+    "url": "https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/ErdosProblems/5.lean",
+    "citation": "Erdős Problem #5, erdosproblems.com/5; google-deepmind/formal-conjectures, FormalConjectures/ErdosProblems/5.lean",
+    "license": "Apache-2.0 (formal-conjectures)"
+  },
+  "tags": [
+    "erdos-problems",
+    "formal-conjectures"
+  ],
+  "formal": {
+    "repo": "google-deepmind/formal-conjectures",
+    "commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "file": "FormalConjectures/ErdosProblems/5.lean",
+    "declaration": "Erdos5.erdos_5"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "answer": "43",
+  "summary": "The answer is 43. It cannot be written as 6a+9b+20c: split on c in {0,1,2}, and in each case either divisibility by 3 rules it out or 6a+9b=3 has no solution. Every m > 43 can be written that way, because 44 through 49 have explicit representations and adding 6 covers everything above them. Lean proves MCProof.main : MC.Claim 43, and `lake build Statement Proof` builds it successfully.",
+  "confidence": 0.99,
+  "claims": [
+    {
+      "id": "C1",
+      "statement": "43 is not of the form 6a+9b+20c with a,b,c >= 0",
+      "status": "proved",
+      "evidence": "c<=2; c=0,1 give 3 | 43 or 3 | 23, false; c=2 gives 6a+9b=3, impossible. Lean MCProof.not_rep_43"
+    },
+    {
+      "id": "C2",
+      "statement": "Every m > 43 is of the form 6a+9b+20c",
+      "status": "proved",
+      "evidence": "44=6*4+20, 45=9*5, 46=6+40, 47=27+20, 48=6*8, 49=9+40; m>=50 follows from m-6 by strong induction. Lean MCProof.rep_of_gt"
+    },
+    {
+      "id": "C3",
+      "statement": "MC.Claim 43",
+      "status": "proved",
+      "evidence": "lean/Proof.lean theorem MCProof.main, builds with lake build Statement Proof on Lean 4.24.0, no sorry/axioms/native_decide"
+    }
+  ],
+  "certificates": [],
+  "leanProofFile": "lean/Proof.lean"
+}

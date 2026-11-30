@@ -1,0 +1,26 @@
+{
+  "id": "fc-erdos-240",
+  "track": "benchmark",
+  "title": "Erdős Problem 240 (yes/no)",
+  "statement": "Is there an infinite set of primes $P$ such that if $\\{a_1<a_2<\\cdots\\}$ is the set of integers\ndivisible only by primes in $P$ then $\\lim a_{i+1}-a_i=\\infty$?",
+  "source": {
+    "url": "https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/ErdosProblems/240.lean",
+    "citation": "Erdős Problem #240, erdosproblems.com/240; google-deepmind/formal-conjectures, FormalConjectures/ErdosProblems/240.lean",
+    "license": "Apache-2.0 (formal-conjectures)"
+  },
+  "tags": [
+    "erdos-problems",
+    "formal-conjectures"
+  ],
+  "formal": {
+    "repo": "google-deepmind/formal-conjectures",
+    "commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "file": "FormalConjectures/ErdosProblems/240.lean",
+    "declaration": "Erdos240.erdos_240"
+  },
+  "answer": {
+    "kind": "boolean",
+    "salt": "15d695ed106e16fc83a98b0accfb3555",
+    "commitment": "sha256:02cffd67b072273c1fc236a21292ef48a1859c94c072575d817dcaeafe1a6dfa"
+  }
+}

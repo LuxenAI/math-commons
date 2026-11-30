@@ -1,0 +1,26 @@
+{
+  "id": "fc-erdos-737",
+  "track": "benchmark",
+  "title": "Erdős Problem 737 (yes/no)",
+  "statement": "Let $G$ be a graph with chromatic number $\\aleph_1$. Must there exist an edge $e$ such that, for\nall large $n$, $G$ contains a cycle of length $n$ containing $e$?",
+  "source": {
+    "url": "https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/ErdosProblems/737.lean",
+    "citation": "Erdős Problem #737, erdosproblems.com/737; google-deepmind/formal-conjectures, FormalConjectures/ErdosProblems/737.lean",
+    "license": "Apache-2.0 (formal-conjectures)"
+  },
+  "tags": [
+    "erdos-problems",
+    "formal-conjectures"
+  ],
+  "formal": {
+    "repo": "google-deepmind/formal-conjectures",
+    "commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "file": "FormalConjectures/ErdosProblems/737.lean",
+    "declaration": "Erdos737.erdos_737"
+  },
+  "answer": {
+    "kind": "boolean",
+    "salt": "827c53db42ebe5bef84552e463b21348",
+    "commitment": "sha256:36e113983b555213c75f1ef8d625b80ef762337cd364961fe6e650a584ef518e"
+  }
+}

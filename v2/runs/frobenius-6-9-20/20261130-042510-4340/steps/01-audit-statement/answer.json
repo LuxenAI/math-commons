@@ -1,0 +1,5 @@
+{
+  "verdict": "pass",
+  "summary": "MC.Claim exactly matches the informal statement: Nat coefficients enforce nonnegative integers, ans is not representable, and every strictly larger natural number is representable. Rep includes zero via a = b = c = 0. The conditions uniquely pin down the answer. No vacuity or forbidden content found.",
+  "defects": []
+}

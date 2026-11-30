@@ -1,0 +1,16 @@
+{
+  "inputTokens": 30620,
+  "cacheWriteTokens": 0,
+  "cacheReadTokens": 177280,
+  "outputTokens": 2963,
+  "totalTokens": 210863,
+  "costUsd": null,
+  "model": "gpt-6.1-sol",
+  "turns": 1,
+  "source": "turn.completed",
+  "runtime": "codex",
+  "identity": "codex:gpt-6.1-sol:01a22abc-4624-7983-a99e-ae4ff847f725",
+  "status": "ok",
+  "startedAt": "2026-11-30T04:35:11.344Z",
+  "finishedAt": "2026-11-30T04:36:31.340Z"
+}

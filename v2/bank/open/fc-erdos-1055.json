@@ -1,0 +1,21 @@
+{
+  "id": "fc-erdos-1055",
+  "track": "open",
+  "title": "Erdős Problem 1055",
+  "statement": "A prime $p$ is in class $1$ if the only prime divisors of $p+1$ are\n$2$ or $3$. In general, a prime $p$ is in class $r$ if every prime factor\nof $p+1$ is in some class $\\leq r-1$, with equality for at least one prime factor.\nAre there infinitely many primes in each class?",
+  "source": {
+    "url": "https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/ErdosProblems/1055.lean",
+    "citation": "Erdős Problem #1055, erdosproblems.com/1055; google-deepmind/formal-conjectures, FormalConjectures/ErdosProblems/1055.lean",
+    "license": "Apache-2.0 (formal-conjectures)"
+  },
+  "tags": [
+    "erdos-problems",
+    "formal-conjectures"
+  ],
+  "formal": {
+    "repo": "google-deepmind/formal-conjectures",
+    "commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "file": "FormalConjectures/ErdosProblems/1055.lean",
+    "declaration": "Erdos1055.erdos_1055"
+  }
+}

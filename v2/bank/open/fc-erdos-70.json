@@ -1,0 +1,21 @@
+{
+  "id": "fc-erdos-70",
+  "track": "open",
+  "title": "Erdős Problem 70",
+  "statement": "Let $\\mathfrak{c}$ be the order type of the real numbers,\nlet $\\beta$ be a countable ordinal, and let $2 \\le n < \\omega$.\nIs it true that $\\mathfrak{c} \\to (\\beta, n)^3_2$?\n\nNote: The cases $n \\le 3$ are trivially true (compare `omega_three`), so the\ngenuine content of the conjecture begins at $n = 4$.",
+  "source": {
+    "url": "https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/ErdosProblems/70.lean",
+    "citation": "Erdős Problem #70, erdosproblems.com/70; google-deepmind/formal-conjectures, FormalConjectures/ErdosProblems/70.lean",
+    "license": "Apache-2.0 (formal-conjectures)"
+  },
+  "tags": [
+    "erdos-problems",
+    "formal-conjectures"
+  ],
+  "formal": {
+    "repo": "google-deepmind/formal-conjectures",
+    "commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "file": "FormalConjectures/ErdosProblems/70.lean",
+    "declaration": "Erdos70.erdos_70"
+  }
+}

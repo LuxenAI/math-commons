@@ -1,0 +1,26 @@
+{
+  "id": "fc-erdos-24",
+  "track": "benchmark",
+  "title": "Erdős Problem 24 (yes/no)",
+  "statement": "Does every triangle-free graph on $5n$ vertices contain at most $n^5$ copies of $C_5$?",
+  "source": {
+    "url": "https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/ErdosProblems/24.lean",
+    "citation": "Erdős Problem #24, erdosproblems.com/24; google-deepmind/formal-conjectures, FormalConjectures/ErdosProblems/24.lean",
+    "license": "Apache-2.0 (formal-conjectures)"
+  },
+  "tags": [
+    "erdos-problems",
+    "formal-conjectures"
+  ],
+  "formal": {
+    "repo": "google-deepmind/formal-conjectures",
+    "commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "file": "FormalConjectures/ErdosProblems/24.lean",
+    "declaration": "Erdos24.erdos_24"
+  },
+  "answer": {
+    "kind": "boolean",
+    "salt": "6a651f32dc779c7469409bd8220878a4",
+    "commitment": "sha256:51c7cc10310218b0cbcb4946a44b3a668582bf4db7157c2ecef0e63bd5324f59"
+  }
+}

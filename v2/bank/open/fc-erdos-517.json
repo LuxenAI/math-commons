@@ -1,0 +1,21 @@
+{
+  "id": "fc-erdos-517",
+  "track": "open",
+  "title": "Erdős Problem 517",
+  "statement": "If `f(z) = ∑ aₖzⁿₖ` is an entire function (with `aₖ ≠ 0` for all `k`) such that `nₖ / k → ∞`,\nis it true that `f` assumes every value infinitely often?",
+  "source": {
+    "url": "https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/ErdosProblems/517.lean",
+    "citation": "Erdős Problem #517, erdosproblems.com/517; google-deepmind/formal-conjectures, FormalConjectures/ErdosProblems/517.lean",
+    "license": "Apache-2.0 (formal-conjectures)"
+  },
+  "tags": [
+    "erdos-problems",
+    "formal-conjectures"
+  ],
+  "formal": {
+    "repo": "google-deepmind/formal-conjectures",
+    "commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "file": "FormalConjectures/ErdosProblems/517.lean",
+    "declaration": "Erdos517.erdos_517"
+  }
+}

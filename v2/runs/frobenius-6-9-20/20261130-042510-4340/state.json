@@ -1,0 +1,253 @@
+{
+  "problem": "frobenius-6-9-20",
+  "track": "benchmark",
+  "runId": "20261130-042510-4340",
+  "createdAt": "2026-11-30T04:25:10.737Z",
+  "stage": "done",
+  "status": "done",
+  "routing": {
+    "author": "codex",
+    "reviewer": "manual"
+  },
+  "budget": {
+    "problem": 3000000
+  },
+  "statementSha": "6e8dfba48d8fc14d46f4bde8f616f7a00a04ebf3c95160136b8ac328a1e27365",
+  "steps": [
+    {
+      "n": 1,
+      "stage": "screen",
+      "role": "audit-statement",
+      "runtime": "codex",
+      "model": "gpt-6.1-sol",
+      "budgetTokens": 400000,
+      "packetTokensEstimate": 592,
+      "dir": "steps/01-audit-statement",
+      "cwd": "audit",
+      "startedAt": "2026-11-30T04:25:10.747Z",
+      "status": "ok",
+      "identity": "codex:gpt-6.1-sol:01a22ab3-1ba9-7302-81f5-978dedd4ff65",
+      "usage": {
+        "inputTokens": 28226,
+        "cacheWriteTokens": 0,
+        "cacheReadTokens": 54912,
+        "outputTokens": 470,
+        "totalTokens": 83608,
+        "costUsd": null,
+        "model": "gpt-6.1-sol",
+        "turns": 1,
+        "source": "turn.completed"
+      },
+      "detail": null,
+      "finishedAt": "2026-11-30T04:25:27.007Z"
+    },
+    {
+      "n": 2,
+      "stage": "attack",
+      "role": "attack",
+      "runtime": "claude",
+      "model": "claude-opus-5-5",
+      "budgetTokens": 2500000,
+      "packetTokensEstimate": 786,
+      "dir": "steps/02-attack",
+      "cwd": "work",
+      "startedAt": "2026-11-30T04:25:27.009Z",
+      "status": "failed",
+      "identity": "claude:claude-opus-5-5:78571d27-5eb9-4220-8f9b-e538e78cf4c4",
+      "usage": {
+        "inputTokens": null,
+        "cacheWriteTokens": null,
+        "cacheReadTokens": null,
+        "outputTokens": null,
+        "totalTokens": null,
+        "costUsd": 0,
+        "model": "claude-opus-5-5",
+        "turns": 1,
+        "source": "none"
+      },
+      "detail": "claude exited 1: success: Failed to authenticate: OAuth session expired and could not be refreshed",
+      "finishedAt": "2026-11-30T04:25:27.819Z"
+    },
+    {
+      "n": 3,
+      "stage": "attack",
+      "role": "attack",
+      "runtime": "codex",
+      "model": "gpt-6.1-sol",
+      "budgetTokens": 2500000,
+      "packetTokensEstimate": 786,
+      "dir": "steps/03-attack",
+      "cwd": "work",
+      "startedAt": "2026-11-30T04:35:11.343Z",
+      "status": "ok",
+      "identity": "codex:gpt-6.1-sol:01a22abc-4624-7983-a99e-ae4ff847f725",
+      "usage": {
+        "inputTokens": 30620,
+        "cacheWriteTokens": 0,
+        "cacheReadTokens": 177280,
+        "outputTokens": 2963,
+        "totalTokens": 210863,
+        "costUsd": null,
+        "model": "gpt-6.1-sol",
+        "turns": 1,
+        "source": "turn.completed"
+      },
+      "detail": null,
+      "finishedAt": "2026-11-30T04:36:31.341Z"
+    },
+    {
+      "n": 4,
+      "stage": "verify",
+      "role": "review",
+      "runtime": "manual",
+      "model": null,
+      "budgetTokens": 800000,
+      "packetTokensEstimate": 1832,
+      "dir": "steps/04-review",
+      "cwd": "review",
+      "startedAt": "2026-11-30T04:36:32.280Z",
+      "status": "ok",
+      "identity": "claude:manual:8888b7af",
+      "usage": null,
+      "detail": "recorded manually; usage not reported",
+      "finishedAt": "2026-11-30T04:40:05.559Z",
+      "manualAnswer": true,
+      "consumed": true
+    }
+  ],
+  "receipts": {
+    "scout": {
+      "statementSha": "6e8dfba48d8fc14d46f4bde8f616f7a00a04ebf3c95160136b8ac328a1e27365",
+      "source": {
+        "url": "https://en.wikipedia.org/wiki/Coin_problem",
+        "citation": "Frobenius coin problem for the denominations 6, 9, 20 (the McNugget numbers); Wikipedia, Coin problem",
+        "license": "statement paraphrased; CC BY-SA 4.0 source"
+      },
+      "pinnedAt": "2026-11-30T04:25:10.744Z",
+      "tokens": 0
+    },
+    "screen": {
+      "verdict": "benchmark",
+      "detail": "known-answer problem; answer committed as a salted hash",
+      "tokens": 0
+    },
+    "leanPin": {
+      "fingerprint": "sha256:37539c6dd69ccdeb65f0018b9b9bcc4e92670ff702ad91714e42dcf0d832d56e"
+    },
+    "audit": {
+      "verdict": "pass",
+      "fingerprint": "sha256:37539c6dd69ccdeb65f0018b9b9bcc4e92670ff702ad91714e42dcf0d832d56e",
+      "identity": "codex:gpt-6.1-sol:01a22ab3-1ba9-7302-81f5-978dedd4ff65",
+      "defects": [],
+      "summary": "MC.Claim exactly matches the informal statement: Nat coefficients enforce nonnegative integers, ans is not representable, and every strictly larger natural number is representable. Rep includes zero via a = b = c = 0. The conditions uniquely pin down the answer. No vacuity or forbidden content found.",
+      "run": "frobenius-6-9-20/20261130-042510-4340",
+      "at": "2026-11-30T04:25:27.007Z"
+    },
+    "peek": {
+      "flagged": false,
+      "matches": []
+    },
+    "score": {
+      "ok": true,
+      "canonical": "43",
+      "detail": "matches the commitment",
+      "at": "2026-11-30T04:36:31.343Z"
+    },
+    "certificates": {},
+    "lean": {
+      "status": "pass",
+      "ok": true,
+      "checks": [
+        {
+          "name": "lake",
+          "ok": true,
+          "detail": "lake is available"
+        },
+        {
+          "name": "statement-scan",
+          "ok": true,
+          "detail": "Claim is defined in namespace MC; no theorems or escape hatches"
+        },
+        {
+          "name": "fingerprint",
+          "ok": true,
+          "detail": "statement matches pin sha256:37539c6dd69ccdeb65f0018b9b9bcc4e92670ff702ad91714e42dcf0d832d56e"
+        },
+        {
+          "name": "audit",
+          "ok": true,
+          "detail": "audited by codex:gpt-6.1-sol:01a22ab3-1ba9-7302-81f5-978dedd4ff65; prover is codex:gpt-6.1-sol:01a22abc-4624-7983-a99e-ae4ff847f725"
+        },
+        {
+          "name": "proof-scan",
+          "ok": true,
+          "detail": "no escape hatches; imports Statement; declares MCProof.main"
+        },
+        {
+          "name": "build",
+          "ok": true,
+          "detail": "built Statement and Proof; mc_check : MC.Claim (43 : Nat) := MCProof.main elaborated"
+        },
+        {
+          "name": "axioms",
+          "ok": true,
+          "detail": "axioms [propext, Quot.sound] are all allowed"
+        }
+      ],
+      "fingerprint": "sha256:37539c6dd69ccdeb65f0018b9b9bcc4e92670ff702ad91714e42dcf0d832d56e",
+      "statementSha": "sha256:b19c4a48be3e931231ff96750d3417ebe9d5a0a73c3f1286d948a9ed0552957c",
+      "proofSha": "sha256:4600f1ef38b34a38a3c54253cb3595409b257063e0283a2a4a0ea19d1f75e621",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "toolchain": "leanprover/lean4:v4.24.0",
+      "template": "core",
+      "answerTerm": "(43 : Nat)",
+      "logTail": "info: mc_gate: no previous manifest, creating one from scratch\ninfo: toolchain not updated; already up-to-date\n✔ [2/5] Built Statement (128ms)\n✔ [4/5] Built Proof (467ms)\nBuild completed successfully (5 jobs).\n\n{\"caption\":\"\",\"data\":\"'mc_check' depends on axioms: [propext, Quot.sound]\",\"endPos\":{\"column\":6,\"line\":6},\"fileName\":\"Check.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":6},\"severity\":\"information\"}",
+      "checkedAt": "2026-11-30T04:36:32.278Z"
+    },
+    "review": {
+      "verdict": "pass",
+      "defects": [
+        {
+          "severity": "minor",
+          "location": "PROOF.md, inline math throughout (opening sentence, C1, C3)",
+          "text": "The inline math delimiters appear to have been stripped. Expressions are written as raw LaTeX inside plain parentheses, for example (a,b,c\\geq0), (c\\in\\{0,1,2\\}) and (2c\\equiv1\\pmod3), so they will not render as math, and the parentheses read as grouping. This affects exposition only; the argument is unaffected."
+        }
+      ],
+      "summary": "The submission claims that 43 cannot be written as 6a+9b+20c with a, b, c nonnegative integers while every natural number greater than 43 can, so 43 is the largest non-representable natural number. This is exactly the problem statement: same answer meaning, same quantifier over all larger naturals, same nonnegativity hypothesis, and the convention on whether 0 is natural does not matter because 0 is representable. Every claim re-derives. C1 holds because reduction mod 3 forces c=2, leaving 6a+9b=3, which has no solution. C2 is six explicit identities. C3 is strong induction that steps down by 6 into the base block 44..49. The pinned Lean statement MC.Claim 43 says exactly the informal result, and my own rebuild under Lean 4.24.0 compiles MCProof.main using only propext and Quot.sound. The only defect is minor formatting of the inline math in PROOF.md.",
+      "checked": [
+        "SHA-256 of ANSWER.json, PROOF.md, Statement.lean and Proof.lean match the packet prefixes (621211e804d4, 5e40eb91b507, b19c4a48be3e, 4600f1ef38b3), and the files were unchanged after all checks.",
+        "Statement match: the informal claim (43 not representable, every m > 43 representable) equals the problem's two required facts. Lean Rep uses a, b, c : Nat (nonnegative integers) with 6*a+9*b+20*c = n. Claim ans is (not Rep ans) and (for all m, ans < m implies Rep m). Claim pins ans uniquely, because Claim x and Claim y with x < y would give Rep y and not Rep y.",
+        "C1 re-derived: 20c <= 43 gives c <= 2. Mod 3, 6a+9b = 0, 20c = 2c and 43 = 1, so 2c = 1 mod 3 forces c = 2. Then 6a+9b = 3, i.e. 2a+3b = 1, which is impossible in nonnegative integers. Exhaustive python3 search over a <= 7, b <= 4, c <= 2 found no representation of 43.",
+        "C2 recomputed in python3: 44 = 6*4+20*1, 45 = 9*5, 46 = 6*1+20*2, 47 = 9*3+20*1, 48 = 6*8, 49 = 9*1+20*2, all with nonnegative coefficients. These are the same witnesses used in Proof.lean.",
+        "C3 re-derived: for n >= 50 we have 44 <= n-6 < n, so the induction hypothesis gives a representation of n-6, and raising a by 1 represents n. The base block 44..49 covers every n with 44 <= n <= 49, so every n > 43 is covered.",
+        "Independent dynamic-programming check up to 20000: the non-representable numbers are exactly {1,2,3,4,5,7,8,10,11,13,14,16,17,19,22,23,25,28,31,34,37,43}, the maximum is 43, and every n from 44 to 20000 is representable. Also gcd(6,9,20) = 1.",
+        "Read Proof.lean: no sorry, admit, axiom, native_decide, implemented_by, extern, unsafe, set_option or instance declarations. Its structure mirrors PROOF.md: omega refutes 6a+9b+20c = 43, a case split handles 44..49 with the PROOF.md witnesses, and ih (m-6) is applied with side goals m-6 < m and 43 < m-6.",
+        "Rebuilt the copied Statement.lean and Proof.lean myself in a temporary folder with the installed pinned Lean 4.24.0 binary (commit 797c613e). Both compile. #check (MCProof.main : MC.Claim (43 : Nat)) succeeds. #print axioms gives [propext, Quot.sound], which matches the statement in PROOF.md and the harness Lean gate receipt. The temporary folder was then removed.",
+        "Harness receipts: the answer check matches the sealed answer and the Lean gate passed. ANSWER.json answer and canonical value 43 agree with PROOF.md and the Lean theorem. All three claims are marked proved; none is open or assumed."
+      ],
+      "boundTo": "b220ad6f412a7e5b5581e2dc773ae7d80123ce31d09fbf01bb87675f47af91dc",
+      "reviewer": "claude:manual:8888b7af",
+      "author": "codex:gpt-6.1-sol:01a22abc-4624-7983-a99e-ae4ff847f725",
+      "independence": "different-runtime",
+      "at": "2026-11-30T04:40:05.561Z"
+    }
+  },
+  "label": "verified",
+  "reasons": [],
+  "pending": null,
+  "fixture": false,
+  "parkReason": null,
+  "parkedAt": null,
+  "tokens": 294471,
+  "finishedAt": "2026-11-30T04:40:05.561Z",
+  "resumedAt": "2026-11-30T04:35:11.334Z",
+  "attack": {
+    "step": 3,
+    "identity": "codex:gpt-6.1-sol:01a22abc-4624-7983-a99e-ae4ff847f725",
+    "certificates": [],
+    "leanProof": "lean/Proof.lean"
+  }
+}
