@@ -22,10 +22,10 @@ PMSH is invariant under c ↦ αc + γ (Proposition H2(b) of `../minors/pmsh.md`
 
   | spectrum c | facets reached | hard facets | hard inequalities | noise-level | relaxation overshoot | max over U(5) − 1 | min over U(5) − 1 |
   | --- | --- | --- | --- | --- | --- | --- | --- |
-  | [(0, 1/4, 1/2, 3/4, 1)](https://github.com/g4nesh/math-commons/blob/2b69fe850c527a30ab8e120bbd77d360f9ac1faa/research/marcus-de-oliveira/pmsh-5/hard_n5_seed31_c0_0.25_0.5_0.75_1.npz) | 342 | 102 | 458 | 189 | 0.54 | 1.6·10⁻¹¹ | −8.4·10⁻¹³ |
-  | [(0, 0.129, 0.499, 0.601, 1)](https://github.com/g4nesh/math-commons/blob/2b69fe850c527a30ab8e120bbd77d360f9ac1faa/research/marcus-de-oliveira/pmsh-5/hard_n5_seed31_c0_0.129_0.499_0.601_1.npz) | 393 | 140 | 573 | 188 | 0.62 | 2.5·10⁻¹¹ | −1.1·10⁻¹² |
-  | [(0, 0.36, 0.70, 0.83, 1)](https://github.com/g4nesh/math-commons/blob/2b69fe850c527a30ab8e120bbd77d360f9ac1faa/research/marcus-de-oliveira/pmsh-5/hard_n5_seed31_c0_0.36_0.7_0.83_1.npz) | 330 | 104 | 551 | 216 | 0.53 | 6.0·10⁻¹¹ | −2.5·10⁻¹² |
-  | [(0, 0.1, 0.2, 0.9, 1)](https://github.com/g4nesh/math-commons/blob/2b69fe850c527a30ab8e120bbd77d360f9ac1faa/research/marcus-de-oliveira/pmsh-5/hard_n5_seed31_c0_0.1_0.2_0.9_1.npz) | 441 | 170 | 609 | 180 | 0.66 | 1.2·10⁻¹⁰ | −6.6·10⁻¹² |
+  | (0, 1/4, 1/2, 3/4, 1) | 342 | 102 | 458 | 189 | 0.54 | 1.6·10⁻¹¹ | −8.4·10⁻¹³ |
+  | (0, 0.129, 0.499, 0.601, 1) | 393 | 140 | 573 | 188 | 0.62 | 2.5·10⁻¹¹ | −1.1·10⁻¹² |
+  | (0, 0.36, 0.70, 0.83, 1) | 330 | 104 | 551 | 216 | 0.53 | 6.0·10⁻¹¹ | −2.5·10⁻¹² |
+  | (0, 0.1, 0.2, 0.9, 1) | 441 | 170 | 609 | 180 | 0.66 | 1.2·10⁻¹⁰ | −6.6·10⁻¹² |
 
   So 516 hard facets and 2,191 hard inequalities in all. **Every one has maximum exactly 1 over U(5), to 1.2·10⁻¹⁰**: each is touched by some unitary and none is crossed. The linear relaxation overshoots them by up to 0.66, so these are genuine tests. (A first pass with threshold 10⁻⁹ counted 821 hard facets; the extra ones are the noise-level ones, and their maxima were also exactly 1.)
 - **Where they are touched.** For 1,044 of the 2,191 hard inequalities, some maximizer found is irreducible: the graph linking rows that share a column with |U_ij| > 10⁻³ is connected. For the other 1,147 every maximizer found is block-reducible (4+1, 3+2, …). So, numerically, PMSH(5) is tight at genuinely five-dimensional unitaries, and its contact set is not just inherited from dimension four. (At n = 4 the hard facets are likewise touched at irreducible U, which is why (★) is needed there.)
@@ -97,7 +97,7 @@ PMSH is invariant under c ↦ αc + γ (Proposition H2(b) of `../minors/pmsh.md`
 
 numpy 2.0.2, scipy 1.13.1 (HiGHS), Python 3.9. Run from this directory.
 
-Set OPENBLAS_NUM_THREADS=1 when running several jobs at once. The spectra in the N1 table link to the four archived seed-31 arrays of hard inequalities. The local files `hard_n5_seed41_c0_0.25_0.5_0.75_1*.npz` are the inputs used in N3 (spectrum `c`, normals scaled so that ℓ·(x − g) ≤ 1 on P(c + 1), vertex counts, relaxation values, facet flags).
+Set OPENBLAS_NUM_THREADS=1 when running several jobs at once. Data: `hard_n5_seed31_c*.npz` are the hard inequalities of the four N1 spectra; `hard_n5_seed41_c0_0.25_0.5_0.75_1*.npz` are those used in N3 (spectrum `c`, normals scaled so that ℓ·(x − g) ≤ 1 on P(c + 1), vertex counts, relaxation values, facet flags).
 
 ```sh
 python3 facet_classify.py 4 0 4000 12 0,1,2,3     # control, about 10 s

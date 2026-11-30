@@ -35,7 +35,7 @@ So the conjecture for U is the statement "D_μ(a,b) ∈ conv{z_σ(a,b)} for all 
 
 **Remarks.**
 1. For n = 4 Corollary A1 is Zheng's Theorem 3.6 with U(4) in place of SO(4): six contacts. For n = 5 it gives eight contacts for every U ∈ U(5) directly. No reduction to orthogonal matrices is used. Such a reduction is not available for n = 5 if the separation claimed in task `mdo-orthogonal-hull-five` (not reviewed here) holds.
-2. Lemma B is Zheng's Lemma 3.4 for every n. For n = 4 Zheng proves it with the Hessian of the matching cubic. For n = 5 the audit ([`generalization-n5.md`](https://github.com/g4nesh/math-commons/blob/2b69fe850c527a30ab8e120bbd77d360f9ac1faa/research/marcus-de-oliveira/zheng-n4-audit/generalization-n5.md), §2) checked a version modulo a prime, from 300 quadrics. The proof here uses only the binomial relations ∏F_σ^{c⁺_σ} = ∏F_σ^{c⁻_σ} and is uniform in n. It does not decide the audit's question "is K_n = E_n?", which is not needed.
+2. Lemma B is Zheng's Lemma 3.4 for every n. For n = 4 Zheng proves it with the Hessian of the matching cubic. For n = 5 the audit ([`generalization-n5.md`](../../zheng-n4-audit/generalization-n5.md), §2) checked a version modulo a prime, from 300 quadrics. The proof here uses only the binomial relations ∏F_σ^{c⁺_σ} = ∏F_σ^{c⁻_σ} and is uniform in n. It does not decide the audit's question "is K_n = E_n?", which is not needed.
 3. Products are counted by permutation. Repeated eigenvalues, a zero factor aᵢ + bⱼ = 0 and collinear spectra are all allowed at the output point.
 4. The deformation never increases the normalized support gap (part (b)). So a numerical search for a violation may restrict to rigid configurations with at least 2n − 2 contacts without losing the infimum.
 
