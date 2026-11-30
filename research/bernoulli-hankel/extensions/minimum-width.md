@@ -69,4 +69,4 @@ Hicken and Zingg explicitly credit Kreiss and Scherer with sufficiency at $r=2s$
 
 ## Verification
 
-The [exact checker](check_width.py) compares the finite-matrix value forced by (1) with (4) and with the elementary integral, for $1\le s\le12$. It also checks the full exact linear feasibility obstruction at $s=5$. The degree-uniform lower bound follows from the sign proof above.
+Run the [exact checker](check_width.py) with Python 3 and SymPy 1.14 using `python3 -I -B check_width.py`. It compares the finite-matrix value forced by (1) with the elementary integral in (4) for $1\le s\le12$. At width nine and $s=5$, it separately assembles the original 90 boundary equations in 81 unknowns. The coefficient matrix has rational rank 81 and the augmented matrix rank 82. The degree-uniform lower bound follows from the sign proof above.
