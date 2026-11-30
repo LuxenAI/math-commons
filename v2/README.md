@@ -39,6 +39,10 @@ node bin/mc.mjs metrics                # writes results/METRICS.md
 node --test test/*.test.mjs            # offline suite; Lean tests skip without lake
 ```
 
+`claude-opus-5-5` needs Claude Code 2.1.280 or newer. To use another binary or model on
+one machine, set `runtimes.claude.bin` (or `model`) in `config.local.json`, which is
+gitignored.
+
 Interactive or cloud sessions use `mc step <id>` and `mc record <id> answer.json --as NAME`;
 see [docs/cloud.md](docs/cloud.md). For several workers, `mc enqueue <id...>` then
 `mc work --sync` on each machine.
@@ -63,24 +67,27 @@ see [docs/cloud.md](docs/cloud.md). For several workers, `mc enqueue <id...>` th
 
 ## Results so far
 
-First end-to-end runs (2026-11-29), both on the benchmark track:
+First end-to-end runs (2026-11-29), all on the benchmark track:
 
 | Problem | Label | Attack | Lean gate | Review | Tokens |
 |---|---|---|---|---|---|
+| [frobenius-6-9-20](runs/frobenius-6-9-20/20261130-045646-6c56/RESULT.md) | verified | Claude `claude-opus-5-5` | pass (propext, Quot.sound) | pass, Codex | 252,860 |
 | [frobenius-6-9-20](runs/frobenius-6-9-20/20261130-042510-4340/RESULT.md) | verified | Codex `gpt-6.1-sol` | pass (propext, Quot.sound) | pass, Claude (manual path) | 294,471 |
 | [abundancy-3](runs/abundancy-3/20261130-042525-7802/RESULT.md) | verified | Codex `gpt-6.1-sol` | pass (no axioms) | pass, Claude (manual path) | 384,735 |
 
-Headline: **339,603 tokens per verified result** (2 of 2 verified; [results/METRICS.md](results/METRICS.md)).
+Headline: **310,689 tokens per verified result** (3 of 3 verified; [results/METRICS.md](results/METRICS.md)).
 
 Three caveats:
 
-- The Claude CLI's login had expired, so Codex attacked both problems (the config
-  default is Claude). Each review ran on the manual path (`mc resume --reviewer manual`,
-  then `mc record`), done by a fresh Claude Code subagent that saw only the review packet.
+- Only the first row uses the default routing (Claude attacks, Codex reviews). The Claude
+  CLI's login had expired for the other two, so Codex attacked and each review ran on the
+  manual path (`mc resume --reviewer manual`, then `mc record`), done by a fresh Claude
+  Code subagent that saw only the review packet.
 - Manual steps report no usage to the harness, so the headline undercounts. The Agent
-  tool reported 113,431 and 111,196 tokens for the two reviews; with them the figure
-  would be 451,917.
-- Two easy, well-known problems are a smoke test of the pipeline, not a benchmark score.
+  tool reported 113,431 and 111,196 tokens for the two manual reviews; with them the
+  figure would be 385,564.
+- Three runs on two easy, well-known problems are a smoke test of the pipeline, not a
+  benchmark score.
 
 ## Honest limits
 

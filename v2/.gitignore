@@ -5,3 +5,5 @@ runs/**/last-message.txt
 runs/**/lean-check/
 runs/**/.lake/
 queue/claimed/.*.lock
+# Machine-specific overrides (binary paths, models) never leave the machine.
+config.local.json

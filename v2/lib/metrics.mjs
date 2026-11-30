@@ -66,7 +66,7 @@ export function metricsMarkdown(m) {
   const lines = ['# Metrics', '', `Headline: **${m.headline}** (lower is better). ${m.definition}.`, ''];
   lines.push('| Track | Runs | Verified | Refuted | Unverified | Tokens | Tokens per verified result | Solve rate | Cache-read share | CLI-reported USD |', '|---|---|---|---|---|---|---|---|---|---|');
   for (const [name, s] of [['benchmark', m.tracks.benchmark], ['open', m.tracks.open], ['all', m.overall]]) {
-    lines.push(`| ${name} | ${s.runs} | ${s.verified} | ${s.refuted} | ${s.unverified} | ${fmt(s.tokens)} | **${fmt(s.tokensPerVerified)}** | ${pct(s.solveRate)} | ${pct(s.cacheReadShare)} | ${s.costReported ? `$${s.costUsd.toFixed(2)} (${s.costReported} steps)` : 'n/a'} |`);
+    lines.push(`| ${name} | ${s.runs} | ${s.verified} | ${s.refuted} | ${s.unverified} | ${fmt(s.tokens)} | **${fmt(s.tokensPerVerified)}** | ${pct(s.solveRate)} | ${pct(s.cacheReadShare)} | ${s.costReported ? `$${s.costUsd.toFixed(2)} (${s.costReported} step${s.costReported === 1 ? '' : 's'})` : 'n/a'} |`);
   }
   if (m.overall.usageMissingRuns) lines.push('', `${m.overall.usageMissingRuns} run(s) include a step with no reported usage (manual steps); their tokens are undercounted.`);
   if (m.excludedFixtureRuns) lines.push('', `${m.excludedFixtureRuns} fixture run(s) excluded.`);
