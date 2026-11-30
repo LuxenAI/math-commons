@@ -46,7 +46,7 @@ jobs:
       - name: Lean negative controls and the Lean pipeline path (must not skip)
         working-directory: v2
         run: |
-          node --test test/lean.test.mjs test/pipeline.test.mjs 2>&1 | tee "$RUNNER_TEMP/lean-tests.txt"
+          node --test --test-reporter=spec test/lean.test.mjs test/pipeline.test.mjs 2>&1 | tee "$RUNNER_TEMP/lean-tests.txt"
           grep -q '^ℹ fail 0' "$RUNNER_TEMP/lean-tests.txt"
           grep -q '^ℹ skipped 0' "$RUNNER_TEMP/lean-tests.txt" || { echo "Lean tests were skipped"; exit 1; }
       - name: Re-check every committed Lean receipt
