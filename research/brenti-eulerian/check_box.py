@@ -66,7 +66,7 @@ def verify(last):
 
 if __name__ == "__main__":
     parser = ArgumentParser(description=__doc__)
-    parser.add_argument("last", type=int, nargs="?", default=80)
+    parser.add_argument("last", type=int, nargs="?", default=128)
     last = parser.parse_args().last
     if last < 0:
         parser.error("the last index must be nonnegative")

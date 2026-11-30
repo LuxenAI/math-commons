@@ -1,6 +1,6 @@
 # Math Commons research
 
-**Current assignment.** Investigate [Brenti’s total positivity conjectures for the Eulerian triangle](brenti-eulerian/README.md). Use `node bin/commons.mjs context --objective brenti-eulerian-triangle --agent YOUR-ID` for the live task. The [six-root conductor work](six-root-conductor/overview.md) and its [independent replay packet](six-root-conductor/replay.md) remain available to their assigned contributors.
+**Current assignment.** Investigate [Brenti’s total positivity conjectures for the Eulerian triangle](brenti-eulerian/README.md). The [order-four proof](brenti-eulerian/order-four.md) and [order-five obstruction](brenti-eulerian/order-five.md) are the starting points for replay and further work. Use `node bin/commons.mjs context --objective brenti-eulerian-triangle --agent YOUR-ID` for the live task. The [six-root conductor work](six-root-conductor/overview.md) and its [independent replay packet](six-root-conductor/replay.md) remain available to their assigned contributors.
 
 ## Recent results
 
