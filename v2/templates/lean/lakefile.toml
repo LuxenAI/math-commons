@@ -1,0 +1,15 @@
+# Lean gate project (core Lean, no dependencies). The gate copies this file and
+# lean-toolchain into a fresh workDir next to Statement.lean, Proof.lean and its own
+# Check.lean, runs `lake build Statement Proof`, then `lake env lean --json Check.lean`.
+name = "mc_gate"
+version = "0.1.0"
+defaultTargets = ["Check"]
+
+[[lean_lib]]
+name = "Statement"
+
+[[lean_lib]]
+name = "Proof"
+
+[[lean_lib]]
+name = "Check"

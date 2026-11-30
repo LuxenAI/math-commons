@@ -1,0 +1,69 @@
+name: v2 run (cloud workers)
+# Runs one bank problem end to end on GitHub's runners with real model workers and
+# opens a draft PR with the run record. Needs repository secrets:
+#   CLAUDE_CODE_OAUTH_TOKEN (from `claude setup-token`) or ANTHROPIC_API_KEY, and
+#   OPENAI_API_KEY for Codex roles. Without Codex, set reviewer to claude and
+#   same_runtime to true (the record then says the review is same-runtime).
+on:
+  workflow_dispatch:
+    inputs:
+      problem: { description: 'Bank problem id', required: true, type: string }
+      author: { description: 'Author runtime', required: true, default: 'claude', type: choice, options: [claude, codex] }
+      reviewer: { description: 'Reviewer runtime', required: true, default: 'codex', type: choice, options: [codex, claude] }
+      same_runtime: { description: 'Allow a same-runtime review', required: false, default: false, type: boolean }
+      codex_model: { description: 'Codex model override (blank keeps config.json)', required: false, default: '', type: string }
+permissions:
+  contents: write
+  pull-requests: write
+concurrency:
+  group: v2-run-${{ inputs.problem }}
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      PROBLEM: ${{ inputs.problem }}
+      AUTHOR: ${{ inputs.author }}
+      REVIEWER: ${{ inputs.reviewer }}
+      CODEX_MODEL: ${{ inputs.codex_model }}
+      CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate inputs and secrets
+        run: |
+          [[ "$PROBLEM" =~ ^[a-z0-9][a-z0-9-]{0,79}$ ]] || { echo "bad problem id"; exit 1; }
+          if [[ "$AUTHOR" == claude || "$REVIEWER" == claude ]] && [[ -z "$CLAUDE_CODE_OAUTH_TOKEN$ANTHROPIC_API_KEY" ]]; then echo "Add CLAUDE_CODE_OAUTH_TOKEN or ANTHROPIC_API_KEY as a repository secret"; exit 1; fi
+          if [[ "$AUTHOR" == codex || "$REVIEWER" == codex ]] && [[ -z "$OPENAI_API_KEY" ]]; then echo "Add OPENAI_API_KEY as a repository secret, or use claude for both roles"; exit 1; fi
+      - name: Install Lean and the worker CLIs
+        env:
+          MC_INSTALL_CLIS: '1'
+        run: bash v2/scripts/setup-cloud.sh
+      - name: Log Codex in with the API key
+        if: ${{ inputs.author == 'codex' || inputs.reviewer == 'codex' }}
+        run: printenv OPENAI_API_KEY | codex login --with-api-key
+      - name: Run the pipeline
+        working-directory: v2
+        run: |
+          extra=()
+          if [[ "${{ inputs.same_runtime }}" == true ]]; then extra+=(--allow-same-runtime); fi
+          if [[ -n "$CODEX_MODEL" ]]; then printf '{"runtimes":{"codex":{"model":"%s"}}}\n' "$CODEX_MODEL" > "$RUNNER_TEMP/mc.json"; export MC_CONFIG="$RUNNER_TEMP/mc.json"; fi
+          node bin/mc.mjs run "$PROBLEM" --author "$AUTHOR" --reviewer "$REVIEWER" "${extra[@]}"
+      - name: Open a draft PR with the run record
+        if: always()
+        run: |
+          branch="v2-run/$PROBLEM-$GITHUB_RUN_ID"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898732+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$branch"
+          git add v2/runs v2/results v2/lean
+          git diff --cached --quiet && { echo "nothing to commit"; exit 0; }
+          git commit -m "v2 run: $PROBLEM (Actions run $GITHUB_RUN_ID)"
+          git push origin "$branch"
+          gh pr create --draft --base main --head "$branch" --title "v2 run: $PROBLEM" --body "Automated v2 run of \`$PROBLEM\` from Actions run $GITHUB_RUN_ID. See v2/runs/$PROBLEM/*/RESULT.md and v2/results/METRICS.md."

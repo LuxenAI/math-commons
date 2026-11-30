@@ -1,0 +1,21 @@
+{
+  "id": "fc-erdos-931",
+  "track": "open",
+  "title": "Erdős Problem 931",
+  "statement": "Let $k_1 \\geq k_2 \\geq 3$. Are there only finitely many $n_2\\geq n_1 + k_1$\nsuch that\n$$\n  \\prod_{1\\leq i\\leq k_1}(n_1 + i)\\ \\text{and}\\ \\prod_{1\\leq j\\leq k_2} (n_2 + j)\n$$\nhave the same prime factors?",
+  "source": {
+    "url": "https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/ErdosProblems/931.lean",
+    "citation": "Erdős Problem #931, erdosproblems.com/931; google-deepmind/formal-conjectures, FormalConjectures/ErdosProblems/931.lean",
+    "license": "Apache-2.0 (formal-conjectures)"
+  },
+  "tags": [
+    "erdos-problems",
+    "formal-conjectures"
+  ],
+  "formal": {
+    "repo": "google-deepmind/formal-conjectures",
+    "commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "file": "FormalConjectures/ErdosProblems/931.lean",
+    "declaration": "Erdos931.erdos_931"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "id": "fc-erdos-346",
+  "track": "benchmark",
+  "title": "Erdős Problem 346 (yes/no)",
+  "statement": "Is it true that for every lacunary, strongly complete sequence `A` that is not complete whenever\ninfinitely many terms are removed from it, `lim A (n + 1) / A n = (1 + √5) / 2`?",
+  "source": {
+    "url": "https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/ErdosProblems/346.lean",
+    "citation": "Erdős Problem #346, erdosproblems.com/346; google-deepmind/formal-conjectures, FormalConjectures/ErdosProblems/346.lean",
+    "license": "Apache-2.0 (formal-conjectures)"
+  },
+  "tags": [
+    "erdos-problems",
+    "formal-conjectures"
+  ],
+  "formal": {
+    "repo": "google-deepmind/formal-conjectures",
+    "commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "file": "FormalConjectures/ErdosProblems/346.lean",
+    "declaration": "Erdos346.erdos_346"
+  },
+  "answer": {
+    "kind": "boolean",
+    "salt": "760108ac58caa951368ad36e4ec501e4",
+    "commitment": "sha256:728d974d6b119465a857db58041cb19d3839343bccc216c5eb9695226eb3360f"
+  }
+}

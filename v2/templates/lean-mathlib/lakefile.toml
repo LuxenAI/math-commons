@@ -1,0 +1,19 @@
+# Lean gate project with Mathlib (untested). Same layout as templates/lean; the gate
+# runs `lake exe cache get` before building. The Mathlib tag must match lean-toolchain.
+name = "mc_gate"
+version = "0.1.0"
+defaultTargets = ["Check"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.24.0"
+
+[[lean_lib]]
+name = "Statement"
+
+[[lean_lib]]
+name = "Proof"
+
+[[lean_lib]]
+name = "Check"

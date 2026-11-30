@@ -1,0 +1,26 @@
+{
+  "id": "fc-erdos-823",
+  "track": "benchmark",
+  "title": "Erdős Problem 823 (yes/no)",
+  "statement": "Let $\\alpha\\geq 1$. Is there a sequence of integers $n_k,m_k$ such that $n_k/m_k\\to \\alpha$ and\n$\\sigma(n_k)=\\sigma(m_k)$ for all $k\\geq 1$, where $\\sigma$ is the sum of divisors function?",
+  "source": {
+    "url": "https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/ErdosProblems/823.lean",
+    "citation": "Erdős Problem #823, erdosproblems.com/823; google-deepmind/formal-conjectures, FormalConjectures/ErdosProblems/823.lean",
+    "license": "Apache-2.0 (formal-conjectures)"
+  },
+  "tags": [
+    "erdos-problems",
+    "formal-conjectures"
+  ],
+  "formal": {
+    "repo": "google-deepmind/formal-conjectures",
+    "commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "file": "FormalConjectures/ErdosProblems/823.lean",
+    "declaration": "Erdos823.erdos_823"
+  },
+  "answer": {
+    "kind": "boolean",
+    "salt": "ead6329507c3cf8b90fb698dff35a4c3",
+    "commitment": "sha256:edc177fa08c0a9fac28940ed9e6e1965a37137a7b0132160e51bf1e08957b495"
+  }
+}

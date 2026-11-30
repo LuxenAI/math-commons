@@ -1,0 +1,54 @@
+name: v2 harness
+on:
+  pull_request:
+    paths: ['v2/**', '.github/workflows/v2.yml', '.github/workflows/v2-run.yml']
+  push:
+    branches: [main]
+    paths: ['v2/**', '.github/workflows/v2.yml', '.github/workflows/v2-run.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: v2-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  offline:
+    name: v2 tests (fake runtimes, no Lean)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Unit, queue, runtime and pipeline tests
+        working-directory: v2
+        run: node --test test/*.test.mjs
+      - name: Every bank record is valid
+        working-directory: v2
+        run: node bin/mc.mjs bank check
+      - name: Committed runs reproduce the published metrics
+        working-directory: v2
+        run: |
+          node bin/mc.mjs metrics > /dev/null
+          git diff --exit-code -- results/ || { echo "results/ is stale: run node bin/mc.mjs metrics and commit"; exit 1; }
+  lean:
+    name: v2 Lean gate on the real toolchain
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install elan and the pinned toolchain
+        run: bash v2/scripts/setup-cloud.sh
+      - name: Lean negative controls and the Lean pipeline path (must not skip)
+        working-directory: v2
+        run: |
+          node --test test/lean.test.mjs test/pipeline.test.mjs 2>&1 | tee "$RUNNER_TEMP/lean-tests.txt"
+          grep -q '^ℹ fail 0' "$RUNNER_TEMP/lean-tests.txt"
+          grep -q '^ℹ skipped 0' "$RUNNER_TEMP/lean-tests.txt" || { echo "Lean tests were skipped"; exit 1; }
+      - name: Re-check every committed Lean receipt
+        working-directory: v2
+        run: node bin/mc.mjs lean recheck

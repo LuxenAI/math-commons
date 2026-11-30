@@ -1,0 +1,21 @@
+{
+  "id": "fc-erdos-156",
+  "track": "open",
+  "title": "Erdős Problem 156",
+  "statement": "Does there exist a maximal Sidon set $A\\subset \\{1,\\ldots,N\\}$ of size $O(N^{1/3})$?\n\nA question of Erdős, Sárközy, and Sós [ESS94].",
+  "source": {
+    "url": "https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/ErdosProblems/156.lean",
+    "citation": "Erdős Problem #156, erdosproblems.com/156; google-deepmind/formal-conjectures, FormalConjectures/ErdosProblems/156.lean",
+    "license": "Apache-2.0 (formal-conjectures)"
+  },
+  "tags": [
+    "erdos-problems",
+    "formal-conjectures"
+  ],
+  "formal": {
+    "repo": "google-deepmind/formal-conjectures",
+    "commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "file": "FormalConjectures/ErdosProblems/156.lean",
+    "declaration": "Erdos156.erdos_156"
+  }
+}

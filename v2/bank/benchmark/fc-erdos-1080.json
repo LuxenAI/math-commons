@@ -1,0 +1,26 @@
+{
+  "id": "fc-erdos-1080",
+  "track": "benchmark",
+  "title": "Erdős Problem 1080 (yes/no)",
+  "statement": "Let $G$ be a bipartite graph on $n$ vertices such that one part has $\\lfloor n^{2/3}\\rfloor$\nvertices. Is there a constant $c>0$ such that if $G$ has at least $cn$ edges then $G$ must\ncontain a $C_6$?",
+  "source": {
+    "url": "https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/ErdosProblems/1080.lean",
+    "citation": "Erdős Problem #1080, erdosproblems.com/1080; google-deepmind/formal-conjectures, FormalConjectures/ErdosProblems/1080.lean",
+    "license": "Apache-2.0 (formal-conjectures)"
+  },
+  "tags": [
+    "erdos-problems",
+    "formal-conjectures"
+  ],
+  "formal": {
+    "repo": "google-deepmind/formal-conjectures",
+    "commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "file": "FormalConjectures/ErdosProblems/1080.lean",
+    "declaration": "Erdos1080.erdos_1080"
+  },
+  "answer": {
+    "kind": "boolean",
+    "salt": "d1e6d44f205c49b031f3e1a0897ca425",
+    "commitment": "sha256:ba048fdc91fc1a758a021fd91005ba2616ccbf87a5ddc9da5bd09fc4f224447f"
+  }
+}

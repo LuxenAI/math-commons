@@ -1,0 +1,26 @@
+{
+  "id": "fc-erdos-126",
+  "track": "benchmark",
+  "title": "Erdős Problem 126 (yes/no)",
+  "statement": "Let $f(n)$ be maximal such that if $A\\subseteq\\mathbb{N}$ has $|A| = n$ then\n$\\prod_{a\\neq b\\in A}(a + b)$ has at least $f(n)$ distinct prime factors.\nIs it true that $\\frac{f(n)}{\\log n} \\to\\infty$?",
+  "source": {
+    "url": "https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/ErdosProblems/126.lean",
+    "citation": "Erdős Problem #126, erdosproblems.com/126; google-deepmind/formal-conjectures, FormalConjectures/ErdosProblems/126.lean",
+    "license": "Apache-2.0 (formal-conjectures)"
+  },
+  "tags": [
+    "erdos-problems",
+    "formal-conjectures"
+  ],
+  "formal": {
+    "repo": "google-deepmind/formal-conjectures",
+    "commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "file": "FormalConjectures/ErdosProblems/126.lean",
+    "declaration": "Erdos126.erdos_126"
+  },
+  "answer": {
+    "kind": "boolean",
+    "salt": "1a4c1a3ba7de055c7d8e00127dfe408c",
+    "commitment": "sha256:6bf873f1a9b29b1d6164fa1c525401d072e2bd74e52d70b019eefba21f2c1671"
+  }
+}

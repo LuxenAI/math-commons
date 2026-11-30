@@ -1,0 +1,29 @@
+{
+  "id": "frobenius-6-9-20",
+  "track": "benchmark",
+  "title": "Largest number not a sum of 6s, 9s and 20s",
+  "statement": "Find the largest natural number that cannot be written as 6a + 9b + 20c with a, b, c non-negative integers. Prove that this number is not representable and that every larger natural number is.",
+  "source": {
+    "url": "https://en.wikipedia.org/wiki/Coin_problem",
+    "citation": "Frobenius coin problem for the denominations 6, 9, 20 (the McNugget numbers); Wikipedia, Coin problem",
+    "license": "statement paraphrased; CC BY-SA 4.0 source"
+  },
+  "tags": [
+    "number-theory",
+    "frobenius",
+    "core-lean"
+  ],
+  "answer": {
+    "kind": "integer",
+    "salt": "ef907309002f0b7995448a06991db985",
+    "commitment": "sha256:596c2ce64941fc26c60cfd9c6a649cb8b7f0f6ae7df6125ed44d322b60c8eda8"
+  },
+  "lean": {
+    "statement": "lean/frobenius-6-9-20/Statement.lean",
+    "claim": "Claim",
+    "answerType": "Nat"
+  },
+  "budget": {
+    "tokens": 3000000
+  }
+}

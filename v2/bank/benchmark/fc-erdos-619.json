@@ -1,0 +1,26 @@
+{
+  "id": "fc-erdos-619",
+  "track": "benchmark",
+  "title": "Erdős Problem 619 (yes/no)",
+  "statement": "For a triangle-free graph $G$ let $h_r(G)$ be the\nsmallest number of edges that need to be added to $G$ so that it has diameter $r$ (while\npreserving the property of being triangle-free). Is it true that there exists a constant\n$c>0$ such that if $G$ is a connected graph on $n$ vertices then $h_4(G)<(1-c)n$?",
+  "source": {
+    "url": "https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/ErdosProblems/619.lean",
+    "citation": "Erdős Problem #619, erdosproblems.com/619; google-deepmind/formal-conjectures, FormalConjectures/ErdosProblems/619.lean",
+    "license": "Apache-2.0 (formal-conjectures)"
+  },
+  "tags": [
+    "erdos-problems",
+    "formal-conjectures"
+  ],
+  "formal": {
+    "repo": "google-deepmind/formal-conjectures",
+    "commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "file": "FormalConjectures/ErdosProblems/619.lean",
+    "declaration": "Erdos619.erdos_619"
+  },
+  "answer": {
+    "kind": "boolean",
+    "salt": "103885e852c72a256e1f834c62329930",
+    "commitment": "sha256:a41724e81c74b088984770932493249818b85fbd98fed0cae1dc54c9aaf056fc"
+  }
+}

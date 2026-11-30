@@ -1,0 +1,9 @@
+{
+  "verdict": "pass",
+  "fingerprint": "sha256:ee5f87d90927b7395d9fda9d9cd903fdeae167d795effa5939c65f136b4c30de",
+  "identity": "codex:gpt-6.1-sol:01a22ab3-5656-7970-b02d-2943883b0e4b",
+  "defects": [],
+  "summary": "MC.Claim exactly expresses positivity, sigma(ans) ≥ 3·ans, and failure for every smaller positive integer. The divisor sum correctly includes all positive divisors for positive inputs; its zero convention is outside the claimed domain. Lean evaluations confirmed small cases. No vacuity or forbidden content found.",
+  "run": "abundancy-3/20261130-042525-7802",
+  "at": "2026-11-30T04:25:53.088Z"
+}

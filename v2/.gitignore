@@ -1,0 +1,7 @@
+# Raw worker transcripts and build trees stay local; receipts, answers and RESULT.md are committed.
+runs/**/stream.jsonl
+runs/**/stderr.txt
+runs/**/last-message.txt
+runs/**/lean-check/
+runs/**/.lake/
+queue/claimed/.*.lock

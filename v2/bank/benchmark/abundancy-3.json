@@ -1,0 +1,29 @@
+{
+  "id": "abundancy-3",
+  "track": "benchmark",
+  "title": "Smallest n with divisor sum at least 3n",
+  "statement": "Let sigma(n) be the sum of the positive divisors of n. Find the smallest positive integer n with sigma(n) >= 3n, and prove that no smaller positive integer has this property.",
+  "source": {
+    "url": "https://oeis.org/A023199",
+    "citation": "OEIS A023199, a(n) = smallest k with sigma(k) >= n*k",
+    "license": "OEIS, CC BY-SA 4.0"
+  },
+  "tags": [
+    "number-theory",
+    "divisor-sum",
+    "core-lean"
+  ],
+  "answer": {
+    "kind": "integer",
+    "salt": "2b311ee0519b858eda6dc3854bd3ec63",
+    "commitment": "sha256:51aa770caef11d649ec617123948f8f24845b83df26bbcce48fcf24fd3d29180"
+  },
+  "lean": {
+    "statement": "lean/abundancy-3/Statement.lean",
+    "claim": "Claim",
+    "answerType": "Nat"
+  },
+  "budget": {
+    "tokens": 3000000
+  }
+}

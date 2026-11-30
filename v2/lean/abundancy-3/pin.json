@@ -1,0 +1,6 @@
+{
+  "fingerprint": "sha256:ee5f87d90927b7395d9fda9d9cd903fdeae167d795effa5939c65f136b4c30de",
+  "statementFile": "lean/abundancy-3/Statement.lean",
+  "toolchain": "leanprover/lean4:v4.24.0",
+  "pinnedAt": "2026-11-30T04:24:05.617Z"
+}
