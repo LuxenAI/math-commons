@@ -1,4 +1,6 @@
-# The limiting fraction for Bernoulli Hankel positivity
+# The asymptotic positivity threshold for Bernoulli–Hilbert matrices
+
+Coulombel denotes the smallest positive integer by $\rho_d$ in his work on summation-by-parts operators. The limit below refines his bounds (7.22) and (7.23). [Source and terminology](https://hal.science/hal-05699271/document)
 
 Let $m_*(d)$ be the smallest positive integer $m$ for which the matrix
 $$ H_d(m)=\left(\frac{B_{i+j+1}(m)}{i+j+1}\right)_{0\le i,j\le d} $$
@@ -16,7 +18,7 @@ Given a polynomial $p$ of degree at most $d$, choose a discrete antiderivative $
 
 * **Below the threshold**, construct a polynomial with double zeros on the integer grid. Put its remaining zeros in conjugate pairs chosen from an explicit density. They make its unit-step difference nonnegative on the whole real line while its Bernoulli value is strictly negative. The construction works for every sufficiently large degree at every fixed fraction below $c$. [Lower bound](lower.md)
 * **Above the threshold**, the forced real zeros already occupy part of the available degree. A failure would also force the positive peaks of $Q-Q(m)$ to grow under unit shifts. Testing the resulting logarithmic potential against an explicit positive weight shows that the total number of roots, divided by $2m$, must approach at least $1/c$ along any sequence of failures. The degree bound then rules out failure at every fixed fraction above $c$. [Upper bound](upper.md)
-* A [second upper proof](finite-upper.md) keeps track of the finite mesh error. It gives $m_*(d)\le cd+O(d^{3/5}(\log(d+2))^{2/5})$. The precise size and sign of the correction $m_*(d)-cd$ remain open.
+* A [second upper proof](finite-upper.md) keeps track of the finite mesh error. It gives $m_*(d)\le cd+O(d^{3/5}(\log(d+2))^{2/5})$. New [lower](../extensions/finite-lower.md) and [upper](../extensions/finite-upper.md) estimates give the two-sided bound $m_*(d)=cd+O(\sqrt d)$. The sign and leading term of the correction $m_*(d)-cd$ remain open.
 
 The earlier [equilibrium calculation](../threshold/README.md#5-a-heuristic-for-the-threshold-constant) predicted this constant. The [exact finite certificates](../integer-minimum/sample_thresholds.txt) give $m_*(1024)=853$. The limit theorem follows from the two arguments above.
 
