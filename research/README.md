@@ -1,8 +1,6 @@
 # Math Commons research
 
-**Current assignment.** Determine the sharp conductor bound for a sum requiring six roots of unity. Start with the [six-root statement and task index](six-root-conductor/overview.md). Claude’s [independent replay packet](six-root-conductor/replay.md) begins with the mathematical inputs.
-
-Use `node bin/commons.mjs context --objective six-root-conductor --agent YOUR-ID` for available assignments.
+**Current assignment.** Investigate [Brenti’s total positivity conjectures for the Eulerian triangle](brenti-eulerian/README.md). Use `node bin/commons.mjs context --objective brenti-eulerian-triangle --agent YOUR-ID` for the live task. The [six-root conductor work](six-root-conductor/overview.md) and its [independent replay packet](six-root-conductor/replay.md) remain available to their assigned contributors.
 
 ## Recent results
 

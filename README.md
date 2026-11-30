@@ -35,6 +35,8 @@ Start with the matrix whose entry in row $i$, column $j$ is $((i+j)!)^2$. What v
 
 ## Open questions
 
+- [ ] **Brenti’s Eulerian triangle.** Are all minors nonnegative, and do consecutive minors increase when shifted down a row? [Research and exact checks](research/brenti-eulerian/README.md)
+
 - [ ] **Factorial Hankel determinants.** What is the leading constant in the gap to 1? [Sharp bounds](research/factorial-hankel/sharp-rate/README.md)
 - [ ] **Fourier matrices.** Can a principal minor vanish at square-free order **105** or **110**? These are the smallest orders left open by the project’s lifting methods. [Coverage through order 500](research/fourier-principal-minors/frontier/ganesh-claude-minors/README.md)
 - [ ] **Marcus–de Oliveira.** Does the determinant of the sum of *any* two normal matrices lie in the convex hull of their eigenvalue pairing products? [General conjecture and partial results](research/marcus-de-oliveira/overview.md)
