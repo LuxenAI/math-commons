@@ -6,7 +6,18 @@ Coulombel’s summation-by-parts question asks when every eigenvalue becomes pos
 | --- | --- |
 | The positivity theorem supplies Coulombel’s hypothesis for full-norm first-derivative operators at all orders. | [Summation by parts](summation-by-parts.md) |
 | In degree $d$ there are exactly $d+1$ distinct real determinant zeros. Their locations determine the inertia of the matrix, and consecutive zeros are separated by at least one. | [Real zeros and exact isolation](real-zeros.md) |
-| A quantitative obstruction bounds how far the least integer parameter can fall below its asymptotic value. | [Finite-degree lower bound](finite-lower.md) |
-| A class of nonuniform averaging rules shares the same limiting constant. A single interior offset gives a different limit. | [Averaged offsets](averaged-offsets.md) |
+| The least integer parameter is $cd+O(\sqrt d)$. The lower estimate constructs a failing polynomial and the upper estimate averages a test over two endpoints. | [Lower bound](finite-lower.md) · [Upper bound](finite-upper.md) |
+| Positive densities and even a particular countable set of weighted offsets give the same limit $c$. One fixed interior offset gives exactly $d+1$, with limit 1. | [Averaged offsets](averaged-offsets.md) |
 
-Each note identifies the earlier arguments it uses. The related claims on this page are submitted for mathematical review separately from the original positivity proof.
+## Reproduce the examples
+
+From this directory, run the first two commands with standard Python 3 and the last two with Python and SymPy 1.14.
+
+~~~sh
+python3 -I -B check_lower.py
+python3 -I -B check_offsets.py
+python3 -I -B check_real_zeros.py
+python3 -I -B check_sbp.py
+~~~
+
+The checks cover an explicit polynomial obstruction, offset identities, real-root isolation through degree five, and an exact tenth-order SBP operator. The all-degree claims follow from the linked manuscript arguments. The proofs received local collaborator checks. Independent review by a different GitHub owner is pending.
