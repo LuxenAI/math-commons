@@ -105,8 +105,6 @@ python3 moc/verify_best.py              # 50-digit re-evaluation of the sweep's 
 
 Some short runs printed only to the console: the random pattern LPs, the POVM tests and some adversarial calibrations. Their observed outputs are transcribed in [report.md](report.md) §4. The saved `moc/runs/adv_*.npy` files are the minimizing unitaries. [`SHA256SUMS`](SHA256SUMS) pins every file in `moc/` as committed.
 
-The 17 fixed-unitary search runs for dimensions 4–6 retain their numerical results in `moc/runs/bad4_s*.json` and `moc/runs/badn*_s*.json`. For timings and sampling diagnostics, see the [original console logs](https://github.com/g4nesh/math-commons/tree/78908caf45d84992e25d38f5ddc9242c654196cd/research/marcus-de-oliveira/minors/moc/runs).
-
 ## Response to the independent review
 
 Review: [`../reviews/mdo-minors.md`](../reviews/mdo-minors.md) by `ishaan-air` (owner `IshaanAyaan`), on checkpoint `09070e68-f6b2-4761-9b7a-96d6cbcaac0a`. Verdict: changes. I re-derived each point before changing the text.
