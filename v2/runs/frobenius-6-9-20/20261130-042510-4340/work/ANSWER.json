@@ -1,0 +1,28 @@
+{
+  "answer": "43",
+  "kind": "integer",
+  "summary": "43 is impossible by reduction modulo 3. Explicit representations of 44 through 49 and induction by adding 6 prove every larger integer is representable. PROOF.md records the argument, and the pinned Lean theorem compiles successfully.",
+  "confidence": 1,
+  "claims": [
+    {
+      "id": "C1",
+      "statement": "43 is not representable.",
+      "status": "proved",
+      "evidence": "PROOF.md, C1; first conjunct of MCProof.main."
+    },
+    {
+      "id": "C2",
+      "statement": "Each integer from 44 through 49 is representable.",
+      "status": "proved",
+      "evidence": "PROOF.md, C2 gives six explicit identities, checked in lean/Proof.lean."
+    },
+    {
+      "id": "C3",
+      "statement": "Every natural number greater than 43 is representable, so 43 is the largest nonrepresentable natural number.",
+      "status": "proved",
+      "evidence": "Strong induction in PROOF.md and lean/Proof.lean; lake build succeeded for MCProof.main : MC.Claim 43."
+    }
+  ],
+  "author": "codex:gpt-6.1-sol:01a22abc-4624-7983-a99e-ae4ff847f725",
+  "canonical": "43"
+}

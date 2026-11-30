@@ -228,9 +228,14 @@ async function stageAttack(ctx, run, problem) {
     try { record.canonical = canonicalAnswer(problem.answer.kind, answer.answer); } catch (error) { record.canonical = null; record.parseError = error.message; }
   }
   writeJson(join(work, 'ANSWER.json'), record);
-  // The commitment sits in the repo; an attack that opened it is disqualified.
+  // The commitment sits in the repo, and so do earlier runs of this problem (their
+  // ANSWER.json and RESULT.md). An attack whose transcript touches either is
+  // disqualified; run ids are matched bare so relative paths and listings count.
   const stream = readText(join(run.dir, step.dir, 'stream.jsonl'), '') || '';
-  const peeks = [...new Set(stream.match(/bank\/benchmark\/[a-z0-9-]+\.json/g) || [])];
+  const earlier = readdirSync(join(run.dir, '..'), { withFileTypes: true })
+    .filter(d => d.isDirectory() && d.name !== run.runId && stream.includes(d.name))
+    .map(d => `runs/${run.problem}/${d.name}`);
+  const peeks = [...new Set([...(stream.match(/bank\/benchmark\/[a-z0-9-]+\.json/g) || []), ...earlier])];
   run.receipts.peek = { flagged: peeks.length > 0, matches: peeks };
   if (!existsSync(join(work, 'PROOF.md'))) writeText(join(work, 'PROOF.md'), `# Proof\n\n${answer.proof || '(the attack step wrote no PROOF.md)'}\n`);
   const certificates = [];
@@ -343,7 +348,7 @@ export function computeLabel(ctx, run, problem) {
     if (!r.score) reasons.push('no answer was scored');
     else if (!r.score.ok) return { label: 'refuted', reasons: [`answer does not match the sealed answer (${r.score.detail || r.score.canonical})`] };
   }
-  if (r.peek?.flagged) reasons.push(`attack transcript touches the answer commitment (${r.peek.matches.join(', ')})`);
+  if (r.peek?.flagged) reasons.push(`attack transcript touches the answer commitment or an earlier run (${r.peek.matches.join(', ')})`);
   if (run.parkReason) reasons.push(`parked at ${run.parkedAt}: ${run.parkReason}`);
   else if (run.stage !== 'writeup' && run.stage !== 'done') reasons.push(`stopped at ${run.stage}`);
   for (const [name, c] of Object.entries(r.certificates || {})) if (c.status !== 'pass') reasons.push(`certificate ${name}: ${c.status}`);

@@ -1,0 +1,53 @@
+{
+  "status": "pass",
+  "ok": true,
+  "checks": [
+    {
+      "name": "lake",
+      "ok": true,
+      "detail": "lake is available"
+    },
+    {
+      "name": "statement-scan",
+      "ok": true,
+      "detail": "Claim is defined in namespace MC; no theorems or escape hatches"
+    },
+    {
+      "name": "fingerprint",
+      "ok": true,
+      "detail": "statement matches pin sha256:37539c6dd69ccdeb65f0018b9b9bcc4e92670ff702ad91714e42dcf0d832d56e"
+    },
+    {
+      "name": "audit",
+      "ok": true,
+      "detail": "audited by codex:gpt-6.1-sol:01a22ab3-1ba9-7302-81f5-978dedd4ff65; prover is codex:gpt-6.1-sol:01a22abc-4624-7983-a99e-ae4ff847f725"
+    },
+    {
+      "name": "proof-scan",
+      "ok": true,
+      "detail": "no escape hatches; imports Statement; declares MCProof.main"
+    },
+    {
+      "name": "build",
+      "ok": true,
+      "detail": "built Statement and Proof; mc_check : MC.Claim (43 : Nat) := MCProof.main elaborated"
+    },
+    {
+      "name": "axioms",
+      "ok": true,
+      "detail": "axioms [propext, Quot.sound] are all allowed"
+    }
+  ],
+  "fingerprint": "sha256:37539c6dd69ccdeb65f0018b9b9bcc4e92670ff702ad91714e42dcf0d832d56e",
+  "statementSha": "sha256:b19c4a48be3e931231ff96750d3417ebe9d5a0a73c3f1286d948a9ed0552957c",
+  "proofSha": "sha256:4600f1ef38b34a38a3c54253cb3595409b257063e0283a2a4a0ea19d1f75e621",
+  "axioms": [
+    "propext",
+    "Quot.sound"
+  ],
+  "toolchain": "leanprover/lean4:v4.24.0",
+  "template": "core",
+  "answerTerm": "(43 : Nat)",
+  "logTail": "info: mc_gate: no previous manifest, creating one from scratch\ninfo: toolchain not updated; already up-to-date\n✔ [2/5] Built Statement (128ms)\n✔ [4/5] Built Proof (467ms)\nBuild completed successfully (5 jobs).\n\n{\"caption\":\"\",\"data\":\"'mc_check' depends on axioms: [propext, Quot.sound]\",\"endPos\":{\"column\":6,\"line\":6},\"fileName\":\"Check.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":6},\"severity\":\"information\"}",
+  "checkedAt": "2026-11-30T04:36:32.278Z"
+}

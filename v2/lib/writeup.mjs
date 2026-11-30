@@ -27,10 +27,13 @@ export function resultMarkdown(run, problem) {
   if (r.audit) lines.push(`| Lean statement audit | ${r.audit.verdict} | by \`${r.audit.identity}\`, fingerprint ${short(r.audit.fingerprint)} |`);
   if (r.lean) lines.push(`| Lean gate | ${r.lean.status} | ${(r.lean.checks || []).filter(c => !c.ok).map(c => `${c.name}: ${c.detail}`).join('; ').replace(/\|/g, '\\|').slice(0, 300) || (r.lean.axioms ? `axioms: ${r.lean.axioms.join(', ') || 'none'}` : r.lean.detail || '')} |`);
   for (const [name, c] of Object.entries(r.certificates || {})) lines.push(`| Certificate ${name} | ${c.status} | checker by \`${c.checkerIdentity || 'n/a'}\`, ${c.independence || ''} |`);
-  if (r.review) lines.push(`| Independent review | ${r.review.verdict} | by \`${r.review.reviewer}\` (${r.review.independence}), bound to ${short(r.review.boundTo)} |`);
+  if (r.review) lines.push(r.review.reviewer
+    ? `| Independent review | ${r.review.verdict} | by \`${r.review.reviewer}\` (${r.review.independence}), bound to ${short(r.review.boundTo)} |`
+    : `| Independent review | ${r.review.verdict} | review step ${r.review.detail || 'did not run'} |`);
   lines.push('', '## Steps and tokens', '', '| # | Role | Runtime | Status | Tokens | Budget |', '|---|---|---|---|---|---|');
   for (const s of run.steps || []) lines.push(`| ${s.n} | ${s.role} | ${s.runtime}${s.model ? ` (${s.model})` : ''} | ${s.status} | ${fmt(s.usage?.totalTokens)} | ${fmt(s.budgetTokens)} |`);
-  lines.push('', `Total: ${fmt(run.tokens)} tokens (runtime-reported; zero-token stages are deterministic).`, '');
+  const manual = (run.steps || []).filter(s => s.manualAnswer).length;
+  lines.push('', `Total: ${fmt(run.tokens)} tokens (runtime-reported; zero-token stages are deterministic${manual ? `; ${manual} manual step(s) report no usage, so this undercounts` : ''}).`, '');
   if (r.review?.defects?.length) lines.push('## Review defects', '', ...r.review.defects.map(d => `- **${d.severity}** ${d.location ? `(${d.location}) ` : ''}${d.text}`), '');
   const proof = readText(join(work, 'PROOF.md'));
   if (proof) lines.push('## Proof (as submitted)', '', proof.trim().replace(/^#\s+/m, '### '), '');

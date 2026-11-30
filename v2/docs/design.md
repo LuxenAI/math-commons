@@ -91,7 +91,9 @@ scripts/setup-cloud.sh  installs elan/Lean and the CLIs, idempotent
 
 - `answer` exists only on the benchmark track. The commitment is
   `sha256(salt + ":" + canonical(kind, value))`; the plaintext answer is not in the
-  repo. Kinds: `integer`, `rational`, `integer-set`, `integer-tuple`, `boolean`, `text`.
+  bank or any packet. Committed runs do hold solved answers, so an attack whose
+  transcript touches the commitment file or an earlier run of the same problem is
+  disqualified. Kinds: `integer`, `rational`, `integer-set`, `integer-tuple`, `boolean`, `text`.
   `construction` problems instead name a bank checker and a target value.
 - `lean` is optional. When present, `Statement.lean` defines `Claim` (a `Prop`, or a
   function of the answer when `answerType` is set) and nothing is proved there.

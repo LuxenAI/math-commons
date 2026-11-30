@@ -97,6 +97,17 @@ test('an attack whose transcript touches the answer commitment is disqualified',
   assert.equal(run.label, 'unverified');
 });
 
+test('an attack whose transcript touches an earlier run of the problem is disqualified', async () => {
+  const { ctx } = makeRoot({ problems: [benchmark('fx-rerun')], script: { attack: attack('43'), review: review() } });
+  const first = await runProblem(ctx, 'fx-rerun');
+  assert.equal(first.label, 'verified', first.reasons.join('; '));
+  writeJson(join(ctx.root, 'fake-script.json'), { attack: attack('43', { answer: { summary: `found it in ../../${first.runId}/work/ANSWER.json` } }), review: review() });
+  const second = await runProblem(ctx, 'fx-rerun', { runId: '20990101-000000-beef' });
+  assert.deepEqual(second.receipts.peek.matches, [`runs/fx-rerun/${first.runId}`]);
+  assert.equal(second.label, 'unverified');
+  assert.ok(second.reasons.some(r => r.includes('earlier run')), second.reasons.join('; '));
+});
+
 test('certificates get an independent checker from the other runtime', async () => {
   const checker = [
     'import json, sys',
@@ -137,6 +148,9 @@ test('manual steps pause the run and resume on record; missing usage is flagged'
   run = await advance(ctx, run);
   assert.equal(run.label, 'verified', run.reasons.join('; '));
   assert.equal(computeMetrics(root).overall.usageMissingRuns, 1);
+  const result = readFileSync(join(run.dir, 'RESULT.md'), 'utf8');
+  assert.match(result, /by `codex-cloud:manual:s2` \(different-runtime\)/);
+  assert.match(result, /2 manual step\(s\) report no usage, so this undercounts/);
 });
 
 test('open-track problems stop at screen unless the prior-art search is eligible and recorded', async () => {
@@ -193,4 +207,16 @@ test('a run parked by a failed step can be resumed and keeps the earlier usage',
   run = await resumeRun(ctx, run);
   assert.equal(run.label, 'verified', run.reasons.join('; '));
   assert.deepEqual(run.steps.map(s => [s.role, s.status]), [['attack', 'failed'], ['attack', 'ok'], ['review', 'ok']]);
+});
+
+test('a run whose review failed reopens at verify for another reviewer', async () => {
+  const { root, ctx } = makeRoot({ problems: [benchmark('fx-review-missing')], script: { attack: attack('43'), review: { error: 'Failed to authenticate', usage: usage(10, 1) } } });
+  const { resumeRun } = await import('../lib/pipeline.mjs');
+  let run = await runProblem(ctx, 'fx-review-missing');
+  assert.equal(run.label, 'unverified');
+  assert.match(readFileSync(join(run.dir, 'RESULT.md'), 'utf8'), /\| Independent review \| missing \| review step failed \|/);
+  writeJson(join(root, 'fake-script.json'), { review: review() });
+  run = await resumeRun(ctx, run);
+  assert.equal(run.label, 'verified', run.reasons.join('; '));
+  assert.deepEqual(run.steps.map(s => [s.role, s.status]), [['attack', 'ok'], ['review', 'failed'], ['review', 'ok']]);
 });

@@ -1,0 +1,22 @@
+{
+  "verdict": "pass",
+  "summary": "The submission claims that 43 cannot be written as 6a+9b+20c with a, b, c nonnegative integers while every natural number greater than 43 can, so 43 is the largest non-representable natural number. This is exactly the problem statement: same answer meaning, same quantifier over all larger naturals, same nonnegativity hypothesis, and the convention on whether 0 is natural does not matter because 0 is representable. Every claim re-derives. C1 holds because reduction mod 3 forces c=2, leaving 6a+9b=3, which has no solution. C2 is six explicit identities. C3 is strong induction that steps down by 6 into the base block 44..49. The pinned Lean statement MC.Claim 43 says exactly the informal result, and my own rebuild under Lean 4.24.0 compiles MCProof.main using only propext and Quot.sound. The only defect is minor formatting of the inline math in PROOF.md.",
+  "checked": [
+    "SHA-256 of ANSWER.json, PROOF.md, Statement.lean and Proof.lean match the packet prefixes (621211e804d4, 5e40eb91b507, b19c4a48be3e, 4600f1ef38b3), and the files were unchanged after all checks.",
+    "Statement match: the informal claim (43 not representable, every m > 43 representable) equals the problem's two required facts. Lean Rep uses a, b, c : Nat (nonnegative integers) with 6*a+9*b+20*c = n. Claim ans is (not Rep ans) and (for all m, ans < m implies Rep m). Claim pins ans uniquely, because Claim x and Claim y with x < y would give Rep y and not Rep y.",
+    "C1 re-derived: 20c <= 43 gives c <= 2. Mod 3, 6a+9b = 0, 20c = 2c and 43 = 1, so 2c = 1 mod 3 forces c = 2. Then 6a+9b = 3, i.e. 2a+3b = 1, which is impossible in nonnegative integers. Exhaustive python3 search over a <= 7, b <= 4, c <= 2 found no representation of 43.",
+    "C2 recomputed in python3: 44 = 6*4+20*1, 45 = 9*5, 46 = 6*1+20*2, 47 = 9*3+20*1, 48 = 6*8, 49 = 9*1+20*2, all with nonnegative coefficients. These are the same witnesses used in Proof.lean.",
+    "C3 re-derived: for n >= 50 we have 44 <= n-6 < n, so the induction hypothesis gives a representation of n-6, and raising a by 1 represents n. The base block 44..49 covers every n with 44 <= n <= 49, so every n > 43 is covered.",
+    "Independent dynamic-programming check up to 20000: the non-representable numbers are exactly {1,2,3,4,5,7,8,10,11,13,14,16,17,19,22,23,25,28,31,34,37,43}, the maximum is 43, and every n from 44 to 20000 is representable. Also gcd(6,9,20) = 1.",
+    "Read Proof.lean: no sorry, admit, axiom, native_decide, implemented_by, extern, unsafe, set_option or instance declarations. Its structure mirrors PROOF.md: omega refutes 6a+9b+20c = 43, a case split handles 44..49 with the PROOF.md witnesses, and ih (m-6) is applied with side goals m-6 < m and 43 < m-6.",
+    "Rebuilt the copied Statement.lean and Proof.lean myself in a temporary folder with the installed pinned Lean 4.24.0 binary (commit 797c613e). Both compile. #check (MCProof.main : MC.Claim (43 : Nat)) succeeds. #print axioms gives [propext, Quot.sound], which matches the statement in PROOF.md and the harness Lean gate receipt. The temporary folder was then removed.",
+    "Harness receipts: the answer check matches the sealed answer and the Lean gate passed. ANSWER.json answer and canonical value 43 agree with PROOF.md and the Lean theorem. All three claims are marked proved; none is open or assumed."
+  ],
+  "defects": [
+    {
+      "severity": "minor",
+      "location": "PROOF.md, inline math throughout (opening sentence, C1, C3)",
+      "text": "The inline math delimiters appear to have been stripped. Expressions are written as raw LaTeX inside plain parentheses, for example (a,b,c\\geq0), (c\\in\\{0,1,2\\}) and (2c\\equiv1\\pmod3), so they will not render as math, and the parentheses read as grouping. This affects exposition only; the argument is unaffected."
+    }
+  ]
+}

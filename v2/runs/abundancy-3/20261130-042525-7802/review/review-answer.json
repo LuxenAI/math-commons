@@ -1,0 +1,23 @@
+{
+  "verdict": "pass",
+  "summary": "The submission claims that 120 is the least positive integer n with sigma(n) >= 3n, i.e. sigma(120) = 360 = 3*120 while sigma(n) < 3n for every integer 1 <= n <= 119; this is exactly the problem's question (same quantifiers, positive range, non-strict >= for the property and strict < for its negation) and exactly MC.Claim 120 in the pinned Statement.lean. The informal proof (multiplicative formula with each local factor strictly below p/(p-1), then a case split on the number of distinct prime factors) is correct and exhaustive: I re-derived every case, recomputed every constant, and confirmed by exact brute force that all 119 integers below 120 fall into the proof's cases and satisfy the stated bounds, and that 120 is the first n with sigma(n) >= 3n. The Lean proof is a sound decide-based proof of the pinned statement with no forbidden constructs, consistent with the passed Lean gate. The only defect is a minor reproducibility note.",
+  "checked": [
+    "Hashes of the four review copies (ANSWER.json 59c0e3d0265b, PROOF.md 31cc2dc50a56, Statement.lean 8c1d7fa00a63, Proof.lean f235fc2b2712) match the packet.",
+    "Statement match: answer 120 and claims C2+C3 assert existence at 120 and sigma(m) < 3m for all 0 < m < 120, matching 'smallest positive integer with sigma(n) >= 3n' and 'no smaller positive integer has this property'; equality sigma(120) = 3*120 is allowed by >=.",
+    "Statement.lean semantics: MC.sigma n sums d in List.range (n+1) with d > 0 and n % d == 0, which is the positive-divisor sum for n >= 1; MC.Claim ans = 0 < ans, 3*ans <= sigma ans, and minimality over 0 < m < ans, matching the informal statement and the write-up.",
+    "C1 re-derived: divisors of prod p^a correspond bijectively to exponent tuples 0 <= b <= a, giving sigma(n) = prod(1 + p + ... + p^a); dividing by p^a gives 1 + 1/p + ... + 1/p^a = (1 - p^-(a+1))/(1 - 1/p) < p/(p-1), and p/(p-1) = 1 + 1/(p-1) decreases in p. Also checked exactly that the multiplicative formula equals the divisor-list sigma for n <= 2000 and the strict factor bound for p <= 13, a <= 11.",
+    "C2 recomputed: 120 = 2^3*3*5, sigma(120) = 15*4*6 = 360 = 3*120, also by direct emulation of MC.sigma.",
+    "C3 one prime: ratio < p/(p-1) <= 2. Two primes p < q with p >= 2, q >= 3: ratio < 2*(3/2) = 3, strict since each positive factor is strictly below its bound. Four or more primes: n >= 210 > 119.",
+    "C3 three primes p < q < r: p >= 3 forces q >= 5, r >= 7 and ratio < (3/2)(5/4)(7/6) = 35/16; p = 2, q >= 5 forces r >= 7 and ratio < 2(5/4)(7/6) = 35/12; p = 2, q = 3 gives n/(6r) = 2^(a-1)3^(b-1)r^(c-1) < 20/r <= 4, forcing c = 1 and 2^(a-1)3^(b-1) in {1,2,3}, so n in {6r, 12r, 18r} with ratios 2(1+1/r) <= 12/5, (7/3)(1+1/r) <= 14/5, (13/6)(1+1/r) <= 13/5, all < 3. All constants recomputed with exact fractions.",
+    "Exhaustiveness by exact computation: the 119 integers 1..119 split as n=1 (1), one prime (40), two primes (66), four or more primes (0), three primes with p >= 3 (105), p = 2, q >= 5 (70, 110), and forms 6r (30, 42, 66, 78, 102, 114), 12r (60, 84), 18r (90); each satisfies its case bound; no n < 120 has sigma(n) >= 3n; the maximum of sigma(n)/n below 120 is 14/5 at n = 60; the first n with sigma(n) >= 3n is 120.",
+    "C4 / Proof.lean: imports the pinned Statement unchanged; small_cases proves the bound for every m : Fin 120 by decide; main unfolds MC.Claim, proves 0 < 120 and 3*120 <= MC.sigma 120 by decide, and applies small_cases to <m, hlt>, whose .val is definitionally m. Scanned both Lean files for sorry, axiom, native_decide, implemented_by, extern, unsafe, opaque, attribute, instance, macro/elab, #eval: none present. Did not re-run Lean; relied on the harness receipt for the build and axiom check.",
+    "Harness receipts read: answer check matches the sealed answer; Lean gate pass (all checks passed). These agree with the independent checks above."
+  ],
+  "defects": [
+    {
+      "severity": "minor",
+      "location": "PROOF.md C4 and ANSWER.json C4 evidence",
+      "text": "The write-up cites lean/Proof.lean, 'cd lean && lake build' and an included Check.lean that prints axiom dependencies, but Check.lean and the lean/ project are not among the submitted files, so the 'no axioms' statement is attested only by the harness Lean-gate receipt rather than by anything a reader of the reviewed files can reproduce. This does not affect correctness: the informal proof is complete on its own and the gate passed."
+    }
+  ]
+}

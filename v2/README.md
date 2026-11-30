@@ -51,9 +51,9 @@ see [docs/cloud.md](docs/cloud.md). For several workers, `mc enqueue <id...>` th
    runtime audits it against the informal text, and the audit is bound to the
    statement's fingerprint.
 3. **Attack** writes `PROOF.md` (claims table), optional certificates and
-   `lean/Proof.lean`. Its answer is scored against a salted hash; the plaintext
-   answer is not in the repo. An attack whose transcript touches the commitment file
-   is disqualified.
+   `lean/Proof.lean`. Its answer is scored against a salted hash, so neither the bank
+   nor any packet holds the plaintext. An attack whose transcript touches the
+   commitment file or an earlier run of the same problem is disqualified.
 4. **Verify**: the answer check, then independent exact-arithmetic checkers that the
    other runtime writes from the data format alone, then the Lean gate, then a
    review by the other runtime. The review is bound to the hashes of `PROOF.md` and
@@ -63,7 +63,24 @@ see [docs/cloud.md](docs/cloud.md). For several workers, `mc enqueue <id...>` th
 
 ## Results so far
 
-See [results/METRICS.md](results/METRICS.md) and each run's `RESULT.md` under `runs/`.
+First end-to-end runs (2026-11-29), both on the benchmark track:
+
+| Problem | Label | Attack | Lean gate | Review | Tokens |
+|---|---|---|---|---|---|
+| [frobenius-6-9-20](runs/frobenius-6-9-20/20261130-042510-4340/RESULT.md) | verified | Codex `gpt-6.1-sol` | pass (propext, Quot.sound) | pass, Claude (manual path) | 294,471 |
+| [abundancy-3](runs/abundancy-3/20261130-042525-7802/RESULT.md) | verified | Codex `gpt-6.1-sol` | pass (no axioms) | pass, Claude (manual path) | 384,735 |
+
+Headline: **339,603 tokens per verified result** (2 of 2 verified; [results/METRICS.md](results/METRICS.md)).
+
+Three caveats:
+
+- The Claude CLI's login had expired, so Codex attacked both problems (the config
+  default is Claude). Each review ran on the manual path (`mc resume --reviewer manual`,
+  then `mc record`), done by a fresh Claude Code subagent that saw only the review packet.
+- Manual steps report no usage to the harness, so the headline undercounts. The Agent
+  tool reported 113,431 and 111,196 tokens for the two reviews; with them the figure
+  would be 451,917.
+- Two easy, well-known problems are a smoke test of the pipeline, not a benchmark score.
 
 ## Honest limits
 
@@ -73,6 +90,9 @@ See [results/METRICS.md](results/METRICS.md) and each run's `RESULT.md` under `r
 - The bank's sealed answers keep answers out of the packets, but public problems may
   be in a model's training data. Benchmark scores measure verified solving, not
   novelty.
+- Committed runs record solved answers, so only a problem's first run is blind. A later
+  attack is disqualified if its transcript touches an earlier run, but a model that
+  remembers the answer trips nothing.
 - Codex reports usage only at the end of a step, so its budget is enforced at the end
   plus a wall-clock timeout. Claude is stopped mid-stream.
 - The formal-conjectures items in the bank need Mathlib for the Lean gate, which is not

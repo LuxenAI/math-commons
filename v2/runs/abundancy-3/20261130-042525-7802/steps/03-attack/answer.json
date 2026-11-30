@@ -1,0 +1,33 @@
+{
+  "answer": "120",
+  "summary": "The minimum is 120, with divisor sum 360. PROOF.md excludes every smaller integer by prime-factor classification; lean/Proof.lean proves the pinned statement and builds successfully without axioms.",
+  "confidence": 1,
+  "claims": [
+    {
+      "id": "C1",
+      "statement": "The divisor-sum ratio factors into finite geometric series, each strictly below p/(p−1).",
+      "status": "proved",
+      "evidence": "PROOF.md, C1."
+    },
+    {
+      "id": "C2",
+      "statement": "sigma(120) = 360 = 3·120.",
+      "status": "proved",
+      "evidence": "120 = 2³·3·5, giving sigma(120) = 15·4·6."
+    },
+    {
+      "id": "C3",
+      "statement": "Every positive integer n < 120 satisfies sigma(n) < 3n.",
+      "status": "proved",
+      "evidence": "PROOF.md, C3: exhaustive classification by distinct prime factors."
+    },
+    {
+      "id": "C4",
+      "statement": "MC.Claim 120 holds.",
+      "status": "proved",
+      "evidence": "lean/Proof.lean; lake build succeeds and the axiom check reports no axioms."
+    }
+  ],
+  "certificates": [],
+  "leanProofFile": "lean/Proof.lean"
+}
