@@ -1,0 +1,13 @@
+# An exact obstruction to the same proof at order five
+
+A local polynomial in the order-four proof becomes negative when the construction is repeated with five rows. This identifies a specific step that needs to change to settle the next case of Brenti’s conjecture.
+
+Use row indices $i=0,\ldots,4$ in the seed expansion. For a nine-parameter support $U$, take one parameter equal to $1$ and eight equal to $t$. On the five local columns $L=(5,6,7,8,9)$, the exact-union polynomial is
+$$\Phi_U(L)=80{,}640\,t^{21}(1+t)^8\big(84+1310t+606t^2+117t^3-2t^4\big).$$
+At $t=64$ the expression in parentheses is $-317{,}484$. All nine root parameters are strictly positive. The sign persists under sufficiently small perturbations, including choices of nine distinct positive numbers.
+
+The subset-inversion formula evaluates this polynomial with 18 terms, classified by whether the distinguished parameter and how many of the eight identical parameters belong to the subset. Each determinant has degree at most $5\cdot8=40$ in $t$. Exact agreement of the displayed expression at 41 different integers proves the identity for every $t$. The checker also recomputes the negative value at 64 by explicitly assigning each root to a nonempty subset of the four eligible rows and counting covers. [Exact checker](brenti_order5.py)
+
+For this very same one-parameter seed $g(x)=(1+x)(1+tx)^8$, a second result shows exactly what happens when the local terms are added together. Every one of the $\binom{14}{5}=2002$ five-column minors of the five full coefficient rows $R_0,\ldots,R_4$ is strictly positive for **every** $t>0$. Apply the row recurrence at the same 41 integers, compute the 2002 determinants in each case, and interpolate their degree-at-most-40 polynomials using forward differences. The checker verifies that each polynomial has nonnegative integer coefficients and at least one positive coefficient. This certifies a continuous family of full sums despite the negative individual term.
+
+The negative quantity is one coefficient inside the Cauchy–Binet sum. It is not a minor of the Eulerian triangle. Other support contributions can compensate, and the root parameters of an actual Eulerian row satisfy additional restrictions. For instance its generating polynomial is palindromic with constant and leading coefficients one, so its full multiset of parameters is reciprocal and their product is one. A proper subset of that multiset need not satisfy either condition. A promising next target is an inequality for a **sum** of the local terms on the problematic column pattern, incorporating the remaining root factors. Testing further arbitrary positive root lists cannot establish the lost termwise sign.

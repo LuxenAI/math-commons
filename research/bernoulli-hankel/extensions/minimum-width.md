@@ -65,7 +65,7 @@ Thus $A_s>w_s$ at every $s\ge4$. This exhausts the cases and contradicts $Sg=0$ 
 
 For the tenth-order centered stencil the width-nine obstruction is $U_5=224803/43545600$. The [width-ten generator](check_sbp.py) supplies a rational certificate for the matching upper bound. The obstruction is independent of positive definiteness and uses the specified uniform grid and fixed interior coefficients. Allowing different nodes or changing the interior stencil changes (2).
 
-Hicken and Zingg explicitly credit Kreiss and Scherer with sufficiency at $r=2s$. The obstruction above addresses necessity within this class. Priority for that necessity statement has not been established. [Hicken–Zingg, §2](https://arxiv.org/pdf/1103.5182#page=4)
+Hicken and Zingg explicitly credit Kreiss and Scherer with sufficiency at $r=2s$. The obstruction above addresses necessity within this class. An [audit of seven sources and an extension to every odd boundary order](width-priority.md) identifies an earlier optimality statement and the specific missing lower-bound argument. Priority for the proof remains unconfirmed. [Hicken–Zingg, §2](https://arxiv.org/pdf/1103.5182#page=4)
 
 ## Verification
 
