@@ -17,14 +17,14 @@ pp. 3–4. Its formulas and proof idea are credited to that note. No author
 program or certificate is executed or imported by this replay.
 
 During the interruption of this task, PR66 supplied
-[first](https://github.com/g4nesh/math-commons/blob/2b69fe850c527a30ab8e120bbd77d360f9ac1faa/research/marcus-de-oliveira/zheng-n4-audit/docs/root_moc4_T4_uniform_20261022.md) and
-[second](https://github.com/g4nesh/math-commons/blob/2b69fe850c527a30ab8e120bbd77d360f9ac1faa/research/marcus-de-oliveira/zheng-n4-audit/docs2/root_moc4_T4_uniform_20261022.md) T4 reports.
+[first](../zheng-n4-audit/docs/root_moc4_T4_uniform_20261022.md) and
+[second](../zheng-n4-audit/docs2/root_moc4_T4_uniform_20261022.md) T4 reports.
 They independently obtain the denominator factors and the necessary `Q != 0`
 identity below, and correctly separate positivity of an arrowhead matrix from
 its unproved-in-the-note identification with an SO(4) response. These are now
 corroborated results, not outstanding gaps or discoveries of this task.
-The [SO(4) atoms](https://github.com/g4nesh/math-commons/blob/2b69fe850c527a30ab8e120bbd77d360f9ac1faa/research/marcus-de-oliveira/zheng-n4-audit/foundations/so4-atoms.md) and
-[three-plus-three-circle proof](https://github.com/g4nesh/math-commons/blob/2b69fe850c527a30ab8e120bbd77d360f9ac1faa/research/marcus-de-oliveira/zheng-n4-audit/foundations/three-plus-three-circle.md)
+The [SO(4) atoms](../zheng-n4-audit/foundations/so4-atoms.md) and
+[three-plus-three-circle proof](../zheng-n4-audit/foundations/three-plus-three-circle.md)
 provide additional dependencies. Claude's merged
 [unitary factorization](../unitary-factorization/README.md) supplies a different
 route from real orthogonal to unitary squared-minor statements. None of those
