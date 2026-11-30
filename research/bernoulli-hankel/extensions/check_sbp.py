@@ -6,7 +6,7 @@ Run with Python 3 and SymPy 1.14. Pass --coefficients to emit the dimensionless
 
 import argparse
 import json
-from math import comb, factorial
+from math import ceil, comb, factorial
 
 from sympy import Matrix, Rational, diag, eye, zeros
 
@@ -54,11 +54,13 @@ def construct():
     moment = flux + flux.T - basis.T * endpoint * basis
     gram = gram_solution(moment)
 
-    # Set each last Schur pivot to one. The signed anti-diagonal adjustments
-    # belong to the kernel of S -> S J + J.T S and preserve earlier pivots.
+    # Choose integer diagonals above each Schur threshold to keep fractions
+    # short. The alternating correction preserves both the equation and the
+    # earlier leading principal blocks.
     for j in range(s, r):
         column = gram[:j, j]
-        correction = (column.T * gram[:j, :j].inv() * column)[0] + 1 - gram[j, j]
+        threshold = (column.T * gram[:j, :j].inv() * column)[0]
+        correction = ceil(2 * threshold) + 1 - gram[j, j]
         for i in range(2 * j - r + 1, r):
             gram[i, 2 * j - i] += (-1 if (i - j) % 2 else 1) * correction
     assert gram * shift + shift.T * gram == moment
@@ -102,8 +104,11 @@ if __name__ == "__main__":
     norm, derivative = construct()
     verify(norm, derivative)
     if args.coefficients:
-        print(json.dumps({key: [[str(x) for x in row] for row in mat.tolist()]
-                          for key, mat in (("H", norm), ("D_boundary", derivative))}))
+        matrices = {"H": norm, "D_boundary": derivative}
+        print(json.dumps({
+            key: [[str(x) for x in row] for row in matrix.tolist()]
+            for key, matrix in matrices.items()
+        }))
     else:
         print("s=5: exact 10-row SBP closure, positive-definite norm, boundary order 9.")
         print("SBP identity exact; degrees 0 through 9 differentiate exactly; degree 10 fails.")
