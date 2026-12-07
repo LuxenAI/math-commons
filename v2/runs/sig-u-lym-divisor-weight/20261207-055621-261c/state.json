@@ -72,8 +72,34 @@
       "dir": "steps/02-cert-check",
       "cwd": "checkers/regular-flows",
       "startedAt": "2026-12-07T05:57:59.878Z",
+      "status": "ok",
+      "identity": "claude:manual:wf-cert-check-1",
+      "usage": null,
+      "detail": "recorded manually; usage not reported",
+      "finishedAt": "2026-12-07T06:16:26.261Z",
+      "manualAnswer": true,
+      "consumed": true
+    },
+    {
+      "n": 3,
+      "stage": "verify",
+      "role": "review",
+      "runtime": "manual",
+      "model": null,
+      "budgetTokens": 800000,
+      "packetTokensEstimate": 3123,
+      "lessons": [
+        "sig-u-rsk-involution-shapes",
+        "fc-erdos-473",
+        "fc-erdos-823",
+        "fc-erdos-540"
+      ],
+      "closedBook": false,
+      "dir": "steps/03-review",
+      "cwd": "review",
+      "startedAt": "2026-12-07T06:16:26.318Z",
       "status": "pending",
-      "identity": "manual:default:f592a292-642d-42c7-9f39-60004937bfc8",
+      "identity": "manual:default:861168dc-c440-4cf2-a944-8ebc2dedd996",
       "usage": {
         "inputTokens": null,
         "cacheWriteTokens": null,
@@ -85,8 +111,8 @@
         "turns": null,
         "source": "manual"
       },
-      "detail": "Prompt written to /home/user/math-commons/v2/runs/sig-u-lym-divisor-weight/20261207-055621-261c/steps/02-cert-check/prompt.md. Do the step, write a JSON answer matching /home/user/math-commons/v2/runs/sig-u-lym-divisor-weight/20261207-055621-261c/steps/02-cert-check/schema.json to /home/user/math-commons/v2/runs/sig-u-lym-divisor-weight/20261207-055621-261c/steps/02-cert-check/answer.json, then run `mc record`.",
-      "finishedAt": "2026-12-07T05:57:59.879Z"
+      "detail": "Prompt written to /home/user/math-commons/v2/runs/sig-u-lym-divisor-weight/20261207-055621-261c/steps/03-review/prompt.md. Do the step, write a JSON answer matching /home/user/math-commons/v2/runs/sig-u-lym-divisor-weight/20261207-055621-261c/steps/03-review/schema.json to /home/user/math-commons/v2/runs/sig-u-lym-divisor-weight/20261207-055621-261c/steps/03-review/answer.json, then run `mc record`.",
+      "finishedAt": "2026-12-07T06:16:26.325Z"
     }
   ],
   "receipts": {
@@ -122,14 +148,33 @@
       "detail": "matches the commitment",
       "at": "2026-12-07T05:57:59.862Z"
     },
-    "certificates": {}
+    "certificates": {
+      "regular-flows": {
+        "status": "lint-fail",
+        "dataSha": "sha256:8938961110c11da5c934b9076f0e0128b4bfc834d03cb6e6e6b846dd6ed1f40a",
+        "checkerSha": "sha256:9a430c4741879e7cc40de123d62f3a5090c3d8649270a4b4409288f90fab9b53",
+        "claimSha": "sha256:0cc7e32433f903d388c504c321e83d676c4582de20cdf97c98c2aabbfe253081",
+        "authorIdentity": "claude:claude-opus-5-5:a87548d3-58bc-410e-82c9-f51e7dc6a5ab",
+        "checkerIdentity": "claude:manual:wf-cert-check-1",
+        "independence": "same-runtime",
+        "lint": [
+          {
+            "rule": "float-function",
+            "line": 433,
+            "text": "d = copy.deepcopy(data); lvl(d, 10)[\"edges\"][0][2] = float(lvl(d, 10)[\"edges\"][0][2])"
+          }
+        ],
+        "result": null,
+        "checkedAt": "2026-12-07T06:16:26.277Z"
+      }
+    }
   },
   "label": null,
   "reasons": [],
   "pending": {
-    "n": 2,
-    "role": "cert-check",
-    "cwd": "checkers/regular-flows"
+    "n": 3,
+    "role": "review",
+    "cwd": "review"
   },
   "fixture": false,
   "tag": "r3-sig-lessons",
