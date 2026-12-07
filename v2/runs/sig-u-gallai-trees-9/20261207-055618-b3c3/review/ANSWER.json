@@ -1,0 +1,52 @@
+{
+  "answer": "54220780",
+  "kind": "integer",
+  "summary": "By the Borodin / Erdős–Rubin–Taylor theorem, a connected graph fails to be degree-choosable exactly when it is a Gallai tree (every block is a complete graph or an odd cycle); PROOF.md proves both directions. Counting labelled connected Gallai trees with the block-decomposition generating function R = x·exp(B′(R)), in exact rational arithmetic, gives 54,220,780 for n=9. A brute force over every graph confirms the counts for n≤8, and a search that tests degree-choosability directly confirms them for n≤5.",
+  "confidence": 0.97,
+  "claims": [
+    {
+      "id": "C1",
+      "statement": "Connected Gallai trees are not degree-choosable",
+      "status": "proved",
+      "evidence": "Induction on blocks using bad lists on new colours, PROOF.md §C1"
+    },
+    {
+      "id": "C2",
+      "statement": "Greedy lemma, plus extension from a degree-choosable connected induced subgraph to the whole graph",
+      "status": "proved",
+      "evidence": "PROOF.md §C2"
+    },
+    {
+      "id": "C3",
+      "statement": "Brooks' theorem for 2-connected d-regular graphs that are neither complete nor odd cycles",
+      "status": "proved",
+      "evidence": "Lovász's x,v,y lemma and greedy colouring, PROOF.md §C3 and (a)"
+    },
+    {
+      "id": "C4",
+      "statement": "Connected graphs that are not Gallai trees are degree-choosable",
+      "status": "proved",
+      "evidence": "Case on unequal vs equal lists in the block that is neither complete nor an odd cycle, using C2 and C3"
+    },
+    {
+      "id": "C5",
+      "statement": "Rooted labelled block-class EGF satisfies R = x exp(B'(R))",
+      "status": "cited",
+      "evidence": "Harary-Palmer, Graphical Enumeration, Ch.1; Bergeron-Labelle-Leroux, Combinatorial Species, §4.2"
+    },
+    {
+      "id": "C6",
+      "statement": "Labelled connected Gallai trees for n=1..9: 1,1,4,29,323,4807,90185,2041881,54220780",
+      "status": "computed",
+      "evidence": "scripts/egf.py (exact Fractions); scripts/brute.c gives the same counts for n<=8"
+    },
+    {
+      "id": "C7",
+      "statement": "Exhaustive search over list assignments (no use of the theorem) finds 1,1,4,29,323 non-degree-choosable connected labelled graphs for n=1..5",
+      "status": "computed",
+      "evidence": "scripts/direct.py"
+    }
+  ],
+  "author": "claude:claude-opus-5-5:1138d33e-bd3d-4a69-ae23-e259319bfc99",
+  "canonical": "54220780"
+}

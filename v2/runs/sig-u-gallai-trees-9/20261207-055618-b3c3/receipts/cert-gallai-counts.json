@@ -1,0 +1,23 @@
+{
+  "status": "pass",
+  "dataSha": "sha256:f0efa46b2ffdb5a20861f38de63b49b310e9e49147d3236896fdfabda8abb3dc",
+  "checkerSha": "sha256:8dfce4ab29a7a0bfb4532daa6a21205f79768146724d1a6283f86867d38ce066",
+  "claimSha": "sha256:90fce73cb7c144cf09bf1f8c6719765172f384716c0574b2c5c1248e921fc8a1",
+  "authorIdentity": "claude:claude-opus-5-5:1138d33e-bd3d-4a69-ae23-e259319bfc99",
+  "checkerIdentity": "claude:manual:wf-cert-check-1",
+  "independence": "same-runtime",
+  "lint": [],
+  "result": {
+    "ok": true,
+    "exitCode": 0,
+    "verdict": {
+      "ok": true,
+      "checked": "connected not-degree-choosable labelled graphs on [9] = 54220780; c_n (n<=9), b_n, r_n, EGF relation, brute force n<=7, definition-level choosability n<=4, witnesses n<=7, independent recursion, negative controls"
+    },
+    "stdoutTail": "[PASS] format: integer maps b[2..9], r[1..9], c[1..9], bruteforce[1..8], integer answer_n9\n[PASS] b_n first principles: K_n or odd Hamiltonian cycle edge sets on [n], n=2..9: [1, 1, 1, 13, 1, 361, 1, 20161]\n[PASS] brute-force Gallai count n<=7: all 2^C(n,2) labelled graphs, Tarjan blocks: [1, 1, 4, 29, 323, 4807, 90185]\n[PASS] brute-force single-block count = b_n, n<=7: single-block allowed graphs: [1, 1, 1, 13, 1, 361]\n[PASS] degree-choosability from definition n<=4: connected non-degree-choosable counts [1, 1, 4, 29]; set equals Gallai trees graph-by-graph: True\n[PASS] Gallai tree => not degree-choosable n<=7: explicit bad block-palette lists verified uncolourable: ['1/1', '1/1', '4/4', '29/29', '323/323', '4807/4807', '90185/90185']\n[PASS] independent recursion c_n n<=9: root-branch recurrence with own b_n: [1, 1, 4, 29, 323, 4807, 90185, 2041881, 54220780]\n[PASS] answer_n9 = c_9 = recursion: answer_n9=54220780, c_9=54220780, recomputed=54220780\n[PASS] r_n = n*c_n: n=1..9\n[PASS] EGF relation R = x exp(Bp(R)) mod x^10: exact Fraction series with data b_n and data r_n\n[PASS] bruteforce_c_n_le_8 = c_n: n=1..8\n[PASS] negative control: answer_n9 + 1: corrupted copy rejected\n[PASS] negative control: c_9 - 1: corrupted copy rejected\n[PASS] negative control: b_5 - 1: corrupted copy rejected\n[PASS] negative control: r_7 + 7: corrupted copy rejected\n[PASS] negative control: bruteforce[8] + 1: corrupted copy rejected\n[PASS] negative control: answer, c_9, r_9 consistently shifted: corrupted copy rejected\nVERIFIED\n{\"ok\": true, \"checked\": \"connected not-degree-choosable labelled graphs on [9] = 54220780; c_n (n<=9), b_n, r_n, EGF relation, brute force n<=7, definition-level choosability n<=4, witnesses n<=7, independent recursion, negative controls\"}\n",
+    "stderrTail": "",
+    "durationMs": 20960,
+    "timedOut": false
+  },
+  "checkedAt": "2026-12-07T06:13:33.621Z"
+}
