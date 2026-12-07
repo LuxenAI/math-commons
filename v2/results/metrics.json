@@ -2,63 +2,63 @@
   "headline": "tokens per verified result",
   "definition": "all input (uncached, cache-write, cache-read) plus output tokens reported by the runtimes, over every counted run, divided by runs labelled verified",
   "overall": {
-    "runs": 3,
-    "verified": 3,
+    "runs": 6,
+    "verified": 6,
     "refuted": 0,
     "unverified": 0,
-    "tokens": 932066,
-    "cacheReadTokens": 747624,
-    "outputTokens": 12363,
-    "costUsd": 0.2164,
-    "costReported": 1,
-    "usageMissingRuns": 2,
+    "tokens": 1310651,
+    "cacheReadTokens": 1006070,
+    "outputTokens": 41251,
+    "costUsd": 1.1458,
+    "costReported": 4,
+    "usageMissingRuns": 5,
     "byRole": {
       "audit-statement": {
         "steps": 2,
         "tokens": 225349
       },
       "attack": {
-        "steps": 6,
-        "tokens": 551980
+        "steps": 9,
+        "tokens": 930565
       },
       "review": {
         "steps": 2,
         "tokens": 154737
       }
     },
-    "tokensPerVerified": 310689,
+    "tokensPerVerified": 218442,
     "solveRate": 1,
-    "cacheReadShare": 0.8021148716936354
+    "cacheReadShare": 0.7676109048098998
   },
   "tracks": {
     "benchmark": {
-      "runs": 3,
-      "verified": 3,
+      "runs": 6,
+      "verified": 6,
       "refuted": 0,
       "unverified": 0,
-      "tokens": 932066,
-      "cacheReadTokens": 747624,
-      "outputTokens": 12363,
-      "costUsd": 0.2164,
-      "costReported": 1,
-      "usageMissingRuns": 2,
+      "tokens": 1310651,
+      "cacheReadTokens": 1006070,
+      "outputTokens": 41251,
+      "costUsd": 1.1458,
+      "costReported": 4,
+      "usageMissingRuns": 5,
       "byRole": {
         "audit-statement": {
           "steps": 2,
           "tokens": 225349
         },
         "attack": {
-          "steps": 6,
-          "tokens": 551980
+          "steps": 9,
+          "tokens": 930565
         },
         "review": {
           "steps": 2,
           "tokens": 154737
         }
       },
-      "tokensPerVerified": 310689,
+      "tokensPerVerified": 218442,
       "solveRate": 1,
-      "cacheReadShare": 0.8021148716936354
+      "cacheReadShare": 0.7676109048098998
     },
     "open": {
       "runs": 0,
@@ -77,31 +77,102 @@
       "cacheReadShare": null
     }
   },
+  "tags": {},
+  "since": null,
   "excludedFixtureRuns": 0,
   "runs": [
     {
       "problem": "abundancy-3",
       "runId": "20261130-042525-7802",
       "track": "benchmark",
+      "tag": null,
       "label": "verified",
       "tokens": 384735,
-      "reasons": []
+      "reasons": [],
+      "labelNotes": [],
+      "sameRuntimeAllowed": false,
+      "minutes": 15,
+      "lessonsInjected": 0,
+      "manualSteps": 1
+    },
+    {
+      "problem": "fc-erdos-473",
+      "runId": "20261207-050650-34eb",
+      "track": "benchmark",
+      "tag": null,
+      "label": "verified",
+      "tokens": 198255,
+      "reasons": [],
+      "labelNotes": [
+        "review came from the same runtime (allowed by policy for this label)",
+        "boolean answer: the commitment check alone has a 50% guess rate"
+      ],
+      "sameRuntimeAllowed": true,
+      "minutes": 20,
+      "lessonsInjected": 0,
+      "manualSteps": 2
+    },
+    {
+      "problem": "fc-erdos-540",
+      "runId": "20261207-050654-1e96",
+      "track": "benchmark",
+      "tag": null,
+      "label": "verified",
+      "tokens": 65337,
+      "reasons": [],
+      "labelNotes": [
+        "review came from the same runtime (allowed by policy for this label)",
+        "boolean answer: the commitment check alone has a 50% guess rate"
+      ],
+      "sameRuntimeAllowed": true,
+      "minutes": 11,
+      "lessonsInjected": 0,
+      "manualSteps": 1
+    },
+    {
+      "problem": "fc-erdos-823",
+      "runId": "20261207-050652-55ae",
+      "track": "benchmark",
+      "tag": null,
+      "label": "verified",
+      "tokens": 114993,
+      "reasons": [],
+      "labelNotes": [
+        "review came from the same runtime (allowed by policy for this label)",
+        "boolean answer: the commitment check alone has a 50% guess rate"
+      ],
+      "sameRuntimeAllowed": true,
+      "minutes": 11,
+      "lessonsInjected": 0,
+      "manualSteps": 1
     },
     {
       "problem": "frobenius-6-9-20",
       "runId": "20261130-042510-4340",
       "track": "benchmark",
+      "tag": null,
       "label": "verified",
       "tokens": 294471,
-      "reasons": []
+      "reasons": [],
+      "labelNotes": [],
+      "sameRuntimeAllowed": false,
+      "minutes": 15,
+      "lessonsInjected": 0,
+      "manualSteps": 1
     },
     {
       "problem": "frobenius-6-9-20",
       "runId": "20261130-045646-6c56",
       "track": "benchmark",
+      "tag": null,
       "label": "verified",
       "tokens": 252860,
-      "reasons": []
+      "reasons": [],
+      "labelNotes": [],
+      "sameRuntimeAllowed": false,
+      "minutes": 2,
+      "lessonsInjected": 0,
+      "manualSteps": 0
     }
   ]
 }

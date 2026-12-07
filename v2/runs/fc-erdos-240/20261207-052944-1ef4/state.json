@@ -1,0 +1,39 @@
+{
+  "problem": "fc-erdos-240",
+  "track": "benchmark",
+  "runId": "20261207-052944-1ef4",
+  "createdAt": "2026-12-07T05:29:44.328Z",
+  "stage": "attack",
+  "status": "running",
+  "routing": {
+    "author": "claude",
+    "reviewer": "manual"
+  },
+  "budget": {
+    "problem": 6000000
+  },
+  "statementSha": "c0b154affa2a72151418237c9e54abc630f8f67cbc6de601bd42d59da8031a86",
+  "steps": [],
+  "receipts": {
+    "scout": {
+      "statementSha": "c0b154affa2a72151418237c9e54abc630f8f67cbc6de601bd42d59da8031a86",
+      "source": {
+        "url": "https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/ErdosProblems/240.lean",
+        "citation": "Erdős Problem #240, erdosproblems.com/240; google-deepmind/formal-conjectures, FormalConjectures/ErdosProblems/240.lean",
+        "license": "Apache-2.0 (formal-conjectures)"
+      },
+      "pinnedAt": "2026-12-07T05:29:44.352Z",
+      "tokens": 0
+    },
+    "screen": {
+      "verdict": "benchmark",
+      "detail": "known-answer problem; answer committed as a salted hash",
+      "tokens": 0
+    }
+  },
+  "label": null,
+  "reasons": [],
+  "pending": null,
+  "fixture": false,
+  "tag": "r2-closed"
+}

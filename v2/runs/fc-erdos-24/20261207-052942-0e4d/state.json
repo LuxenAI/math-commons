@@ -1,0 +1,139 @@
+{
+  "problem": "fc-erdos-24",
+  "track": "benchmark",
+  "runId": "20261207-052942-0e4d",
+  "createdAt": "2026-12-07T05:29:42.297Z",
+  "stage": "verify",
+  "status": "running",
+  "routing": {
+    "author": "claude",
+    "reviewer": "manual"
+  },
+  "budget": {
+    "problem": 6000000
+  },
+  "statementSha": "78eeda313c0212a358222b5279559655656a501733b880e2066a893b1076081e",
+  "steps": [
+    {
+      "n": 1,
+      "stage": "attack",
+      "role": "attack",
+      "runtime": "claude",
+      "model": "claude-opus-5-5",
+      "budgetTokens": 2500000,
+      "packetTokensEstimate": 965,
+      "lessons": [
+        "fc-erdos-473",
+        "fc-erdos-473",
+        "fc-erdos-823",
+        "fc-erdos-540",
+        "fc-erdos-540"
+      ],
+      "closedBook": true,
+      "dir": "steps/01-attack",
+      "cwd": "work",
+      "startedAt": "2026-12-07T05:29:42.336Z",
+      "status": "ok",
+      "identity": "claude:claude-opus-5-5:c90ac632-3922-4034-b140-5c28829a6f85",
+      "usage": {
+        "inputTokens": 8,
+        "cacheWriteTokens": 13179,
+        "cacheReadTokens": 31921,
+        "outputTokens": 4035,
+        "totalTokens": 49143,
+        "costUsd": 0.1925482,
+        "model": "claude-opus-5-5",
+        "turns": 5,
+        "source": "result.modelUsage"
+      },
+      "detail": null,
+      "finishedAt": "2026-12-07T05:30:20.538Z"
+    },
+    {
+      "n": 2,
+      "stage": "verify",
+      "role": "cert-check",
+      "runtime": "manual",
+      "model": null,
+      "budgetTokens": 400000,
+      "packetTokensEstimate": 543,
+      "lessons": [],
+      "closedBook": false,
+      "dir": "steps/02-cert-check",
+      "cwd": "checkers/check-n1",
+      "startedAt": "2026-12-07T05:30:20.558Z",
+      "status": "pending",
+      "identity": "manual:default:95208d1c-017b-46cd-b549-a10f7d7daf97",
+      "usage": {
+        "inputTokens": null,
+        "cacheWriteTokens": null,
+        "cacheReadTokens": null,
+        "outputTokens": null,
+        "totalTokens": null,
+        "costUsd": null,
+        "model": null,
+        "turns": null,
+        "source": "manual"
+      },
+      "detail": "Prompt written to /home/user/math-commons/v2/runs/fc-erdos-24/20261207-052942-0e4d/steps/02-cert-check/prompt.md. Do the step, write a JSON answer matching /home/user/math-commons/v2/runs/fc-erdos-24/20261207-052942-0e4d/steps/02-cert-check/schema.json to /home/user/math-commons/v2/runs/fc-erdos-24/20261207-052942-0e4d/steps/02-cert-check/answer.json, then run `mc record`.",
+      "finishedAt": "2026-12-07T05:30:20.566Z"
+    }
+  ],
+  "receipts": {
+    "scout": {
+      "statementSha": "78eeda313c0212a358222b5279559655656a501733b880e2066a893b1076081e",
+      "source": {
+        "url": "https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/ErdosProblems/24.lean",
+        "citation": "Erdős Problem #24, erdosproblems.com/24; google-deepmind/formal-conjectures, FormalConjectures/ErdosProblems/24.lean",
+        "license": "Apache-2.0 (formal-conjectures)"
+      },
+      "pinnedAt": "2026-12-07T05:29:42.325Z",
+      "tokens": 0
+    },
+    "screen": {
+      "verdict": "benchmark",
+      "detail": "known-answer problem; answer committed as a salted hash",
+      "tokens": 0
+    },
+    "peek": {
+      "flagged": false,
+      "matches": []
+    },
+    "web": {
+      "closedBook": true,
+      "searches": 0,
+      "fetches": 0,
+      "shell": 0,
+      "targets": []
+    },
+    "score": {
+      "ok": true,
+      "canonical": "true",
+      "detail": "matches the commitment",
+      "at": "2026-12-07T05:30:20.550Z"
+    },
+    "certificates": {}
+  },
+  "label": null,
+  "reasons": [],
+  "pending": {
+    "n": 2,
+    "role": "cert-check",
+    "cwd": "checkers/check-n1"
+  },
+  "fixture": false,
+  "tag": "r2-closed",
+  "attack": {
+    "step": 1,
+    "identity": "claude:claude-opus-5-5:c90ac632-3922-4034-b140-5c28829a6f85",
+    "certificates": [
+      {
+        "name": "check-n1",
+        "dataFile": "cert/check_n1.txt",
+        "claim": "Over all 2^10 graphs on 5 labelled vertices, the triangle-free ones contain at most one 5-cycle (illustration only; the main result does not use it).",
+        "format": "One line of text printed by cert/check_n1.py giving the number of distinct 5-cycles in K5 (12) and the maximum C5 count over triangle-free graphs (1)."
+      }
+    ],
+    "leanProof": null
+  }
+}

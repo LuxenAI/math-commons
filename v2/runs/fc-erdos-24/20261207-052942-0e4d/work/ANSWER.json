@@ -1,0 +1,34 @@
+{
+  "answer": "true",
+  "kind": "boolean",
+  "summary": "The answer is yes, based on a cited theorem rather than a new proof. Grzesik (JCTB 2012) and, independently, Hatami, Hladký, Král', Norine and Razborov (JCTA 2013) proved with flag algebras that every triangle-free graph on N vertices has at most (N/5)^5 five-cycles; taking N=5n gives n^5. The balanced blow-up of C5 shows the bound is sharp, and a brute-force check confirms the n=1 case.",
+  "confidence": 0.97,
+  "claims": [
+    {
+      "id": "C1",
+      "statement": "Every triangle-free graph on N vertices has at most (N/5)^5 copies of C5.",
+      "status": "cited",
+      "evidence": "Grzesik, J. Combin. Theory Ser. B 102 (2012) 1061-1066, doi:10.1016/j.jctb.2012.04.001, arXiv:1102.0962; Hatami-Hladky-Kral-Norine-Razborov, J. Combin. Theory Ser. A 120 (2013) 722-732, doi:10.1016/j.jcta.2012.12.008, arXiv:1102.1634 (cited from memory; closed-book run)"
+    },
+    {
+      "id": "C2",
+      "statement": "With N=5n, the bound in C1 is n^5, so the answer is yes.",
+      "status": "proved",
+      "evidence": "substitution"
+    },
+    {
+      "id": "C3",
+      "statement": "The balanced blow-up C5[n] is triangle-free and has exactly n^5 copies of C5, so the bound is sharp.",
+      "status": "proved",
+      "evidence": "each closed 5-walk must step the class index +1 five times or -1 five times, so it visits each class once"
+    },
+    {
+      "id": "C4",
+      "statement": "For n=1, the maximum number of C5 copies over triangle-free graphs on 5 vertices is 1.",
+      "status": "computed",
+      "evidence": "cert/check_n1.py exhaustive check (illustration only), plus a hand argument via Mantel's theorem"
+    }
+  ],
+  "author": "claude:claude-opus-5-5:c90ac632-3922-4034-b140-5c28829a6f85",
+  "canonical": "true"
+}

@@ -1,0 +1,1 @@
+distinct 5-cycles in K5: 12 max C5 count over triangle-free graphs on 5 vertices: 1
