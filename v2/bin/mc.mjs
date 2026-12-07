@@ -5,7 +5,7 @@ import { listProblems, loadProblem, validateProblem } from '../lib/bank.mjs';
 import { loadConfig } from '../lib/config.mjs';
 import { leanAvailable } from '../lib/lean.mjs';
 import { computeMetrics, metricsMarkdown, writeMetrics } from '../lib/metrics.mjs';
-import { advance, context, latestRun, loadRun, newRun, recheckLean, recordManual, resumeRun, runProblem } from '../lib/pipeline.mjs';
+import { advance, context, latestRun, loadRun, newRun, pendingRuns, recheckLean, recordManual, resumeRun, runProblem } from '../lib/pipeline.mjs';
 import { claim, complete, enqueue, gitSync, listTasks, reclaimExpired, release } from '../lib/queue.mjs';
 import { doctor } from '../lib/runtimes.mjs';
 import { commitAnswer } from '../lib/score.mjs';
@@ -20,8 +20,10 @@ const HELP = `mc: math-commons-v2 harness
   mc bank commit --kind K --value V           print a salted answer commitment
   mc run ID [--author R] [--reviewer R] [--until STAGE] [--budget TOKENS] [--reaudit]
   mc resume ID [--run RUN] [--author R] [--reviewer R]   re-open a run parked by a failure
-  mc step ID [--as NAME]                      interactive: write the next packet (manual roles)
-  mc record ID ANSWER.json [--as NAME] [--session S]   ingest a manual step, then continue
+  mc step ID                                  interactive: show the pending packet, or start a manual run
+  mc record ID ANSWER.json [--run RUN] [--role R] [--as NAME] [--session S]
+                                              ingest a manual step, then continue (review,
+                                              cert-check and audit-statement need --session)
   mc status ID [--run RUN]
   mc enqueue ID...                            add problems to queue/
   mc work [--author R] [--reviewer R] [--max N] [--sync] [--worker NAME]
@@ -97,19 +99,28 @@ async function main(argv) {
   }
 
   if (cmd === 'step') {
-    let run = latestRun(ctx.root, sub);
-    if (!run || run.status === 'done') run = newRun(ctx, sub, { author: 'manual', reviewer: 'manual' });
-    if (run.pending) { printRun(run); return; }
-    run = await advance(ctx, run);
-    printRun(run);
+    // Never advance a running run that is not waiting on a manual step: another process
+    // (mc run, mc work) may be driving it. Show the waiting runs, or start a new one.
+    const waiting = pendingRuns(ctx.root, sub);
+    if (waiting.length) { waiting.forEach(printRun); return; }
+    printRun(await advance(ctx, newRun(ctx, sub, { author: 'manual', reviewer: 'manual' })));
     return;
   }
 
   if (cmd === 'record') {
-    let run = args.run ? loadRun(ctx.root, sub, args.run) : latestRun(ctx.root, sub);
-    if (!run) throw new McError('NO_RUN', `No run for ${sub}; start one with mc step ${sub}`);
-    const who = args.as || 'manual';
-    recordManual(run, resolve(rest[0]), `${who}:manual:${args.session || randomHex(4)}`);
+    let run;
+    if (args.run) run = loadRun(ctx.root, sub, args.run);
+    else {
+      const waiting = pendingRuns(ctx.root, sub);
+      if (waiting.length !== 1) throw new McError('AMBIGUOUS_RUN', `${waiting.length} runs of ${sub} wait on a manual step${waiting.length ? ` (${waiting.map(r => `${r.runId}: ${r.pending.role}`).join(', ')})` : ''}; pass --run RUN`);
+      run = waiting[0];
+    }
+    // The harness cannot see who did a check, so the session that did it must be named.
+    if (['review', 'cert-check', 'audit-statement'].includes(run.pending?.role) && typeof args.session !== 'string') {
+      throw new McError('NO_SESSION', `recording a ${run.pending.role} needs --session S, a tag for the session that did it (not the author's)`);
+    }
+    const who = typeof args.as === 'string' ? args.as : 'manual';
+    recordManual(run, resolve(rest[0]), `${who}:manual:${typeof args.session === 'string' ? args.session : randomHex(4)}`, { root: ctx.root, role: typeof args.role === 'string' ? args.role : null });
     run = await advance(ctx, run);
     printRun(run);
     return;

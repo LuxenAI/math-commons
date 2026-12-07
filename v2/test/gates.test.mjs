@@ -120,7 +120,8 @@ test('a manual review binds the files shown in its packet', async () => {
 });
 
 test('a manual review of unchanged files still verifies', async () => {
-  const { root, ctx } = makeRoot({ problems: [benchmark('fx-bind-ok')], script: { attack: attack('43') } });
+  // A manual reviewer's runtime is only declared; trust it here so the label turns on the binding alone.
+  const { root, ctx } = makeRoot({ problems: [benchmark('fx-bind-ok')], script: { attack: attack('43') }, configPatch: { verify: { trustDeclaredRuntime: true } } });
   let run = await advance(ctx, newRun(ctx, 'fx-bind-ok', { author: 'claude', reviewer: 'manual' }));
   const file = join(root, 'r.json');
   writeJson(file, { verdict: 'pass', summary: 's', checked: ['x'], defects: [] });
@@ -209,7 +210,8 @@ test('a failed statement audit is not bought again for the same fingerprint', as
 
 // ---------- eligible screens are reused (waste TW-4) ----------
 
-const eligible = { answer: { verdict: 'eligible', summary: 'open', queries: ['q1', 'q2', 'q3'], sources: ['s1', 's2', 's3'], priorArt: [], significance: 'x', fullOrPartial: 'full', attacks: [] }, usage: usage(100, 10), messages: 1 };
+// Shaped to schemas/screen.json: model answers are validated against it.
+const eligible = { answer: { verdict: 'eligible', summary: 'open', queries: [1, 2, 3].map(i => ({ query: `q${i}`, where: 'w', finding: 'f' })), sources: [1, 2, 3].map(i => ({ url: `https://example.org/s${i}`, title: `s${i}`, relevance: 'r' })), priorArt: [], significance: 'x', fullOrPartial: 'full', attacks: [] }, usage: usage(100, 10), messages: 1 };
 const authError = { error: 'Failed to authenticate', usage: usage(10, 1) };
 
 test('a later run of an open problem reuses an eligible screen for the same statement', async () => {

@@ -140,6 +140,12 @@ Each step records an identity `runtime:model:session`. Review, statement audit a
 and from a different runtime when two are configured (`routing` in `config.json`).
 If only one runtime is available, the receipt says `independence: same-runtime`, and
 `config.verify.requireDifferentRuntime` decides whether that still counts.
+A manual identity `<declared>:manual:<session>` names a runtime the harness cannot
+observe, so a review or certificate with a manual author or checker counts as
+`same-runtime` (receipt field `declared`) unless `config.verify.trustDeclaredRuntime` is
+true (default false), and `computeLabel` rechecks every review and certificate receipt
+by this rule. `mc record` of a review, cert-check or statement audit needs `--session`,
+and refuses the session of the author it checks (for an attack, of the auditor).
 
 The reviewer sees the statement, PROOF.md, ANSWER.json and the receipts, never the
 attack transcript. The harness hashes the files itself at review start (for a manual
@@ -216,7 +222,9 @@ a receipt bound to the data hash, checker hash and checker identity.
   metrics.
 - Inside a Claude Code or Codex cloud session, `mc step <problem>` writes the next
   role's packet; the session does the step and `mc record` ingests the JSON. See
-  [cloud.md](cloud.md).
+  [cloud.md](cloud.md). `mc step` never advances a run that is not waiting on it, and
+  `mc record` without `--run` takes the single waiting run (else `AMBIGUOUS_RUN`); a
+  manual or text-parsed model answer that breaks `schemas/<role>.json` is refused.
 
 ## CLI
 
@@ -225,7 +233,7 @@ mc doctor                         runtimes, lake, config, bank
 mc bank list|show|check|commit    inspect problems; compute an answer commitment
 mc run <problem> [--author R] [--reviewer R] [--until STAGE] [--budget N]
 mc resume <problem> [--run RUN]   re-open a run parked by a transient failure
-mc step <problem> [--as NAME]     interactive: write the next packet; mc record <problem> <file>
+mc step <problem>                 interactive: write the next packet; mc record <problem> <file> [--run RUN] [--role R] --as NAME --session S
 mc status <problem> [--run RUN]
 mc enqueue <problem...>; mc work [--max N] [--sync]; mc queue list|reclaim
 mc metrics [--json]               headline metric and breakdown

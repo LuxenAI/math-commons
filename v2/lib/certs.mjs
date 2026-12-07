@@ -19,12 +19,31 @@ function parseIdentity(identity) {
 }
 
 // Identities are runtime:model:session (the model may itself contain colons).
-// A missing or malformed identity counts as the same session: fail closed.
+// A missing or malformed identity counts as the same session: fail closed. One
+// session tag is one session, whatever runtime names the two identities carry.
 export function independence(identityA, identityB) {
   const a = parseIdentity(identityA), b = parseIdentity(identityB);
-  if (!a || !b) return 'same-session';
-  if (a.runtime !== b.runtime) return 'different-runtime';
-  return a.session === b.session ? 'same-session' : 'same-runtime';
+  if (!a || !b || a.session === b.session) return 'same-session';
+  return a.runtime !== b.runtime ? 'different-runtime' : 'same-runtime';
+}
+
+// A manual step's identity is <declared>:manual:<session>: its runtime is whatever the
+// operator declared (mc record --as), which the harness cannot observe.
+export function declaredRuntime(identity) {
+  const parts = typeof identity === 'string' ? identity.trim().toLowerCase().split(':') : [];
+  return parts.length >= 3 && (parts[1] === 'manual' || parts[0] === 'manual') ? parts[0] : null;
+}
+
+// Independence of a checking step (review, cert-check) from the author. A runtime that
+// was only declared never earns 'different-runtime' unless trustDeclared is set.
+export function checkedIndependence(authorIdentity, checkerIdentity, { trustDeclared = false } = {}) {
+  const ind = independence(authorIdentity, checkerIdentity);
+  const declared = declaredRuntime(checkerIdentity), authorDeclared = declaredRuntime(authorIdentity);
+  const out = { independence: ind };
+  if (declared) out.declared = declared;
+  if (authorDeclared) out.authorDeclared = authorDeclared;
+  if (ind === 'different-runtime' && (declared || authorDeclared) && !trustDeclared) out.independence = 'same-runtime';
+  return out;
 }
 
 // ---------- exactness lint
@@ -325,14 +344,14 @@ function statusOf(result) {
 
 // Order: independence, then lint, then run. The receipt binds the bytes hashed before the run;
 // a checker that edits either file during the run gets status "error".
-export async function certify({ dataFile, checkerFile, language, claimText, authorIdentity, checkerIdentity, allowSameRuntime = false, timeoutMs, cwd } = {}) {
+export async function certify({ dataFile, checkerFile, language, claimText, authorIdentity, checkerIdentity, allowSameRuntime = false, trustDeclaredRuntime = false, timeoutMs, cwd } = {}) {
   if (!LANGUAGES.includes(language)) throw new McError('BAD_LANGUAGE', `Checker language must be ${LANGUAGES.join(' or ')}, got ${language}`);
   if (typeof claimText !== 'string' || !claimText.trim()) throw new McError('NO_CLAIM', 'certify needs the claim text the certificate supports');
   const data = readBytes('data', dataFile), checker = readBytes('checker', checkerFile);
   const receipt = {
     status: 'error', dataSha: tag(data), checkerSha: tag(checker), claimSha: tag(claimText),
     authorIdentity: authorIdentity ?? null, checkerIdentity: checkerIdentity ?? null,
-    independence: independence(authorIdentity, checkerIdentity), lint: null, result: null, checkedAt: null,
+    ...checkedIndependence(authorIdentity, checkerIdentity, { trustDeclared: trustDeclaredRuntime }), lint: null, result: null, checkedAt: null,
   };
   const finish = status => Object.assign(receipt, { status, checkedAt: now() });
   if (receipt.independence === 'same-session' || (receipt.independence === 'same-runtime' && !allowSameRuntime)) return finish('not-independent');
