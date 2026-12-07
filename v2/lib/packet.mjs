@@ -28,7 +28,7 @@ const fence = text => {
   return `${ticks}\n${text.replace(/\s+$/, '')}\n${ticks}`;
 };
 
-export function buildPacket({ role, problem, statementSha, files = [], notes = [], budgetTokens, cwd, config, root = REPO_ROOT }) {
+export function buildPacket({ role, problem, statementSha, files = [], notes = [], lessons = [], budgetTokens, cwd, config, root = REPO_ROOT }) {
   const cap = config?.packet?.fileTokens ?? 3000;
   const sections = [
     `<!-- mc-role: ${role} -->`,
@@ -38,6 +38,8 @@ export function buildPacket({ role, problem, statementSha, files = [], notes = [
     fence(problem.statement.trim()),
   ];
   if (notes.length) sections.push('## Notes from the harness', notes.map(n => `- ${n}`).join('\n'));
+  // Post-mortems of earlier runs on other problems (lessons/LESSONS.md): advice, not facts about this problem.
+  if (lessons.length) sections.push('## Lessons from earlier runs', 'Generic advice distilled from post-mortems of other problems. Use what applies; none of it is evidence about this problem.', lessons.map(l => `- ${l.text}`).join('\n'));
   if (files.length) sections.push('## Inputs', ...files.map(f => fileBlock({ maxTokens: cap, ...f })));
   sections.push('## Run limits', `- Working directory: \`${rel(root, cwd)}\` (your current directory). Write only inside it.\n- Token budget for this step: ${Number.isFinite(budgetTokens) ? budgetTokens.toLocaleString('en-US') : 'unlimited'} (the harness stops the step when it is spent).\n- Return only the JSON object the schema asks for.`);
   let prompt = sections.join('\n\n') + '\n';

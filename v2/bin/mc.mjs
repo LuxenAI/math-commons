@@ -9,6 +9,8 @@ import { advance, context, latestRun, loadRun, newRun, recheckLean, recordManual
 import { claim, complete, enqueue, gitSync, listTasks, reclaimExpired, release } from '../lib/queue.mjs';
 import { doctor } from '../lib/runtimes.mjs';
 import { commitAnswer } from '../lib/score.mjs';
+import { appendLesson, lessonsFor, postmortem } from '../lib/lessons.mjs';
+import { saveRun } from '../lib/pipeline.mjs';
 import { McError, REPO_ROOT, parseArgs, randomHex, readJson, short } from '../lib/util.mjs';
 
 const HELP = `mc: math-commons-v2 harness
@@ -24,7 +26,11 @@ const HELP = `mc: math-commons-v2 harness
   mc enqueue ID...                            add problems to queue/
   mc work [--author R] [--reviewer R] [--max N] [--sync] [--worker NAME]
   mc queue list | reclaim
-  mc metrics [--json]                         headline: tokens per verified result
+  mc metrics [--json] [--since ISO]           headline: tokens per verified result (per tag too)
+  mc tag ID RUN TAG                           label a run for per-round metrics (also: mc run --tag)
+  mc lessons show ID [--role R]               the lessons a role would see for a problem
+  mc lessons add ID [--run RUN] [--worked T] [--failed T] [--lesson "role[,role]: text"]...
+                                              append a post-mortem to lessons/LESSONS.md
   mc lean recheck                             re-run the Lean gate for every passing receipt
 
 Runtimes: claude, codex, manual. Config: config.json, config.local.json, MC_CONFIG.`;
@@ -78,7 +84,7 @@ async function main(argv) {
   }
 
   if (cmd === 'run') {
-    const run = await runProblem(ctx, sub, { author: args.author, reviewer: args.reviewer, until: args.until || 'done', budget: args.budget ? Number(args.budget) : null });
+    const run = await runProblem(ctx, sub, { author: args.author, reviewer: args.reviewer, until: args.until || 'done', budget: args.budget ? Number(args.budget) : null, tag: typeof args.tag === 'string' ? args.tag : null });
     printRun(run);
     return;
   }
@@ -166,8 +172,40 @@ async function main(argv) {
     return;
   }
 
+  if (cmd === 'tag') {
+    const run = loadRun(ctx.root, sub, rest[0]);
+    if (!rest[1]) throw new McError('BAD_ARGS', 'mc tag ID RUN TAG');
+    run.tag = rest[1]; run.taggedAt = new Date().toISOString();
+    saveRun(run);
+    console.log(`${sub}/${rest[0]}: tag ${rest[1]}`);
+    return;
+  }
+
+  if (cmd === 'lessons') {
+    const id = rest[0];
+    const problem = loadProblem(ctx.root, id);
+    if (sub === 'show') {
+      for (const l of lessonsFor(ctx.root, { role: args.role || 'attack', problem, config: ctx.config })) console.log(`- [${l.from}] ${l.text}`);
+      return;
+    }
+    if (sub === 'add') {
+      const run = args.run ? loadRun(ctx.root, id, args.run) : latestRun(ctx.root, id);
+      if (!run) throw new McError('NO_RUN', `No run for ${id}`);
+      const lessonArgs = [];
+      for (let i = 0; i < argv.length; i++) if (argv[i] === '--lesson' && argv[i + 1]) lessonArgs.push(argv[i + 1]);
+      const lessons = lessonArgs.map(text => {
+        const m = /^([a-z-]+(?:\s*,\s*[a-z-]+)*):\s*(.+)$/s.exec(text);
+        if (!m) throw new McError('BAD_ARGS', `--lesson "${text}": write "role[,role]: text"`);
+        return { roles: m[1].split(',').map(r => r.trim()), text: m[2].replace(/\s+/g, ' ').trim() };
+      });
+      const entry = postmortem(run, problem, { worked: args.worked || '', failed: args.failed || '', lessons });
+      console.log(`appended to ${appendLesson(ctx.root, entry)}`);
+      return;
+    }
+  }
+
   if (cmd === 'metrics') {
-    const m = args.json ? computeMetrics(ctx.root) : writeMetrics(ctx.root);
+    const m = args.json ? computeMetrics(ctx.root, { since: args.since || null }) : writeMetrics(ctx.root);
     if (args.json) console.log(JSON.stringify(m, null, 2));
     else process.stdout.write(metricsMarkdown(m));
     return;

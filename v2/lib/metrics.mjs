@@ -44,9 +44,11 @@ function summarize(runs) {
   return s;
 }
 
-export function computeMetrics(root, { includeFixtures = false } = {}) {
-  const all = collectRuns(root);
+export function computeMetrics(root, { includeFixtures = false, since = null } = {}) {
+  const all = collectRuns(root).filter(r => !since || String(r.createdAt || '') >= since);
   const runs = all.filter(r => includeFixtures || !r.fixture);
+  const tags = {};
+  for (const tag of [...new Set(runs.map(r => r.tag).filter(Boolean))].sort()) tags[tag] = summarize(runs.filter(r => r.tag === tag));
   const tracks = {};
   for (const track of ['benchmark', 'open']) tracks[track] = summarize(runs.filter(r => r.track === track));
   return {
@@ -54,8 +56,10 @@ export function computeMetrics(root, { includeFixtures = false } = {}) {
     definition: 'all input (uncached, cache-write, cache-read) plus output tokens reported by the runtimes, over every counted run, divided by runs labelled verified',
     overall: summarize(runs),
     tracks,
+    tags,
+    since,
     excludedFixtureRuns: all.length - runs.length,
-    runs: runs.map(r => ({ problem: r.problem, runId: r.runId, track: r.track, label: r.label, tokens: r.tokens ?? null, reasons: r.reasons || [] })),
+    runs: runs.map(r => ({ problem: r.problem, runId: r.runId, track: r.track, tag: r.tag || null, label: r.label, tokens: r.tokens ?? null, reasons: r.reasons || [], labelNotes: r.labelNotes || [], sameRuntimeAllowed: r.policy ? !r.policy.requireDifferentRuntime : false })),
   };
 }
 
@@ -68,6 +72,12 @@ export function metricsMarkdown(m) {
   for (const [name, s] of [['benchmark', m.tracks.benchmark], ['open', m.tracks.open], ['all', m.overall]]) {
     lines.push(`| ${name} | ${s.runs} | ${s.verified} | ${s.refuted} | ${s.unverified} | ${fmt(s.tokens)} | **${fmt(s.tokensPerVerified)}** | ${pct(s.solveRate)} | ${pct(s.cacheReadShare)} | ${s.costReported ? `$${s.costUsd.toFixed(2)} (${s.costReported} step${s.costReported === 1 ? '' : 's'})` : 'n/a'} |`);
   }
+  if (Object.keys(m.tags || {}).length) {
+    lines.push('', '## By tag', '', '| Tag | Runs | Verified | Refuted | Unverified | Tokens | Tokens per verified result | Solve rate |', '|---|---|---|---|---|---|---|---|');
+    for (const [tag, s] of Object.entries(m.tags)) lines.push(`| ${tag} | ${s.runs} | ${s.verified} | ${s.refuted} | ${s.unverified} | ${fmt(s.tokens)} | **${fmt(s.tokensPerVerified)}** | ${pct(s.solveRate)} |`);
+  }
+  const relaxed = (m.runs || []).filter(r => r.sameRuntimeAllowed && r.label === 'verified').length;
+  if (relaxed) lines.push('', `${relaxed} verified run(s) were labelled with a same-runtime review allowed (\`--allow-same-runtime\`).`);
   if (m.overall.usageMissingRuns) lines.push('', `${m.overall.usageMissingRuns} run(s) include a step with no reported usage (manual steps); their tokens are undercounted.`);
   if (m.excludedFixtureRuns) lines.push('', `${m.excludedFixtureRuns} fixture run(s) excluded.`);
   lines.push('', '## Runs', '', '| Problem | Run | Track | Label | Tokens | Why not verified |', '|---|---|---|---|---|---|');

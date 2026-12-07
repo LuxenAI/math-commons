@@ -3,6 +3,7 @@ import { isAbsolute, join, normalize, resolve } from 'node:path';
 import { leanInfo, loadProblem, statementSha } from './bank.mjs';
 import { certify, independence } from './certs.mjs';
 import { leanGate, scanStatement, statementFingerprint } from './lean.mjs';
+import { lessonsFor } from './lessons.mjs';
 import { buildPacket } from './packet.mjs';
 import { runRole } from './runtimes.mjs';
 import { answerToLean, canonicalAnswer, scoreAnswer } from './score.mjs';
@@ -26,6 +27,7 @@ export function newRun(ctx, problemId, opts = {}) {
     budget: { problem: opts.budget || problem.budget?.tokens || ctx.config.budgets.problem },
     statementSha: null, steps: [], receipts: {}, label: null, reasons: [], pending: null,
     fixture: (problem.tags || []).includes('fixture'),
+    tag: opts.tag || null,
   };
   run.dir = runDir(ctx.root, problem.id, runId);
   saveRun(run);
@@ -78,9 +80,10 @@ async function modelStep(ctx, run, role, { files = [], notes = [], cwd, prepare 
   const remaining = run.budget.problem - spentTokens(run);
   const budgetTokens = Math.max(0, Math.min(ctx.config.budgets.roles[role] ?? Infinity, remaining));
   const problem = loadProblem(ctx.root, run.problem);
-  const packet = buildPacket({ role, problem, statementSha: run.statementSha, files, notes, budgetTokens, cwd, config: ctx.config, root: ctx.root });
+  const lessons = lessonsFor(ctx.root, { role, problem, config: ctx.config });
+  const packet = buildPacket({ role, problem, statementSha: run.statementSha, files, notes, lessons, budgetTokens, cwd, config: ctx.config, root: ctx.root });
   const schema = readJson(join(ctx.root, 'schemas', `${role}.json`));
-  const step = { n, stage: run.stage, role, runtime, model: settings.model, budgetTokens, packetTokensEstimate: packet.tokens, dir: rel(run.dir, dir), cwd: rel(run.dir, cwd), startedAt: now() };
+  const step = { n, stage: run.stage, role, runtime, model: settings.model, budgetTokens, packetTokensEstimate: packet.tokens, lessons: lessons.map(l => l.from), dir: rel(run.dir, dir), cwd: rel(run.dir, cwd), startedAt: now() };
   ctx.log?.(`step ${n}: ${role} on ${runtime}${settings.model ? ` (${settings.model})` : ''}, budget ${budgetTokens.toLocaleString('en-US')} tokens`);
   if (budgetTokens <= 0) {
     Object.assign(step, { status: 'over-budget', usage: null, identity: null, detail: 'problem budget already spent', finishedAt: now() });
@@ -367,7 +370,16 @@ export function computeLabel(ctx, run, problem) {
     }
   }
   if (run.steps.some(s => s.status === 'over-budget')) reasons.push('a step ran over budget');
-  return { label: reasons.length ? 'unverified' : 'verified', reasons };
+  // The policy the label was computed under travels with it, so a label earned
+  // with a relaxed policy (e.g. --allow-same-runtime) is visible in the record.
+  const policy = { requireReview: !!ctx.config.verify.requireReview, requireDifferentRuntime: !!ctx.config.verify.requireDifferentRuntime, requireLeanWhenStated: !!ctx.config.verify.requireLeanWhenStated };
+  const notes = [];
+  if (r.review?.independence === 'same-runtime' && !policy.requireDifferentRuntime) notes.push('review came from the same runtime (allowed by policy for this label)');
+  const claims = readJson(join(work, 'ANSWER.json'), {})?.claims || [];
+  const statuses = claims.map(c => String(c?.status || '').toLowerCase());
+  if (statuses.length && statuses.every(s => s === 'cited')) notes.push('every claim is cited: the result is a literature lookup, not a new proof');
+  if (problem.answer?.kind === 'boolean') notes.push('boolean answer: the commitment check alone has a 50% guess rate');
+  return { label: reasons.length ? 'unverified' : 'verified', reasons, policy, labelNotes: notes };
 }
 
 // ---------- driver ----------

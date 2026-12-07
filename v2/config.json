@@ -70,5 +70,14 @@
   "packet": {
     "maxTokens": 9000,
     "fileTokens": 3000
+  },
+  "lessons": {
+    "enabled": true,
+    "roles": [
+      "attack",
+      "review",
+      "screen"
+    ],
+    "maxTokens": 600
   }
 }
