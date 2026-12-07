@@ -2,24 +2,24 @@
   "headline": "tokens per verified result",
   "definition": "all input (uncached, cache-write, cache-read) plus output tokens reported by the runtimes, over every counted run, divided by runs labelled verified",
   "overall": {
-    "runs": 9,
-    "verified": 7,
+    "runs": 10,
+    "verified": 8,
     "refuted": 0,
     "unverified": 2,
-    "tokens": 2471611,
-    "cacheReadTokens": 1923935,
-    "outputTokens": 86741,
-    "costUsd": 2.3821,
-    "costReported": 7,
-    "usageMissingRuns": 7,
+    "tokens": 2623639,
+    "cacheReadTokens": 2009035,
+    "outputTokens": 118867,
+    "costUsd": 3.32,
+    "costReported": 8,
+    "usageMissingRuns": 8,
     "byRole": {
       "audit-statement": {
         "steps": 2,
         "tokens": 225349
       },
       "attack": {
-        "steps": 12,
-        "tokens": 1807144
+        "steps": 13,
+        "tokens": 1959172
       },
       "review": {
         "steps": 2,
@@ -30,39 +30,39 @@
         "tokens": 284381
       }
     },
-    "tokensPerVerified": 353087,
-    "solveRate": 0.7777777777777778,
-    "cacheReadShare": 0.7784133506445796
+    "tokensPerVerified": 327955,
+    "solveRate": 0.8,
+    "cacheReadShare": 0.7657436865361431
   },
   "tracks": {
     "benchmark": {
-      "runs": 8,
-      "verified": 7,
+      "runs": 9,
+      "verified": 8,
       "refuted": 0,
       "unverified": 1,
-      "tokens": 1457106,
-      "cacheReadTokens": 1083105,
-      "outputTokens": 70117,
-      "costUsd": 2.0629,
-      "costReported": 6,
-      "usageMissingRuns": 7,
+      "tokens": 1609134,
+      "cacheReadTokens": 1168205,
+      "outputTokens": 102243,
+      "costUsd": 3.0008,
+      "costReported": 7,
+      "usageMissingRuns": 8,
       "byRole": {
         "audit-statement": {
           "steps": 2,
           "tokens": 225349
         },
         "attack": {
-          "steps": 11,
-          "tokens": 1077020
+          "steps": 12,
+          "tokens": 1229048
         },
         "review": {
           "steps": 2,
           "tokens": 154737
         }
       },
-      "tokensPerVerified": 208158,
-      "solveRate": 0.875,
-      "cacheReadShare": 0.7433261547203841
+      "tokensPerVerified": 201142,
+      "solveRate": 0.8888888888888888,
+      "cacheReadShare": 0.7259836657481602
     },
     "open": {
       "runs": 1,
@@ -92,46 +92,50 @@
   },
   "tags": {
     "r1-baseline": {
-      "runs": 3,
+      "runs": 4,
       "verified": 3,
       "refuted": 0,
-      "unverified": 0,
-      "tokens": 378585,
-      "cacheReadTokens": 258446,
-      "outputTokens": 28888,
-      "costUsd": 0.9294,
+      "unverified": 1,
+      "tokens": 1393090,
+      "cacheReadTokens": 1099276,
+      "outputTokens": 45512,
+      "costUsd": 1.2486,
+      "costReported": 4,
+      "usageMissingRuns": 3,
+      "byRole": {
+        "screen": {
+          "steps": 1,
+          "tokens": 284381
+        },
+        "attack": {
+          "steps": 4,
+          "tokens": 1108709
+        }
+      },
+      "tokensPerVerified": 464363,
+      "solveRate": 0.75,
+      "cacheReadShare": 0.7890918748968121
+    },
+    "r2-closed": {
+      "runs": 3,
+      "verified": 2,
+      "refuted": 0,
+      "unverified": 1,
+      "tokens": 298483,
+      "cacheReadTokens": 162135,
+      "outputTokens": 60992,
+      "costUsd": 1.855,
       "costReported": 3,
       "usageMissingRuns": 3,
       "byRole": {
         "attack": {
           "steps": 3,
-          "tokens": 378585
+          "tokens": 298483
         }
       },
-      "tokensPerVerified": 126195,
-      "solveRate": 1,
-      "cacheReadShare": 0.6826630743426179
-    },
-    "r2-closed": {
-      "runs": 2,
-      "verified": 1,
-      "refuted": 0,
-      "unverified": 1,
-      "tokens": 146455,
-      "cacheReadTokens": 77035,
-      "outputTokens": 28866,
-      "costUsd": 0.9171,
-      "costReported": 2,
-      "usageMissingRuns": 2,
-      "byRole": {
-        "attack": {
-          "steps": 2,
-          "tokens": 146455
-        }
-      },
-      "tokensPerVerified": 146455,
-      "solveRate": 0.5,
-      "cacheReadShare": 0.5259977467481479
+      "tokensPerVerified": 149242,
+      "solveRate": 0.6666666666666666,
+      "cacheReadShare": 0.5431967649748897
     }
   },
   "since": null,
@@ -149,6 +153,23 @@
       "sameRuntimeAllowed": false,
       "minutes": 15,
       "lessonsInjected": 0,
+      "manualSteps": 1
+    },
+    {
+      "problem": "fc-erdos-1080",
+      "runId": "20261207-052943-ef3e",
+      "track": "benchmark",
+      "tag": "r2-closed",
+      "label": "verified",
+      "tokens": 152028,
+      "reasons": [],
+      "labelNotes": [
+        "review came from the same runtime (allowed by policy for this label)",
+        "boolean answer: the commitment check alone has a 50% guess rate"
+      ],
+      "sameRuntimeAllowed": true,
+      "minutes": 23,
+      "lessonsInjected": 8,
       "manualSteps": 1
     },
     {
@@ -193,7 +214,7 @@
       "problem": "fc-erdos-307",
       "runId": "20261207-050656-4b5e",
       "track": "open",
-      "tag": null,
+      "tag": "r1-baseline",
       "label": "unverified",
       "tokens": 1014505,
       "reasons": [

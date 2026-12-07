@@ -60,3 +60,12 @@ prints what a role would see.
 - Failed: The open-track attack ran into the 28-minute step timeout after 730k tokens without a stop condition or a partial-result write-up, so the run ended with nothing reviewable.
 - Lesson (attack): On an open problem, write PROOF.md with partial results and the exact search bounds reached early and update it as you go, so a timeout still leaves a checkable partial result.
 - Lesson (attack): Set yourself a stop condition (a search bound or a time) at the start of an open-problem attack and report the bound reached.
+
+## 2026-12-07 fc-erdos-1080/20261207-052943-ef3e: verified
+<!-- lesson {"problem":"fc-erdos-1080","run":"20261207-052943-ef3e","track":"benchmark","tags":["erdos-problems","formal-conjectures"],"label":"verified","tokens":152028,"minutes":23,"manualSteps":1} -->
+- Numbers: 152,028 runtime-reported tokens (1 manual step(s) not counted), 23 min wall clock; attack ok, review ok.
+- Worked: Closed book, no network calls, lessons in the packet: a first-principles construction (incidence graph of an elliptic quadric, i.e. a generalized quadrangle) with every load-bearing claim proved, no citations; referee and refuters passed with minor defects.
+- Failed: One closed-form constant was misstated, one monotonicity claim was asserted without the one-line argument, the sanity-check script was not in the review packet, and the write-up did not say the answer was already known.
+- Lesson (attack): Recompute every displayed closed-form constant (exponents and powers of 2) by substitution before writing it; reviewers check them.
+- Lesson (attack): When an inequality must hold for all large parameters, give the one-line reason it is monotone (divide through and show each term decreases), not 'the gap grows'.
+- Lesson (attack): On a benchmark problem with a known answer, say in one sentence that the answer is known and by whom if you know it, and keep your own proof first-principles.
