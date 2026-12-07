@@ -1,0 +1,23 @@
+{
+  "status": "pass",
+  "dataSha": "sha256:83adc6c9467676eda46c4fab158e3f99c2cdc63bd02fc19226ce795ad572c374",
+  "checkerSha": "sha256:c0f48c9ecc5f99581cd851757d77405b6a21a8278e6d78c28a0f3c4284557782",
+  "claimSha": "sha256:5c62e091b8c0565f1bafad0dad5934276143ae2ccef7a5381e8ada5b1a8d26d2",
+  "authorIdentity": "claude:claude-opus-5-5:e1df3804-eb10-42b7-bde4-3ca1f491b6a1",
+  "checkerIdentity": "claude:manual:wf-cert-check-1",
+  "independence": "same-runtime",
+  "lint": [],
+  "result": {
+    "ok": true,
+    "exitCode": 0,
+    "verdict": {
+      "ok": true,
+      "checked": "finite sequence of 4586 pairwise distinct positive ints (max 75699) with all 4585 adjacent sums prime (sieve + trial division) and containing every integer 1..2000; parity alternates; 5 corrupted copies rejected. A finite prefix only: evidence for, not proof of, the infinite permutation."
+    },
+    "stdoutTail": "PASS strict-parse: object {'sequence': list of 4586 ints}, no floats/NaN/dup keys\nPASS declared-shape: n=4586 (declared 4586), max=75699 (declared 75699)\nPASS positivity: all 4586 entries >= 1\nPASS distinctness: all 4586 entries pairwise distinct\nPASS adjacent-sums-prime/sieve: 4585 sums prime by sieve to 151243\nPASS adjacent-sums-prime/trial-division: 4585 sums prime by trial division; agrees with sieve\nPASS coverage-1..2000: every integer 1..2000 occurs\nPASS parity-alternates: consecutive entries have opposite parity\nPASS info: a_1=1, largest M with {1..M} contained = 2000\nPASS negative-control/duplicate-entry: rejected by distinctness,adjacent-sums-prime/sieve,adjacent-sums-prime/trial-division,parity-alternates\nPASS negative-control/composite-adjacent-sum: rejected by adjacent-sums-prime/sieve,adjacent-sums-prime/trial-division,parity-alternates\nPASS negative-control/missing-2000: rejected by coverage-1..2000\nPASS negative-control/zero-entry: rejected by positivity,adjacent-sums-prime/sieve,adjacent-sums-prime/trial-division,coverage-1..2000\nPASS negative-control/float-entry: rejected by strict-parse\nVERIFIED\n{\"ok\": true, \"checked\": \"finite sequence of 4586 pairwise distinct positive ints (max 75699) with all 4585 adjacent sums prime (sieve + trial division) and containing every integer 1..2000; parity alternates; 5 corrupted copies rejected. A finite prefix only: evidence for, not proof of, the infinite permutation.\"}\n",
+    "stderrTail": "",
+    "durationMs": 219,
+    "timedOut": false
+  },
+  "checkedAt": "2026-12-07T05:18:46.296Z"
+}

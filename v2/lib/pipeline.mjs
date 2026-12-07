@@ -65,6 +65,8 @@ export function routeRole(ctx, run, role) {
 }
 
 const WEB_TOOLS = ['WebSearch', 'WebFetch'];
+// Shell commands that reach the network: closed book bars them too, so the receipt counts them.
+const NETWORK_COMMAND = /\b(curl|wget|aria2c|lynx|w3m|nc|ssh|scp|rsync)\b|\bgit\s+(clone|fetch|pull|ls-remote)\b|\bgh\s+(api|repo|release)\b|\bpip\d?\s+(install|download)\b|\bnpm\s+(install|view|i)\b|https?:\/\/|urllib|requests\.(get|post)|\bfetch\(/;
 
 export function runtimeSettings(ctx, runtime, role, problem = null) {
   const base = ctx.config.runtimes?.[runtime] || {};
@@ -82,15 +84,23 @@ export function runtimeSettings(ctx, runtime, role, problem = null) {
 
 // Web use read from the worker's own transcript (Claude stream-json tool_use blocks).
 export function webUse(streamText) {
-  const out = { searches: 0, fetches: 0, targets: [] };
+  const out = { searches: 0, fetches: 0, shell: 0, targets: [] };
   for (const line of String(streamText || '').split('\n')) {
     if (!line.includes('"tool_use"')) continue;
     let event;
     try { event = JSON.parse(line); } catch { continue; }
     for (const block of event?.message?.content || []) {
-      if (block?.type !== 'tool_use' || !WEB_TOOLS.includes(block.name)) continue;
-      if (block.name === 'WebSearch') out.searches++; else out.fetches++;
-      const target = String(block.input?.query ?? block.input?.url ?? '').slice(0, 160);
+      if (block?.type !== 'tool_use') continue;
+      let target;
+      if (block.name === 'Bash') {
+        const command = String(block.input?.command || '');
+        if (!NETWORK_COMMAND.test(command)) continue;
+        out.shell++; target = command;
+      } else if (WEB_TOOLS.includes(block.name)) {
+        if (block.name === 'WebSearch') out.searches++; else out.fetches++;
+        target = String(block.input?.query ?? block.input?.url ?? '');
+      } else continue;
+      target = target.slice(0, 160);
       if (target && out.targets.length < 20 && !out.targets.includes(target)) out.targets.push(target);
     }
   }
@@ -229,8 +239,9 @@ function insideWork(work, path) {
 function prepareWork(ctx, run, problem) {
   return dir => {
     const lean = leanInfo(ctx.root, problem);
-    const lines = [`# ${problem.title}`, '', problem.statement.trim(), '', `Source: ${problem.source?.url || problem.source?.citation}`];
+    const lines = [`# ${problem.title}`, '', problem.statement.trim()];
     if (problem.track === 'benchmark') lines.push('', `Answer kind: ${problem.answer.kind}.`);
+    else lines.push('', `Source: ${problem.source?.url || problem.source?.citation}`);
     writeText(join(dir, 'PROBLEM.md'), lines.join('\n') + '\n');
     if (lean) {
       const leanDir = join(dir, 'lean');
@@ -246,6 +257,7 @@ async function stageAttack(ctx, run, problem) {
   const lean = leanInfo(ctx.root, problem);
   const notes = [];
   if (problem.track === 'benchmark') notes.push(`Benchmark problem: give the answer as the ${problem.answer.kind} kind. The harness scores it against a sealed commitment.`);
+  if (problem.track === 'benchmark' && ctx.config.attack?.closedBookBenchmark) notes.push('Closed book: solve from your own knowledge and computation. Do not use the network in any form (no web tools, curl, wget, git clone, pip or package downloads, HTTP from scripts). The transcript is scanned for network use.');
   if (lean) notes.push(`A pinned Lean statement is in lean/Statement.lean (namespace MC). Prove it in lean/Proof.lean as \`theorem MCProof.main : MC.Claim${lean.answerType ? ` (<your answer> : ${lean.answerType})` : ''}\`, importing Statement. No sorry, axioms or native_decide. \`Claim\` is a def, so \`unfold MC.Claim\` (or \`show\`) before \`decide\` or \`omega\`. Check with \`cd lean && lake build\`.`);
   const { step, answer } = await roleOnce(ctx, run, 'attack', {
     cwd: work, prepare: existsSync(join(work, 'PROBLEM.md')) ? null : prepareWork(ctx, run, problem),
@@ -350,7 +362,8 @@ async function stageVerify(ctx, run, problem) {
     if (lean) files.push({ label: 'Pinned Lean statement', path: lean.statementFile, display: 'Statement.lean' });
     if (run.attack?.leanProof) files.push({ label: 'Lean proof', path: join(work, run.attack.leanProof), display: 'Proof.lean' });
     const receiptLines = [];
-    if (run.receipts.score) receiptLines.push(`Answer check: ${run.receipts.score.ok ? 'matches the sealed answer' : 'does not match'}.`);
+    // The score is enforced by computeLabel; telling the reviewer it matched would anchor the review.
+    if (run.receipts.score && !run.receipts.score.ok) receiptLines.push('Answer check: does not match the sealed answer.');
     if (run.receipts.lean) receiptLines.push(`Lean gate: ${run.receipts.lean.status}${run.receipts.lean.checks ? ` (${run.receipts.lean.checks.filter(c => !c.ok).map(c => c.name).join(', ') || 'all checks passed'})` : ''}.`);
     for (const [name, r] of Object.entries(run.receipts.certificates || {})) receiptLines.push(`Certificate ${name}: ${r.status}.`);
     const { step, answer } = await roleOnce(ctx, run, 'review', {
@@ -408,7 +421,9 @@ export function computeLabel(ctx, run, problem) {
   if (statuses.length && statuses.every(s => s === 'cited')) notes.push('every claim is cited: the result is a literature lookup, not a new proof');
   if (problem.answer?.kind === 'boolean') notes.push('boolean answer: the commitment check alone has a 50% guess rate');
   const web = r.web;
-  if (web && (web.searches || web.fetches)) notes.push(`the attack used the web (${web.searches} search(es), ${web.fetches} fetch(es))${problem.track === 'benchmark' ? ': a published answer may have been looked up' : ''}`);
+  if (web && (web.searches || web.fetches || web.shell)) notes.push(`the attack used the network (${web.searches} search(es), ${web.fetches} fetch(es), ${web.shell || 0} shell command(s))${problem.track === 'benchmark' ? ': a published answer may have been looked up' : ''}`);
+  const cited = statuses.filter(s => s === 'cited').length;
+  if (cited && cited < statuses.length) notes.push(`${cited} of ${statuses.length} claims are cited, not proved here`);
   return { label: reasons.length ? 'unverified' : 'verified', reasons, policy, labelNotes: notes };
 }
 

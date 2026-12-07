@@ -104,7 +104,15 @@ test('a benchmark attack runs closed book: no web tools, and the step says so', 
   const run = await runProblem(ctx, 'fx-closed');
   const step = run.steps.find(s => s.role === 'attack');
   assert.equal(step.closedBook, true);
-  assert.deepEqual(run.receipts.web, { closedBook: true, searches: 0, fetches: 0, targets: [] });
+  assert.deepEqual(run.receipts.web, { closedBook: true, searches: 0, fetches: 0, shell: 0, targets: [] });
+  const attackPrompt = readFileSync(join(run.dir, step.dir, 'prompt.md'), 'utf8');
+  assert.ok(!attackPrompt.includes('example.org'), 'benchmark attack packet must not carry the source URL');
+  assert.ok(attackPrompt.includes('Closed book'));
+  assert.ok(!readFileSync(join(run.dir, 'work', 'PROBLEM.md'), 'utf8').includes('example.org'));
+  const reviewStep = run.steps.find(s => s.role === 'review');
+  const reviewPrompt = readFileSync(join(run.dir, reviewStep.dir, 'prompt.md'), 'utf8');
+  assert.ok(reviewPrompt.includes('example.org'), 'the reviewer still sees the source');
+  assert.ok(!reviewPrompt.includes('matches the sealed answer'), 'the reviewer is not told the answer matched');
   const calls = readFileSync(logPath, 'utf8').trim().split('\n').map(l => JSON.parse(l));
   const tools = c => c.argv[c.argv.indexOf('--tools') + 1];
   const attackCall = calls.find(c => c.role === 'attack');
@@ -120,7 +128,8 @@ test('web use is counted from the transcript', async () => {
     JSON.stringify({ type: 'assistant', message: { content: [{ type: 'tool_use', name: 'WebSearch', input: { query: 'erdos 473 solved' } }, { type: 'text', text: 'hi' }] } }),
     JSON.stringify({ type: 'assistant', message: { content: [{ type: 'tool_use', name: 'WebFetch', input: { url: 'https://example.org/x' } }] } }),
     JSON.stringify({ type: 'assistant', message: { content: [{ type: 'tool_use', name: 'Bash', input: { command: 'ls' } }] } }),
+    JSON.stringify({ type: 'assistant', message: { content: [{ type: 'tool_use', name: 'Bash', input: { command: 'curl -s https://raw.githubusercontent.com/x/y.lean' } }] } }),
     'not json "tool_use"',
   ].join('\n');
-  assert.deepEqual(webUse(stream), { searches: 1, fetches: 1, targets: ['erdos 473 solved', 'https://example.org/x'] });
+  assert.deepEqual(webUse(stream), { searches: 1, fetches: 1, shell: 1, targets: ['erdos 473 solved', 'https://example.org/x', 'curl -s https://raw.githubusercontent.com/x/y.lean'] });
 });

@@ -34,7 +34,8 @@ export function buildPacket({ role, problem, statementSha, files = [], notes = [
     `<!-- mc-role: ${role} -->`,
     rolePrompt(role, root),
     '## Problem',
-    `- id: \`${problem.id}\` (${problem.track} track)\n- title: ${problem.title}\n- source: ${problem.source?.url || problem.source?.citation}\n- statement sha256: ${short(statementSha)}`,
+    // A benchmark source often states the answer (e.g. a formal-conjectures docstring), so the attack never sees it.
+    `- id: \`${problem.id}\` (${problem.track} track)\n- title: ${problem.title}\n${role === 'attack' && problem.track === 'benchmark' ? '' : `- source: ${problem.source?.url || problem.source?.citation}\n`}- statement sha256: ${short(statementSha)}`,
     fence(problem.statement.trim()),
   ];
   if (notes.length) sections.push('## Notes from the harness', notes.map(n => `- ${n}`).join('\n'));
