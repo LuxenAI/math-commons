@@ -3,7 +3,7 @@
   "track": "benchmark",
   "runId": "20261207-052943-ef3e",
   "createdAt": "2026-12-07T05:29:43.410Z",
-  "stage": "attack",
+  "stage": "verify",
   "status": "running",
   "routing": {
     "author": "claude",
@@ -13,7 +13,76 @@
     "problem": 6000000
   },
   "statementSha": "81ceee42703bb4864414d4bcb6d64100a2e73677edc023f5529ef0e64b0f4379",
-  "steps": [],
+  "steps": [
+    {
+      "n": 1,
+      "stage": "attack",
+      "role": "attack",
+      "runtime": "claude",
+      "model": "claude-opus-5-5",
+      "budgetTokens": 2500000,
+      "packetTokensEstimate": 995,
+      "lessons": [
+        "fc-erdos-473",
+        "fc-erdos-473",
+        "fc-erdos-823",
+        "fc-erdos-540",
+        "fc-erdos-540"
+      ],
+      "closedBook": true,
+      "dir": "steps/01-attack",
+      "cwd": "work",
+      "startedAt": "2026-12-07T05:29:43.492Z",
+      "status": "ok",
+      "identity": "claude:claude-opus-5-5:e757b50a-cbf7-4325-83e2-b23fe6f894c2",
+      "usage": {
+        "inputTokens": 8,
+        "cacheWriteTokens": 34794,
+        "cacheReadTokens": 85100,
+        "outputTokens": 32126,
+        "totalTokens": 152028,
+        "costUsd": 0.937924,
+        "model": "claude-opus-5-5",
+        "turns": 5,
+        "source": "result.modelUsage"
+      },
+      "detail": null,
+      "finishedAt": "2026-12-07T05:34:47.549Z"
+    },
+    {
+      "n": 2,
+      "stage": "verify",
+      "role": "review",
+      "runtime": "manual",
+      "model": null,
+      "budgetTokens": 800000,
+      "packetTokensEstimate": 3733,
+      "lessons": [
+        "fc-erdos-473",
+        "fc-erdos-823",
+        "fc-erdos-540"
+      ],
+      "closedBook": false,
+      "dir": "steps/02-review",
+      "cwd": "review",
+      "startedAt": "2026-12-07T05:34:47.567Z",
+      "status": "pending",
+      "identity": "manual:default:dca729ab-cc9a-488f-82f9-16294471d947",
+      "usage": {
+        "inputTokens": null,
+        "cacheWriteTokens": null,
+        "cacheReadTokens": null,
+        "outputTokens": null,
+        "totalTokens": null,
+        "costUsd": null,
+        "model": null,
+        "turns": null,
+        "source": "manual"
+      },
+      "detail": "Prompt written to /home/user/math-commons/v2/runs/fc-erdos-1080/20261207-052943-ef3e/steps/02-review/prompt.md. Do the step, write a JSON answer matching /home/user/math-commons/v2/runs/fc-erdos-1080/20261207-052943-ef3e/steps/02-review/schema.json to /home/user/math-commons/v2/runs/fc-erdos-1080/20261207-052943-ef3e/steps/02-review/answer.json, then run `mc record`.",
+      "finishedAt": "2026-12-07T05:34:47.567Z"
+    }
+  ],
   "receipts": {
     "scout": {
       "statementSha": "81ceee42703bb4864414d4bcb6d64100a2e73677edc023f5529ef0e64b0f4379",
@@ -29,11 +98,39 @@
       "verdict": "benchmark",
       "detail": "known-answer problem; answer committed as a salted hash",
       "tokens": 0
-    }
+    },
+    "peek": {
+      "flagged": false,
+      "matches": []
+    },
+    "web": {
+      "closedBook": true,
+      "searches": 0,
+      "fetches": 0,
+      "shell": 0,
+      "targets": []
+    },
+    "score": {
+      "ok": true,
+      "canonical": "false",
+      "detail": "matches the commitment",
+      "at": "2026-12-07T05:34:47.562Z"
+    },
+    "certificates": {}
   },
   "label": null,
   "reasons": [],
-  "pending": null,
+  "pending": {
+    "n": 2,
+    "role": "review",
+    "cwd": "review"
+  },
   "fixture": false,
-  "tag": "r2-closed"
+  "tag": "r2-closed",
+  "attack": {
+    "step": 1,
+    "identity": "claude:claude-opus-5-5:e757b50a-cbf7-4325-83e2-b23fe6f894c2",
+    "certificates": [],
+    "leanProof": null
+  }
 }
