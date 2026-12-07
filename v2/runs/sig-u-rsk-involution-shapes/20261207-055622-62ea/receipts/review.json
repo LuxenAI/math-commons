@@ -1,0 +1,47 @@
+{
+  "verdict": "pass",
+  "defects": [
+    {
+      "severity": "major",
+      "location": "PROOF.md Claims table C1–C4 (and ANSWER.json claims C1–C4)",
+      "text": "D1. I could not confirm online that the cited sources state these results at the given places: EC2 Thm 7.11.5, Thm 7.13.1, Prop. 7.23.10 and Exercise 7.28(a); Schensted 1961 Thms 1–2; TAOCP Vol. 3 §5.1.4 Thm D. The egress proxy refused every bibliographic host (403) and no web search or fetch tool was available. The harness rule makes this at least major. It does not block: part (b) is settled by exhaustive enumeration that does not use C1–C4, which I reproduced twice (90519). I also checked what C1–C4 say by computation for all n <= 8 and by the n = 14 table. Repair: quote each cited statement with page numbers, mark the RSK route's evidence level as 'cited', or have a referee with web access confirm the exact references."
+    },
+    {
+      "severity": "minor",
+      "location": "PROOF.md Claims C5/C6, 'Independent check' paragraph and 'Certificate' section",
+      "text": "D2. shapes.py, brute.c and cert/shapes.json are cited as evidence but are not in the review packet. Only the harness receipt 'Certificate shapes: pass' is available, so the author's own brute-force claim could not be inspected. My independent recomputation makes this non-blocking. Repair: include the scripts and certificate, with their hashes, in the packet."
+    },
+    {
+      "severity": "minor",
+      "location": "PROOF.md (a), 'The hardest step for involutions' paragraph",
+      "text": "D3. 'Knuth's matrix-ball / Fomin growth-diagram description' gets the attribution wrong. The matrix-ball construction is Fulton's (Young Tableaux, 1997), a reformulation of Viennot's shadow lines; Knuth's 1970 proof of symmetry uses a different method. Repair: credit the matrix-ball construction to Fulton."
+    },
+    {
+      "severity": "minor",
+      "location": "PROOF.md (a), Robinson–Schensted paragraph and the C4 sketch",
+      "text": "D4. The count '#involutions = Σ f^λ' is stated before the symmetry theorem it relies on. The growth-diagram sketch for C4 ('the diagonal ... records which steps add a box in an odd versus an even column') is imprecise. The correct local argument: a diagonal cell holding a fixed point adds one box in row 1, creating a new column of length 1. A diagonal cell without one adds either nothing or boxes in rows r and r+1, which leaves the number of odd columns unchanged. The alternative sketch ('strips off a 2-cycle ... when n is evacuated') is too vague to check. Repair: state the local-rule argument explicitly and move the involution count after the symmetry theorem."
+    }
+  ],
+  "summary": "Verdict: pass. Restatement: the submission says exactly 90519 involutions w of [14] have exactly two fixed points, L(w) = 4 and D(w) = 5. Its route is RSK. Involutions correspond to SYT, L equals the first row length λ_1, D equals the number of rows ℓ(λ), and fixed points equal the number of odd columns. The qualifying shapes are (4,4,3,2,1), (4,4,2,2,2) and (4,3,3,3,1), giving 48048 + 21450 + 21021. For part (a) it sketches RS insertion, Schensted's invariant and Erdős–Szekeres, and names the symmetry RSK(w^{-1}) = (Q,P) as the hardest step. This matches the problem statement word for word, with the same quantifiers and an integer answer. The verdict applies only to the files with these hashes: PROOF.md sha256 564b0bb8ffc7196fe5bebc86386e8219eee511b92362bae3b96262212043f9e0 and ANSWER.json sha256 ef1122b36d422d3249bab78579d7de6c7547f60c6b98099aba3ff6384f7823c9. I re-derived the shape list by hand and in code and recomputed the hook-length values. I also ran two of my own exhaustive enumerations, neither of which uses RSK theory, and both give 90519. The first runs over all 2,390,480 involutions using patience sorting, and its full (fixed points, L, D) table also matches the shape formula for every triple. The second runs over the 945,945 involutions with two fixed points using an O(n^2) DP. So part (b) holds even without the citations. Status boundary: I could not confirm the exact theorem and section numbers cited for C1–C4 online. The egress proxy refused every bibliographic host (HTTP 403) and no web search or fetch tool was available. This is flagged as a major defect but does not block, because the answer does not depend on those citations. I checked what C1–C4 say by exhaustive computation for n ≤ 8 and by the n = 14 table. The packet does not include brute.c, shapes.py or cert/shapes.json, so I relied on my own recomputation rather than the harness receipt. The packet has no verify.py to re-run.",
+  "checked": [
+    "File hashes: the hashes of PROOF.md (564b0bb8ffc7...) and ANSWER.json (ef1122b36d42...) in the working directory match the packet; the verdict is pinned to these files",
+    "Statement match: the problem asks for exactly two fixed points, L(w)=4 and D(w)=5, on involutions of [14], with an integer answer. The submission proves exactly that, plus the expository part (a). ANSWER.json canonical value 90519 matches PROOF.md",
+    "C5 enumeration by hand: λ' = (5,a,b,c) with a+b+c=9 and 5>=a>=b>=c>=1 gives exactly (5,5,3,1), (5,5,2,2), (5,4,4,1), (5,4,3,2), (5,3,3,3). Odd-part counts are 4,2,2,2,4. The conjugates are (4,4,2,2,2), (4,3,3,3,1), (4,4,3,2,1)",
+    "C5 by code: enumerating all partitions of 14 with λ_1=4, ℓ(λ)=5 and two odd columns gives the same three shapes. Hook-length values are 48048, 21450, 21021, total 90519",
+    "Hook-length sanity checks: the sum of f^λ over all partitions of 14 is 2390480 = I(14), and the sum of (f^λ)^2 is 14!",
+    "C6, first independent brute force: all 2,390,480 involutions of [14], with L and D by patience sorting, give 90519 with fp=2, L=4, D=5. The full (fixed points, L, D) table equals the shape-formula prediction for every triple",
+    "C6, second independent recount: all 945,945 = C(14,2)*11!! involutions with exactly two fixed points, with L and D by O(n^2) DP, give 90519",
+    "C1–C4 content, checked by computation: for every permutation with n <= 8, RSK is injective onto the n! pairs, RSK(w^{-1}) = (Q,P), P(reversed w) = P^t, λ_1 = L, ℓ(λ) = D, and every involution's fixed-point count equals the number of odd columns",
+    "C4 via growth diagrams, re-derived: on a diagonal cell with a fixed point, one box is added in row 1, creating a new odd column. On a diagonal cell without one, either nothing is added or boxes are added in rows r and r+1, which leaves the number of odd columns unchanged",
+    "Part (a) content: the row-insertion description, Schensted's first-row invariant (smallest possible last element of an increasing subsequence of length j), D from the reversed word and the transpose, the Erdős–Szekeres deduction (λ ⊢ n > rs cannot fit in an r×s box), and the symmetry theorem as the hardest step for involutions are all correct",
+    "Citations: author, journal and year are correct for Schensted (1961), Schützenberger (1963), Knuth (1970), Stanley EC2 and TAOCP Vol. 3 §5.1.4. Web confirmation was attempted and refused by the egress proxy (HTTP 403 for google, wikipedia, math.mit.edu, crossref, arxiv and cambridge.org), and no web search or fetch tool was available. Exact theorem and section numbers are not confirmed",
+    "Harness receipt: 'Certificate shapes: pass' was noted. No verify.py, brute.c, shapes.py or cert/shapes.json is in the working directory, so there was no verifier to re-run",
+    "refuter 1: no gap found: I could not refute the submission. It claims that exactly 90519 involutions of [14] have exactly two fixed points, L(w) = 4 and D(w) = 5. That matches part (b) as stated: same quantifiers, an integer answer, and the counted conditions are equalities. I checked the result three ways.\n\n1. **The chain of cited facts.** RSK is a bijection. Symmetry gives involutions in bijection with single standard Young tableaux. Schensted gives λ_1 = L and ℓ(λ) = D. Schützenberger gives fixed points = number of odd-length columns, which is the correct version for row insertion. Together",
+    "refuter 2: no gap found: I found no gap that breaks the main result, so refuted is false. The submission claims that exactly 90519 involutions of [14] have exactly two fixed points, L(w) = 4 and D(w) = 5. That matches the statement: \"exactly two\" fixed points, both maximum lengths fixed, and an integer answer.\n\n1. Shape reduction (re-derived). RSK symmetry gives P = Q for an involution. Schensted's theorem gives λ_1 = L and ℓ(λ) = D, and Schützenberger's theorem says fixed points equal the number of odd-length columns. So the count is the sum of f^λ over λ ⊢ 14 with λ_1 = 4, ℓ(λ) = 5 and exact"
+  ],
+  "boundTo": "37226fcbc893c3a054befb4fc15ed1582cc08e6ed6eecb19f57b1a1041c4354c",
+  "reviewer": "claude:manual:wf-review-2",
+  "author": "claude:claude-opus-5-5:53eb2926-bb02-4a52-a785-2e219718ecca",
+  "independence": "same-runtime",
+  "at": "2026-12-07T06:09:00.755Z"
+}

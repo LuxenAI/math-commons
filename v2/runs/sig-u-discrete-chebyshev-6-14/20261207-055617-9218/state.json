@@ -3,8 +3,8 @@
   "track": "benchmark",
   "runId": "20261207-055617-9218",
   "createdAt": "2026-12-07T05:56:17.726Z",
-  "stage": "verify",
-  "status": "running",
+  "stage": "done",
+  "status": "done",
   "routing": {
     "author": "claude",
     "reviewer": "manual"
@@ -72,21 +72,38 @@
       "dir": "steps/02-cert-check",
       "cwd": "checkers/extremal",
       "startedAt": "2026-12-07T05:57:15.415Z",
-      "status": "pending",
-      "identity": "manual:default:f128c16c-dba3-4797-a821-80b561241771",
-      "usage": {
-        "inputTokens": null,
-        "cacheWriteTokens": null,
-        "cacheReadTokens": null,
-        "outputTokens": null,
-        "totalTokens": null,
-        "costUsd": null,
-        "model": null,
-        "turns": null,
-        "source": "manual"
-      },
-      "detail": "Prompt written to /home/user/math-commons/v2/runs/sig-u-discrete-chebyshev-6-14/20261207-055617-9218/steps/02-cert-check/prompt.md. Do the step, write a JSON answer matching /home/user/math-commons/v2/runs/sig-u-discrete-chebyshev-6-14/20261207-055617-9218/steps/02-cert-check/schema.json to /home/user/math-commons/v2/runs/sig-u-discrete-chebyshev-6-14/20261207-055617-9218/steps/02-cert-check/answer.json, then run `mc record`.",
-      "finishedAt": "2026-12-07T05:57:15.417Z"
+      "status": "ok",
+      "identity": "claude:manual:wf-cert-check-1",
+      "usage": null,
+      "detail": "recorded manually; usage not reported",
+      "finishedAt": "2026-12-07T05:59:24.168Z",
+      "manualAnswer": true,
+      "consumed": true
+    },
+    {
+      "n": 3,
+      "stage": "verify",
+      "role": "review",
+      "runtime": "manual",
+      "model": null,
+      "budgetTokens": 800000,
+      "packetTokensEstimate": 2605,
+      "lessons": [
+        "fc-erdos-473",
+        "fc-erdos-823",
+        "fc-erdos-540"
+      ],
+      "closedBook": false,
+      "dir": "steps/03-review",
+      "cwd": "review",
+      "startedAt": "2026-12-07T05:59:24.323Z",
+      "status": "ok",
+      "identity": "claude:manual:wf-review-2",
+      "usage": null,
+      "detail": "recorded manually; usage not reported",
+      "finishedAt": "2026-12-07T06:01:50.246Z",
+      "manualAnswer": true,
+      "consumed": true
     }
   ],
   "receipts": {
@@ -122,15 +139,79 @@
       "detail": "matches the commitment",
       "at": "2026-12-07T05:57:15.410Z"
     },
-    "certificates": {}
+    "certificates": {
+      "extremal": {
+        "status": "pass",
+        "dataSha": "sha256:4f6af191e16a4c2ef184e87b36bb4bb3703ca8d92d366442b0f21b620932c41b",
+        "checkerSha": "sha256:990260e790edf463bae6d3e99a97da0977d355bb163c8e01f2b5aef0e891f7ee",
+        "claimSha": "sha256:5feafe22af505e617ec470a040fc80422a02b29764df2d4df5f3d10076171fca",
+        "authorIdentity": "claude:claude-opus-5-5:5296ddac-abed-4a8e-8544-ee293f33761a",
+        "checkerIdentity": "claude:manual:wf-cert-check-1",
+        "independence": "same-runtime",
+        "lint": [],
+        "result": {
+          "ok": true,
+          "exitCode": 0,
+          "verdict": {
+            "ok": true,
+            "checked": "max{P(15): deg P<=6, |P(k)|<=1 for k=0..14} = 90421/7371 (reduced): dual weights on 7 distinct nodes in {0..14} satisfy sum w_j x_j^e = 15^e for e=0..6 (and equal Lagrange l_j(15)), sum|w_j| = 90421/7371 gives the upper bound; explicit degree-6 Q with |Q(k)|<=1 for k=0..14 and Q(15) = 90421/7371 attains it; listed values match coefficients; 8 negative controls rejected"
+          },
+          "stdoutTail": "PASS answer parses exactly: 90421/7371\nPASS answer equals claimed value 90421/7371 (got 90421/7371)\nPASS answer string '90421/7371' is a reduced fraction p/q with q>0\nPASS nodes: list of 7 Python integers\nPASS nodes all lie in {0,...,14}: [0, 1, 4, 7, 10, 13, 14]\nPASS nodes pairwise distinct\nPASS dual_weights: 7 exact rationals, one per node\nPASS moment e=0: sum_j w_j x_j^0 = 1, 15^0 = 1\nPASS moment e=1: sum_j w_j x_j^1 = 15, 15^1 = 15\nPASS moment e=2: sum_j w_j x_j^2 = 225, 15^2 = 225\nPASS moment e=3: sum_j w_j x_j^3 = 3375, 15^3 = 3375\nPASS moment e=4: sum_j w_j x_j^4 = 50625, 15^4 = 50625\nPASS moment e=5: sum_j w_j x_j^5 = 759375, 15^5 = 759375\nPASS moment e=6: sum_j w_j x_j^6 = 11390625, 15^6 = 11390625\nPASS cross-check: w_j equals Lagrange basis l_j(15) recomputed from nodes\nPASS upper bound: sum_j |w_j| = 90421/7371 equals answer\nPASS upper bound argument valid: |P(x_j)|<=1 is a constraint at every node\nPASS Q: 7 rational coefficients a_0..a_6, so deg Q <= 6\nPASS Q values: 16 listed values for k=0..15\nPASS Q values: listed Q(k) match Horner evaluation for k=0..15\nPASS feasibility: |Q(0)| = 1 <= 1\nPASS feasibility: |Q(1)| = 1 <= 1\nPASS feasibility: |Q(2)| = 653/51597 <= 1\nPASS feasibility: |Q(3)| = 7349/7371 <= 1\nPASS feasibility: |Q(4)| = 1 <= 1\nPASS feasibility: |Q(5)| = 4049/17199 <= 1\nPASS feasibility: |Q(6)| = 4661/7371 <= 1\nPASS feasibility: |Q(7)| = 1 <= 1\nPASS feasibility: |Q(8)| = 4661/7371 <= 1\nPASS feasibility: |Q(9)| = 4049/17199 <= 1\nPASS feasibility: |Q(10)| = 1 <= 1\nPASS feasibility: |Q(11)| = 7349/7371 <= 1\nPASS feasibility: |Q(12)| = 653/51597 <= 1\nPASS feasibility: |Q(13)| = 1 <= 1\nPASS feasibility: |Q(14)| = 1 <= 1\nPASS attainment: Q(15) = 90421/7371 equals answer\nPASS all dual weights nonzero\nPASS equality conditions: Q(x_j) = sign(w_j) at every node\nPASS negative control rejected: answer + 1/10^6\nPASS negative control rejected: dual weight w_3 + 1/1000\nPASS negative control rejected: coefficient a_6 + 1/10^9 (values left unchanged)\nPASS negative control rejected: Q scaled by 1001/1000 with consistent values and answer\nPASS negative control rejected: last node replaced by 15 (outside constraint set)\nPASS negative control rejected: duplicated node\nPASS negative control rejected: decimal (inexact) string smuggled into dual_weights\nPASS negative control rejected: answer written unreduced as 2p/2q\nVERIFIED\n{\"ok\": true, \"checked\": \"max{P(15): deg P<=6, |P(k)|<=1 for k=0..14} = 90421/7371 (reduced): dual weights on 7 distinct nodes in {0..14} satisfy sum w_j x_j^e = 15^e for e=0..6 (and equal Lagrange l_j(15)), sum|w_j| = 90421/7371 gives the upper bound; explicit degree-6 Q with |Q(k)|<=1 for k=0..14 and Q(15) = 90421/7371 attains it; listed values match coefficients; 8 negative controls rejected\"}\n",
+          "stderrTail": "",
+          "durationMs": 85,
+          "timedOut": false
+        },
+        "checkedAt": "2026-12-07T05:59:24.269Z"
+      }
+    },
+    "review": {
+      "verdict": "pass",
+      "defects": [
+        {
+          "severity": "minor",
+          "location": "PROOF.md, B1 and B2 evidence columns and the 'Certificate cert/extremal.json' section; ANSWER.json claims B1 and B2",
+          "text": "D1: The evidence cites cert/extremal.json, but that file is not among the reviewed copies, so the reviewer could not inspect it; only the harness receipt shows it passed. This is not load-bearing: PROOF.md prints every exact weight, coefficient and value, and all were independently recomputed. Repair: include the certificate (and a verify script) in the review packet, or cite the inline data as the evidence."
+        },
+        {
+          "severity": "minor",
+          "location": "PROOF.md, Section B1",
+          "text": "D2: Notation clash. The problem uses S for the set of admissible polynomials, but B1 redefines S as the node tuple (0,1,4,7,10,13,14) and then writes 'every P in S satisfies', which literally reads as polynomials belonging to the node set. Repair: rename the node set (for example N) and keep S for the polynomial class."
+        },
+        {
+          "severity": "minor",
+          "location": "PROOF.md, Section A",
+          "text": "D3: Part (a) has two small gaps in exposition. (i) eta_k = cos(k*pi/n) is undefined for n = 0, and the trivial n = 0 case (P constant, T_0 = 1) is not mentioned. (ii) 'sign l_k(x) = (-1)^k' fails at x = 1, where l_k(1) = 0 for k >= 1. The correct statement is (-1)^k l_k(x) >= 0. Neither affects the conclusion. Repair: assume n >= 1 and dispose of n = 0 in one line, and state the weak inequality."
+        }
+      ],
+      "summary": "Restatement: the submission claims that the largest possible value of P(15), over real polynomials P of degree at most 6 with |P(k)| <= 1 at k = 0..14, is 90421/7371. For the upper bound it writes P(15) as a fixed combination of P's values at the nodes {0,1,4,7,10,13,14} (Lagrange interpolation). For attainment it gives the degree-6 polynomial Q that takes alternating values +1,-1,... at those nodes and stays within [-1,1] at every integer 0..14. For part (a) it explains Chebyshev's inequality the same way: at the n+1 points cos(k*pi/n), the interpolation weights alternate in sign exactly as T_n's values do. This matches STATEMENT exactly: same degree bound, the same 15 integer constraints, nothing required between integers, and the maximum of P(15) given as a reduced fraction. Every step re-derives and every number recomputes in exact rational arithmetic. The two halves form a complete pair: B1 gives P(15) <= sum|w_j| for every admissible P, and B2 gives a Q in the set reaching that value. So the answer 90421/7371 is proved, and it is in lowest terms (7371 = 3^4*7*13, and 90421 is divisible by none of these). Part (a) is a correct, self-contained proof. No claim is cited, open or assumed. Only minor exposition defects remain. Reviewed text: PROOF.md sha256 ebdf1e0893380735680306dedf3a4cc5f38b4cfcf71007dc0ac681e4c87663b8 and ANSWER.json sha256 b61edc263475f662eb43c393a5df803298b524bb0dc12dd44318dadd3d62c85a; both prefixes match the prompt. Status boundary: this verdict covers only those two files. The certificate file cert/extremal.json was not in the review packet, so I checked it only through the harness receipt ('Certificate extremal: pass'). The result does not rest on it, because PROOF.md prints all the exact data and I recomputed that data independently. My scripts are in /tmp/claude-0/s/485887180201/scratchpad/ref/ (check.py, check2.py, check3.py).",
+      "checked": [
+        "Hashes: PROOF.md and ANSWER.json in the working directory have sha256 prefixes ebdf1e089338 and b61edc263475, matching the prompt.",
+        "Statement match: degree <= 6, real coefficients, |P(k)| <= 1 for exactly k = 0..14, no condition between integers, maximise P(15), answer as a reduced fraction. The submission's claim matches on every quantifier and range.",
+        "B1 weights: I recomputed exactly w_j = l_j(15) for the nodes (0,1,4,7,10,13,14). Result: (22/91, -550/1053, 70/81, -275/189, 154/81, -3850/1053, 330/91), identical to PROOF.md.",
+        "B1 exactness: sum_j w_j x_j^e = 15^e holds for e = 0..6 in exact arithmetic, so P(15) = sum w_j P(x_j) for every P of degree <= 6. Every node lies in {0..14}, so |P(x_j)| <= 1 and P(15) <= sum|w_j|.",
+        "B1 sum: sum|w_j| = 90421/7371 (about 12.2671), checked exactly.",
+        "B2: I solved the 7x7 Vandermonde system exactly for Q with Q(x_j) = (-1)^j. The coefficients match PROOF.md: 1, -116320/22113, 76456/17199, -30104/22113, 29086/154791, -88/7371, 44/154791. The leading coefficient is nonzero, so the degree is 6.",
+        "B2 values: Q(0..14) match the listed values exactly. Every |Q(k)| is <= 1 for k = 0..14, and Q(15) = 90421/7371. Q is symmetric, Q(k) = Q(14-k).",
+        "Sign pattern: sign(w_j) = (-1)^j, so Q(15) = sum|w_j|. Upper bound and attainment coincide.",
+        "Reduced fraction: 7371 = 3^4*7*13, and 90421 leaves remainders 1, 2, 6 mod 3, 7, 13, so gcd = 1.",
+        "Non-load-bearing search claim: an exhaustive exact search over all 6435 seven-node subsets of {0..14} confirms that min sum|l_j(15)| = 90421/7371, attained at {0,1,4,7,10,13,14}. It also confirms this is the only subset whose alternating interpolant stays within [-1,1] on the grid.",
+        "Part (a): re-derived. The nodes eta_k = cos(k*pi/n) are decreasing, and T_n(eta_k) = (-1)^k. For x >= 1 the numerator factors are >= 0, and the denominator has exactly k negative factors, so (-1)^k l_k(x) >= 0. Hence |P(x)| <= sum|l_k(x)| = sum (-1)^k l_k(x) = T_n(x). The case x <= -1 follows from P(-x) and |T_n(-x)| = |T_n(x)|. Spot-checked numerically for n = 1..9 at several x >= 1.",
+        "Part (a) alternative zero-counting argument: valid. |P(x0)| > |T_n(x0)| forces P(x0) != 0 and |x0| > 1, because at x0 = +-1 the hypothesis gives |P| <= 1 = |T_n|. The n interior sign changes plus x0 give n+1 zeros, so T_n - lambda*P is identically 0, which contradicts its value at x = 1.",
+        "Citations: the claims table has no 'cited' claims, so no external source needed checking. The main result rests on elementary interpolation and exact arithmetic, not on a cited theorem.",
+        "Receipts: the harness reports 'Certificate extremal: pass'. The certificate file was not in the packet. There is no verify.py in the working directory to re-run. I substituted my own exact scripts for both.",
+        "refuter 1: no gap found: I could not refute the submission. It claims that the maximum of P(15), over real polynomials of degree at most 6 with |P(k)| <= 1 at the integers k = 0..14, is 90421/7371. That matches the statement on every point: it bounds P(15) itself, not |P(15)|, applies the bound only at the 15 grid points, and allows degree at most 6 rather than exactly 6.\n\nI rechecked everything in exact rational arithmetic (Python Fractions):\n- **The weights.** The Lagrange weights at 15 for the nodes {0,1,4,7,10,13,14} are exactly (22/91, -550/1053, 70/81, -275/189, 154/81, -3850/1053, 330/9",
+        "refuter 2: no gap found: I could not refute the submission. It claims that over real polynomials P of degree at most 6 with |P(k)| ≤ 1 for k = 0..14, the maximum of P(15) is 90421/7371. That is the question as stated: it asks for the maximum of P(15) itself, not |P(15)|, and puts no condition on P at non-integer points. I recomputed everything in exact rational arithmetic with my own script.\n\n(1) Upper bound. For the nodes S = {0,1,4,7,10,13,14}, the Lagrange weights at 15 come out to exactly (22/91, −550/1053, 70/81, −275/189, 154/81, −3850/1053, 330/91). They satisfy Σ w_j x_j^e = 15^e for e"
+      ],
+      "boundTo": "d7835f9d8f5fd86cb00ff6346cc5e0f9c14def3346bc27273f74421d7828ab88",
+      "reviewer": "claude:manual:wf-review-2",
+      "author": "claude:claude-opus-5-5:5296ddac-abed-4a8e-8544-ee293f33761a",
+      "independence": "same-runtime",
+      "at": "2026-12-07T06:01:50.249Z"
+    }
   },
-  "label": null,
+  "label": "verified",
   "reasons": [],
-  "pending": {
-    "n": 2,
-    "role": "cert-check",
-    "cwd": "checkers/extremal"
-  },
+  "pending": null,
   "fixture": false,
   "tag": "r3-sig-lessons",
   "attack": {
@@ -145,5 +226,15 @@
       }
     ],
     "leanProof": null
-  }
+  },
+  "policy": {
+    "requireReview": true,
+    "requireDifferentRuntime": false,
+    "requireLeanWhenStated": true
+  },
+  "labelNotes": [
+    "review came from the same runtime (allowed by policy for this label)"
+  ],
+  "tokens": 70774,
+  "finishedAt": "2026-12-07T06:01:50.258Z"
 }

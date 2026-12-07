@@ -3,7 +3,7 @@
   "track": "benchmark",
   "runId": "20261207-055620-5df7",
   "createdAt": "2026-12-07T05:56:20.761Z",
-  "stage": "attack",
+  "stage": "verify",
   "status": "running",
   "routing": {
     "author": "claude",
@@ -13,7 +13,91 @@
     "problem": 3000000
   },
   "statementSha": "55e659a85e8d7b82283ca27f1159512306f6154e5c0dc125419e80ad19b2e419",
-  "steps": [],
+  "steps": [
+    {
+      "n": 1,
+      "stage": "attack",
+      "role": "attack",
+      "runtime": "claude",
+      "model": "claude-opus-5-5",
+      "budgetTokens": 2500000,
+      "packetTokensEstimate": 870,
+      "lessons": [],
+      "closedBook": true,
+      "dir": "steps/01-attack",
+      "cwd": "work",
+      "startedAt": "2026-12-07T05:56:20.798Z",
+      "status": "ok",
+      "identity": "claude:claude-opus-5-5:ee0fa497-c994-4f9f-a791-5d3b617472d3",
+      "usage": {
+        "inputTokens": 10,
+        "cacheWriteTokens": 10887,
+        "cacheReadTokens": 51377,
+        "outputTokens": 7873,
+        "totalTokens": 70147,
+        "costUsd": 0.2548714,
+        "model": "claude-opus-5-5",
+        "turns": 6,
+        "source": "result.modelUsage"
+      },
+      "detail": null,
+      "finishedAt": "2026-12-07T05:57:43.309Z"
+    },
+    {
+      "n": 2,
+      "stage": "verify",
+      "role": "cert-check",
+      "runtime": "manual",
+      "model": null,
+      "budgetTokens": 400000,
+      "packetTokensEstimate": 672,
+      "lessons": [],
+      "closedBook": false,
+      "dir": "steps/02-cert-check",
+      "cwd": "checkers/deficient-pairs",
+      "startedAt": "2026-12-07T05:57:43.345Z",
+      "status": "ok",
+      "identity": "claude:manual:wf-cert-check-1",
+      "usage": null,
+      "detail": "recorded manually; usage not reported",
+      "finishedAt": "2026-12-07T06:08:40.838Z",
+      "manualAnswer": true,
+      "consumed": true
+    },
+    {
+      "n": 3,
+      "stage": "verify",
+      "role": "review",
+      "runtime": "manual",
+      "model": null,
+      "budgetTokens": 800000,
+      "packetTokensEstimate": 2773,
+      "lessons": [
+        "fc-erdos-473",
+        "fc-erdos-823",
+        "fc-erdos-540"
+      ],
+      "closedBook": false,
+      "dir": "steps/03-review",
+      "cwd": "review",
+      "startedAt": "2026-12-07T06:08:42.325Z",
+      "status": "pending",
+      "identity": "manual:default:74915a7d-6348-4d71-8398-7a4086e67c07",
+      "usage": {
+        "inputTokens": null,
+        "cacheWriteTokens": null,
+        "cacheReadTokens": null,
+        "outputTokens": null,
+        "totalTokens": null,
+        "costUsd": null,
+        "model": null,
+        "turns": null,
+        "source": "manual"
+      },
+      "detail": "Prompt written to /home/user/math-commons/v2/runs/sig-u-kneser-z60-deficient/20261207-055620-5df7/steps/03-review/prompt.md. Do the step, write a JSON answer matching /home/user/math-commons/v2/runs/sig-u-kneser-z60-deficient/20261207-055620-5df7/steps/03-review/schema.json to /home/user/math-commons/v2/runs/sig-u-kneser-z60-deficient/20261207-055620-5df7/steps/03-review/answer.json, then run `mc record`.",
+      "finishedAt": "2026-12-07T06:08:42.327Z"
+    }
+  ],
   "receipts": {
     "scout": {
       "statementSha": "55e659a85e8d7b82283ca27f1159512306f6154e5c0dc125419e80ad19b2e419",
@@ -29,11 +113,70 @@
       "verdict": "benchmark",
       "detail": "known-answer problem; answer committed as a salted hash",
       "tokens": 0
+    },
+    "peek": {
+      "flagged": false,
+      "matches": []
+    },
+    "web": {
+      "closedBook": true,
+      "searches": 0,
+      "fetches": 0,
+      "shell": 0,
+      "targets": []
+    },
+    "score": {
+      "ok": true,
+      "canonical": "1581",
+      "detail": "matches the commitment",
+      "at": "2026-12-07T05:57:43.322Z"
+    },
+    "certificates": {
+      "deficient-pairs": {
+        "status": "pass",
+        "dataSha": "sha256:0d3cfdb060710da85315f37625224ec9fc946f1d6bd1f5f350b05d6b0e6fd651",
+        "checkerSha": "sha256:32778e87d97c30d91b6eef1243a32482128c0c49d307d61bfbd69f60ce17c3f5",
+        "claimSha": "sha256:6b23c0d5f35d1b11f9b683f0b0a617355deb11277d91ae091d399c655b87940d",
+        "authorIdentity": "claude:claude-opus-5-5:ee0fa497-c994-4f9f-a791-5d3b617472d3",
+        "checkerIdentity": "claude:manual:wf-cert-check-1",
+        "independence": "same-runtime",
+        "lint": [],
+        "result": {
+          "ok": true,
+          "exitCode": 0,
+          "verdict": {
+            "ok": true,
+            "checked": "Z/60Z: all 1581 listed (r,s) have explicit A,B with |A|=r,|B|=s and recomputed |A+B|=mu<min(60,r+s-1) (deficient); mu equals min_{d|60} d(ceil(r/d)+ceil(s/d)-1), hence exact by Kneser's theorem; over all 3600 pairs the formula-deficient set equals the listed set, so by Kneser's lower bound the number of deficient pairs is 1581; formula confirmed exhaustively for n<=12; 8 corrupted copies rejected"
+          },
+          "stdoutTail": "[PASS] C0 strict JSON parse (integers only, no duplicate keys)\n[PASS] C1 top-level {N,count,pairs}, N=60, integer count, list of pairs\n[PASS] C2 1581 entries: integer fields, 1<=r,s<=60, A,B distinct residues with |A|=r, |B|=s\n[PASS] C3 1581 distinct (r,s), len(pairs)=count=1581\n[PASS] C4 |A+B| recomputed = mu for all 1581 entries\n[PASS] C5 cd_bound=min(60,r+s-1) and |A+B|<cd_bound for all entries (each listed pair deficient)\n[PASS] C6 Stab(A+B) nontrivial and |A+B|>=|A+H|+|B+H|-|H| for all entries\n[PASS] C7 field d divides 60 and d(ceil(r/d)+ceil(s/d)-1)=mu for all entries\n[PASS] C8 mu = min_{d|60} d(ceil(r/d)+ceil(s/d)-1) for all entries (mu exact by Kneser)\n[PASS] C9 all 3600 pairs: K<=cd; {K<cd} equals listed set; unlisted pairs have K=cd (non-deficient by Kneser)\n[PASS] C10 number of deficient pairs = 1581 = count = claimed 1581\n[PASS] C11 no listed/formula-deficient pair has r+s>=61 or min(r,s)=1 (elementary non-deficient cases)\n[PASS] T1 exhaustive min|A+B| in Z/nZ equals min_{d|n} d(ceil(r/d)+ceil(s/d)-1) for all n<=12, all r,s\n[PASS] NEG1 one residue of A altered (sumset size changes): rejected (failed C4,C5,C8)\n[PASS] NEG2 one deficient pair deleted, count decremented: rejected (failed C9,C10)\n[PASS] NEG3 count increased by one: rejected (failed C3,C10)\n[PASS] NEG4 repeated residue in A: rejected (failed C2,C3,C4,C5,C6,C7,C8,C9,C10,C11)\n[PASS] NEG5 non-deficient pair (2,7) added with false mu: rejected (failed C4,C5,C6,C7,C8,C9,C10)\n[PASS] NEG6 one mu lowered by one: rejected (failed C4,C7,C8)\n[PASS] NEG7 residue written outside [0,59]: rejected (failed C2,C3,C4,C5,C6,C7,C8,C9,C10,C11)\n[PASS] NEG8 float value for r: rejected at strict parse (non-integer number '2.0')\nVERIFIED\n{\"ok\": true, \"checked\": \"Z/60Z: all 1581 listed (r,s) have explicit A,B with |A|=r,|B|=s and recomputed |A+B|=mu<min(60,r+s-1) (deficient); mu equals min_{d|60} d(ceil(r/d)+ceil(s/d)-1), hence exact by Kneser's theorem; over all 3600 pairs the formula-deficient set equals the listed set, so by Kneser's lower bound the number of deficient pairs is 1581; formula confirmed exhaustively for n<=12; 8 corrupted copies rejected\"}\n",
+          "stderrTail": "",
+          "durationMs": 1436,
+          "timedOut": false
+        },
+        "checkedAt": "2026-12-07T06:08:42.295Z"
+      }
     }
   },
   "label": null,
   "reasons": [],
-  "pending": null,
+  "pending": {
+    "n": 3,
+    "role": "review",
+    "cwd": "review"
+  },
   "fixture": false,
-  "tag": "r3-sig-control"
+  "tag": "r3-sig-control",
+  "attack": {
+    "step": 1,
+    "identity": "claude:claude-opus-5-5:ee0fa497-c994-4f9f-a791-5d3b617472d3",
+    "certificates": [
+      {
+        "name": "deficient-pairs",
+        "dataFile": "cert/deficient_pairs.json",
+        "claim": "C",
+        "format": "JSON {N:60,count:1581,pairs:[{r,s,mu,cd_bound,d,A,B}]}; A,B are lists of distinct residues mod 60 with |A|=r,|B|=s,|A+B|=mu<cd_bound=min(60,r+s-1); unlisted pairs satisfy min_{d|60}(ceil(r/d)+ceil(s/d)-1)d = min(60,r+s-1)"
+      }
+    ],
+    "leanProof": null
+  }
 }

@@ -4,9 +4,9 @@ Headline: **tokens per verified result** (lower is better). all input (uncached,
 
 | Track | Runs | Verified | Refuted | Unverified | Tokens | Tokens per verified result | Solve rate | Cache-read share | CLI-reported USD |
 |---|---|---|---|---|---|---|---|---|---|
-| benchmark | 9 | 8 | 0 | 1 | 1,609,134 | **201,142** | 89% | 73% | $3.00 (7 steps) |
+| benchmark | 11 | 10 | 0 | 1 | 1,730,357 | **173,036** | 91% | 73% | $3.38 (9 steps) |
 | open | 1 | 0 | 0 | 1 | 1,014,505 | **n/a** | 0% | 83% | $0.32 (1 step) |
-| all | 10 | 8 | 0 | 2 | 2,623,639 | **327,955** | 80% | 77% | $3.32 (8 steps) |
+| all | 12 | 10 | 0 | 2 | 2,744,862 | **274,486** | 83% | 77% | $3.70 (10 steps) |
 
 ## By tag
 
@@ -14,10 +14,12 @@ Headline: **tokens per verified result** (lower is better). all input (uncached,
 |---|---|---|---|---|---|---|---|
 | r1-baseline | 4 | 3 | 0 | 1 | 1,393,090 | **464,363** | 75% |
 | r2-closed | 3 | 2 | 0 | 1 | 298,483 | **149,242** | 67% |
+| r3-sig-control | 1 | 1 | 0 | 0 | 50,449 | **50,449** | 100% |
+| r3-sig-lessons | 1 | 1 | 0 | 0 | 70,774 | **70,774** | 100% |
 
-5 verified run(s) were labelled with a same-runtime review allowed (`--allow-same-runtime`).
+7 verified run(s) were labelled with a same-runtime review allowed (`--allow-same-runtime`).
 
-8 run(s) include a step with no reported usage (manual steps); their tokens are undercounted.
+10 run(s) include a step with no reported usage (manual steps); their tokens are undercounted.
 
 ## Runs
 
@@ -33,3 +35,5 @@ Headline: **tokens per verified result** (lower is better). all input (uncached,
 | fc-erdos-823 | [20261207-050652-55ae](../runs/fc-erdos-823/20261207-050652-55ae/RESULT.md) | benchmark | r1-baseline | verified | 114,993 (+1 manual) | 11 | 0 | review came from the same runtime (allowed by policy for this label); boolean answer: the commitment check alone has a 50% guess rate |
 | frobenius-6-9-20 | [20261130-042510-4340](../runs/frobenius-6-9-20/20261130-042510-4340/RESULT.md) | benchmark |  | verified | 294,471 (+1 manual) | 15 | 0 |  |
 | frobenius-6-9-20 | [20261130-045646-6c56](../runs/frobenius-6-9-20/20261130-045646-6c56/RESULT.md) | benchmark |  | verified | 252,860 | 2 | 0 |  |
+| sig-u-discrete-chebyshev-6-14 | [20261207-055617-9218](../runs/sig-u-discrete-chebyshev-6-14/20261207-055617-9218/RESULT.md) | benchmark | r3-sig-lessons | verified | 70,774 (+2 manual) | 6 | 17 | review came from the same runtime (allowed by policy for this label) |
+| sig-u-rsk-involution-shapes | [20261207-055622-62ea](../runs/sig-u-rsk-involution-shapes/20261207-055622-62ea/RESULT.md) | benchmark | r3-sig-control | verified | 50,449 (+2 manual) | 13 | 3 | review came from the same runtime (allowed by policy for this label); 4 of 6 claims are cited, not proved here |

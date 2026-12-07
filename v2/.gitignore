@@ -7,3 +7,5 @@ runs/**/.lake/
 queue/claimed/.*.lock
 # Machine-specific overrides (binary paths, models) never leave the machine.
 config.local.json
+# Python caches and compiled helpers built inside a worker directory.
+runs/**/__pycache__/

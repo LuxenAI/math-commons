@@ -2,24 +2,24 @@
   "headline": "tokens per verified result",
   "definition": "all input (uncached, cache-write, cache-read) plus output tokens reported by the runtimes, over every counted run, divided by runs labelled verified",
   "overall": {
-    "runs": 10,
-    "verified": 8,
+    "runs": 12,
+    "verified": 10,
     "refuted": 0,
     "unverified": 2,
-    "tokens": 2623639,
-    "cacheReadTokens": 2009035,
-    "outputTokens": 118867,
-    "costUsd": 3.32,
-    "costReported": 8,
-    "usageMissingRuns": 8,
+    "tokens": 2744862,
+    "cacheReadTokens": 2101714,
+    "outputTokens": 129733,
+    "costUsd": 3.6972,
+    "costReported": 10,
+    "usageMissingRuns": 10,
     "byRole": {
       "audit-statement": {
         "steps": 2,
         "tokens": 225349
       },
       "attack": {
-        "steps": 13,
-        "tokens": 1959172
+        "steps": 15,
+        "tokens": 2080395
       },
       "review": {
         "steps": 2,
@@ -30,39 +30,39 @@
         "tokens": 284381
       }
     },
-    "tokensPerVerified": 327955,
-    "solveRate": 0.8,
-    "cacheReadShare": 0.7657436865361431
+    "tokensPerVerified": 274486,
+    "solveRate": 0.8333333333333334,
+    "cacheReadShare": 0.7656902241351295
   },
   "tracks": {
     "benchmark": {
-      "runs": 9,
-      "verified": 8,
+      "runs": 11,
+      "verified": 10,
       "refuted": 0,
       "unverified": 1,
-      "tokens": 1609134,
-      "cacheReadTokens": 1168205,
-      "outputTokens": 102243,
-      "costUsd": 3.0008,
-      "costReported": 7,
-      "usageMissingRuns": 8,
+      "tokens": 1730357,
+      "cacheReadTokens": 1260884,
+      "outputTokens": 113109,
+      "costUsd": 3.378,
+      "costReported": 9,
+      "usageMissingRuns": 10,
       "byRole": {
         "audit-statement": {
           "steps": 2,
           "tokens": 225349
         },
         "attack": {
-          "steps": 12,
-          "tokens": 1229048
+          "steps": 14,
+          "tokens": 1350271
         },
         "review": {
           "steps": 2,
           "tokens": 154737
         }
       },
-      "tokensPerVerified": 201142,
-      "solveRate": 0.8888888888888888,
-      "cacheReadShare": 0.7259836657481602
+      "tokensPerVerified": 173036,
+      "solveRate": 0.9090909090909091,
+      "cacheReadShare": 0.7286843119656811
     },
     "open": {
       "runs": 1,
@@ -136,6 +136,48 @@
       "tokensPerVerified": 149242,
       "solveRate": 0.6666666666666666,
       "cacheReadShare": 0.5431967649748897
+    },
+    "r3-sig-control": {
+      "runs": 1,
+      "verified": 1,
+      "refuted": 0,
+      "unverified": 0,
+      "tokens": 50449,
+      "cacheReadTokens": 38610,
+      "outputTokens": 4479,
+      "costUsd": 0.1562,
+      "costReported": 1,
+      "usageMissingRuns": 1,
+      "byRole": {
+        "attack": {
+          "steps": 1,
+          "tokens": 50449
+        }
+      },
+      "tokensPerVerified": 50449,
+      "solveRate": 1,
+      "cacheReadShare": 0.7653273603044659
+    },
+    "r3-sig-lessons": {
+      "runs": 1,
+      "verified": 1,
+      "refuted": 0,
+      "unverified": 0,
+      "tokens": 70774,
+      "cacheReadTokens": 54069,
+      "outputTokens": 6387,
+      "costUsd": 0.2211,
+      "costReported": 1,
+      "usageMissingRuns": 1,
+      "byRole": {
+        "attack": {
+          "steps": 1,
+          "tokens": 70774
+        }
+      },
+      "tokensPerVerified": 70774,
+      "solveRate": 1,
+      "cacheReadShare": 0.763966993528697
     }
   },
   "since": null,
@@ -305,6 +347,39 @@
       "minutes": 2,
       "lessonsInjected": 0,
       "manualSteps": 0
+    },
+    {
+      "problem": "sig-u-discrete-chebyshev-6-14",
+      "runId": "20261207-055617-9218",
+      "track": "benchmark",
+      "tag": "r3-sig-lessons",
+      "label": "verified",
+      "tokens": 70774,
+      "reasons": [],
+      "labelNotes": [
+        "review came from the same runtime (allowed by policy for this label)"
+      ],
+      "sameRuntimeAllowed": true,
+      "minutes": 6,
+      "lessonsInjected": 17,
+      "manualSteps": 2
+    },
+    {
+      "problem": "sig-u-rsk-involution-shapes",
+      "runId": "20261207-055622-62ea",
+      "track": "benchmark",
+      "tag": "r3-sig-control",
+      "label": "verified",
+      "tokens": 50449,
+      "reasons": [],
+      "labelNotes": [
+        "review came from the same runtime (allowed by policy for this label)",
+        "4 of 6 claims are cited, not proved here"
+      ],
+      "sameRuntimeAllowed": true,
+      "minutes": 13,
+      "lessonsInjected": 3,
+      "manualSteps": 2
     }
   ]
 }

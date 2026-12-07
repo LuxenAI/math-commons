@@ -1,0 +1,40 @@
+{
+  "answer": "26615510712",
+  "summary": "I used Goodman's identity: #mono = C(n,3) − ½ Σ r_v b_v. Every non-monochromatic triangle contains exactly two bichromatic angles. For K_10 this gives m = 20, attained exactly when every vertex has red degree 4 or 5. So the answer is the number of labelled graphs on 10 vertices with all degrees in {4,5}. Two independent exact computations, a vertex recursion and an edge-by-edge DP, both give 26,615,510,712. A brute-force check for n = 4, 5, 6 agrees with the reduction.",
+  "confidence": 0.97,
+  "claims": [
+    {
+      "id": "C1",
+      "statement": "Goodman identity: #mono triangles = C(n,3) - (1/2) sum_v r_v b_v",
+      "status": "proved",
+      "evidence": "Each non-monochromatic triangle has exactly two bichromatic angles; each angle lies in exactly one triangle (PROOF.md §C1)"
+    },
+    {
+      "id": "C2",
+      "statement": "For n=10, m=20 and equality holds iff every red degree is in {4,5}",
+      "status": "proved",
+      "evidence": "r_v b_v <= 20 with equality iff {r_v,b_v}={4,5}; attained by the circulant C10(1,2) (PROOF.md §C2)"
+    },
+    {
+      "id": "C3",
+      "statement": "The answer equals the number of labelled graphs on {1..10} with all degrees in {4,5}",
+      "status": "proved",
+      "evidence": "Bijection between colourings and red-edge graphs (PROOF.md §C3)"
+    },
+    {
+      "id": "C4",
+      "statement": "That number is 26,615,510,712",
+      "status": "computed",
+      "evidence": "Two independent exact methods in scripts/count.py agree; per-k counts are in cert/degree45_counts.json; N(0)=66462606 is the count of labelled 4-regular graphs on 10 vertices"
+    }
+  ],
+  "certificates": [
+    {
+      "name": "degree45_counts",
+      "dataFile": "cert/degree45_counts.json",
+      "claim": "The number of simple graphs on labelled vertex set {1..10} with every degree in {4,5} is 26615510712, which equals sum_k C(10,k) N[k].",
+      "format": "JSON object with fields n=10; N, mapping the string k (0..10) to N(k), the number of labelled graphs on {1..10} in which vertices 1..k have degree 5 and vertices k+1..10 have degree 4; total, the weighted sum sum_k C(10,k)*N(k)."
+    }
+  ],
+  "leanProofFile": null
+}

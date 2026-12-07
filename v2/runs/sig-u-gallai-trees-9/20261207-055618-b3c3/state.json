@@ -3,7 +3,7 @@
   "track": "benchmark",
   "runId": "20261207-055618-b3c3",
   "createdAt": "2026-12-07T05:56:18.741Z",
-  "stage": "attack",
+  "stage": "verify",
   "status": "running",
   "routing": {
     "author": "claude",
@@ -13,7 +13,66 @@
     "problem": 3000000
   },
   "statementSha": "c885e4319f825d4d4bbb9079ed6c4e1018ef993136367a5e5bbf73951ab0feb5",
-  "steps": [],
+  "steps": [
+    {
+      "n": 1,
+      "stage": "attack",
+      "role": "attack",
+      "runtime": "claude",
+      "model": "claude-opus-5-5",
+      "budgetTokens": 2500000,
+      "packetTokensEstimate": 906,
+      "lessons": [],
+      "closedBook": true,
+      "dir": "steps/01-attack",
+      "cwd": "work",
+      "startedAt": "2026-12-07T05:56:18.763Z",
+      "status": "ok",
+      "identity": "claude:claude-opus-5-5:1138d33e-bd3d-4a69-ae23-e259319bfc99",
+      "usage": {
+        "inputTokens": 30,
+        "cacheWriteTokens": 23710,
+        "cacheReadTokens": 244709,
+        "outputTokens": 15997,
+        "totalTokens": 284446,
+        "costUsd": 0.5586818,
+        "model": "claude-opus-5-5",
+        "turns": 5,
+        "source": "result.modelUsage"
+      },
+      "detail": null,
+      "finishedAt": "2026-12-07T06:05:53.716Z"
+    },
+    {
+      "n": 2,
+      "stage": "verify",
+      "role": "cert-check",
+      "runtime": "manual",
+      "model": null,
+      "budgetTokens": 400000,
+      "packetTokensEstimate": 708,
+      "lessons": [],
+      "closedBook": false,
+      "dir": "steps/02-cert-check",
+      "cwd": "checkers/gallai-counts",
+      "startedAt": "2026-12-07T06:05:53.729Z",
+      "status": "pending",
+      "identity": "manual:default:c3d1b989-c752-467f-af28-4173eb48e36b",
+      "usage": {
+        "inputTokens": null,
+        "cacheWriteTokens": null,
+        "cacheReadTokens": null,
+        "outputTokens": null,
+        "totalTokens": null,
+        "costUsd": null,
+        "model": null,
+        "turns": null,
+        "source": "manual"
+      },
+      "detail": "Prompt written to /home/user/math-commons/v2/runs/sig-u-gallai-trees-9/20261207-055618-b3c3/steps/02-cert-check/prompt.md. Do the step, write a JSON answer matching /home/user/math-commons/v2/runs/sig-u-gallai-trees-9/20261207-055618-b3c3/steps/02-cert-check/schema.json to /home/user/math-commons/v2/runs/sig-u-gallai-trees-9/20261207-055618-b3c3/steps/02-cert-check/answer.json, then run `mc record`.",
+      "finishedAt": "2026-12-07T06:05:53.729Z"
+    }
+  ],
   "receipts": {
     "scout": {
       "statementSha": "c885e4319f825d4d4bbb9079ed6c4e1018ef993136367a5e5bbf73951ab0feb5",
@@ -29,11 +88,46 @@
       "verdict": "benchmark",
       "detail": "known-answer problem; answer committed as a salted hash",
       "tokens": 0
-    }
+    },
+    "peek": {
+      "flagged": false,
+      "matches": []
+    },
+    "web": {
+      "closedBook": true,
+      "searches": 0,
+      "fetches": 0,
+      "shell": 0,
+      "targets": []
+    },
+    "score": {
+      "ok": true,
+      "canonical": "54220780",
+      "detail": "matches the commitment",
+      "at": "2026-12-07T06:05:53.726Z"
+    },
+    "certificates": {}
   },
   "label": null,
   "reasons": [],
-  "pending": null,
+  "pending": {
+    "n": 2,
+    "role": "cert-check",
+    "cwd": "checkers/gallai-counts"
+  },
   "fixture": false,
-  "tag": "r3-sig-control"
+  "tag": "r3-sig-control",
+  "attack": {
+    "step": 1,
+    "identity": "claude:claude-opus-5-5:1138d33e-bd3d-4a69-ae23-e259319bfc99",
+    "certificates": [
+      {
+        "name": "gallai-counts",
+        "dataFile": "cert/gallai_counts.json",
+        "claim": "C6",
+        "format": "JSON with keys block_counts_b (b_n for n=2..9), rooted_counts_r (r_n), connected_counts_c (c_n), relation (R(x)=x exp(Bp(R(x))) with R=sum r_n x^n/n!, Bp(y)=sum b_n y^(n-1)/(n-1)!, and r_n=n c_n), bruteforce_c_n_le_8, answer_n9"
+      }
+    ],
+    "leanProof": null
+  }
 }

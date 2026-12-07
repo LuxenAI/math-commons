@@ -1,0 +1,6 @@
+{
+  "description": "For each k in 0..10, N[k] is the number of simple graphs on the labelled vertex set {1,...,10} in which vertices 1..k have degree exactly 5 and vertices k+1..10 have degree exactly 4. total = sum_{k=0}^{10} C(10,k) * N[k] is the number of simple graphs on {1,...,10} with every degree in {4,5}.",
+  "n": 10,
+  "N": {"0": 66462606, "1": 0, "2": 55843830, "3": 0, "4": 51087240, "5": 0, "6": 51087240, "7": 0, "8": 55843830, "9": 0, "10": 66462606},
+  "total": 26615510712
+}

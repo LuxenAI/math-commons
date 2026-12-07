@@ -1,0 +1,46 @@
+{
+  "answer": "945",
+  "kind": "integer",
+  "summary": "The maximum is 945. Taking all 105 divisors with Ω(d)=9 gives an antichain with W=945. For the upper bound, Lubell's uniform random chain no longer works because, among divisors with the same Ω, some lie on more maximal chains than others. I replaced it with a non-uniform measure on maximal chains, built from an integer flow certificate between consecutive levels (checked with exact arithmetic). That measure gives the LYM inequality Σ|S_k|/N_k ≤ 1, so W(S) ≤ max_k k·N_k = 9·105 = 945.",
+  "confidence": 0.97,
+  "claims": [
+    {
+      "id": "C1",
+      "statement": "Rank sizes N_k = #{d | N : Ω(d)=k} are 1,5,14,29,49,71,91,105,110,105,91,71,49,29,14,5,1; max_k k·N_k = 945 at k=9.",
+      "status": "computed",
+      "evidence": "Coefficients of Π(1+x+…+x^e), e∈{6,4,3,2,1}; scripts/levels.py and scripts/check.py"
+    },
+    {
+      "id": "C2",
+      "statement": "For each k=0..15 there are nonnegative integer weights on cover pairs (rank k to k+1). Each rank-k element's weights sum to N_{k+1}, and each rank-(k+1) element's weights sum to N_k.",
+      "status": "computed",
+      "evidence": "cert/regular_flows.json, verified by scripts/check.py"
+    },
+    {
+      "id": "C3",
+      "statement": "There is a probability measure on maximal chains that hits every divisor x with probability 1/N_{Ω(x)}.",
+      "status": "proved",
+      "evidence": "Markov-chain construction from C2 with transition probabilities w/N_{k+1}, plus induction"
+    },
+    {
+      "id": "C4",
+      "statement": "LYM: every antichain S satisfies Σ_k |S_k|/N_k ≤ 1.",
+      "status": "proved",
+      "evidence": "Lubell double counting with the measure from C3"
+    },
+    {
+      "id": "C5",
+      "statement": "W(S) ≤ 945 for every antichain S.",
+      "status": "proved",
+      "evidence": "W = Σ (k N_k)(|S_k|/N_k) ≤ max k N_k, using C1 and C4"
+    },
+    {
+      "id": "C6",
+      "statement": "The level Ω=9 is an antichain with W = 9·105 = 945.",
+      "status": "proved",
+      "evidence": "If a|b and a≠b then Ω(a)<Ω(b)"
+    }
+  ],
+  "author": "claude:claude-opus-5-5:a87548d3-58bc-410e-82c9-f51e7dc6a5ab",
+  "canonical": "945"
+}
