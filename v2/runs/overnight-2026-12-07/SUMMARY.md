@@ -59,7 +59,7 @@ The Lean gate was not exercised. All 8 are same-runtime (Claude checked by Claud
 1. **Self-improving loop.**
    - Built: `lib/lessons.mjs` (post-mortems in [lessons/LESSONS.md](../../lessons/LESSONS.md), selection by role, tag and track under a token cap, never for the problem itself); `mc lessons add|show`; `mc metrics --since --out`, with per-tag tables, minutes, lessons injected and label notes.
    - [results/OVERNIGHT.md](../../results/OVERNIGHT.md) tracks tokens per verified result and solve rate per round.
-   - There are 11 post-mortems with 24 lesson lines.
+   - There are 12 post-mortems with 26 lesson lines.
    - Round-3 A/B: too small to show an effect, and the misses were on the verification side (see OVERNIGHT.md).
 2. **SIG competition prep.**
    - [research/sig-competition.md](../../research/sig-competition.md) states what is confirmed, how, and from which source. The official rules repository (SAIRcompetition/understanding-challenge-season1) was read verbatim, with sha256 recorded. Everything else is search-excerpt level and labelled so.

@@ -31,7 +31,7 @@ The practice items follow the format of the SAIR Understanding Challenge, as far
 ## Lessons loop
 
 How the loop worked tonight:
-- After each run I wrote a post-mortem with `mc lessons add` into [lessons/LESSONS.md](../lessons/LESSONS.md). There are now 11 entries and 24 `Lesson (role)` lines.
+- After each run I wrote a post-mortem with `mc lessons add` into [lessons/LESSONS.md](../lessons/LESSONS.md). There are now 12 entries and 26 `Lesson (role)` lines.
 - The harness put matching lessons into later packets. It never put a lesson into a packet for its own problem, and it dropped any line that named that problem.
 - Round 2's attack packets each carried 5 lessons from round 1. Round 3's lessons-arm attack packets carried 13.
 
