@@ -101,3 +101,12 @@ prints what a role would see.
 - Worked: Built the orbit framework (transitive group actions on the cube, orbit-sum polynomials), wrote C helpers for orbit enumeration, and ran searches over several group families; data and scripts are in the run's work directory.
 - Failed: Timed out at 25 minutes (1.25M tokens) with no construction, as the screen predicted for a crowded open target; the per-family searches each took minutes and were run one after another.
 - Lesson (attack): On an open construction problem with a short time box, write the search plan and the cheapest decisive test first, checkpoint partial data to files as you go, and run independent family searches in parallel rather than in sequence.
+
+## 2026-12-07 sig-u-kneser-z60-deficient/20261207-055620-5df7: unverified
+<!-- lesson {"problem":"sig-u-kneser-z60-deficient","run":"20261207-055620-5df7","track":"benchmark","tags":["sig-practice","understanding-style","additive-combinatorics"],"label":"unverified","tokens":70147,"minutes":28,"manualSteps":2} -->
+- Numbers: 70,147 runtime-reported tokens (2 manual step(s) not counted), 28 min wall clock; attack ok, cert-check ok, review ok.
+- Why not verified: review fail
+- Worked: Control arm. The (b) count was right: the cited lower bound plus explicit coset-union constructions for the upper bound, and the certificate passed an independent exact check.
+- Failed: The review failed part (a): the account of why the hardest step of the classical proof works rested on two false claims, each refuted by a small explicit counterexample. Both refuters reported no blocking gap in the main result and did not flag part (a).
+- Lesson (attack): When a problem asks why the hardest step of a known proof works, test every inequality or invariant you claim for that step on small explicit cases by computer before writing it; a plausible but false mechanism fails the review even when the numerical part is right.
+- Lesson (review): Check the explanatory part of a two-part answer as hard as the numerical part: search small cases for counterexamples to each claimed step, and fail a false mechanism even if the final number is correct.
