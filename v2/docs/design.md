@@ -29,12 +29,20 @@ three-person team does not need them.
 
 ## Headline metric
 
-**Tokens per verified result** = total tokens of every role in the counted runs (failed
-and over-budget runs included) ÷ number of runs whose computed label is `verified`.
+**Tokens per verified result** = total tokens of every role in the counted runs (failed,
+over-budget and unfinished runs included) ÷ number of runs whose computed label is `verified`.
 
 - Tokens are the runtime's own numbers: all input tokens (uncached, cache-write and
-  cache-read) plus output tokens. Nothing is estimated. If a runtime reports no usage,
-  the run is flagged `usage-missing` and the metric says how many runs lacked usage.
+  cache-read) plus output tokens. Nothing is estimated. If a step reports no total (a
+  manual step, or a runtime step stopped before it reported usage; a spent-budget skip
+  and a failed start under a minute excepted), the run is flagged `usage-missing`, the
+  headline is printed as a lower bound (≥) and the figure over fully metered runs is
+  given beside it.
+- An unfinished run (running, waiting on a manual step, abandoned) counts as
+  `incomplete`: its tokens count and it stays in the solve-rate denominator. Tokens per
+  *strictly* verified result is printed next to the headline: verified with
+  `requireDifferentRuntime` on, a different-runtime review, and no same-runtime or
+  every-claim-cited note.
 - Reported per track. The benchmark track is the comparable number, because a wrong
   answer cannot be labelled verified there.
 - It is the reciprocal of the landscape report's suggested "verified solves per million
@@ -176,6 +184,9 @@ a receipt bound to the data hash, checker hash and checker identity.
 - Packets: role prompt (static, cache-friendly prefix), then the problem, then only
   the files that role needs, each capped; larger files go by path, hash and head. No
   transcript is ever passed between roles.
+- Lessons from `lessons/LESSONS.md` never reach a packet for a problem they name by id,
+  the id's number, the Lean declaration or a distinctive title word, and `mc lessons add`
+  refuses text that names a bank problem id or matches the run's own sealed answer.
 - Workers run in a bare configuration: no user MCP servers, project settings only, a
   short tool list, and no session persistence.
 
