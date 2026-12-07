@@ -1,6 +1,6 @@
 import { createHash, randomBytes } from 'node:crypto';
 import { appendFileSync, existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
-import { dirname, join, relative, resolve, sep } from 'node:path';
+import { dirname, isAbsolute, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 export const REPO_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -59,6 +59,8 @@ export function listFiles(root, { ignore = ['.git', '.lake', 'node_modules'] } =
 }
 
 export const rel = (from, path) => relative(from, path).split(sep).join('/');
+// Relative to from when the path lies inside it, otherwise absolute (an isolated step directory).
+export const relInside = (from, path) => { const r = rel(from, path); return r === '..' || r.startsWith('../') || isAbsolute(r) ? resolve(path) : r; };
 
 // Stable JSON: sorted keys, so hashes of records do not depend on key order.
 export function canonicalJson(value) {
