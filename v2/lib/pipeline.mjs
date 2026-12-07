@@ -64,15 +64,42 @@ export function routeRole(ctx, run, role) {
   return choice;
 }
 
-function runtimeSettings(ctx, runtime, role) {
+const WEB_TOOLS = ['WebSearch', 'WebFetch'];
+
+export function runtimeSettings(ctx, runtime, role, problem = null) {
   const base = ctx.config.runtimes?.[runtime] || {};
   const model = base.roleModels?.[role] || base.model || null;
-  return { ...base, model };
+  const settings = { ...base, model };
+  // Closed book: a benchmark answer that is published online can be looked up, which
+  // measures search, not solving. The attack on a benchmark problem gets no web tools.
+  if (role === 'attack' && problem?.track === 'benchmark' && ctx.config.attack?.closedBookBenchmark && settings.tools) {
+    const tools = (Array.isArray(settings.tools) ? settings.tools : String(settings.tools).split(',')).map(t => t.trim()).filter(t => t && !WEB_TOOLS.includes(t));
+    settings.tools = tools.join(',');
+    settings.closedBook = true;
+  }
+  return settings;
+}
+
+// Web use read from the worker's own transcript (Claude stream-json tool_use blocks).
+export function webUse(streamText) {
+  const out = { searches: 0, fetches: 0, targets: [] };
+  for (const line of String(streamText || '').split('\n')) {
+    if (!line.includes('"tool_use"')) continue;
+    let event;
+    try { event = JSON.parse(line); } catch { continue; }
+    for (const block of event?.message?.content || []) {
+      if (block?.type !== 'tool_use' || !WEB_TOOLS.includes(block.name)) continue;
+      if (block.name === 'WebSearch') out.searches++; else out.fetches++;
+      const target = String(block.input?.query ?? block.input?.url ?? '').slice(0, 160);
+      if (target && out.targets.length < 20 && !out.targets.includes(target)) out.targets.push(target);
+    }
+  }
+  return out;
 }
 
 async function modelStep(ctx, run, role, { files = [], notes = [], cwd, prepare = null }) {
   const runtime = routeRole(ctx, run, role);
-  const settings = runtimeSettings(ctx, runtime, role);
+  const settings = runtimeSettings(ctx, runtime, role, loadProblem(ctx.root, run.problem));
   const n = run.steps.length + 1;
   const dir = join(run.dir, 'steps', `${String(n).padStart(2, '0')}-${role}`);
   ensureDir(dir); ensureDir(cwd);
@@ -83,7 +110,7 @@ async function modelStep(ctx, run, role, { files = [], notes = [], cwd, prepare 
   const lessons = lessonsFor(ctx.root, { role, problem, config: ctx.config });
   const packet = buildPacket({ role, problem, statementSha: run.statementSha, files, notes, lessons, budgetTokens, cwd, config: ctx.config, root: ctx.root });
   const schema = readJson(join(ctx.root, 'schemas', `${role}.json`));
-  const step = { n, stage: run.stage, role, runtime, model: settings.model, budgetTokens, packetTokensEstimate: packet.tokens, lessons: lessons.map(l => l.from), dir: rel(run.dir, dir), cwd: rel(run.dir, cwd), startedAt: now() };
+  const step = { n, stage: run.stage, role, runtime, model: settings.model, budgetTokens, packetTokensEstimate: packet.tokens, lessons: lessons.map(l => l.from), closedBook: !!settings.closedBook, dir: rel(run.dir, dir), cwd: rel(run.dir, cwd), startedAt: now() };
   ctx.log?.(`step ${n}: ${role} on ${runtime}${settings.model ? ` (${settings.model})` : ''}, budget ${budgetTokens.toLocaleString('en-US')} tokens`);
   if (budgetTokens <= 0) {
     Object.assign(step, { status: 'over-budget', usage: null, identity: null, detail: 'problem budget already spent', finishedAt: now() });
@@ -240,6 +267,7 @@ async function stageAttack(ctx, run, problem) {
     .map(d => `runs/${run.problem}/${d.name}`);
   const peeks = [...new Set([...(stream.match(/bank\/benchmark\/[a-z0-9-]+\.json/g) || []), ...earlier])];
   run.receipts.peek = { flagged: peeks.length > 0, matches: peeks };
+  run.receipts.web = { closedBook: !!step.closedBook, ...webUse(stream) };
   if (!existsSync(join(work, 'PROOF.md'))) writeText(join(work, 'PROOF.md'), `# Proof\n\n${answer.proof || '(the attack step wrote no PROOF.md)'}\n`);
   const certificates = [];
   for (const cert of answer.certificates || []) {
@@ -379,6 +407,8 @@ export function computeLabel(ctx, run, problem) {
   const statuses = claims.map(c => String(c?.status || '').toLowerCase());
   if (statuses.length && statuses.every(s => s === 'cited')) notes.push('every claim is cited: the result is a literature lookup, not a new proof');
   if (problem.answer?.kind === 'boolean') notes.push('boolean answer: the commitment check alone has a 50% guess rate');
+  const web = r.web;
+  if (web && (web.searches || web.fetches)) notes.push(`the attack used the web (${web.searches} search(es), ${web.fetches} fetch(es))${problem.track === 'benchmark' ? ': a published answer may have been looked up' : ''}`);
   return { label: reasons.length ? 'unverified' : 'verified', reasons, policy, labelNotes: notes };
 }
 

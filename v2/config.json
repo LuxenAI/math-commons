@@ -79,5 +79,8 @@
       "screen"
     ],
     "maxTokens": 600
+  },
+  "attack": {
+    "closedBookBenchmark": true
   }
 }

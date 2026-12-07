@@ -96,3 +96,31 @@ test('a label earned under a relaxed policy says so, and cited-only results are 
   assert.equal(parsed.at(-1).meta.problem, 'fx-policy');
   assert.deepEqual(parsed.at(-1).lessons, [{ roles: ['attack'], text: 'generic' }]);
 });
+
+test('a benchmark attack runs closed book: no web tools, and the step says so', async () => {
+  const { root, ctx } = makeRoot({ problems: [problem('fx-closed'), { ...problem('fx-open-web'), track: 'open', answer: undefined }], script: { attack, review } });
+  const logPath = join(root, 'calls.jsonl');
+  ctx.env.MC_FAKE_LOG = logPath;
+  const run = await runProblem(ctx, 'fx-closed');
+  const step = run.steps.find(s => s.role === 'attack');
+  assert.equal(step.closedBook, true);
+  assert.deepEqual(run.receipts.web, { closedBook: true, searches: 0, fetches: 0, targets: [] });
+  const calls = readFileSync(logPath, 'utf8').trim().split('\n').map(l => JSON.parse(l));
+  const tools = c => c.argv[c.argv.indexOf('--tools') + 1];
+  const attackCall = calls.find(c => c.role === 'attack');
+  assert.ok(!tools(attackCall).includes('WebSearch') && !tools(attackCall).includes('WebFetch'), tools(attackCall));
+  assert.ok(tools(attackCall).includes('Bash'));
+  const reviewCall = calls.find(c => c.role === 'review');
+  assert.ok(!reviewCall || reviewCall.runtime !== 'claude' || tools(reviewCall).includes('WebSearch'));
+});
+
+test('web use is counted from the transcript', async () => {
+  const { webUse } = await import('../lib/pipeline.mjs');
+  const stream = [
+    JSON.stringify({ type: 'assistant', message: { content: [{ type: 'tool_use', name: 'WebSearch', input: { query: 'erdos 473 solved' } }, { type: 'text', text: 'hi' }] } }),
+    JSON.stringify({ type: 'assistant', message: { content: [{ type: 'tool_use', name: 'WebFetch', input: { url: 'https://example.org/x' } }] } }),
+    JSON.stringify({ type: 'assistant', message: { content: [{ type: 'tool_use', name: 'Bash', input: { command: 'ls' } }] } }),
+    'not json "tool_use"',
+  ].join('\n');
+  assert.deepEqual(webUse(stream), { searches: 1, fetches: 1, targets: ['erdos 473 solved', 'https://example.org/x'] });
+});
