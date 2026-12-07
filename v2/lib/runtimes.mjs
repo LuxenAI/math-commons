@@ -130,8 +130,10 @@ async function runClaude({ settings, prompt, schemaText, cwd, runDir, budgetToke
   // Claude Code prints one assistant event per content block, each repeating the
   // message's usage. Keep the largest value per field per message id, then sum.
   const messages = new Map();
+  const transcript = [];
   let streamTotal = 0, result = null, model = null, anonymous = 0;
   const onLine = (line, kill) => {
+    transcript.push(line);
     const event = parseLine(line);
     if (!event) return;
     if (event.type === 'system' && event.subtype === 'init' && usableModel(event.model)) model ||= event.model;
@@ -159,7 +161,7 @@ async function runClaude({ settings, prompt, schemaText, cwd, runDir, budgetToke
   let answer;
   if (result) answer = plainObject(result.structured_output) ? result.structured_output : parseJsonText(result.result);
   const failed = Boolean(result) && (result.is_error === true || result.subtype !== 'success');
-  return { exit, usage, answer, failed, error: failed ? claudeError(result) : null, sessionId };
+  return { exit, usage, answer, failed, error: failed ? claudeError(result) : null, sessionId, transcript: transcript.join('\n') };
 }
 
 // result.modelUsage covers the main agent and its subagents; result.usage only
@@ -209,8 +211,9 @@ async function runCodex({ settings, prompt, schemaPath, cwd, runDir, budgetToken
   // codex exec reports cumulative thread totals (turn.completed); each usage
   // event supersedes the previous one. It does not report per-message usage.
   let threadId = null, snapshot = null, turns = 0, model = null, lastMessage = null, turnFailed = false;
-  const errors = [];
+  const errors = [], transcript = [];
   const onLine = (line, kill) => {
+    transcript.push(line);
     const event = parseLine(line);
     if (!event) return;
     if (event.type === 'thread.started' && typeof event.thread_id === 'string' && event.thread_id.trim()) threadId ||= event.thread_id;
@@ -238,7 +241,7 @@ async function runCodex({ settings, prompt, schemaPath, cwd, runDir, budgetToken
   if (!answer && lastMessage) answer = parseJsonText(lastMessage);
   const usage = makeUsage({ ...(snapshot ? codexCounts(snapshot) : {}), model: model || settings.model || null,
     turns: turns || null, source: snapshot ? 'turn.completed' : 'none' });
-  return { exit, usage, answer, failed: turnFailed, error: errors.length ? errors.join(' | ').slice(0, 600) : null, sessionId: threadId || randomUUID() };
+  return { exit, usage, answer, failed: turnFailed, error: errors.length ? errors.join(' | ').slice(0, 600) : null, sessionId: threadId || randomUUID(), transcript: transcript.join('\n') };
 }
 
 // input_tokens includes cached input; split it so the four fields add up.
@@ -266,8 +269,10 @@ function classify({ runtime, bin, run, budgetTokens, timeoutMs }) {
 }
 
 /**
- * Run one model role. Returns { status, answer, usage, identity, detail } with
- * status 'ok' | 'failed' | 'over-budget' | 'timeout' | 'pending' (manual).
+ * Run one model role. Returns { status, answer, usage, identity, detail, transcript } with
+ * status 'ok' | 'failed' | 'over-budget' | 'timeout' | 'pending' (manual). transcript is
+ * the worker's stdout as the harness read it: stream.jsonl is a copy for humans that the
+ * worker can rewrite, so checks scan this one. A manual step has none.
  */
 export async function runRole({ runtime, settings = {}, prompt, schema, cwd, runDir, budgetTokens = Infinity, timeoutMs = 2_700_000, env = {} }) {
   budgetTokens ??= Infinity; timeoutMs ??= 2_700_000;
@@ -291,7 +296,7 @@ export async function runRole({ runtime, settings = {}, prompt, schema, cwd, run
   writeFileSync(join(runDir, 'stream.jsonl'), '');
   const startedAt = now();
   const run = !existsSync(cwd)
-    ? { exit: { startError: Object.assign(new Error(`working directory ${cwd} does not exist`), { code: 'NO_CWD' }), stderr: '' }, usage: makeUsage(), sessionId: randomUUID() }
+    ? { exit: { startError: Object.assign(new Error(`working directory ${cwd} does not exist`), { code: 'NO_CWD' }), stderr: '' }, usage: makeUsage(), sessionId: randomUUID(), transcript: '' }
     : runtime === 'claude'
       ? await runClaude({ settings, prompt, schemaText: JSON.stringify(schemaObject), cwd, runDir, budgetTokens, timeoutMs, env })
       : await runCodex({ settings, prompt, schemaPath, cwd, runDir, budgetTokens, timeoutMs, env });
@@ -301,7 +306,7 @@ export async function runRole({ runtime, settings = {}, prompt, schema, cwd, run
   if (run.exit.stderr?.trim()) writeText(join(runDir, 'stderr.txt'), run.exit.stderr);
   writeJson(join(runDir, 'usage.json'), { ...run.usage, runtime, identity, status, startedAt, finishedAt });
   if (run.answer) writeJson(join(runDir, 'answer.json'), run.answer);
-  return { status, answer: run.answer, usage: run.usage, identity, detail };
+  return { status, answer: run.answer, usage: run.usage, identity, detail, transcript: run.transcript };
 }
 
 /** Version checks only (plus `codex login status`); never starts a model session. */

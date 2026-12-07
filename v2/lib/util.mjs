@@ -1,6 +1,6 @@
 import { createHash, randomBytes } from 'node:crypto';
 import { appendFileSync, existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
-import { dirname, join, relative, resolve, sep } from 'node:path';
+import { dirname, isAbsolute, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 export const REPO_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -59,6 +59,8 @@ export function listFiles(root, { ignore = ['.git', '.lake', 'node_modules'] } =
 }
 
 export const rel = (from, path) => relative(from, path).split(sep).join('/');
+// Relative to from when the path lies inside it, otherwise absolute (an isolated step directory).
+export const relInside = (from, path) => { const r = rel(from, path); return r === '..' || r.startsWith('../') || isAbsolute(r) ? resolve(path) : r; };
 
 // Stable JSON: sorted keys, so hashes of records do not depend on key order.
 export function canonicalJson(value) {
@@ -67,6 +69,30 @@ export function canonicalJson(value) {
     return `{${Object.keys(value).sort().filter(k => value[k] !== undefined).map(k => `${JSON.stringify(k)}:${canonicalJson(value[k])}`).join(',')}}`;
   }
   return JSON.stringify(value);
+}
+
+// The JSON-Schema subset schemas/*.json use: type (one or a list), required, enum,
+// properties, additionalProperties: false, items. Returns "path: problem" strings.
+const typeOf = value => (value === null ? 'null' : Array.isArray(value) ? 'array' : typeof value);
+const TYPE_CHECKS = {
+  null: v => v === null, array: Array.isArray, object: v => typeOf(v) === 'object',
+  integer: Number.isInteger, number: Number.isFinite, string: v => typeof v === 'string', boolean: v => typeof v === 'boolean',
+};
+export function schemaErrors(schema, value, path = '$') {
+  if (!schema || typeof schema !== 'object') return [];
+  const types = schema.type === undefined ? null : [].concat(schema.type);
+  if (types && !types.some(t => Object.hasOwn(TYPE_CHECKS, t) && TYPE_CHECKS[t](value))) return [`${path}: expected ${types.join(' or ')}, got ${typeOf(value)}`];
+  const errors = [];
+  if (Array.isArray(schema.enum) && !schema.enum.includes(value)) errors.push(`${path}: ${JSON.stringify(value)} is not one of ${schema.enum.map(e => JSON.stringify(e)).join(', ')}`);
+  if (typeOf(value) === 'object') {
+    for (const key of schema.required || []) if (!Object.hasOwn(value, key)) errors.push(`${path}: missing "${key}"`);
+    for (const [key, v] of Object.entries(value)) {
+      if (schema.properties && Object.hasOwn(schema.properties, key)) errors.push(...schemaErrors(schema.properties[key], v, `${path}.${key}`));
+      else if (schema.additionalProperties === false) errors.push(`${path}: unexpected "${key}"`);
+    }
+  }
+  if (Array.isArray(value) && schema.items) value.forEach((v, i) => errors.push(...schemaErrors(schema.items, v, `${path}[${i}]`)));
+  return errors;
 }
 
 export function assertId(id) {
