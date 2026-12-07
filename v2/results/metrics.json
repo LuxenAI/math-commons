@@ -2,24 +2,24 @@
   "headline": "tokens per verified result",
   "definition": "all input (uncached, cache-write, cache-read) plus output tokens reported by the runtimes, over every counted run, divided by runs labelled verified",
   "overall": {
-    "runs": 14,
+    "runs": 15,
     "verified": 11,
     "refuted": 0,
-    "unverified": 3,
-    "tokens": 4276736,
-    "cacheReadTokens": 3531287,
-    "outputTokens": 146043,
-    "costUsd": 4.2559,
-    "costReported": 11,
-    "usageMissingRuns": 11,
+    "unverified": 4,
+    "tokens": 4346883,
+    "cacheReadTokens": 3582664,
+    "outputTokens": 153916,
+    "costUsd": 4.5108,
+    "costReported": 12,
+    "usageMissingRuns": 12,
     "byRole": {
       "audit-statement": {
         "steps": 2,
         "tokens": 225349
       },
       "attack": {
-        "steps": 17,
-        "tokens": 3612269
+        "steps": 18,
+        "tokens": 3682416
       },
       "review": {
         "steps": 2,
@@ -30,39 +30,39 @@
         "tokens": 284381
       }
     },
-    "tokensPerVerified": 388794,
-    "solveRate": 0.7857142857142857,
-    "cacheReadShare": 0.8256967463037233
+    "tokensPerVerified": 395171,
+    "solveRate": 0.7333333333333333,
+    "cacheReadShare": 0.8241914953772623
   },
   "tracks": {
     "benchmark": {
-      "runs": 12,
+      "runs": 13,
       "verified": 11,
       "refuted": 0,
-      "unverified": 1,
-      "tokens": 2014803,
-      "cacheReadTokens": 1505593,
-      "outputTokens": 129106,
-      "costUsd": 3.9367,
-      "costReported": 10,
-      "usageMissingRuns": 11,
+      "unverified": 2,
+      "tokens": 2084950,
+      "cacheReadTokens": 1556970,
+      "outputTokens": 136979,
+      "costUsd": 4.1916,
+      "costReported": 11,
+      "usageMissingRuns": 12,
       "byRole": {
         "audit-statement": {
           "steps": 2,
           "tokens": 225349
         },
         "attack": {
-          "steps": 15,
-          "tokens": 1634717
+          "steps": 16,
+          "tokens": 1704864
         },
         "review": {
           "steps": 2,
           "tokens": 154737
         }
       },
-      "tokensPerVerified": 183164,
-      "solveRate": 0.9166666666666666,
-      "cacheReadShare": 0.7472656135612266
+      "tokensPerVerified": 189541,
+      "solveRate": 0.8461538461538461,
+      "cacheReadShare": 0.7467661094990288
     },
     "open": {
       "runs": 2,
@@ -159,25 +159,25 @@
       "cacheReadShare": 0.9498456023113158
     },
     "r3-sig-control": {
-      "runs": 2,
+      "runs": 3,
       "verified": 2,
       "refuted": 0,
-      "unverified": 0,
-      "tokens": 334895,
-      "cacheReadTokens": 283319,
-      "outputTokens": 20476,
-      "costUsd": 0.7148,
-      "costReported": 2,
-      "usageMissingRuns": 2,
+      "unverified": 1,
+      "tokens": 405042,
+      "cacheReadTokens": 334696,
+      "outputTokens": 28349,
+      "costUsd": 0.9697,
+      "costReported": 3,
+      "usageMissingRuns": 3,
       "byRole": {
         "attack": {
-          "steps": 2,
-          "tokens": 334895
+          "steps": 3,
+          "tokens": 405042
         }
       },
-      "tokensPerVerified": 167448,
-      "solveRate": 1,
-      "cacheReadShare": 0.8459935203571268
+      "tokensPerVerified": 202521,
+      "solveRate": 0.6666666666666666,
+      "cacheReadShare": 0.8263241836649039
     },
     "r3-sig-lessons": {
       "runs": 1,
@@ -417,6 +417,25 @@
       "sameRuntimeAllowed": true,
       "minutes": 25,
       "lessonsInjected": 4,
+      "manualSteps": 2
+    },
+    {
+      "problem": "sig-u-kneser-z60-deficient",
+      "runId": "20261207-055620-5df7",
+      "track": "benchmark",
+      "tag": "r3-sig-control",
+      "label": "unverified",
+      "tokens": 70147,
+      "reasons": [
+        "review fail"
+      ],
+      "labelNotes": [
+        "review came from the same runtime (allowed by policy for this label)",
+        "1 of 3 claims are cited, not proved here"
+      ],
+      "sameRuntimeAllowed": true,
+      "minutes": 28,
+      "lessonsInjected": 3,
       "manualSteps": 2
     },
     {

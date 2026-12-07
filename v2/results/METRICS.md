@@ -4,9 +4,9 @@ Headline: **tokens per verified result** (lower is better). all input (uncached,
 
 | Track | Runs | Verified | Refuted | Unverified | Tokens | Tokens per verified result | Solve rate | Cache-read share | CLI-reported USD |
 |---|---|---|---|---|---|---|---|---|---|
-| benchmark | 12 | 11 | 0 | 1 | 2,014,803 | **183,164** | 92% | 75% | $3.94 (10 steps) |
+| benchmark | 13 | 11 | 0 | 2 | 2,084,950 | **189,541** | 85% | 75% | $4.19 (11 steps) |
 | open | 2 | 0 | 0 | 2 | 2,261,933 | **n/a** | 0% | 90% | $0.32 (1 step) |
-| all | 14 | 11 | 0 | 3 | 4,276,736 | **388,794** | 79% | 83% | $4.26 (11 steps) |
+| all | 15 | 11 | 0 | 4 | 4,346,883 | **395,171** | 73% | 82% | $4.51 (12 steps) |
 
 ## By tag
 
@@ -15,12 +15,12 @@ Headline: **tokens per verified result** (lower is better). all input (uncached,
 | r1-baseline | 4 | 3 | 0 | 1 | 1,393,090 | **464,363** | 75% |
 | r2-closed | 3 | 2 | 0 | 1 | 298,483 | **149,242** | 67% |
 | r3-open | 1 | 0 | 0 | 1 | 1,247,428 | **n/a** | 0% |
-| r3-sig-control | 2 | 2 | 0 | 0 | 334,895 | **167,448** | 100% |
+| r3-sig-control | 3 | 2 | 0 | 1 | 405,042 | **202,521** | 67% |
 | r3-sig-lessons | 1 | 1 | 0 | 0 | 70,774 | **70,774** | 100% |
 
 8 verified run(s) were labelled with a same-runtime review allowed (`--allow-same-runtime`).
 
-11 run(s) include a step with no reported usage (manual steps); their tokens are undercounted.
+12 run(s) include a step with no reported usage (manual steps); their tokens are undercounted.
 
 ## Runs
 
@@ -39,4 +39,5 @@ Headline: **tokens per verified result** (lower is better). all input (uncached,
 | frobenius-6-9-20 | [20261130-045646-6c56](../runs/frobenius-6-9-20/20261130-045646-6c56/RESULT.md) | benchmark |  | verified | 252,860 | 2 | 0 |  |
 | sig-u-discrete-chebyshev-6-14 | [20261207-055617-9218](../runs/sig-u-discrete-chebyshev-6-14/20261207-055617-9218/RESULT.md) | benchmark | r3-sig-lessons | verified | 70,774 (+2 manual) | 6 | 17 | review came from the same runtime (allowed by policy for this label) |
 | sig-u-gallai-trees-9 | [20261207-055618-b3c3](../runs/sig-u-gallai-trees-9/20261207-055618-b3c3/RESULT.md) | benchmark | r3-sig-control | verified | 284,446 (+2 manual) | 25 | 4 | review came from the same runtime (allowed by policy for this label); 1 of 7 claims are cited, not proved here |
+| sig-u-kneser-z60-deficient | [20261207-055620-5df7](../runs/sig-u-kneser-z60-deficient/20261207-055620-5df7/RESULT.md) | benchmark | r3-sig-control | unverified | 70,147 (+2 manual) | 28 | 3 | review fail; review came from the same runtime (allowed by policy for this label); 1 of 3 claims are cited, not proved here |
 | sig-u-rsk-involution-shapes | [20261207-055622-62ea](../runs/sig-u-rsk-involution-shapes/20261207-055622-62ea/RESULT.md) | benchmark | r3-sig-control | verified | 50,449 (+2 manual) | 13 | 3 | review came from the same runtime (allowed by policy for this label); 4 of 6 claims are cited, not proved here |
