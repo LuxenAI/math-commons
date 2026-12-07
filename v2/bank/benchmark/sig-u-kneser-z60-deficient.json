@@ -1,0 +1,33 @@
+{
+  "id": "sig-u-kneser-z60-deficient",
+  "track": "benchmark",
+  "title": "Where Cauchy–Davenport fails in Z/60Z",
+  "statement": "Work in the cyclic group Z/60Z. For subsets A, B ⊆ Z/60Z, let A + B = {a + b mod 60 : a ∈ A, b ∈ B}. For integers 1 ≤ r, s ≤ 60, define μ(r, s) = min{ |A + B| : A, B ⊆ Z/60Z, |A| = r, |B| = s }. In Z/pZ with p prime, the Cauchy–Davenport theorem says this minimum equals min(p, r + s − 1). Call an ordered pair (r, s) deficient if μ(r, s) < min(60, r + s − 1).\n(a) In PROOF.md, state the key idea of the proof of Kneser's theorem, the generalisation of Cauchy–Davenport to abelian groups, and explain why its hardest step works.\n(b) How many ordered pairs (r, s) with 1 ≤ r ≤ 60 and 1 ≤ s ≤ 60 are deficient? Give the answer as an integer.",
+  "source": {
+    "url": "https://terrytao.wordpress.com/2026/12/04/new-sair-competition-the-understanding-challenge/",
+    "citation": "Original practice item written overnight 2026-12-07 in the style of the SAIR/Susquehanna Understanding Challenge (not an official problem). Named result: Kneser's theorem (1953). For nonempty finite A, B in an abelian group, let H = {g : g + A + B = A + B} be the stabilizer of A + B. Then |A + B| ≥ |A + H| + |B + H| − |H|. In Z/pZ it reduces to the Cauchy–Davenport theorem |A + B| ≥ min(p, |A| + |B| − 1). (M. Kneser, Abschätzung der asymptotischen Dichte von Summenmengen, Math. Z. 58 (1953) 459–484; H. Davenport, On the addition of residue classes, J. London Math. Soc. 10 (1935) 30–32; M. B. Nathanson, Additive Number Theory: Inverse Problems and the Geometry of Sumsets, GTM 165, Springer (1996), Ch. 4; T. Tao, V. Vu, Additive Combinatorics, Cambridge Univ. Press (2006), Sec. 5.2; S. Eliahou, M. Kervaire, A. Plagne, Optimally small sumsets in finite abelian groups, J. Number Theory 101 (2003) 338–348.)",
+    "license": "MIT (math-commons v2)"
+  },
+  "tags": [
+    "sig-practice",
+    "understanding-style",
+    "additive-combinatorics"
+  ],
+  "answer": {
+    "kind": "integer",
+    "salt": "8a775457ef81db4aeeaf34be2d0afd25",
+    "commitment": "sha256:c213a4de2c9cae9587122f3d5cf701b028a87b96174ffb8a439653f4da2c6ffa"
+  },
+  "budget": {
+    "tokens": 3000000
+  },
+  "provenance": {
+    "writtenBy": "workflow writer agent",
+    "answerChecks": [
+      "writer exact script re-run unmodified by a separate agent",
+      "independent blind solve by a fresh agent (exact computation)",
+      "well-posedness critic"
+    ],
+    "difficulty": "easy"
+  }
+}

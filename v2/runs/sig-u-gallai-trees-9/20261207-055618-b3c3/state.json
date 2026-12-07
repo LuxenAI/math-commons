@@ -1,0 +1,39 @@
+{
+  "problem": "sig-u-gallai-trees-9",
+  "track": "benchmark",
+  "runId": "20261207-055618-b3c3",
+  "createdAt": "2026-12-07T05:56:18.741Z",
+  "stage": "attack",
+  "status": "running",
+  "routing": {
+    "author": "claude",
+    "reviewer": "manual"
+  },
+  "budget": {
+    "problem": 3000000
+  },
+  "statementSha": "c885e4319f825d4d4bbb9079ed6c4e1018ef993136367a5e5bbf73951ab0feb5",
+  "steps": [],
+  "receipts": {
+    "scout": {
+      "statementSha": "c885e4319f825d4d4bbb9079ed6c4e1018ef993136367a5e5bbf73951ab0feb5",
+      "source": {
+        "url": "https://terrytao.wordpress.com/2026/12/04/new-sair-competition-the-understanding-challenge/",
+        "citation": "Original practice item written overnight 2026-12-07 in the style of the SAIR/Susquehanna Understanding Challenge (not an official problem). Named result: Brooks' theorem in its list-colouring form (Borodin 1977; Erdős–Rubin–Taylor 1979): a connected graph G is degree-choosable, that is colourable from any lists with |L(v)| ≥ deg(v), unless every block of G is a complete graph or an odd cycle (G is a Gallai tree). Brooks' bound χ(G) ≤ Δ(G), for connected G other than complete graphs and odd cycles, follows. (R. L. Brooks, On colouring the nodes of a network, Proc. Cambridge Philos. Soc. 37 (1941) 194–197; O. V. Borodin, Criterion of chromaticity of a degree prescription (in Russian), Abstracts of IV All-Union Conf. on Theoretical Cybernetics, Novosibirsk (1977) 127–128; P. Erdős, A. L. Rubin, H. Taylor, Choosability in graphs, Proc. West Coast Conf. on Combinatorics, Graph Theory and Computing (Arcata 1979), Congr. Numer. 26 (1980) 125–157; A. V. Kostochka, M. Stiebitz, B. Wirth, The colour theorems of Brooks and Gallai extended, Discrete Math. 162 (1996) 299–303; F. Harary, E. M. Palmer, Graphical Enumeration, Academic Press (1973), for the block decomposition of labelled graphs.)",
+        "license": "MIT (math-commons v2)"
+      },
+      "pinnedAt": "2026-12-07T05:56:18.760Z",
+      "tokens": 0
+    },
+    "screen": {
+      "verdict": "benchmark",
+      "detail": "known-answer problem; answer committed as a salted hash",
+      "tokens": 0
+    }
+  },
+  "label": null,
+  "reasons": [],
+  "pending": null,
+  "fixture": false,
+  "tag": "r3-sig-control"
+}

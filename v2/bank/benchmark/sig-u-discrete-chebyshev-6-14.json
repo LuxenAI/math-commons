@@ -1,0 +1,33 @@
+{
+  "id": "sig-u-discrete-chebyshev-6-14",
+  "track": "benchmark",
+  "title": "Chebyshev's extremal growth on an integer grid",
+  "statement": "Named result (Chebyshev, 1854). If P is a real polynomial of degree at most n with |P(x)| <= 1 for all x in [-1, 1], then |P(x)| <= |T_n(x)| for every real x with |x| >= 1, where T_n is the Chebyshev polynomial defined by T_n(cos t) = cos(nt).\n\n(a) In PROOF.md, state the key idea of the proof and explain why its hardest step works.\n\n(b) Pushed question. Let S be the set of all polynomials P with real coefficients and degree at most 6 such that |P(k)| <= 1 for each of the 15 integers k = 0, 1, 2, ..., 14. Nothing is required of P at non-integer points. Determine the maximum value of P(15) over all P in S (this maximum exists). Give the answer as a reduced fraction p/q.",
+  "source": {
+    "url": "https://terrytao.wordpress.com/2026/12/04/new-sair-competition-the-understanding-challenge/",
+    "citation": "Original practice item written overnight 2026-12-07 in the style of the SAIR/Susquehanna Understanding Challenge (not an official problem). Named result: Chebyshev's extremal theorem: if P is a real polynomial of degree at most n with |P(x)| <= 1 for all x in [-1, 1], then |P(x)| <= |T_n(x)| for every real x with |x| >= 1, where T_n(cos t) = cos(nt). In particular the leading coefficient of P is at most 2^(n-1) in absolute value. Equality at a point with |x| > 1 holds only for P = +-T_n. (P. L. Chebyshev, Theorie des mecanismes connus sous le nom de parallelogrammes (1854); modern account: T. J. Rivlin, Chebyshev Polynomials: From Approximation Theory to Algebra and Number Theory, 2nd ed., Wiley, 1990, Chapter 2.)",
+    "license": "MIT (math-commons v2)"
+  },
+  "tags": [
+    "sig-practice",
+    "understanding-style",
+    "inequalities-polynomials"
+  ],
+  "answer": {
+    "kind": "rational",
+    "salt": "042d4d2143bb4d96ea2c16a48cabf79d",
+    "commitment": "sha256:8ab59be8f0bd32e139350ea77754c501de783de5e3f2a461043feda5f1f6f97c"
+  },
+  "budget": {
+    "tokens": 3000000
+  },
+  "provenance": {
+    "writtenBy": "workflow writer agent",
+    "answerChecks": [
+      "writer exact script re-run unmodified by a separate agent",
+      "independent blind solve by a fresh agent (exact computation)",
+      "well-posedness critic"
+    ],
+    "difficulty": "easy"
+  }
+}

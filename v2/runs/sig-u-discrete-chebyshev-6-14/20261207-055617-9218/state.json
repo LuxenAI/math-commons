@@ -1,0 +1,39 @@
+{
+  "problem": "sig-u-discrete-chebyshev-6-14",
+  "track": "benchmark",
+  "runId": "20261207-055617-9218",
+  "createdAt": "2026-12-07T05:56:17.726Z",
+  "stage": "attack",
+  "status": "running",
+  "routing": {
+    "author": "claude",
+    "reviewer": "manual"
+  },
+  "budget": {
+    "problem": 3000000
+  },
+  "statementSha": "db1a3b51ef609423226a895c030aa11fa686dc5a6ba9251bbf8cc51b2f7e93bd",
+  "steps": [],
+  "receipts": {
+    "scout": {
+      "statementSha": "db1a3b51ef609423226a895c030aa11fa686dc5a6ba9251bbf8cc51b2f7e93bd",
+      "source": {
+        "url": "https://terrytao.wordpress.com/2026/12/04/new-sair-competition-the-understanding-challenge/",
+        "citation": "Original practice item written overnight 2026-12-07 in the style of the SAIR/Susquehanna Understanding Challenge (not an official problem). Named result: Chebyshev's extremal theorem: if P is a real polynomial of degree at most n with |P(x)| <= 1 for all x in [-1, 1], then |P(x)| <= |T_n(x)| for every real x with |x| >= 1, where T_n(cos t) = cos(nt). In particular the leading coefficient of P is at most 2^(n-1) in absolute value. Equality at a point with |x| > 1 holds only for P = +-T_n. (P. L. Chebyshev, Theorie des mecanismes connus sous le nom de parallelogrammes (1854); modern account: T. J. Rivlin, Chebyshev Polynomials: From Approximation Theory to Algebra and Number Theory, 2nd ed., Wiley, 1990, Chapter 2.)",
+        "license": "MIT (math-commons v2)"
+      },
+      "pinnedAt": "2026-12-07T05:56:17.740Z",
+      "tokens": 0
+    },
+    "screen": {
+      "verdict": "benchmark",
+      "detail": "known-answer problem; answer committed as a salted hash",
+      "tokens": 0
+    }
+  },
+  "label": null,
+  "reasons": [],
+  "pending": null,
+  "fixture": false,
+  "tag": "r3-sig-lessons"
+}

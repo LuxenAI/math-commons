@@ -1,0 +1,39 @@
+{
+  "problem": "sig-u-rsk-involution-shapes",
+  "track": "benchmark",
+  "runId": "20261207-055622-62ea",
+  "createdAt": "2026-12-07T05:56:22.777Z",
+  "stage": "attack",
+  "status": "running",
+  "routing": {
+    "author": "claude",
+    "reviewer": "manual"
+  },
+  "budget": {
+    "problem": 3000000
+  },
+  "statementSha": "90539b669392cf98d2bf53d10d26659b87da9e538ba88e99aaf631fa4185d0a6",
+  "steps": [],
+  "receipts": {
+    "scout": {
+      "statementSha": "90539b669392cf98d2bf53d10d26659b87da9e538ba88e99aaf631fa4185d0a6",
+      "source": {
+        "url": "https://terrytao.wordpress.com/2026/12/04/new-sair-competition-the-understanding-challenge/",
+        "citation": "Original practice item written overnight 2026-12-07 in the style of the SAIR/Susquehanna Understanding Challenge (not an official problem). Named result: The Robinson–Schensted correspondence, with four ingredients: Schensted's theorem (longest increasing subsequence = first-row length, longest decreasing subsequence = number of rows), the symmetry theorem P(w^{-1}) = Q(w), Schützenberger's theorem that an involution's fixed points are counted by the odd-length columns of its tableau, and the Frame–Robinson–Thrall hook length formula. The Erdős–Szekeres theorem is the special case that a shape with more than ab cells cannot fit in an a×b box. (C. Schensted, Longest increasing and decreasing subsequences, Canad. J. Math. 13 (1961) 179–191; M.-P. Schützenberger, Quelques remarques sur une construction de Schensted, Math. Scand. 12 (1963) 117–128; J. S. Frame, G. de B. Robinson, R. M. Thrall, The hook graphs of the symmetric group, Canad. J. Math. 6 (1954) 316–324; D. E. Knuth, The Art of Computer Programming Vol. 3, Sec. 5.1.4; R. P. Stanley, Enumerative Combinatorics Vol. 2 (1999), Secs. 7.11–7.13; P. Erdős, G. Szekeres, A combinatorial problem in geometry, Compositio Math. 2 (1935) 463–470.)",
+        "license": "MIT (math-commons v2)"
+      },
+      "pinnedAt": "2026-12-07T05:56:22.806Z",
+      "tokens": 0
+    },
+    "screen": {
+      "verdict": "benchmark",
+      "detail": "known-answer problem; answer committed as a salted hash",
+      "tokens": 0
+    }
+  },
+  "label": null,
+  "reasons": [],
+  "pending": null,
+  "fixture": false,
+  "tag": "r3-sig-control"
+}

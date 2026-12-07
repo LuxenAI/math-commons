@@ -1,0 +1,39 @@
+{
+  "problem": "sig-u-kneser-z60-deficient",
+  "track": "benchmark",
+  "runId": "20261207-055620-5df7",
+  "createdAt": "2026-12-07T05:56:20.761Z",
+  "stage": "attack",
+  "status": "running",
+  "routing": {
+    "author": "claude",
+    "reviewer": "manual"
+  },
+  "budget": {
+    "problem": 3000000
+  },
+  "statementSha": "55e659a85e8d7b82283ca27f1159512306f6154e5c0dc125419e80ad19b2e419",
+  "steps": [],
+  "receipts": {
+    "scout": {
+      "statementSha": "55e659a85e8d7b82283ca27f1159512306f6154e5c0dc125419e80ad19b2e419",
+      "source": {
+        "url": "https://terrytao.wordpress.com/2026/12/04/new-sair-competition-the-understanding-challenge/",
+        "citation": "Original practice item written overnight 2026-12-07 in the style of the SAIR/Susquehanna Understanding Challenge (not an official problem). Named result: Kneser's theorem (1953). For nonempty finite A, B in an abelian group, let H = {g : g + A + B = A + B} be the stabilizer of A + B. Then |A + B| ≥ |A + H| + |B + H| − |H|. In Z/pZ it reduces to the Cauchy–Davenport theorem |A + B| ≥ min(p, |A| + |B| − 1). (M. Kneser, Abschätzung der asymptotischen Dichte von Summenmengen, Math. Z. 58 (1953) 459–484; H. Davenport, On the addition of residue classes, J. London Math. Soc. 10 (1935) 30–32; M. B. Nathanson, Additive Number Theory: Inverse Problems and the Geometry of Sumsets, GTM 165, Springer (1996), Ch. 4; T. Tao, V. Vu, Additive Combinatorics, Cambridge Univ. Press (2006), Sec. 5.2; S. Eliahou, M. Kervaire, A. Plagne, Optimally small sumsets in finite abelian groups, J. Number Theory 101 (2003) 338–348.)",
+        "license": "MIT (math-commons v2)"
+      },
+      "pinnedAt": "2026-12-07T05:56:20.793Z",
+      "tokens": 0
+    },
+    "screen": {
+      "verdict": "benchmark",
+      "detail": "known-answer problem; answer committed as a salted hash",
+      "tokens": 0
+    }
+  },
+  "label": null,
+  "reasons": [],
+  "pending": null,
+  "fixture": false,
+  "tag": "r3-sig-control"
+}

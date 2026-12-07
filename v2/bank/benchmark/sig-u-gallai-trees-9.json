@@ -1,0 +1,33 @@
+{
+  "id": "sig-u-gallai-trees-9",
+  "track": "benchmark",
+  "title": "Counting the exceptions to degree-choosability (list Brooks)",
+  "statement": "All graphs are finite and simple. For a graph G, a list assignment gives each vertex v a finite set L(v) of positive integers. An L-colouring is a map c with c(v) ∈ L(v) for every vertex v and c(u) ≠ c(v) for every edge uv. G is degree-choosable if G has an L-colouring for every list assignment with |L(v)| ≥ deg_G(v) for all vertices v.\n(a) In PROOF.md, state the key idea of the proof of Brooks' theorem in its list form, the Borodin / Erdős–Rubin–Taylor characterisation of degree-choosable graphs, and explain why its hardest step works.\n(b) Count the connected graphs G with vertex set {1, 2, …, 9} that are not degree-choosable. Graphs are labelled: two graphs on {1, …, 9} are different whenever their edge sets differ, even if they are isomorphic. Give the answer as an integer.",
+  "source": {
+    "url": "https://terrytao.wordpress.com/2026/12/04/new-sair-competition-the-understanding-challenge/",
+    "citation": "Original practice item written overnight 2026-12-07 in the style of the SAIR/Susquehanna Understanding Challenge (not an official problem). Named result: Brooks' theorem in its list-colouring form (Borodin 1977; Erdős–Rubin–Taylor 1979): a connected graph G is degree-choosable, that is colourable from any lists with |L(v)| ≥ deg(v), unless every block of G is a complete graph or an odd cycle (G is a Gallai tree). Brooks' bound χ(G) ≤ Δ(G), for connected G other than complete graphs and odd cycles, follows. (R. L. Brooks, On colouring the nodes of a network, Proc. Cambridge Philos. Soc. 37 (1941) 194–197; O. V. Borodin, Criterion of chromaticity of a degree prescription (in Russian), Abstracts of IV All-Union Conf. on Theoretical Cybernetics, Novosibirsk (1977) 127–128; P. Erdős, A. L. Rubin, H. Taylor, Choosability in graphs, Proc. West Coast Conf. on Combinatorics, Graph Theory and Computing (Arcata 1979), Congr. Numer. 26 (1980) 125–157; A. V. Kostochka, M. Stiebitz, B. Wirth, The colour theorems of Brooks and Gallai extended, Discrete Math. 162 (1996) 299–303; F. Harary, E. M. Palmer, Graphical Enumeration, Academic Press (1973), for the block decomposition of labelled graphs.)",
+    "license": "MIT (math-commons v2)"
+  },
+  "tags": [
+    "sig-practice",
+    "understanding-style",
+    "graph-colouring"
+  ],
+  "answer": {
+    "kind": "integer",
+    "salt": "6b8652640e3daaecdaf16676e9d7680f",
+    "commitment": "sha256:f067ef312f609e0c77b989f83c167d00a7d15294328dfcc4ee993117eaeb4db6"
+  },
+  "budget": {
+    "tokens": 3000000
+  },
+  "provenance": {
+    "writtenBy": "workflow writer agent",
+    "answerChecks": [
+      "writer exact script re-run unmodified by a separate agent",
+      "independent blind solve by a fresh agent (exact computation)",
+      "well-posedness critic"
+    ],
+    "difficulty": "medium"
+  }
+}

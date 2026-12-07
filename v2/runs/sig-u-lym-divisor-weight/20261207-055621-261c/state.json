@@ -1,0 +1,39 @@
+{
+  "problem": "sig-u-lym-divisor-weight",
+  "track": "benchmark",
+  "runId": "20261207-055621-261c",
+  "createdAt": "2026-12-07T05:56:21.779Z",
+  "stage": "attack",
+  "status": "running",
+  "routing": {
+    "author": "claude",
+    "reviewer": "manual"
+  },
+  "budget": {
+    "problem": 3000000
+  },
+  "statementSha": "d25dbc6678d4811a6b52ec0c2401162897d8fc63963ccacebe1f463ca7a922c9",
+  "steps": [],
+  "receipts": {
+    "scout": {
+      "statementSha": "d25dbc6678d4811a6b52ec0c2401162897d8fc63963ccacebe1f463ca7a922c9",
+      "source": {
+        "url": "https://terrytao.wordpress.com/2026/12/04/new-sair-competition-the-understanding-challenge/",
+        "citation": "Original practice item written overnight 2026-12-07 in the style of the SAIR/Susquehanna Understanding Challenge (not an official problem). Named result: The LYM inequality (Lubell–Yamamoto–Meshalkin), which gives Sperner's theorem, in its divisor-lattice (multiset) form: the lattice of divisors of an integer is an LYM poset, by the normalized matching property for products of chains. (D. Lubell, A short proof of Sperner's lemma, J. Combin. Theory 1 (1966) 299; K. Yamamoto, Logarithmic order of free distributive lattice, J. Math. Soc. Japan 6 (1954) 343–353; L. D. Meshalkin, Generalization of Sperner's theorem on the number of subsets of a finite set, Theory Probab. Appl. 8 (1963) 203–204; N. G. de Bruijn, C. van Ebbenhorst Tengbergen, D. Kruyswijk, On the set of divisors of a number, Nieuw Arch. Wisk. (2) 23 (1951) 191–193; W. N. Hsieh, D. J. Kleitman, Normalized matching in direct products of partial orders, Stud. Appl. Math. 52 (1973) 285–289; L. H. Harper, The morphology of partially ordered sets, J. Combin. Theory Ser. A 17 (1974) 44–58; K. Engel, Sperner Theory, Cambridge Univ. Press (1997).)",
+        "license": "MIT (math-commons v2)"
+      },
+      "pinnedAt": "2026-12-07T05:56:21.791Z",
+      "tokens": 0
+    },
+    "screen": {
+      "verdict": "benchmark",
+      "detail": "known-answer problem; answer committed as a salted hash",
+      "tokens": 0
+    }
+  },
+  "label": null,
+  "reasons": [],
+  "pending": null,
+  "fixture": false,
+  "tag": "r3-sig-lessons"
+}

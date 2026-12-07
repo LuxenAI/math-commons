@@ -1,0 +1,33 @@
+{
+  "id": "sig-u-goodman-k10-extremal",
+  "track": "benchmark",
+  "title": "Counting Goodman-extremal colourings of K_10",
+  "statement": "Named result (Goodman, 1959). Every colouring of the edges of the complete graph K_n with two colours has at least C(n,3) - floor((n/2) * floor(((n-1)/2)^2)) monochromatic triangles, and this bound is sharp.\n\n(a) In PROOF.md, state the key idea of Goodman's proof and explain why its hardest step works.\n\n(b) Pushed question. Let the vertex set of K_10 be {1, 2, ..., 10}. A colouring assigns red or blue to each of the 45 edges. Two colourings are different when some edge receives different colours, so there are exactly 2^45 colourings. No symmetry is factored out: relabelling the vertices or swapping the two colours generally gives a different colouring. A triangle (a set of 3 vertices) is monochromatic when its 3 edges all have the same colour. Let m be the minimum number of monochromatic triangles over all 2^45 colourings. How many of the 2^45 colourings have exactly m monochromatic triangles? Give the answer as an integer.",
+  "source": {
+    "url": "https://terrytao.wordpress.com/2026/12/04/new-sair-competition-the-understanding-challenge/",
+    "citation": "Original practice item written overnight 2026-12-07 in the style of the SAIR/Susquehanna Understanding Challenge (not an official problem). Named result: Goodman's theorem (1959): every red/blue colouring of the edges of K_n has at least C(n,3) - floor((n/2) * floor(((n-1)/2)^2)) monochromatic triangles, and this bound is sharp. (A. W. Goodman, On sets of acquaintances and strangers at any party, Amer. Math. Monthly 66 (1959) 778-783.)",
+    "license": "MIT (math-commons v2)"
+  },
+  "tags": [
+    "sig-practice",
+    "understanding-style",
+    "probabilistic-and-counting-arguments-in-graphs"
+  ],
+  "answer": {
+    "kind": "integer",
+    "salt": "e6653e8466b7fcc337b0d134c6ea6634",
+    "commitment": "sha256:da15ed5185c4e8a49925102f7bf45b9b8f91bcc71c716f5a7bb92755edf60a9c"
+  },
+  "budget": {
+    "tokens": 3000000
+  },
+  "provenance": {
+    "writtenBy": "workflow writer agent",
+    "answerChecks": [
+      "writer exact script re-run unmodified by a separate agent",
+      "independent blind solve by a fresh agent (exact computation)",
+      "well-posedness critic"
+    ],
+    "difficulty": "medium"
+  }
+}

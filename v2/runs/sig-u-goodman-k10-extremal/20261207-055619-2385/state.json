@@ -1,0 +1,39 @@
+{
+  "problem": "sig-u-goodman-k10-extremal",
+  "track": "benchmark",
+  "runId": "20261207-055619-2385",
+  "createdAt": "2026-12-07T05:56:19.770Z",
+  "stage": "attack",
+  "status": "running",
+  "routing": {
+    "author": "claude",
+    "reviewer": "manual"
+  },
+  "budget": {
+    "problem": 3000000
+  },
+  "statementSha": "c3044eab8024deec09a3b0553f1777d3f55dab7d94a514a4f2bf403d6a2dc072",
+  "steps": [],
+  "receipts": {
+    "scout": {
+      "statementSha": "c3044eab8024deec09a3b0553f1777d3f55dab7d94a514a4f2bf403d6a2dc072",
+      "source": {
+        "url": "https://terrytao.wordpress.com/2026/12/04/new-sair-competition-the-understanding-challenge/",
+        "citation": "Original practice item written overnight 2026-12-07 in the style of the SAIR/Susquehanna Understanding Challenge (not an official problem). Named result: Goodman's theorem (1959): every red/blue colouring of the edges of K_n has at least C(n,3) - floor((n/2) * floor(((n-1)/2)^2)) monochromatic triangles, and this bound is sharp. (A. W. Goodman, On sets of acquaintances and strangers at any party, Amer. Math. Monthly 66 (1959) 778-783.)",
+        "license": "MIT (math-commons v2)"
+      },
+      "pinnedAt": "2026-12-07T05:56:19.789Z",
+      "tokens": 0
+    },
+    "screen": {
+      "verdict": "benchmark",
+      "detail": "known-answer problem; answer committed as a salted hash",
+      "tokens": 0
+    }
+  },
+  "label": null,
+  "reasons": [],
+  "pending": null,
+  "fixture": false,
+  "tag": "r3-sig-lessons"
+}

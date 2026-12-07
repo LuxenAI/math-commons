@@ -1,0 +1,34 @@
+{
+  "problem": "degree-sensitivity-c37",
+  "track": "open",
+  "runId": "20261207-055536-c98f",
+  "createdAt": "2026-12-07T05:55:36.372Z",
+  "stage": "attack",
+  "status": "running",
+  "routing": {
+    "author": "claude",
+    "reviewer": "manual"
+  },
+  "budget": {
+    "problem": 4000000
+  },
+  "statementSha": "e482d610f052ae4071f501c6391ce1a71e9a2aa8869b67438faf261ed1812d37",
+  "steps": [],
+  "receipts": {
+    "scout": {
+      "statementSha": "e482d610f052ae4071f501c6391ce1a71e9a2aa8869b67438faf261ed1812d37",
+      "source": {
+        "url": "https://github.com/teorth/optimizationproblems/blob/main/constants/37a.md",
+        "citation": "teorth/optimizationproblems, constant C_37 (degree-sensitivity exponent); Hatami-Kulkarni-Pankratov, Variations on the Sensitivity Conjecture, Theory of Computing Graduate Surveys 4 (2011); Epoch AI FrontierMath Open Problems, degree-sensitivity-boolean",
+        "license": "statement paraphrased; teorth/optimizationproblems is Apache-2.0"
+      },
+      "pinnedAt": "2026-12-07T05:55:36.391Z",
+      "tokens": 0
+    }
+  },
+  "label": null,
+  "reasons": [],
+  "pending": null,
+  "fixture": false,
+  "tag": "r3-open"
+}
