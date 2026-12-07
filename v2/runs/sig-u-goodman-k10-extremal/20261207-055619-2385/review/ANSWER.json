@@ -1,0 +1,34 @@
+{
+  "answer": "26615510712",
+  "kind": "integer",
+  "summary": "I used Goodman's identity: #mono = C(n,3) − ½ Σ r_v b_v. Every non-monochromatic triangle contains exactly two bichromatic angles. For K_10 this gives m = 20, attained exactly when every vertex has red degree 4 or 5. So the answer is the number of labelled graphs on 10 vertices with all degrees in {4,5}. Two independent exact computations, a vertex recursion and an edge-by-edge DP, both give 26,615,510,712. A brute-force check for n = 4, 5, 6 agrees with the reduction.",
+  "confidence": 0.97,
+  "claims": [
+    {
+      "id": "C1",
+      "statement": "Goodman identity: #mono triangles = C(n,3) - (1/2) sum_v r_v b_v",
+      "status": "proved",
+      "evidence": "Each non-monochromatic triangle has exactly two bichromatic angles; each angle lies in exactly one triangle (PROOF.md §C1)"
+    },
+    {
+      "id": "C2",
+      "statement": "For n=10, m=20 and equality holds iff every red degree is in {4,5}",
+      "status": "proved",
+      "evidence": "r_v b_v <= 20 with equality iff {r_v,b_v}={4,5}; attained by the circulant C10(1,2) (PROOF.md §C2)"
+    },
+    {
+      "id": "C3",
+      "statement": "The answer equals the number of labelled graphs on {1..10} with all degrees in {4,5}",
+      "status": "proved",
+      "evidence": "Bijection between colourings and red-edge graphs (PROOF.md §C3)"
+    },
+    {
+      "id": "C4",
+      "statement": "That number is 26,615,510,712",
+      "status": "computed",
+      "evidence": "Two independent exact methods in scripts/count.py agree; per-k counts are in cert/degree45_counts.json; N(0)=66462606 is the count of labelled 4-regular graphs on 10 vertices"
+    }
+  ],
+  "author": "claude:claude-opus-5-5:963761fa-a0ce-4843-b7d3-d397b72b8b43",
+  "canonical": "26615510712"
+}
