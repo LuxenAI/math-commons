@@ -1,4 +1,4 @@
-**Decision:** ineligible as a campaign target: open and significant, but no credible attack (2026-12-07)
+**Decision:** ineligible as a campaign target: open and significant, but no credible attack (2026-12-07). **Refuter check:** no prior resolution found, and the verdict is unchanged. The refuter's web search budget was exhausted before it ran a single query, so it added no new literature evidence. See "Refuter check" at the end.
 
 # Screen: `r3333-lower-bound`: a 4-colouring of K_51 with no monochromatic triangle
 
@@ -45,6 +45,9 @@ This is a screen. It claims no result. Evidence tags:
 
 1. **Missing conjecture.** The candidate omits the Xu–Radziszowski conjecture R(3,3,3,3) = 51 and Radziszowski's 2025 note that heuristics "don't come close to 50". This changes the odds: the field's main surveyors expect the construction not to exist.
 2. **Cyclic colourings are unsourced.** The claim that cyclic colourings "fail at this size" has no source here. No paper was found that states it. It is cheap to check (A1).
+   - **Critic update [P, unreviewed].** The refuter ran an exhaustive search over cyclic 4-colourings, and the critic re-ran it and reimplemented it. There is **no** cyclic (3,3,3,3;n)-colouring for n = 42 or for any n from 45 to 51. Cyclic colourings **do** exist at n = 43 and n = 44, and a brute-force count confirms both have 0 monochromatic triangles.
+   - Code: [`probes/r3333_cyclic_search.c`](probes/r3333_cyclic_search.c) and [`probes/r3333_cyclic_recheck.py`](probes/r3333_cyclic_recheck.py). The two share a search order, so the cross-check is at code level, not method level; node counts match exactly (n = 51: 832,003 nodes, UNSAT).
+   - The claim is now supported by computation but still has no published source. Cite it as an unreviewed probe, not as "known".
 3. **Cyclic and Cayley are the same here** [D]. 51 = 3·17 and 3 ∤ 16, so Z_51 is the only group of order 51. At n = 51 the Cayley family is therefore exactly the cyclic family.
 4. **"About 300 variables" is correct** [D]. A block-circulant colouring on 3 × Z_17 has 3·8 within-block orbits plus 3·17 between-block orbits. That is 75 edge orbits, or 300 one-hot variables.
 
@@ -170,7 +173,7 @@ All three are lottery-grade for the full target. Run them only time-boxed. Gates
   - in the cyclic case colour degrees are even.
 - *Cheap first test (under 1 hour).*
   1. Calibrate the encoder: it must find Chung's 50-vertex colouring in the 3×Z_2⁴+2 family, and must return UNSAT for a 3-colouring of K_17.
-  2. Run Z_51 and 3×Z_17.
+  2. Run Z_51 and 3×Z_17. (Critic: the Z_51 part has already been run by the refuter and re-run by the critic. It is UNSAT, unreviewed, and recorded under correction 2 above. Only 3×Z_17 and the other families remain.)
 - *Stop condition.* All UNSAT. Record this as an internal negative result with DRAT proofs if cheap; it is not publishable alone.
 - *First check.* Whether Wesley (2509.03784) or Tatarevic already reports these classes.
 
@@ -210,3 +213,39 @@ All three are lottery-grade for the full target. Run them only time-boxed. Gates
 - **Unverified prior negative searches.** It is unknown whether Exoo, Tatarevic or Wesley published negative results for the A1 classes. If they did, A1 has no novelty even as a negative.
 - **Unsourced recollection.** The counts of (3,3,3;16)- and (3,3,3;15)-colourings used for pruning ideas come from recollection, not a source read today. They must be re-verified before use.
 - **Before any claim.** Re-run this screen with arXiv and DS1 reachable.
+
+## Refuter check (2026-12-07)
+
+An independent refuter returned **foundPriorResolution: false**. The verdict stays **ineligible**: open, significant and well stated, with no credible attack. This check was weak on literature.
+
+- **No new web evidence.** All three of the refuter's searches were refused because the shared search budget of 200 per turn was used up: a "≥ 52"/K_51 phrase search, a 2026 four-colour lower-bound search, and an S(4)/R4(3) search. Wikipedia and MathWorld returned ENOTFOUND. So none of the following was checked by either agent:
+  - forward citations of Xu–Radziszowski 2016, Chung 1973 and FKR 2004;
+  - arXiv for Oct–Dec 2026;
+  - MathOverflow beyond the screen's zero-hit query;
+  - formal-conjectures.
+- **Local repository grep.** It found only this screen and SCOUT.md. Nothing in the repository records a (3,3,3,3;51)-colouring.
+- **Triviality check (refuter's own computation, unreviewed).**
+  - Exhaustive cyclic search with colour-permutation symmetry breaking.
+  - Calibration matches known facts: 2 colours, exists at n=5 and not at 6; 3 colours cyclic, exists at n=13 and 14 and not at 15 or 16.
+  - 4 colours: exists at n = 43 and 44, and does not exist at n = 42 or at 45 to 51.
+  - Z_51 is the only group of order 51, so this rules out every Cayley colouring at n = 51.
+  - The critic re-ran it at 01:07 ET and got identical output. The code is now in `probes/`.
+  - Consistency note: S(4) = 44 gives a 4-colouring of K_45 with no monochromatic triangle, the Schur colouring by |i − j|. That colouring is not cyclic, so it does not contradict the cyclic negative at n = 45.
+- **Misstatement check, by reasoning.**
+  - The pinned target is exactly the negation of R4(3) = 51.
+  - Chung's recursion gives 3·17 + 3 − 3 = 51.
+  - Z_51 is the only group of order 51 (3 ∤ 16).
+  - Each colour has degree at most 16, and the four degrees sum to 50.
+- **Refuter caveats, adopted.**
+  - (a) This is a disproof hunt against the surveyors' own conjecture.
+  - (b) The ≤ 60 bound (2610.36648) is unrefereed and seen only as a snippet.
+  - (c) "Cyclic fails" should cite the probe, not "known"; done above.
+  - (d) The two snippets of the 2025 talk disagree ("50" versus "51").
+  - (e) "Open as of Dec 2026" rests on snippets plus the absence of contrary hits.
+
+## Completeness-critic notes (2026-12-07, about 01:13 ET)
+
+- **Forward citations were not searched** by the screen or the refuter, and arXiv for Oct–Dec 2026 was not browsed. Of the four screens this one has the weakest prior-resolution evidence. The verdict is already "ineligible", so this does not change the decision. It does mean that nobody should start the optional A1 or A3 side-runs without first re-running the search with arXiv and DS1 reachable.
+- **Statement exactness.** It is exact and verified by reasoning. The DS1 item number and page are still unverified.
+- **Significance.** It is argued from evidence: the named conjecture in an abstract quoted verbatim [S], DS1 [S], and a lower bound unchanged for 53 years. "Probability well under 1%" is a judgement and is labelled as one.
+- **Possible gap.** Whether Exoo, Tatarevic or Wesley already published negative results for the cyclic and block-circulant classes is still unknown. The new cyclic negative should not be presented as new without that check.

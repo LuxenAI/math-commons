@@ -1,232 +1,203 @@
 #!/usr/bin/env python3
-"""Independent checker for certificate "degree45-counts" (sig-u-goodman-k10-extremal).
+"""Independent checker for certificate "degree45-counts"
+(problem sig-u-goodman-k10-extremal, part (b)).
 
-Claim (harness note): the number of simple graphs on the labelled vertex set
-{1..10} with every degree in {4,5} is 26615510712, and this equals
-sum_k C(10,k) N[k], where N[k] is the number of labelled graphs on {1..10}
-in which vertices 1..k have degree exactly 5 and vertices k+1..10 have
-degree exactly 4.
+Claim: the number of simple graphs on the labelled vertex set {1..10} with
+every degree in {4,5} is 26615510712, which equals sum_k C(10,k) N[k], where
+N[k] = number of labelled graphs on {1..10} in which vertices 1..k have degree
+exactly 5 and vertices k+1..10 have degree exactly 4.
 
-Checklist, derived from the claim and the data format only (not from the
-author's generator):
-  C1  shape: n == 10; N has exactly the keys "0".."10"; every N[k] and total
-      are non-negative Python ints (bools rejected).
-  C2  handshake: for odd k the degree sum 5k + 4(10-k) = 40 + k is odd, so
-      N[k] must be 0.
-  C3  every N[k] equals an exact recount by method A (dynamic programme on the
-      multiset of residual degrees, choosing neighbours class by class with
-      binomial coefficients).
-  C4  every N[k] equals an exact recount by method B (labelled residual degree
-      vector, neighbour sets enumerated explicitly as subsets, no symmetry
-      reduction).  A and B share no code.
-  C5  total == sum_{k=0}^{10} C(10,k) N[k], with C(10,k) from Pascal's triangle.
-  C6  total equals a direct count of labelled graphs on {1..10} with every
-      degree in {4,5} (method C: vertex-by-vertex construction allowing each
-      final degree to be 4 or 5), which does not use the reduction to N[k].
-  C7  total == 26615510712, the number stated in the claim.
-  S1  (supporting) brute force over all 2^C(n,2) graphs for n = 4, 5, 6
-      agrees with methods A, B, C on every degree sequence / degree set used,
-      and, for n = 5, 6, the number of 2-colourings of K_n with the minimum
-      number of monochromatic triangles equals the number of graphs whose
-      degrees all lie in the maximisers of d(n-1-d).
-  S2  (supporting) Goodman arithmetic for n = 10: C(10,3) - floor(5*floor(81/4))
-      = 20; d(9-d) <= 20 with equality iff d in {4,5}; so via Goodman's
-      identity  #mono = C(n,3) - (1/2) sum_v r_v (n-1-r_v)  the minimisers are
-      exactly the colourings whose red graph has all degrees in {4,5}.  The
-      identity itself is tested exactly on 300 deterministic pseudo-random
-      colourings of K_10 (a sanity test, not a proof).
-  NC  negative controls: several corrupted copies of the data must each be
-      rejected by the same verification routine.
+Strongest precise reading checked here: every one of the eleven N[k] in the
+data is the exact count, total is exactly sum C(10,k) N[k], total is the exact
+number of labelled graphs with all degrees in {4,5} (recounted directly, not
+via N[k]), total == 26615510712, and (bridge to the question) the minimum
+number m of monochromatic triangles over all 2^45 colourings of K_10 is 20 and
+the colourings attaining it are exactly those whose red graph has every degree
+in {4,5}, so the number of extremal colourings equals total.
 
-Exact integer arithmetic only.  No floats, no math module, no subprocesses.
-Last printed line is JSON {"ok": ..., "checked": ...}; exit 0 only if all pass.
+Checklist (derived from the statement and the claim, not from any generator):
+  D1  data shape: n == 10, N has exactly keys "0".."10", all values and total
+      are ints (no floats/bools/strings), no duplicate JSON keys, all >= 0.
+  D2  handshake: N[k] == 0 for odd k (degree sum 40 + k odd).
+  D3  complement symmetry N[k] == N[10-k] (complement + reversal relabelling).
+  D4  every N[k] equals recount by method A (multiset-of-residual-degrees DP).
+  D5  every N[k] equals recount by method B (labelled residual vector, explicit
+      neighbour subsets, no symmetry reduction).  A and B share no code.
+  D6  total == sum_{k} C(10,k) N[k] (binomials from Pascal's triangle).
+  D7  total equals method C: direct count of graphs on 10 labelled vertices
+      with every degree in {4,5} (histogram DP, no split by k).
+  D8  total == 26615510712 (the claimed number).
+  S1  methods A, B, C agree with brute force over all 2^C(n,2) graphs, n=4,5,6.
+  G1  triangle lemma: for each of the 8 colourings of a triangle, number of
+      vertices whose two triangle edges differ in colour is 0 if mono, else 2.
+      Hence (double counting angles) #mono = C(n,3) - (1/2) sum_v r_v b_v for
+      every colouring of K_n.
+  G2  identity G1 confirmed by brute force on all colourings of K_4, K_5, K_6,
+      and on 300 deterministic pseudo-random colourings of K_10.
+  G3  n=10: r(9-r) <= 20 for r in 0..9 with equality iff r in {4,5}; Goodman
+      bound C(10,3) - floor(5*floor((9/2)^2)) == 20, hence every colouring has
+      >= 20 mono triangles with equality iff all red degrees lie in {4,5}.
+  G4  attainment: explicit circulant colouring has exactly 20 mono triangles,
+      so m = 20 and #extremal colourings == total.
+  G5  small-n analogue: brute force over all colourings of K_4, K_5, K_6 gives
+      min == Goodman formula and #minimisers == method-C count.
+  NC  negative controls: corrupted copies of the data must be rejected.
+
+Exact arithmetic only (int, Fraction).  Usage: python3 -I checker.py data.json
 """
-
-import copy
-import itertools
-import json
 import sys
+import json
 from fractions import Fraction
+from itertools import combinations, product
 
 CLAIMED_TOTAL = 26615510712
+NV = 10
 
 
 # ---------------------------------------------------------------- binomials
-def pascal(nmax):
+def _pascal(m):
     rows = [[1]]
-    for n in range(1, nmax + 1):
-        prev = rows[-1]
-        row = [1] * (n + 1)
-        for k in range(1, n):
-            row[k] = prev[k - 1] + prev[k]
-        rows.append(row)
+    for i in range(1, m + 1):
+        p = rows[-1]
+        rows.append([1] + [p[j - 1] + p[j] for j in range(1, i)] + [1])
     return rows
 
 
-PASCAL = pascal(64)
+PASCAL = _pascal(64)
 
 
-def binom(n, k):
-    if k < 0 or n < 0 or k > n:
+def binom(a, b):
+    if a < 0 or b < 0 or b > a:
         return 0
-    return PASCAL[n][k]
+    return PASCAL[a][b]
 
 
-# ------------------------------------------------ method A: multiset DP
-def count_graphs_A(degrees):
-    """Number of labelled simple graphs with the given degree sequence.
-
-    State: tuple c where c[v] = number of not-yet-processed vertices whose
-    residual (still unmatched) degree is v.  Process one vertex of the largest
-    residual degree d: choose j_v of the c'_v other vertices of residual v
-    (v >= 1) as neighbours, sum j_v = d, in prod C(c'_v, j_v) ways; those
-    j_v vertices drop to residual v-1.
-    """
-    if not degrees:
-        return 1
-    D = max(degrees)
-    c0 = [0] * (D + 1)
-    for d in degrees:
-        if d < 0:
-            return 0
-        c0[d] += 1
+# ---------------------------------------------------------------- method A
+def count_A(degs):
+    """Labelled simple graphs with degree sequence degs (vertex i has degs[i]).
+    State: multiset (sorted tuple) of residual degrees of unprocessed vertices;
+    valid because the completion count is invariant under relabelling."""
     memo = {}
 
-    def f(c):
-        if c in memo:
-            return memo[c]
-        total_vertices = sum(c)
-        if total_vertices == 0:
+    def f(state):
+        if not state:
             return 1
-        d = max(v for v in range(len(c)) if c[v] > 0)
-        cl = list(c)
-        cl[d] -= 1
-        if d == 0:
-            res = f(tuple(cl))
-            memo[c] = res
-            return res
-        if d > total_vertices - 1:
-            memo[c] = 0
-            return 0
-        res = 0
-        classes = [v for v in range(1, len(cl)) if cl[v] > 0]
+        if state in memo:
+            return memo[state]
+        d = state[0]
+        rest = state[1:]
+        vals = sorted(set(rest), reverse=True)
+        groups = [(v, rest.count(v)) for v in vals]
+        acc = [0]
 
-        def rec(idx, need, ways, newc):
-            nonlocal res
-            if need == 0:
-                res += ways * f(tuple(newc))
+        def rec(gi, need, weight, chosen):
+            if gi == len(groups):
+                if need == 0:
+                    new = []
+                    for (v, m), c in zip(groups, chosen):
+                        new.extend([v - 1] * c)
+                        new.extend([v] * (m - c))
+                    acc[0] += weight * f(tuple(sorted(new, reverse=True)))
                 return
-            if idx == len(classes):
-                return
-            v = classes[idx]
-            for j in range(0, min(need, cl[v]) + 1):
-                if j:
-                    newc[v] -= j
-                    newc[v - 1] += j
-                rec(idx + 1, need - j, ways * binom(cl[v], j), newc)
-                if j:
-                    newc[v] += j
-                    newc[v - 1] -= j
+            v, m = groups[gi]
+            top = min(m, need) if v >= 1 else 0
+            for c in range(top + 1):
+                rec(gi + 1, need - c, weight * binom(m, c), chosen + [c])
 
-        rec(0, d, 1, list(cl))
-        memo[c] = res
-        return res
+        rec(0, d, 1, [])
+        memo[state] = acc[0]
+        return acc[0]
 
-    return f(tuple(c0))
+    if any(x < 0 for x in degs):
+        return 0
+    return f(tuple(sorted(degs, reverse=True)))
 
 
-# -------------------------------------- method B: labelled explicit subsets
-def count_graphs_B(degrees):
-    """Same quantity, by a different route: the first remaining vertex picks
-    an explicit subset of the later vertices as neighbours; the memo key is
-    the labelled (unsorted) residual vector of the remaining vertices."""
+# ---------------------------------------------------------------- method B
+def count_B(degs):
+    """Same count, labelled residual vector, explicit neighbour subsets."""
     memo = {}
 
     def g(res):
-        if res in memo:
-            return memo[res]
         if not res:
             return 1
-        r0 = res[0]
+        hit = memo.get(res)
+        if hit is not None:
+            return hit
+        d = res[0]
         rest = res[1:]
-        if r0 < 0:
-            memo[res] = 0
-            return 0
-        if sum(res) % 2 == 1:
-            memo[res] = 0
-            return 0
-        avail = [i for i in range(len(rest)) if rest[i] >= 1]
-        if r0 > len(avail):
-            memo[res] = 0
-            return 0
-        total = 0
-        for S in itertools.combinations(avail, r0):
-            new = list(rest)
-            for i in S:
-                new[i] -= 1
-            total += g(tuple(new))
-        memo[res] = total
-        return total
+        out = 0
+        if 0 <= d <= len(rest):
+            for S in combinations(range(len(rest)), d):
+                nxt = list(rest)
+                good = True
+                for j in S:
+                    if nxt[j] <= 0:
+                        good = False
+                        break
+                    nxt[j] -= 1
+                if good:
+                    out += g(tuple(nxt))
+        memo[res] = out
+        return out
 
-    return g(tuple(degrees))
+    if any(x < 0 for x in degs):
+        return 0
+    return g(tuple(degs))
 
 
-# ------------------------- method C: direct count with degree set allowed
-def count_graphs_degree_set(n, allowed):
-    """Number of labelled simple graphs on n vertices in which every vertex
-    degree lies in the set `allowed`.  Vertices are processed 0..n-1; the
-    state is the labelled tuple of degrees already acquired (from earlier
-    vertices) by the vertices not yet processed.  Vertex i chooses an
-    explicit subset of later vertices; its final degree must be allowed and
-    no later vertex may exceed max(allowed)."""
+# ---------------------------------------------------------------- method C
+def count_C(n, allowed):
+    """Labelled simple graphs on n vertices with every degree in `allowed`.
+    State: histogram h[a] = number of unprocessed vertices whose degree so far
+    (edges to processed vertices) is a, a = 0..top.  Process one vertex of the
+    largest present a; choose how many neighbours from each bucket."""
     allowed = frozenset(allowed)
-    cap = max(allowed)
+    if not allowed:
+        return 0 if n > 0 else 1
+    top = max(allowed)
     memo = {}
 
-    def h(state):
-        if state in memo:
-            return memo[state]
-        if not state:
+    def h(hist):
+        if sum(hist) == 0:
             return 1
-        a = state[0]
-        rest = state[1:]
-        m = len(rest)
+        if hist in memo:
+            return memo[hist]
+        a = max(i for i in range(top + 1) if hist[i] > 0)
+        others = list(hist)
+        others[a] -= 1
         total = 0
-        for s in range(0, m + 1):
-            if a + s not in allowed:
+        # enumerate c[b] for b = 0..top-1 (bucket top cannot gain an edge)
+        stack = [(0, [], 1)]
+        while stack:
+            b, cs, w = stack.pop()
+            if b == top:
+                s = sum(cs)
+                if (a + s) in allowed:
+                    nh = list(others)
+                    for bb, c in enumerate(cs):
+                        nh[bb] -= c
+                        nh[bb + 1] += c
+                    total += w * h(tuple(nh))
                 continue
-            for S in itertools.combinations(range(m), s):
-                new = list(rest)
-                ok = True
-                for i in S:
-                    new[i] += 1
-                    if new[i] > cap:
-                        ok = False
-                        break
-                if ok:
-                    total += h(tuple(new))
-        memo[state] = total
+            for c in range(others[b] + 1):
+                stack.append((b + 1, cs + [c], w * binom(others[b], c)))
+        memo[hist] = total
         return total
 
-    return h(tuple([0] * n))
+    start = [0] * (top + 1)
+    start[0] = n
+    return h(tuple(start))
 
 
-# ----------------------------------------------------- brute force (small n)
+# ---------------------------------------------------------------- brute force
 def all_edges(n):
     return [(i, j) for i in range(n) for j in range(i + 1, n)]
 
 
-def brute_force(n):
-    """Enumerate all 2^C(n,2) graphs / 2-colourings of K_n.  Returns
-    (degree-sequence histogram, histogram of #monochromatic triangles,
-     map from #mono -> list of sorted-degree multisets is not needed)."""
+def brute_degree_tally(n):
     E = all_edges(n)
-    idx = {e: t for t, e in enumerate(E)}
-    tris = [(idx[(a, b)], idx[(a, c)], idx[(b, c)])
-            for a, b, c in itertools.combinations(range(n), 3)]
-    deg_hist = {}
-    mono_hist = {}
-    mono_min_degsets = {}
+    tally = {}
     for mask in range(1 << len(E)):
         deg = [0] * n
         for t, (i, j) in enumerate(E):
@@ -234,19 +205,23 @@ def brute_force(n):
                 deg[i] += 1
                 deg[j] += 1
         key = tuple(deg)
-        deg_hist[key] = deg_hist.get(key, 0) + 1
-        mono = 0
-        for x, y, z in tris:
-            bx = (mask >> x) & 1
-            if bx == ((mask >> y) & 1) and bx == ((mask >> z) & 1):
-                mono += 1
-        mono_hist[mono] = mono_hist.get(mono, 0) + 1
-        mono_min_degsets.setdefault(mono, set()).update(deg)
-    return deg_hist, mono_hist, mono_min_degsets
+        tally[key] = tally.get(key, 0) + 1
+    return tally
 
 
-def goodman_min(n):
-    # C(n,3) - floor((n/2) * floor(((n-1)/2)^2)), exactly with Fractions.
+def mono_triangles(n, red):
+    """red: set of frozenset edges coloured red; others blue."""
+    cnt = 0
+    for a, b, c in combinations(range(n), 3):
+        x = frozenset((a, b)) in red
+        y = frozenset((a, c)) in red
+        z = frozenset((b, c)) in red
+        if x == y == z:
+            cnt += 1
+    return cnt
+
+
+def goodman_formula(n):
     inner = Fraction(n - 1, 2) ** 2
     inner_floor = inner.numerator // inner.denominator
     outer = Fraction(n, 2) * inner_floor
@@ -254,247 +229,284 @@ def goodman_min(n):
     return binom(n, 3) - outer_floor
 
 
-def maximisers(n):
-    vals = [d * (n - 1 - d) for d in range(n)]
-    best = max(vals)
-    return frozenset(d for d in range(n) if vals[d] == best)
+def identity_rhs(n, red):
+    r = [0] * n
+    for e in red:
+        for v in e:
+            r[v] += 1
+    s = sum(Fraction(r[v] * (n - 1 - r[v])) for v in range(n))
+    return Fraction(binom(n, 3)) - s / 2, r
 
 
-# ----------------------------------------------- core verification of data
-def recompute_N(n):
-    """Return dict k -> (A, B) recounts of N[k]."""
-    out = {}
-    for k in range(n + 1):
-        degs = [5] * k + [4] * (n - k)
-        out[k] = (count_graphs_A(degs), count_graphs_B(degs))
-    return out
+# ---------------------------------------------------------------- data checks
+def _no_dup_hook(pairs):
+    seen = {}
+    for k, v in pairs:
+        if k in seen:
+            raise ValueError("duplicate key %r" % (k,))
+        seen[k] = v
+    return seen
 
 
-def verify(data, recount, direct_total, emit):
-    """Run checks C1..C7 on `data`.  `recount` and `direct_total` are the
-    independent recomputations (computed once).  `emit(name, ok, detail)`
-    reports each check.  Returns True iff all pass."""
-    all_ok = True
+def is_int(x):
+    return type(x) is int
 
-    def rep(name, ok, detail):
-        nonlocal all_ok
-        all_ok = all_ok and ok
-        emit(name, ok, detail)
 
-    def is_int(x):
-        return isinstance(x, int) and not isinstance(x, bool)
-
-    # C1 shape
-    shape_ok = isinstance(data, dict)
-    shape_detail = []
-    if shape_ok:
-        if not (is_int(data.get("n")) and data.get("n") == 10):
-            shape_ok = False
-            shape_detail.append("n != 10")
-        N = data.get("N")
-        want_keys = {str(k) for k in range(11)}
-        if not isinstance(N, dict) or set(N.keys()) != want_keys:
-            shape_ok = False
-            shape_detail.append("N keys are not exactly '0'..'10'")
-        else:
-            for k in want_keys:
-                if not is_int(N[k]) or N[k] < 0:
-                    shape_ok = False
-                    shape_detail.append("N[%s] not a non-negative int" % k)
-        if not is_int(data.get("total")) or data.get("total") < 0:
-            shape_ok = False
-            shape_detail.append("total not a non-negative int")
-    else:
-        shape_detail.append("data is not an object")
-    rep("C1 shape (n=10, N keys 0..10, non-negative ints, int total)",
-        shape_ok, "; ".join(shape_detail) or "ok")
+def validate(data, ref):
+    """Return list of (name, ok, detail).  ref holds recomputed values."""
+    res = []
+    keys = [str(k) for k in range(NV + 1)]
+    shape_ok = (isinstance(data, dict) and is_int(data.get("n"))
+                and data.get("n") == NV and isinstance(data.get("N"), dict)
+                and sorted(data["N"].keys(), key=lambda s: (len(s), s)) == keys
+                and all(is_int(data["N"][k]) and data["N"][k] >= 0 for k in keys)
+                and is_int(data.get("total")) and data["total"] >= 0)
+    res.append(("D1 shape: n==10, N keys 0..10, nonneg ints, int total",
+                shape_ok, ""))
     if not shape_ok:
-        return False
-    N = {k: data["N"][str(k)] for k in range(11)}
-    total = data["total"]
+        for nm in ("D2", "D3", "D4", "D5", "D6", "D7", "D8"):
+            res.append((nm + " skipped (bad shape)", False, ""))
+        return res
+    N = [data["N"][k] for k in keys]
+    tot = data["total"]
 
-    # C2 handshake parity
-    bad = [k for k in range(11) if (40 + k) % 2 == 1 and N[k] != 0]
-    rep("C2 N[k] = 0 for odd k (degree sum 40+k odd)", not bad,
-        "violations at k=%s" % bad if bad else "ok")
+    bad = [k for k in range(NV + 1) if k % 2 == 1 and N[k] != 0]
+    res.append(("D2 handshake: N[k]==0 for odd k", not bad,
+                "violations at k=%s" % bad if bad else ""))
 
-    # C3 / C4 per-k recounts
-    for k in range(11):
-        a, b = recount[k]
-        rep("C3 N[%d] = %d matches method A recount %d" % (k, N[k], a),
-            N[k] == a, "")
-        rep("C4 N[%d] = %d matches method B recount %d" % (k, N[k], b),
-            N[k] == b, "")
+    bad = [k for k in range(NV + 1) if N[k] != N[NV - k]]
+    res.append(("D3 complement symmetry N[k]==N[10-k]", not bad,
+                "violations at k=%s" % bad if bad else ""))
 
-    # C5 weighted sum
-    wsum = sum(binom(10, k) * N[k] for k in range(11))
-    rep("C5 total = %d equals sum_k C(10,k) N[k] = %d" % (total, wsum),
-        total == wsum, "")
+    bad = [k for k in range(NV + 1) if N[k] != ref["A"][k]]
+    res.append(("D4 N[k] == method A recount for all k", not bad,
+                "mismatch at k=%s" % bad if bad else ""))
 
-    # C6 direct count
-    rep("C6 total = %d equals direct count of {4,5}-degree graphs %d"
-        % (total, direct_total), total == direct_total, "")
+    bad = [k for k in range(NV + 1) if N[k] != ref["B"][k]]
+    res.append(("D5 N[k] == method B recount for all k", not bad,
+                "mismatch at k=%s" % bad if bad else ""))
 
-    # C7 claimed number
-    rep("C7 total = %d equals claimed 26615510712" % total,
-        total == CLAIMED_TOTAL, "")
+    s = sum(binom(NV, k) * N[k] for k in range(NV + 1))
+    res.append(("D6 total == sum C(10,k) N[k]", s == tot,
+                "sum=%d total=%d" % (s, tot)))
 
-    return all_ok
+    res.append(("D7 total == method C direct count (degrees in {4,5})",
+                tot == ref["C"], "C=%d total=%d" % (ref["C"], tot)))
+
+    res.append(("D8 total == claimed 26615510712", tot == CLAIMED_TOTAL,
+                "total=%d" % tot))
+    return res
 
 
-# ---------------------------------------------------------------- main
 def main():
     if len(sys.argv) != 2:
         print("usage: python3 -I checker.py data.json")
         print(json.dumps({"ok": False, "checked": "no data file given"}))
-        return 1
-    with open(sys.argv[1], "r", encoding="utf-8") as fh:
-        data = json.load(fh)
+        sys.exit(2)
+    lines = []  # (name, ok, detail)
 
-    results = []
+    try:
+        with open(sys.argv[1], "r", encoding="utf-8") as fh:
+            data = json.load(fh, object_pairs_hook=_no_dup_hook)
+        parsed = True
+        perr = ""
+    except Exception as exc:  # noqa
+        data = None
+        parsed = False
+        perr = str(exc)
+    lines.append(("D0 data parses as JSON without duplicate keys", parsed, perr))
 
-    def emit(name, ok, detail):
-        results.append(ok)
-        line = ("PASS " if ok else "FAIL ") + name
-        if detail and detail != "ok":
-            line += " -- " + detail
-        print(line)
+    # ---- independent recomputation (does not read the data)
+    patt = [[5] * k + [4] * (NV - k) for k in range(NV + 1)]
+    refA = [count_A(p) for p in patt]
+    refB = [count_B(p) for p in patt]
+    refC = count_C(NV, {4, 5})
+    ref = {"A": refA, "B": refB, "C": refC}
+    lines.append(("R1 methods A and B agree on all 11 patterns", refA == refB,
+                  "A=%s B=%s" % (refA, refB)))
+    sA = sum(binom(NV, k) * refA[k] for k in range(NV + 1))
+    lines.append(("R2 sum C(10,k) A[k] == method C direct count", sA == refC,
+                  "sum=%d C=%d" % (sA, refC)))
 
-    # ---- S1: validate the counting methods and the Goodman link on small n
+    # ---- S1: brute force validation of the counting methods
+    s1_ok = True
+    s1_detail = []
     for n in (4, 5, 6):
-        deg_hist, mono_hist, _ = brute_force(n)
-        # every degree sequence that occurs, plus a few that do not
-        seqs = set(deg_hist.keys())
-        seqs.update({tuple([n - 1] * n), tuple([1] * n), tuple([n] + [1] * (n - 1))})
-        mismatches = []
-        for s in sorted(seqs):
-            bf = deg_hist.get(s, 0)
-            a = count_graphs_A(list(s))
-            b = count_graphs_B(list(s))
-            if not (a == b == bf):
-                mismatches.append((s, bf, a, b))
-        emit("S1 n=%d: methods A and B equal brute force on %d degree sequences"
-             % (n, len(seqs)), not mismatches,
-             "mismatch %s" % (mismatches[:3],) if mismatches else "ok")
-        # method C against brute force for several degree sets
-        csets = [maximisers(n), frozenset({1, 2}), frozenset({0, n - 1}),
-                 frozenset(range(n))]
-        cbad = []
-        for A in csets:
-            bf = sum(v for s, v in deg_hist.items() if all(d in A for d in s))
-            c = count_graphs_degree_set(n, A)
-            if bf != c:
-                cbad.append((sorted(A), bf, c))
-        emit("S1 n=%d: method C equals brute force on degree sets %s"
-             % (n, [sorted(A) for A in csets]), not cbad,
-             "mismatch %s" % (cbad,) if cbad else "ok")
-        if n >= 5:
-            m = min(mono_hist)
-            gm = goodman_min(n)
-            cnt = mono_hist[m]
-            viaC = count_graphs_degree_set(n, maximisers(n))
-            emit("S1 n=%d: brute-force min #mono = %d equals Goodman bound %d; "
-                 "#minimisers %d equals #graphs with degrees in %s = %d"
-                 % (n, m, gm, cnt, sorted(maximisers(n)), viaC),
-                 m == gm and cnt == viaC, "")
+        tally = brute_degree_tally(n)
+        tuples = product(range(n + 1), repeat=n) if n <= 5 else \
+            list(tally.keys()) + [t for t in product(range(n), repeat=n)
+                                  if sum(t) % 2 == 0 and t not in tally][:4000]
+        cnt = 0
+        for t in tuples:
+            t = tuple(t)
+            want = tally.get(t, 0)
+            a = count_A(list(t))
+            b = count_B(list(t))
+            if a != want or b != want:
+                s1_ok = False
+                s1_detail.append("n=%d deg=%s brute=%d A=%d B=%d" % (n, t, want, a, b))
+            cnt += 1
+        for r in range(1, n + 1):
+            for D in combinations(range(n), r):
+                want = sum(v for t, v in tally.items() if all(x in D for x in t))
+                c = count_C(n, set(D))
+                if c != want:
+                    s1_ok = False
+                    s1_detail.append("n=%d D=%s brute=%d C=%d" % (n, D, want, c))
+                cnt += 1
+        if s1_ok:
+            s1_detail.append("n=%d: %d cases" % (n, cnt))
+    lines.append(("S1 methods A,B,C == brute force over all graphs, n=4,5,6",
+                  s1_ok, "; ".join(x for x in s1_detail if x)[:300]))
 
-    # ---- S2: Goodman arithmetic for n = 10
-    n = 10
-    gm = goodman_min(n)
-    mx = maximisers(n)
-    best = max(d * (n - 1 - d) for d in range(n))
-    # if every red degree r_v attains d(9-d)=20 then #mono = 120 - 10*20/2 = 20
-    attained = binom(n, 3) - Fraction(n * best, 2)
-    emit("S2 n=10: Goodman bound m = %d; d(9-d) max %d attained exactly at d in %s; "
-         "C(10,3) - 10*%d/2 = %s" % (gm, best, sorted(mx), best, attained),
-         gm == 20 and mx == frozenset({4, 5}) and attained == gm, "")
+    # ---- G1: triangle lemma (complete finite check)
+    g1_ok = True
+    for cols in product((0, 1), repeat=3):
+        # edges: e0 = {u,v}, e1 = {u,w}, e2 = {v,w}
+        u_bi = cols[0] != cols[1]
+        v_bi = cols[0] != cols[2]
+        w_bi = cols[1] != cols[2]
+        angles = int(u_bi) + int(v_bi) + int(w_bi)
+        mono = cols[0] == cols[1] == cols[2]
+        if angles != (0 if mono else 2):
+            g1_ok = False
+    lines.append(("G1 triangle lemma: bichromatic angles = 0 (mono) or 2 (else)",
+                  g1_ok, "all 8 triangle colourings"))
 
-    # Goodman identity on deterministic pseudo-random colourings of K_10
-    E = all_edges(n)
-    tris = list(itertools.combinations(range(n), 3))
-    state = 0x2545F4914F6CDD1D
-    ident_ok = True
-    samples = 300
-    for t in range(samples):
-        state = (state * 6364136223846793005 + 1442695040888963407) % (1 << 64)
-        bits = state >> 19  # 45 bits
+    # ---- G2: identity by brute force (small n) and sampled (n = 10)
+    g2_ok = True
+    g5_ok = True
+    g5_detail = []
+    for n in (4, 5, 6):
+        E = all_edges(n)
+        counts = {}
+        for mask in range(1 << len(E)):
+            red = {frozenset(E[t]) for t in range(len(E)) if (mask >> t) & 1}
+            T = mono_triangles(n, red)
+            rhs, r = identity_rhs(n, red)
+            if Fraction(T) != rhs:
+                g2_ok = False
+            counts[T] = counts.get(T, 0) + 1
+        m = min(counts)
+        # degree set maximising r(n-1-r)
+        best = max(r * (n - 1 - r) for r in range(n))
+        D = {r for r in range(n) if r * (n - 1 - r) == best}
+        expect = count_C(n, D)
+        gf = goodman_formula(n)
+        # for these n the formula bound is attained by all-degrees-in-D graphs
+        ok_n = (m == gf) and (counts[m] == expect)
+        g5_ok = g5_ok and ok_n
+        g5_detail.append("n=%d min=%d formula=%d #min=%d countC=%d"
+                         % (n, m, gf, counts[m], expect))
+    E10 = all_edges(NV)
+    seed = 123456789
+    for _ in range(300):
         red = set()
-        for i, e in enumerate(E):
-            if (bits >> i) & 1:
-                red.add(e)
-        deg = [0] * n
-        for (i, j) in red:
-            deg[i] += 1
-            deg[j] += 1
-        mono = 0
-        for a, b, c in tris:
-            x = (a, b) in red
-            if x == ((a, c) in red) and x == ((b, c) in red):
-                mono += 1
-        formula = Fraction(binom(n, 3)) - Fraction(sum(r * (n - 1 - r) for r in deg), 2)
-        if formula != mono:
-            ident_ok = False
-            break
-    emit("S2 n=10: Goodman identity #mono = C(10,3) - (1/2) sum r_v(9-r_v) "
-         "holds on %d deterministic sample colourings" % samples, ident_ok, "")
+        for e in E10:
+            seed = (seed * 6364136223846793005 + 1442695040888963407) % (1 << 64)
+            if (seed >> 33) & 1:
+                red.add(frozenset(e))
+        T = mono_triangles(NV, red)
+        rhs, r = identity_rhs(NV, red)
+        if Fraction(T) != rhs:
+            g2_ok = False
+    lines.append(("G2 #mono == C(n,3) - (1/2)sum r_v b_v (all colourings n=4..6, "
+                  "300 colourings n=10)", g2_ok, ""))
 
-    # ---- independent recomputation for n = 10
-    recount = recompute_N(10)
-    direct_total = count_graphs_degree_set(10, frozenset({4, 5}))
-    ab_agree = all(recount[k][0] == recount[k][1] for k in range(11))
-    emit("R  methods A and B agree for every k = 0..10: %s"
-         % [recount[k][0] for k in range(11)], ab_agree, "")
-    sym_ok = all(recount[k][0] == recount[10 - k][0] for k in range(11))
-    emit("R  recount satisfies complement symmetry N[k] = N[10-k]", sym_ok, "")
+    # ---- G3: extremal analysis for n = 10
+    vals = {r: r * (NV - 1 - r) for r in range(NV)}
+    g3a = max(vals.values()) == 20 and \
+        {r for r in vals if vals[r] == 20} == {4, 5}
+    gf10 = goodman_formula(NV)
+    lower = binom(NV, 3) - Fraction(NV * 20, 2)
+    g3 = g3a and gf10 == 20 and lower == 20
+    lines.append(("G3 n=10: max r(9-r)=20 iff r in {4,5}; Goodman bound = "
+                  "120-100 = 20", g3, "formula=%d" % gf10))
 
-    # ---- C1..C7 on the supplied data
-    data_ok = verify(data, recount, direct_total, emit)
+    # ---- G4: attainment by explicit circulant colourings
+    g4_ok = True
+    for conn in ({1, 2, 8, 9}, {1, 2, 5, 8, 9}, {1, 3, 7, 9}):
+        red = {frozenset((i, j)) for i, j in E10 if (j - i) % NV in conn}
+        T = mono_triangles(NV, red)
+        _, r = identity_rhs(NV, red)
+        if not (T == 20 and all(x in (4, 5) for x in r)):
+            g4_ok = False
+    lines.append(("G4 explicit circulant colourings of K_10 have exactly 20 "
+                  "mono triangles (m = 20 attained)", g4_ok, ""))
+    lines.append(("G5 small n: brute-force min == Goodman formula and "
+                  "#minimisers == method C", g5_ok, "; ".join(g5_detail)))
 
-    # ---- NC: negative controls (corrupted copies must be rejected)
-    def silent(name, ok, detail):
-        pass
+    # ---- validate the actual data
+    if parsed:
+        vres = validate(data, ref)
+    else:
+        vres = [("D1..D8 skipped (unparseable data)", False, "")]
+    lines.extend(vres)
 
-    corruptions = []
-    c1 = copy.deepcopy(data)
-    c1["N"]["4"] = c1["N"]["4"] + 1
-    c1["total"] = c1["total"] + binom(10, 4)  # keep the weighted sum consistent
-    corruptions.append(("N[4]+1 with total adjusted consistently", c1))
-    c2 = copy.deepcopy(data)
-    c2["total"] = c2["total"] + 2
-    corruptions.append(("total+2", c2))
-    c3 = copy.deepcopy(data)
-    c3["N"]["3"] = 7
-    c3["total"] = c3["total"] + 7 * binom(10, 3)
-    corruptions.append(("N[3]=7 (odd k) with total adjusted", c3))
-    c4 = copy.deepcopy(data)
-    c4["N"]["0"], c4["N"]["2"] = c4["N"]["2"], c4["N"]["0"]
-    c4["total"] = sum(binom(10, k) * c4["N"][str(k)] for k in range(11))
-    corruptions.append(("N[0] and N[2] swapped, total recomputed", c4))
-    c5 = copy.deepcopy(data)
-    del c5["N"]["10"]
-    corruptions.append(("N[10] removed", c5))
-    c6 = copy.deepcopy(data)
-    c6["N"]["6"] = str(c6["N"]["6"])
-    corruptions.append(("N[6] given as a string", c6))
-    for label, bad in corruptions:
-        rejected = not verify(bad, recount, direct_total, silent)
-        emit("NC corrupted copy (%s) is rejected" % label, rejected, "")
+    # ---- negative controls
+    def corrupt_variants(d):
+        import copy
+        out = []
+        c = copy.deepcopy(d); c["N"]["4"] += 1
+        out.append(("N[4] += 1", c))
+        c = copy.deepcopy(d); c["N"]["4"] += 1; c["total"] += binom(NV, 4)
+        out.append(("N[4] += 1 and total adjusted consistently", c))
+        c = copy.deepcopy(d); c["total"] += 1
+        out.append(("total += 1", c))
+        c = copy.deepcopy(d); c["N"]["1"] = 1; c["total"] += binom(NV, 1)
+        out.append(("N[1] = 1, total adjusted", c))
+        c = copy.deepcopy(d); c["N"]["0"], c["N"]["2"] = c["N"]["2"], c["N"]["0"]
+        c["N"]["10"], c["N"]["8"] = c["N"]["8"], c["N"]["10"]
+        c["total"] = sum(binom(NV, k) * c["N"][str(k)] for k in range(NV + 1))
+        out.append(("swap N[0]<->N[2] and N[10]<->N[8], total recomputed", c))
+        c = copy.deepcopy(d); c["N"]["6"] = float(c["N"]["6"])
+        out.append(("N[6] as float", c))
+        c = copy.deepcopy(d); del c["N"]["10"]
+        out.append(("missing key 10", c))
+        c = copy.deepcopy(d)
+        for k in range(NV + 1):
+            c["N"][str(k)] *= 2
+        c["total"] *= 2
+        out.append(("all counts doubled consistently", c))
+        return out
 
-    ok = all(results) and data_ok
-    if ok:
+    nc_ok = True
+    if parsed and isinstance(data, dict) and isinstance(data.get("N"), dict) \
+            and all(str(k) in data["N"] for k in range(NV + 1)) \
+            and "total" in data:
+        for name, cdata in corrupt_variants(data):
+            try:
+                cres = validate(cdata, ref)
+                rejected = not all(ok for _, ok, _ in cres)
+            except Exception:
+                rejected = True
+            nc_ok = nc_ok and rejected
+            lines.append(("NC corrupted copy rejected: " + name, rejected, ""))
+    else:
+        nc_ok = False
+        lines.append(("NC negative controls skipped (bad data)", False, ""))
+
+    all_ok = all(ok for _, ok, _ in lines)
+    for name, ok, detail in lines:
+        print("[%s] %s%s" % ("PASS" if ok else "FAIL", name,
+                             (" -- " + detail) if detail else ""))
+    print("recomputed N[k] = %s" % refA)
+    print("recomputed total = %d" % refC)
+    if all_ok:
         print("VERIFIED")
-    checked = ("N[k] for k=0..10 recomputed exactly by two independent DPs "
-               "(multiset/binomial and labelled explicit-subset), odd-k zeros, "
-               "total = sum C(10,k)N[k] = direct count of labelled graphs on "
-               "{1..10} with all degrees in {4,5} = 26615510712; DP methods "
-               "validated against brute force for n=4,5,6; Goodman link "
-               "(min m=20 iff all red degrees in {4,5}) checked arithmetically "
-               "and on n=5,6 by brute force; %d negative controls rejected"
-               % len(corruptions))
-    print(json.dumps({"ok": bool(ok), "checked": checked if ok else
-                      "FAILED: " + checked}))
-    return 0 if ok else 1
+    else:
+        print("NOT VERIFIED")
+    checked = ("N[k] for k=0..10 recounted exactly by two independent DPs "
+               "(A multiset, B labelled subsets), total == sum C(10,k)N[k] == "
+               "direct count of labelled graphs on 10 vertices with all degrees "
+               "in {4,5} == 26615510712; methods validated by brute force n<=6; "
+               "Goodman bridge: m=20 and extremal colourings of K_10 are exactly "
+               "red graphs with all degrees in {4,5}; %d corrupted copies rejected"
+               % sum(1 for n_, _, _ in lines if n_.startswith("NC ")))
+    print(json.dumps({"ok": bool(all_ok), "checked": checked if all_ok else
+                      "FAILED: " + "; ".join(n_ for n_, ok, _ in lines if not ok)}))
+    sys.exit(0 if all_ok else 1)
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    main()

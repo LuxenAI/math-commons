@@ -1,4 +1,4 @@
-**Decision:** eligible (2026-12-07). The target is open, significant and has cheap exact tests. Two strong caveats: it is crowded (at least six AI-assisted groups were active in Oct-Nov 2026), and the chance of success is low. Only a construction counts as a full result.
+**Decision:** eligible (2026-12-07). The target is open, significant and has cheap exact tests. Two strong caveats: it is crowded (at least six AI-assisted groups were active in Oct-Nov 2026), and the chance of success is low. Only a construction counts as a full result. **Refuter check (2026-12-07):** the refuter found no prior resolution, and the verdict stands. See "Refuter check" at the end.
 
 Screen run 2026-12-07 America/New_York. Read-only. Nothing here is a claimed result. Evidence tags: **[R]** raw file fetched from `raw.githubusercontent.com` and read through the fetch summarizer; **[S]** web-search snippet only, page not opened; **[P]** computed in an earlier session tonight and not yet reviewed by another agent.
 
@@ -15,8 +15,8 @@ Verbatim best lower bound row:
 > | $\log_3 6 \approx 1.63093$ | [HKP2011] | Kushilevitz function $h$ on $6$ bits has $s(h)=6$ and $\deg(h)=3$, and hence exponent $\log_3 6$. |
 
 The upper bound is 2, from s ≤ bs ≤ O(deg²) [NS1994; T2013]. Proskurin [P2021] improves the constant but not the exponent. Two 2026 comment-only entries leave the bound unchanged:
-- [Kos2026] Koshta with Claude Opus 5.5, "No Boolean function of degree 4 has sensitivity 10", commit 472e2d9; teorth PR #283.
-- [R2026] rexmhall09 with Claude Fable 5.2, "A degree-7 Boolean function with sensitivity 22", commit 6070897; teorth PR #415.
+- [Kos2026] Koshta with Claude Opus 5.5, "No Boolean function of degree 4 has sensitivity 10", commit 472e2d9; teorth PR #283. (Critic: 472e2d9 is the commit in Koshta's own repository that the teorth page cites [R]. The teorth commit that added the comment is 275ab5e, per the refuter. The two hashes do not conflict.)
+- [R2026] rexmhall09 with Claude Fable 5.2, "A degree-7 Boolean function with sensitivity 22", commit 6070897; teorth PR #415. (Critic: 6070897 is in rexmhall09's repository; the teorth commit is 4437d2b, per the refuter.)
 
 **Secondary source: Epoch AI FrontierMath Open Problems, slug `degree-sensitivity-boolean`, "Sensitivity versus Degree for Boolean Multilinear Polynomials".** The page itself could not be reached (`epoch.ai` ENOTFOUND). The statement below is quoted from rajveersinh-is-dev/degree-sensitivity-boolean README [R], not from Epoch directly:
 
@@ -25,7 +25,7 @@ The upper bound is 2, from s ≤ bs ≤ O(deg²) [NS1994; T2013]. Proskurin [P20
 Search snippets of the Epoch page [S] add the answer constraints: "multilinear, integer-coefficient function P, on n variables, with 1 < n ≤ 100, with degree deg(P) > 1, that is Boolean on the cube". The snippets also give the status as unsolved, with tags "Construction - Finite" and "Improved Bound".
 
 **Background citations.**
-- Hatami–Kulkarni–Pankratov, *Variations on the Sensitivity Conjecture*, Theory of Computing Graduate Surveys 4 (2011), pp. 1–27 (arXiv 1011.0354). The candidate's "Example 5.4" was **not verified**; arXiv was unreachable.
+- Hatami–Kulkarni–Pankratov, *Variations on the Sensitivity Conjecture*, Theory of Computing Graduate Surveys 4 (2011), pp. 1–27 (arXiv 1011.0354). The candidate's "Example 5.4" was **not verified**; arXiv was unreachable. (Critic, 01:09 ET: the teorth page cites it verbatim [R]: "[HKP2011] … See Example 5.4 for Kushilevitz's function and its powering." The refuter also found a search snippet saying the same. The HKP PDF itself is still unread, so this rests on the teorth citation, not on the primary text.)
 - Nisan–Wigderson, Combinatorica 15 (1995), footnote 1, which is the first appearance of the Kushilevitz function.
 
 **Working form used by the team (checked here).** For some d ≥ 2, find a multilinear P on n variables with deg P ≤ d, P Boolean on {0,1}^n, P(0)=0 and P(e_i)=1 for all i ≤ n, where n ≥ ⌊d^{log_3 6}⌋+1.
@@ -35,8 +35,8 @@ Search snippets of the Epoch page [S] add the answer constraints: "multilinear, 
 
 | d | d^{log_3 6} | n needed | best known n | upper bound on B_d (unrefereed Lean, exusiaiwei) |
 |---|---|---|---|---|
-| 4 | 9.60 | 10 | 9 | 9: d=4 is closed (Amano 2010 Thm 3; Kos2026) |
-| 5 | 13.80 | 14 | 13 (weighted composition) | 14 |
+| 4 | 9.60 | 10 | 9 | 9: d=4 is closed (Kos2026, unrefereed). Critic: the attribution to "Amano 2010 Thm 3" is **unverified**. It comes only from the rajveersinh README. Proskurin 2021 still posed (10,4) as open, and the teorth page [R] credits Kos2026 with no Amano citation. |
+| 5 | 13.80 | 14 | 13 (weighted composition; refuter recomputed the exusiaiwei witness's Möbius transform: degree 5, s=13, unreviewed) | 14 |
 | 6 | 18.58 | 19 | 18 (NAE∘K) | 20 |
 | 7 | 23.89 | 24 | 22 (R2026) | 28 |
 | 8 | 29.71 | 30 | ≥ 27 by plain composition (NAE∘(9,4)); weighted constructions not surveyed | 36 |
@@ -78,7 +78,7 @@ All queries were run on 2026-12-07.
 | 4 | `Boolean function sensitivity larger than degree^{log_3 6} new separation 2026 arXiv` | WebSearch (arXiv-focused) | 2026-12-07 | No new s-vs-deg separation. Related: 2609.23781 (bs vs C for elementary symmetric functions), 2610.17006 (rotation-symmetric; says explicitly "no new separations"), 2102.08348 (C vs deg quadratic; not s). [S] |
 | 5 | `mathoverflow sensitivity vs degree Boolean function Kushilevitz best separation`; `site:mathoverflow.net sensitivity degree Boolean function polynomial separation Kushilevitz` | WebSearch restricted to MathOverflow | 2026-12-07 | No MathOverflow page returned. Flagged Balodis 2103.05593 as a possible conflict. [S] |
 | 6 | `Balodis "Several Separations Based on a Partial Boolean Function" abstract sensitivity degree` | WebSearch (arXiv/ECCC abstract) | 2026-12-07 | Balodis separates C vs deg^{2-o(1)} (certificate complexity), not s vs deg. No conflict. [S] |
-| 7 | README (raw, two reads) | GitHub: rajveersinh-is-dev/degree-sensitivity-boolean | 2026-12-07 | (10,4) UNSAT (re-derives Amano Thm 3); "UNRESOLVED: whether (11,5),…,(14,5) exist"; at (14,5) b2 ∈ [84,91], at most 7 zero-pairs; FM statement quoted. [R] |
+| 7 | README (raw, two reads) | GitHub: rajveersinh-is-dev/degree-sensitivity-boolean | 2026-12-07 | (10,4) UNSAT (re-derives "Amano Thm 3", an attribution that is unverified; see the threshold table); "UNRESOLVED: whether (11,5),…,(14,5) exist"; at (14,5) b2 ∈ [84,91], at most 7 zero-pairs; FM statement quoted. [R] |
 | 8 | README (raw, two reads) | GitHub: exusiaiwei/degree-sensitivity-lean (Palomar) | 2026-12-07 | 13 ≤ B_5 ≤ 14 via a (13,5,13) witness and Terwilliger LP/SOS; B_6 ≤ 20, B_7 ≤ 28, B_8 ≤ 36, B_9 ≤ 46; "(14,5) remains open"; no exponent improvement. [R] |
 | 9 | `Boolean function degree 5 sensitivity 13 OR 14 "fully sensitive" multilinear polynomial` | WebSearch | 2026-12-07 | Nothing at d=5. Proskurin (degree 4) and Maitra–Mukherjee (no 7-variable function with pdeg 3) only. [S] |
 | 10 | `github degree sensitivity C37 Kushilevitz Claude certificate 2026` | WebSearch over GitHub | 2026-12-07 | Found kyleglsn22-spec/open-problems-lab #230/#239/#246, queelius issue #2, formal-conjectures #9099, teorth PR #415 and Koshta's repository. None claims a construction. [S] |
@@ -100,7 +100,7 @@ All queries were run on 2026-12-07.
 ## Significance
 
 - **A central relation.** Huang (2019) proved deg ≤ s². The remaining open direction is the converse: is the s-vs-deg relation quadratic (exponent 2, matching s ≤ bs ≤ O(deg²)), or is Kushilevitz's 1.63 close to the truth? The best lower bound log_3 6 has not moved since the Nisan–Wigderson footnote (1995). The question is on Tao's curated list (C37), in Epoch's FrontierMath open-problem pool, and in the HKP survey.
-- **One witness moves two separations.** A fully sensitive (n,d) witness with n > d^{log_3 6} improves the best known s-vs-deg separation. Since bs ≥ s, it also improves the bs-vs-deg separation. Proskurin (arXiv 2101.08600) names the (10,4) case as one that "would improve the biggest known gap between degree and block sensitivity". The C-vs-deg gap is already quadratic (Balodis et al. 2021), so that one is not affected.
+- **One witness moves two separations.** A fully sensitive (n,d) witness with n > d^{log_3 6} improves the best known s-vs-deg separation. Since bs ≥ s, it also improves the bs-vs-deg separation. Proskurin (arXiv 2101.08600) names the (10,4) case as one that "would improve the biggest known gap between degree and block sensitivity". The C-vs-deg gap is already essentially quadratic (deg^{2−o(1)}, Balodis et al. 2021), so that one is not affected. (Critic: changed from "quadratic" for precision.)
 - **Not record-chasing at the threshold.** A single finite certificate settles a 30-year-old explicit barrier, with an exact checker. By contrast, sub-threshold records such as (23,7) or (28,8), and isolated finite impossibilities, are record-chasing and should not be pursued for their own sake.
 - **Honest odds: low.**
   - The pattern B_2 = 3 < 3.10, B_3 = 6 = 6.00 and B_4 = 9 < 9.60 suggests Kushilevitz may be a local optimum.
@@ -171,4 +171,39 @@ All queries were run on 2026-12-07.
   - The GitHub repositories were read at `main` HEAD without pinning commits.
   - Raw files were read through a summarizing fetch model, so "quoted" lines are as returned by that tool and should be re-grepped before citation.
 - **Unverified details:** the HKP example number; the teorth page commit; the claim B_5 ≥ 13 (witness file not inspected); the unrefereed Lean upper bounds.
+  - Critic update. The HKP example number is now backed by the teorth citation [R], but the PDF is still unread. The teorth page bytes read at 01:09 ET have sha256 `797cb67f6301b71f079897d2302e68facff525025013026b9bf8c013bc05bd52`. The refuter reports the latest teorth commit on `constants/37a.md` as 2c83d29 (29 Nov 2026, a typo fix). B_5 ≥ 13 was checked by the refuter's own Möbius transform (unreviewed). The Lean upper bounds remain unrefereed.
 - **Bound on novelty.** "Open" here means that no resolution was found in the venues above as of 2026-12-07. Re-run rows 1, 10, 11 and 18 and the blocked venues immediately before any claim. This target was raced by several AI groups in November 2026.
+
+## Refuter check (2026-12-07)
+
+An independent refuter agent tried to refute eligibility on three grounds: already solved, misstated, or trivial. It returned **foundPriorResolution: false**. The verdict stays **eligible**.
+
+- **Still open.**
+  - teorth `constants/37a.md` has 14 commits. The last is 2c83d29 (29 Nov 2026, a typo fix). The only research changes are comment-only: 275ab5e (Koshta) and 4437d2b (rexmhall09).
+  - teorth PRs and issues for "37" and "sensitivity" turn up only #283 and #415 (comment-only) and #352 (unrelated). None is open.
+  - formal-conjectures issue #9099 (opened 2 Dec 2026) is open and only restates the bounds.
+  - In the Epoch search index the problem shows as "Unsolved", tagged Construction-Finite, Improved Bound and **Solid result**. The page itself was unreachable [S].
+  - The separation table of Aaronson–Ben-David–Kothari–Rao–Tal (arXiv 2010.12629) still gives 1.63 for s vs deg [S].
+- **New repositories the screen had not listed.** None of them has a witness above the threshold:
+  - serhattunaatalay1/boolean-block-sensitivity-bounds: an upper bound only;
+  - Scra1208/deg3-isolation-cert-n8: degree 3 only;
+  - istepanovs/deg_sens_gap: a 2014 search with no stated results;
+  - OEIS A397074–A397076 (Towell 2026): census counts only.
+- **Independent computation (refuter, unreviewed).** The refuter parsed `exusiaiwei/degree-sensitivity-lean` `DegreeSensitivity/Witnesses.lean` (`deg5Sens13Fun`) and computed the exact real Möbius transform over 13 variables. The result is degree 5, f(0)=0 and sensitivity 13 at 0. So B_5 ≥ 13 holds, and the d=5 gap is 13 (known) against 14 (needed).
+- **Statement caveats from the refuter, adopted here.**
+  - (a) Drop rajveersinh's d=5 status (N(5)=10), which is stale.
+  - (b) The "Amano 2010 Thm 3" priority for B_4 = 9 is unverified and may cover only a restricted class.
+  - (c) HKP Example 5.4 is now supported second-hand, and the teorth page also cites it [R, critic].
+  - (d) The FrontierMath version is strictly stronger than C37 > log_3 6, because n ≤ 100 forces d ≤ 16. The screen already states this.
+  - (e) The Epoch status is search-index only.
+- **Refuter limits.** epoch.ai, proofatlas.ai, teorth.github.io, arXiv and pdxscholar were unreachable, and the shared WebSearch budget ran out partway through.
+
+## Completeness-critic notes (2026-12-07, about 01:10 ET)
+
+- **Forward citations were not searched.** Neither this screen nor the refuter queried a citation graph (Google Scholar, OpenAlex or Semantic Scholar) for HKP 2011, Nisan–Wigderson 1995 or Proskurin 2021. Every "cited by" check here is a keyword WebSearch stand-in. The GitHub repository search by the refuter is the closest substitute and found four repositories the screen missed. Treat "open" as bounded by this gap.
+- **Statement exactness.** The teorth definition is verbatim [R]. The Epoch statement is second-hand: it is quoted from a README plus snippets. The working-form equivalence and the composition lift are sound, and the refuter agrees.
+- **Significance.** It is argued from evidence: Tao's curated list [R], the Epoch "Solid result" tier [S, refuter], the ABKRT separation table [S], and Proskurin's remark [S]. The odds paragraph is a judgement, not evidence.
+- **Still open before any claim.**
+  - Re-run the blocked venues: the Epoch page, Palomar, proofatlas.ai, Omega, Principia and Zenodo.
+  - Re-check the kyleglsn22 lab chunks that were not seen.
+  - Verify the Amano attribution, or remove it.

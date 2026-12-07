@@ -1,4 +1,13 @@
-**Decision:** eligible once the statement is repinned to Epoch's form (finite Heesch number at least 7); low odds of a full result (2026-12-07)
+**Decision:** eligible once the statement is repinned to Epoch's form (finite Heesch number at least 7); low odds of a full result (2026-12-07). **Refuter check: verdict stands but is now conditional on a repin.**
+
+- The refuter found no prior resolution.
+- The refuter did find a **statement-fidelity problem**. Two independent third-party mirrors of Epoch's prompt describe its acceptance class: HALO SPEC.md, retrieved 2026-10-25, and Layr-Labs CONVENTIONS.md. That class is a connected, hole-free, unmarked polyform on a heesch-sat grid, with at most 200 cells and span_x + span_y ≤ 29, scored by `sat -isohedral -maxlevel 12`, with isohedral tilers rejected and 7 ≤ hc ≤ 11.
+- So the screen's "T7≥ (Epoch form)" is **not** Epoch's form. Within Epoch's class the record is **Hc = 4**, not 6, so the gap is 4 → 7.
+- Attack A1 (285 cells, drafter grid) falls outside Epoch's class.
+- Pick one of two targets before any work:
+  - (i) the classical Heesch problem, with Epoch used only as a status source;
+  - (ii) Epoch's bounded polyform class, with its limits stated.
+- See "Refuter check" at the end.
 
 # Screen: `heesch-number-7`: a non-tiling shape with Heesch number 7
 
@@ -40,7 +49,7 @@ This is a screen. It claims no result. Evidence tags:
 
 For Bašić's figure, non-tiling is proved by hand and the six coronas are computer-checked.
 
-**Pinned target (Epoch form, T7≥).** Exhibit a closed topological disk T, in practice a polygon or polyform, together with:
+**Pinned target (Epoch form, T7≥).** (Critic: the label "Epoch form" is wrong according to the refuter's mirrors of Epoch's verifier rules. T7≥ as written is the **classical** form. It is broader than Epoch in shape class and stricter in proof. See the Decision line and "Refuter check".) Exhibit a closed topological disk T, in practice a polygon or polyform, together with:
 
 1. an explicit 7-patch in exact coordinates;
 2. a proof that T does not tile the plane.
@@ -89,7 +98,7 @@ Together these give 7 ≤ H(T) < ∞. A shape with H = 8 or more also counts.
 - 6 needed hand engineering, and it took about 20 years after 5.
 - Competition: Bašić is active (Oct 2026), HALO is running, and the problem sits in the heavily targeted Epoch pool.
 
-**Not `misstated`.** The candidate's "exactly 7" is a legitimate, stronger form of the same open question (is 7 a Heesch number?). The errors are in framing and in the attack path, and both are corrected above.
+**Not `misstated`.** The candidate's "exactly 7" is a legitimate, stronger form of the same open question (is 7 a Heesch number?). The errors are in framing and in the attack path, and both are corrected above. (Critic: the screen's own repin is also mislabelled as Epoch's form. It is a faithful statement of the classical problem, not of Epoch's verifier class. Either relabel it as classical or repin it to Epoch's bounded polyform class.)
 
 ## Prior-resolution search
 
@@ -123,13 +132,13 @@ Those venues were reached only through search snippets.
 | 13 | `site:mathoverflow.net Heesch number` | WebSearch, MathOverflow [S] | 2026-12-07 | **Zero MathOverflow hits.** Background pages only. |
 | 14 | "Heesch's problem" mathoverflow OR math.stackexchange … bounded | WebSearch, MathOverflow and Math.SE [S] | 2026-12-07 | Zero MathOverflow or Math.SE hits. One source notes that a bound on finite Heesch numbers would imply decidability of single-tile tiling. |
 | 15 | Kaplan "Heesch numbers of unmarked polyforms" abstract …; "Heesch number 4" seven new examples … | WebSearch → arXiv 2105.09438, CDM [S] | 2026-12-07 | Exhaustive to 19-ominoes, 17-hexes and 24-iamonds (about 4.16 billion non-tilers). "Seven new examples with Heesch number 4". The tables stop at H = 4. Hc and Hh both computed. |
-| 16 | Mann Thomas "Heesch numbers of edge-marked polyforms" | WebSearch [S] | 2026-12-07 | Marked polyforms with bumps and nicks give H up to 5 (AMS preliminary abstract, Experimental Math paper). Journal details unverified. |
+| 16 | Mann Thomas "Heesch numbers of edge-marked polyforms" | WebSearch [S] | 2026-12-07 | Marked polyforms with bumps and nicks give H up to 5 (AMS preliminary abstract, Experimental Math paper). Journal details unverified. (Refuter, via HALO `refs/README.md`, a secondary source: *Experimental Mathematics* 25(3) (2016) 281–294, doi 10.1080/10586458.2015.1096867.) |
 | 17 | Bašić "A figure with Heesch number 6" … Mathematical Intelligencer | WebSearch → Springer [S] | 2026-12-07 | Math. Intell. 43(3) 50–53. The figure is 6 hexagons + 11 triangles + ½ triangle. Coronas checked by computer; non-tiling proved without a computer. |
 | 18 | "Heesch Number Atlas" Bakker | WebSearch [S] | 2026-12-07 | MathWorld cites A. Bakker, "Heesch Number Atlas" (15 Aug 2026, heesch-atlas.netlify.app), covering 2D and 3D computed constructions. **Not opened.** No planar 7 reported in snippets. |
 | 19 | "A Density Method for Bounding Heesch Numbers" 2610.02579 Bakker | WebSearch [S] | 2026-12-07 | Only acknowledgements (a Bakker tile in Fig. 1) and references. The paper is about E³; no planar claim. |
 | 20 | polykites Heesch numbers largest … hat monotile Smith Kaplan software | WebSearch [S] | 2026-12-07 | Hat shown to have Hc ≥ 16 before it was proved to tile. Smith used Kaplan's software. No polykite non-tiler records surfaced. |
 | 21 | "The Path to Aperiodic Monotiles" 2509.12216 | WebSearch [S] | 2026-12-07 | Expository (Eureka). Restates the problem; nothing new. |
-| 22 | combinatorics.org v30i2p50 Heesch | WebSearch [S] | 2026-12-07 | Bašić–Džuklevski–Slivková, "Solutions to seven and a half problems on tilings", EJC 30(2) P2.50 (2023). Multi-tile and higher-dimensional context; no planar 7. |
+| 22 | combinatorics.org v30i2p50 Heesch | WebSearch [S] | 2026-12-07 | Bašić–Džuklevski–Slivková, "Solutions to seven and a half problems on tilings", EJC 30(2) P2.50 (2023). Multi-tile and higher-dimensional context; no planar 7. (Refuter, via HALO SPEC §2, secondary: this paper shows that **every** m is reached by a two-tile protoset and by a single tile made of two disconnected parts. So the single, connected and unmarked conditions are essential, and the pinned target keeps them.) |
 | 23 | Akhmedov Heesch number | WebSearch [S] | 2026-12-07 | Cayley graphs with infinite Heesch number (EJC 2016). A different setting. |
 | 24 | `isohedral/heesch-sat` README | GitHub raw [R] | 2026-12-07 | Tool scope as summarised under "Corrections to the candidate" item 3. "The code is experimental." Integer arithmetic. No records listed. |
 | 25 | `github.com/isohedral/heesch-sat` | GitHub [R] | 2026-12-07 | 167 commits, BSD-3-Clause, `data/hex`, `src/`, `grids/`. |
@@ -170,7 +179,7 @@ Those venues were reached only through search snippets.
 
 - **A classical problem.** Heesch's problem (1968) is one of the standard open problems of tiling theory. Kaplan states it as "which positive integers are Heesch numbers" [S].
   - The record has moved rarely: 5 (Mann, early 2000s) stood for about two decades before 6 (Bašić, 2021).
-  - A 7 would be the first change in five years and only the second this century.
+  - A 7 would be the first change in five years and the third this century, after Mann's 5 in the early 2000s and Bašić's 6 in 2021. (Critic: the earlier wording, "only the second this century", contradicted the preceding line.)
 - **Now the main open case.** In 2026 finite Heesch numbers were shown to be unbounded in E³ and every E^d with d ≥ 3 (Bašić, 2610.24281) and for hyperbolic convex monotiles (2603.27827). Unboundedness for multiple prototiles is older (Bašić 2015) [S]. The Euclidean plane with a single tile is the case left.
   - One source notes that a bound on finite planar Heesch numbers would imply that single-tile tiling is decidable [S]. Each new value is evidence against small bounds.
 - **Externally tracked.** The problem is on Epoch's FrontierMath list with tier "Solid result" [R], and it has a verifier. A result would be recognised and checked by outsiders.
@@ -210,7 +219,7 @@ Those venues were reached only through search snippets.
 
 ## Attacks
 
-**A1. Perturbation search around Bašić's record on the drafter (kisrhombille) grid.**
+**A1. Perturbation search around Bašić's record on the drafter (kisrhombille) grid.** (Critic, from the refuter: A1 is **outside Epoch's acceptance class**. 285 cells is more than the 200-cell cap, the drafter grid is not confirmed as accepted, and HALO notes that the half-triangle blocks a straightforward cell conversion. A1 applies only to the classical target (i).)
 
 - *Representation [D, unverified].*
   - Each equilateral triangle of the triangular lattice of side s splits into 6 cells along its altitudes.
@@ -278,3 +287,48 @@ Those venues were reached only through search snippets.
   - Heesch 1968 and Grünbaum–Shephard.
 - **Time gap.** About 7 weeks separate Bašić's 16 Oct 2026 statement from today, and about 16 weeks separate the Epoch tally row (2026-08-14). A planar 7 published in that window would likely appear on Epoch or MathWorld, neither of which could be opened.
 - **Derived material.** The 285-cell encoding, the alignment caveat, and the near-tiler heuristic are this screen's own and unreviewed.
+
+## Refuter check (2026-12-07)
+
+An independent refuter returned **foundPriorResolution: false**. It **partly refuted the statement's fidelity to its source**. The verdict stays **eligible, conditional on repinning**. It is not downgraded, because no prior resolution was found and the problem is not trivial: no construction of a 7 is known, and Epoch itself says one may not exist.
+
+- **Prior resolution: none.** No source reports a planar, connected, unmarked non-tiler with finite H ≥ 7.
+  - `Layr-Labs/heesch` (947f057, 2026-09-09) is an AI-agent challenge using Epoch's limits verbatim. Its incumbent is a 15-hex with Hc = 4 (score 4.988), and `docs/records` says "None filed yet".
+  - `Digital-Defiance/HALO` (d1966a2, 2026-10-28) states: "Best qualifying unmarked Hc is still 4 … No six/seven witness or qualifying unmarked Hc>=5."
+  - `tecunningham/ai-discovery-data` (a491b38, **2026-12-05**) lists the CSV row "heesch-number … Solid result, unsolved". This is newer than the screen's 2026-08-14 row.
+  - `lefttosolve2/open-math-agents` (1c8925476, 2026-12-07) lists it as open with record 6. It has a sorry'd Lean statement and no attempts.
+  - Full-content greps for "heesch" found no match in any of these repositories:
+    - `solved-conjectures` (3dea54fb);
+    - `formal-conjectures` (28503fd), which closes this screen's row-33 gap;
+    - `alphaevolve_repository_of_problems` (8f44745);
+    - `teorth/optimizationproblems` (5ace500);
+    - `openai/math` `CONTENTS.md`, which closes the screen's "not read" gap. Its only tiling entry, #155, is unrelated.
+  - `isohedral/heesch-sat`'s last commit (d12a527, 2026-08-30) is docs only.
+- **Statement fidelity (main finding).** Epoch's verifier rules, from the two mirrors:
+  - the shape is one connected, hole-free, unmarked polyform on a heesch-sat grid (O, H and I are named; other grids are unconfirmed);
+  - at most 200 cells, and span_x + span_y ≤ 29 (the span definition is ambiguous);
+  - the submission is the record exactly as `sat -isohedral -show -maxlevel 12` prints it;
+  - isohedral tilers are rejected;
+  - hc must be at least 7, and reaching level 12 counts as "inconclusive" and is rejected.
+
+  Consequences:
+  1. The class record visible to Epoch's verifier is Hc = 4 (Kaplan 2022). Mann's 5 and Bašić's 6 are not polyforms.
+  2. A1 is outside the class.
+  3. T7≥ is broader than Epoch in shape class and stricter in proof. Epoch checks non-tiling only against isohedral tilings and grid placements. So an Epoch acceptance would **not** by itself prove classical finite H ≥ 7: an anisohedral or aperiodic tiler could pass. In the other direction, a non-polyform T7≥ would not be Epoch-verifiable.
+- **Relaxations already solved.** Every m is reached by two-tile protosets and by disconnected single tiles (BDS, EJC 2023). Marked tiles reach H = 11 (DeWeese and Coronaldi 2010, unpublished, cited in BDS). In E³, finite Heesch numbers are unbounded (2610.24281 [S]).
+- **Refuter limits.**
+  - WebSearch was refused (budget exhausted).
+  - epoch.ai, Wikipedia and cs.uwaterloo.ca returned ENOTFOUND.
+  - The Epoch wording is known only through third-party mirrors dated 2026-10-25 and 2026-10-26.
+  - No forward-citation list was obtained, and arXiv for Nov–Dec 2026 was not checked.
+
+## Completeness-critic notes (2026-12-07, about 01:15 ET)
+
+- **Forward citations were not searched** for Bašić 2021 or Kaplan 2022 by the screen or the refuter (OpenAlex was blocked, and row 37 is a stand-in). The refuter's clone-and-grep of the AI-result repositories is the strongest prior-art evidence in this file.
+- **Statement exactness: not yet exact.** The source the screen calls primary (Epoch) was never read. The refuter's two mirrors contradict the screen's "Epoch form" label. The pinned statement must be repinned (i) or (ii) before any attempt. Until then this screen's statement section should be treated as unpinned.
+- **Significance.** It is argued from evidence: the classical problem (Heesch 1968), the record history, E³ unboundedness making the plane the remaining case, and the Epoch "Solid result" tier [R, refuter CSV at a491b38]. One internal inconsistency ("only the second this century") has been fixed. Under (ii) the significance case changes: an Epoch-class Hc ≥ 7 would beat the polyform record of 4 by three levels, and it might not settle the classical question.
+- **Still open before any claim.**
+  - Read Epoch's page directly.
+  - Open Bakker's Heesch Number Atlas.
+  - Read Kaplan 2022 on grid alignment.
+  - Decide between (i) and (ii).

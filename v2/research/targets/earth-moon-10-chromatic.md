@@ -1,4 +1,4 @@
-**Decision:** eligible, with low odds of a full result (2026-12-07)
+**Decision:** eligible, with low odds of a full result (2026-12-07). **Refuter check:** no prior resolution found, and the verdict stands. The refuter found the target **more crowded than this screen says**: at least six public AI or SAT efforts in 2026, all unreviewed and all agreeing the problem is open. See "Refuter check" at the end.
 
 # Screen: `earth-moon-10-chromatic`: a biplanar graph with chromatic number 10
 
@@ -29,8 +29,10 @@ This is a screen. It claims no result. Evidence tags:
 **Accepted certificate.**
 
 1. For each layer, an explicit combinatorial planar embedding: a rotation system per connected component with V − E + F = 1 + (number of components).
+   - **Critic correction to the checker spec.** If faces are traced from the rotation system of each component separately, which is the natural way to code it, the right check is V_i − E_i + F_i = 2 **for every component i**. An isolated vertex counts as one face. A single global check of V − E + F = 1 + c is unsafe with per-component face counts, because the sum is 2c − 2·(total genus). With c = 2 the global check rejects every valid embedding. With c = 3 it *accepts* a layer with one toroidal component (2·3 − 2 = 4 = 1 + 3).
+   - The checker must also verify that E1 ∪ E2 = E(G) exactly, and that every layer edge is an edge of G.
 2. One of the following:
-   - (a) n/α(G) > 9, with α(G) computed exactly by exhaustive check;
+   - (a) n/α(G) > 9, with α(G) computed exactly by exhaustive check. The upper bound on α must be proved by the exhaustive check, not merely witnessed by one independent set (refuter);
    - (b) a DRAT- or LRAT-checked UNSAT proof that G has no proper 9-colouring.
 
 **Named sub-problems that bear on the target.** They are pinned only through Szeider's paraphrase [S], since the original paper is paywalled and was not read. Source: Gethner and Sulanke, "Thickness-two graphs part two", *Graphs and Combinatorics* 25 (2009) 197–217.
@@ -66,6 +68,7 @@ The statement is therefore not misstated. The attack path needs the filters belo
 - **Credible attack.** The attacks below are concrete, have cheap first tests, and produce certificates that can be checked exactly. Odds are low.
   - The α ≤ 3 route has resisted Gethner and Sulanke since 2009.
   - A SAT group (Kirchweger, Scheucher, Szeider at TU Wien) is actively on this problem with the right infrastructure.
+  - (Critic, from the refuter.) At least five more public 2026 repositories work on it: Volkopat, mrcord77, EpsilonPhoenix, dicipler-pixel and jfairfaxball-348, as well as ivanspog. They report order lower bounds for any 10-chromatic biplanar graph of n ≥ 17 to n ≥ 20, and exclusions of whole candidate families. All of this is unreviewed. See "Refuter check".
   - The problem is also in the FrontierMath pool, which many AI groups target.
 - **Expected value.** The value comes from (i) a cheap, decisive structured search and (ii) meaningful partial targets (Open Problem 2), not from a realistic expectation of χ = 10.
 
@@ -225,3 +228,41 @@ All queries were run on 2026-12-07. "WebSearch" is the session's web search tool
 - **Time gap.** About 10 weeks separate Szeider's Sep 2026 preprint from today. A 10-chromatic biplanar graph published in that window would most likely show up on teorth C27b, which still lists 9 [R]. Epoch could not be checked.
 - **Derived lemmas.** Lemmas A–C are this screen's own derivations. They are unreviewed, and Lemma A depends on an unrefereed preprint.
 - **Before any claim.** Re-run the blocked venues and open 2609.28102 in full.
+
+## Refuter check (2026-12-07)
+
+An independent refuter returned **foundPriorResolution: false**. The verdict stays **eligible**, with low odds and heavy crowding. None of the items below is peer-reviewed. All of them say the problem is unsolved.
+
+- **Lower-bound source unchanged.** teorth `constants/27b.md` has only three commits, all on 31 Jan 2026: c4446fa (PR #23), e67216e and 9ec2112. No PR or issue raises the lower bound.
+- **Repositories this screen missed**, found by a GitHub repository search the screen did not run:
+  - `jfairfaxball-348/Earth-Moon-problem` (README dated 5 Dec 2026): "No certified ten-chromatic biplanar witness has yet been reported". Its runs left 219 biplanarity cases UNKNOWN.
+  - `mrcord77/earth-moon-biplanar-19`: every biplanar graph on at most 19 vertices is 9-colourable, conditional on Szeider 2609.28102; unconditionally the claim holds only up to 17. It also lists 120 nine-critical biplanar graphs.
+  - `Volkopat/earth-moon-biplanar` (about Aug 2026) claims:
+    - n ≥ 17 for any 10-chromatic biplanar graph, credited to Alessio Doria (6 Aug 2026). The refuter did not locate that paper.
+    - n ≥ 19 modulo five edge values.
+    - SAT/DRAT exclusion of "every known 10-chromatic candidate".
+    - C_m⊠K_t is not biplanar for m ≥ 5 and t ≥ 4.
+    - C5(3,4,3,4,3) has thickness exactly 3.
+  - `EpsilonPhoenix/earth_moon_small_order`: every biplanar graph on at most 18 vertices is 9-colourable. The proof is computer-assisted with a partial Lean formalisation.
+  - `dicipler-pixel/earth-moon-kakeya-certificates` (manuscript v2, 17 Sep 2026):
+    - θ(C_n[K4]) = 3 for n ≥ 4, and every biplanar subgraph of C7[K4] is 9-colourable.
+    - In a family of 24,976 graphs, every graph is excluded.
+    - A separate 100-edge graph with χ = 10 has unknown thickness and is not certified biplanar.
+  - `ivanspog/earth-moon-alpha2`: G₀ (18 vertices) is not biplanar (UNSAT, 13.3 h). The claim there that "C7⊠K4 is open" is stale, as this screen already notes.
+- **Effect on this screen.**
+  - Lemmas A to C and the α ≤ 3 window n ∈ {28, 29, 30} are unaffected. Those order bounds sit below 28.
+  - Before running A1, check the families that dicipler-pixel and Volkopat already excluded: their 24,976-graph family, and C_m⊠K_t. A1 circulants on 28 to 30 vertices that fall inside those families would repeat known negatives.
+  - The checker-spec tightening (per-component Euler check, E1 ∪ E2 = E(G), α proved exactly) has been adopted above.
+- **Refuter limits.** The shared WebSearch cap was hit after 7 queries. Wikipedia, arXiv, epoch.ai, the AMS abstract, Rose-Hulman and cryptobriefing were unreachable. Doria's paper was not located.
+
+## Completeness-critic notes (2026-12-07, about 01:12 ET)
+
+- **Forward citations were not searched.** Neither the screen nor the refuter queried a citation graph for Gethner–Sulanke 2009, Gethner 2018 or Szeider 2609.28102. Row 22 is a keyword stand-in. The refuter's GitHub repository search found five relevant repositories the screen had missed. That shows the screen's venue sweep was incomplete, and similar gaps on arXiv and Zenodo are likely.
+- **Statement exactness.** The teorth definition is verbatim [R]. The Epoch framing is snippet-only. The pinned target matches both.
+- **Certificate spec.** The rotation-system Euler check, as first written, could accept a toroidal layer. It is corrected above. Any checker written from the original line must be fixed before use.
+- **Significance.** It is argued from evidence: a lower bound frozen since Sulanke (about 1974), two curated lists, and a named partial (Gethner–Sulanke Open Problem 2). The statement that biplanar graphs may all be 9-colourable comes from Epoch's own page [S]. "Eligible" should be read as "open and high-risk", not "tractable".
+- **Still open before any claim.**
+  - Open 2609.28102 in full.
+  - Check Doria (Aug 2026).
+  - Read the dicipler-pixel exclusion family and Volkopat's candidate list before A1.
+  - Re-run the blocked venues.

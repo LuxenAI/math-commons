@@ -87,7 +87,7 @@ Rank reflects expected value for this team tonight: significance × chance of an
   - (37,9): open, with B_9 ≤ 46. Note that 9^{log_3 6} = 36 exactly, so a floating-point check needs care here.
 - **Source.**
   - https://github.com/teorth/optimizationproblems/blob/main/constants/37a.md (C37 "degree–sensitivity exponent")
-  - Hatami–Kulkarni–Pankratov, *Variations on the Sensitivity Conjecture*, ToC Graduate Surveys 4 (2011), Example 5.4
+  - Hatami–Kulkarni–Pankratov, *Variations on the Sensitivity Conjecture*, ToC Graduate Surveys 4 (2011), Example 5.4 [critic: the example number is cited by the teorth C37 page [R]; the HKP PDF is unread]
   - Nisan–Wigderson, Combinatorica 15 (1995), footnote 1 (the Kushilevitz function)
   - Epoch FrontierMath: Open Problems, problem "degree-sensitivity-boolean" [S]
 - **Significance.** This has been the best separation between sensitivity and degree since about 1995 (the "Kushilevitz barrier"). The upper exponent 2 comes from s ≤ bs ≤ O(deg²) (Nisan–Szegedy 1994; Tal 2013), and Huang (Annals 2019) settled the related sensitivity conjecture. The question sits on a curated Tao list and in the FrontierMath pool, and any improvement would be citable in Boolean-function complexity.
@@ -106,7 +106,7 @@ Rank reflects expected value for this team tonight: significance × chance of an
   - Two other 2026 repositories leave (14,5) open: rajveersinh-is-dev [R], with "UNRESOLVED (11,5)…(14,5)", and exusiaiwei [R].
   - WebSearch "sensitivity versus degree separation improve Kushilevitz" [S] found no improvement.
   - The Davis catalogue has no match [R].
-- **Risks.** This is a **crowded** target: at least four AI-assisted groups have worked on it in 2026. A proof that d=5 is impossible would be a lesser outcome than a construction, but still citable as a comment on C37 (compare Koshta's degree-4 note). Davis's policy warns against finite-case farming. Only a construction that beats the exponent counts as a full result here.
+- **Risks.** This is a **crowded** target: at least four AI-assisted groups have worked on it in 2026 [critic: the screen counts at least six, and the refuter found four more repositories without witnesses]. A proof that d=5 is impossible would be a lesser outcome than a construction, but still citable as a comment on C37 (compare Koshta's degree-4 note). Davis's policy warns against finite-case farming. Only a construction that beats the exponent counts as a full result here.
 
 ### 2. `earth-moon-10-chromatic`: a biplanar graph with chromatic number 10 (Ringel's Earth–Moon problem)
 
@@ -117,7 +117,7 @@ Rank reflects expected value for this team tonight: significance × chance of an
 - **Significance.** Ringel (1959). Popularised by Gardner. The lower bound has not moved since 1980. The problem appears on two curated lists.
 - **Attack.** The independence-number-2 route is closed: arXiv 2609.28102, "Biplanar graphs with independence number two are 9-colorable" [S], answers the Gethner–Sulanke 19-vertex question negatively. The next route is α(G) ≤ 3 with n ≥ 28. Then χ ≥ ⌈28/3⌉ = 10 automatically. Biplanarity forces 6n−12 ≥ e(G) ≥ C(n,2) − ex(n,K4), which is feasible: for n=28 this reads 117 ≤ e ≤ 156. So the search is for a K4-free H on 28 to 30 vertices with α(H) ≤ 8 and about 222 or more edges, whose complement splits into two planar graphs. Use SAT or local search for H, and exact planarity tests with annealing over edge 2-partitions for thickness. Other families to try are blowups C_k[...] and joins with an α ≤ 3 structure; the Eppstein "biplanarity of blowups" paper [S] is relevant.
 - **Cheap first test.** Enumerate vertex-transitive (circulant) K4-free graphs H on 28 to 32 vertices with α(H) ≤ 8 and the right edge count. For each complement, run a thickness heuristic. This takes about an hour of compute.
-- **Why it is probably still open.** WebSearch found no 10-chromatic biplanar graph reported up to the α=2 paper of Sept 2026 [S]. teorth C27b still lists 9 [R]. Not in the Davis catalogue [R].
+- **Why it is probably still open.** WebSearch found no 10-chromatic biplanar graph reported up to the α=2 paper of Sept 2026 [S]. teorth C27b still lists 9 [R]. Not in the Davis catalogue [R]. [Critic: the refuter found at least five more 2026 GitHub efforts, all agreeing it is open. The target is crowded. See the earth-moon screen.]
 - **Risks.** The chance of success is low. Gethner's own candidates resisted biplanar drawings. The α=3 route may also be obstructed, and it may already be known; check the 2609.28102 paper's concluding remarks first.
 
 ### 3. `r3333-lower-bound`: a 4-coloring of K_51 with no monochromatic triangle (R(3,3,3,3) ≥ 52)
@@ -125,18 +125,18 @@ Rank reflects expected value for this team tonight: significance × chance of an
 - **Exact statement.** Find an edge 4-coloring of K_51 with no monochromatic triangle. That would raise the lower bound in 51 ≤ R(3,3,3,3) ≤ 60. The lower bound is Chung (1973). The upper bound 62 was reported improved to 60 by Tatarevic, arXiv 2610.36648 [S]. The certificate is trivially checkable and Lean-decidable.
 - **Source.** Radziszowski, *Small Ramsey Numbers*, Electronic J. Combin. Dynamic Survey DS1 (multicolor section). A 2026 paper says DS1 lists 51 to 62 [S].
 - **Significance.** A classic multicolor Ramsey number. The lower bound has stood for 53 years, the upper bound moved in 2026, and the result would be cited in DS1.
-- **Attack.** Structured search beyond cyclic colorings. Cyclic colorings correspond to partitions of Z_n* into 4 symmetric sum-free sets, which are known to fail at this size. Try block-circulant colorings on Z_17 × Z_3, and lifts of Chung's recursive construction, with SAT plus symmetry breaking and tabu search.
+- **Attack.** Structured search beyond cyclic colorings. Cyclic colorings correspond to partitions of Z_n* into 4 symmetric sum-free sets, which are known to fail at this size [critic: there is no source for "known". An unreviewed probe, `probes/r3333_cyclic_search.c`, finds none for n = 45..51 and finds them at n = 43 and 44. See the r3333 screen.]. Try block-circulant colorings on Z_17 × Z_3, and lifts of Chung's recursive construction, with SAT plus symmetry breaking and tabu search.
 - **Cheap first test.** A SAT instance for block-circulant 4-colorings of K_51 with 3 blocks of 17. This is about 4 × (3·8 + 3·17) Boolean variables and is solvable in minutes.
 - **Why it is probably still open.** The 2026 search [S] shows only the upper-bound news, and the AlphaEvolve Ramsey paper (arXiv 2603.09172 [S]) covers only two-color numbers. Not in the Davis catalogue [R].
 - **Risks.** Decades of failed searches (Exoo, Fettes–Kramer–Radziszowski). The chance of success is very low, but the first test is cheap.
 
 ### 4. `heesch-number-7`: a shape with Heesch number 7
 
-- **Exact statement.** Exhibit a closed topological disk (in practice a polyform) that does not tile the plane but admits k = 7 coronas and no more. The record is 6 (Bašić 2021). The certificate is an explicit 7-corona patch plus a proof that no 8-corona exists. Kaplan's SAT method gives both (cs.uwaterloo.ca/~csk/heesch).
+- **Exact statement.** Exhibit a closed topological disk (in practice a polyform) that does not tile the plane but admits k = 7 coronas and no more. The record is 6 (Bašić 2021). The certificate is an explicit 7-corona patch plus a proof that no 8-corona exists. Kaplan's SAT method gives both (cs.uwaterloo.ca/~csk/heesch). [Critic: superseded by the heesch screen. Epoch asks for H ≥ 7, not exactly 7. heesch-sat emits **no** proof certificates. Per the refuter, Epoch's verifier accepts only bounded polyforms (≤ 200 cells, Hc ≤ 11), and in that class the record is Hc = 4, not 6.]
 - **Source.** Epoch FrontierMath "heesch-number" [S]. Heesch's problem (1968). Kaplan, *Heesch numbers of unmarked polyforms* (Contrib. Discrete Math. 2022). Bašić (Math. Intelligencer 2021).
 - **Significance.** Heesch's problem is classical (Grünbaum–Shephard) and appears in the FrontierMath pool.
 - **Attack.** Reimplement Kaplan's SAT corona encoding for polyforms on hex, iamond and kite grids. Search larger polyform sizes than Kaplan exhausted, biased toward the motifs of Bašić-type shapes.
-- **Cheap first test.** Reproduce Kaplan's Heesch-5 polyforms, which validates the encoder. Then run random large polykites.
+- **Cheap first test.** Reproduce Kaplan's Heesch-5 polyforms, which validates the encoder. Then run random large polykites. [Critic: this is a factual error. Kaplan's unmarked enumeration peaks at Hc = 4, and the Heesch-5 examples are marked polyforms (Mann–Thomas). See the heesch screen.]
 - **Why it is probably still open.** WebSearch [S] found no 2025–2026 report. The Epoch page lists it as unsolved [S].
 - **Risks.** Heavy engineering, and the chance of a hit in hours is low. A wrong "no further corona" claim is a real false-positive risk, so the 8-corona UNSAT proof must be DRAT-checked.
 
@@ -213,3 +213,22 @@ Rank reflects expected value for this team tonight: significance × chance of an
   - a full Davis-venue prior-art sweep once the network allows;
   - review by a different agent.
 - Label everything else unverified. A negative result, such as "no G-invariant (14,5) function", is a partial result only and must be scoped as such.
+
+## Part G. Completeness-critic notes (2026-12-07, about 01:16 ET)
+
+Per-target screens and independent refuter checks now exist for candidates 1 to 4. Their verdicts after the refuter pass:
+
+| Candidate | Screen verdict | Refuter: prior resolution? | Verdict after the critic pass |
+|---|---|---|---|
+| 1 `degree-sensitivity-kushilevitz` | eligible | none found | **eligible**: crowded, low odds |
+| 2 `earth-moon-10-chromatic` | eligible | none found | **eligible**: more crowded than scouted, low odds |
+| 3 `r3333-lower-bound` | ineligible (no credible attack) | none found (no literature search was possible) | **ineligible**, unchanged |
+| 4 `heesch-number-7` | eligible after repin | none found | **eligible, conditional**: the statement must be repinned to the classical form or to Epoch's bounded polyform class (record Hc = 4) before any work |
+
+Cross-cutting gaps, none of which is closed:
+
+- No screen searched **forward citations** in a citation graph.
+- No screen read the **Epoch page** directly.
+- No screen ran the Davis venue list (Zenodo/DataCite, Omega, Principia, Palomar).
+
+The refuters' GitHub repository searches found relevant 2026 repositories that the screens missed: four for degree-sensitivity and five for Earth–Moon. Expect similar misses elsewhere. Inline `[critic: …]` markers above flag statements in this scout that the screens or refuters have since corrected.
