@@ -32,9 +32,11 @@ export function usageMissing(step) {
 }
 
 // Strictly verified: labelled under a policy that required a different runtime,
-// reviewed from a different runtime, with no same-runtime or every-claim-cited
-// note. A run labelled before the policy was recorded does not count.
-const CAVEAT = /same runtime|every claim is cited/;
+// reviewed from a different runtime, with no same-runtime, declared-runtime or
+// every-claim-cited note. A runtime declared with mc record --as is not observed,
+// so it never counts here even when verify.trustDeclaredRuntime let it through.
+// A run labelled before the policy was recorded does not count.
+const CAVEAT = /same runtime|runtime declared|every claim is cited/;
 export const strictlyVerified = run => run.status === 'done' && run.label === 'verified' && run.policy?.requireDifferentRuntime === true
   && run.receipts?.review?.independence === 'different-runtime' && !(run.labelNotes || []).some(n => CAVEAT.test(n));
 
@@ -124,7 +126,7 @@ export function metricsMarkdown(m) {
     lines.push('', '## By tag', '', '| Tag | Runs | Verified | Strictly verified | Refuted | Unverified | Incomplete | Tokens | Tokens per verified result | Tokens per strictly verified result | Solve rate |', '|---|---|---|---|---|---|---|---|---|---|---|');
     for (const [tag, s] of Object.entries(m.tags)) lines.push(`| ${tag} | ${s.runs} | ${s.verified} | ${s.verifiedStrict} | ${s.refuted} | ${s.unverified} | ${s.incomplete} | ${fmt(s.tokens)} | **${bound(s, s.tokensPerVerified)}** | ${bound(s, s.tokensPerStrictVerified)} | ${pct(s.solveRate)} |`);
   }
-  lines.push('', 'Strictly verified: labelled under a policy that required a different runtime, reviewed from a different runtime, and no same-runtime or every-claim-cited note (a run labelled before the policy was recorded does not count).');
+  lines.push('', 'Strictly verified: labelled under a policy that required a different runtime, reviewed from a different runtime, and no same-runtime, declared-runtime or every-claim-cited note (a run labelled before the policy was recorded does not count).');
   const relaxed = (m.runs || []).filter(r => r.sameRuntimeAllowed && r.label === 'verified').length;
   if (relaxed) lines.push('', `${relaxed} verified run(s) were labelled with a same-runtime review allowed (\`--allow-same-runtime\`).`);
   const o = m.overall;

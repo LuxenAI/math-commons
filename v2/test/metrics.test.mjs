@@ -99,7 +99,8 @@ test('an unfinished run counts its tokens and stays in the solve-rate denominato
 });
 
 test('verified runs with an unmetered review are reported, and the headline is marked as a lower bound', async () => {
-  const { root, ctx } = makeRoot({ problems: [benchmark('fx-manual-review')], script: { attack: attack() } });
+  // The manual reviewer's runtime is only declared: trusted for the label, never strict.
+  const { root, ctx } = makeRoot({ problems: [benchmark('fx-manual-review')], script: { attack: attack() }, configPatch: { verify: { trustDeclaredRuntime: true } } });
   let run = await advance(ctx, newRun(ctx, 'fx-manual-review', { author: 'claude', reviewer: 'manual' }));
   const reviewFile = join(root, 'review-answer.json');
   writeJson(reviewFile, { verdict: 'pass', summary: 'ok', checked: [], defects: [] });
@@ -111,8 +112,9 @@ test('verified runs with an unmetered review are reported, and the headline is m
   assert.equal(m.overall.verifiedUsageMissing, 1);
   assert.equal(m.overall.verifiedComplete, 0);
   assert.equal(m.overall.tokensPerVerifiedComplete, null);
+  assert.equal(m.overall.verifiedStrict, 0, 'a declared runtime is not an observed one');
   const md = readFileSync(join(root, 'results', 'METRICS.md'), 'utf8');
-  assert.match(md, /\| all \| 1 \| 1 \| 1 \| 0 \| 0 \| 0 \| 19,500 \| \*\*≥ 19,500\*\* \| ≥ 19,500 \|/);
+  assert.match(md, /\| all \| 1 \| 1 \| 0 \| 0 \| 0 \| 0 \| 19,500 \| \*\*≥ 19,500\*\* \| n\/a \|/);
   assert.match(md, /1 run\(s\), 1 of them verified, include a step with no reported usage/);
 });
 

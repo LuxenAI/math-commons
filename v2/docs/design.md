@@ -41,8 +41,8 @@ over-budget and unfinished runs included) ÷ number of runs whose computed label
 - An unfinished run (running, waiting on a manual step, abandoned) counts as
   `incomplete`: its tokens count and it stays in the solve-rate denominator. Tokens per
   *strictly* verified result is printed next to the headline: verified with
-  `requireDifferentRuntime` on, a different-runtime review, and no same-runtime or
-  every-claim-cited note.
+  `requireDifferentRuntime` on, a different-runtime review, and no same-runtime,
+  declared-runtime (`mc record --as`, even when trusted) or every-claim-cited note.
 - Reported per track. The benchmark track is the comparable number, because a wrong
   answer cannot be labelled verified there.
 - It is the reciprocal of the landscape report's suggested "verified solves per million
