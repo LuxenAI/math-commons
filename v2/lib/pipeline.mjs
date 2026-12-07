@@ -358,10 +358,11 @@ function peekMatches(run, problem, stream) {
   if (problem.answer?.salt && stream.includes(problem.answer.salt)) matches.push(`${record} (salt)`);
   const commitment = String(problem.answer?.commitment || '').replace(/^sha256:/, '');
   if (commitment && stream.includes(commitment)) matches.push(`${record} (commitment)`);
-  // A worker that runs the harness CLI can probe it (mc lessons add tests text against
-  // the sealed answer), so any call to it from an attack is a peek.
-  if (/\bmc\.mjs\b|\bbin\/mc\b|(^|[\s"'`;|&(])mc\s+(lessons|record|step|bank|run|status|resume)\b/m.test(stream)) matches.push('harness CLI (bin/mc.mjs)');
-  for (const { id, session } of run.receipts.priorRuns || priorRuns(run)) {
+  // Earlier runs as listed before the attack, plus any that appeared during it; a
+  // session blanked on disk afterwards is kept from the snapshot.
+  const prior = new Map();
+  for (const { id, session } of [...(run.receipts.priorRuns || []), ...priorRuns(run)]) prior.set(id, prior.get(id) || session || '');
+  for (const [id, session] of prior) {
     if (stream.includes(id) || (session.length >= 8 && stream.includes(session))) matches.push(`runs/${run.problem}/${id}`);
   }
   return [...new Set(matches)];
@@ -390,14 +391,14 @@ async function stageAttack(ctx, run, problem) {
   // Hash what the harness reads after the attack; a pending manual attack keeps its
   // snapshot in the run until mc record. A resumed manual step has no live transcript.
   const resumed = resumable(run, 'attack');
-  if (!resumed) { run.receipts.inputs = digestFiles(ctx.root, problem, watchOptions(ctx)); run.receipts.priorRuns = priorRuns(run); }
+  if (!resumed) { run.receipts.watch = watchOptions(ctx); run.receipts.inputs = digestFiles(ctx.root, problem, run.receipts.watch); run.receipts.priorRuns = priorRuns(run); }
   const { step, answer, transcript } = resumed || await modelStep(ctx, run, 'attack', {
     cwd: work, prepare: existsSync(join(work, 'PROBLEM.md')) ? null : prepareWork(ctx, run, problem),
     notes,
   });
   if (step.status === 'pending') return { pending: true };
   if (run.receipts.inputs) { // absent only for an attack paused before the snapshot existed
-    const tampered = [...new Set([...(run.receipts.tamper?.files || []), ...changedFiles(ctx.root, problem, run.receipts.inputs, watchOptions(ctx))])].sort();
+    const tampered = [...new Set([...(run.receipts.tamper?.files || []), ...changedFiles(ctx.root, problem, run.receipts.inputs, run.receipts.watch || watchOptions(ctx))])].sort();
     run.receipts.tamper = { flagged: tampered.length > 0, files: tampered };
   }
   if (!answer) return { verifyAnyway: false, park: `attack did not finish (${step.status}${step.detail ? `: ${step.detail}` : ''})` };

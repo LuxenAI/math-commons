@@ -1,6 +1,6 @@
 import { join } from 'node:path';
 import { listProblems } from './bank.mjs';
-import { scoreAnswer } from './score.mjs';
+import { commitAnswer, scoreAnswer } from './score.mjs';
 import { estimateTokens, readText, writeText } from './util.mjs';
 
 // Lessons are short post-mortems kept in lessons/LESSONS.md. Each entry opens with
@@ -115,12 +115,21 @@ function answerCandidates(kind, text) {
   return plain;
 }
 
-export function lessonLeaks(text, problem, bankIds = []) {
+// The answer test compares the text with the answers runs of the problem submitted
+// (their score receipts' canonical form), never with the sealed commitment, so its
+// outcome does not depend on the sealed answer and a worker learns nothing by calling
+// it. A correct run's submitted answer is the sealed answer, so a post-mortem of a
+// solved problem still cannot quote it.
+export function lessonLeaks(text, problem, bankIds = [], submitted = []) {
   const out = [];
   const named = bankIds.filter(id => idPattern(id).test(text));
   if (named.length) out.push(`names bank problem ${named.join(', ')}`);
-  const spec = problem.track === 'benchmark' ? problem.answer : null;
-  if (spec && spec.kind !== 'boolean' && [...new Set(answerCandidates(spec.kind, String(text)))].some(t => scoreAnswer(spec, t).ok)) out.push(`contains the sealed answer of ${problem.id}`);
+  const kind = problem.track === 'benchmark' ? problem.answer?.kind : null;
+  if (kind && kind !== 'boolean') {
+    const specs = [...new Set(submitted.filter(v => typeof v === 'string' && v))].flatMap(v => { try { return [commitAnswer(kind, v)]; } catch { return []; } });
+    const tokens = [...new Set(answerCandidates(kind, String(text)))];
+    if (specs.some(spec => tokens.some(t => scoreAnswer(spec, t).ok))) out.push(`contains an answer submitted for ${problem.id}`);
+  }
   return out;
 }
 

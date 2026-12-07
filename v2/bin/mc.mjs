@@ -202,10 +202,6 @@ async function main(argv) {
     if (sub === 'add') {
       const run = args.run ? loadRun(ctx.root, id, args.run) : latestRun(ctx.root, id);
       if (!run) throw new McError('NO_RUN', `No run for ${id}`);
-      // The leak check below tests text against the sealed answer, so while any run of
-      // this problem is live it would answer a worker's guesses. Refuse before testing.
-      const live = runIds(ctx.root, id).filter(r => loadRun(ctx.root, id, r).status === 'running');
-      if (live.length) throw new McError('RUN_ACTIVE', `${id} has a run in progress (${live.join(', ')}); add lessons after it finishes. Nothing was written.`);
       const lessonArgs = [];
       for (let i = 0; i < argv.length; i++) if (argv[i] === '--lesson' && argv[i + 1]) lessonArgs.push(argv[i + 1]);
       const lessons = lessonArgs.map(text => {
@@ -216,8 +212,9 @@ async function main(argv) {
       // LESSONS.md is readable from a worker's directory, so nothing in it may name a
       // bank problem or this problem's sealed answer.
       const bankIds = listProblems(ctx.root).map(p => p.id);
+      const submitted = runIds(ctx.root, id).map(r => { try { return loadRun(ctx.root, id, r).receipts?.score?.canonical; } catch { return null; } });
       for (const [flag, text] of [['--worked', args.worked], ['--failed', args.failed], ...lessonArgs.map(t => ['--lesson', t])]) {
-        const why = typeof text === 'string' ? lessonLeaks(text, problem, bankIds) : [];
+        const why = typeof text === 'string' ? lessonLeaks(text, problem, bankIds, submitted) : [];
         // One message for every reason, so a refusal does not say which check matched.
         if (why.length) throw new McError('LESSON_LEAK', `${flag} may name a bank problem or a sealed answer; keep lessons generic. Nothing was written.`);
       }

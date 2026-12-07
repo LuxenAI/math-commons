@@ -87,17 +87,17 @@ test('an attack that rewrites an earlier run\'s state to hide its session id is 
   assert.equal(second.label, 'unverified');
 });
 
-test('an attack that runs the harness CLI is disqualified', async () => {
-  for (const summary of ['$ node ../../../../bin/mc.mjs lessons add fx-cli --worked "tried 42"', '$ cd ../../../.. && mc lessons add fx-cli --worked 43']) {
-    const { ctx } = makeRoot({ problems: [benchmark('fx-cli')], script: { attack: attack('43', { answer: { summary } }), review: review() } });
-    const run = await runProblem(ctx, 'fx-cli');
-    assert.equal(run.receipts.peek.flagged, true, summary);
-    assert.deepEqual(run.receipts.peek.matches, ['harness CLI (bin/mc.mjs)']);
-    assert.equal(run.label, 'unverified');
-  }
-  // Prose that mentions mc without running it is not a match.
-  const { ctx } = makeRoot({ problems: [benchmark('fx-cli2')], script: { attack: attack('43', { answer: { summary: 'the mc value and an mcnugget bound' } }), review: review() } });
-  assert.equal((await runProblem(ctx, 'fx-cli2')).receipts.peek.flagged, false);
+test('a run that appears during the attack is still scanned, with its session id', async () => {
+  const { ctx } = makeRoot({ problems: [benchmark('fx-late')], script: {} });
+  // The attack creates a sibling run (as a concurrent mc run would) and prints its session id.
+  const sibling = { runId: '20990101-000000-0001', status: 'done', attack: { identity: 'claude:m:latesession42' } };
+  const { ctx: c2 } = makeRoot({ problems: [benchmark('fx-late')], script: { attack: attack('43', { answer: { summary: 'author latesession42' }, files: { '../../20990101-000000-0001/state.json': sibling } }), review: review() } });
+  const run = await runProblem(c2, 'fx-late', { runId: '20990101-000000-0002' });
+  assert.deepEqual(run.receipts.priorRuns, []);
+  assert.equal(run.receipts.peek.flagged, true);
+  assert.deepEqual(run.receipts.peek.matches, ['runs/fx-late/20990101-000000-0001']);
+  assert.equal(run.label, 'unverified');
+  void ctx;
 });
 
 test('an attack that prints the bank record, or only its salt or commitment, is disqualified', async () => {

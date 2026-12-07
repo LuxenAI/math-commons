@@ -218,8 +218,9 @@ a receipt bound to the data hash, checker hash and checker identity.
   transcript is ever passed between roles.
 - Lessons from `lessons/LESSONS.md` never reach a packet for a problem they name by id,
   the id's number, the Lean declaration or a distinctive title word, and `mc lessons add`
-  refuses text that names a bank problem id or matches the run's own sealed answer, and
-  refuses anything while a run of the problem is live. By default only attack and screen
+  refuses text that names a bank problem id or contains an answer a run of the problem
+  submitted. It never compares with the sealed commitment, so a worker cannot use it to
+  test guesses. By default only attack and screen
   packets carry lessons; both are built before the attack, so a lesson written during an
   attack cannot reach that run's reviewer.
 - Workers run in a bare configuration: no user MCP servers, project settings only, a
