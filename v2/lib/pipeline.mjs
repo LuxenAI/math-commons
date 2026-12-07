@@ -358,11 +358,16 @@ function peekMatches(run, problem, stream) {
   if (problem.answer?.salt && stream.includes(problem.answer.salt)) matches.push(`${record} (salt)`);
   const commitment = String(problem.answer?.commitment || '').replace(/^sha256:/, '');
   if (commitment && stream.includes(commitment)) matches.push(`${record} (commitment)`);
-  for (const { id, state } of otherRuns(run)) {
-    const session = String(state?.attack?.identity || '').split(':').at(-1);
+  for (const { id, session } of run.receipts.priorRuns || priorRuns(run)) {
     if (stream.includes(id) || (session.length >= 8 && stream.includes(session))) matches.push(`runs/${run.problem}/${id}`);
   }
   return [...new Set(matches)];
+}
+
+// Earlier run ids and their attack session ids, taken before the attack starts: the
+// attack can write to runs/, so a list read afterwards could have been edited.
+function priorRuns(run) {
+  return otherRuns(run).map(({ id, state }) => ({ id, session: String(state?.attack?.identity || '').split(':').at(-1) }));
 }
 
 async function stageAttack(ctx, run, problem) {
@@ -375,7 +380,7 @@ async function stageAttack(ctx, run, problem) {
   // Hash what the harness reads after the attack; a pending manual attack keeps its
   // snapshot in the run until mc record. A resumed manual step has no live transcript.
   const resumed = resumable(run, 'attack');
-  if (!resumed) run.receipts.inputs = digestFiles(ctx.root, problem);
+  if (!resumed) { run.receipts.inputs = digestFiles(ctx.root, problem); run.receipts.priorRuns = priorRuns(run); }
   const { step, answer, transcript } = resumed || await modelStep(ctx, run, 'attack', {
     cwd: work, prepare: existsSync(join(work, 'PROBLEM.md')) ? null : prepareWork(ctx, run, problem),
     notes,

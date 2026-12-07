@@ -74,6 +74,19 @@ test('an attack that prints an earlier run\'s ANSWER.json without naming the run
   assert.equal(second.label, 'unverified');
 });
 
+test('an attack that rewrites an earlier run\'s state to hide its session id is still disqualified', async () => {
+  const { ctx, setScript } = makeRoot({ problems: [benchmark('fx-hide')], script: { attack: attack('43'), review: review() } });
+  const first = await runProblem(ctx, 'fx-hide');
+  const printed = readFileSync(join(first.dir, 'work', 'ANSWER.json'), 'utf8');
+  // The second attack blanks the first run's state.json while printing its answer.
+  setScript({ attack: attack('43', { answer: { summary: `$ cat ../../*/work/ANSWER.json\n${printed}` }, files: { [`../../${first.runId}/state.json`]: '{}' } }), review: review() });
+  const second = await runProblem(ctx, 'fx-hide', { runId: '20990101-000000-cafe' });
+  assert.equal(readFileSync(join(first.dir, 'state.json'), 'utf8'), '{}');
+  assert.equal(second.receipts.peek.flagged, true);
+  assert.deepEqual(second.receipts.peek.matches, [`runs/fx-hide/${first.runId}`]);
+  assert.equal(second.label, 'unverified');
+});
+
 test('an attack that prints the bank record, or only its salt or commitment, is disqualified', async () => {
   const problem = benchmark('fx-salt');
   const record = JSON.stringify(problem, null, 2);
