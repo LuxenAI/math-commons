@@ -5,7 +5,8 @@
 // message is also written to the --output-last-message file, as codex does.
 // It also answers `--version` and `login status` for doctor checks.
 //
-// MC_FAKE_SCRIPT and the spec format are the same as fake-claude.mjs, with:
+// MC_FAKE_SCRIPT and the spec format are the same as fake-claude.mjs ("{{cwd}}" in
+// the answer included), with:
 //   usage.cacheWrite   ignored (codex reports input_tokens including cached
 //                      input, cached_input_tokens and output_tokens only)
 //   threadId           thread id to report (default: a random uuid)
@@ -34,6 +35,7 @@ async function main() {
   const role = (/<!--\s*mc-role:\s*([\w.:-]+)\s*-->/.exec(prompt) || [])[1] || null;
   const script = process.env.MC_FAKE_SCRIPT ? JSON.parse(readFileSync(process.env.MC_FAKE_SCRIPT, 'utf8')) : {};
   const spec = (role && script[role]) || script['*'] || null;
+  if (spec?.answer !== undefined) spec.answer = JSON.parse(JSON.stringify(spec.answer).replaceAll('{{cwd}}', JSON.stringify(process.cwd()).slice(1, -1)));
   if (process.env.MC_FAKE_LOG) appendFileSync(process.env.MC_FAKE_LOG, JSON.stringify({ runtime: 'codex', role, argv, cwd: process.cwd() }) + '\n');
 
   const lastMessagePath = option('--output-last-message') || option('-o');

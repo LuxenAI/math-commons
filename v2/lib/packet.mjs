@@ -1,6 +1,6 @@
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
-import { McError, REPO_ROOT, estimateTokens, fileSha256, readText, rel, short } from './util.mjs';
+import { McError, REPO_ROOT, estimateTokens, fileSha256, readText, relInside, short } from './util.mjs';
 
 // A packet is everything a role sees. The static role prompt comes first so the
 // prefix is identical across runs (provider caches hit); the problem and the
@@ -42,7 +42,7 @@ export function buildPacket({ role, problem, statementSha, files = [], notes = [
   // Post-mortems of earlier runs on other problems (lessons/LESSONS.md): advice, not facts about this problem.
   if (lessons.length) sections.push('## Lessons from earlier runs', 'Generic advice distilled from post-mortems of other problems. Use what applies; none of it is evidence about this problem.', lessons.map(l => `- ${l.text}`).join('\n'));
   if (files.length) sections.push('## Inputs', ...files.map(f => fileBlock({ maxTokens: cap, ...f })));
-  sections.push('## Run limits', `- Working directory: \`${rel(root, cwd)}\` (your current directory). Write only inside it.\n- Token budget for this step: ${Number.isFinite(budgetTokens) ? budgetTokens.toLocaleString('en-US') : 'unlimited'} (the harness stops the step when it is spent).\n- Return only the JSON object the schema asks for.`);
+  sections.push('## Run limits', `- Working directory: \`${relInside(root, cwd)}\` (your current directory). Write only inside it.\n- Token budget for this step: ${Number.isFinite(budgetTokens) ? budgetTokens.toLocaleString('en-US') : 'unlimited'} (the harness stops the step when it is spent).\n- Return only the JSON object the schema asks for.`);
   let prompt = sections.join('\n\n') + '\n';
   const maxTokens = config?.packet?.maxTokens ?? 9000;
   const tokens = estimateTokens(prompt);
