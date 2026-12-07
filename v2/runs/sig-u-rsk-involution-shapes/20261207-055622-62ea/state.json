@@ -1,0 +1,228 @@
+{
+  "problem": "sig-u-rsk-involution-shapes",
+  "track": "benchmark",
+  "runId": "20261207-055622-62ea",
+  "createdAt": "2026-12-07T05:56:22.777Z",
+  "stage": "done",
+  "status": "done",
+  "routing": {
+    "author": "claude",
+    "reviewer": "manual"
+  },
+  "budget": {
+    "problem": 3000000
+  },
+  "statementSha": "90539b669392cf98d2bf53d10d26659b87da9e538ba88e99aaf631fa4185d0a6",
+  "steps": [
+    {
+      "n": 1,
+      "stage": "attack",
+      "role": "attack",
+      "runtime": "claude",
+      "model": "claude-opus-5-5",
+      "budgetTokens": 2500000,
+      "packetTokensEstimate": 914,
+      "lessons": [],
+      "closedBook": true,
+      "dir": "steps/01-attack",
+      "cwd": "work",
+      "startedAt": "2026-12-07T05:56:22.813Z",
+      "status": "ok",
+      "identity": "claude:claude-opus-5-5:53eb2926-bb02-4a52-a785-2e219718ecca",
+      "usage": {
+        "inputTokens": 8,
+        "cacheWriteTokens": 7352,
+        "cacheReadTokens": 38610,
+        "outputTokens": 4479,
+        "totalTokens": 50449,
+        "costUsd": 0.15615,
+        "model": "claude-opus-5-5",
+        "turns": 5,
+        "source": "result.modelUsage"
+      },
+      "detail": null,
+      "finishedAt": "2026-12-07T05:57:04.447Z"
+    },
+    {
+      "n": 2,
+      "stage": "verify",
+      "role": "cert-check",
+      "runtime": "manual",
+      "model": null,
+      "budgetTokens": 400000,
+      "packetTokensEstimate": 697,
+      "lessons": [],
+      "closedBook": false,
+      "dir": "steps/02-cert-check",
+      "cwd": "checkers/shapes",
+      "startedAt": "2026-12-07T05:57:04.481Z",
+      "status": "ok",
+      "identity": "claude:manual:wf-cert-check-1",
+      "usage": null,
+      "detail": "recorded manually; usage not reported",
+      "finishedAt": "2026-12-07T06:01:22.135Z",
+      "manualAnswer": true,
+      "consumed": true
+    },
+    {
+      "n": 3,
+      "stage": "verify",
+      "role": "review",
+      "runtime": "manual",
+      "model": null,
+      "budgetTokens": 800000,
+      "packetTokensEstimate": 2621,
+      "lessons": [
+        "fc-erdos-473",
+        "fc-erdos-823",
+        "fc-erdos-540"
+      ],
+      "closedBook": false,
+      "dir": "steps/03-review",
+      "cwd": "review",
+      "startedAt": "2026-12-07T06:01:28.700Z",
+      "status": "ok",
+      "identity": "claude:manual:wf-review-2",
+      "usage": null,
+      "detail": "recorded manually; usage not reported",
+      "finishedAt": "2026-12-07T06:09:00.747Z",
+      "manualAnswer": true,
+      "consumed": true
+    }
+  ],
+  "receipts": {
+    "scout": {
+      "statementSha": "90539b669392cf98d2bf53d10d26659b87da9e538ba88e99aaf631fa4185d0a6",
+      "source": {
+        "url": "https://terrytao.wordpress.com/2026/12/04/new-sair-competition-the-understanding-challenge/",
+        "citation": "Original practice item written overnight 2026-12-07 in the style of the SAIR/Susquehanna Understanding Challenge (not an official problem). Named result: The Robinson–Schensted correspondence, with four ingredients: Schensted's theorem (longest increasing subsequence = first-row length, longest decreasing subsequence = number of rows), the symmetry theorem P(w^{-1}) = Q(w), Schützenberger's theorem that an involution's fixed points are counted by the odd-length columns of its tableau, and the Frame–Robinson–Thrall hook length formula. The Erdős–Szekeres theorem is the special case that a shape with more than ab cells cannot fit in an a×b box. (C. Schensted, Longest increasing and decreasing subsequences, Canad. J. Math. 13 (1961) 179–191; M.-P. Schützenberger, Quelques remarques sur une construction de Schensted, Math. Scand. 12 (1963) 117–128; J. S. Frame, G. de B. Robinson, R. M. Thrall, The hook graphs of the symmetric group, Canad. J. Math. 6 (1954) 316–324; D. E. Knuth, The Art of Computer Programming Vol. 3, Sec. 5.1.4; R. P. Stanley, Enumerative Combinatorics Vol. 2 (1999), Secs. 7.11–7.13; P. Erdős, G. Szekeres, A combinatorial problem in geometry, Compositio Math. 2 (1935) 463–470.)",
+        "license": "MIT (math-commons v2)"
+      },
+      "pinnedAt": "2026-12-07T05:56:22.806Z",
+      "tokens": 0
+    },
+    "screen": {
+      "verdict": "benchmark",
+      "detail": "known-answer problem; answer committed as a salted hash",
+      "tokens": 0
+    },
+    "peek": {
+      "flagged": false,
+      "matches": []
+    },
+    "web": {
+      "closedBook": true,
+      "searches": 0,
+      "fetches": 0,
+      "shell": 0,
+      "targets": []
+    },
+    "score": {
+      "ok": true,
+      "canonical": "90519",
+      "detail": "matches the commitment",
+      "at": "2026-12-07T05:57:04.457Z"
+    },
+    "certificates": {
+      "shapes": {
+        "status": "pass",
+        "dataSha": "sha256:75dd1a9b900129c360a1a7b435b3ee0d0f5954375e8ebc9007e0f2c965f40321",
+        "checkerSha": "sha256:78230ffbe9085a12d101ef5d02ba0fdf25889244ebeb9666bf46ca904a73a1d8",
+        "claimSha": "sha256:e892564cc4976b2c36c78e18d99377563fd22fa01a8af89e6d39476470569877",
+        "authorIdentity": "claude:claude-opus-5-5:53eb2926-bb02-4a52-a785-2e219718ecca",
+        "checkerIdentity": "claude:manual:wf-cert-check-1",
+        "independence": "same-runtime",
+        "lint": [],
+        "result": {
+          "ok": true,
+          "exitCode": 0,
+          "verdict": {
+            "ok": true,
+            "checked": "shape list equals exactly the 3 partitions of 14 with lambda1=4, l=5 and two odd parts in lambda' [[4, 4, 3, 2, 1], [4, 4, 2, 2, 2], [4, 3, 3, 3, 1]]; conjugates correct; each f = #SYT by hook formula and branching rule; total 90519 = sum of f = brute-force count of involutions of [14] with exactly 2 fixed points, L=4, D=5 (all 945945 such involutions enumerated); per-shape counts match RS insertion; 12 corrupted copies rejected"
+          },
+          "stdoutTail": "PASS D1-strict-json: parsed with no floats, no NaN/Infinity, no duplicate keys\nPASS B3-enumerate-partitions: p(14) = 135 partitions enumerated (expected 135); 3 satisfy lambda1=4, l=5, two odd parts of lambda': [(4, 4, 3, 2, 1), (4, 4, 2, 2, 2), (4, 3, 3, 3, 1)]\nPASS B3-matchings-12: 10395 perfect matchings of 12 points, all distinct; 11!! = 10395\nPASS B3-generate-involutions: generated 945945 involutions of [14] with exactly 2 fixed points (formula C(14,2)*11!! = 945945); defects found: 0\nPASS B3-LIS-crosscheck-sample: patience-sorting L,D agree with O(n^2) DP on 9752 sampled involutions\nPASS B3-hits-DP-crosscheck: all 90519 hits have L=4, D=5 by O(n^2) DP too\nPASS B3-hits-RS-P-equals-Q: RS insertion gives P == Q for every hit (involution symmetry)\nPASS B3-hits-Schensted: RS shape of every hit has first row 4 and 5 rows\nPASS B3-hits-odd-columns: RS shape of every hit has exactly 2 odd columns (= fixed points)\nPASS B3-hits-shape-set: RS shapes occurring among hits: {(4, 4, 3, 2, 1): 48048, (4, 4, 2, 2, 2): 21450, (4, 3, 3, 3, 1): 21021}\nPASS D1-top-level-keys: keys exactly {n, shapes, total}\nPASS D2-n: n = 14 (expected 14)\nPASS D3-entries-are-partitions-of-14: 3 entries, all well-formed partitions of 14\nPASS D4-each-shape-qualifies: every listed shape has lambda1=4, l=5, exactly two odd parts in lambda'\nPASS D5-conjugates: all conjugates correct: [((4, 4, 3, 2, 1), (5, 4, 3, 2)), ((4, 4, 2, 2, 2), (5, 5, 2, 2)), ((4, 3, 3, 3, 1), (5, 4, 4, 1))]\nPASS D6-f-values: f = #SYT by hook formula and branching rule: (4, 4, 3, 2, 1):48048, (4, 4, 2, 2, 2):21450, (4, 3, 3, 3, 1):21021\nPASS D7-no-duplicates: 3 distinct shapes\nPASS D8-complete-shape-set: listed set equals the 3 qualifying partitions of 14\nPASS D9-total-is-sum: total 90519 vs sum of f 90519\nPASS B1-total-equals-brute-force: total 90519 vs brute-force count of involutions of [14] with 2 fixed points, L=4, D=5: 90519\nPASS B2-per-shape-brute-force: each f equals the number of brute-force hits with RS shape lambda\nPASS N1-negative-controls: 12 of 12 corrupted copies rejected\nVERIFIED\n{\"ok\": true, \"checked\": \"shape list equals exactly the 3 partitions of 14 with lambda1=4, l=5 and two odd parts in lambda' [[4, 4, 3, 2, 1], [4, 4, 2, 2, 2], [4, 3, 3, 3, 1]]; conjugates correct; each f = #SYT by hook formula and branching rule; total 90519 = sum of f = brute-force count of involutions of [14] with exactly 2 fixed points, L=4, D=5 (all 945945 such involutions enumerated); per-shape counts match RS insertion; 12 corrupted copies rejected\"}\n",
+          "stderrTail": "",
+          "durationMs": 6503,
+          "timedOut": false
+        },
+        "checkedAt": "2026-12-07T06:01:28.670Z"
+      }
+    },
+    "review": {
+      "verdict": "pass",
+      "defects": [
+        {
+          "severity": "major",
+          "location": "PROOF.md Claims table C1–C4 (and ANSWER.json claims C1–C4)",
+          "text": "D1. I could not confirm online that the cited sources state these results at the given places: EC2 Thm 7.11.5, Thm 7.13.1, Prop. 7.23.10 and Exercise 7.28(a); Schensted 1961 Thms 1–2; TAOCP Vol. 3 §5.1.4 Thm D. The egress proxy refused every bibliographic host (403) and no web search or fetch tool was available. The harness rule makes this at least major. It does not block: part (b) is settled by exhaustive enumeration that does not use C1–C4, which I reproduced twice (90519). I also checked what C1–C4 say by computation for all n <= 8 and by the n = 14 table. Repair: quote each cited statement with page numbers, mark the RSK route's evidence level as 'cited', or have a referee with web access confirm the exact references."
+        },
+        {
+          "severity": "minor",
+          "location": "PROOF.md Claims C5/C6, 'Independent check' paragraph and 'Certificate' section",
+          "text": "D2. shapes.py, brute.c and cert/shapes.json are cited as evidence but are not in the review packet. Only the harness receipt 'Certificate shapes: pass' is available, so the author's own brute-force claim could not be inspected. My independent recomputation makes this non-blocking. Repair: include the scripts and certificate, with their hashes, in the packet."
+        },
+        {
+          "severity": "minor",
+          "location": "PROOF.md (a), 'The hardest step for involutions' paragraph",
+          "text": "D3. 'Knuth's matrix-ball / Fomin growth-diagram description' gets the attribution wrong. The matrix-ball construction is Fulton's (Young Tableaux, 1997), a reformulation of Viennot's shadow lines; Knuth's 1970 proof of symmetry uses a different method. Repair: credit the matrix-ball construction to Fulton."
+        },
+        {
+          "severity": "minor",
+          "location": "PROOF.md (a), Robinson–Schensted paragraph and the C4 sketch",
+          "text": "D4. The count '#involutions = Σ f^λ' is stated before the symmetry theorem it relies on. The growth-diagram sketch for C4 ('the diagonal ... records which steps add a box in an odd versus an even column') is imprecise. The correct local argument: a diagonal cell holding a fixed point adds one box in row 1, creating a new column of length 1. A diagonal cell without one adds either nothing or boxes in rows r and r+1, which leaves the number of odd columns unchanged. The alternative sketch ('strips off a 2-cycle ... when n is evacuated') is too vague to check. Repair: state the local-rule argument explicitly and move the involution count after the symmetry theorem."
+        }
+      ],
+      "summary": "Verdict: pass. Restatement: the submission says exactly 90519 involutions w of [14] have exactly two fixed points, L(w) = 4 and D(w) = 5. Its route is RSK. Involutions correspond to SYT, L equals the first row length λ_1, D equals the number of rows ℓ(λ), and fixed points equal the number of odd columns. The qualifying shapes are (4,4,3,2,1), (4,4,2,2,2) and (4,3,3,3,1), giving 48048 + 21450 + 21021. For part (a) it sketches RS insertion, Schensted's invariant and Erdős–Szekeres, and names the symmetry RSK(w^{-1}) = (Q,P) as the hardest step. This matches the problem statement word for word, with the same quantifiers and an integer answer. The verdict applies only to the files with these hashes: PROOF.md sha256 564b0bb8ffc7196fe5bebc86386e8219eee511b92362bae3b96262212043f9e0 and ANSWER.json sha256 ef1122b36d422d3249bab78579d7de6c7547f60c6b98099aba3ff6384f7823c9. I re-derived the shape list by hand and in code and recomputed the hook-length values. I also ran two of my own exhaustive enumerations, neither of which uses RSK theory, and both give 90519. The first runs over all 2,390,480 involutions using patience sorting, and its full (fixed points, L, D) table also matches the shape formula for every triple. The second runs over the 945,945 involutions with two fixed points using an O(n^2) DP. So part (b) holds even without the citations. Status boundary: I could not confirm the exact theorem and section numbers cited for C1–C4 online. The egress proxy refused every bibliographic host (HTTP 403) and no web search or fetch tool was available. This is flagged as a major defect but does not block, because the answer does not depend on those citations. I checked what C1–C4 say by exhaustive computation for n ≤ 8 and by the n = 14 table. The packet does not include brute.c, shapes.py or cert/shapes.json, so I relied on my own recomputation rather than the harness receipt. The packet has no verify.py to re-run.",
+      "checked": [
+        "File hashes: the hashes of PROOF.md (564b0bb8ffc7...) and ANSWER.json (ef1122b36d42...) in the working directory match the packet; the verdict is pinned to these files",
+        "Statement match: the problem asks for exactly two fixed points, L(w)=4 and D(w)=5, on involutions of [14], with an integer answer. The submission proves exactly that, plus the expository part (a). ANSWER.json canonical value 90519 matches PROOF.md",
+        "C5 enumeration by hand: λ' = (5,a,b,c) with a+b+c=9 and 5>=a>=b>=c>=1 gives exactly (5,5,3,1), (5,5,2,2), (5,4,4,1), (5,4,3,2), (5,3,3,3). Odd-part counts are 4,2,2,2,4. The conjugates are (4,4,2,2,2), (4,3,3,3,1), (4,4,3,2,1)",
+        "C5 by code: enumerating all partitions of 14 with λ_1=4, ℓ(λ)=5 and two odd columns gives the same three shapes. Hook-length values are 48048, 21450, 21021, total 90519",
+        "Hook-length sanity checks: the sum of f^λ over all partitions of 14 is 2390480 = I(14), and the sum of (f^λ)^2 is 14!",
+        "C6, first independent brute force: all 2,390,480 involutions of [14], with L and D by patience sorting, give 90519 with fp=2, L=4, D=5. The full (fixed points, L, D) table equals the shape-formula prediction for every triple",
+        "C6, second independent recount: all 945,945 = C(14,2)*11!! involutions with exactly two fixed points, with L and D by O(n^2) DP, give 90519",
+        "C1–C4 content, checked by computation: for every permutation with n <= 8, RSK is injective onto the n! pairs, RSK(w^{-1}) = (Q,P), P(reversed w) = P^t, λ_1 = L, ℓ(λ) = D, and every involution's fixed-point count equals the number of odd columns",
+        "C4 via growth diagrams, re-derived: on a diagonal cell with a fixed point, one box is added in row 1, creating a new odd column. On a diagonal cell without one, either nothing is added or boxes are added in rows r and r+1, which leaves the number of odd columns unchanged",
+        "Part (a) content: the row-insertion description, Schensted's first-row invariant (smallest possible last element of an increasing subsequence of length j), D from the reversed word and the transpose, the Erdős–Szekeres deduction (λ ⊢ n > rs cannot fit in an r×s box), and the symmetry theorem as the hardest step for involutions are all correct",
+        "Citations: author, journal and year are correct for Schensted (1961), Schützenberger (1963), Knuth (1970), Stanley EC2 and TAOCP Vol. 3 §5.1.4. Web confirmation was attempted and refused by the egress proxy (HTTP 403 for google, wikipedia, math.mit.edu, crossref, arxiv and cambridge.org), and no web search or fetch tool was available. Exact theorem and section numbers are not confirmed",
+        "Harness receipt: 'Certificate shapes: pass' was noted. No verify.py, brute.c, shapes.py or cert/shapes.json is in the working directory, so there was no verifier to re-run",
+        "refuter 1: no gap found: I could not refute the submission. It claims that exactly 90519 involutions of [14] have exactly two fixed points, L(w) = 4 and D(w) = 5. That matches part (b) as stated: same quantifiers, an integer answer, and the counted conditions are equalities. I checked the result three ways.\n\n1. **The chain of cited facts.** RSK is a bijection. Symmetry gives involutions in bijection with single standard Young tableaux. Schensted gives λ_1 = L and ℓ(λ) = D. Schützenberger gives fixed points = number of odd-length columns, which is the correct version for row insertion. Together",
+        "refuter 2: no gap found: I found no gap that breaks the main result, so refuted is false. The submission claims that exactly 90519 involutions of [14] have exactly two fixed points, L(w) = 4 and D(w) = 5. That matches the statement: \"exactly two\" fixed points, both maximum lengths fixed, and an integer answer.\n\n1. Shape reduction (re-derived). RSK symmetry gives P = Q for an involution. Schensted's theorem gives λ_1 = L and ℓ(λ) = D, and Schützenberger's theorem says fixed points equal the number of odd-length columns. So the count is the sum of f^λ over λ ⊢ 14 with λ_1 = 4, ℓ(λ) = 5 and exact"
+      ],
+      "boundTo": "37226fcbc893c3a054befb4fc15ed1582cc08e6ed6eecb19f57b1a1041c4354c",
+      "reviewer": "claude:manual:wf-review-2",
+      "author": "claude:claude-opus-5-5:53eb2926-bb02-4a52-a785-2e219718ecca",
+      "independence": "same-runtime",
+      "at": "2026-12-07T06:09:00.755Z"
+    }
+  },
+  "label": "verified",
+  "reasons": [],
+  "pending": null,
+  "fixture": false,
+  "tag": "r3-sig-control",
+  "attack": {
+    "step": 1,
+    "identity": "claude:claude-opus-5-5:53eb2926-bb02-4a52-a785-2e219718ecca",
+    "certificates": [
+      {
+        "name": "shapes",
+        "dataFile": "cert/shapes.json",
+        "claim": "C5/C6",
+        "format": "JSON {n:14, shapes:[{shape:λ, conjugate:λ', f:#SYT}], total: sum of f}; the list must equal all λ⊢14 with λ1=4, ℓ(λ)=5 and exactly two odd parts in λ'"
+      }
+    ],
+    "leanProof": null
+  },
+  "policy": {
+    "requireReview": true,
+    "requireDifferentRuntime": false,
+    "requireLeanWhenStated": true
+  },
+  "labelNotes": [
+    "review came from the same runtime (allowed by policy for this label)",
+    "4 of 6 claims are cited, not proved here"
+  ],
+  "tokens": 50449,
+  "finishedAt": "2026-12-07T06:09:00.762Z"
+}

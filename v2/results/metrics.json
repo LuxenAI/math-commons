@@ -1,107 +1,615 @@
 {
   "headline": "tokens per verified result",
-  "definition": "all input (uncached, cache-write, cache-read) plus output tokens reported by the runtimes, over every counted run, divided by runs labelled verified",
+  "definition": "all input (uncached, cache-write, cache-read) plus output tokens reported by the runtimes, over every counted run (failed and unfinished runs included), divided by runs labelled verified",
   "overall": {
-    "runs": 3,
-    "verified": 3,
+    "runs": 17,
+    "verified": 11,
+    "verifiedStrict": 0,
     "refuted": 0,
-    "unverified": 0,
-    "tokens": 932066,
-    "cacheReadTokens": 747624,
-    "outputTokens": 12363,
-    "costUsd": 0.2164,
-    "costReported": 1,
-    "usageMissingRuns": 2,
+    "unverified": 4,
+    "incomplete": 2,
+    "tokens": 4535568,
+    "cacheReadTokens": 3726799,
+    "outputTokens": 172764,
+    "costUsd": 5.1221,
+    "costReported": 14,
+    "usageMissingRuns": 14,
+    "tokensComplete": 2514793,
+    "verifiedComplete": 1,
+    "verifiedUsageMissing": 10,
     "byRole": {
       "audit-statement": {
         "steps": 2,
         "tokens": 225349
       },
       "attack": {
-        "steps": 6,
-        "tokens": 551980
+        "steps": 20,
+        "tokens": 3871101
       },
       "review": {
         "steps": 2,
         "tokens": 154737
+      },
+      "screen": {
+        "steps": 1,
+        "tokens": 284381
       }
     },
-    "tokensPerVerified": 310689,
-    "solveRate": 1,
-    "cacheReadShare": 0.8021148716936354
+    "tokensPerVerified": 412324,
+    "tokensPerStrictVerified": null,
+    "tokensPerVerifiedComplete": 2514793,
+    "solveRate": 0.6470588235294118,
+    "cacheReadShare": 0.821682973334321
   },
   "tracks": {
     "benchmark": {
-      "runs": 3,
-      "verified": 3,
+      "runs": 15,
+      "verified": 11,
+      "verifiedStrict": 0,
       "refuted": 0,
-      "unverified": 0,
-      "tokens": 932066,
-      "cacheReadTokens": 747624,
-      "outputTokens": 12363,
-      "costUsd": 0.2164,
-      "costReported": 1,
-      "usageMissingRuns": 2,
+      "unverified": 2,
+      "incomplete": 2,
+      "tokens": 2273635,
+      "cacheReadTokens": 1701105,
+      "outputTokens": 155827,
+      "costUsd": 4.8029,
+      "costReported": 13,
+      "usageMissingRuns": 14,
+      "tokensComplete": 252860,
+      "verifiedComplete": 1,
+      "verifiedUsageMissing": 10,
       "byRole": {
         "audit-statement": {
           "steps": 2,
           "tokens": 225349
         },
         "attack": {
-          "steps": 6,
-          "tokens": 551980
+          "steps": 18,
+          "tokens": 1893549
         },
         "review": {
           "steps": 2,
           "tokens": 154737
         }
       },
-      "tokensPerVerified": 310689,
-      "solveRate": 1,
-      "cacheReadShare": 0.8021148716936354
+      "tokensPerVerified": 206694,
+      "tokensPerStrictVerified": null,
+      "tokensPerVerifiedComplete": 252860,
+      "solveRate": 0.7333333333333333,
+      "cacheReadShare": 0.7481873739628393
     },
     "open": {
-      "runs": 0,
+      "runs": 2,
       "verified": 0,
+      "verifiedStrict": 0,
       "refuted": 0,
-      "unverified": 0,
-      "tokens": 0,
-      "cacheReadTokens": 0,
-      "outputTokens": 0,
+      "unverified": 2,
+      "incomplete": 0,
+      "tokens": 2261933,
+      "cacheReadTokens": 2025694,
+      "outputTokens": 16937,
+      "costUsd": 0.3192,
+      "costReported": 1,
+      "usageMissingRuns": 0,
+      "tokensComplete": 2261933,
+      "verifiedComplete": 0,
+      "verifiedUsageMissing": 0,
+      "byRole": {
+        "attack": {
+          "steps": 2,
+          "tokens": 1977552
+        },
+        "screen": {
+          "steps": 1,
+          "tokens": 284381
+        }
+      },
+      "tokensPerVerified": null,
+      "tokensPerStrictVerified": null,
+      "tokensPerVerifiedComplete": null,
+      "solveRate": 0,
+      "cacheReadShare": 0.895558798602788
+    }
+  },
+  "tags": {
+    "r1-baseline": {
+      "runs": 4,
+      "verified": 3,
+      "verifiedStrict": 0,
+      "refuted": 0,
+      "unverified": 1,
+      "incomplete": 0,
+      "tokens": 1393090,
+      "cacheReadTokens": 1099276,
+      "outputTokens": 45512,
+      "costUsd": 1.2486,
+      "costReported": 4,
+      "usageMissingRuns": 3,
+      "tokensComplete": 1014505,
+      "verifiedComplete": 0,
+      "verifiedUsageMissing": 3,
+      "byRole": {
+        "screen": {
+          "steps": 1,
+          "tokens": 284381
+        },
+        "attack": {
+          "steps": 4,
+          "tokens": 1108709
+        }
+      },
+      "tokensPerVerified": 464363,
+      "tokensPerStrictVerified": null,
+      "tokensPerVerifiedComplete": null,
+      "solveRate": 0.75,
+      "cacheReadShare": 0.7890918748968121
+    },
+    "r2-closed": {
+      "runs": 3,
+      "verified": 2,
+      "verifiedStrict": 0,
+      "refuted": 0,
+      "unverified": 1,
+      "incomplete": 0,
+      "tokens": 298483,
+      "cacheReadTokens": 162135,
+      "outputTokens": 60992,
+      "costUsd": 1.855,
+      "costReported": 3,
+      "usageMissingRuns": 3,
+      "tokensComplete": 0,
+      "verifiedComplete": 0,
+      "verifiedUsageMissing": 2,
+      "byRole": {
+        "attack": {
+          "steps": 3,
+          "tokens": 298483
+        }
+      },
+      "tokensPerVerified": 149242,
+      "tokensPerStrictVerified": null,
+      "tokensPerVerifiedComplete": null,
+      "solveRate": 0.6666666666666666,
+      "cacheReadShare": 0.5431967649748897
+    },
+    "r3-open": {
+      "runs": 1,
+      "verified": 0,
+      "verifiedStrict": 0,
+      "refuted": 0,
+      "unverified": 1,
+      "incomplete": 0,
+      "tokens": 1247428,
+      "cacheReadTokens": 1184864,
+      "outputTokens": 313,
       "costUsd": 0,
       "costReported": 0,
       "usageMissingRuns": 0,
-      "byRole": {},
+      "tokensComplete": 1247428,
+      "verifiedComplete": 0,
+      "verifiedUsageMissing": 0,
+      "byRole": {
+        "attack": {
+          "steps": 1,
+          "tokens": 1247428
+        }
+      },
       "tokensPerVerified": null,
-      "solveRate": null,
-      "cacheReadShare": null
+      "tokensPerStrictVerified": null,
+      "tokensPerVerifiedComplete": null,
+      "solveRate": 0,
+      "cacheReadShare": 0.9498456023113158
+    },
+    "r3-sig-control": {
+      "runs": 3,
+      "verified": 2,
+      "verifiedStrict": 0,
+      "refuted": 0,
+      "unverified": 1,
+      "incomplete": 0,
+      "tokens": 405042,
+      "cacheReadTokens": 334696,
+      "outputTokens": 28349,
+      "costUsd": 0.9697,
+      "costReported": 3,
+      "usageMissingRuns": 3,
+      "tokensComplete": 0,
+      "verifiedComplete": 0,
+      "verifiedUsageMissing": 2,
+      "byRole": {
+        "attack": {
+          "steps": 3,
+          "tokens": 405042
+        }
+      },
+      "tokensPerVerified": 202521,
+      "tokensPerStrictVerified": null,
+      "tokensPerVerifiedComplete": null,
+      "solveRate": 0.6666666666666666,
+      "cacheReadShare": 0.8263241836649039
+    },
+    "r3-sig-lessons": {
+      "runs": 3,
+      "verified": 1,
+      "verifiedStrict": 0,
+      "refuted": 0,
+      "unverified": 0,
+      "incomplete": 2,
+      "tokens": 259459,
+      "cacheReadTokens": 198204,
+      "outputTokens": 25235,
+      "costUsd": 0.8324,
+      "costReported": 3,
+      "usageMissingRuns": 3,
+      "tokensComplete": 0,
+      "verifiedComplete": 0,
+      "verifiedUsageMissing": 1,
+      "byRole": {
+        "attack": {
+          "steps": 3,
+          "tokens": 259459
+        }
+      },
+      "tokensPerVerified": 259459,
+      "tokensPerStrictVerified": null,
+      "tokensPerVerifiedComplete": null,
+      "solveRate": 0.3333333333333333,
+      "cacheReadShare": 0.7639126027619008
     }
   },
+  "since": null,
   "excludedFixtureRuns": 0,
   "runs": [
     {
       "problem": "abundancy-3",
       "runId": "20261130-042525-7802",
       "track": "benchmark",
+      "tag": null,
       "label": "verified",
+      "status": "done",
+      "stage": "done",
+      "strict": false,
       "tokens": 384735,
-      "reasons": []
+      "reasons": [],
+      "labelNotes": [],
+      "sameRuntimeAllowed": false,
+      "minutes": 15,
+      "lessonsInjected": 0,
+      "manualSteps": 1,
+      "usageMissingSteps": 1
+    },
+    {
+      "problem": "degree-sensitivity-c37",
+      "runId": "20261207-055536-c98f",
+      "track": "open",
+      "tag": "r3-open",
+      "label": "unverified",
+      "status": "done",
+      "stage": "done",
+      "strict": false,
+      "tokens": 1247428,
+      "reasons": [
+        "parked at attack: attack did not finish (timeout: claude timed out after 1500000 ms)",
+        "review missing"
+      ],
+      "labelNotes": [],
+      "sameRuntimeAllowed": false,
+      "minutes": 25,
+      "lessonsInjected": 13,
+      "manualSteps": 0,
+      "usageMissingSteps": 0
+    },
+    {
+      "problem": "fc-erdos-1080",
+      "runId": "20261207-052943-ef3e",
+      "track": "benchmark",
+      "tag": "r2-closed",
+      "label": "verified",
+      "status": "done",
+      "stage": "done",
+      "strict": false,
+      "tokens": 152028,
+      "reasons": [],
+      "labelNotes": [
+        "review came from the same runtime (allowed by policy for this label)",
+        "boolean answer: the commitment check alone has a 50% guess rate"
+      ],
+      "sameRuntimeAllowed": true,
+      "minutes": 23,
+      "lessonsInjected": 8,
+      "manualSteps": 1,
+      "usageMissingSteps": 1
+    },
+    {
+      "problem": "fc-erdos-24",
+      "runId": "20261207-052942-0e4d",
+      "track": "benchmark",
+      "tag": "r2-closed",
+      "label": "unverified",
+      "status": "done",
+      "stage": "done",
+      "strict": false,
+      "tokens": 49143,
+      "reasons": [
+        "certificate check-n1: error"
+      ],
+      "labelNotes": [
+        "review came from the same runtime (allowed by policy for this label)",
+        "boolean answer: the commitment check alone has a 50% guess rate",
+        "1 of 4 claims are cited, not proved here"
+      ],
+      "sameRuntimeAllowed": true,
+      "minutes": 17,
+      "lessonsInjected": 8,
+      "manualSteps": 3,
+      "usageMissingSteps": 3
+    },
+    {
+      "problem": "fc-erdos-240",
+      "runId": "20261207-052944-1ef4",
+      "track": "benchmark",
+      "tag": "r2-closed",
+      "label": "verified",
+      "status": "done",
+      "stage": "done",
+      "strict": false,
+      "tokens": 97312,
+      "reasons": [],
+      "labelNotes": [
+        "review came from the same runtime (allowed by policy for this label)",
+        "boolean answer: the commitment check alone has a 50% guess rate",
+        "1 of 5 claims are cited, not proved here"
+      ],
+      "sameRuntimeAllowed": true,
+      "minutes": 14,
+      "lessonsInjected": 8,
+      "manualSteps": 1,
+      "usageMissingSteps": 1
+    },
+    {
+      "problem": "fc-erdos-307",
+      "runId": "20261207-050656-4b5e",
+      "track": "open",
+      "tag": "r1-baseline",
+      "label": "unverified",
+      "status": "done",
+      "stage": "done",
+      "strict": false,
+      "tokens": 1014505,
+      "reasons": [
+        "parked at attack: attack did not finish (timeout: claude timed out after 1680000 ms)",
+        "review missing"
+      ],
+      "labelNotes": [],
+      "sameRuntimeAllowed": false,
+      "minutes": 30,
+      "lessonsInjected": 0,
+      "manualSteps": 0,
+      "usageMissingSteps": 0
+    },
+    {
+      "problem": "fc-erdos-473",
+      "runId": "20261207-050650-34eb",
+      "track": "benchmark",
+      "tag": "r1-baseline",
+      "label": "verified",
+      "status": "done",
+      "stage": "done",
+      "strict": false,
+      "tokens": 198255,
+      "reasons": [],
+      "labelNotes": [
+        "review came from the same runtime (allowed by policy for this label)",
+        "boolean answer: the commitment check alone has a 50% guess rate"
+      ],
+      "sameRuntimeAllowed": true,
+      "minutes": 20,
+      "lessonsInjected": 0,
+      "manualSteps": 2,
+      "usageMissingSteps": 2
+    },
+    {
+      "problem": "fc-erdos-540",
+      "runId": "20261207-050654-1e96",
+      "track": "benchmark",
+      "tag": "r1-baseline",
+      "label": "verified",
+      "status": "done",
+      "stage": "done",
+      "strict": false,
+      "tokens": 65337,
+      "reasons": [],
+      "labelNotes": [
+        "review came from the same runtime (allowed by policy for this label)",
+        "boolean answer: the commitment check alone has a 50% guess rate"
+      ],
+      "sameRuntimeAllowed": true,
+      "minutes": 11,
+      "lessonsInjected": 0,
+      "manualSteps": 1,
+      "usageMissingSteps": 1
+    },
+    {
+      "problem": "fc-erdos-823",
+      "runId": "20261207-050652-55ae",
+      "track": "benchmark",
+      "tag": "r1-baseline",
+      "label": "verified",
+      "status": "done",
+      "stage": "done",
+      "strict": false,
+      "tokens": 114993,
+      "reasons": [],
+      "labelNotes": [
+        "review came from the same runtime (allowed by policy for this label)",
+        "boolean answer: the commitment check alone has a 50% guess rate"
+      ],
+      "sameRuntimeAllowed": true,
+      "minutes": 11,
+      "lessonsInjected": 0,
+      "manualSteps": 1,
+      "usageMissingSteps": 1
     },
     {
       "problem": "frobenius-6-9-20",
       "runId": "20261130-042510-4340",
       "track": "benchmark",
+      "tag": null,
       "label": "verified",
+      "status": "done",
+      "stage": "done",
+      "strict": false,
       "tokens": 294471,
-      "reasons": []
+      "reasons": [],
+      "labelNotes": [],
+      "sameRuntimeAllowed": false,
+      "minutes": 15,
+      "lessonsInjected": 0,
+      "manualSteps": 1,
+      "usageMissingSteps": 1
     },
     {
       "problem": "frobenius-6-9-20",
       "runId": "20261130-045646-6c56",
       "track": "benchmark",
+      "tag": null,
       "label": "verified",
+      "status": "done",
+      "stage": "done",
+      "strict": false,
       "tokens": 252860,
-      "reasons": []
+      "reasons": [],
+      "labelNotes": [],
+      "sameRuntimeAllowed": false,
+      "minutes": 2,
+      "lessonsInjected": 0,
+      "manualSteps": 0,
+      "usageMissingSteps": 0
+    },
+    {
+      "problem": "sig-u-discrete-chebyshev-6-14",
+      "runId": "20261207-055617-9218",
+      "track": "benchmark",
+      "tag": "r3-sig-lessons",
+      "label": "verified",
+      "status": "done",
+      "stage": "done",
+      "strict": false,
+      "tokens": 70774,
+      "reasons": [],
+      "labelNotes": [
+        "review came from the same runtime (allowed by policy for this label)"
+      ],
+      "sameRuntimeAllowed": true,
+      "minutes": 6,
+      "lessonsInjected": 17,
+      "manualSteps": 2,
+      "usageMissingSteps": 2
+    },
+    {
+      "problem": "sig-u-gallai-trees-9",
+      "runId": "20261207-055618-b3c3",
+      "track": "benchmark",
+      "tag": "r3-sig-control",
+      "label": "verified",
+      "status": "done",
+      "stage": "done",
+      "strict": false,
+      "tokens": 284446,
+      "reasons": [],
+      "labelNotes": [
+        "review came from the same runtime (allowed by policy for this label)",
+        "1 of 7 claims are cited, not proved here"
+      ],
+      "sameRuntimeAllowed": true,
+      "minutes": 25,
+      "lessonsInjected": 4,
+      "manualSteps": 2,
+      "usageMissingSteps": 2
+    },
+    {
+      "problem": "sig-u-goodman-k10-extremal",
+      "runId": "20261207-055619-2385",
+      "track": "benchmark",
+      "tag": "r3-sig-lessons",
+      "label": "incomplete",
+      "status": "running",
+      "stage": "verify",
+      "strict": false,
+      "tokens": 88528,
+      "reasons": [
+        "unfinished: running at verify, waiting on a manual review"
+      ],
+      "labelNotes": [],
+      "sameRuntimeAllowed": false,
+      "minutes": null,
+      "lessonsInjected": 18,
+      "manualSteps": 1,
+      "usageMissingSteps": 1
+    },
+    {
+      "problem": "sig-u-kneser-z60-deficient",
+      "runId": "20261207-055620-5df7",
+      "track": "benchmark",
+      "tag": "r3-sig-control",
+      "label": "unverified",
+      "status": "done",
+      "stage": "done",
+      "strict": false,
+      "tokens": 70147,
+      "reasons": [
+        "review fail"
+      ],
+      "labelNotes": [
+        "review came from the same runtime (allowed by policy for this label)",
+        "1 of 3 claims are cited, not proved here"
+      ],
+      "sameRuntimeAllowed": true,
+      "minutes": 28,
+      "lessonsInjected": 3,
+      "manualSteps": 2,
+      "usageMissingSteps": 2
+    },
+    {
+      "problem": "sig-u-lym-divisor-weight",
+      "runId": "20261207-055621-261c",
+      "track": "benchmark",
+      "tag": "r3-sig-lessons",
+      "label": "incomplete",
+      "status": "running",
+      "stage": "verify",
+      "strict": false,
+      "tokens": 100157,
+      "reasons": [
+        "unfinished: running at verify, waiting on a manual review"
+      ],
+      "labelNotes": [],
+      "sameRuntimeAllowed": false,
+      "minutes": null,
+      "lessonsInjected": 18,
+      "manualSteps": 1,
+      "usageMissingSteps": 1
+    },
+    {
+      "problem": "sig-u-rsk-involution-shapes",
+      "runId": "20261207-055622-62ea",
+      "track": "benchmark",
+      "tag": "r3-sig-control",
+      "label": "verified",
+      "status": "done",
+      "stage": "done",
+      "strict": false,
+      "tokens": 50449,
+      "reasons": [],
+      "labelNotes": [
+        "review came from the same runtime (allowed by policy for this label)",
+        "4 of 6 claims are cited, not proved here"
+      ],
+      "sameRuntimeAllowed": true,
+      "minutes": 13,
+      "lessonsInjected": 3,
+      "manualSteps": 2,
+      "usageMissingSteps": 2
     }
   ]
 }

@@ -1,0 +1,91 @@
+{
+  "problem": "degree-sensitivity-c37",
+  "track": "open",
+  "runId": "20261207-055536-c98f",
+  "createdAt": "2026-12-07T05:55:36.372Z",
+  "stage": "done",
+  "status": "done",
+  "routing": {
+    "author": "claude",
+    "reviewer": "manual"
+  },
+  "budget": {
+    "problem": 4000000
+  },
+  "statementSha": "e482d610f052ae4071f501c6391ce1a71e9a2aa8869b67438faf261ed1812d37",
+  "steps": [
+    {
+      "n": 1,
+      "stage": "attack",
+      "role": "attack",
+      "runtime": "claude",
+      "model": "claude-opus-5-5",
+      "budgetTokens": 2500000,
+      "packetTokensEstimate": 1452,
+      "lessons": [
+        "fc-erdos-307",
+        "fc-erdos-307",
+        "fc-erdos-1080",
+        "fc-erdos-1080",
+        "fc-erdos-1080",
+        "fc-erdos-24",
+        "fc-erdos-240",
+        "fc-erdos-240",
+        "fc-erdos-473",
+        "fc-erdos-473",
+        "fc-erdos-823",
+        "fc-erdos-540",
+        "fc-erdos-540"
+      ],
+      "closedBook": false,
+      "dir": "steps/01-attack",
+      "cwd": "work",
+      "startedAt": "2026-12-07T05:55:36.396Z",
+      "status": "timeout",
+      "identity": "claude:claude-opus-5-5:7c30999e-4437-4292-8176-cf314e8c5c40",
+      "usage": {
+        "inputTokens": 60,
+        "cacheWriteTokens": 62191,
+        "cacheReadTokens": 1184864,
+        "outputTokens": 313,
+        "totalTokens": 1247428,
+        "costUsd": null,
+        "model": "claude-opus-5-5",
+        "turns": 30,
+        "source": "stream"
+      },
+      "detail": "claude timed out after 1500000 ms",
+      "finishedAt": "2026-12-07T06:20:38.286Z"
+    }
+  ],
+  "receipts": {
+    "scout": {
+      "statementSha": "e482d610f052ae4071f501c6391ce1a71e9a2aa8869b67438faf261ed1812d37",
+      "source": {
+        "url": "https://github.com/teorth/optimizationproblems/blob/main/constants/37a.md",
+        "citation": "teorth/optimizationproblems, constant C_37 (degree-sensitivity exponent); Hatami-Kulkarni-Pankratov, Variations on the Sensitivity Conjecture, Theory of Computing Graduate Surveys 4 (2011); Epoch AI FrontierMath Open Problems, degree-sensitivity-boolean",
+        "license": "statement paraphrased; teorth/optimizationproblems is Apache-2.0"
+      },
+      "pinnedAt": "2026-12-07T05:55:36.391Z",
+      "tokens": 0
+    }
+  },
+  "label": "unverified",
+  "reasons": [
+    "parked at attack: attack did not finish (timeout: claude timed out after 1500000 ms)",
+    "review missing"
+  ],
+  "pending": null,
+  "fixture": false,
+  "tag": "r3-open",
+  "parkReason": "attack did not finish (timeout: claude timed out after 1500000 ms)",
+  "parkedAt": "attack",
+  "policy": {
+    "requireReview": true,
+    "requireDifferentRuntime": true,
+    "requireLeanWhenStated": true
+  },
+  "labelNotes": [],
+  "tokens": 1247428,
+  "finishedAt": "2026-12-07T06:20:38.287Z"
+}

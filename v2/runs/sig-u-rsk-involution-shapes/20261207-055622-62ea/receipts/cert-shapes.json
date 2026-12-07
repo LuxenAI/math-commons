@@ -1,0 +1,23 @@
+{
+  "status": "pass",
+  "dataSha": "sha256:75dd1a9b900129c360a1a7b435b3ee0d0f5954375e8ebc9007e0f2c965f40321",
+  "checkerSha": "sha256:78230ffbe9085a12d101ef5d02ba0fdf25889244ebeb9666bf46ca904a73a1d8",
+  "claimSha": "sha256:e892564cc4976b2c36c78e18d99377563fd22fa01a8af89e6d39476470569877",
+  "authorIdentity": "claude:claude-opus-5-5:53eb2926-bb02-4a52-a785-2e219718ecca",
+  "checkerIdentity": "claude:manual:wf-cert-check-1",
+  "independence": "same-runtime",
+  "lint": [],
+  "result": {
+    "ok": true,
+    "exitCode": 0,
+    "verdict": {
+      "ok": true,
+      "checked": "shape list equals exactly the 3 partitions of 14 with lambda1=4, l=5 and two odd parts in lambda' [[4, 4, 3, 2, 1], [4, 4, 2, 2, 2], [4, 3, 3, 3, 1]]; conjugates correct; each f = #SYT by hook formula and branching rule; total 90519 = sum of f = brute-force count of involutions of [14] with exactly 2 fixed points, L=4, D=5 (all 945945 such involutions enumerated); per-shape counts match RS insertion; 12 corrupted copies rejected"
+    },
+    "stdoutTail": "PASS D1-strict-json: parsed with no floats, no NaN/Infinity, no duplicate keys\nPASS B3-enumerate-partitions: p(14) = 135 partitions enumerated (expected 135); 3 satisfy lambda1=4, l=5, two odd parts of lambda': [(4, 4, 3, 2, 1), (4, 4, 2, 2, 2), (4, 3, 3, 3, 1)]\nPASS B3-matchings-12: 10395 perfect matchings of 12 points, all distinct; 11!! = 10395\nPASS B3-generate-involutions: generated 945945 involutions of [14] with exactly 2 fixed points (formula C(14,2)*11!! = 945945); defects found: 0\nPASS B3-LIS-crosscheck-sample: patience-sorting L,D agree with O(n^2) DP on 9752 sampled involutions\nPASS B3-hits-DP-crosscheck: all 90519 hits have L=4, D=5 by O(n^2) DP too\nPASS B3-hits-RS-P-equals-Q: RS insertion gives P == Q for every hit (involution symmetry)\nPASS B3-hits-Schensted: RS shape of every hit has first row 4 and 5 rows\nPASS B3-hits-odd-columns: RS shape of every hit has exactly 2 odd columns (= fixed points)\nPASS B3-hits-shape-set: RS shapes occurring among hits: {(4, 4, 3, 2, 1): 48048, (4, 4, 2, 2, 2): 21450, (4, 3, 3, 3, 1): 21021}\nPASS D1-top-level-keys: keys exactly {n, shapes, total}\nPASS D2-n: n = 14 (expected 14)\nPASS D3-entries-are-partitions-of-14: 3 entries, all well-formed partitions of 14\nPASS D4-each-shape-qualifies: every listed shape has lambda1=4, l=5, exactly two odd parts in lambda'\nPASS D5-conjugates: all conjugates correct: [((4, 4, 3, 2, 1), (5, 4, 3, 2)), ((4, 4, 2, 2, 2), (5, 5, 2, 2)), ((4, 3, 3, 3, 1), (5, 4, 4, 1))]\nPASS D6-f-values: f = #SYT by hook formula and branching rule: (4, 4, 3, 2, 1):48048, (4, 4, 2, 2, 2):21450, (4, 3, 3, 3, 1):21021\nPASS D7-no-duplicates: 3 distinct shapes\nPASS D8-complete-shape-set: listed set equals the 3 qualifying partitions of 14\nPASS D9-total-is-sum: total 90519 vs sum of f 90519\nPASS B1-total-equals-brute-force: total 90519 vs brute-force count of involutions of [14] with 2 fixed points, L=4, D=5: 90519\nPASS B2-per-shape-brute-force: each f equals the number of brute-force hits with RS shape lambda\nPASS N1-negative-controls: 12 of 12 corrupted copies rejected\nVERIFIED\n{\"ok\": true, \"checked\": \"shape list equals exactly the 3 partitions of 14 with lambda1=4, l=5 and two odd parts in lambda' [[4, 4, 3, 2, 1], [4, 4, 2, 2, 2], [4, 3, 3, 3, 1]]; conjugates correct; each f = #SYT by hook formula and branching rule; total 90519 = sum of f = brute-force count of involutions of [14] with exactly 2 fixed points, L=4, D=5 (all 945945 such involutions enumerated); per-shape counts match RS insertion; 12 corrupted copies rejected\"}\n",
+    "stderrTail": "",
+    "durationMs": 6503,
+    "timedOut": false
+  },
+  "checkedAt": "2026-12-07T06:01:28.670Z"
+}

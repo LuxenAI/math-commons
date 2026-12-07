@@ -29,12 +29,20 @@ three-person team does not need them.
 
 ## Headline metric
 
-**Tokens per verified result** = total tokens of every role in the counted runs (failed
-and over-budget runs included) ÷ number of runs whose computed label is `verified`.
+**Tokens per verified result** = total tokens of every role in the counted runs (failed,
+over-budget and unfinished runs included) ÷ number of runs whose computed label is `verified`.
 
 - Tokens are the runtime's own numbers: all input tokens (uncached, cache-write and
-  cache-read) plus output tokens. Nothing is estimated. If a runtime reports no usage,
-  the run is flagged `usage-missing` and the metric says how many runs lacked usage.
+  cache-read) plus output tokens. Nothing is estimated. If a step reports no total (a
+  manual step, or a runtime step stopped before it reported usage; a spent-budget skip
+  and a failed start under a minute excepted), the run is flagged `usage-missing`, the
+  headline is printed as a lower bound (≥) and the figure over fully metered runs is
+  given beside it.
+- An unfinished run (running, waiting on a manual step, abandoned) counts as
+  `incomplete`: its tokens count and it stays in the solve-rate denominator. Tokens per
+  *strictly* verified result is printed next to the headline: verified with
+  `requireDifferentRuntime` on, a different-runtime review, and no same-runtime,
+  declared-runtime (`mc record --as`, even when trusted) or every-claim-cited note.
 - Reported per track. The benchmark track is the comparable number, because a wrong
   answer cannot be labelled verified there.
 - It is the reciprocal of the landscape report's suggested "verified solves per million
@@ -56,6 +64,7 @@ lib/
   runtimes.mjs          claude / codex / fake / manual adapters, budget enforcement
   packet.mjs            per-role context packets with a size cap
   pipeline.mjs          stage machine, gates, labels
+  isolation.mjs         harness-file hashes around the attack, temporary step directories
   queue.mjs             file queue with atomic claims
   metrics.mjs           headline metric and breakdown
   writeup.mjs           RESULT.md and results index
@@ -93,11 +102,17 @@ scripts/setup-cloud.sh  installs elan/Lean and the CLIs, idempotent
   `sha256(salt + ":" + canonical(kind, value))`; the plaintext answer is not in the
   bank or any packet. Committed runs do hold solved answers, so an attack whose
   transcript touches the commitment file or an earlier run of the same problem is
-  disqualified. Kinds: `integer`, `rational`, `integer-set`, `integer-tuple`, `boolean`, `text`.
+  disqualified. The harness scans its own in-memory copy of the transcript (the
+  attack could rewrite `stream.jsonl`) for the bank path, the salt and commitment hex,
+  and each earlier run's id and attack session id; a manual attack falls back to the
+  step's `stream.jsonl`.
+  Kinds: `integer`, `rational`, `integer-set`, `integer-tuple`, `boolean`, `text`.
   `construction` problems instead name a bank checker and a target value.
 - `lean` is optional. When present, `Statement.lean` defines `Claim` (a `Prop`, or a
   function of the answer when `answerType` is set) and nothing is proved there.
-- Open-track records carry `screen: { status, receipt }` once screened.
+- An eligible open-track screen is kept in its run's receipt with the statement hash.
+  Later runs of the problem reuse it (gate re-checked, younger than `screen.reuseDays`)
+  instead of paying for a new screen.
 
 ## Pipeline
 
@@ -122,6 +137,19 @@ moves on, parks, or fails. Model roles get a packet and return strict JSON.
   proof that was offered.
 - `unverified`: something required is missing (over budget, no review, no receipt).
 
+Once a hard gate has blocked the label (harness files changed by the attack, peek
+flagged, a certificate not passing, a required Lean gate not passing, a step over
+budget), verify buys no further cert-check or review and records them as `skipped`,
+unless `verify.reviewBlockedRuns` is set; the zero-token Lean gate runs before the paid
+checks.
+
+The attack can write anywhere in the checkout, so the harness hashes the files it reads
+afterwards (prompts, schemas, config, templates, the bank record, the Lean statement, pin
+and audit, and `lessons/LESSONS.md` when a role after the attack reads lessons) before
+the attack and compares them after it; any change
+is recorded in `receipts.tamper` and the run cannot be `verified`, and the Lean gate
+checks the pin and audit captured in the run rather than the files on disk.
+
 ### Independence
 
 Each step records an identity `runtime:model:session`. Review, statement audit and
@@ -129,17 +157,29 @@ Each step records an identity `runtime:model:session`. Review, statement audit a
 and from a different runtime when two are configured (`routing` in `config.json`).
 If only one runtime is available, the receipt says `independence: same-runtime`, and
 `config.verify.requireDifferentRuntime` decides whether that still counts.
+A manual identity `<declared>:manual:<session>` names a runtime the harness cannot
+observe, so a review or certificate with a manual author or checker counts as
+`same-runtime` (receipt field `declared`) unless `config.verify.trustDeclaredRuntime` is
+true (default false), and `computeLabel` rechecks every review and certificate receipt
+by this rule. `mc record` of a review, cert-check or statement audit needs `--session`,
+and refuses the session of the author it checks (for an attack, of the auditor).
 
 The reviewer sees the statement, PROOF.md, ANSWER.json and the receipts, never the
-attack transcript. The harness hashes the files itself at review start; a later edit
-makes the verdict stale.
+attack transcript. The harness hashes the files itself at review start (for a manual
+review, when its packet is written); a later edit makes the verdict stale. Review and
+`cert-check` run in a fresh temporary directory outside the repository holding only
+their copied inputs (a pending manual step keeps it, named in the packet, until
+`mc record`); their outputs are then copied back to `review/` or `checkers/<name>/` in
+the run. This keeps the run directory out of easy reach; it is not a sandbox.
 
 ## Lean gate (on by default when a statement exists)
 
 1. Statement first: `Statement.lean` is fingerprinted (normalised source plus
    toolchain) and pinned before the attack.
 2. Audited Claim: an `audit-statement` receipt from a different identity, bound to that
-   fingerprint, says the Lean statement matches the informal one.
+   fingerprint, says the Lean statement matches the informal one. A failed audit is
+   cached in `audit.json` too, so the same fingerprint is not audited again unless
+   `mc run --reaudit`.
 3. Proof: `Proof.lean` imports the pinned module and states `theorem main : Claim`
    (or `Claim <answer>`).
 4. The harness writes its own `Check.lean` with
@@ -176,6 +216,13 @@ a receipt bound to the data hash, checker hash and checker identity.
 - Packets: role prompt (static, cache-friendly prefix), then the problem, then only
   the files that role needs, each capped; larger files go by path, hash and head. No
   transcript is ever passed between roles.
+- Lessons from `lessons/LESSONS.md` never reach a packet for a problem they name by id,
+  the id's number, the Lean declaration or a distinctive title word, and `mc lessons add`
+  refuses text that names a bank problem id or contains an answer a run of the problem
+  submitted. It never compares with the sealed commitment, so a worker cannot use it to
+  test guesses. By default only attack and screen
+  packets carry lessons; both are built before the attack, so a lesson written during an
+  attack cannot reach that run's reviewer.
 - Workers run in a bare configuration: no user MCP servers, project settings only, a
   short tool list, and no session persistence.
 
@@ -203,7 +250,9 @@ a receipt bound to the data hash, checker hash and checker identity.
   metrics.
 - Inside a Claude Code or Codex cloud session, `mc step <problem>` writes the next
   role's packet; the session does the step and `mc record` ingests the JSON. See
-  [cloud.md](cloud.md).
+  [cloud.md](cloud.md). `mc step` never advances a run that is not waiting on it, and
+  `mc record` without `--run` takes the single waiting run (else `AMBIGUOUS_RUN`); a
+  manual or text-parsed model answer that breaks `schemas/<role>.json` is refused.
 
 ## CLI
 
@@ -212,7 +261,7 @@ mc doctor                         runtimes, lake, config, bank
 mc bank list|show|check|commit    inspect problems; compute an answer commitment
 mc run <problem> [--author R] [--reviewer R] [--until STAGE] [--budget N]
 mc resume <problem> [--run RUN]   re-open a run parked by a transient failure
-mc step <problem> [--as NAME]     interactive: write the next packet; mc record <problem> <file>
+mc step <problem>                 interactive: write the next packet; mc record <problem> <file> [--run RUN] [--role R] --as NAME --session S
 mc status <problem> [--run RUN]
 mc enqueue <problem...>; mc work [--max N] [--sync]; mc queue list|reclaim
 mc metrics [--json]               headline metric and breakdown

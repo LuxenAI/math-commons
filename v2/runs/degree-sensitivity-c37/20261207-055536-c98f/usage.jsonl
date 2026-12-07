@@ -1,0 +1,1 @@
+{"n":1,"role":"attack","runtime":"claude","model":"claude-opus-5-5","status":"timeout","usage":{"inputTokens":60,"cacheWriteTokens":62191,"cacheReadTokens":1184864,"outputTokens":313,"totalTokens":1247428,"costUsd":null,"model":"claude-opus-5-5","turns":30,"source":"stream"},"at":"2026-12-07T06:20:38.286Z"}

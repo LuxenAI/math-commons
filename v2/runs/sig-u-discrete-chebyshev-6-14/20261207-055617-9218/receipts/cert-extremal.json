@@ -1,0 +1,23 @@
+{
+  "status": "pass",
+  "dataSha": "sha256:4f6af191e16a4c2ef184e87b36bb4bb3703ca8d92d366442b0f21b620932c41b",
+  "checkerSha": "sha256:990260e790edf463bae6d3e99a97da0977d355bb163c8e01f2b5aef0e891f7ee",
+  "claimSha": "sha256:5feafe22af505e617ec470a040fc80422a02b29764df2d4df5f3d10076171fca",
+  "authorIdentity": "claude:claude-opus-5-5:5296ddac-abed-4a8e-8544-ee293f33761a",
+  "checkerIdentity": "claude:manual:wf-cert-check-1",
+  "independence": "same-runtime",
+  "lint": [],
+  "result": {
+    "ok": true,
+    "exitCode": 0,
+    "verdict": {
+      "ok": true,
+      "checked": "max{P(15): deg P<=6, |P(k)|<=1 for k=0..14} = 90421/7371 (reduced): dual weights on 7 distinct nodes in {0..14} satisfy sum w_j x_j^e = 15^e for e=0..6 (and equal Lagrange l_j(15)), sum|w_j| = 90421/7371 gives the upper bound; explicit degree-6 Q with |Q(k)|<=1 for k=0..14 and Q(15) = 90421/7371 attains it; listed values match coefficients; 8 negative controls rejected"
+    },
+    "stdoutTail": "PASS answer parses exactly: 90421/7371\nPASS answer equals claimed value 90421/7371 (got 90421/7371)\nPASS answer string '90421/7371' is a reduced fraction p/q with q>0\nPASS nodes: list of 7 Python integers\nPASS nodes all lie in {0,...,14}: [0, 1, 4, 7, 10, 13, 14]\nPASS nodes pairwise distinct\nPASS dual_weights: 7 exact rationals, one per node\nPASS moment e=0: sum_j w_j x_j^0 = 1, 15^0 = 1\nPASS moment e=1: sum_j w_j x_j^1 = 15, 15^1 = 15\nPASS moment e=2: sum_j w_j x_j^2 = 225, 15^2 = 225\nPASS moment e=3: sum_j w_j x_j^3 = 3375, 15^3 = 3375\nPASS moment e=4: sum_j w_j x_j^4 = 50625, 15^4 = 50625\nPASS moment e=5: sum_j w_j x_j^5 = 759375, 15^5 = 759375\nPASS moment e=6: sum_j w_j x_j^6 = 11390625, 15^6 = 11390625\nPASS cross-check: w_j equals Lagrange basis l_j(15) recomputed from nodes\nPASS upper bound: sum_j |w_j| = 90421/7371 equals answer\nPASS upper bound argument valid: |P(x_j)|<=1 is a constraint at every node\nPASS Q: 7 rational coefficients a_0..a_6, so deg Q <= 6\nPASS Q values: 16 listed values for k=0..15\nPASS Q values: listed Q(k) match Horner evaluation for k=0..15\nPASS feasibility: |Q(0)| = 1 <= 1\nPASS feasibility: |Q(1)| = 1 <= 1\nPASS feasibility: |Q(2)| = 653/51597 <= 1\nPASS feasibility: |Q(3)| = 7349/7371 <= 1\nPASS feasibility: |Q(4)| = 1 <= 1\nPASS feasibility: |Q(5)| = 4049/17199 <= 1\nPASS feasibility: |Q(6)| = 4661/7371 <= 1\nPASS feasibility: |Q(7)| = 1 <= 1\nPASS feasibility: |Q(8)| = 4661/7371 <= 1\nPASS feasibility: |Q(9)| = 4049/17199 <= 1\nPASS feasibility: |Q(10)| = 1 <= 1\nPASS feasibility: |Q(11)| = 7349/7371 <= 1\nPASS feasibility: |Q(12)| = 653/51597 <= 1\nPASS feasibility: |Q(13)| = 1 <= 1\nPASS feasibility: |Q(14)| = 1 <= 1\nPASS attainment: Q(15) = 90421/7371 equals answer\nPASS all dual weights nonzero\nPASS equality conditions: Q(x_j) = sign(w_j) at every node\nPASS negative control rejected: answer + 1/10^6\nPASS negative control rejected: dual weight w_3 + 1/1000\nPASS negative control rejected: coefficient a_6 + 1/10^9 (values left unchanged)\nPASS negative control rejected: Q scaled by 1001/1000 with consistent values and answer\nPASS negative control rejected: last node replaced by 15 (outside constraint set)\nPASS negative control rejected: duplicated node\nPASS negative control rejected: decimal (inexact) string smuggled into dual_weights\nPASS negative control rejected: answer written unreduced as 2p/2q\nVERIFIED\n{\"ok\": true, \"checked\": \"max{P(15): deg P<=6, |P(k)|<=1 for k=0..14} = 90421/7371 (reduced): dual weights on 7 distinct nodes in {0..14} satisfy sum w_j x_j^e = 15^e for e=0..6 (and equal Lagrange l_j(15)), sum|w_j| = 90421/7371 gives the upper bound; explicit degree-6 Q with |Q(k)|<=1 for k=0..14 and Q(15) = 90421/7371 attains it; listed values match coefficients; 8 negative controls rejected\"}\n",
+    "stderrTail": "",
+    "durationMs": 85,
+    "timedOut": false
+  },
+  "checkedAt": "2026-12-07T05:59:24.269Z"
+}

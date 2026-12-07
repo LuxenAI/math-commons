@@ -1,0 +1,101 @@
+{
+  "verdict": "eligible",
+  "summary": "Erdős 307 (Barbeau 1976) for primes appears to be still open as stated. Every source I saw, all of them search-result summaries, calls it open and gives no example of P, Q. I found no resolution and no withdrawn-claim trail. Only the pairwise-coprime-integers variant has been resolved, with examples from Cambie and a claimed Lean-checked (Palomar) pair of sizes 5 and 968. That variant is not the prime problem, so it does not count as prior art against it. Computational lower bounds exist. Bonfioli (2026), with a Lean-formalised barrier, says any solution needs at least 60 primes in total. A PR in formal-conjectures strengthens this from 59 to 60, and a Lean repository claims at least 61 distinct primes. An unreviewed manuscript claims at least 1,414 odd primes. These are partial results and none settles existence. Caveat on rigor: erdosproblems.com, GitHub (the API and HTML pages), Zenodo and the formal-conjectures doc site were all blocked or refused by the proxy. I could not directly read any primary page, so the status comes from web-search snippets only, and the claims above are unverified. Because it is open, it is worth attacking only with low expectations of a full resolution.",
+  "queries": [
+    {
+      "query": "Erdős problem 307 finite sets of primes product of reciprocal sums equals 1 Barbeau",
+      "where": "Web search (general, standard mode)",
+      "finding": "Returned the formal-conjectures page for 307, the erdosproblems entry text, and the coprime variant. The summary says Cambie found examples for the pairwise-coprime weakening (e.g. 1=(1+1/5)(1/2+1/3)). It found no explicit statement that the prime version is solved."
+    },
+    {
+      "query": "\"307\" erdosproblems primes reciprocals product equals 1 pairwise coprime Cambie solved",
+      "where": "Web search (extended)",
+      "finding": "Found formal-conjectures 307.lean (main), PR #5236 (barrier from 59 to 60 primes), Zenodo record 24732790 (a bound on the least prime in a solution), the ElVec1o/erdos307 repo (Bonfioli, Lean barrier), the duggiephresh/erdos-307 notes (AI-produced, status: open), and the erdosproblems forum thread 307. The prime version is reported as open."
+    },
+    {
+      "query": "Erdős 307 primes solved OR disproved OR resolved \"307\" reciprocal primes product 1 AI proof 2026",
+      "where": "Web search (extended), aimed at AI-result trackers, Palomar and GitHub",
+      "finding": "Found JA-Royce/erdos-problem-307 (necessary conditions, at least 1,414 odd primes) and YichengQiao/erdos307-lean (at least 61 distinct primes). It also found formal-conjectures issue #8317 and lefttosolve2/open-math-agents PR #4257 on the coprime_one_notMem variant (|Q|=5, |P|=968, Palomar ACCEPTED). All of these are partial results or variants; the prime problem is still open."
+    },
+    {
+      "query": "Bonfioli \"n''=n\" Erdős Problem 307 primes reciprocal sums at least 60 primes",
+      "where": "Web search (standard)",
+      "finding": "The search did not return the Bonfioli paper itself, so the claim of at least 60 primes rests on the PR and repo titles. The formal-conjectures doc page for 307 came up and is consistent with the problem being open."
+    },
+    {
+      "query": "arXiv Barbeau problem 477 sets of primes (sum 1/p)(sum 1/q) = 1 Erdős Graham",
+      "where": "Web search aimed at arXiv full text",
+      "finding": "No arXiv paper on this problem was found. The only hit, Weisenberg arXiv:2405.12310, concerns a different Erdős–Graham problem and is irrelevant."
+    },
+    {
+      "query": "mathoverflow OR math.stackexchange two finite sets of distinct primes product of sums of reciprocals equals 1",
+      "where": "Web search aimed at MO/MSE",
+      "finding": "No MathOverflow or Math StackExchange thread found. Only tangential results: arXiv 2108.03268, a Physics Forums thread, and Erdős #306 work (unit fractions with semiprime denominators)."
+    },
+    {
+      "query": "Direct fetches: erdosproblems.com/307 and its forum thread, github.com formal-conjectures 307.lean, gh api for ElVec1o/erdos307, Zenodo 24732790, the docs site",
+      "where": "WebFetch / gh / curl",
+      "finding": "All failed: the erdosproblems safety check was rate-limited, the proxy refused several hosts, GitHub returned 403 and the gh API had no repo access. I did not check teorth/erdosproblems, its AI-contributions wiki, solved-conjectures or the withdrawn lists. I did not crawl Palomar or Zenodo directly. I did not read the Lean file's category tag, so I could not confirm `research open` at the pinned commit."
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/307.lean",
+      "title": "formal-conjectures 307.lean (main)",
+      "relevance": "The formalisation of the problem, with the coprime variant. Seen only as a search hit, not read."
+    },
+    {
+      "url": "https://github.com/google-deepmind/formal-conjectures/pull/5236",
+      "title": "PR #5236: strengthen the barrier from 59 to 60 primes",
+      "relevance": "Evidence that a lower bound of 60 primes is being formalised, and that the prime problem is unresolved. Snippet only."
+    },
+    {
+      "url": "https://github.com/ElVec1o/erdos307",
+      "title": "ElVec1o/erdos307 (V. Bonfioli): paper, Lean barrier, computations",
+      "relevance": "Source of the claimed at-least-60-primes barrier. Not read directly."
+    },
+    {
+      "url": "https://github.com/duggiephresh/erdos-307",
+      "title": "duggiephresh/erdos-307 notes",
+      "relevance": "AI-produced and unreviewed notes. They say the prime problem is not solved and include heuristics. Snippet only."
+    },
+    {
+      "url": "https://github.com/YichengQiao/erdos307-lean",
+      "title": "YichengQiao/erdos307-lean",
+      "relevance": "Claims a Lean proof that at least 61 distinct primes are needed. Unverified."
+    },
+    {
+      "url": "https://github.com/JA-Royce/erdos-problem-307",
+      "title": "JA-Royce/erdos-problem-307",
+      "relevance": "Claims two necessary conditions and at least 1,414 odd primes. Unreviewed."
+    },
+    {
+      "url": "https://github.com/google-deepmind/formal-conjectures/issues/8317",
+      "title": "Issue #8317: coprime_one_notMem has a solution",
+      "relevance": "A claimed Palomar/Lean-checked solution of the pairwise-coprime variant (|Q|=5, |P|=968). It does not resolve the prime version."
+    },
+    {
+      "url": "https://www.erdosproblems.com/forum/thread/307",
+      "title": "erdosproblems.com 307 discussion thread",
+      "relevance": "Cambie's examples for the coprime variant. The direct fetch was blocked, so only a search snippet was seen."
+    },
+    {
+      "url": "https://zenodo.org/records/24732790",
+      "title": "Zenodo: Erdős Problem #307, a refined bound on the least prime in a reciprocal-sum pair",
+      "relevance": "A partial structural result for any solution. Not read directly."
+    }
+  ],
+  "priorArt": [
+    "Cambie's examples for the pairwise-coprime weakening, e.g. 1=(1+1/5)(1/2+1/3), per the erdosproblems forum thread. They do not settle the prime version.",
+    "Claimed Palomar/Lean-checked coprime example with |Q|=5, |P|=968 (formal-conjectures issue #8317, lefttosolve2/open-math-agents PR #4257), which is also only for the coprime variant.",
+    "Bonfioli (2026), 'On the equation n''=n and Erdős Problem #307', with a Lean-formalised barrier that any solution needs at least 60 primes in total. This was strengthened from 59 to 60 in formal-conjectures PR #5236.",
+    "Unreviewed community claims: at least 61 distinct primes (YichengQiao/erdos307-lean) and at least 1,414 odd primes (JA-Royce). Zenodo 24732790 gives a refined bound on the least prime in a solution."
+  ],
+  "significance": "The problem is a classical Diophantine question about Egyptian-fraction-style sums over primes. Writing Σ_P 1/p = a/A and Σ_Q 1/q = b/B in lowest terms, with A=∏P and B=∏Q, the condition becomes ab=AB. This ties it to the arithmetic 'derivative-like' map n ↦ n'' (the n''=n equation in Bonfioli's title). A solution would be a surprising explicit object, and a non-existence proof would be a new kind of result on prime reciprocal sums. It is also a live benchmark for machine-assisted work: formalised barriers keep appearing, and the coprime variant was solved computationally.",
+  "fullOrPartial": "A full resolution looks unlikely in a single run. A solution needs at least 60 to 61 primes, so a construction would have to be large and structured, while a non-existence proof would need a new idea. A partial result is realistic: tighten the lower bound on the number of primes, prove necessary conditions (for example excluding 2, or bounds on the largest prime), or prove non-existence under a restriction such as small total size. Any claimed existence example is easy to check exactly, which makes it easy to validate.",
+  "attacks": [
+    "Constraint search built on the structure ab=AB with gcd(a,A)=gcd(b,B)=1. For each p in P this forces the congruence Σ_{q∈Q} B/q ≡ 0 (mod p) (and symmetrically for each q in Q), so S_P·S_Q=1 forces A | b and B | a. Encode these as a SAT/ILP or meet-in-the-middle search over prime sets with a proper size bound. This could improve the 60/61-prime lower bound or find a solution for primes up to some limit. Check it independently against Bonfioli's certificates.",
+    "Heuristic and probabilistic analysis of how often such a pair can occur. Since S_P·S_Q=1 and S_P, S_Q grow only like log log, the sums are constrained to a narrow window. Combine this with the p-adic conditions to estimate whether solutions should exist. Use it to prove necessary conditions, such as bounds on min(P∪Q) relative to the other set's maximum (cf. the Zenodo result) or exclusion of 2, and publish those as a partial result.",
+    "Build a prime-restricted analogue of the coprime-variant search that found the 5-and-968 example. Use structured families (e.g. P a union of prime intervals, Q small) and exact rational arithmetic with a local-search or lattice method on the p-adic conditions. Check the output against the Lean specification in 307.lean. Even a negative result up to a stated size is a useful, checkable record."
+  ]
+}

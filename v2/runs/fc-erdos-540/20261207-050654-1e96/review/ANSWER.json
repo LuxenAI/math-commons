@@ -1,0 +1,28 @@
+{
+  "answer": "true",
+  "kind": "boolean",
+  "summary": "The answer is yes. Szemerédi (Acta Arith. 1970) proved the Erdős–Heilbronn conjecture: in any finite abelian group G, any set of size at least c√|G| contains a non-empty subset summing to zero. Olson (1975) showed that c = 3 works. Taking G = ℤ/Nℤ answers the question. The formal-conjectures source records the problem as solved.",
+  "confidence": 0.97,
+  "claims": [
+    {
+      "id": "C1",
+      "statement": "There is an absolute c such that every subset A of a finite abelian group G with |A| >= c*sqrt|G| has a nonempty zero-sum subset.",
+      "status": "cited",
+      "evidence": "E. Szemerédi, On a conjecture of Erdős and Heilbronn, Acta Arith. 17 (1970) 227-229"
+    },
+    {
+      "id": "C2",
+      "statement": "Explicit constants: |A| > 2 sqrt p suffices for Z/pZ (Olson 1968), and 3 sqrt|G| suffices in general (Olson 1975).",
+      "status": "cited",
+      "evidence": "Olson, J. Combin. Theory 5 (1968) 45-52; Olson, Acta Arith. 28 (1975) 147-156"
+    },
+    {
+      "id": "C3",
+      "statement": "Specializing C1 to G = Z/NZ gives the affirmative answer to the formal statement.",
+      "status": "proved",
+      "evidence": "Direct instantiation of C1 with |G| = N"
+    }
+  ],
+  "author": "claude:claude-opus-5-5:9cf52116-6452-4082-b0c6-c0cd38555beb",
+  "canonical": "true"
+}

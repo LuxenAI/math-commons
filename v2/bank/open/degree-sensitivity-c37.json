@@ -1,0 +1,27 @@
+{
+  "id": "degree-sensitivity-c37",
+  "track": "open",
+  "title": "Beat the Kushilevitz exponent log_3 6 for sensitivity versus degree",
+  "statement": "For a Boolean function $f:\\{0,1\\}^n\\to\\{0,1\\}$ let $s(f)$ be its (maximum) sensitivity and $\\deg(f)$ the degree of its unique multilinear real polynomial. The degree-sensitivity exponent is $C_{37}=\\sup \\log s(f)/\\log \\deg(f)$ over all $n\\ge 2$ and all $f$ with $\\deg(f)>1$. The Kushilevitz function on 6 bits ($s=6$, $\\deg=3$) gives $C_{37}\\ge\\log_3 6\\approx 1.63093$, and $C_{37}\\le 2$. Question: is $C_{37}>\\log_3 6$? Equivalently (by translating a sensitive input to 0, complementing, fixing insensitive coordinates, and composing), find an integer $d\\ge 2$ and a multilinear polynomial $P$ on $n$ variables with $\\deg P\\le d$, $P(\\{0,1\\}^n)\\subseteq\\{0,1\\}$, $P(0)=0$ and $P(e_i)=1$ for every $i\\le n$, where $n>d^{\\log_3 6}$ (for example $n\\ge 24$ at $d=7$, $n\\ge 30$ at $d=8$, $n\\ge 37$ at $d=9$). A partial result is an exhaustively checked non-existence statement for a named symmetric family (for example all $M_{24}$-, $PSL(2,23)$- or $PGL(2,23)$-invariant functions on 24 points at $d=7$), with its exact search space stated.",
+  "source": {
+    "url": "https://github.com/teorth/optimizationproblems/blob/main/constants/37a.md",
+    "citation": "teorth/optimizationproblems, constant C_37 (degree-sensitivity exponent); Hatami-Kulkarni-Pankratov, Variations on the Sensitivity Conjecture, Theory of Computing Graduate Surveys 4 (2011); Epoch AI FrontierMath Open Problems, degree-sensitivity-boolean",
+    "license": "statement paraphrased; teorth/optimizationproblems is Apache-2.0"
+  },
+  "tags": [
+    "boolean-functions",
+    "sensitivity",
+    "construction",
+    "optimizationproblems"
+  ],
+  "budget": {
+    "tokens": 4000000
+  },
+  "screen": {
+    "status": "eligible",
+    "statementSha": "e482d610f052ae4071f501c6391ce1a71e9a2aa8869b67438faf261ed1812d37",
+    "receipt": "research/targets/degree-sensitivity-kushilevitz.md",
+    "screenedAt": "2026-12-07",
+    "by": "literature-screener workflow agent + independent refuter + completeness critic (overnight-research workflow)"
+  }
+}

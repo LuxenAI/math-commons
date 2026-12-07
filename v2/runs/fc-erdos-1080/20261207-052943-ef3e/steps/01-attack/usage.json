@@ -1,0 +1,16 @@
+{
+  "inputTokens": 8,
+  "cacheWriteTokens": 34794,
+  "cacheReadTokens": 85100,
+  "outputTokens": 32126,
+  "totalTokens": 152028,
+  "costUsd": 0.937924,
+  "model": "claude-opus-5-5",
+  "turns": 5,
+  "source": "result.modelUsage",
+  "runtime": "claude",
+  "identity": "claude:claude-opus-5-5:e757b50a-cbf7-4325-83e2-b23fe6f894c2",
+  "status": "ok",
+  "startedAt": "2026-12-07T05:29:43.493Z",
+  "finishedAt": "2026-12-07T05:34:47.546Z"
+}

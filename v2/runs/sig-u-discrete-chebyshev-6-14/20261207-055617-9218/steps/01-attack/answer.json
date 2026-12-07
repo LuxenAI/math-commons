@@ -1,0 +1,40 @@
+{
+  "answer": "90421/7371",
+  "summary": "The maximum value of P(15) is 90421/7371. Upper bound: Lagrange interpolation at the nodes {0,1,4,7,10,13,14} gives P(15) = Σ w_j P(x_j), so P(15) ≤ Σ|w_j| = 90421/7371. The bound is attained by the degree-6 interpolant of the alternating values ±1 at those nodes, which stays within [−1,1] at every integer from 0 to 14. Both parts were checked in exact rational arithmetic, and the node set was found by an exhaustive search over all 6435 seven-node subsets.",
+  "confidence": 0.97,
+  "claims": [
+    {
+      "id": "A",
+      "statement": "Chebyshev's inequality |P(x)|<=|T_n(x)| for |x|>=1 holds because the Lagrange weights at the extremal nodes cos(k pi/n) alternate in sign exactly as T_n(eta_k)=(-1)^k does.",
+      "status": "proved",
+      "evidence": "PROOF.md Section A"
+    },
+    {
+      "id": "B1",
+      "statement": "Every P of degree <=6 with |P(k)|<=1 for k=0..14 satisfies P(15) <= sum_j |l_j(15)| = 90421/7371 for the nodes {0,1,4,7,10,13,14}.",
+      "status": "proved",
+      "evidence": "Lagrange interpolation is exact for degree <=6; the weights are checked exactly in cert/extremal.json"
+    },
+    {
+      "id": "B2",
+      "statement": "The alternating interpolant Q has |Q(k)|<=1 for k=0..14 and Q(15)=90421/7371.",
+      "status": "computed",
+      "evidence": "Exact rational values in cert/extremal.json"
+    },
+    {
+      "id": "B",
+      "statement": "max P(15) = 90421/7371",
+      "status": "proved",
+      "evidence": "B1 + B2"
+    }
+  ],
+  "certificates": [
+    {
+      "name": "extremal",
+      "dataFile": "cert/extremal.json",
+      "claim": "For every real polynomial P of degree <=6 with |P(k)|<=1 for k=0..14, P(15) <= 90421/7371, with equality for the polynomial Q given in the file.",
+      "format": "JSON object; all numbers are strings 'p/q' or integers. nodes: [0,1,4,7,10,13,14]. dual_weights: w_j=l_j(15) in node order; check sum_j w_j*x_j^e = 15^e for e=0..6 and sum|w_j| = answer. P_coefficients_ascending: a_0..a_6 of Q. P_values_at_0_to_15: Q(0)..Q(15); check they match the coefficients, |Q(k)|<=1 for k<=14, and Q(15)=answer."
+    }
+  ],
+  "leanProofFile": null
+}

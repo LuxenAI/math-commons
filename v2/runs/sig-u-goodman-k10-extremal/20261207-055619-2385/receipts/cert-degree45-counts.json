@@ -1,0 +1,18 @@
+{
+  "status": "lint-fail",
+  "dataSha": "sha256:646a850deb4188879bf5c24ab71e46f02db20a934af3d669cd4e3c172a1b6f95",
+  "checkerSha": "sha256:3a551c67447331983558bef9089f1483e28cce642c6296899e8a1ca50f2a5e36",
+  "claimSha": "sha256:544028a307c6a04854e03f7d93e0e13b6ca47e3de8675951085991afb20f33c2",
+  "authorIdentity": "claude:claude-opus-5-5:963761fa-a0ce-4843-b7d3-d397b72b8b43",
+  "checkerIdentity": "claude:manual:wf-cert-check-2",
+  "independence": "same-runtime",
+  "lint": [
+    {
+      "rule": "float-function",
+      "line": 462,
+      "text": "c = copy.deepcopy(d); c[\"N\"][\"6\"] = float(c[\"N\"][\"6\"])"
+    }
+  ],
+  "result": null,
+  "checkedAt": "2026-12-07T06:16:39.336Z"
+}

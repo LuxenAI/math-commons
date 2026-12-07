@@ -37,9 +37,12 @@ Set the environment's setup script to `bash v2/scripts/setup-cloud.sh`. In the s
   node bin/mc.mjs record <id> answer.json --as claude-cloud --session <any-tag>
   ```
 
-  Record the review from a different session and runtime (for example a Codex cloud
-  task with `--as codex-cloud`); a review recorded under the author's identity never
-  counts. Manual steps report no token usage, so `mc metrics` flags those runs.
+  Record the review from a different session, with its own `--session` tag (required
+  for review, cert-check and audit-statement; the author's tag is refused). The harness
+  cannot see which runtime did a manual step, so a manual review counts as same-runtime:
+  it needs `--allow-same-runtime` unless `verify.trustDeclaredRuntime` is set. With
+  several runs waiting, pass `--run`. Manual steps report no token usage, so `mc metrics`
+  flags those runs.
 
 ## Several workers on one queue
 

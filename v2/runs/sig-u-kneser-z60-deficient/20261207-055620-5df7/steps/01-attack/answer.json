@@ -1,0 +1,34 @@
+{
+  "answer": "1581",
+  "summary": "Kneser's theorem plus explicit coset-union constructions give μ(r,s) = min over d|60 of (⌈r/d⌉+⌈s/d⌉−1)d in Z/60Z. Brute-force search confirms this formula exactly for every Z/nZ with n ≤ 12. Counting the pairs (r,s) where this minimum falls below min(60, r+s−1) gives 1581, and each of those pairs comes with an explicit witness pair (A, B) in the certificate.",
+  "confidence": 0.96,
+  "claims": [
+    {
+      "id": "K",
+      "statement": "Kneser: |A+B| >= |A+H|+|B+H|-|H| with H the stabilizer of A+B in a finite abelian group",
+      "status": "cited",
+      "evidence": "Kneser, Math. Z. 58 (1953) 459-484; Nathanson GTM 165 Thm 4.3; Tao-Vu Additive Combinatorics Thm 5.5"
+    },
+    {
+      "id": "F",
+      "statement": "mu_n(r,s) = min_{d|n} (ceil(r/d)+ceil(s/d)-1)d in Z/nZ",
+      "status": "proved",
+      "evidence": "Upper bound by unions of consecutive cosets; lower bound from K; brute-force verified for n<=12 in compute.py"
+    },
+    {
+      "id": "C",
+      "statement": "Exactly 1581 ordered pairs (r,s) in [1,60]^2 are deficient",
+      "status": "computed",
+      "evidence": "compute.py enumeration; cert/deficient_pairs.json with explicit witnesses"
+    }
+  ],
+  "certificates": [
+    {
+      "name": "deficient_pairs",
+      "dataFile": "cert/deficient_pairs.json",
+      "claim": "C",
+      "format": "JSON {N:60,count:1581,pairs:[{r,s,mu,cd_bound,d,A,B}]}; A,B are lists of distinct residues mod 60 with |A|=r,|B|=s,|A+B|=mu<cd_bound=min(60,r+s-1); unlisted pairs satisfy min_{d|60}(ceil(r/d)+ceil(s/d)-1)d = min(60,r+s-1)"
+    }
+  ],
+  "leanProofFile": null
+}

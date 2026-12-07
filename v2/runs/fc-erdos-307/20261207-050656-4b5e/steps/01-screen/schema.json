@@ -1,0 +1,92 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "verdict",
+    "summary",
+    "queries",
+    "sources",
+    "priorArt",
+    "significance",
+    "fullOrPartial",
+    "attacks"
+  ],
+  "properties": {
+    "verdict": {
+      "type": "string",
+      "enum": [
+        "eligible",
+        "known",
+        "ineligible",
+        "uncertain"
+      ]
+    },
+    "summary": {
+      "type": "string"
+    },
+    "queries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "query",
+          "where",
+          "finding"
+        ],
+        "properties": {
+          "query": {
+            "type": "string"
+          },
+          "where": {
+            "type": "string"
+          },
+          "finding": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "url",
+          "title",
+          "relevance"
+        ],
+        "properties": {
+          "url": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "relevance": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "priorArt": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "significance": {
+      "type": "string"
+    },
+    "fullOrPartial": {
+      "type": "string"
+    },
+    "attacks": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

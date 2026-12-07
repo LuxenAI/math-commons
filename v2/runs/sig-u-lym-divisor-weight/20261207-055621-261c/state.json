@@ -1,0 +1,194 @@
+{
+  "problem": "sig-u-lym-divisor-weight",
+  "track": "benchmark",
+  "runId": "20261207-055621-261c",
+  "createdAt": "2026-12-07T05:56:21.779Z",
+  "stage": "verify",
+  "status": "running",
+  "routing": {
+    "author": "claude",
+    "reviewer": "manual"
+  },
+  "budget": {
+    "problem": 3000000
+  },
+  "statementSha": "d25dbc6678d4811a6b52ec0c2401162897d8fc63963ccacebe1f463ca7a922c9",
+  "steps": [
+    {
+      "n": 1,
+      "stage": "attack",
+      "role": "attack",
+      "runtime": "claude",
+      "model": "claude-opus-5-5",
+      "budgetTokens": 2500000,
+      "packetTokensEstimate": 1439,
+      "lessons": [
+        "fc-erdos-1080",
+        "fc-erdos-1080",
+        "fc-erdos-1080",
+        "fc-erdos-24",
+        "fc-erdos-240",
+        "fc-erdos-240",
+        "fc-erdos-473",
+        "fc-erdos-473",
+        "fc-erdos-823",
+        "fc-erdos-540",
+        "fc-erdos-540",
+        "fc-erdos-307",
+        "fc-erdos-307"
+      ],
+      "closedBook": true,
+      "dir": "steps/01-attack",
+      "cwd": "work",
+      "startedAt": "2026-12-07T05:56:21.794Z",
+      "status": "ok",
+      "identity": "claude:claude-opus-5-5:a87548d3-58bc-410e-82c9-f51e7dc6a5ab",
+      "usage": {
+        "inputTokens": 12,
+        "cacheWriteTokens": 14495,
+        "cacheReadTokens": 74638,
+        "outputTokens": 11012,
+        "totalTokens": 100157,
+        "costUsd": 0.35117560000000003,
+        "model": "claude-opus-5-5",
+        "turns": 7,
+        "source": "result.modelUsage"
+      },
+      "detail": null,
+      "finishedAt": "2026-12-07T05:57:59.850Z"
+    },
+    {
+      "n": 2,
+      "stage": "verify",
+      "role": "cert-check",
+      "runtime": "manual",
+      "model": null,
+      "budgetTokens": 400000,
+      "packetTokensEstimate": 828,
+      "lessons": [
+        "fc-erdos-24"
+      ],
+      "closedBook": false,
+      "dir": "steps/02-cert-check",
+      "cwd": "checkers/regular-flows",
+      "startedAt": "2026-12-07T05:57:59.878Z",
+      "status": "ok",
+      "identity": "claude:manual:wf-cert-check-1",
+      "usage": null,
+      "detail": "recorded manually; usage not reported",
+      "finishedAt": "2026-12-07T06:16:26.261Z",
+      "manualAnswer": true,
+      "consumed": true
+    },
+    {
+      "n": 3,
+      "stage": "verify",
+      "role": "review",
+      "runtime": "manual",
+      "model": null,
+      "budgetTokens": 800000,
+      "packetTokensEstimate": 3123,
+      "lessons": [
+        "sig-u-rsk-involution-shapes",
+        "fc-erdos-473",
+        "fc-erdos-823",
+        "fc-erdos-540"
+      ],
+      "closedBook": false,
+      "dir": "steps/03-review",
+      "cwd": "review",
+      "startedAt": "2026-12-07T06:16:26.318Z",
+      "status": "pending",
+      "identity": "manual:default:861168dc-c440-4cf2-a944-8ebc2dedd996",
+      "usage": {
+        "inputTokens": null,
+        "cacheWriteTokens": null,
+        "cacheReadTokens": null,
+        "outputTokens": null,
+        "totalTokens": null,
+        "costUsd": null,
+        "model": null,
+        "turns": null,
+        "source": "manual"
+      },
+      "detail": "Prompt written to /home/user/math-commons/v2/runs/sig-u-lym-divisor-weight/20261207-055621-261c/steps/03-review/prompt.md. Do the step, write a JSON answer matching /home/user/math-commons/v2/runs/sig-u-lym-divisor-weight/20261207-055621-261c/steps/03-review/schema.json to /home/user/math-commons/v2/runs/sig-u-lym-divisor-weight/20261207-055621-261c/steps/03-review/answer.json, then run `mc record`.",
+      "finishedAt": "2026-12-07T06:16:26.325Z"
+    }
+  ],
+  "receipts": {
+    "scout": {
+      "statementSha": "d25dbc6678d4811a6b52ec0c2401162897d8fc63963ccacebe1f463ca7a922c9",
+      "source": {
+        "url": "https://terrytao.wordpress.com/2026/12/04/new-sair-competition-the-understanding-challenge/",
+        "citation": "Original practice item written overnight 2026-12-07 in the style of the SAIR/Susquehanna Understanding Challenge (not an official problem). Named result: The LYM inequality (Lubell–Yamamoto–Meshalkin), which gives Sperner's theorem, in its divisor-lattice (multiset) form: the lattice of divisors of an integer is an LYM poset, by the normalized matching property for products of chains. (D. Lubell, A short proof of Sperner's lemma, J. Combin. Theory 1 (1966) 299; K. Yamamoto, Logarithmic order of free distributive lattice, J. Math. Soc. Japan 6 (1954) 343–353; L. D. Meshalkin, Generalization of Sperner's theorem on the number of subsets of a finite set, Theory Probab. Appl. 8 (1963) 203–204; N. G. de Bruijn, C. van Ebbenhorst Tengbergen, D. Kruyswijk, On the set of divisors of a number, Nieuw Arch. Wisk. (2) 23 (1951) 191–193; W. N. Hsieh, D. J. Kleitman, Normalized matching in direct products of partial orders, Stud. Appl. Math. 52 (1973) 285–289; L. H. Harper, The morphology of partially ordered sets, J. Combin. Theory Ser. A 17 (1974) 44–58; K. Engel, Sperner Theory, Cambridge Univ. Press (1997).)",
+        "license": "MIT (math-commons v2)"
+      },
+      "pinnedAt": "2026-12-07T05:56:21.791Z",
+      "tokens": 0
+    },
+    "screen": {
+      "verdict": "benchmark",
+      "detail": "known-answer problem; answer committed as a salted hash",
+      "tokens": 0
+    },
+    "peek": {
+      "flagged": false,
+      "matches": []
+    },
+    "web": {
+      "closedBook": true,
+      "searches": 0,
+      "fetches": 0,
+      "shell": 0,
+      "targets": []
+    },
+    "score": {
+      "ok": true,
+      "canonical": "945",
+      "detail": "matches the commitment",
+      "at": "2026-12-07T05:57:59.862Z"
+    },
+    "certificates": {
+      "regular-flows": {
+        "status": "lint-fail",
+        "dataSha": "sha256:8938961110c11da5c934b9076f0e0128b4bfc834d03cb6e6e6b846dd6ed1f40a",
+        "checkerSha": "sha256:9a430c4741879e7cc40de123d62f3a5090c3d8649270a4b4409288f90fab9b53",
+        "claimSha": "sha256:0cc7e32433f903d388c504c321e83d676c4582de20cdf97c98c2aabbfe253081",
+        "authorIdentity": "claude:claude-opus-5-5:a87548d3-58bc-410e-82c9-f51e7dc6a5ab",
+        "checkerIdentity": "claude:manual:wf-cert-check-1",
+        "independence": "same-runtime",
+        "lint": [
+          {
+            "rule": "float-function",
+            "line": 433,
+            "text": "d = copy.deepcopy(data); lvl(d, 10)[\"edges\"][0][2] = float(lvl(d, 10)[\"edges\"][0][2])"
+          }
+        ],
+        "result": null,
+        "checkedAt": "2026-12-07T06:16:26.277Z"
+      }
+    }
+  },
+  "label": null,
+  "reasons": [],
+  "pending": {
+    "n": 3,
+    "role": "review",
+    "cwd": "review"
+  },
+  "fixture": false,
+  "tag": "r3-sig-lessons",
+  "attack": {
+    "step": 1,
+    "identity": "claude:claude-opus-5-5:a87548d3-58bc-410e-82c9-f51e7dc6a5ab",
+    "certificates": [
+      {
+        "name": "regular-flows",
+        "dataFile": "cert/regular_flows.json",
+        "claim": "For each k=0..15, the listed positive integer weights lie on cover pairs x⋖y with Ω(x)=k. Every rank-k divisor's weights sum to N_{k+1}, and every rank-(k+1) divisor's weights sum to N_k.",
+        "format": "JSON object. 'exponents' is [6,4,3,2,1] and 'primes' is [2,3,5,7,11]. 'rank_sizes' lists N_0..N_16. 'levels' is a list of 16 objects {k, edges}, where edges is a list of [x, y, w]: x and y are exponent vectors of length 5, y−x is a unit vector, and w is a positive integer. Pairs not listed have weight 0, and each pair appears at most once."
+      }
+    ],
+    "leanProof": null
+  }
+}

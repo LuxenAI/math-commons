@@ -16,6 +16,8 @@ export function resultMarkdown(run, problem) {
     `**Label: ${run.label}**${run.fixture ? ' (fixture run, not counted)' : ''} · problem \`${problem.id}\` (${problem.track}) · run \`${run.runId}\``, '',
   ];
   if (run.reasons?.length) lines.push('Why not verified:', ...run.reasons.map(x => `- ${x}`), '');
+  if (run.labelNotes?.length) lines.push('Label notes:', ...run.labelNotes.map(x => `- ${x}`), '');
+  if (run.policy && !run.policy.requireDifferentRuntime) lines.push('Policy: a review from the same runtime was allowed for this label (`--allow-same-runtime`).', '');
   lines.push('## Statement', '', problem.statement.trim(), '', `Source: ${problem.source?.url || problem.source?.citation}${problem.source?.license ? ` (${problem.source.license})` : ''}. Statement sha256 ${short(run.statementSha)}.`, '');
   if (answer) {
     lines.push('## Answer', '');

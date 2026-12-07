@@ -1,0 +1,46 @@
+{
+  "answer": "90519",
+  "kind": "integer",
+  "summary": "90519 involutions of [14] have exactly two fixed points, L(w) = 4 and D(w) = 5. Under RSK an involution corresponds to one standard Young tableau. Schensted's theorem gives L = λ1 and D = ℓ(λ), and Schützenberger's theorem says fixed points = number of odd columns. So the count is f^(4,4,3,2,1) + f^(4,4,2,2,2) + f^(4,3,3,3,1) = 48048 + 21450 + 21021 = 90519. A brute-force enumeration of all 2,390,480 involutions of [14] gives the same number.",
+  "confidence": 0.99,
+  "claims": [
+    {
+      "id": "C1",
+      "statement": "RSK is a bijection S_n -> pairs of same-shape SYT",
+      "status": "cited",
+      "evidence": "Schensted 1961; Stanley EC2 Thm 7.11.5"
+    },
+    {
+      "id": "C2",
+      "statement": "lambda_1 = L(w), length(lambda) = D(w)",
+      "status": "cited",
+      "evidence": "Schensted, Canad. J. Math 13 (1961)"
+    },
+    {
+      "id": "C3",
+      "statement": "RSK(w^-1) = (Q,P); involutions <-> SYT",
+      "status": "cited",
+      "evidence": "Schützenberger 1963; EC2 Thm 7.13.1"
+    },
+    {
+      "id": "C4",
+      "statement": "fixed points of involution = number of odd columns of shape",
+      "status": "cited",
+      "evidence": "Schützenberger; Knuth TAOCP Vol. 3 5.1.4"
+    },
+    {
+      "id": "C5",
+      "statement": "Qualifying shapes are (4,4,3,2,1),(4,4,2,2,2),(4,3,3,3,1) with f = 48048, 21450, 21021",
+      "status": "computed",
+      "evidence": "shapes.py hook length formula -> cert/shapes.json"
+    },
+    {
+      "id": "C6",
+      "statement": "Count = 90519",
+      "status": "computed",
+      "evidence": "Sum of C5; independently confirmed by exhaustive enumeration in brute.c"
+    }
+  ],
+  "author": "claude:claude-opus-5-5:53eb2926-bb02-4a52-a785-2e219718ecca",
+  "canonical": "90519"
+}

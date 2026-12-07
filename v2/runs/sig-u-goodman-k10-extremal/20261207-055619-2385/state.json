@@ -1,0 +1,194 @@
+{
+  "problem": "sig-u-goodman-k10-extremal",
+  "track": "benchmark",
+  "runId": "20261207-055619-2385",
+  "createdAt": "2026-12-07T05:56:19.770Z",
+  "stage": "verify",
+  "status": "running",
+  "routing": {
+    "author": "claude",
+    "reviewer": "manual"
+  },
+  "budget": {
+    "problem": 3000000
+  },
+  "statementSha": "c3044eab8024deec09a3b0553f1777d3f55dab7d94a514a4f2bf403d6a2dc072",
+  "steps": [
+    {
+      "n": 1,
+      "stage": "attack",
+      "role": "attack",
+      "runtime": "claude",
+      "model": "claude-opus-5-5",
+      "budgetTokens": 2500000,
+      "packetTokensEstimate": 1494,
+      "lessons": [
+        "fc-erdos-1080",
+        "fc-erdos-1080",
+        "fc-erdos-1080",
+        "fc-erdos-24",
+        "fc-erdos-240",
+        "fc-erdos-240",
+        "fc-erdos-473",
+        "fc-erdos-473",
+        "fc-erdos-823",
+        "fc-erdos-540",
+        "fc-erdos-540",
+        "fc-erdos-307",
+        "fc-erdos-307"
+      ],
+      "closedBook": true,
+      "dir": "steps/01-attack",
+      "cwd": "work",
+      "startedAt": "2026-12-07T05:56:19.796Z",
+      "status": "ok",
+      "identity": "claude:claude-opus-5-5:963761fa-a0ce-4843-b7d3-d397b72b8b43",
+      "usage": {
+        "inputTokens": 12,
+        "cacheWriteTokens": 11183,
+        "cacheReadTokens": 69497,
+        "outputTokens": 7836,
+        "totalTokens": 88528,
+        "costUsd": 0.26013139999999996,
+        "model": "claude-opus-5-5",
+        "turns": 7,
+        "source": "result.modelUsage"
+      },
+      "detail": null,
+      "finishedAt": "2026-12-07T05:57:52.559Z"
+    },
+    {
+      "n": 2,
+      "stage": "verify",
+      "role": "cert-check",
+      "runtime": "manual",
+      "model": null,
+      "budgetTokens": 400000,
+      "packetTokensEstimate": 842,
+      "lessons": [
+        "fc-erdos-24"
+      ],
+      "closedBook": false,
+      "dir": "steps/02-cert-check",
+      "cwd": "checkers/degree45-counts",
+      "startedAt": "2026-12-07T05:57:52.600Z",
+      "status": "ok",
+      "identity": "claude:manual:wf-cert-check-2",
+      "usage": null,
+      "detail": "recorded manually; usage not reported",
+      "finishedAt": "2026-12-07T06:16:39.325Z",
+      "manualAnswer": true,
+      "consumed": true
+    },
+    {
+      "n": 3,
+      "stage": "verify",
+      "role": "review",
+      "runtime": "manual",
+      "model": null,
+      "budgetTokens": 800000,
+      "packetTokensEstimate": 2924,
+      "lessons": [
+        "sig-u-rsk-involution-shapes",
+        "fc-erdos-473",
+        "fc-erdos-823",
+        "fc-erdos-540"
+      ],
+      "closedBook": false,
+      "dir": "steps/03-review",
+      "cwd": "review",
+      "startedAt": "2026-12-07T06:16:39.352Z",
+      "status": "pending",
+      "identity": "manual:default:df2f49f4-1391-40b8-be2f-1c6500b953cd",
+      "usage": {
+        "inputTokens": null,
+        "cacheWriteTokens": null,
+        "cacheReadTokens": null,
+        "outputTokens": null,
+        "totalTokens": null,
+        "costUsd": null,
+        "model": null,
+        "turns": null,
+        "source": "manual"
+      },
+      "detail": "Prompt written to /home/user/math-commons/v2/runs/sig-u-goodman-k10-extremal/20261207-055619-2385/steps/03-review/prompt.md. Do the step, write a JSON answer matching /home/user/math-commons/v2/runs/sig-u-goodman-k10-extremal/20261207-055619-2385/steps/03-review/schema.json to /home/user/math-commons/v2/runs/sig-u-goodman-k10-extremal/20261207-055619-2385/steps/03-review/answer.json, then run `mc record`.",
+      "finishedAt": "2026-12-07T06:16:39.354Z"
+    }
+  ],
+  "receipts": {
+    "scout": {
+      "statementSha": "c3044eab8024deec09a3b0553f1777d3f55dab7d94a514a4f2bf403d6a2dc072",
+      "source": {
+        "url": "https://terrytao.wordpress.com/2026/12/04/new-sair-competition-the-understanding-challenge/",
+        "citation": "Original practice item written overnight 2026-12-07 in the style of the SAIR/Susquehanna Understanding Challenge (not an official problem). Named result: Goodman's theorem (1959): every red/blue colouring of the edges of K_n has at least C(n,3) - floor((n/2) * floor(((n-1)/2)^2)) monochromatic triangles, and this bound is sharp. (A. W. Goodman, On sets of acquaintances and strangers at any party, Amer. Math. Monthly 66 (1959) 778-783.)",
+        "license": "MIT (math-commons v2)"
+      },
+      "pinnedAt": "2026-12-07T05:56:19.789Z",
+      "tokens": 0
+    },
+    "screen": {
+      "verdict": "benchmark",
+      "detail": "known-answer problem; answer committed as a salted hash",
+      "tokens": 0
+    },
+    "peek": {
+      "flagged": false,
+      "matches": []
+    },
+    "web": {
+      "closedBook": true,
+      "searches": 0,
+      "fetches": 0,
+      "shell": 0,
+      "targets": []
+    },
+    "score": {
+      "ok": true,
+      "canonical": "26615510712",
+      "detail": "matches the commitment",
+      "at": "2026-12-07T05:57:52.574Z"
+    },
+    "certificates": {
+      "degree45-counts": {
+        "status": "lint-fail",
+        "dataSha": "sha256:646a850deb4188879bf5c24ab71e46f02db20a934af3d669cd4e3c172a1b6f95",
+        "checkerSha": "sha256:3a551c67447331983558bef9089f1483e28cce642c6296899e8a1ca50f2a5e36",
+        "claimSha": "sha256:544028a307c6a04854e03f7d93e0e13b6ca47e3de8675951085991afb20f33c2",
+        "authorIdentity": "claude:claude-opus-5-5:963761fa-a0ce-4843-b7d3-d397b72b8b43",
+        "checkerIdentity": "claude:manual:wf-cert-check-2",
+        "independence": "same-runtime",
+        "lint": [
+          {
+            "rule": "float-function",
+            "line": 462,
+            "text": "c = copy.deepcopy(d); c[\"N\"][\"6\"] = float(c[\"N\"][\"6\"])"
+          }
+        ],
+        "result": null,
+        "checkedAt": "2026-12-07T06:16:39.336Z"
+      }
+    }
+  },
+  "label": null,
+  "reasons": [],
+  "pending": {
+    "n": 3,
+    "role": "review",
+    "cwd": "review"
+  },
+  "fixture": false,
+  "tag": "r3-sig-lessons",
+  "attack": {
+    "step": 1,
+    "identity": "claude:claude-opus-5-5:963761fa-a0ce-4843-b7d3-d397b72b8b43",
+    "certificates": [
+      {
+        "name": "degree45-counts",
+        "dataFile": "cert/degree45_counts.json",
+        "claim": "The number of simple graphs on labelled vertex set {1..10} with every degree in {4,5} is 26615510712, which equals sum_k C(10,k) N[k].",
+        "format": "JSON object with fields n=10; N, mapping the string k (0..10) to N(k), the number of labelled graphs on {1..10} in which vertices 1..k have degree 5 and vertices k+1..10 have degree 4; total, the weighted sum sum_k C(10,k)*N(k)."
+      }
+    ],
+    "leanProof": null
+  }
+}

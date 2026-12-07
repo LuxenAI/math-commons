@@ -1,0 +1,51 @@
+{
+  "verdict": "pass",
+  "summary": "Verdict: pass. Restatement: the submission says a connected graph fails to be degree-choosable exactly when every block is a complete graph or an odd cycle (a Gallai tree). It proves both directions and then counts the labelled connected Gallai trees on {1,…,9}, getting 54,220,780. This matches the problem statement exactly: same graphs (connected, vertex set {1..9}, labelled), same list condition (|L(v)| ≥ deg_G(v)) and an integer answer. Part (a) is present and correct; it covers greedy colouring towards a vertex with spare colours, the unequal-lists and equal-lists cases, and Lovász's x,v,y lemma for the hardest step. I re-derived every proved step (C1–C4) and found only presentation gaps. I recomputed the count three ways, all agreeing: (i) my own exact Fraction solution of R = x·exp(B′(R)), cross-checked by the dissymmetry formula C = R + B(R) − R·B′(R); (ii) a brute force that does not use C5, enumerating every labelled Gallai forest on n ≤ 9 vertices vertex by vertex, which gives connected counts 1, 1, 4, 29, 323, 4807, 90185, 2041881, 54220780 and forest counts matching exp(C) (85,311,798 for n = 9); (iii) a full brute force for n ≤ 6 with a different block test. I also checked degree-choosability directly from the definition, without using the theorem, for n ≤ 5 and got 1, 1, 4, 29, 323. The only major defect is that I could not check the C5 citations online, because this session has no web tools and the proxy refused the hosts I tried. The result does not depend on that citation: the write-up gives the bijection, I re-derived it, and the brute force reaches the same number of 54,220,780 without it. Status boundary: this verdict applies only to ANSWER.json (sha256 446e583e895d8560aff089ea372733dc646de7da2a2e8b330ede0749f58ec9b4) and PROOF.md (sha256 158fdf19f37ee56836d94416c179654b4fc021abde45dde2cfee177946a260b4). Evidence levels: the characterisation is proved in the write-up and was checked by hand. The count is computed and was independently confirmed by an exhaustive enumeration. The C5 citations remain unconfirmed. The author's scripts and cert/gallai_counts.json were not in the packet, so they are supported only by the harness receipt. There is no Lean formalisation. Referee scripts: /tmp/claude-0/s/485887180201/scratchpad/ref/egf_ref.py, /tmp/claude-0/s/485887180201/scratchpad/ref/gallai_ext.c, /tmp/claude-0/s/485887180201/scratchpad/ref/full_small.py, /tmp/claude-0/s/485887180201/scratchpad/ref/direct_small.py.",
+  "checked": [
+    "sha256 of the files under review: ANSWER.json 446e583e895d8560aff089ea372733dc646de7da2a2e8b330ede0749f58ec9b4 and PROOF.md 158fdf19f37ee56836d94416c179654b4fc021abde45dde2cfee177946a260b4. They match the packet prefixes and were unchanged at the end of the review.",
+    "Target match: count of connected labelled graphs on {1..9} that are not degree-choosable, with |L(v)| >= deg_G(v) and positive-integer lists. Equated to the count of labelled connected Gallai trees. Answer kind is integer. No change in quantifier, range or meaning.",
+    "Part (a): the theorem statement, the key idea (greedy colouring towards a vertex with spare colours; the unequal-lists and equal-lists cases) and why the hardest step works (Lovász x,v,y lemma: 3-connected case via an induced P3; 2-cut case via two leaf blocks of G-v, interior neighbours of v, d>=3 keeps v attached). All checked to be correct.",
+    "C1 re-derived: base cases K_n with {1..n-1}, odd cycle with {1,2}, K_1 with the empty list. Leaf-block induction with disjoint colour sets; |L(v)| = deg_G'(v) + deg_B(v) = deg_G(v); a colouring would restrict to an L'-colouring or an L_B-colouring.",
+    "C2 re-derived: greedy colouring in order of non-increasing distance; the subgraph version needs H induced, so v keeps deg_H(w) colours after removing colours of neighbours outside H; G connected.",
+    "C3 re-derived: d=2 gives an even cycle; d>=3 uses the x,v,y lemma with G-{x,y} connected, then greedy colouring towards v, which sees at most d-1 distinct colours.",
+    "C4 re-derived: a non-complete, non-odd-cycle block has at least 4 vertices, so it is 2-connected; blocks are induced; reduction via C2. In the unequal-lists case B-u is connected and v keeps a spare colour (WLOG swap needed, see D2). In the equal-lists case B is |S|-regular and C3 applies.",
+    "C5 re-derived independently: a vertex-rooted connected graph is the root plus a set of blocks through it, with each non-root vertex of those blocks carrying a rooted structure, giving R = x exp(B'(R)). The class {K_m, odd C_m} is closed under relabelling.",
+    "Block counts b_n = 1 + [n odd, n>=5](n-1)!/2, giving 1,1,1,13,1,361,1,20161 for n=2..9. Recomputed.",
+    "Exact EGF recomputation (my own Fraction code): r_n = 1,2,12,116,1615,28842,631295,16335048,487987020 and c_n = r_n/n = 1,1,4,29,323,4807,90185,2041881,54220780. The dissymmetry formula C = R + B(R) - R B'(R) gives the same c_n.",
+    "Exhaustive brute force that does not use C5 (C, about 3.6 min): heredity of Gallai forests under vertex deletion was proved by hand. Every labelled Gallai forest on n<=9 vertices was enumerated with a Tarjan block test. Connected counts: 1,1,4,29,323,4807,90185,2041881,54220780. Forest counts 1,2,8,55,574,8171,148272,3275020,85311798 match exp(C(x)).",
+    "Full brute force over all graphs for n<=6 with a different block test (maximal 2-connected induced vertex sets): connected 1,1,4,38,728,26704; Gallai 1,1,4,29,323,4807.",
+    "Direct degree-choosability check from the definition, without the theorem (canonical list assignments with |L|=deg, backtracking, per isomorphism class; 21 classes at n=5): 1,1,4,29,323 for n=1..5. This confirms C7.",
+    "Labelled connected graph totals 1,1,4,38,728,26704,1866256,251548592 recomputed by the standard recurrence (A001187). The n=4 sanity check 16+1+12=29 confirmed. r_9 = 9*54220780 = 487987020.",
+    "Harness receipt 'Certificate gallai-counts: pass' noted. The author's scripts (egf.py, brute.c, direct.py), any verify.py and cert/gallai_counts.json are not in the review directory, so they could not be re-run or inspected.",
+    "Citation check attempted: no WebSearch/WebFetch tool in this session, and the egress proxy refused cambridge.org, api.crossref.org and oeis.org (HTTP 403). The C5 sources and the Borodin/ERT attribution could not be confirmed online.",
+    "refuter 1: no gap found: I found no gap that blocks the result. The submission claims that the non-degree-choosable connected graphs are exactly the Gallai trees (graphs whose blocks are all complete graphs or odd cycles), and that there are 54,220,780 labelled ones on {1..9}. That matches the problem. \"Not degree-choosable\" uses the statement's own definition (lists with |L(v)| ≥ deg(v)), and the count is over connected, labelled graphs on exactly 9 vertices.\n\nWhat I checked:\n\n1. **C1 (Gallai trees are not degree-choosable).** The bad lists are correct: {1..n-1} on K_n, {1,2} on an odd cycle,",
+    "refuter 2: no gap found: I found no gap that breaks the main result. The answer 54220780 stands.\n\nWhat the submission claims: on {1,…,9}, the connected graphs that are not degree-choosable are exactly the connected Gallai trees, and there are 54220780 labelled ones. That matches the statement. Lists may be any finite sets with |L(v)| ≥ deg(v), graphs are connected, labelled and use all 9 vertices, and the answer is an integer count.\n\n**Characterisation (citation check).** A web search confirmed the Borodin / Erdős–Rubin–Taylor theorem as stated: a connected graph is not degree-choosable exactl"
+  ],
+  "defects": [
+    {
+      "severity": "major",
+      "location": "PROOF.md §C5 and Claims row C5; ANSWER.json claim C5",
+      "text": "D1. The cited sources for R = x·exp(B′(R)) (Harary & Palmer, Graphical Enumeration, Ch. 1; Bergeron–Labelle–Leroux, Combinatorial Species and Tree-like Structures, §4.2) could not be confirmed in this environment. There is no web tool, and the proxy refused the hosts tried. Under the review rules an unconfirmed citation is at least major. It is not blocking, because the result does not rest on it: §C5 gives the bijective reason, the referee re-derived the identity (a rooted structure is the root plus a set of B′-structures with an R-structure substituted at each non-root vertex; the block class is closed under relabelling), and an exhaustive enumeration of all labelled Gallai forests on 9 vertices that does not use C5 gives the same 54,220,780. Repair: write the decomposition bijection out as a proved claim and pin the citations to exact equation or theorem numbers."
+    },
+    {
+      "severity": "minor",
+      "location": "PROOF.md §C4 first bullet; §(a) 'Unequal lists'",
+      "text": "D2. 'take α ∈ L(u) \\ L(v)' assumes this set is non-empty, but L(u) ≠ L(v) only guarantees that one of L(u)\\L(v) and L(v)\\L(u) is non-empty. The degrees can differ, so L(u) ⊊ L(v) is possible. Repair: add 'swapping u and v if necessary'."
+    },
+    {
+      "severity": "minor",
+      "location": "PROOF.md Claims table row C3",
+      "text": "D3. The table states Brooks' theorem in full (any connected graph that is neither complete nor an odd cycle is Δ-colourable), but §C3 proves only the 2-connected d-regular case, which is all C4 needs. Repair: restate C3 as the special case that is proved."
+    },
+    {
+      "severity": "minor",
+      "location": "PROOF.md Claims C6/C7, §C6, §C7; ANSWER.json C6/C7 evidence",
+      "text": "D4. The evidence files cited (scripts/egf.py, scripts/brute.c, scripts/direct.py, cert/gallai_counts.json) are not in the review copy, so the referee could not re-run or inspect them. Taken alone they are supported only by the harness receipt. The referee's own independent recomputation confirms every computed value. Repair: ship the scripts and certificate with the reviewed files."
+    },
+    {
+      "severity": "minor",
+      "location": "PROOF.md §(a) theorem attribution",
+      "text": "D5. 'Borodin 1979' could not be confirmed online. Borodin's characterisation is commonly dated 1977 (conference abstract), with his 1979 thesis also cited. This is attribution only; the theorem is proved within the write-up (C1, C4), so nothing depends on it. Repair: give the full Borodin reference."
+    }
+  ]
+}

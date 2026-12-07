@@ -1,0 +1,33 @@
+{
+  "id": "sig-u-lym-divisor-weight",
+  "track": "benchmark",
+  "title": "Weighted antichains of divisors: LYM off the Boolean lattice",
+  "statement": "Let N = 2^6 · 3^4 · 5^3 · 7^2 · 11 = 349272000. For a positive integer d, let Ω(d) be the number of prime factors of d counted with multiplicity (so Ω(1) = 0 and Ω(12) = 3). A set S of positive divisors of N is an antichain if there are no two distinct elements a, b of S with a dividing b. The empty set and every single divisor are antichains. For an antichain S, put W(S) = Σ_{d ∈ S} Ω(d).\n(a) In PROOF.md, state the key idea of Lubell's proof of the LYM inequality. Explain which step breaks when the Boolean lattice is replaced by the lattice of divisors of N, and what replaces it.\n(b) Determine the maximum of W(S) over all antichains S of divisors of N. Give the answer as an integer.",
+  "source": {
+    "url": "https://terrytao.wordpress.com/2026/12/04/new-sair-competition-the-understanding-challenge/",
+    "citation": "Original practice item written overnight 2026-12-07 in the style of the SAIR/Susquehanna Understanding Challenge (not an official problem). Named result: The LYM inequality (Lubell–Yamamoto–Meshalkin), which gives Sperner's theorem, in its divisor-lattice (multiset) form: the lattice of divisors of an integer is an LYM poset, by the normalized matching property for products of chains. (D. Lubell, A short proof of Sperner's lemma, J. Combin. Theory 1 (1966) 299; K. Yamamoto, Logarithmic order of free distributive lattice, J. Math. Soc. Japan 6 (1954) 343–353; L. D. Meshalkin, Generalization of Sperner's theorem on the number of subsets of a finite set, Theory Probab. Appl. 8 (1963) 203–204; N. G. de Bruijn, C. van Ebbenhorst Tengbergen, D. Kruyswijk, On the set of divisors of a number, Nieuw Arch. Wisk. (2) 23 (1951) 191–193; W. N. Hsieh, D. J. Kleitman, Normalized matching in direct products of partial orders, Stud. Appl. Math. 52 (1973) 285–289; L. H. Harper, The morphology of partially ordered sets, J. Combin. Theory Ser. A 17 (1974) 44–58; K. Engel, Sperner Theory, Cambridge Univ. Press (1997).)",
+    "license": "MIT (math-commons v2)"
+  },
+  "tags": [
+    "sig-practice",
+    "understanding-style",
+    "extremal-set-theory"
+  ],
+  "answer": {
+    "kind": "integer",
+    "salt": "58bf81cbc2c2ead6302b2d9bf5eda336",
+    "commitment": "sha256:d5b6ec43ab86353733fc77de802462162034bc88efbc716a6167a5499eac23c7"
+  },
+  "budget": {
+    "tokens": 3000000
+  },
+  "provenance": {
+    "writtenBy": "workflow writer agent",
+    "answerChecks": [
+      "writer exact script re-run unmodified by a separate agent",
+      "independent blind solve by a fresh agent (exact computation)",
+      "well-posedness critic"
+    ],
+    "difficulty": "easy"
+  }
+}

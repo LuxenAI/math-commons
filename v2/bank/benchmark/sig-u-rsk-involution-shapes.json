@@ -1,0 +1,33 @@
+{
+  "id": "sig-u-rsk-involution-shapes",
+  "track": "benchmark",
+  "title": "Involutions with prescribed fixed points and monotone subsequences",
+  "statement": "An involution of [14] = {1, 2, …, 14} is a permutation w of [14] with w(w(i)) = i for every i. A fixed point of w is an i with w(i) = i. View w as the word w(1) w(2) … w(14). An increasing (respectively decreasing) subsequence of length k is a choice of positions i_1 < i_2 < … < i_k with w(i_1) < w(i_2) < … < w(i_k) (respectively w(i_1) > w(i_2) > … > w(i_k)). Let L(w) and D(w) be the maximum lengths of an increasing and of a decreasing subsequence of w.\n(a) In PROOF.md, state the key idea behind the Robinson–Schensted correspondence and Schensted's theorem, and hence the Erdős–Szekeres theorem. Identify the hardest step that makes the correspondence apply to involutions.\n(b) How many involutions w of [14] have exactly two fixed points, L(w) = 4 and D(w) = 5? Give the answer as an integer.",
+  "source": {
+    "url": "https://terrytao.wordpress.com/2026/12/04/new-sair-competition-the-understanding-challenge/",
+    "citation": "Original practice item written overnight 2026-12-07 in the style of the SAIR/Susquehanna Understanding Challenge (not an official problem). Named result: The Robinson–Schensted correspondence, with four ingredients: Schensted's theorem (longest increasing subsequence = first-row length, longest decreasing subsequence = number of rows), the symmetry theorem P(w^{-1}) = Q(w), Schützenberger's theorem that an involution's fixed points are counted by the odd-length columns of its tableau, and the Frame–Robinson–Thrall hook length formula. The Erdős–Szekeres theorem is the special case that a shape with more than ab cells cannot fit in an a×b box. (C. Schensted, Longest increasing and decreasing subsequences, Canad. J. Math. 13 (1961) 179–191; M.-P. Schützenberger, Quelques remarques sur une construction de Schensted, Math. Scand. 12 (1963) 117–128; J. S. Frame, G. de B. Robinson, R. M. Thrall, The hook graphs of the symmetric group, Canad. J. Math. 6 (1954) 316–324; D. E. Knuth, The Art of Computer Programming Vol. 3, Sec. 5.1.4; R. P. Stanley, Enumerative Combinatorics Vol. 2 (1999), Secs. 7.11–7.13; P. Erdős, G. Szekeres, A combinatorial problem in geometry, Compositio Math. 2 (1935) 463–470.)",
+    "license": "MIT (math-commons v2)"
+  },
+  "tags": [
+    "sig-practice",
+    "understanding-style",
+    "permutations-and-tableaux"
+  ],
+  "answer": {
+    "kind": "integer",
+    "salt": "29c207732495653f0f81f887fcdaf816",
+    "commitment": "sha256:1f75be55dfa05719b8dc392a4fe7049d44b7ac9ca46dfa014a0f138d8675f18d"
+  },
+  "budget": {
+    "tokens": 3000000
+  },
+  "provenance": {
+    "writtenBy": "workflow writer agent",
+    "answerChecks": [
+      "writer exact script re-run unmodified by a separate agent",
+      "independent blind solve by a fresh agent (exact computation)",
+      "well-posedness critic"
+    ],
+    "difficulty": "easy"
+  }
+}
