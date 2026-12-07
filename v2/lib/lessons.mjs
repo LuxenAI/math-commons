@@ -1,4 +1,6 @@
 import { join } from 'node:path';
+import { listProblems } from './bank.mjs';
+import { scoreAnswer } from './score.mjs';
 import { estimateTokens, readText, writeText } from './util.mjs';
 
 // Lessons are short post-mortems kept in lessons/LESSONS.md. Each entry opens with
@@ -37,23 +39,48 @@ export function parseLessons(text) {
   return entries;
 }
 
+const idPattern = id => new RegExp(`(^|[^a-z0-9-])${id.replace(/[^a-z0-9-]/gi, '')}($|[^a-z0-9-])`, 'i');
+// Title words too common to name a problem on their own.
+const GENERIC = new Set(['problem', 'problems', 'number', 'numbers', 'integer', 'integers', 'smallest', 'largest', 'least', 'most', 'with', 'without', 'that', 'there', 'every', 'which', 'than', 'from', 'some', 'many', 'prime', 'primes', 'positive', 'natural', 'conjecture', 'theorem']);
+const fold = text => String(text || '').normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase();
+const words = text => fold(text).match(/[\p{L}\p{N}]+/gu) || [];
+const escape = text => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+// The other ways a line can name a problem: the id's trailing number as a whole
+// word (540 for fc-erdos-540), the Lean declaration and its identifier-like parts
+// (Erdos540, erdos_540), and the title words that are not generic and that no
+// other bank problem's title shares.
+function otherNames(problem, bank = []) {
+  const out = [];
+  const number = /(\d+)$/.exec(problem.id)?.[1];
+  if (number) out.push(number);
+  const declaration = problem.formal?.declaration;
+  if (typeof declaration === 'string' && declaration) out.push(declaration, ...declaration.split('.').filter(p => /[\d_]/.test(p)));
+  const shared = new Set(bank.filter(p => p && p.id !== problem.id).flatMap(p => words(p.title)));
+  out.push(...words(problem.title).filter(w => (w.length >= 4 || /^\d{2,}$/.test(w)) && !GENERIC.has(w) && !shared.has(w)));
+  const names = [...new Set(out.map(fold))].filter(Boolean);
+  return names.length ? new RegExp(`(^|[^\\p{L}\\p{N}_])(${names.map(escape).join('|')})($|[^\\p{L}\\p{N}_])`, 'u') : null;
+}
+
 // The notes for one role on one problem: newest entries first, entries sharing a
 // tag or the track ahead of the rest, the problem's own entries and any line that
-// names the problem left out, capped at maxTokens.
-export function selectLessons(entries, { role, problem, maxTokens = 600 }) {
+// names the problem (by id, number, Lean declaration or distinctive title word)
+// left out, capped at maxTokens. `bank` lists the other problems, so title words
+// they share do not count as names.
+export function selectLessons(entries, { role, problem, maxTokens = 600, bank = [] }) {
   const tags = new Set(problem.tags || []);
   const relevance = e => ((e.meta.tags || []).some(t => tags.has(t)) ? 2 : 0) + (e.meta.track === problem.track ? 1 : 0);
   const ordered = entries
     .map((e, i) => ({ e, i }))
     .filter(({ e }) => e.meta.problem !== problem.id)
     .sort((a, b) => relevance(b.e) - relevance(a.e) || b.i - a.i);
-  const names = new RegExp(`(^|[^a-z0-9-])${problem.id.replace(/[^a-z0-9-]/gi, '')}($|[^a-z0-9-])`, 'i');
+  const names = idPattern(problem.id), others = otherNames(problem, bank);
   const out = [], seen = new Set();
   let tokens = 0;
   for (const { e } of ordered) {
     for (const l of e.lessons) {
       if (!l.roles.includes(role) && !l.roles.includes('all')) continue;
-      if (names.test(l.text) || seen.has(l.text)) continue;
+      if (names.test(l.text) || others?.test(fold(l.text)) || seen.has(l.text)) continue;
       const cost = estimateTokens(l.text) + 4;
       if (tokens + cost > maxTokens) continue;
       seen.add(l.text); out.push({ from: e.meta.problem, text: l.text }); tokens += cost;
@@ -67,7 +94,34 @@ export function lessonsFor(root, { role, problem, config }) {
   if (settings.enabled === false) return [];
   if (Array.isArray(settings.roles) && !settings.roles.includes(role)) return [];
   const text = readText(join(root, LESSONS_FILE), '');
-  return selectLessons(parseLessons(text), { role, problem, maxTokens: settings.maxTokens ?? 600 });
+  let bank = [];
+  try { bank = listProblems(root); } catch { /* without the bank every non-generic title word counts as a name */ }
+  return selectLessons(parseLessons(text), { role, problem, bank, maxTokens: settings.maxTokens ?? 600 });
+}
+
+// Lesson text must stay generic. Why `text` may not go into LESSONS.md: it names a
+// bank problem id, or, for a non-boolean benchmark, a number, fraction or set in it
+// matches the post-mortem's own sealed answer. Only the run's own problem is
+// tested, so a refusal tells the writer nothing they did not already know.
+const NUMBER = /[+-]?\d+(?:\s*\/\s*[+-]?\d+|\.\d+)?/g;
+const GROUPED = /\d{1,3}(?:,\d{3})+/g;
+const LIST = /[{([]\s*[+-]?\d+(?:\s*,\s*[+-]?\d+)*\s*[})\]]/g;
+function answerCandidates(kind, text) {
+  const numbers = (text.match(NUMBER) || []).map(t => t.replace(/\s+/g, ''));
+  const plain = [...numbers, ...numbers.map(t => t.replace(/^[+-]/, '')), ...(text.match(GROUPED) || []).map(t => t.replace(/,/g, ''))];
+  const lists = (text.match(LIST) || []).map(t => t.replace(/\s+/g, '').slice(1, -1));
+  if (kind === 'integer-set') return [...lists, ...plain].map(t => `{${t}}`);
+  if (kind === 'integer-tuple') return [...lists, ...plain].map(t => `(${t})`);
+  return plain;
+}
+
+export function lessonLeaks(text, problem, bankIds = []) {
+  const out = [];
+  const named = bankIds.filter(id => idPattern(id).test(text));
+  if (named.length) out.push(`names bank problem ${named.join(', ')}`);
+  const spec = problem.track === 'benchmark' ? problem.answer : null;
+  if (spec && spec.kind !== 'boolean' && [...new Set(answerCandidates(spec.kind, String(text)))].some(t => scoreAnswer(spec, t).ok)) out.push(`contains the sealed answer of ${problem.id}`);
+  return out;
 }
 
 // A post-mortem skeleton from the run record: the numbers come from the receipts,

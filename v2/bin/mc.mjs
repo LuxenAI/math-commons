@@ -9,7 +9,7 @@ import { advance, context, latestRun, loadRun, newRun, pendingRuns, recheckLean,
 import { claim, complete, enqueue, gitSync, listTasks, reclaimExpired, release } from '../lib/queue.mjs';
 import { doctor } from '../lib/runtimes.mjs';
 import { commitAnswer } from '../lib/score.mjs';
-import { appendLesson, lessonsFor, postmortem } from '../lib/lessons.mjs';
+import { appendLesson, lessonLeaks, lessonsFor, postmortem } from '../lib/lessons.mjs';
 import { saveRun } from '../lib/pipeline.mjs';
 import { McError, REPO_ROOT, parseArgs, randomHex, readJson, short, writeText } from '../lib/util.mjs';
 
@@ -209,6 +209,13 @@ async function main(argv) {
         if (!m) throw new McError('BAD_ARGS', `--lesson "${text}": write "role[,role]: text"`);
         return { roles: m[1].split(',').map(r => r.trim()), text: m[2].replace(/\s+/g, ' ').trim() };
       });
+      // LESSONS.md is readable from a worker's directory, so nothing in it may name a
+      // bank problem or this problem's sealed answer.
+      const bankIds = listProblems(ctx.root).map(p => p.id);
+      for (const [flag, text] of [['--worked', args.worked], ['--failed', args.failed], ...lessonArgs.map(t => ['--lesson', t])]) {
+        const why = typeof text === 'string' ? lessonLeaks(text, problem, bankIds) : [];
+        if (why.length) throw new McError('LESSON_LEAK', `${flag} ${why.join(' and ')}; keep lessons generic. Nothing was written.`);
+      }
       const entry = postmortem(run, problem, { worked: args.worked || '', failed: args.failed || '', lessons });
       console.log(`appended to ${appendLesson(ctx.root, entry)}`);
       return;
