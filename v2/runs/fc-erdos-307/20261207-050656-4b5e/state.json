@@ -3,8 +3,8 @@
   "track": "open",
   "runId": "20261207-050656-4b5e",
   "createdAt": "2026-12-07T05:06:56.357Z",
-  "stage": "attack",
-  "status": "running",
+  "stage": "done",
+  "status": "done",
   "routing": {
     "author": "claude",
     "reviewer": "manual"
@@ -40,6 +40,33 @@
       },
       "detail": null,
       "finishedAt": "2026-12-07T05:08:32.780Z"
+    },
+    {
+      "n": 2,
+      "stage": "attack",
+      "role": "attack",
+      "runtime": "claude",
+      "model": "claude-opus-5-5",
+      "budgetTokens": 2500000,
+      "packetTokensEstimate": 704,
+      "dir": "steps/02-attack",
+      "cwd": "work",
+      "startedAt": "2026-12-07T05:08:32.782Z",
+      "status": "timeout",
+      "identity": "claude:claude-opus-5-5:73a57d92-52aa-4664-bd55-088273424e75",
+      "usage": {
+        "inputTokens": 46,
+        "cacheWriteTokens": 41099,
+        "cacheReadTokens": 688727,
+        "outputTokens": 252,
+        "totalTokens": 730124,
+        "costUsd": null,
+        "model": "claude-opus-5-5",
+        "turns": 23,
+        "source": "stream"
+      },
+      "detail": "claude timed out after 1680000 ms",
+      "finishedAt": "2026-12-07T05:36:34.698Z"
     }
   ],
   "receipts": {
@@ -157,8 +184,17 @@
       "at": "2026-12-07T05:08:32.781Z"
     }
   },
-  "label": null,
-  "reasons": [],
+  "label": "unverified",
+  "reasons": [
+    "parked at attack: attack did not finish (timeout: claude timed out after 1680000 ms)",
+    "review missing"
+  ],
   "pending": null,
-  "fixture": false
+  "fixture": false,
+  "parkReason": "attack did not finish (timeout: claude timed out after 1680000 ms)",
+  "parkedAt": "attack",
+  "tokens": 1014505,
+  "finishedAt": "2026-12-07T05:36:34.700Z",
+  "tag": "r1-baseline",
+  "taggedAt": "2026-12-07T05:47:47.992Z"
 }

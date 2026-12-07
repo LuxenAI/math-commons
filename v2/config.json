@@ -76,7 +76,8 @@
     "roles": [
       "attack",
       "review",
-      "screen"
+      "screen",
+      "cert-check"
     ],
     "maxTokens": 600
   },

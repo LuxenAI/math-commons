@@ -34,3 +34,29 @@ prints what a role would see.
 - Lesson (attack): Write each certificate's claim as one precise sentence (what the data proves, over which range), and mark computations that are illustration only as not used by the main result.
 - Lesson (attack): In a stage-by-stage infinite construction, state explicitly why the stages grow without bound and why every integer is eventually used.
 - Lesson (review): If a claim rests on a certificate, ask for the data and the checker receipt in the packet; a claim you could not inspect is at most supported by the receipt, so say so.
+
+## 2026-12-07 fc-erdos-240/20261207-052944-1ef4: verified
+<!-- lesson {"problem":"fc-erdos-240","run":"20261207-052944-1ef4","track":"benchmark","tags":["erdos-problems","formal-conjectures"],"label":"verified","tokens":97312,"minutes":14,"manualSteps":1} -->
+- Numbers: 97,312 runtime-reported tokens (1 manual step(s) not counted), 14 min wall clock; attack ok, review ok.
+- Worked: Closed book, no network calls, 5 lessons in the packet; a Baker-type linear-forms bound plus a construction gave a proof whose only cited claim is a standard theorem; referee and refuters passed with minor citation-wording defects.
+- Failed: The cited theorem was paraphrased into a different (additive) form while labelled as the original theorem number; a from-memory prior-art remark was not load-bearing but drew a defect.
+- Lesson (attack): When you cite a theorem, quote it in its published form and then derive the form you use in one line; never relabel a paraphrase with the original theorem number.
+- Lesson (attack): Leave out prior-art remarks you cannot check, or mark them as not load-bearing; every unverified sentence costs reviewer tokens.
+
+## 2026-12-07 fc-erdos-24/20261207-052942-0e4d: unverified
+<!-- lesson {"problem":"fc-erdos-24","run":"20261207-052942-0e4d","track":"benchmark","tags":["erdos-problems","formal-conjectures"],"label":"unverified","tokens":49143,"minutes":17,"manualSteps":3} -->
+- Numbers: 49,143 runtime-reported tokens (3 manual step(s) not counted), 17 min wall clock; attack ok, cert-check ok, review ok, cert-check ok.
+- Why not verified: certificate check-n1: error
+- Worked: Closed book, no network calls; reduction to a cited flag-algebra theorem with hypotheses checked; review passed.
+- Failed: Unverified only because an illustration-only certificate errored: the manual checker returned an absolute checker path that the harness rejected (harness bug, fixed tonight); the review packet did not contain the certificate either.
+- Lesson (attack): Do not attach certificates for illustration-only checks; every certificate must pass an independent checker, so an optional one can only block the label.
+- Lesson (cert-check): Return checkerFile as a path relative to the working directory (for example checker.py), not an absolute path.
+
+## 2026-12-07 fc-erdos-307/20261207-050656-4b5e: unverified
+<!-- lesson {"problem":"fc-erdos-307","run":"20261207-050656-4b5e","track":"open","tags":["erdos-problems","formal-conjectures"],"label":"unverified","tokens":1014505,"minutes":30,"manualSteps":0} -->
+- Numbers: 1,014,505 runtime-reported tokens, 30 min wall clock; screen ok, attack timeout.
+- Why not verified: parked at attack: attack did not finish (timeout: claude timed out after 1680000 ms); review missing
+- Worked: Screen recorded queries and sources with verdict eligible.
+- Failed: The open-track attack ran into the 28-minute step timeout after 730k tokens without a stop condition or a partial-result write-up, so the run ended with nothing reviewable.
+- Lesson (attack): On an open problem, write PROOF.md with partial results and the exact search bounds reached early and update it as you go, so a timeout still leaves a checkable partial result.
+- Lesson (attack): Set yourself a stop condition (a search bound or a time) at the start of an open-problem attack and report the bound reached.
