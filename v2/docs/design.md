@@ -93,11 +93,17 @@ scripts/setup-cloud.sh  installs elan/Lean and the CLIs, idempotent
   `sha256(salt + ":" + canonical(kind, value))`; the plaintext answer is not in the
   bank or any packet. Committed runs do hold solved answers, so an attack whose
   transcript touches the commitment file or an earlier run of the same problem is
-  disqualified. Kinds: `integer`, `rational`, `integer-set`, `integer-tuple`, `boolean`, `text`.
+  disqualified. The harness scans its own in-memory copy of the transcript (the
+  attack could rewrite `stream.jsonl`) for the bank path, the salt and commitment hex,
+  and each earlier run's id and attack session id; a manual attack falls back to the
+  step's `stream.jsonl`.
+  Kinds: `integer`, `rational`, `integer-set`, `integer-tuple`, `boolean`, `text`.
   `construction` problems instead name a bank checker and a target value.
 - `lean` is optional. When present, `Statement.lean` defines `Claim` (a `Prop`, or a
   function of the answer when `answerType` is set) and nothing is proved there.
-- Open-track records carry `screen: { status, receipt }` once screened.
+- An eligible open-track screen is kept in its run's receipt with the statement hash.
+  Later runs of the problem reuse it (gate re-checked, younger than `screen.reuseDays`)
+  instead of paying for a new screen.
 
 ## Pipeline
 
@@ -122,6 +128,11 @@ moves on, parks, or fails. Model roles get a packet and return strict JSON.
   proof that was offered.
 - `unverified`: something required is missing (over budget, no review, no receipt).
 
+Once a hard gate has blocked the label (peek flagged, a certificate not passing, a
+required Lean gate not passing, a step over budget), verify buys no further cert-check
+or review and records them as `skipped`, unless `verify.reviewBlockedRuns` is set; the
+zero-token Lean gate runs before the paid checks.
+
 ### Independence
 
 Each step records an identity `runtime:model:session`. Review, statement audit and
@@ -131,15 +142,17 @@ If only one runtime is available, the receipt says `independence: same-runtime`,
 `config.verify.requireDifferentRuntime` decides whether that still counts.
 
 The reviewer sees the statement, PROOF.md, ANSWER.json and the receipts, never the
-attack transcript. The harness hashes the files itself at review start; a later edit
-makes the verdict stale.
+attack transcript. The harness hashes the files itself at review start (for a manual
+review, when its packet is written); a later edit makes the verdict stale.
 
 ## Lean gate (on by default when a statement exists)
 
 1. Statement first: `Statement.lean` is fingerprinted (normalised source plus
    toolchain) and pinned before the attack.
 2. Audited Claim: an `audit-statement` receipt from a different identity, bound to that
-   fingerprint, says the Lean statement matches the informal one.
+   fingerprint, says the Lean statement matches the informal one. A failed audit is
+   cached in `audit.json` too, so the same fingerprint is not audited again unless
+   `mc run --reaudit`.
 3. Proof: `Proof.lean` imports the pinned module and states `theorem main : Claim`
    (or `Claim <answer>`).
 4. The harness writes its own `Check.lean` with
