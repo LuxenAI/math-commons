@@ -11,7 +11,7 @@ import { doctor } from '../lib/runtimes.mjs';
 import { commitAnswer } from '../lib/score.mjs';
 import { appendLesson, lessonsFor, postmortem } from '../lib/lessons.mjs';
 import { saveRun } from '../lib/pipeline.mjs';
-import { McError, REPO_ROOT, parseArgs, randomHex, readJson, short } from '../lib/util.mjs';
+import { McError, REPO_ROOT, parseArgs, randomHex, readJson, short, writeText } from '../lib/util.mjs';
 
 const HELP = `mc: math-commons-v2 harness
 
@@ -26,7 +26,7 @@ const HELP = `mc: math-commons-v2 harness
   mc enqueue ID...                            add problems to queue/
   mc work [--author R] [--reviewer R] [--max N] [--sync] [--worker NAME]
   mc queue list | reclaim
-  mc metrics [--json] [--since ISO]           headline: tokens per verified result (per tag too)
+  mc metrics [--json] [--since ISO] [--out F] headline: tokens per verified result (per tag too)
   mc tag ID RUN TAG                           label a run for per-round metrics (also: mc run --tag)
   mc lessons show ID [--role R]               the lessons a role would see for a problem
   mc lessons add ID [--run RUN] [--worked T] [--failed T] [--lesson "role[,role]: text"]...
@@ -205,7 +205,13 @@ async function main(argv) {
   }
 
   if (cmd === 'metrics') {
-    const m = args.json ? computeMetrics(ctx.root, { since: args.since || null }) : writeMetrics(ctx.root);
+    if (args.since || args.out) {
+      const m = computeMetrics(ctx.root, { since: typeof args.since === 'string' ? args.since : null });
+      const text = args.json ? JSON.stringify(m, null, 2) + '\n' : metricsMarkdown(m);
+      if (typeof args.out === 'string') { writeText(resolve(args.out), text); console.log(`wrote ${args.out}`); } else process.stdout.write(text);
+      return;
+    }
+    const m = args.json ? computeMetrics(ctx.root) : writeMetrics(ctx.root);
     if (args.json) console.log(JSON.stringify(m, null, 2));
     else process.stdout.write(metricsMarkdown(m));
     return;

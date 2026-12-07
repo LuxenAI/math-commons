@@ -59,7 +59,13 @@ export function computeMetrics(root, { includeFixtures = false, since = null } =
     tags,
     since,
     excludedFixtureRuns: all.length - runs.length,
-    runs: runs.map(r => ({ problem: r.problem, runId: r.runId, track: r.track, tag: r.tag || null, label: r.label, tokens: r.tokens ?? null, reasons: r.reasons || [], labelNotes: r.labelNotes || [], sameRuntimeAllowed: r.policy ? !r.policy.requireDifferentRuntime : false })),
+    runs: runs.map(r => ({
+      problem: r.problem, runId: r.runId, track: r.track, tag: r.tag || null, label: r.label, tokens: r.tokens ?? null, reasons: r.reasons || [], labelNotes: r.labelNotes || [],
+      sameRuntimeAllowed: r.policy ? !r.policy.requireDifferentRuntime : false,
+      minutes: r.finishedAt && r.createdAt ? Math.round((Date.parse(r.finishedAt) - Date.parse(r.createdAt)) / 60000) : null,
+      lessonsInjected: (r.steps || []).reduce((n, s) => n + (s.lessons?.length || 0), 0),
+      manualSteps: (r.steps || []).filter(s => s.manualAnswer).length,
+    })),
   };
 }
 
@@ -67,7 +73,7 @@ const fmt = n => (n === null || n === undefined ? 'n/a' : Number(n).toLocaleStri
 const pct = x => (x === null || x === undefined ? 'n/a' : `${(100 * x).toFixed(0)}%`);
 
 export function metricsMarkdown(m) {
-  const lines = ['# Metrics', '', `Headline: **${m.headline}** (lower is better). ${m.definition}.`, ''];
+  const lines = [`# ${m.since ? `Metrics since ${m.since}` : 'Metrics'}`, '', `Headline: **${m.headline}** (lower is better). ${m.definition}.`, ''];
   lines.push('| Track | Runs | Verified | Refuted | Unverified | Tokens | Tokens per verified result | Solve rate | Cache-read share | CLI-reported USD |', '|---|---|---|---|---|---|---|---|---|---|');
   for (const [name, s] of [['benchmark', m.tracks.benchmark], ['open', m.tracks.open], ['all', m.overall]]) {
     lines.push(`| ${name} | ${s.runs} | ${s.verified} | ${s.refuted} | ${s.unverified} | ${fmt(s.tokens)} | **${fmt(s.tokensPerVerified)}** | ${pct(s.solveRate)} | ${pct(s.cacheReadShare)} | ${s.costReported ? `$${s.costUsd.toFixed(2)} (${s.costReported} step${s.costReported === 1 ? '' : 's'})` : 'n/a'} |`);
@@ -80,8 +86,8 @@ export function metricsMarkdown(m) {
   if (relaxed) lines.push('', `${relaxed} verified run(s) were labelled with a same-runtime review allowed (\`--allow-same-runtime\`).`);
   if (m.overall.usageMissingRuns) lines.push('', `${m.overall.usageMissingRuns} run(s) include a step with no reported usage (manual steps); their tokens are undercounted.`);
   if (m.excludedFixtureRuns) lines.push('', `${m.excludedFixtureRuns} fixture run(s) excluded.`);
-  lines.push('', '## Runs', '', '| Problem | Run | Track | Label | Tokens | Why not verified |', '|---|---|---|---|---|---|');
-  for (const r of m.runs) lines.push(`| ${r.problem} | [${r.runId}](../runs/${r.problem}/${r.runId}/RESULT.md) | ${r.track} | ${r.label} | ${fmt(r.tokens)} | ${(r.reasons || []).join('; ').replace(/\|/g, '\\|') || ''} |`);
+  lines.push('', '## Runs', '', '| Problem | Run | Track | Tag | Label | Tokens | Minutes | Lessons in packets | Why not verified / notes |', '|---|---|---|---|---|---|---|---|---|');
+  for (const r of m.runs) lines.push(`| ${r.problem} | [${r.runId}](../runs/${r.problem}/${r.runId}/RESULT.md) | ${r.track} | ${r.tag || ''} | ${r.label} | ${fmt(r.tokens)}${r.manualSteps ? ` (+${r.manualSteps} manual)` : ''} | ${r.minutes ?? 'n/a'} | ${r.lessonsInjected ?? 0} | ${[...(r.reasons || []), ...(r.labelNotes || [])].join('; ').replace(/\|/g, '\\|')} |`);
   return lines.join('\n') + '\n';
 }
 
