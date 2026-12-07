@@ -18,7 +18,7 @@ const HELP = `mc: math-commons-v2 harness
   mc doctor                                   runtimes, lake, config, bank
   mc bank list | show ID | check              problems and validation
   mc bank commit --kind K --value V           print a salted answer commitment
-  mc run ID [--author R] [--reviewer R] [--until STAGE] [--budget TOKENS]
+  mc run ID [--author R] [--reviewer R] [--until STAGE] [--budget TOKENS] [--reaudit]
   mc resume ID [--run RUN] [--author R] [--reviewer R]   re-open a run parked by a failure
   mc step ID [--as NAME]                      interactive: write the next packet (manual roles)
   mc record ID ANSWER.json [--as NAME] [--session S]   ingest a manual step, then continue
@@ -41,7 +41,7 @@ function ctxFrom(args) {
   const root = resolve(args.root || process.env.MC_ROOT || REPO_ROOT);
   const config = loadConfig(root, args.config || process.env.MC_CONFIG || null);
   if (args['allow-same-runtime']) config.verify.requireDifferentRuntime = false;
-  return context({ root, config, log });
+  return context({ root, config, log, reaudit: !!args.reaudit });
 }
 
 function printRun(run) {

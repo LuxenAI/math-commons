@@ -53,6 +53,7 @@
     "requireReview": true,
     "requireDifferentRuntime": true,
     "requireLeanWhenStated": true,
+    "reviewBlockedRuns": false,
     "allowedAxioms": [
       "propext",
       "Classical.choice",
@@ -61,7 +62,8 @@
   },
   "screen": {
     "minQueries": 3,
-    "minSources": 3
+    "minSources": 3,
+    "reuseDays": 7
   },
   "lean": {
     "lake": "lake",
