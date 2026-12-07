@@ -1,0 +1,39 @@
+{
+  "answer": "true",
+  "summary": "Yes: such a set exists. Take p_1=2 and choose each new prime p_j so that no equation |p_j^a U − V| = e has a solution with U, V smooth over the earlier primes, a ≥ 1 and 1 ≤ e ≤ j−1. Matveev's lower bound for linear forms in logarithms keeps every solution small, so at most polylog(Z) primes up to Z are excluded, and Chebyshev's bound then leaves infinitely many good primes. A reduction by the gcd shows that each difference d occurs between only finitely many pairs of P-smooth numbers, so the gaps tend to infinity.",
+  "confidence": 0.93,
+  "claims": [
+    {
+      "id": "M",
+      "statement": "Matveev's lower bound for linear forms in logarithms: log|Λ| > −1.4·30^{n+3} n^{4.5} D^2(1+log D)(1+log B) A_1⋯A_n when Λ ≠ 0",
+      "status": "cited",
+      "evidence": "Matveev, Izv. Math. 64 (2000) 1217–1269, Cor. 2.3; restated as Thm 9.4 in Bugeaud–Mignotte–Siksek, Ann. of Math. 163 (2006) 969–1018"
+    },
+    {
+      "id": "C",
+      "statement": "π(2n) ≥ (n log 4 − log(2n+1))/log(2n), so π(Z)/(log Z)^k → ∞ for every fixed k",
+      "status": "proved",
+      "evidence": "elementary central binomial coefficient argument, PROOF.md §C"
+    },
+    {
+      "id": "F",
+      "statement": "For a finite set of primes S and d ≥ 1, there are finitely many pairs (x, x+d) of S-smooth integers",
+      "status": "proved",
+      "evidence": "from M, PROOF.md §F"
+    },
+    {
+      "id": "L",
+      "statement": "For a finite set of primes S and E ≥ 1, infinitely many primes p ∉ S admit no solution of |p^a U − V| = e with a ≥ 1, 1 ≤ e ≤ E and U, V S-smooth",
+      "status": "proved",
+      "evidence": "M bounds log V ≤ (log p)^2 for large p; at most 2E(T^2/log 2+1)^s bad primes up to Z; then C; PROOF.md §L"
+    },
+    {
+      "id": "T",
+      "statement": "The inductively chosen infinite set P = {p_j} has a_{i+1} − a_i → ∞",
+      "status": "proved",
+      "evidence": "gcd reduction plus F and L, PROOF.md §T"
+    }
+  ],
+  "certificates": [],
+  "leanProofFile": null
+}
