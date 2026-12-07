@@ -69,3 +69,19 @@ prints what a role would see.
 - Lesson (attack): Recompute every displayed closed-form constant (exponents and powers of 2) by substitution before writing it; reviewers check them.
 - Lesson (attack): When an inequality must hold for all large parameters, give the one-line reason it is monotone (divide through and show each term decreases), not 'the gap grows'.
 - Lesson (attack): On a benchmark problem with a known answer, say in one sentence that the answer is known and by whom if you know it, and keep your own proof first-principles.
+
+## 2026-12-07 sig-u-discrete-chebyshev-6-14/20261207-055617-9218: verified
+<!-- lesson {"problem":"sig-u-discrete-chebyshev-6-14","run":"20261207-055617-9218","track":"benchmark","tags":["sig-practice","understanding-style","inequalities-polynomials"],"label":"verified","tokens":70774,"minutes":6,"manualSteps":2} -->
+- Numbers: 70,774 runtime-reported tokens (2 manual step(s) not counted), 6 min wall clock; attack ok, cert-check ok, review ok.
+- Worked: Closed-book attack with 13 lessons in its packet; turned the extremal question into a choice of interpolation nodes, searched every node subset, and certified both the bound and the extremal polynomial in exact rationals. Cert-check and review passed on the first try (6 min wall clock).
+- Failed: Nothing failed. The review still came from the same runtime (claude reviewing claude), so the label rests on the same-runtime policy.
+- Lesson (attack): For a maximum of a linear functional over polynomials bounded on a finite set, interpolation at a well-chosen node subset gives the bound and an alternating-sign interpolant gives attainment; search the node subsets exhaustively when the count is small and certify both directions in exact rational arithmetic.
+- Lesson (attack, cert-check): Ship the certificate as plain data (node set, weights, extremal values) so a checker can recompute it with fractions alone, without the author's search script.
+
+## 2026-12-07 sig-u-rsk-involution-shapes/20261207-055622-62ea: verified
+<!-- lesson {"problem":"sig-u-rsk-involution-shapes","run":"20261207-055622-62ea","track":"benchmark","tags":["sig-practice","understanding-style","permutations-and-tableaux"],"label":"verified","tokens":50449,"minutes":13,"manualSteps":2} -->
+- Numbers: 50,449 runtime-reported tokens (2 manual step(s) not counted), 13 min wall clock; attack ok, cert-check ok, review ok.
+- Worked: Control arm (no lessons in the attack packet). Reduced the count to a sum over a few Young diagram shapes via cited RSK theorems and hook-length counts; the certificate passed an independent exact check and two refuters recomputed the total independently.
+- Failed: The first review's record call was blocked by the session's permission classifier, so the orchestrator recorded the reviewer's JSON by hand; 4 of 6 claims are cited rather than proved.
+- Lesson (attack): For permutation counts constrained by longest increasing/decreasing subsequences or fixed points, translate each condition into a shape condition through cited RSK facts, list the qualifying shapes explicitly, and count each with the hook length formula; also brute-force a smaller case to check the translation.
+- Lesson (review): When a count rests on cited bijections, recompute the final number independently and check each cited theorem's exact hypotheses (e.g. which statistic maps to rows versus columns) rather than re-proving the theorems.
