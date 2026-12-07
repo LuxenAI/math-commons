@@ -85,3 +85,19 @@ prints what a role would see.
 - Failed: The first review's record call was blocked by the session's permission classifier, so the orchestrator recorded the reviewer's JSON by hand; 4 of 6 claims are cited rather than proved.
 - Lesson (attack): For permutation counts constrained by longest increasing/decreasing subsequences or fixed points, translate each condition into a shape condition through cited RSK facts, list the qualifying shapes explicitly, and count each with the hook length formula; also brute-force a smaller case to check the translation.
 - Lesson (review): When a count rests on cited bijections, recompute the final number independently and check each cited theorem's exact hypotheses (e.g. which statistic maps to rows versus columns) rather than re-proving the theorems.
+
+## 2026-12-07 sig-u-gallai-trees-9/20261207-055618-b3c3: verified
+<!-- lesson {"problem":"sig-u-gallai-trees-9","run":"20261207-055618-b3c3","track":"benchmark","tags":["sig-practice","understanding-style","graph-colouring"],"label":"verified","tokens":284446,"minutes":25,"manualSteps":2} -->
+- Numbers: 284,446 runtime-reported tokens (2 manual step(s) not counted), 25 min wall clock; attack ok, cert-check ok, review ok.
+- Worked: Control arm (no lessons in the attack packet). Used a cited characterisation to turn the property into a block structure, counted with a block-decomposition generating function in exact rationals, and cross-checked by brute force on small orders. The certificate and review passed on the first try.
+- Failed: The most expensive round-3 attack (284k tokens, 4x the others): it re-derived and brute-forced more than the count needed. The review was same-runtime.
+- Lesson (attack): For labelled counts of connected graphs whose blocks are restricted, use the block-decomposition generating function R = x exp(B'(R)) with exact rational coefficients, and confirm the first terms by brute force over all graphs on small n before trusting the target term.
+- Lesson (attack): Stop cross-checking once two independent methods agree on several small cases; further brute force mostly spends tokens.
+
+## 2026-12-07 degree-sensitivity-c37/20261207-055536-c98f: unverified
+<!-- lesson {"problem":"degree-sensitivity-c37","run":"20261207-055536-c98f","track":"open","tags":["boolean-functions","sensitivity","construction","optimizationproblems"],"label":"unverified","tokens":1247428,"minutes":25,"manualSteps":0} -->
+- Numbers: 1,247,428 runtime-reported tokens, 25 min wall clock; attack timeout.
+- Why not verified: parked at attack: attack did not finish (timeout: claude timed out after 1500000 ms); review missing
+- Worked: Built the orbit framework (transitive group actions on the cube, orbit-sum polynomials), wrote C helpers for orbit enumeration, and ran searches over several group families; data and scripts are in the run's work directory.
+- Failed: Timed out at 25 minutes (1.25M tokens) with no construction, as the screen predicted for a crowded open target; the per-family searches each took minutes and were run one after another.
+- Lesson (attack): On an open construction problem with a short time box, write the search plan and the cheapest decisive test first, checkpoint partial data to files as you go, and run independent family searches in parallel rather than in sequence.
