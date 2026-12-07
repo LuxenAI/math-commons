@@ -56,6 +56,7 @@ lib/
   runtimes.mjs          claude / codex / fake / manual adapters, budget enforcement
   packet.mjs            per-role context packets with a size cap
   pipeline.mjs          stage machine, gates, labels
+  isolation.mjs         harness-file hashes around the attack, temporary step directories
   queue.mjs             file queue with atomic claims
   metrics.mjs           headline metric and breakdown
   writeup.mjs           RESULT.md and results index
@@ -122,6 +123,12 @@ moves on, parks, or fails. Model roles get a packet and return strict JSON.
   proof that was offered.
 - `unverified`: something required is missing (over budget, no review, no receipt).
 
+The attack can write anywhere in the checkout, so the harness hashes the files it reads
+afterwards (prompts, schemas, config, templates, the bank record, the Lean statement, pin
+and audit, `lessons/LESSONS.md`) before the attack and compares them after it; any change
+is recorded in `receipts.tamper` and the run cannot be `verified`, and the Lean gate
+checks the pin and audit captured in the run rather than the files on disk.
+
 ### Independence
 
 Each step records an identity `runtime:model:session`. Review, statement audit and
@@ -132,7 +139,11 @@ If only one runtime is available, the receipt says `independence: same-runtime`,
 
 The reviewer sees the statement, PROOF.md, ANSWER.json and the receipts, never the
 attack transcript. The harness hashes the files itself at review start; a later edit
-makes the verdict stale.
+makes the verdict stale. Review and `cert-check` run in a fresh temporary directory
+outside the repository holding only their copied inputs (a pending manual step keeps it,
+named in the packet, until `mc record`); their outputs are then copied back to `review/`
+or `checkers/<name>/` in the run. This keeps the run directory out of easy reach; it is
+not a sandbox.
 
 ## Lean gate (on by default when a statement exists)
 
