@@ -1,5 +1,5 @@
-import { cpSync, existsSync, readdirSync } from 'node:fs';
-import { isAbsolute, join, normalize, resolve } from 'node:path';
+import { cpSync, existsSync, readdirSync, realpathSync } from 'node:fs';
+import { isAbsolute, join, normalize, relative, resolve, sep } from 'node:path';
 import { leanInfo, loadProblem, statementSha } from './bank.mjs';
 import { certify, checkedIndependence, declaredRuntime, independence } from './certs.mjs';
 import { changedFiles, digestFiles, isolatedDir, keepOutputs } from './isolation.mjs';
@@ -311,10 +311,23 @@ async function stageScreen(ctx, run, problem) {
   return { next: 'attack' };
 }
 
-function insideWork(work, path) {
-  if (!path || typeof path !== 'string' || isAbsolute(path)) return null;
-  const full = resolve(work, normalize(path));
-  return full.startsWith(resolve(work) + '/') ? full : null;
+// The file a step named, as a path inside work, or null. A relative path resolves
+// against work. An absolute path is accepted when, after normalisation, it lies inside
+// work or inside ranIn, the directory the step ran in (an isolated step's outputs are
+// copied from there to work), and is taken at the same place under work. Either
+// directory may also be named by its real path. Anything outside is rejected.
+function insideWork(work, path, ranIn = work) {
+  if (!path || typeof path !== 'string') return null;
+  let inner = path;
+  if (isAbsolute(path)) {
+    const full = resolve(path);
+    const real = dir => { try { return realpathSync(dir); } catch { return resolve(dir); } };
+    const base = [work, ranIn].flatMap(dir => [resolve(dir), real(dir)]).find(dir => full.startsWith(dir + sep));
+    if (!base) return null;
+    inner = relative(base, full);
+  }
+  const full = resolve(work, normalize(inner));
+  return full.startsWith(resolve(work) + sep) ? full : null;
 }
 
 function prepareWork(ctx, run, problem) {
@@ -391,7 +404,8 @@ async function stageAttack(ctx, run, problem) {
     const data = insideWork(work, cert.dataFile);
     if (data && existsSync(data)) certificates.push({ name: String(cert.name || 'cert').replace(/[^a-z0-9-]/gi, '-').slice(0, 40), dataFile: rel(work, data), claim: cert.claim || '', format: cert.format || '' });
   }
-  run.attack = { step: step.n, identity: step.identity, certificates, leanProof: answer.leanProofFile && insideWork(work, answer.leanProofFile) ? answer.leanProofFile : (lean && existsSync(join(work, 'lean', 'Proof.lean')) ? 'lean/Proof.lean' : null) };
+  const leanProof = answer.leanProofFile ? insideWork(work, answer.leanProofFile) : null;
+  run.attack = { step: step.n, identity: step.identity, certificates, leanProof: leanProof ? rel(work, leanProof) : (lean && existsSync(join(work, 'lean', 'Proof.lean')) ? 'lean/Proof.lean' : null) };
   return { next: 'verify' };
 }
 
@@ -464,7 +478,8 @@ async function stageVerify(ctx, run, problem) {
       notes: [`Certificate "${cert.name}": ${cert.claim}`, `Data format (from the author): ${cert.format || 'see the file'}`, 'You see only the statement, the claim and the data. Write the checker without trusting the author.'],
     });
     if (step.status === 'pending') return { pending: true };
-    const checker = answer && insideWork(keep, answer.checkerFile);
+    // A worker may name its checker by absolute path inside the directory it ran in.
+    const checker = answer && insideWork(keep, answer.checkerFile, resolve(run.dir, step.cwd || keep));
     if (!checker || !existsSync(checker)) { run.receipts.certificates[cert.name] = { status: 'error', detail: `no checker (${step.status})` }; continue; }
     const receipt = await certify({
       dataFile: join(work, cert.dataFile), checkerFile: checker, language: answer.language === 'node' ? 'node' : 'python',

@@ -1,4 +1,4 @@
-import { cpSync, existsSync, lstatSync, mkdtempSync, readdirSync, rmSync, statSync } from 'node:fs';
+import { cpSync, existsSync, lstatSync, mkdtempSync, readdirSync, realpathSync, rmSync, statSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { TRACKS } from './bank.mjs';
@@ -53,8 +53,9 @@ export function changedFiles(root, problem, before = {}) {
 }
 
 // Review and cert-check run in a fresh directory outside the repository that holds only
-// their copied inputs.
-export const isolatedDir = role => mkdtempSync(join(tmpdir(), `mc-${role}-`));
+// their copied inputs. Its real path is recorded, which is what the worker sees as its
+// working directory when the temporary directory sits behind a symbolic link.
+export const isolatedDir = role => realpathSync(mkdtempSync(join(tmpdir(), `mc-${role}-`)));
 
 // Replace keep with what the step left in its directory (symbolic links are skipped, so
 // nothing in the copy points elsewhere), then remove the temporary directory. A step

@@ -317,6 +317,35 @@ test('review and cert-check run in a temporary directory outside the run and kee
   assert.ok(existsSync(join(run.dir, 'review', 'PROOF.md')));
 });
 
+test('a cert-check that names its checker by absolute path inside its working directory passes; outside it, no checker', async () => {
+  const outside = 'print("VERIFIED")\n';
+  const { root, ctx } = makeRoot({
+    problems: [benchmark('fx-abs-checker'), benchmark('fx-abs-outside')],
+    script: {
+      attack: attack('43', { answer: { certificates: [REPS_CERT] }, files: { 'cert/reps.json': JSON.stringify(REPS) } }),
+      'cert-check': { answer: { checkerFile: '{{cwd}}/./sub/../checker.py', language: 'python', summary: 'checks each representation exactly' }, usage: usage(300, 80), messages: 1, files: { 'checker.py': CHECKER } },
+      review: review(),
+    },
+  });
+  const logPath = join(root, 'calls.jsonl');
+  ctx.env.MC_FAKE_LOG = logPath;
+  const run = await runProblem(ctx, 'fx-abs-checker');
+  const call = readFileSync(logPath, 'utf8').trim().split('\n').map(l => JSON.parse(l)).find(c => c.role === 'cert-check');
+  assert.equal(readJson(join(run.dir, run.steps.find(s => s.role === 'cert-check').dir, 'answer.json')).checkerFile, `${call.cwd}/./sub/../checker.py`);
+  assert.equal(run.receipts.certificates.reps.status, 'pass', JSON.stringify(run.receipts.certificates.reps));
+  assert.equal(run.label, 'verified', run.reasons.join('; '));
+  // An absolute path outside the working directory is still refused, even to a file that exists.
+  writeText(join(root, 'outside.py'), outside);
+  writeJson(join(root, 'fake-script.json'), {
+    attack: attack('43', { answer: { certificates: [REPS_CERT] }, files: { 'cert/reps.json': JSON.stringify(REPS) } }),
+    'cert-check': { answer: { checkerFile: join(root, 'outside.py'), language: 'python', summary: 'x' }, usage: usage(300, 80), messages: 1, files: { 'checker.py': CHECKER } },
+    review: review(),
+  });
+  const escaped = await runProblem(ctx, 'fx-abs-outside');
+  assert.deepEqual(escaped.receipts.certificates.reps, { status: 'error', detail: 'no checker (ok)' });
+  assert.equal(escaped.label, 'unverified');
+});
+
 test('a manual cert-check keeps its temporary directory until mc record and the checker is kept in the run', async () => {
   // Declared runtimes count only when the config trusts them (see manual.test.mjs for the default).
   const { root, ctx } = makeRoot({ problems: [benchmark('fx-manual-cert')], script: {}, configPatch: { verify: { trustDeclaredRuntime: true } } });
