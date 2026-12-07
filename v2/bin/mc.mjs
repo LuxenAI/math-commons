@@ -5,7 +5,7 @@ import { listProblems, loadProblem, validateProblem } from '../lib/bank.mjs';
 import { loadConfig } from '../lib/config.mjs';
 import { leanAvailable } from '../lib/lean.mjs';
 import { computeMetrics, metricsMarkdown, writeMetrics } from '../lib/metrics.mjs';
-import { advance, context, latestRun, loadRun, newRun, pendingRuns, recheckLean, recordManual, resumeRun, runProblem } from '../lib/pipeline.mjs';
+import { advance, context, latestRun, loadRun, newRun, pendingRuns, recheckLean, recordManual, resumeRun, runIds, runProblem } from '../lib/pipeline.mjs';
 import { claim, complete, enqueue, gitSync, listTasks, reclaimExpired, release } from '../lib/queue.mjs';
 import { doctor } from '../lib/runtimes.mjs';
 import { commitAnswer } from '../lib/score.mjs';
@@ -202,6 +202,10 @@ async function main(argv) {
     if (sub === 'add') {
       const run = args.run ? loadRun(ctx.root, id, args.run) : latestRun(ctx.root, id);
       if (!run) throw new McError('NO_RUN', `No run for ${id}`);
+      // The leak check below tests text against the sealed answer, so while any run of
+      // this problem is live it would answer a worker's guesses. Refuse before testing.
+      const live = runIds(ctx.root, id).filter(r => loadRun(ctx.root, id, r).status === 'running');
+      if (live.length) throw new McError('RUN_ACTIVE', `${id} has a run in progress (${live.join(', ')}); add lessons after it finishes. Nothing was written.`);
       const lessonArgs = [];
       for (let i = 0; i < argv.length; i++) if (argv[i] === '--lesson' && argv[i + 1]) lessonArgs.push(argv[i + 1]);
       const lessons = lessonArgs.map(text => {

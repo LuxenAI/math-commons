@@ -59,7 +59,16 @@ test('mc lessons add refuses leaking text and writes nothing', () => {
     assert.match(out.stderr, /LESSON_LEAK/);
     assert.ok(!existsSync(lessonsFile), `${args.join(' ')} must not be written`);
   }
-  const ok = mc('--worked', 'tried 42 first', '--lesson', 'attack: check small cases');
+  // While a run of the problem is live, nothing is tested against the answer.
+  writeJson(join(root, 'runs', 'fx', '20261207-000100-ef01', 'state.json'), { problem: 'fx', runId: '20261207-000100-ef01', track: 'benchmark', createdAt: '2026-12-07T00:01:00Z', status: 'running', stage: 'attack', reasons: [], steps: [], receipts: {} });
+  for (const args of [['--worked', 'the answer is 43'], ['--worked', 'tried 42 first'], ['--run', '20261207-000000-abcd', '--worked', 'the answer is 43']]) {
+    const out = mc(...args);
+    assert.notEqual(out.status, 0, out.stdout);
+    assert.match(out.stderr, /RUN_ACTIVE/);
+    assert.doesNotMatch(out.stderr, /LESSON_LEAK/);
+  }
+  writeJson(join(root, 'runs', 'fx', '20261207-000100-ef01', 'state.json'), { problem: 'fx', runId: '20261207-000100-ef01', track: 'benchmark', createdAt: '2026-12-07T00:01:00Z', finishedAt: '2026-12-07T00:05:00Z', status: 'done', stage: 'done', label: 'unverified', reasons: [], steps: [], receipts: {} });
+  const ok = mc('--run', '20261207-000000-abcd', '--worked', 'tried 42 first', '--lesson', 'attack: check small cases');
   assert.equal(ok.status, 0, ok.stderr);
   assert.ok(readFileSync(lessonsFile, 'utf8').includes('- Lesson (attack): check small cases'));
 });

@@ -47,7 +47,7 @@ export function loadRun(root, problemId, runId) {
   return { ...state, dir };
 }
 
-function runIds(root, problemId) {
+export function runIds(root, problemId) {
   const dir = join(root, 'runs', problemId);
   if (!existsSync(dir)) return [];
   return readdirSync(dir).filter(name => existsSync(join(dir, name, 'state.json'))).sort();
