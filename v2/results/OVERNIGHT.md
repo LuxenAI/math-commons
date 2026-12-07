@@ -13,14 +13,15 @@ Tonight's labels carry these limits:
 
 - **Lean gate not exercised.** `lake` is not installed in this container, and the toolchain download from github.com was refused with a 403. No problem run tonight had a pinned Lean statement, so the gate did not block anything. It also did not check anything.
 - **All checkers and reviewers were Claude.** Codex is not available, so every cert-check and review was a fresh Claude workflow agent. Each saw only the packet and was followed by two refuters, and was recorded with `--allow-same-runtime`. None of tonight's verified runs is "strictly verified" (different runtime). Every RESULT.md says so in its label notes.
-- **Boolean answers.** The Erdős yes/no items have a 50% guess rate on the commitment alone. fc-erdos-540 and fc-erdos-823 were settled by citing the literature, not by proof.
+- **Boolean answers.** The Erdős yes/no items have a 50% guess rate on the commitment alone. fc-erdos-540 and fc-erdos-823 were settled by citing the literature, not by proof. Four verified runs (540, 823, 240, 1080) offered no certificate, so for them the certificate check passed trivially.
+- **Derived numbers.** The orchestration table and the full-cost figures are derived from transcripts and are not reported by the runtime (SUMMARY deviation 11).
 - **Tokens per verified result counts only the harness's own steps.** The table counts the attack tokens reported by `claude -p`. The manual cert-check and review steps show `n/a`. Their cost is in the orchestration table below and is not in the headline.
 
 ## Rounds
 
 | Round | Tag | Problems | Setup | Outcome |
 |---|---|---|---|---|
-| 1 | r1-baseline | fc-erdos-473, 540, 823 (benchmark); fc-erdos-307 (open) | web allowed, no lessons | 473, 540, 823 verified; 307 timed out after 30 min (1.01M tokens) |
+| 1 | r1-baseline | fc-erdos-473, 540, 823 (benchmark); fc-erdos-307 (open) | web allowed, no lessons | 473, 540, 823 verified; 307's attack timed out at 28 min (the run used 1.01M tokens, including a 284k screen step) |
 | 2 | r2-closed | fc-erdos-24, 240, 1080 | closed book, lessons from round 1 | 240 and 1080 verified; 1080 was solved from first principles. 24: the answer matched, but its certificate errored on a harness checker-path bug, now fixed |
 | 3 | r3-sig-lessons | 3 sealed SIG-style items | closed book, lessons in the attack packet, 20 min | see the A/B section |
 | 3 | r3-sig-control | 3 sealed SIG-style items | closed book, no lessons in the attack packet, 20 min | see the A/B section |
@@ -35,7 +36,7 @@ How the loop worked tonight:
 - The harness put matching lessons into later packets. It never put a lesson into a packet for its own problem, and it dropped any line that named that problem.
 - Round 2's attack packets each carried 5 lessons from round 1. Round 3's lessons-arm attack packets carried 13.
 
-**Round-3 A/B (lessons in the attack packet or not).** Problems were assigned to arms by sorted index. Both arms ran closed book with 20-minute steps. The arms differ only in the attack packet: cert-check and review packets carried lessons in both arms.
+**Round-3 A/B (lessons in the attack packet or not).** Problems were assigned to arms by sorted index. Both arms ran closed book with 20-minute steps. The arms differ in the attack packet (13 lessons or none) and also in the cert-check packet (1 lesson or none). Review packets carried 3 or 4 lessons in both arms.
 
 | Arm | Problem | Answer vs sealed | Attack tokens | Label | Why not verified |
 |---|---|---|---|---|---|
@@ -48,7 +49,7 @@ How the loop worked tonight:
 
 What this shows, and does not show:
 - All six answers matched their sealed commitments, so lessons made no difference to answer accuracy here. Three problems per arm cannot show an effect.
-- The runs that did not verify failed on the verification side. In two lessons-arm runs, the certificate checker's own self-test called `float()` and tripped the exact-arithmetic lint. In one control-arm run, the reviewer found false claims in part (a). Neither cause comes from what differed between the arms.
+- The runs that did not verify failed on the verification side. In two lessons-arm runs, the certificate checker's own self-test called `float()` and tripped the exact-arithmetic lint. In one control-arm run, the reviewer found false claims in part (a). The arms' cert-check packets did differ, by one lesson about an unrelated checker-path bug, so the lint failures cannot be cleanly separated from the arm.
 - The control arm's 284k-token gallai attack dominates the token comparison. Medians are 88.5k (lessons) and 70.1k (control).
 
 What changed because of the lessons:
