@@ -1,0 +1,21 @@
+{
+  "answer": "true",
+  "summary": "The answer is yes. Pollack proved that every positive real number can be approximated arbitrarily closely by m/n with σ(m)=σ(n) (\"Remarks on fibers of the sum-of-divisors function\", Springer 2015, pp. 305–320), and erdosproblems.com lists Problem 823 as proved by Pollack. Applying that theorem with ε = 1/k gives the required sequence for every α ≥ 1.",
+  "confidence": 0.95,
+  "claims": [
+    {
+      "id": "C1",
+      "statement": "For every real beta>0 and eps>0 there exist positive integers m,n with sigma(m)=sigma(n) and |m/n - beta| < eps.",
+      "status": "cited",
+      "evidence": "P. Pollack, 'Remarks on fibers of the sum-of-divisors function', Analytic Number Theory (Pomerance, Rassias eds.), Springer 2015, pp. 305-320, doi:10.1007/978-3-319-22240-0_18; erdosproblems.com/823 lists the problem as proved by Pollack [Po15b]."
+    },
+    {
+      "id": "C2",
+      "statement": "C1 implies that for every alpha>=1 there are sequences n_k,m_k with n_k/m_k -> alpha and sigma(n_k)=sigma(m_k), so the answer is true.",
+      "status": "proved",
+      "evidence": "Apply C1 with beta=alpha and eps=1/k for each k (see PROOF.md)."
+    }
+  ],
+  "certificates": [],
+  "leanProofFile": null
+}

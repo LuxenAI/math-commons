@@ -1,0 +1,114 @@
+{
+  "problem": "fc-erdos-823",
+  "track": "benchmark",
+  "runId": "20261207-050652-55ae",
+  "createdAt": "2026-12-07T05:06:52.350Z",
+  "stage": "verify",
+  "status": "running",
+  "routing": {
+    "author": "claude",
+    "reviewer": "manual"
+  },
+  "budget": {
+    "problem": 6000000
+  },
+  "statementSha": "988542851fec955f73eef84e8ee2006a65faa4dea33cc90b3fb75097ed916d9c",
+  "steps": [
+    {
+      "n": 1,
+      "stage": "attack",
+      "role": "attack",
+      "runtime": "claude",
+      "model": "claude-opus-5-5",
+      "budgetTokens": 2500000,
+      "packetTokensEstimate": 722,
+      "dir": "steps/01-attack",
+      "cwd": "work",
+      "startedAt": "2026-12-07T05:06:52.364Z",
+      "status": "ok",
+      "identity": "claude:claude-opus-5-5:4d6cdbb8-26cd-41ae-b4ef-2f451c8cc7e1",
+      "usage": {
+        "inputTokens": 31663,
+        "cacheWriteTokens": 7890,
+        "cacheReadTokens": 70450,
+        "outputTokens": 4990,
+        "totalTokens": 114993,
+        "costUsd": 0.1627441,
+        "model": "claude-opus-5-5",
+        "turns": 8,
+        "source": "result.modelUsage"
+      },
+      "detail": null,
+      "finishedAt": "2026-12-07T05:07:34.007Z"
+    },
+    {
+      "n": 2,
+      "stage": "verify",
+      "role": "review",
+      "runtime": "manual",
+      "model": null,
+      "budgetTokens": 800000,
+      "packetTokensEstimate": 1398,
+      "dir": "steps/02-review",
+      "cwd": "review",
+      "startedAt": "2026-12-07T05:07:34.012Z",
+      "status": "pending",
+      "identity": "manual:default:fede2826-424d-4a5d-9a6f-f93c578b3800",
+      "usage": {
+        "inputTokens": null,
+        "cacheWriteTokens": null,
+        "cacheReadTokens": null,
+        "outputTokens": null,
+        "totalTokens": null,
+        "costUsd": null,
+        "model": null,
+        "turns": null,
+        "source": "manual"
+      },
+      "detail": "Prompt written to /home/user/math-commons/v2/runs/fc-erdos-823/20261207-050652-55ae/steps/02-review/prompt.md. Do the step, write a JSON answer matching /home/user/math-commons/v2/runs/fc-erdos-823/20261207-050652-55ae/steps/02-review/schema.json to /home/user/math-commons/v2/runs/fc-erdos-823/20261207-050652-55ae/steps/02-review/answer.json, then run `mc record`.",
+      "finishedAt": "2026-12-07T05:07:34.012Z"
+    }
+  ],
+  "receipts": {
+    "scout": {
+      "statementSha": "988542851fec955f73eef84e8ee2006a65faa4dea33cc90b3fb75097ed916d9c",
+      "source": {
+        "url": "https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/ErdosProblems/823.lean",
+        "citation": "Erdős Problem #823, erdosproblems.com/823; google-deepmind/formal-conjectures, FormalConjectures/ErdosProblems/823.lean",
+        "license": "Apache-2.0 (formal-conjectures)"
+      },
+      "pinnedAt": "2026-12-07T05:06:52.362Z",
+      "tokens": 0
+    },
+    "screen": {
+      "verdict": "benchmark",
+      "detail": "known-answer problem; answer committed as a salted hash",
+      "tokens": 0
+    },
+    "peek": {
+      "flagged": false,
+      "matches": []
+    },
+    "score": {
+      "ok": true,
+      "canonical": "true",
+      "detail": "matches the commitment",
+      "at": "2026-12-07T05:07:34.010Z"
+    },
+    "certificates": {}
+  },
+  "label": null,
+  "reasons": [],
+  "pending": {
+    "n": 2,
+    "role": "review",
+    "cwd": "review"
+  },
+  "fixture": false,
+  "attack": {
+    "step": 1,
+    "identity": "claude:claude-opus-5-5:4d6cdbb8-26cd-41ae-b4ef-2f451c8cc7e1",
+    "certificates": [],
+    "leanProof": null
+  }
+}

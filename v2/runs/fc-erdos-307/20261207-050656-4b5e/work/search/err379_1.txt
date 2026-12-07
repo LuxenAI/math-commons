@@ -1,0 +1,1 @@
+nodes=10497903243 survivors=0

@@ -1,0 +1,46 @@
+{
+  "answer": "true",
+  "summary": "Yes, such a permutation exists. It is built in stages: start with 1, and at each stage extend the finite sequence with fresh large terms so that it ends in the least unused integer m. If the parities do not match, one extra term is added first. The step that joins the current last term to m is a bridge e,x,y,m, which needs primes p1,p2,p3 > B with p1+p3 = p2+(e+m). That fact is cited from Green–Tao's 'Linear equations in primes' Theorem 1.8 (complexity 1, which is also covered by Vinogradov's method), and its local factors were checked by hand. A computed 4586-term prefix covering 1..2000 illustrates the construction. A web mirror of the Erdős problems site, seen only in a search snippet, records the answer as yes and attributes it to Odlyzko.",
+  "confidence": 0.97,
+  "claims": [
+    {
+      "id": "L",
+      "statement": "For every odd c>=3 and every B there are primes p1,p2,p3>B with p1+p3=p2+c.",
+      "status": "cited",
+      "evidence": "Green–Tao, Linear equations in primes (Ann. Math. 2010) Thm 1.8, made unconditional by Green–Tao 2012 (MN) and Green–Tao–Ziegler 2012 (GI); here d=2, forms n1, n2, n1+n2-c, K=[N/2,N]^2, local factors checked positive in PROOF.md §L; complexity 1, so Vinogradov's method also applies."
+    },
+    {
+      "id": "E",
+      "statement": "A finite injective prime-sum sequence ending in e can be extended by fresh terms to end in any unused m.",
+      "status": "proved",
+      "evidence": "PROOF.md §E: optional parity-fix term, then bridge x=p1-e, y=p3-m using L."
+    },
+    {
+      "id": "T",
+      "statement": "There is a permutation of the positive integers with all adjacent sums prime.",
+      "status": "proved",
+      "evidence": "PROOF.md §T: stage construction that always adds the least missing integer; rests only on the cited claim L."
+    },
+    {
+      "id": "P",
+      "statement": "cert/prefix.json is an injective 4586-term sequence with all adjacent sums prime that contains 1..2000.",
+      "status": "computed",
+      "evidence": "build.py; checked again independently."
+    },
+    {
+      "id": "H",
+      "statement": "The literature records the answer as yes, attributed to Odlyzko.",
+      "status": "cited",
+      "evidence": "erdosproblems.com #473, seen only as a search snippet of the mirror primereboot.pages.dev/erdos/problem/473; the mirror gives no reference and the claim is not needed for T."
+    }
+  ],
+  "certificates": [
+    {
+      "name": "prefix",
+      "dataFile": "cert/prefix.json",
+      "claim": "P",
+      "format": "JSON object {\"sequence\": [a_1,...,a_n]} with n=4586 positive integers (max 75699). Check that the entries are distinct, that a_k+a_{k+1} is prime for all k<n, and that every integer 1..2000 occurs."
+    }
+  ],
+  "leanProofFile": null
+}
