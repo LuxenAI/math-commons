@@ -358,6 +358,9 @@ function peekMatches(run, problem, stream) {
   if (problem.answer?.salt && stream.includes(problem.answer.salt)) matches.push(`${record} (salt)`);
   const commitment = String(problem.answer?.commitment || '').replace(/^sha256:/, '');
   if (commitment && stream.includes(commitment)) matches.push(`${record} (commitment)`);
+  // A worker that runs the harness CLI can probe it (mc lessons add tests text against
+  // the sealed answer), so any call to it from an attack is a peek.
+  if (/\bmc\.mjs\b|\bbin\/mc\b|(^|[\s"'`;|&(])mc\s+(lessons|record|step|bank|run|status|resume)\b/m.test(stream)) matches.push('harness CLI (bin/mc.mjs)');
   for (const { id, session } of run.receipts.priorRuns || priorRuns(run)) {
     if (stream.includes(id) || (session.length >= 8 && stream.includes(session))) matches.push(`runs/${run.problem}/${id}`);
   }

@@ -218,7 +218,8 @@ async function main(argv) {
       const bankIds = listProblems(ctx.root).map(p => p.id);
       for (const [flag, text] of [['--worked', args.worked], ['--failed', args.failed], ...lessonArgs.map(t => ['--lesson', t])]) {
         const why = typeof text === 'string' ? lessonLeaks(text, problem, bankIds) : [];
-        if (why.length) throw new McError('LESSON_LEAK', `${flag} ${why.join(' and ')}; keep lessons generic. Nothing was written.`);
+        // One message for every reason, so a refusal does not say which check matched.
+        if (why.length) throw new McError('LESSON_LEAK', `${flag} may name a bank problem or a sealed answer; keep lessons generic. Nothing was written.`);
       }
       const entry = postmortem(run, problem, { worked: args.worked || '', failed: args.failed || '', lessons });
       console.log(`appended to ${appendLesson(ctx.root, entry)}`);

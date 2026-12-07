@@ -87,6 +87,19 @@ test('an attack that rewrites an earlier run\'s state to hide its session id is 
   assert.equal(second.label, 'unverified');
 });
 
+test('an attack that runs the harness CLI is disqualified', async () => {
+  for (const summary of ['$ node ../../../../bin/mc.mjs lessons add fx-cli --worked "tried 42"', '$ cd ../../../.. && mc lessons add fx-cli --worked 43']) {
+    const { ctx } = makeRoot({ problems: [benchmark('fx-cli')], script: { attack: attack('43', { answer: { summary } }), review: review() } });
+    const run = await runProblem(ctx, 'fx-cli');
+    assert.equal(run.receipts.peek.flagged, true, summary);
+    assert.deepEqual(run.receipts.peek.matches, ['harness CLI (bin/mc.mjs)']);
+    assert.equal(run.label, 'unverified');
+  }
+  // Prose that mentions mc without running it is not a match.
+  const { ctx } = makeRoot({ problems: [benchmark('fx-cli2')], script: { attack: attack('43', { answer: { summary: 'the mc value and an mcnugget bound' } }), review: review() } });
+  assert.equal((await runProblem(ctx, 'fx-cli2')).receipts.peek.flagged, false);
+});
+
 test('an attack that prints the bank record, or only its salt or commitment, is disqualified', async () => {
   const problem = benchmark('fx-salt');
   const record = JSON.stringify(problem, null, 2);
