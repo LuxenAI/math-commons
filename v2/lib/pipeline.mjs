@@ -364,6 +364,13 @@ function peekMatches(run, problem, stream) {
   return [...new Set(matches)];
 }
 
+// Roles that read LESSONS.md after the attack make it a watched input.
+function watchOptions(ctx) {
+  const l = ctx.config.lessons || {};
+  const after = !Array.isArray(l.roles) || l.roles.some(r => !['attack', 'screen'].includes(r));
+  return { lessons: l.enabled !== false && after };
+}
+
 // Earlier run ids and their attack session ids, taken before the attack starts: the
 // attack can write to runs/, so a list read afterwards could have been edited.
 function priorRuns(run) {
@@ -380,14 +387,14 @@ async function stageAttack(ctx, run, problem) {
   // Hash what the harness reads after the attack; a pending manual attack keeps its
   // snapshot in the run until mc record. A resumed manual step has no live transcript.
   const resumed = resumable(run, 'attack');
-  if (!resumed) { run.receipts.inputs = digestFiles(ctx.root, problem); run.receipts.priorRuns = priorRuns(run); }
+  if (!resumed) { run.receipts.inputs = digestFiles(ctx.root, problem, watchOptions(ctx)); run.receipts.priorRuns = priorRuns(run); }
   const { step, answer, transcript } = resumed || await modelStep(ctx, run, 'attack', {
     cwd: work, prepare: existsSync(join(work, 'PROBLEM.md')) ? null : prepareWork(ctx, run, problem),
     notes,
   });
   if (step.status === 'pending') return { pending: true };
   if (run.receipts.inputs) { // absent only for an attack paused before the snapshot existed
-    const tampered = [...new Set([...(run.receipts.tamper?.files || []), ...changedFiles(ctx.root, problem, run.receipts.inputs)])].sort();
+    const tampered = [...new Set([...(run.receipts.tamper?.files || []), ...changedFiles(ctx.root, problem, run.receipts.inputs, watchOptions(ctx))])].sort();
     run.receipts.tamper = { flagged: tampered.length > 0, files: tampered };
   }
   if (!answer) return { verifyAnyway: false, park: `attack did not finish (${step.status}${step.detail ? `: ${step.detail}` : ''})` };

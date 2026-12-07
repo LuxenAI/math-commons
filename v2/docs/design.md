@@ -145,7 +145,8 @@ checks.
 
 The attack can write anywhere in the checkout, so the harness hashes the files it reads
 afterwards (prompts, schemas, config, templates, the bank record, the Lean statement, pin
-and audit, `lessons/LESSONS.md`) before the attack and compares them after it; any change
+and audit, and `lessons/LESSONS.md` when a role after the attack reads lessons) before
+the attack and compares them after it; any change
 is recorded in `receipts.tamper` and the run cannot be `verified`, and the Lean gate
 checks the pin and audit captured in the run rather than the files on disk.
 
@@ -217,7 +218,10 @@ a receipt bound to the data hash, checker hash and checker identity.
   transcript is ever passed between roles.
 - Lessons from `lessons/LESSONS.md` never reach a packet for a problem they name by id,
   the id's number, the Lean declaration or a distinctive title word, and `mc lessons add`
-  refuses text that names a bank problem id or matches the run's own sealed answer.
+  refuses text that names a bank problem id or matches the run's own sealed answer, and
+  refuses anything while a run of the problem is live. By default only attack and screen
+  packets carry lessons; both are built before the attack, so a lesson written during an
+  attack cannot reach that run's reviewer.
 - Workers run in a bare configuration: no user MCP servers, project settings only, a
   short tool list, and no session persistence.
 

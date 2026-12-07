@@ -14,8 +14,11 @@ function entries(root, dir) {
 }
 
 // Root-relative paths of the files the harness reads once the attack has finished.
-export function watchedFiles(root, problem) {
-  const files = ['config.json', 'config.local.json', LESSONS_FILE, ...TRACKS.map(track => `bank/${track}/${problem.id}.json`)];
+// LESSONS.md is watched only when a role after the attack reads it (watch.lessons):
+// otherwise every lesson an operator adds during a parallel attack would flag an
+// honest run.
+export function watchedFiles(root, problem, { lessons = true } = {}) {
+  const files = ['config.json', 'config.local.json', ...(lessons ? [LESSONS_FILE] : []), ...TRACKS.map(track => `bank/${track}/${problem.id}.json`)];
   for (const [dir, ext] of [['prompts', '.md'], ['schemas', '.json']]) {
     files.push(...entries(root, dir).filter(e => !e.isDirectory() && e.name.endsWith(ext)).map(e => `${dir}/${e.name}`));
   }
@@ -38,17 +41,17 @@ function digest(path) {
   return stat.isFile() ? fileSha256(path) : 'not-a-regular-file';
 }
 
-export function digestFiles(root, problem) {
+export function digestFiles(root, problem, watch = {}) {
   const out = {};
-  for (const file of watchedFiles(root, problem)) {
+  for (const file of watchedFiles(root, problem, watch)) {
     const hash = digest(join(root, file));
     if (hash !== null) out[file] = hash;
   }
   return out;
 }
 
-export function changedFiles(root, problem, before = {}) {
-  const after = digestFiles(root, problem);
+export function changedFiles(root, problem, before = {}, watch = {}) {
+  const after = digestFiles(root, problem, watch);
   return [...new Set([...Object.keys(before), ...Object.keys(after)])].filter(file => (before[file] ?? null) !== (after[file] ?? null)).sort();
 }
 
