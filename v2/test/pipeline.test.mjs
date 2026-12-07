@@ -132,7 +132,8 @@ test('certificates get an independent checker from the other runtime', async () 
 });
 
 test('manual steps pause the run and resume on record; missing usage is flagged', async () => {
-  const { root, ctx } = makeRoot({ problems: [benchmark('fx-manual')], script: {} });
+  // Declared runtimes count only when the config trusts them (see manual.test.mjs for the default).
+  const { root, ctx } = makeRoot({ problems: [benchmark('fx-manual')], script: {}, configPatch: { verify: { trustDeclaredRuntime: true } } });
   let run = newRun(ctx, 'fx-manual', { author: 'manual', reviewer: 'manual' });
   run = await advance(ctx, run);
   assert.equal(run.pending.role, 'attack');
@@ -147,6 +148,7 @@ test('manual steps pause the run and resume on record; missing usage is flagged'
   recordManual(run, reviewFile, 'codex-cloud:manual:s2');
   run = await advance(ctx, run);
   assert.equal(run.label, 'verified', run.reasons.join('; '));
+  assert.ok(run.labelNotes.some(n => n.includes('trusted by verify.trustDeclaredRuntime')), run.labelNotes.join('; '));
   assert.equal(computeMetrics(root).overall.usageMissingRuns, 1);
   const result = readFileSync(join(run.dir, 'RESULT.md'), 'utf8');
   assert.match(result, /by `codex-cloud:manual:s2` \(different-runtime\)/);

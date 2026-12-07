@@ -1,13 +1,13 @@
 import { cpSync, existsSync, readdirSync } from 'node:fs';
 import { isAbsolute, join, normalize, resolve } from 'node:path';
 import { leanInfo, loadProblem, statementSha } from './bank.mjs';
-import { certify, independence } from './certs.mjs';
+import { certify, checkedIndependence, declaredRuntime, independence } from './certs.mjs';
 import { leanGate, scanStatement, statementFingerprint } from './lean.mjs';
 import { lessonsFor } from './lessons.mjs';
 import { buildPacket } from './packet.mjs';
 import { runRole } from './runtimes.mjs';
 import { answerToLean, canonicalAnswer, scoreAnswer } from './score.mjs';
-import { McError, REPO_ROOT, appendJsonl, canonicalJson, ensureDir, fileSha256, now, randomHex, readJson, readText, rel, sha256, writeJson, writeText } from './util.mjs';
+import { McError, REPO_ROOT, appendJsonl, canonicalJson, ensureDir, fileSha256, now, randomHex, readJson, readText, rel, schemaErrors, sha256, writeJson, writeText } from './util.mjs';
 import { writeResult } from './writeup.mjs';
 
 export const STAGES = ['scout', 'screen', 'attack', 'verify', 'writeup', 'done'];
@@ -46,11 +46,21 @@ export function loadRun(root, problemId, runId) {
   return { ...state, dir };
 }
 
-export function latestRun(root, problemId) {
+function runIds(root, problemId) {
   const dir = join(root, 'runs', problemId);
-  if (!existsSync(dir)) return null;
-  const ids = readdirSync(dir).filter(name => existsSync(join(dir, name, 'state.json'))).sort();
+  if (!existsSync(dir)) return [];
+  return readdirSync(dir).filter(name => existsSync(join(dir, name, 'state.json'))).sort();
+}
+
+export function latestRun(root, problemId) {
+  const ids = runIds(root, problemId);
   return ids.length ? loadRun(root, problemId, ids.at(-1)) : null;
+}
+
+// Runs waiting on a manual step. Only these may be touched by mc step and mc record: a
+// running run without a pending step may be advancing in another process.
+export function pendingRuns(root, problemId) {
+  return runIds(root, problemId).map(id => loadRun(root, problemId, id)).filter(run => run.pending);
 }
 
 export const spentTokens = run => run.steps.reduce((sum, s) => sum + (s.usage?.totalTokens || 0), 0);
@@ -132,6 +142,9 @@ async function modelStep(ctx, run, role, { files = [], notes = [], cwd, prepare 
     timeoutMs: (settings.timeoutMinutes || ctx.config.budgets.stepTimeoutMinutes || 45) * 60_000,
     env: ctx.env || {},
   });
+  // A CLI's structured output follows the schema; an answer parsed from text may not.
+  const invalid = result.status === 'ok' ? schemaErrors(schema, result.answer) : [];
+  if (invalid.length) Object.assign(result, { status: 'failed', detail: `answer does not match schemas/${role}.json: ${invalid.slice(0, 5).join('; ')}` });
   Object.assign(step, { status: result.status, identity: result.identity || null, usage: result.usage || null, detail: result.detail || null, finishedAt: now() });
   run.steps.push(step);
   appendJsonl(join(run.dir, 'usage.jsonl'), { n, role, runtime, model: settings.model, status: result.status, usage: result.usage || null, at: step.finishedAt });
@@ -140,13 +153,27 @@ async function modelStep(ctx, run, role, { files = [], notes = [], cwd, prepare 
   return { step, answer: result.status === 'ok' ? result.answer : null };
 }
 
+const MANUAL_IDENTITY = /^[a-z0-9][a-z0-9._-]*:manual:[a-z0-9][a-z0-9._-]*$/i;
+// The identity a manual record must not share a session with: the author of what it
+// checks, or for an attack, the statement auditor the Lean gate relies on.
+const counterpart = (run, role) => (role === 'attack' ? run.receipts?.audit?.identity : run.attack?.identity) || null;
+
 // Manual or interactive-session steps: the operator wrote answer.json for the
-// pending step. Usage is unknown, so it stays null and the metric flags it.
-export function recordManual(run, answerFile, identity) {
-  if (!run.pending) throw new McError('NOTHING_PENDING', 'This run has no pending manual step');
+// pending step. Usage is unknown, so it stays null and the metric flags it. Every
+// check runs before anything is written, so a refused record leaves the run as it was.
+export function recordManual(run, answerFile, identity, { root = join(run.dir, '..', '..', '..'), role = null } = {}) {
+  if (!run.pending) throw new McError('NOTHING_PENDING', `${run.problem}/${run.runId} has no pending manual step`);
   const step = run.steps.find(s => s.n === run.pending.n);
+  if (role && role !== step.role) throw new McError('WRONG_ROLE', `${run.problem}/${run.runId} is waiting for ${step.role}, not ${role}`);
+  if (!MANUAL_IDENTITY.test(identity || '')) throw new McError('BAD_IDENTITY', `"${identity}" is not <declared>:manual:<session> (letters, digits, dot, dash, underscore)`);
   const answer = readJson(answerFile);
-  if (!answer || typeof answer !== 'object') throw new McError('BAD_ANSWER', `${answerFile} is not a JSON object`);
+  if (!answer || typeof answer !== 'object' || Array.isArray(answer)) throw new McError('BAD_ANSWER', `${answerFile} is not a JSON object`);
+  const schema = readJson(join(root, 'schemas', `${step.role}.json`));
+  if (!schema) throw new McError('NO_SCHEMA', `schemas/${step.role}.json not found under ${root}`);
+  const errors = schemaErrors(schema, answer);
+  if (errors.length) throw new McError('BAD_ANSWER', `${answerFile} does not match schemas/${step.role}.json: ${errors.join('; ')}`);
+  const other = counterpart(run, step.role);
+  if (other && independence(other, identity) === 'same-session') throw new McError('SAME_SESSION', `the ${step.role} cannot come from the session of ${other}; record it from another session`);
   writeJson(join(run.dir, step.dir, 'answer.json'), answer);
   Object.assign(step, { status: 'ok', identity, usage: null, detail: 'recorded manually; usage not reported', finishedAt: now(), manualAnswer: true });
   run.pending = null;
@@ -200,7 +227,8 @@ async function ensureStatementAudit(ctx, run, problem) {
     });
     if (step.status === 'pending') return { pending: true };
     if (!answer) return { ok: false, reason: `statement audit did not finish (${step.status})` };
-    audit = { verdict: answer.verdict, fingerprint, identity: step.identity, defects: answer.defects || [], summary: answer.summary || '', run: `${run.problem}/${run.runId}`, at: now() };
+    const declared = declaredRuntime(step.identity); // a manual auditor's runtime is only declared
+    audit = { verdict: answer.verdict, fingerprint, identity: step.identity, ...(declared ? { declared } : {}), defects: answer.defects || [], summary: answer.summary || '', run: `${run.problem}/${run.runId}`, at: now() };
     if (audit.verdict === 'pass') writeJson(lean.auditFile, audit);
     else writeJson(join(run.dir, 'receipts', 'audit-failed.json'), audit);
   }
@@ -326,7 +354,7 @@ async function stageVerify(ctx, run, problem) {
     const receipt = await certify({
       dataFile: join(work, cert.dataFile), checkerFile: checker, language: answer.language === 'node' ? 'node' : 'python',
       claimText: cert.claim, authorIdentity: author, checkerIdentity: step.identity,
-      allowSameRuntime: !ctx.config.verify.requireDifferentRuntime, cwd,
+      allowSameRuntime: !ctx.config.verify.requireDifferentRuntime, trustDeclaredRuntime: !!ctx.config.verify.trustDeclaredRuntime, cwd,
     });
     run.receipts.certificates[cert.name] = receipt;
     writeJson(join(receiptsDir, `cert-${cert.name}.json`), receipt);
@@ -373,8 +401,8 @@ async function stageVerify(ctx, run, problem) {
     });
     if (step.status === 'pending') return { pending: true };
     if (answer) {
-      const ind = independence(author, step.identity);
-      run.receipts.review = { verdict: answer.verdict, defects: answer.defects || [], summary: answer.summary || '', checked: answer.checked || [], boundTo, reviewer: step.identity, author, independence: ind, at: now() };
+      const ind = checkedIndependence(author, step.identity, { trustDeclared: !!ctx.config.verify.trustDeclaredRuntime });
+      run.receipts.review = { verdict: answer.verdict, defects: answer.defects || [], summary: answer.summary || '', checked: answer.checked || [], boundTo, reviewer: step.identity, author, ...ind, at: now() };
     } else run.receipts.review = { verdict: 'missing', detail: step.status, boundTo: null };
     writeJson(join(receiptsDir, 'review.json'), run.receipts.review);
     saveRun(run);
@@ -388,6 +416,11 @@ export function computeLabel(ctx, run, problem) {
   const reasons = [];
   const r = run.receipts;
   const work = join(run.dir, 'work');
+  const { requireDifferentRuntime, trustDeclaredRuntime } = ctx.config.verify;
+  // Independence is recomputed from the identities under this policy, so a stored receipt
+  // cannot claim more than they show; a declared (manual) runtime is not an observed one.
+  const independenceOf = (author, checker, stored) => (author && checker ? checkedIndependence(author, checker, { trustDeclared: !!trustDeclaredRuntime }).independence : stored);
+  const declaredIn = [];
   if (problem.track === 'benchmark') {
     if (!r.score) reasons.push('no answer was scored');
     else if (!r.score.ok) return { label: 'refuted', reasons: [`answer does not match the sealed answer (${r.score.detail || r.score.canonical})`] };
@@ -395,27 +428,38 @@ export function computeLabel(ctx, run, problem) {
   if (r.peek?.flagged) reasons.push(`attack transcript touches the answer commitment or an earlier run (${r.peek.matches.join(', ')})`);
   if (run.parkReason) reasons.push(`parked at ${run.parkedAt}: ${run.parkReason}`);
   else if (run.stage !== 'writeup' && run.stage !== 'done') reasons.push(`stopped at ${run.stage}`);
-  for (const [name, c] of Object.entries(r.certificates || {})) if (c.status !== 'pass') reasons.push(`certificate ${name}: ${c.status}`);
+  const sameRuntimeCerts = [];
+  for (const [name, c] of Object.entries(r.certificates || {})) {
+    if (c.status !== 'pass') { reasons.push(`certificate ${name}: ${c.status}`); continue; }
+    const ind = independenceOf(c.authorIdentity, c.checkerIdentity, c.independence);
+    if (declaredRuntime(c.authorIdentity) || declaredRuntime(c.checkerIdentity)) declaredIn.push(`certificate ${name}`);
+    if (ind === 'same-session') reasons.push(`certificate ${name} was checked from the author session`);
+    if (ind === 'same-runtime') { if (requireDifferentRuntime) reasons.push(`certificate ${name} was checked by the same runtime`); else sameRuntimeCerts.push(name); }
+  }
   if (problem.lean && ctx.config.verify.requireLeanWhenStated) {
     if (!r.lean) reasons.push('no Lean gate receipt');
     else if (r.lean.status !== 'pass') reasons.push(`Lean gate ${r.lean.status}`);
   }
+  const reviewIndependence = r.review ? independenceOf(r.review.author, r.review.reviewer, r.review.independence) : null;
+  if (r.review && (declaredRuntime(r.review.author) || declaredRuntime(r.review.reviewer))) declaredIn.push('review');
   if (ctx.config.verify.requireReview) {
     const review = r.review;
     if (!review || review.verdict !== 'pass') reasons.push(`review ${review?.verdict || 'missing'}`);
     else {
       if (existsSync(work) && review.boundTo !== reviewHash(work)) reasons.push('review is stale (files changed after review)');
-      if (review.independence === 'same-session') reasons.push('review came from the author session');
-      if (review.independence === 'same-runtime' && ctx.config.verify.requireDifferentRuntime) reasons.push('review came from the same runtime');
+      if (reviewIndependence === 'same-session') reasons.push('review came from the author session');
+      if (reviewIndependence === 'same-runtime' && requireDifferentRuntime) reasons.push('review came from the same runtime');
       if ((review.defects || []).some(d => d.severity === 'blocking')) reasons.push('review lists a blocking defect');
     }
   }
   if (run.steps.some(s => s.status === 'over-budget')) reasons.push('a step ran over budget');
   // The policy the label was computed under travels with it, so a label earned
   // with a relaxed policy (e.g. --allow-same-runtime) is visible in the record.
-  const policy = { requireReview: !!ctx.config.verify.requireReview, requireDifferentRuntime: !!ctx.config.verify.requireDifferentRuntime, requireLeanWhenStated: !!ctx.config.verify.requireLeanWhenStated };
+  const policy = { requireReview: !!ctx.config.verify.requireReview, requireDifferentRuntime: !!requireDifferentRuntime, requireLeanWhenStated: !!ctx.config.verify.requireLeanWhenStated, trustDeclaredRuntime: !!trustDeclaredRuntime };
   const notes = [];
-  if (r.review?.independence === 'same-runtime' && !policy.requireDifferentRuntime) notes.push('review came from the same runtime (allowed by policy for this label)');
+  if (reviewIndependence === 'same-runtime' && !policy.requireDifferentRuntime) notes.push('review came from the same runtime (allowed by policy for this label)');
+  if (sameRuntimeCerts.length) notes.push(`certificate ${sameRuntimeCerts.join(', ')} checked by the same runtime (allowed by policy for this label)`);
+  if (declaredIn.length) notes.push(`${declaredIn.join(', ')}: runtime declared with mc record --as, not observed${policy.trustDeclaredRuntime ? '; trusted by verify.trustDeclaredRuntime' : ', so it counts as the same runtime'}`);
   const claims = readJson(join(work, 'ANSWER.json'), {})?.claims || [];
   const statuses = claims.map(c => String(c?.status || '').toLowerCase());
   if (statuses.length && statuses.every(s => s === 'cited')) notes.push('every claim is cited: the result is a literature lookup, not a new proof');
