@@ -5,7 +5,7 @@ Branch `ishaan/overnight-2026-12-07` on LuxenAI/math-commons, with draft PR [Lux
 ## Deviations from the instructions (defaults taken without asking)
 
 1. **No Lean.** The pinned toolchain download from github.com returned 403 here. The Lean gate is skipped in this container, so a problem with a pinned Lean statement can't be verified here. No problem run tonight had one. CI has Lean.
-2. **No Codex.** I used the manual reviewer path. Fresh Claude workflow agents saw only the packet; each review was followed by two refuters and recorded with `--allow-same-runtime`. So every "verified" below is Claude checked by Claude. Each RESULT.md has that label note, and none counts as *strictly* verified (that needs a different runtime).
+2. **No Codex.** I used the manual reviewer path. Fresh Claude workflow agents saw only the packet; each review was followed by two refuters and recorded with `--allow-same-runtime`. So every "verified" below is Claude checked by Claude. Every verified run's RESULT.md has that label note, and none counts as *strictly* verified (that needs a different runtime).
 3. **Commits** are authored as IshaanAyaan with no co-author or attribution lines. Your instruction overrides the session's default attribution reminder. The fix agents also left attribution out.
 4. **Step timeouts** of 20–28 min came from a gitignored `config.local.json` and `MC_CONFIG` overlays, not the committed config.
 5. **SIG competition.** No "SIG / Susquehanna AI math competition" exists under that name in primary sources. The closest match is the SAIR Understanding Challenge, which Susquehanna co-organizes. I based the practice set on its format. The 20-minute timed attempts are our own choice.
