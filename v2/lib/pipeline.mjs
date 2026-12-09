@@ -1,4 +1,4 @@
-import { cpSync, existsSync, readdirSync, realpathSync } from 'node:fs';
+import { cpSync, existsSync, lstatSync, readdirSync, realpathSync } from 'node:fs';
 import { isAbsolute, join, normalize, relative, resolve, sep } from 'node:path';
 import { leanInfo, loadProblem, statementSha } from './bank.mjs';
 import { certify, checkedIndependence, declaredRuntime, independence } from './certs.mjs';
@@ -330,6 +330,70 @@ function insideWork(work, path, ranIn = work) {
   return full.startsWith(resolve(work) + sep) ? full : null;
 }
 
+// A lexical prefix alone still allows an intermediate link to leave the work tree.
+// Never read a directory, pipe or link as certificate data or a checker.
+function regularInput(root, path, ranIn = root) {
+  const file = insideWork(root, path, ranIn);
+  try {
+    if (file && lstatSync(file).isFile() && realpathSync(file) === resolve(realpathSync(root), relative(root, file))) return file;
+  } catch { /* Missing or inaccessible. */ }
+  return null;
+}
+
+function certificateManifest(work, answer) {
+  const certificates = [], errors = [], names = new Set();
+  for (const [i, cert] of (answer.certificates || []).entries()) {
+    const name = cert?.name;
+    if (typeof name !== 'string' || !/^[a-z0-9][a-z0-9_-]{0,39}$/i.test(name) || names.has(name.toLowerCase())) {
+      errors.push(`certificate #${i + 1} has an invalid or duplicate name`);
+      continue;
+    }
+    names.add(name.toLowerCase());
+    const data = regularInput(work, cert.dataFile);
+    if (!data || !cert.claim?.trim()) {
+      errors.push(`certificate ${name} needs a claim and a regular data file inside work`);
+      continue;
+    }
+    certificates.push({ name, dataFile: rel(work, data), dataSha: 'sha256:' + fileSha256(data), claim: cert.claim, format: cert.format || '' });
+  }
+  for (const claim of answer.claims || []) {
+    if (claim.status !== 'computed') continue;
+    const name = /^cert:([a-z0-9_-]+)(?:\s|$)/i.exec(claim.evidence)?.[1];
+    const cert = certificates.find(c => c.name === name);
+    if (!cert) errors.push(`computed claim ${claim.id} needs evidence starting with cert:<name> for a declared certificate`);
+    // The exact proposition, not just its ID or an author's gloss, reaches the
+    // checker and is covered by claimSha. One data file can support many claims.
+    else cert.claim += `\n[${claim.id}] ${claim.statement}`;
+  }
+  return { certificates, errors };
+}
+
+// Recheck before paying for review and again at write-up, including after a manual pause.
+function certificateErrors(run, requireReceipts) {
+  if (!run.attack) return [];
+  const errors = [...(run.attack.certificateErrors || [])];
+  const work = join(run.dir, 'work'), certs = run.attack.certificates || [];
+  const receipts = run.receipts.certificates || {};
+  const answer = readJson(join(work, 'ANSWER.json'), {});
+  const manifest = answer?.certificates;
+  if (run.attack.answerSha && run.attack.answerSha !== sha256(canonicalJson(answer))) errors.push('submitted answer changed after the attack');
+  if (!run.attack.answerSha && !certs.length && answer.claims?.some(c => c.status === 'computed')) errors.push('computed claim without a certificate');
+  if ((certs.length || manifest) && canonicalJson(manifest) !== canonicalJson(certs)) errors.push('certificate manifest missing or changed');
+  for (const cert of certs) {
+    const c = Object.hasOwn(receipts, cert.name) ? receipts[cert.name] : null;
+    const data = regularInput(work, cert.dataFile);
+    if (!data || 'sha256:' + fileSha256(data) !== cert.dataSha) errors.push(`certificate ${cert.name}: data missing or changed`);
+    if (!c && requireReceipts) errors.push(`certificate ${cert.name}: missing receipt`);
+    if (c?.status !== 'pass') continue;
+    const checker = regularInput(join(run.dir, 'checkers', cert.name), c.checkerFile);
+    if (!checker || 'sha256:' + fileSha256(checker) !== c.checkerSha || c.dataSha !== cert.dataSha ||
+        c.claimSha !== 'sha256:' + sha256(cert.claim) || c.authorIdentity !== run.attack.identity ||
+        !c.checkerIdentity || c.result?.ok !== true) errors.push(`certificate ${cert.name}: stale or incomplete checker receipt`);
+  }
+  for (const name of Object.keys(receipts)) if (!certs.some(c => c.name === name)) errors.push(`certificate ${name}: undeclared receipt`);
+  return errors;
+}
+
 function prepareWork(ctx, run, problem) {
   return dir => {
     const lean = leanInfo(ctx.root, problem);
@@ -384,7 +448,9 @@ function priorRuns(run) {
 async function stageAttack(ctx, run, problem) {
   const work = join(run.dir, 'work');
   const lean = leanInfo(ctx.root, problem);
-  const notes = [];
+  const notes = [
+    'For each computed claim start its evidence with cert:<name> followed by a space and the explanation. Declare that certificate with a nonempty mathematical claim and a regular data file inside work. Use unique names of 1–40 letters, digits, underscores or hyphens starting with a letter or digit. Put optional illustrations outside the claims table. Pure proofs need no certificates.',
+  ];
   if (problem.track === 'benchmark') notes.push(`Benchmark problem: give the answer as the ${problem.answer.kind} kind. The harness scores it against a sealed commitment.`);
   if (problem.track === 'benchmark' && ctx.config.attack?.closedBookBenchmark) notes.push('Closed book: solve from your own knowledge and computation. Do not use the network in any form (no web tools, curl, wget, git clone, pip or package downloads, HTTP from scripts). The transcript is scanned for network use.');
   if (lean) notes.push(`A pinned Lean statement is in lean/Statement.lean (namespace MC). Prove it in lean/Proof.lean as \`theorem MCProof.main : MC.Claim${lean.answerType ? ` (<your answer> : ${lean.answerType})` : ''}\`, importing Statement. No sorry, axioms or native_decide. \`Claim\` is a def, so \`unfold MC.Claim\` (or \`show\`) before \`decide\` or \`omega\`. Check with \`cd lean && lake build\`.`);
@@ -406,6 +472,9 @@ async function stageAttack(ctx, run, problem) {
   if (problem.track === 'benchmark') {
     try { record.canonical = canonicalAnswer(problem.answer.kind, answer.answer); } catch (error) { record.canonical = null; record.parseError = error.message; }
   }
+  const { certificates, errors } = certificateManifest(work, answer);
+  // The reviewer sees the exact claims, file names and hashes via ANSWER.json.
+  if (certificates.length) record.certificates = certificates;
   writeJson(join(work, 'ANSWER.json'), record);
   // Scan the harness's own copy of the transcript: steps/NN-attack/stream.jsonl sits
   // where the attack can write. Only a manual step, which has no live transcript,
@@ -415,13 +484,10 @@ async function stageAttack(ctx, run, problem) {
   run.receipts.peek = { flagged: peeks.length > 0, matches: peeks };
   run.receipts.web = { closedBook: !!step.closedBook, ...webUse(stream) };
   if (!existsSync(join(work, 'PROOF.md'))) writeText(join(work, 'PROOF.md'), `# Proof\n\n${answer.proof || '(the attack step wrote no PROOF.md)'}\n`);
-  const certificates = [];
-  for (const cert of answer.certificates || []) {
-    const data = insideWork(work, cert.dataFile);
-    if (data && existsSync(data)) certificates.push({ name: String(cert.name || 'cert').replace(/[^a-z0-9-]/gi, '-').slice(0, 40), dataFile: rel(work, data), claim: cert.claim || '', format: cert.format || '' });
-  }
   const leanProof = answer.leanProofFile ? insideWork(work, answer.leanProofFile) : null;
   run.attack = { step: step.n, identity: step.identity, certificates, leanProof: leanProof ? rel(work, leanProof) : (lean && existsSync(join(work, 'lean', 'Proof.lean')) ? 'lean/Proof.lean' : null) };
+  run.attack.answerSha = sha256(canonicalJson(record));
+  if (errors.length) run.attack.certificateErrors = errors;
   return { next: 'verify' };
 }
 
@@ -481,12 +547,13 @@ async function stageVerify(ctx, run, problem) {
   // A run that a hard gate has already made unverifiable gets no paid checker or
   // review, since neither can change its label (config.verify.reviewBlockedRuns
   // buys them anyway). computeLabel still lists each blocker as its own reason.
-  let blockers = hardBlockers(ctx, run, lean);
+  let blockers = [...certificateErrors(run, false), ...hardBlockers(ctx, run, lean)];
 
   // 3. Certificates: checker written by a different agent from the data format only.
   run.receipts.certificates ||= {};
   for (const cert of run.attack?.certificates || []) {
-    if (run.receipts.certificates[cert.name]?.status === 'pass') continue;
+    // Never overwrite a failed check as "skipped" after a manual pause.
+    if (Object.hasOwn(run.receipts.certificates, cert.name)) continue;
     if (blockers.length) { run.receipts.certificates[cert.name] = { status: 'skipped', detail: `skipped: ${blockers.join('; ')}` }; continue; }
     const keep = join(run.dir, 'checkers', cert.name);
     const { step, answer } = await isolatedRole(ctx, run, 'cert-check', keep, {
@@ -495,20 +562,29 @@ async function stageVerify(ctx, run, problem) {
     });
     if (step.status === 'pending') return { pending: true };
     // A worker may name its checker by absolute path inside the directory it ran in.
-    const checker = answer && insideWork(keep, answer.checkerFile, resolve(run.dir, step.cwd || keep));
-    if (!checker || !existsSync(checker)) { run.receipts.certificates[cert.name] = { status: 'error', detail: `no checker (${step.status})` }; continue; }
+    const checker = answer && regularInput(keep, answer.checkerFile, resolve(run.dir, step.cwd || keep));
+    if (!checker) {
+      const receipt = { status: 'error', detail: `no checker (${step.status})` };
+      run.receipts.certificates[cert.name] = receipt;
+      writeJson(join(receiptsDir, `cert-${cert.name}.json`), receipt);
+      saveRun(run);
+      blockers = hardBlockers(ctx, run, lean);
+      continue;
+    }
     const receipt = await certify({
       dataFile: join(work, cert.dataFile), checkerFile: checker, language: answer.language === 'node' ? 'node' : 'python',
       claimText: cert.claim, authorIdentity: author, checkerIdentity: step.identity,
       allowSameRuntime: !ctx.config.verify.requireDifferentRuntime, trustDeclaredRuntime: !!ctx.config.verify.trustDeclaredRuntime, cwd: keep,
     });
+    receipt.checkerFile = rel(keep, checker);
     run.receipts.certificates[cert.name] = receipt;
     writeJson(join(receiptsDir, `cert-${cert.name}.json`), receipt);
     saveRun(run);
+    blockers = hardBlockers(ctx, run, lean);
   }
 
   // 4. Independent review bound to the exact files.
-  blockers = hardBlockers(ctx, run, lean);
+  blockers = ctx.config.verify.reviewBlockedRuns ? [] : [...certificateErrors(run, true), ...hardBlockers(ctx, run, lean)];
   if (ctx.config.verify.requireReview && blockers.length) {
     run.receipts.review = { verdict: 'skipped', detail: `skipped: ${blockers.join('; ')}`, boundTo: null };
     writeJson(join(receiptsDir, 'review.json'), run.receipts.review);
@@ -562,6 +638,7 @@ export function computeLabel(ctx, run, problem) {
   if (run.parkReason) reasons.push(`parked at ${run.parkedAt}: ${run.parkReason}`);
   else if (run.stage !== 'writeup' && run.stage !== 'done') reasons.push(`stopped at ${run.stage}`);
   const sameRuntimeCerts = [];
+  reasons.push(...certificateErrors(run, true));
   for (const [name, c] of Object.entries(r.certificates || {})) {
     if (c.status !== 'pass') { reasons.push(`certificate ${name}: ${c.status}`); continue; }
     const ind = independenceOf(c.authorIdentity, c.checkerIdentity, c.independence);

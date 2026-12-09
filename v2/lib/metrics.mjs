@@ -1,5 +1,6 @@
 import { existsSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
+import { evidenceSummary } from './certs.mjs';
 import { readJson, writeJson, writeText } from './util.mjs';
 
 // Headline: tokens per verified result. Every step's runtime-reported tokens
@@ -46,10 +47,19 @@ const labelOf = run => (run.status === 'done' ? run.label : 'incomplete');
 
 function summarize(runs) {
   const s = { runs: runs.length, verified: 0, verifiedStrict: 0, refuted: 0, unverified: 0, incomplete: 0, tokens: 0, cacheReadTokens: 0, outputTokens: 0, costUsd: 0, costReported: 0, usageMissingRuns: 0, tokensComplete: 0, verifiedComplete: 0, verifiedUsageMissing: 0, byRole: {} };
+  s.verifiedEvidence = { certificates: 0, lean: 0, either: 0, answerOnly: 0, incompleteCertificates: 0 };
   for (const run of runs) {
     const label = labelOf(run);
     s[label] = (s[label] || 0) + 1;
     if (strictlyVerified(run)) s.verifiedStrict++;
+    if (label === 'verified') {
+      const e = evidenceSummary(run), counts = s.verifiedEvidence;
+      if (e.certificates === 'checked') counts.certificates++;
+      if (e.lean) counts.lean++;
+      if (e.certificates === 'checked' || e.lean) counts.either++;
+      if (e.certificates === 'none' && !e.lean && e.answer) counts.answerOnly++;
+      if (e.certificates === 'incomplete') counts.incompleteCertificates++;
+    }
     let missing = false, tokens = 0;
     for (const step of run.steps || []) {
       if (step.status === 'pending') continue;
@@ -97,6 +107,7 @@ export function computeMetrics(root, { includeFixtures = false, since = null } =
     runs: runs.map(r => {
       const done = r.status === 'done';
       return {
+        evidence: evidenceSummary(r),
         problem: r.problem, runId: r.runId, track: r.track, tag: r.tag || null, label: labelOf(r), status: r.status || null, stage: r.stage || null, strict: strictlyVerified(r),
         tokens: done ? r.tokens ?? null : (r.steps || []).reduce((n, s) => n + (s.usage?.totalTokens || 0), 0),
         reasons: done ? r.reasons || [] : [`unfinished: ${r.status} at ${r.stage}${r.pending ? `, waiting on a manual ${r.pending.role}` : ''}`],
@@ -130,6 +141,16 @@ export function metricsMarkdown(m) {
   const relaxed = (m.runs || []).filter(r => r.sameRuntimeAllowed && r.label === 'verified').length;
   if (relaxed) lines.push('', `${relaxed} verified run(s) were labelled with a same-runtime review allowed (\`--allow-same-runtime\`).`);
   const o = m.overall;
+  if (o.verifiedEvidence) {
+    lines.push('', '## Machine checks on verified runs', '',
+      '| Track | Verified | Certificates checked | Lean passed | Either or both | Answer only | Incomplete certificates |',
+      '|---|---|---|---|---|---|---|');
+    for (const [track, summary] of Object.entries(m.tracks)) {
+      const e = summary.verifiedEvidence;
+      lines.push(`| ${track} | ${summary.verified} | ${e.certificates} | ${e.lean} | ${e.either} | ${e.answerOnly} | ${e.incompleteCertificates} |`);
+    }
+    lines.push('', 'These counts describe stored receipts. They preserve historical labels. A certificate checks its stated claim only. Answer only means the commitment matched without a certificate or a passing Lean gate. Reviewer independence is counted separately.');
+  }
   if (o.usageMissingRuns) lines.push('', `${o.usageMissingRuns} run(s), ${o.verifiedUsageMissing} of them verified, include a step with no reported usage (a manual step, or a runtime step stopped before it reported usage); their tokens are undercounted, so the per-result figures are lower bounds (≥). Fully metered runs only: ${fmt(o.tokensComplete)} tokens, ${o.verifiedComplete} verified, ${fmt(o.tokensPerVerifiedComplete)} tokens per verified result.`);
   if (o.incomplete) lines.push('', `${o.incomplete} run(s) are unfinished (running, waiting on a manual step, or abandoned): their tokens count and they stay in the solve-rate denominator, but none counts as verified.`);
   if (m.excludedFixtureRuns) lines.push('', `${m.excludedFixtureRuns} fixture run(s) excluded.`);

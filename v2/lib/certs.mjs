@@ -374,3 +374,23 @@ export function receiptCurrent(receipt, { dataFile, checkerFile } = {}) {
     return receipt.dataSha === tag(readFileSync(dataFile)) && receipt.checkerSha === tag(readFileSync(checkerFile));
   } catch { return false; }
 }
+
+// Count historical receipt coverage without rewriting old labels or executing code.
+// Zero passing certificates never establish that an artifact was checked.
+export function evidenceSummary(run) {
+  const r = run.receipts || {};
+  const certs = run.attack?.certificates || [];
+  const received = r.certificates || {};
+  const passed = certs.filter(cert => {
+    const receipt = received[cert.name];
+    return receipt?.status === 'pass' && receipt.result?.ok === true &&
+      receipt.authorIdentity === run.attack.identity && independence(receipt.authorIdentity, receipt.checkerIdentity) !== 'same-session' &&
+      typeof cert.claim === 'string' && receipt.claimSha === tag(cert.claim) &&
+      (!cert.dataSha || receipt.dataSha === cert.dataSha) && [receipt.dataSha, receipt.checkerSha].every(h => /^sha256:[a-f0-9]{64}$/.test(h));
+  }).length;
+  const expected = certs.length;
+  const invalid = !!run.attack?.certificateErrors?.length || Object.keys(received).length !== expected ||
+    new Set(certs.map(c => c.name)).size !== expected || passed !== expected;
+  const certificates = invalid ? 'incomplete' : expected ? 'checked' : run.attack ? 'none' : 'unknown';
+  return { certificates, expected, passed, lean: r.lean?.status === 'pass', answer: r.score?.ok === true };
+}
