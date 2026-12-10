@@ -67,6 +67,7 @@ def main():
         # fast overlap with the trial-division derivation on every full replay.
         run(ROOT / "family/projection.py")
         run(ROOT / "family/projection_check.py", "--limit", 100_000_000)
+        run(ROOT / "family/cofactor.py")
 
 
 if __name__ == "__main__":
