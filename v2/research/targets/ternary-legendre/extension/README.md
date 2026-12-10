@@ -1,10 +1,10 @@
 # An affine symmetry obstruction at 53 and 59
 
 <!-- digest -->
-At lengths 53 and 59, a ternary Legendre pair would have **at least one word with trivial affine stabilizer**, even allowing a simultaneous permutation of its symbols. The other word may still have symmetries. This leaves unrestricted existence open at both lengths.
+At lengths 53 and 59, a ternary Legendre pair would have **at least one word with trivial affine stabilizer**, even allowing a simultaneous permutation of its symbols. A [separate exact spectral search](conjugate.md) rules out a conjugate reflection on either component, even when the other word is unrestricted. Ordinary reflection of one component is treated below. This leaves unrestricted existence open at both lengths.
 <!-- /digest -->
 
-A symmetry means an affine permutation of the positions $j\mapsto uj+t$ and a permutation of the three symbols carrying a word to itself. Each word is allowed its own symmetry, center and symbol permutation. The finite part of the proof excludes pairs of reflection-symmetric words. The remaining types are excluded algebraically.
+A symmetry means an affine permutation of the positions $j\mapsto uj+t$ and a permutation of the three symbols carrying a word to itself. Each word is allowed its own symmetry, center and symbol permutation. The finite part of the proof excludes pairs of reflection-symmetric words. The mixed and conjugate-reflected two-word types are excluded algebraically. A stronger [one-word bound](conjugate.md) gives the exact minimum peak power for conjugate reflections.
 
 ## Why reflections suffice
 
