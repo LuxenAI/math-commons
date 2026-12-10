@@ -1,8 +1,8 @@
-**Decision:** needs-clarification for the universal claim (9 December 2026, Arizona). The [119 and 275 target](../../../bank/open/ternary-legendre-119-275.json) is eligible for retrospective verification. Local evidence was available to the screener.
+**Decision on 10 December 2026.** The universal claim has a deposited computational disproof. Review its coverage before treating it as independently established here. The [119 and 275 target](../../../bank/open/ternary-legendre-119-275.json) is eligible for retrospective verification. Local evidence was available to the screener.
 
 <!-- digest -->
 Earlier public certificates cover every admissible length through 44. Our length-35 pair is equivalent to the first archived example.
-Blackthorn reports nonexistence at 47, 50 and 56. The public formalization covers lemmas. His census archive was still reserved at this check.
+Blackthorn reports nonexistence at 47, 50 and 56. The [archive audit](census/README.md) distinguishes checked results from remaining coverage assumptions.
 No matching construction at 119 or 275 surfaced in this search. Priority and method novelty remain unconfirmed.
 <!-- /digest -->
 
@@ -21,6 +21,7 @@ Kotsireas, Liu and Winterhof, [*k*-ary Legendre pairs, v1, Conjecture 10, p. 13]
 | Nov 27 | [Hamor v1.2](https://zenodo.org/records/24601263). I checked all five [listed representatives](https://github.com/michaelhamor/ternary-legendre-pair-38/blob/v1.2/classes38_annotated.txt) at each of 37 shifts, obtaining $(24,26,26)$ throughout. | Length 38 is settled. Completeness of the five-class census is Hamor's claim. I checked existence only. |
 | Nov 28 | [Cannon's priority correction](https://zenodo.org/records/24630538). I checked the four [displayed pairs](https://github.com/Mike-Cannon/ternary-legendre-pairs/blob/main/README.md) at every shift. | Confirms the earlier positive results through 44. |
 | Dec 9 | [Blackthorn's companion](https://github.com/benblackthorn/formalizations/tree/2b65ec37034d704c99a80e1992bdfea35cb6968d/cyclic-ternary-census) reports a census through 50 and at 56, including unrestricted negatives at 47, 50, 56. The [manifest](https://github.com/benblackthorn/formalizations/blob/2b65ec37034d704c99a80e1992bdfea35cb6968d/cyclic-ternary-census/palomar/formalization.yaml) covers integral complements and an inert-prime obstruction. | The [project index](https://github.com/benblackthorn/formalizations/blob/2b65ec37034d704c99a80e1992bdfea35cb6968d/README.md) says reserved DOI and unregistered Palomar entry. Exhaustiveness requires the separate computation. Treat the claimed disproof as pending review. |
+| Dec 10 | [Blackthorn, v1.0.0](https://doi.org/10.5281/zenodo.24992746). The released deposit supplies the article, data and supplement. We verified the five file hashes, the 155 positive orbits, support classes and terminal exclusions at [47](census/README.md) and a different lift obstruction on every supplied parent at [50](negative/README.md). | The source reports a computational disproof. A full independent search replay remains outstanding. Its first undecided length is 53. |
 
 ### Comparison at length 35
 
@@ -44,13 +45,13 @@ One verified exhaustive negative at an admissible length refutes the conjecture.
 
 ## Attacks
 
-1. At 47, 50 or 56, obtain the census supplement. Audit the passage from arbitrary words to canonical representatives, the pruning inequalities and exact verification of every surviving branch. First compare small counts against independent brute force.
+1. At 47, audit the step from supports to a complete bank of fillings and the production joins. At 50, independently regenerate the parent list. The [replay notes](census/README.md) record coverage so far.
 2. For product constructions, test the short factors at every local shift before expanding the full word. Track which conditions come from a particular distinguished column.
 3. At $n=3h-1$, try constructing cyclic partitions with sizes $(h-1,h,h)$ and index $h-1$. Check the match count first at shifts of each prime order, then at every shift. A failed partition only excludes conjugate partners in that search class.
 
 ## Search failures and limits
 
-OpenAlex work W7239348153 reported zero indexed citations and its citing-works endpoint returned zero rows. Title and phrase searches nonetheless found four separate deposits. Scholar was inaccessible and Semantic Scholar returned HTTP 429. The native arXiv all-fields page and export API found the source. Full-text coverage came from indexed web searches and direct PDF inspection, with incomplete coverage of recent manuscripts. Zenodo and DataCite both returned 404 for the reserved 10.5281/zenodo.24992746. GitHub searches have ranking limits. General web indexing missed several directly accessible archives. This screen did not replay external Lean builds or full census searches. Refresh these records before any priority claim.
+OpenAlex work W7239348153 reported zero indexed citations and its citing-works endpoint returned zero rows. Title and phrase searches nonetheless found four separate deposits. Scholar was inaccessible and Semantic Scholar returned HTTP 429. The native arXiv all-fields page and export API found the source. Full-text coverage came from indexed web searches and direct PDF inspection, with incomplete coverage of recent manuscripts. On December 9, Zenodo and DataCite both returned 404 for the reserved DOI. We retrieved the deposit from Zenodo on December 10. GitHub searches have ranking limits. General web indexing missed several directly accessible archives. This screen did not replay external Lean builds or full census searches. Refresh these records before any priority claim.
 
 <details>
 <summary>Exact search strings and coverage by venue</summary>
