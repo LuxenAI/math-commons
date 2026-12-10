@@ -18,6 +18,20 @@ We checked all five downloaded SHA-256 digests against the published manifest. T
 * **Two different retained counts.** The original search reports 111,437,696,977 rows, the second 111,437,697,906. The two orders used to choose representatives can switch which of the two common colours is fixed. The exact powers agree up to permutation, while rounded pruning near the boundary can retain different extra rows. The supplied 14-word comparison replay gave six versus eight retained, and strict lower bounds above the cap 96 for every one of those 14 words. This checks the mechanism on those examples. It does not reconcile the full difference of 929.
 * **Coverage limit.** These runs used the deposited implementations for the support generation and small-cell controls. We did not reconstruct the entire 1.79 TB bank or repeat the two production joins. The [formal companion](https://github.com/benblackthorn/formalizations/tree/2b65ec37034d704c99a80e1992bdfea35cb6968d/cyclic-ternary-census) proves arithmetic statements including the rejection of listed orientations. The list's completeness depends on the search. The article and archive deserve attribution for the census and its exclusions.
 
+## The offline bundle check
+
+The published verifier returned [a verified receipt](bundle-receipt.json) for 918 files and 18 claims. Its manifest SHA-256 was `3b36ceb5919f659d881999efa67e379e45330b38e5d0ca8fa6ed128f9c96a7c2`, matching the extracted manifest. The receipt preserves the JSON fields with indentation added. The verified source tree is `2b88f567aa3080850f9a66523c7a8912640c04ab`.
+
+The verifier re-enumerated complete domains at 2, 5, 8, 11 and 14. At the 13 larger lengths it checked the sealed work-unit records, their coverage accounting and the orbit data. The execution records are unsigned. The data README also explains that one build used on 213 of 1,025 attempts at 47 and 28 of 100 at 56 is absent from the signed code-audit records. Both builds are pinned to the same source tree. This limits what the signatures establish about the executed programs.
+
+For a replay, use a fresh extraction of `cyclic-ternary-census-data.tar.zst` with Python 3.14 and its locked dependencies. Follow the archive README for setup. Run this command from its root, keeping any output outside the extracted directory.
+
+```sh
+python3.14 -B -m autocorrelation_sequences verify-bundle .
+```
+
+Our offline run used the package from `src` and the hash-checked dependencies in a separate directory on the Python import path. The data README gives the equivalent locked `uv` invocation. A successful receipt establishes the stated checks on the deposit. An independent reconstruction of the large searches would answer a different question.
+
 ## An independent test for every recombination of the terminal words
 
 For a word $x$ write $m_x(s)$ for its number of matches at shift $s$ minus 15. Taking real parts in the pair equation forces $m_x(s)+m_y(s)=0$ for all nonzero $s$. A unit decimation permutes these values, a translation preserves them, and any alphabet permutation preserves equality. They agree at $s$ and $-s$. Thus the sorted 23 values must be negatives as multisets. This alone rejects each of the 794 recorded pairings.
