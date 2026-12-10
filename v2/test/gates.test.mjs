@@ -283,3 +283,32 @@ test('an oversized prompt costs no model calls, changed targets cannot resume', 
   writeJson(join(root, 'bank', 'benchmark', p.id + '.json'), { ...p, statement: 'Now solve a completely different problem.' });
   await assert.rejects(advance(ctx, run), { code: 'TARGET_CHANGED' });
 });
+
+test('a correct partial proof cannot close an open problem, even with a passing review', async () => {
+  const submit = attack(null, { answer: { claims: [{ id: 'C', statement: 'Bound', status: 'proved', evidence: 'Proof' }] } });
+  for (const scope of ['partial', 'undetermined', 'full']) {
+    const id = 'fx-scope-' + scope;
+    const verdict = review();
+    verdict.answer.scope = scope;
+    const { ctx } = makeRoot({ problems: [open(id)], script: { screen: eligible, attack: submit, review: verdict } });
+    const run = await runProblem(ctx, id);
+    assert.equal(run.receipts.review.scope, scope);
+    assert.equal(run.label, scope === 'full' ? 'verified' : 'unverified', run.reasons.join(' '));
+  }
+});
+
+test('a manual open review must record a scope before the harness accepts it', async () => {
+  const id = 'fx-manual-open';
+  const { root, ctx } = makeRoot({ problems: [open(id)], script: { screen: eligible, attack: attack(null) } });
+  const run = await advance(ctx, newRun(ctx, id, { author: 'claude', reviewer: 'manual' }));
+  assert.equal(run.pending.role, 'review');
+  const file = join(root, 'reviewer.json');
+  const response = { verdict: 'pass', summary: 'Checked a subcase', checked: ['x'], defects: [] };
+  writeJson(file, response);
+  assert.throws(() => recordManual(run, file, 'codex-cloud:manual:s2'), { code: 'BAD_ANSWER' });
+  writeJson(file, { ...response, scope: 'partial' });
+  recordManual(run, file, 'codex-cloud:manual:s2');
+  const done = await advance(ctx, run);
+  assert.equal(done.receipts.review.scope, 'partial');
+  assert.equal(done.label, 'unverified');
+});

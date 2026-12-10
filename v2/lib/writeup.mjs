@@ -16,6 +16,7 @@ export function resultMarkdown(run, problem) {
     `# ${problem.title}`, '',
     `**Label: ${run.label}**${run.fixture ? ' (fixture run, not counted)' : ''} · problem \`${problem.id}\` (${problem.track}) · run \`${run.runId}\``, '',
   ];
+  if (problem.track === 'open') lines.push('**Reviewer scope** ' + (r.review?.scope || 'undetermined') + '. A local run does not establish priority or independent-owner acceptance.', '');
   if (run.reasons?.length) lines.push('Why not verified:', ...run.reasons.map(x => `- ${x}`), '');
   if (run.labelNotes?.length) lines.push('Label notes:', ...run.labelNotes.map(x => `- ${x}`), '');
   if (run.policy && !run.policy.requireDifferentRuntime) lines.push('Policy: a review from the same runtime was allowed for this label (`--allow-same-runtime`).', '');

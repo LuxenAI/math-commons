@@ -1,5 +1,6 @@
 import { cpSync, existsSync, lstatSync, readdirSync, realpathSync } from 'node:fs';
 import { isAbsolute, join, normalize, relative, resolve, sep } from 'node:path';
+import { attackLead } from './atlas.mjs';
 import { leanInfo, loadProblem, statementSha } from './bank.mjs';
 import { certify, checkedIndependence, declaredRuntime, independence } from './certs.mjs';
 import { changedFiles, digestFiles, isolatedDir, keepOutputs } from './isolation.mjs';
@@ -129,6 +130,17 @@ export function webUse(streamText) {
   return out;
 }
 
+// Both streamed and manual reviewers use the same strict schema. Preserve
+// benchmark compatibility and require a separate scope decision for open work.
+function roleSchema(root, role, track) {
+  const schema = readJson(join(root, 'schemas', `${role}.json`));
+  if (schema && role === 'review' && track === 'open') {
+    schema.properties.scope = { type: 'string', enum: ['full', 'partial', 'undetermined'] };
+    schema.required.push('scope');
+  }
+  return schema;
+}
+
 async function modelStep(ctx, run, role, { files = [], notes = [], cwd, prepare = null, boundTo = null }) {
   const runtime = routeRole(ctx, run, role);
   const settings = runtimeSettings(ctx, runtime, role, loadProblem(ctx.root, run.problem));
@@ -141,7 +153,7 @@ async function modelStep(ctx, run, role, { files = [], notes = [], cwd, prepare 
   const problem = loadProblem(ctx.root, run.problem);
   const lessons = lessonsFor(ctx.root, { role, problem, config: ctx.config });
   const packet = buildPacket({ role, problem, statementSha: run.statementSha, files, notes, lessons, budgetTokens, cwd, config: ctx.config, root: ctx.root });
-  const schema = readJson(join(ctx.root, 'schemas', `${role}.json`));
+  const schema = roleSchema(ctx.root, role, run.track);
   const step = { n, stage: run.stage, role, runtime, model: settings.model, budgetTokens, packetTokensEstimate: packet.tokens, lessons: lessons.map(l => l.from), closedBook: !!settings.closedBook, dir: rel(run.dir, dir), cwd: relInside(run.dir, cwd), startedAt: now() };
   // The hash of the files this packet shows. A manual step is answered later, so the
   // verdict binds to what the packet showed, not to the files present at record time.
@@ -188,7 +200,7 @@ export function recordManual(run, answerFile, identity, { root = join(run.dir, '
   if (!MANUAL_IDENTITY.test(identity || '')) throw new McError('BAD_IDENTITY', `"${identity}" is not <declared>:manual:<session> (letters, digits, dot, dash, underscore)`);
   const answer = readJson(answerFile);
   if (!answer || typeof answer !== 'object' || Array.isArray(answer)) throw new McError('BAD_ANSWER', `${answerFile} is not a JSON object`);
-  const schema = readJson(join(root, 'schemas', `${step.role}.json`));
+  const schema = roleSchema(root, step.role, run.track);
   if (!schema) throw new McError('NO_SCHEMA', `schemas/${step.role}.json not found under ${root}`);
   const errors = schemaErrors(schema, answer);
   if (errors.length) throw new McError('BAD_ANSWER', `${answerFile} does not match schemas/${step.role}.json: ${errors.join('; ')}`);
@@ -451,6 +463,7 @@ async function stageAttack(ctx, run, problem) {
   const work = join(run.dir, 'work');
   const lean = leanInfo(ctx.root, problem);
   const notes = [
+    ...attackLead(ctx.root, problem),
     'For each computed claim start its evidence with cert:<name> followed by a space and the explanation. Declare that certificate with a nonempty mathematical claim and a regular data file inside work. Use unique names of 1–40 letters, digits, underscores or hyphens starting with a letter or digit. Put optional illustrations outside the claims table. Pure proofs need no certificates.',
   ];
   if (problem.track === 'benchmark') notes.push(`Benchmark problem: give the answer as the ${problem.answer.kind} kind. The harness scores it against a sealed commitment.`);
@@ -600,6 +613,7 @@ async function stageVerify(ctx, run, problem) {
     if (lean) files.push({ label: 'Pinned Lean statement', path: lean.statementFile, display: 'Statement.lean' });
     if (run.attack?.leanProof) files.push({ label: 'Lean proof', path: join(work, run.attack.leanProof), display: 'Proof.lean' });
     const receiptLines = [];
+    if (problem.track === 'open') receiptLines.push('Set scope to full only if the result settles the exact question. Use partial for a restricted result even if correct, and undetermined for an unresolved gap. A pass on a restricted lemma does not close the question.');
     // The score is enforced by computeLabel; telling the reviewer it matched would anchor the review.
     if (run.receipts.score && !run.receipts.score.ok) receiptLines.push('Answer check: does not match the sealed answer.');
     if (run.receipts.lean) receiptLines.push(`Lean gate: ${run.receipts.lean.status}${run.receipts.lean.checks ? ` (${run.receipts.lean.checks.filter(c => !c.ok).map(c => c.name).join(', ') || 'all checks passed'})` : ''}.`);
@@ -612,7 +626,7 @@ async function stageVerify(ctx, run, problem) {
     if (answer) {
       const ind = checkedIndependence(author, step.identity, { trustDeclared: !!ctx.config.verify.trustDeclaredRuntime });
       // A manual review keeps the hash taken when its packet was written.
-      run.receipts.review = { verdict: answer.verdict, defects: answer.defects || [], summary: answer.summary || '', checked: answer.checked || [], boundTo: step.boundTo ?? boundTo, reviewer: step.identity, author, ...ind, at: now() };
+      run.receipts.review = { verdict: answer.verdict, scope: answer.scope, defects: answer.defects || [], summary: answer.summary || '', checked: answer.checked || [], boundTo: step.boundTo ?? boundTo, reviewer: step.identity, author, ...ind, at: now() };
     } else run.receipts.review = { verdict: 'missing', detail: step.status, boundTo: null };
     writeJson(join(receiptsDir, 'review.json'), run.receipts.review);
     saveRun(run);
@@ -658,7 +672,7 @@ export function computeLabel(ctx, run, problem) {
     const review = r.review;
     if (!review || review.verdict !== 'pass') reasons.push(`review ${review?.verdict || 'missing'}`);
     else {
-      if (existsSync(work) && review.boundTo !== reviewHash(work)) reasons.push('review is stale (files changed after review)');
+      if ((run.attack || existsSync(work)) && review.boundTo !== reviewHash(work)) reasons.push('review is stale (files changed after review)');
       if (reviewIndependence === 'same-session') reasons.push('review came from the author session');
       if (reviewIndependence === 'same-runtime' && requireDifferentRuntime) reasons.push('review came from the same runtime');
       if ((review.defects || []).some(d => d.severity === 'blocking')) reasons.push('review lists a blocking defect');
@@ -674,6 +688,14 @@ export function computeLabel(ctx, run, problem) {
   if (declaredIn.length) notes.push(`${declaredIn.join(', ')}: runtime declared with mc record --as, not observed${policy.trustDeclaredRuntime ? '; trusted by verify.trustDeclaredRuntime' : ', so it counts as the same runtime'}`);
   const claims = readJson(join(work, 'ANSWER.json'), {})?.claims || [];
   const statuses = claims.map(c => String(c?.status || '').toLowerCase());
+  if (problem.track === 'open') {
+    if (!run.attack) reasons.push('missing open-track submission');
+    if (!policy.requireReview) reasons.push('open-track review disabled');
+    if (r.screen?.verdict !== 'eligible' || r.screen.statementSha !== run.statementSha) reasons.push('missing eligible screen for this statement');
+    if (r.review?.scope !== 'full' || r.review?.verdict !== 'pass') reasons.push('full resolution not confirmed by review');
+    if (!statuses.some(s => s === 'proved' || s === 'computed')) reasons.push('no proved or computed open-track claim');
+    if (!regularInput(work, 'PROOF.md') || !readText(join(work, 'PROOF.md'), '').trim()) reasons.push('missing open-track proof');
+  }
   if (statuses.length && statuses.every(s => s === 'cited')) notes.push('every claim is cited: the result is a literature lookup, not a new proof');
   if (problem.answer?.kind === 'boolean') notes.push('boolean answer: the commitment check alone has a 50% guess rate');
   const web = r.web;

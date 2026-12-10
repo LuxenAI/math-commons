@@ -6,6 +6,10 @@ decide whether those claims imply the result and whether the formal and informal
 statements agree. The v2 label alone does not establish priority or independent
 acceptance on the shared research ledger.
 
+## What did the review settle?
+
+Open-track reviewers return `scope` alongside `verdict`. Use `full` for the exact question, `partial` for a narrower result, and `undetermined` for an unresolved implication. A correct restricted theorem can receive a passing review and still leave the run unverified. A full pass also needs an eligible screen bound to the statement, a nonempty proof and a proved or computed claim. Benchmark answers keep their original schema. Manual reviewers use the same rule as CLI reviewers.
+
 ## A minimal attack record
 
 When a proof depends on computation, mark the claim `computed`. Start its

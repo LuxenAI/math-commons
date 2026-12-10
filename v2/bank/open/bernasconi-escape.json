@@ -1,0 +1,11 @@
+{
+  "id": "bernasconi-escape",
+  "track": "open",
+  "title": "Which traps control Bernasconi annealing difficulty beyond 30 spins?",
+  "statement": "Local follow-up, not a conjecture attributed to the cited authors. On the open binary spin chain of even length N > 30 with E(s) = sum over 1 <= k < N of (sum over 0 <= i < N-k of s_i s_(i+k))^2 and spins in {-1,1}, use single-spin moves. Let E* be the ground energy. A trap has no strictly improving neighbor. For e=E(s)>E*, let B(s) be the minimum over paths from s to any lower-energy state of the maximum path energy minus e. Is the maximum of B(s)/(e-E*) attained by a trap of the lowest nonground trap energy for every such N? A counterexample needs both a strict higher-tier lower bound and an upper bound for every first-tier trap. A positive answer for one size is a finite partial result only. Report any size with no nonground traps separately and restrict the question to sizes where at least one exists.",
+  "source": {
+    "url": "https://arxiv.org/abs/cond-mat/0006478",
+    "citation": "Ferreira et al., equations 14–17, and Kale and Basu, arXiv:2611.19301v1, Section 2.2. The comparison is a Math Commons follow-up."
+  },
+  "tags": ["statistical-physics", "optimization", "exact-search"]
+}
