@@ -75,4 +75,4 @@ Run `python3 -IB cofactor.py` here to check all nine cases, or `python3 -IB cofa
 |29|87,196|36,317|0|
 |31|98,581|40,913|0|
 
-A separate local check ran the unmasked square test for all 3,293 retained cases at $S=5,7$. It agreed on every case. The proof leaves $S\ge37$ and general composite cofactors open.
+A separate local check ran the unmasked square test for all 3,293 retained cases at $S=5,7$. It agreed on every case. The [linear bound](k-two.md) further restricts each full prime power of $d$ when $k=ST$. The general case remains open.
