@@ -1,7 +1,7 @@
 # Arithmetic restrictions at seventeen columns
 
 <!-- digest -->
-For the [arbitrary exceptional-column model at $q=17$](short-columns.md#3-the-two-punctured-factors-at-equality), the known solution at $p=7$ is the only one with **at most two distinct prime factors of $p$**, and the only square-free one with **at most three**. Any further $p$ is at least 4,255. We also restrict the primitive horizontal spectrum when $p$ has at most five distinct prime factors. These are necessary conditions in this model.
+For the [arbitrary exceptional-column model at $q=17$](short-columns.md#3-the-two-punctured-factors-at-equality), the known solution at $p=7$ is the only one with **at most two distinct prime factors of $p$**, and the only square-free one with **at most three**. Any further $p$ is at least 4,255. We also restrict the primitive horizontal spectrum when $p$ has at most seven distinct prime factors. These are necessary conditions in this model.
 <!-- /digest -->
 
 ## Row sums and spectrum
@@ -40,13 +40,24 @@ At every order $r^h s^j$ with $r^h\mid d$, $s^j\mid k$ nontrivial prime powers, 
 
 ## Two bounds on the support
 
-For $p$ with at most five distinct prime factors **both $\alpha_i$ are active at order $p$**. Otherwise Parseval for the inactive word gives
+For $p$ with at most seven distinct prime factors **both $\alpha_i$ are active at order $p$**. This sharpens the five-prime restriction in commit `3ce55458` by summing the energy of a row and the opposite exceptional column.
+
+Indeed $64k^2+d^2=64u^2+(8u+1)^2=16p+1$ for either sign of $u$. Parseval therefore gives the exact budget for $i\ne j$:
 
 $$
- p^2-4k^2\le(p-1-\varphi(p))\frac{17p+1}{8}.
+ \sum_{\chi\ne1}(16X_j(\chi)+Y_i(\chi))
+ =16(p^2-4k^2)+p^2-d^2
+ =17p^2-16p-1=\frac{(p-1)L}{2}.
 $$
 
-But $\varphi(p)/p\ge(4/5)(6/7)(10/11)(12/13)(16/17)>0.54$, since $2,3\nmid p$. Dividing the displayed inequality by $p^2$, its right side is less than $0.46(17+1/p)/8<0.98$ while its left side is $1-4/d^2>0.99$. This proves the support claim. When $p$ has only two distinct prime factors, $k,d$ must each be nontrivial prime powers. The mixed-order assertion at $m=p$ contradicts this support claim. A prime power $p$ itself cannot split into these two coprime factors.
+If both rows were absent at primitive order, then $\varphi(p)L\le2(p^2-d^2)$ by the combined exceptional-column budget. If only $\alpha_i$ were absent there, then $Y_j=0$ and $16X_j+Y_i=L$ at each primitive character. In either case $\varphi(p)\le(p-1)/2$. This is impossible because $2,3,17\nmid p$ and
+
+$$
+ \frac{\varphi(p)}p\ge
+ \prod_{r\in\{5,7,11,13,19,23,29\}}(1-1/r)>\frac12.
+$$
+
+When $p$ has only two distinct prime factors, $k,d$ must each be nontrivial prime powers. The mixed-order assertion at $m=p$ contradicts this support claim. A prime power $p$ itself cannot split into these two coprime factors.
 
 A second bound applies for every $p\ne7$. If $\gamma_i$ has period $p/h$ then at most $p/h-1$ nonzero frequencies can be active, so
 
