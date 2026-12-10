@@ -139,6 +139,9 @@ def point_transitive():
             levels = [walsh_sums(p, d) for p in profiles(n, d, 1)]
             kept = [a for a in levels if a[0]**2 + sum(map(abs, a[1:])) <= 4**(d-1)]
             require((len(levels), len(kept)) == pair)
+            if (n, d) == (19, 6):
+                require(sorted(kept) == [[-6, 0, 114, 0, -418, 0, 342],
+                                         [13, 0, 57, 0, -361, 0, 323]])
             print(f"Point-transitive ({n},{d})  {len(levels)} -> {len(kept)} profiles")
 
 

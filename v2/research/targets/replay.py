@@ -9,6 +9,7 @@ def main():
     for name in (
         "c37-orbits/check.py",
         "c37-orbits/dual.py",
+        "c37-orbits/n19/odd.py",
         "c37-weighted/check.py",
         "c37-block/aggregate.py",
         "c37-block/check.py",

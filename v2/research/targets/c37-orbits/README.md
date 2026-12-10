@@ -201,6 +201,9 @@ For example the only profile at $(14,5)$ has level sums
 $(2,28,-28,-112,42,84)$, giving $298>256$. At $(20,6)$ the four
 lower bounds are $1304,1084,1144,1402$, all above $1024$.
 
+At $(19,6)$ both surviving profiles [force complement symmetry](n19/README.md)
+on the full truth table. This leaves an even-frequency search.
+
 ## Replay and next test
 
 Run `python3 -I -B check.py` here with Python 3.9 or newer. It checks a six-bit
