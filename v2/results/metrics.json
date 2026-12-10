@@ -35,6 +35,13 @@
         "tokens": 284381
       }
     },
+    "verifiedEvidence": {
+      "certificates": 4,
+      "lean": 3,
+      "either": 7,
+      "answerOnly": 4,
+      "incompleteCertificates": 0
+    },
     "tokensPerVerified": 412324,
     "tokensPerStrictVerified": null,
     "tokensPerVerifiedComplete": 2514793,
@@ -72,6 +79,13 @@
           "tokens": 154737
         }
       },
+      "verifiedEvidence": {
+        "certificates": 4,
+        "lean": 3,
+        "either": 7,
+        "answerOnly": 4,
+        "incompleteCertificates": 0
+      },
       "tokensPerVerified": 206694,
       "tokensPerStrictVerified": null,
       "tokensPerVerifiedComplete": 252860,
@@ -103,6 +117,13 @@
           "steps": 1,
           "tokens": 284381
         }
+      },
+      "verifiedEvidence": {
+        "certificates": 0,
+        "lean": 0,
+        "either": 0,
+        "answerOnly": 0,
+        "incompleteCertificates": 0
       },
       "tokensPerVerified": null,
       "tokensPerStrictVerified": null,
@@ -138,6 +159,13 @@
           "tokens": 1108709
         }
       },
+      "verifiedEvidence": {
+        "certificates": 1,
+        "lean": 0,
+        "either": 1,
+        "answerOnly": 2,
+        "incompleteCertificates": 0
+      },
       "tokensPerVerified": 464363,
       "tokensPerStrictVerified": null,
       "tokensPerVerifiedComplete": null,
@@ -165,6 +193,13 @@
           "steps": 3,
           "tokens": 298483
         }
+      },
+      "verifiedEvidence": {
+        "certificates": 0,
+        "lean": 0,
+        "either": 0,
+        "answerOnly": 2,
+        "incompleteCertificates": 0
       },
       "tokensPerVerified": 149242,
       "tokensPerStrictVerified": null,
@@ -194,6 +229,13 @@
           "tokens": 1247428
         }
       },
+      "verifiedEvidence": {
+        "certificates": 0,
+        "lean": 0,
+        "either": 0,
+        "answerOnly": 0,
+        "incompleteCertificates": 0
+      },
       "tokensPerVerified": null,
       "tokensPerStrictVerified": null,
       "tokensPerVerifiedComplete": null,
@@ -221,6 +263,13 @@
           "steps": 3,
           "tokens": 405042
         }
+      },
+      "verifiedEvidence": {
+        "certificates": 2,
+        "lean": 0,
+        "either": 2,
+        "answerOnly": 0,
+        "incompleteCertificates": 0
       },
       "tokensPerVerified": 202521,
       "tokensPerStrictVerified": null,
@@ -250,6 +299,13 @@
           "tokens": 259459
         }
       },
+      "verifiedEvidence": {
+        "certificates": 1,
+        "lean": 0,
+        "either": 1,
+        "answerOnly": 0,
+        "incompleteCertificates": 0
+      },
       "tokensPerVerified": 259459,
       "tokensPerStrictVerified": null,
       "tokensPerVerifiedComplete": null,
@@ -261,6 +317,13 @@
   "excludedFixtureRuns": 0,
   "runs": [
     {
+      "evidence": {
+        "certificates": "none",
+        "expected": 0,
+        "passed": 0,
+        "lean": true,
+        "answer": true
+      },
       "problem": "abundancy-3",
       "runId": "20261130-042525-7802",
       "track": "benchmark",
@@ -279,6 +342,13 @@
       "usageMissingSteps": 1
     },
     {
+      "evidence": {
+        "certificates": "unknown",
+        "expected": 0,
+        "passed": 0,
+        "lean": false,
+        "answer": false
+      },
       "problem": "degree-sensitivity-c37",
       "runId": "20261207-055536-c98f",
       "track": "open",
@@ -300,6 +370,13 @@
       "usageMissingSteps": 0
     },
     {
+      "evidence": {
+        "certificates": "none",
+        "expected": 0,
+        "passed": 0,
+        "lean": false,
+        "answer": true
+      },
       "problem": "fc-erdos-1080",
       "runId": "20261207-052943-ef3e",
       "track": "benchmark",
@@ -321,6 +398,13 @@
       "usageMissingSteps": 1
     },
     {
+      "evidence": {
+        "certificates": "incomplete",
+        "expected": 1,
+        "passed": 0,
+        "lean": false,
+        "answer": true
+      },
       "problem": "fc-erdos-24",
       "runId": "20261207-052942-0e4d",
       "track": "benchmark",
@@ -345,6 +429,13 @@
       "usageMissingSteps": 3
     },
     {
+      "evidence": {
+        "certificates": "none",
+        "expected": 0,
+        "passed": 0,
+        "lean": false,
+        "answer": true
+      },
       "problem": "fc-erdos-240",
       "runId": "20261207-052944-1ef4",
       "track": "benchmark",
@@ -367,6 +458,13 @@
       "usageMissingSteps": 1
     },
     {
+      "evidence": {
+        "certificates": "unknown",
+        "expected": 0,
+        "passed": 0,
+        "lean": false,
+        "answer": false
+      },
       "problem": "fc-erdos-307",
       "runId": "20261207-050656-4b5e",
       "track": "open",
@@ -388,6 +486,13 @@
       "usageMissingSteps": 0
     },
     {
+      "evidence": {
+        "certificates": "checked",
+        "expected": 1,
+        "passed": 1,
+        "lean": false,
+        "answer": true
+      },
       "problem": "fc-erdos-473",
       "runId": "20261207-050650-34eb",
       "track": "benchmark",
@@ -409,6 +514,13 @@
       "usageMissingSteps": 2
     },
     {
+      "evidence": {
+        "certificates": "none",
+        "expected": 0,
+        "passed": 0,
+        "lean": false,
+        "answer": true
+      },
       "problem": "fc-erdos-540",
       "runId": "20261207-050654-1e96",
       "track": "benchmark",
@@ -430,6 +542,13 @@
       "usageMissingSteps": 1
     },
     {
+      "evidence": {
+        "certificates": "none",
+        "expected": 0,
+        "passed": 0,
+        "lean": false,
+        "answer": true
+      },
       "problem": "fc-erdos-823",
       "runId": "20261207-050652-55ae",
       "track": "benchmark",
@@ -451,6 +570,13 @@
       "usageMissingSteps": 1
     },
     {
+      "evidence": {
+        "certificates": "none",
+        "expected": 0,
+        "passed": 0,
+        "lean": true,
+        "answer": true
+      },
       "problem": "frobenius-6-9-20",
       "runId": "20261130-042510-4340",
       "track": "benchmark",
@@ -469,6 +595,13 @@
       "usageMissingSteps": 1
     },
     {
+      "evidence": {
+        "certificates": "none",
+        "expected": 0,
+        "passed": 0,
+        "lean": true,
+        "answer": true
+      },
       "problem": "frobenius-6-9-20",
       "runId": "20261130-045646-6c56",
       "track": "benchmark",
@@ -487,6 +620,13 @@
       "usageMissingSteps": 0
     },
     {
+      "evidence": {
+        "certificates": "checked",
+        "expected": 1,
+        "passed": 1,
+        "lean": false,
+        "answer": true
+      },
       "problem": "sig-u-discrete-chebyshev-6-14",
       "runId": "20261207-055617-9218",
       "track": "benchmark",
@@ -507,6 +647,13 @@
       "usageMissingSteps": 2
     },
     {
+      "evidence": {
+        "certificates": "checked",
+        "expected": 1,
+        "passed": 1,
+        "lean": false,
+        "answer": true
+      },
       "problem": "sig-u-gallai-trees-9",
       "runId": "20261207-055618-b3c3",
       "track": "benchmark",
@@ -528,6 +675,13 @@
       "usageMissingSteps": 2
     },
     {
+      "evidence": {
+        "certificates": "incomplete",
+        "expected": 1,
+        "passed": 0,
+        "lean": false,
+        "answer": true
+      },
       "problem": "sig-u-goodman-k10-extremal",
       "runId": "20261207-055619-2385",
       "track": "benchmark",
@@ -548,6 +702,13 @@
       "usageMissingSteps": 1
     },
     {
+      "evidence": {
+        "certificates": "checked",
+        "expected": 1,
+        "passed": 1,
+        "lean": false,
+        "answer": true
+      },
       "problem": "sig-u-kneser-z60-deficient",
       "runId": "20261207-055620-5df7",
       "track": "benchmark",
@@ -571,6 +732,13 @@
       "usageMissingSteps": 2
     },
     {
+      "evidence": {
+        "certificates": "incomplete",
+        "expected": 1,
+        "passed": 0,
+        "lean": false,
+        "answer": true
+      },
       "problem": "sig-u-lym-divisor-weight",
       "runId": "20261207-055621-261c",
       "track": "benchmark",
@@ -591,6 +759,13 @@
       "usageMissingSteps": 1
     },
     {
+      "evidence": {
+        "certificates": "checked",
+        "expected": 1,
+        "passed": 1,
+        "lean": false,
+        "answer": true
+      },
       "problem": "sig-u-rsk-involution-shapes",
       "runId": "20261207-055622-62ea",
       "track": "benchmark",
