@@ -1,7 +1,7 @@
 # An analytical classification at length 119
 
 <!-- digest -->
-A multiplier argument over the Eisenstein integers and a seven-point difference count give the 784 ordered pairs in the [product model](../beyond/rigidity.md) without enumerating words. The multiplier lemma applies at every odd cyclic length with power-of-two energy. The [extended classification](sieve.md) allows the exceptional columns to vary for $q>p+2$ and $q\ge2p-14$.
+A multiplier argument over the Eisenstein integers and a seven-point difference count give the 784 ordered pairs in the [product model](../beyond/rigidity.md) without enumerating words. The multiplier lemma applies at every odd cyclic length with power-of-two energy. The [extended classification](wide.md) allows the exceptional columns to vary for all $q>p+2$.
 <!-- /digest -->
 
 Adopt the model and notation of [the rigidity theorem, Sections 1–3](../beyond/rigidity.md). At $(p,q)=(7,17)$ it gives $|a_i|=2$, $S_i=-1$ and $C_{\beta_i}(t)=0$ for $t\ne0$. The only Eisenstein integers of norm four congruent to 1 modulo $1-\omega$ are $-2\omega^j$, as follows from $x^2-xy+y^2=4$. Moving a cube-root factor between the row and column therefore uniquely normalizes $a_i=-2$, $b_i=4$. Each row has symbol counts $(1,3,3)$ and each column factor has counts $(8,4,4)$ off its zero coefficient.

@@ -55,11 +55,13 @@ def main():
     parser.add_argument("--full", action="store_true", help="also replay the finite classifications")
     args = parser.parse_args()
     certificates()
-    for script in ("length35/verify.py", "beyond/check.py", "family/check.py", "matrices.py"):
+    for script in ("length35/verify.py", "beyond/check.py", "family/check.py",
+                   "negative/check.py", "matrices.py"):
         run(ROOT / script)
     if args.full:
         for script in ("length35/search.py", "length38/check.py", "beyond/classify.py",
-                       "family/sieve.py", "family/noncyclic.py", "family/search.py"):
+                       "family/sieve.py", "family/wide.py", "family/column_counts.py",
+                       "family/noncyclic.py", "family/search.py"):
             run(ROOT / script)
 
 
