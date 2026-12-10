@@ -70,3 +70,5 @@ The default arguments run 41 and 53. Length 59 needs more memory for sorting, wi
 These local finite exclusions concern pairs in which **both** words have a nontrivial affine symmetry. No conclusion about unrestricted nonexistence or priority follows.
 
 The [prime-ideal argument](prime.md) tests a symmetric first word against necessary conditions for **any** mate. At 53 it excludes 424,327 additional first-word assignments from consideration in this wider search.
+
+At 59 a [binary calculation](order29.md) rules out every common prime of residue degree 29. A concrete asymmetric word passes the spectral ceiling but its required mate fails a quadratic-form test. The [bounds on phase denominators and spectral quotients](height.md) apply to both lengths, even without a spectral ceiling.
