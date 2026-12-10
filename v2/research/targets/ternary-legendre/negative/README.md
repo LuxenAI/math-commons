@@ -4,6 +4,8 @@
 **At length 50 the smallest positive peak error is 3. With just the midpoint correct, the smallest positive total squared error is 36.** Four shifts miss by magnitude three, and all other shifts are exact. Any one of the 12 antipodal lag classes can contain all four errors. This conclusion needs only a short proof and [four directly testable witnesses](check.py). A separate [lift calculation](lift50.cpp) excludes zero error above every parent in Blackthorn's published stream. Extending that exclusion to *all* length-50 pairs relies on coverage of the stream.
 <!-- /digest -->
 
+The [symmetry obstruction](symmetry27.md) further restricts the only smaller possible positive energy, 27. After folding each word in half, at least one folded row must have trivial affine symmetry.
+
 ## A gap for every admissible length
 
 Let $n=3h-1$, $\omega^2+\omega+1=0$ and $E=\mathbb Z[\omega]$.

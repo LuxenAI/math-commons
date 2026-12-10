@@ -56,7 +56,7 @@ def main():
     args = parser.parse_args()
     certificates()
     for script in ("length35/verify.py", "beyond/check.py", "family/check.py",
-                   "negative/check.py", "matrices.py"):
+                   "negative/check.py", "negative/symmetry27.py", "matrices.py"):
         run(ROOT / script)
     if args.full:
         for script in ("length35/search.py", "length38/check.py", "beyond/classify.py",
