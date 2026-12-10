@@ -93,7 +93,7 @@ In particular all low symbols occur at least three times, and the total numbers 
 
 For a low label $a$ let $d_i(a)=T_i(a)-2$ modulo $p$, and put $t_i=d_i(1)+d_i(2)$. Then $T_i(0)\equiv-4-t_i$. Equation (1) has two consequences.
 
-* If the pair is unequal and the missing labels are $a,b$, then $d_1(a)=d_2(b)=0$ modulo $p$. Indeed the contributions are $\omega T_1(a)+\omega^2T_2(b)$ or the reverse, and both coefficients must give $-2$ in the basis $\omega,\omega^2$.
+* If the pair is unequal and the missing labels are $a,b$, then $d_1(a)=d_2(b)=0$ modulo $p$. Indeed the contributions are $\omega T_1(a)+\omega^2T_2(b)$ or the reverse, and $-2=2\omega+2\omega^2$ forces both coefficients to be $+2$ modulo $p$.
 * When a low label $a$ occurs in an equal pair in component $i$, the other component is high, so $d_i(a)=t_{3-i}$ modulo $p$.
 
 These constraints force all $d_i(a)=0$. If there are no unequal pairs, $t_1=2t_2$ and $t_2=2t_1$, giving zero since $3\nmid p$. Otherwise each component has at least one low label with $d=0$ from a missing label. If one component has no low symbol at equal pairs, the other has at most one such occurrence since unequal pairs use one low per component. Then both low symbols in each component occur in unequal pairs, so both are also missing labels in some unequal pairs.
