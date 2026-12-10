@@ -31,7 +31,7 @@ $$\ell^f\mid N,\qquad N=\operatorname{Norm}_{K^+/\mathbb Q}(Q).$$
 At 53 this requires $f=1$ or $13$, and at 59 it requires $f=1$ or $29$. An additional size restriction follows by applying the arithmetic-geometric mean to $|E|^2$ over the conjugate pairs of frequencies. If the zero class has size $a=(p-2)/3$, then
 $$\ell^f\le |\operatorname{Norm}_{K/\mathbb Q} E|
 \le \left(\frac{a(p-a)}{p-1}\right)^{(p-1)/2}.$$
-For example, at 53 the only possible primes of order 13 are $13,47,89,97$, by testing primes through 138. This size restriction is not needed by the partial factorization replay below. At 59 the [order-29 proof](order29.md) excludes all such primes, even without assuming real autocorrelation.
+For example, at 53 the only possible primes of order 13 are $13,47,89,97$, by testing primes through 138. The [finite-field check](order13.md) excludes all four. This size restriction is not needed by the partial factorization replay below. At 59 the [order-29 proof](order29.md) excludes all such primes, even without assuming real autocorrelation.
 
 ## Two tests that do not require a symmetric mate
 

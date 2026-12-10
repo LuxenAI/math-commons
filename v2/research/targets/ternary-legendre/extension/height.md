@@ -20,7 +20,7 @@ Here $E,F,G$ are the three nonzero digit-class transforms in count order. Write 
 | 53 | 35,963 | 79,220,757 |
 | 59 | 104,037 | 646,016,307 |
 
-Indeed $(r)=D/\bar D$, so the denominator divides $\bar D$. The valuation lemma proves $M\mid N$. The argument below bounds the two factors separately. It does not claim that any of the endpoints can be attained.
+Indeed $(r)=D/\bar D$, so the denominator divides $\bar D$. The valuation lemma proves $M\mid N$. The argument below bounds the two factors separately. The [coefficient lattice argument](height-lattice.md) improves the phase lower bounds to 48,001 and 147,001. At 53 the [finite character calculation](sharp53.md) gives the exact minimum 2,965,351.
 
 ## The reduced phase denominator
 

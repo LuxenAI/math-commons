@@ -98,6 +98,15 @@ void check(const std::array<int8_t,29>& v) {
         }
     }
     norms.push_back(n);
+#ifdef EMIT_MATE_PROFILES
+    // One row per retained norm, in the same order, on a separate stream.
+    std::string row;
+    for (int j = 0; j < dim; ++j) {
+        row += std::to_string(int(v[j])/2);
+        row += j+1 == dim ? '\n' : ' ';
+    }
+    std::cerr << row;
+#endif
 }
 
 void finish() {
