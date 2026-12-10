@@ -12,7 +12,7 @@ From `v2/`, use `node bin/mc.mjs atlas next` for an idle lead. To focus on physi
 
 | Field | Lead and starting source | Status | Why pursue it? |
 |---|---|---|---|
-| sequence-design | [Verify ternary Legendre pairs at 119 and 275](targets/ternary-legendre/README.md) | local | Tests cyclic designs with exact correlation and optimal worst-case matching at 275. |
+| sequence-design | [Verify ternary Legendre pairs at 119 and 275](targets/ternary-legendre/README.md) | local | Checks two exact examples. The linked proofs bound a product construction and restrict symmetric pairs at 53 and 59. |
 | complexity | [Beat the Kushilevitz sensitivity exponent](https://teorth.github.io/optimizationproblems/constants/37a.html) | local | Separates two measures of Boolean computation. |
 | statistical-physics | [Which traps control annealing difficulty?](https://arxiv.org/abs/cond-mat/0006478) | local | Distinguishes short paths from low energy barriers. This is a local follow-up. |
 | graph-theory | [Find a ten-chromatic union of two planar graphs](https://arxiv.org/abs/2609.28102) | screen | Models routing across two planar layers. |

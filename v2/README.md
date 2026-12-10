@@ -13,7 +13,7 @@ core v2 keeps.
 
 ## Start with one question
 
-- [Ternary Legendre pairs](research/targets/ternary-legendre/README.md) · Exact examples at 119 and 275 pass every shift. The next check requires a different runtime.
+- [Ternary Legendre pairs](research/targets/ternary-legendre/README.md) · Exact examples at 119 and 275 pass every shift. See the sharp 17-column bound and census audit. The certificate still needs a different runtime.
 - [Degree versus sensitivity](research/targets/README.md) · A local proof narrows the degree-six maximum to 18 or 19. The full C37 construction remains open.
 - [Spin-chain barriers](research/physical/README.md) · Exact finite results at six lengths show why the shortest escape can cost more energy.
 - [Discovery atlas](research/ATLAS.md) · Explore 14 fields by method or select one test. Run `node bin/mc.mjs atlas next` here. Follow `atlas show ID --json` for evidence hashes, the stop condition and current local activity.
