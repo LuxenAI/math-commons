@@ -1,6 +1,6 @@
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
-import { McError, REPO_ROOT, estimateTokens, fileSha256, readText, relInside, short } from './util.mjs';
+import { McError, REPO_ROOT, estimateTokens, sha256, readText, relInside, short } from './util.mjs';
 
 // A packet is everything a role sees. The static role prompt comes first so the
 // prefix is identical across runs (provider caches hit); the problem and the
@@ -13,20 +13,28 @@ export function rolePrompt(role, root = REPO_ROOT) {
   return text.trim();
 }
 
-function fileBlock({ label, path, display, maxTokens }) {
-  if (!existsSync(path)) return `### ${label}\n(missing: ${display})`;
-  const text = readText(path, '');
-  const tokens = estimateTokens(text);
-  const head = `### ${label} (\`${display}\`, sha256 ${short(fileSha256(path))}, ~${tokens} tokens)`;
-  if (tokens <= maxTokens) return `${head}\n\n${fence(text)}`;
-  const cut = text.slice(0, maxTokens * 4);
-  return `${head}\n\n${fence(cut)}\n\n[truncated at ~${maxTokens} tokens; open \`${display}\` for the rest]`;
+// Keep each locator even when the combined file previews would exceed the cap.
+// The estimate elsewhere is in UTF-8 bytes / 4. Never cut through a code point.
+function preview({ label, path, display, maxTokens }, cap) {
+  if (!existsSync(path)) return () => '### ' + label + '\n(missing: ' + display + ')';
+  const text = readText(path);
+  if (text === null) throw new McError('UNREADABLE_INPUT', display);
+  const bytes = Buffer.from(text);
+  const head = `### ${label} (\`${display}\`, sha256 ${sha256(bytes)}, ~${estimateTokens(text)} tokens)`;
+  return limit => {
+    let n = 4 * Math.min(limit, cap, maxTokens ?? cap);
+    if (n >= bytes.length) return head + '\n\n' + fence(text);
+    while (n > 0 && (bytes[n] & 0xc0) === 0x80) n--;
+    return head + (n ? '\n\n' + fence(bytes.toString('utf8', 0, n)) : '') +
+      `\n[truncated. Open \`${display}\` for the full input.]`;
+  };
 }
 
-const fence = text => {
-  const ticks = text.includes('```') ? '````' : '```';
-  return `${ticks}\n${text.replace(/\s+$/, '')}\n${ticks}`;
-};
+function fence(text) {
+  const width = (text.match(/`{3,}/g) || []).reduce((n, run) => Math.max(n, run.length + 1), 3);
+  const ticks = '`'.repeat(width);
+  return ticks + '\n' + text.trimEnd() + '\n' + ticks;
+}
 
 export function buildPacket({ role, problem, statementSha, files = [], notes = [], lessons = [], budgetTokens, cwd, config, root = REPO_ROOT }) {
   const cap = config?.packet?.fileTokens ?? 3000;
@@ -41,10 +49,17 @@ export function buildPacket({ role, problem, statementSha, files = [], notes = [
   if (notes.length) sections.push('## Notes from the harness', notes.map(n => `- ${n}`).join('\n'));
   // Post-mortems of earlier runs on other problems (lessons/LESSONS.md): advice, not facts about this problem.
   if (lessons.length) sections.push('## Lessons from earlier runs', 'Generic advice distilled from post-mortems of other problems. Use what applies; none of it is evidence about this problem.', lessons.map(l => `- ${l.text}`).join('\n'));
-  if (files.length) sections.push('## Inputs', ...files.map(f => fileBlock({ maxTokens: cap, ...f })));
-  sections.push('## Run limits', `- Working directory: \`${relInside(root, cwd)}\` (your current directory). Write only inside it.\n- Token budget for this step: ${Number.isFinite(budgetTokens) ? budgetTokens.toLocaleString('en-US') : 'unlimited'} (the harness stops the step when it is spent).\n- Return only the JSON object the schema asks for.`);
-  let prompt = sections.join('\n\n') + '\n';
+  const previews = files.map(f => preview(f, cap));
+  const limits = `## Run limits\n- Working directory: \`${relInside(root, cwd)}\` (your current directory). Write only inside it.\n- Token budget for this step: ${Number.isFinite(budgetTokens) ? budgetTokens.toLocaleString('en-US') : 'unlimited'} (the harness stops the step when it is spent).\n- Return only the JSON object the schema asks for.`;
   const maxTokens = config?.packet?.maxTokens ?? 9000;
+  if (![cap, maxTokens].every(n => Number.isSafeInteger(n) && n >= 0)) throw new McError('BAD_CAP', 'Invalid packet limits');
+  const render = n => [...sections, ...(files.length ? ['## Inputs', ...previews.map(show => show(n))] : []), limits].join('\n\n') + '\n';
+  let limit = Math.min(cap, maxTokens);
+  let prompt = render(limit);
+  while (estimateTokens(prompt) > maxTokens && limit > 0 && previews.length) {
+    limit = Math.floor(limit / 2);
+    prompt = render(limit);
+  }
   const tokens = estimateTokens(prompt);
   return { prompt, tokens, overCap: tokens > maxTokens };
 }

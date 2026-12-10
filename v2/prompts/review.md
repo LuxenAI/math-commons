@@ -11,3 +11,5 @@ Procedure:
 Work only in the working directory; it holds copies of the files under review. Do not edit them.
 
 Return JSON: verdict `pass` or `fail`, a short summary that starts with your one-sentence restatement, the list of things you checked, and the defects.
+
+Try the smallest boundary case outside each reduction. Check both directions of claimed equivalences and verify that the certificate covers all advertised cases. For a physical model check units, normalization, finite-size scope, uncertainty and the uncontrolled step in any extrapolation. A well-checked partial result still leaves the full question open. Give the first broken implication and a minimal counterexample when possible.

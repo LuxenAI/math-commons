@@ -259,3 +259,27 @@ test('a screen that no longer meets the gate is not reused', async () => {
   assert.deepEqual(roles(second), ['screen']);
   assert.equal(second.parkedAt, 'screen');
 });
+
+test('a contrary decision supersedes a positive screen and duplicate URLs do not restore it', async () => {
+  const id = 'fx-recheck';
+  const { ctx, setScript } = makeRoot({ problems: [open(id)], script: { screen: eligible, attack: authError } });
+  await runProblem(ctx, id);
+  setScript({ screen: { ...eligible, answer: { ...eligible.answer, verdict: 'known' } } });
+  const blocked = await runProblem({ ...ctx, reaudit: true }, id);
+  assert.equal(blocked.parkedAt, 'screen');
+  const sources = [1, 2, 3].map(i => ({ ...eligible.answer.sources[0], url: 'https://example.org/a#' + i }));
+  setScript({ screen: { ...eligible, answer: { ...eligible.answer, sources } } });
+  const again = await runProblem(ctx, id);
+  assert.deepEqual(roles(again), ['screen']);
+  assert.equal(again.parkedAt, 'screen');
+});
+
+test('an oversized prompt costs no model calls, changed targets cannot resume', async () => {
+  const p = benchmark('fx-cap');
+  const { ctx, root } = makeRoot({ problems: [p], script: {}, configPatch: { packet: { maxTokens: 10 } } });
+  const run = await runProblem(ctx, p.id);
+  assert.equal(run.steps[0].status, 'packet-too-large');
+  assert.equal(run.tokens, 0);
+  writeJson(join(root, 'bank', 'benchmark', p.id + '.json'), { ...p, statement: 'Now solve a completely different problem.' });
+  await assert.rejects(advance(ctx, run), { code: 'TARGET_CHANGED' });
+});

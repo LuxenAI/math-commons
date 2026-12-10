@@ -22,6 +22,7 @@
     "statementSha": "e482d610f052ae4071f501c6391ce1a71e9a2aa8869b67438faf261ed1812d37",
     "receipt": "research/targets/degree-sensitivity-kushilevitz.md",
     "screenedAt": "2026-12-07",
-    "by": "literature-screener workflow agent + independent refuter + completeness critic (overnight-research workflow)"
+    "by": "literature-screener workflow agent + independent refuter + completeness critic (overnight-research workflow)",
+    "receiptSha": "ab379716775461cac7f68413ed24e01f7c2b6d967606a8dfb707ab76442c4ced"
   }
 }

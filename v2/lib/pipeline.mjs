@@ -5,6 +5,7 @@ import { certify, checkedIndependence, declaredRuntime, independence } from './c
 import { changedFiles, digestFiles, isolatedDir, keepOutputs } from './isolation.mjs';
 import { leanGate, scanStatement, statementFingerprint } from './lean.mjs';
 import { lessonsFor } from './lessons.mjs';
+import { coverage, reusableScreen } from './screens.mjs';
 import { buildPacket } from './packet.mjs';
 import { runRole } from './runtimes.mjs';
 import { answerToLean, canonicalAnswer, scoreAnswer } from './score.mjs';
@@ -146,6 +147,11 @@ async function modelStep(ctx, run, role, { files = [], notes = [], cwd, prepare 
   // verdict binds to what the packet showed, not to the files present at record time.
   if (boundTo) step.boundTo = boundTo;
   ctx.log?.(`step ${n}: ${role} on ${runtime}${settings.model ? ` (${settings.model})` : ''}, budget ${budgetTokens.toLocaleString('en-US')} tokens`);
+  if (packet.overCap) {
+    Object.assign(step, { status: 'packet-too-large', usage: null, identity: null, detail: 'Required context exceeds packet.maxTokens even without file previews', finishedAt: now() });
+    run.steps.push(step); saveRun(run);
+    return { step, answer: null };
+  }
   if (budgetTokens <= 0) {
     Object.assign(step, { status: 'over-budget', usage: null, identity: null, detail: 'problem budget already spent', finishedAt: now() });
     run.steps.push(step); saveRun(run);
@@ -274,29 +280,25 @@ async function ensureStatementAudit(ctx, run, problem) {
 // run of the problem is reused, so the prior-art search is paid for once per statement.
 // The gate is re-checked against the current config, and a screen older than
 // config.screen.reuseDays is searched again.
-function priorScreen(ctx, run) {
-  const { minQueries, minSources, reuseDays = 7 } = ctx.config.screen || {};
-  const usable = s => s?.verdict === 'eligible' && s.statementSha === run.statementSha
-    && (s.queries || []).length >= minQueries && (s.sources || []).length >= minSources
-    && Date.now() - Date.parse(s.at) <= reuseDays * 86_400_000;
-  if (usable(run.receipts.screen)) return run.receipts.screen;
+function priorScreen(ctx, run, problem) {
+  const records = [run.receipts.screen];
   for (const { id, state } of otherRuns(run)) {
     const screen = state?.receipts?.screen;
-    if (usable(screen)) return { ...screen, reusedFrom: screen.reusedFrom || `${run.problem}/${id}` };
+    if (screen) records.push({ ...screen, reusedFrom: screen.reusedFrom || `${run.problem}/${id}` });
   }
-  return null;
+  return reusableScreen(ctx.root, problem, run.statementSha, records, ctx.config.screen);
 }
 
 async function stageScreen(ctx, run, problem) {
   if (problem.track === 'open') {
-    const screened = problem.screen?.status === 'eligible' && problem.screen?.statementSha === run.statementSha;
-    const prior = screened ? null : priorScreen(ctx, run);
+    const answered = run.steps.some(s => s.role === 'screen' && s.manualAnswer && !s.consumed);
+    const prior = answered || ctx.reaudit ? null : priorScreen(ctx, run, problem);
     if (prior) run.receipts.screen = prior;
-    else if (!screened) {
+    else {
       const { step, answer } = await roleOnce(ctx, run, 'screen', { cwd: join(run.dir, 'screen') });
       if (step.status === 'pending') return { pending: true };
       if (!answer) return { park: `screen did not finish (${step.status})` };
-      const queries = (answer.queries || []).length, sources = (answer.sources || []).length;
+      const { queries, sources } = coverage(answer);
       run.receipts.screen = { ...answer, statementSha: run.statementSha, identity: step.identity, at: now() };
       const { minQueries, minSources } = ctx.config.screen;
       if (answer.verdict !== 'eligible') return { park: `screen verdict ${answer.verdict}: ${answer.summary || ''}` };
@@ -685,6 +687,8 @@ export function computeLabel(ctx, run, problem) {
 
 export async function advance(ctx, run, { until = 'done' } = {}) {
   const problem = loadProblem(ctx.root, run.problem);
+  if (run.statementSha && (statementSha(problem) !== run.statementSha || problem.track !== run.track))
+    throw new McError('TARGET_CHANGED', 'The pinned target changed. Start a new run.');
   const stop = STAGES.indexOf(until);
   while (run.status === 'running' && STAGES.indexOf(run.stage) < Math.min(stop + 1, STAGES.indexOf('done'))) {
     if (run.stage === 'writeup') {
@@ -762,8 +766,12 @@ export async function resumeRun(ctx, run, { author = null, reviewer = null, unti
   const reviewMissing = run.receipts?.review && run.receipts.review.verdict === 'missing';
   const stage = run.parkedAt || (reviewMissing ? 'verify' : null);
   if (!stage) throw new McError('NOT_RESUMABLE', `${run.problem}/${run.runId} did not stop on a failure (label ${run.label})`);
+  const problem = loadProblem(ctx.root, run.problem);
+  if (statementSha(problem) !== run.statementSha || problem.track !== run.track)
+    throw new McError('TARGET_CHANGED', 'The pinned target changed. Start a new run.');
   if (reviewMissing) delete run.receipts.review;
-  Object.assign(run, { stage, status: 'running', label: null, reasons: [], parkReason: null, parkedAt: null, resumedAt: now() });
+  const refresh = stage === 'attack' && problem.track === 'open' && (ctx.reaudit || !priorScreen(ctx, run, problem));
+  Object.assign(run, { stage: refresh ? 'screen' : stage, status: 'running', label: null, reasons: [], parkReason: null, parkedAt: null, resumedAt: now() });
   if (author) run.routing.author = author;
   if (reviewer) run.routing.reviewer = reviewer;
   saveRun(run);
