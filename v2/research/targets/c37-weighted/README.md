@@ -2,9 +2,10 @@
 
 <!-- digest -->
 Local exclusion with an integer replay. For budgets 5 through 10, no fully
-sensitive outer gate on at most **twelve** inputs using the score table below
-beats $D^{\log_3 6}$. The layer certificates cover **thirteen** inputs at
-budgets 7 through 10. The [block argument](../c37-block/README.md) extends degree five to thirteen as well. [Check the cuts](check.py) · [Remaining cases](#what-survives).
+sensitive outer gate on at most **thirteen** inputs using the score table below
+beats $D^{\log_3 6}$. The [degree-five reduction](../c37-block/README.md) and
+[degree-six energy bound](../c37-block/degree6.md) finish the three lists that
+survive the [integer cuts](check.py). [Details](#what-survives).
 This does not resolve the [unrestricted problem](../../../bank/open/degree-sensitivity-c37.json).
 <!-- /digest -->
 
@@ -97,8 +98,15 @@ uses $3^{163}<6^{100}$ and integer powers, with $9^{\log_3 6}=36$ exactly.
 
 Superscripts denote multiplicities. Surviving a relaxation does not imply
 existence. The [NAE reduction](../c37-block/README.md) excludes both lists in the first
-row. For degree six try joint restrictions on the three heavy bits before
-running a full search. Recheck prior work before claiming novelty. The
+row. It also excludes every longer list at degree five containing any weight
+of at least two, by restriction and domination of $(2,1^{11})$. The all-unit
+list on fourteen inputs remains open. The [energy certificate](../c37-block/degree6.md)
+excludes the sole degree-six survivor by forcing energy at least 1102 where
+only 1024 is available. A next test at fourteen inputs is $(3,1^{13})$ at
+degree six. Its score is 19, so the new [twenty-bit obstruction](../c37-block/n20/README.md)
+does not decide it.
+
+Recheck prior work before claiming novelty. The
 December 9 search covered the C37 register, public degree–sensitivity
 repositories and web queries for weighted degree, composition and Kushilevitz.
 It did not establish priority.
