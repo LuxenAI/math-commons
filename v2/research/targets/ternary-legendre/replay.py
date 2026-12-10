@@ -63,6 +63,10 @@ def main():
                        "family/sieve.py", "family/wide.py", "family/column_counts.py",
                        "family/noncyclic.py", "family/search.py"):
             run(ROOT / script)
+        # The segmented checker covers the full projection claim. Retain a
+        # fast overlap with the trial-division derivation on every full replay.
+        run(ROOT / "family/projection.py")
+        run(ROOT / "family/projection_check.py", "--limit", 100_000_000)
 
 
 if __name__ == "__main__":

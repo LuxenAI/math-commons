@@ -1,7 +1,7 @@
 # Arithmetic restrictions at seventeen columns
 
 <!-- digest -->
-For the [arbitrary exceptional-column model at $q=17$](short-columns.md#3-the-two-punctured-factors-at-equality), the known solution at $p=7$ is the only one with **at most two distinct prime factors of $p$**, and the only square-free one with **at most three**. Any further $p$ is at least 4,255. We also restrict the primitive horizontal spectrum when $p$ has at most seven distinct prime factors. These are necessary conditions in this model.
+For the [arbitrary exceptional-column model at $q=17$](short-columns.md#3-the-two-punctured-factors-at-equality), the known solution at $p=7$ is the only one with **at most two distinct prime factors of $p$**, and the only square-free one with **at most three**. The [stronger projection test](projection.md) raises the lower bound on any other row count above $8\cdot10^{16}$. We also restrict the primitive horizontal spectrum when $p$ has at most seven distinct prime factors. These are necessary conditions in this model.
 <!-- /digest -->
 
 ## Row sums and spectrum
@@ -118,4 +118,4 @@ $$
 
 Its integral norm forces $T=0$, giving $X=474$. Reducing at a prime over 47 sends the character to 1, so $X$ reduces to the squared block sum $13^2$ since the whole sum was $\pm13\cdot29$. But $474\not\equiv13^2\pmod{47}$. This contradiction completes the three-prime proof.
 
-The argument leaves open nonsquare-free products with at least three distinct primes and square-free products with at least four. It makes no assertion of existence there.
+The [projection argument](projection.md) excludes any further row count with fewer than two distinct primes in either factor. The [four-prime argument](composite.md) excludes the two-by-two split as well. Existence with more prime factors remains open.
