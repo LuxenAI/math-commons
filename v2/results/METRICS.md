@@ -5,8 +5,8 @@ Headline: **tokens per verified result** (lower is better). all input (uncached,
 | Track | Runs | Verified | Strictly verified | Refuted | Unverified | Incomplete | Tokens | Tokens per verified result | Tokens per strictly verified result | Solve rate | Cache-read share | CLI-reported USD |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | benchmark | 15 | 11 | 0 | 0 | 2 | 2 | 2,273,635 | **≥ 206,694** | n/a | 73% | 75% | $4.80 (13 steps) |
-| open | 2 | 0 | 0 | 0 | 2 | 0 | 2,261,933 | **n/a** | n/a | 0% | 90% | $0.32 (1 step) |
-| all | 17 | 11 | 0 | 0 | 4 | 2 | 4,535,568 | **≥ 412,324** | n/a | 65% | 82% | $5.12 (14 steps) |
+| open | 3 | 0 | 0 | 0 | 3 | 0 | 2,261,933 | **n/a** | n/a | 0% | 90% | $0.32 (1 step) |
+| all | 18 | 11 | 0 | 0 | 5 | 2 | 4,535,568 | **≥ 412,324** | n/a | 61% | 82% | $5.12 (14 steps) |
 
 ## By tag
 
@@ -31,7 +31,7 @@ Strictly verified: labelled under a policy that required a different runtime, re
 
 These counts describe stored receipts. They preserve historical labels. A certificate checks its stated claim only. Answer only means the commitment matched without a certificate or a passing Lean gate. Reviewer independence is counted separately.
 
-14 run(s), 10 of them verified, include a step with no reported usage (a manual step, or a runtime step stopped before it reported usage); their tokens are undercounted, so the per-result figures are lower bounds (≥). Fully metered runs only: 2,514,793 tokens, 1 verified, 2,514,793 tokens per verified result.
+15 run(s), 10 of them verified, include a step with no reported usage (a manual step, or a runtime step stopped before it reported usage); their tokens are undercounted, so the per-result figures are lower bounds (≥). Fully metered runs only: 2,514,793 tokens, 1 verified, 2,514,793 tokens per verified result.
 
 2 run(s) are unfinished (running, waiting on a manual step, or abandoned): their tokens count and they stay in the solve-rate denominator, but none counts as verified.
 
@@ -56,3 +56,4 @@ These counts describe stored receipts. They preserve historical labels. A certif
 | sig-u-kneser-z60-deficient | [20261207-055620-5df7](../runs/sig-u-kneser-z60-deficient/20261207-055620-5df7/RESULT.md) | benchmark | r3-sig-control | unverified | 70,147 (+2 manual) | 28 | 3 | review fail; review came from the same runtime (allowed by policy for this label); 1 of 3 claims are cited, not proved here |
 | sig-u-lym-divisor-weight | [20261207-055621-261c](../runs/sig-u-lym-divisor-weight/20261207-055621-261c/state.json) | benchmark | r3-sig-lessons | incomplete | 100,157 (+1 manual) | n/a | 18 | unfinished: running at verify, waiting on a manual review |
 | sig-u-rsk-involution-shapes | [20261207-055622-62ea](../runs/sig-u-rsk-involution-shapes/20261207-055622-62ea/RESULT.md) | benchmark | r3-sig-control | verified (not strict) | 50,449 (+2 manual) | 13 | 3 | review came from the same runtime (allowed by policy for this label); 4 of 6 claims are cited, not proved here |
+| ternary-legendre-119-275 | [20261210-010912-c549](../runs/ternary-legendre-119-275/20261210-010912-c549/RESULT.md) | open |  | unverified | 0 (+3 manual) | 3 | 10 | certificate pairs: not-independent; review skipped; full resolution not confirmed by review |

@@ -1,0 +1,25 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "checkerFile",
+    "language",
+    "summary"
+  ],
+  "properties": {
+    "checkerFile": {
+      "type": "string",
+      "description": "Path of the checker you wrote, relative to the working directory"
+    },
+    "language": {
+      "type": "string",
+      "enum": [
+        "python",
+        "node"
+      ]
+    },
+    "summary": {
+      "type": "string"
+    }
+  }
+}

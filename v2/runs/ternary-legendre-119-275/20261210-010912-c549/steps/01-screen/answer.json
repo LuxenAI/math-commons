@@ -1,0 +1,179 @@
+{
+  "verdict": "eligible",
+  "summary": "Retrospective screen of the exact 119 and 275 target on 9 December 2026. Local constructions were known to the screener. No prior solution at either length was located in the reviewed material. This clears a verification attempt. Priority remains unconfirmed.",
+  "queries": [
+    {
+      "where": "OpenAlex",
+      "query": "\"ternary Legendre pairs\"",
+      "finding": "Source and four deposits involving lengths 35 through 44."
+    },
+    {
+      "where": "OpenAlex",
+      "query": "filter=cites:W7239348153",
+      "finding": "Zero indexed citations. Scholar was blocked and Semantic Scholar returned 429."
+    },
+    {
+      "where": "arXiv export and all-fields search",
+      "query": "all:\"ternary Legendre pairs\"",
+      "finding": "Newest first returned only the source. PDF and indexed text queries supplement metadata."
+    },
+    {
+      "where": "Zenodo",
+      "query": "\"ternary Legendre\" AND \"119\"",
+      "finding": "No results."
+    },
+    {
+      "where": "Zenodo",
+      "query": "\"ternary Legendre\" AND \"275\"",
+      "finding": "No results."
+    },
+    {
+      "where": "GitHub code",
+      "query": "\"ternary Legendre pair\" \"119\" \"275\"",
+      "finding": "Results contained quaternary Hadamard notes."
+    },
+    {
+      "where": "GitHub issues",
+      "query": "\"ternary Legendre\" OR \"2611.31067\"",
+      "finding": "Omega confirms 35 and a restricted negative for 38."
+    },
+    {
+      "where": "DataCite",
+      "query": "titles.title:\"ternary Legendre\"",
+      "finding": "Positive records through 44. The DOI for the later census is reserved."
+    },
+    {
+      "where": "Indexed web",
+      "query": "\"ternary Legendre pairs\" site:github.com OR site:zenodo.org OR site:hexagonmath.org OR site:palomar.ai OR site:aixiv.online",
+      "finding": "Left to Solve carries the general statement, no matching 119 or 275 result located."
+    },
+    {
+      "where": "Indexed web",
+      "query": "\"Legendre pairs\" site:mathoverflow.net OR site:math.stackexchange.com OR site:lefttosolve.com",
+      "finding": "Left to Solve carries the general statement, no matching 119 or 275 result located."
+    },
+    {
+      "where": "Indexed web",
+      "query": "\"Legendre pairs\" site:github.com/1337isnot1337 OR site:github.com/google-deepmind/formal-conjectures OR site:github.com/teorth/erdosproblems OR site:github.com/leanprover-community/mathlib4",
+      "finding": "Left to Solve carries the general statement, no matching 119 or 275 result located."
+    },
+    {
+      "where": "Indexed web",
+      "query": "\"ternary Legendre pairs\" site:arxiv.org after:2026-11-23",
+      "finding": "Left to Solve carries the general statement, no matching 119 or 275 result located."
+    },
+    {
+      "where": "Indexed web",
+      "query": "\"ternary Legendre pairs\" \"119\" OR \"275\" sequences ternary periodic Kotsireas",
+      "finding": "No applicable theorem located for 119 or 275."
+    },
+    {
+      "where": "Indexed web",
+      "query": "\"Legendre pair\" \"119\" cyclic 3-ary cube roots sequence design multiplier",
+      "finding": "No applicable theorem located for 119 or 275."
+    },
+    {
+      "where": "Indexed web",
+      "query": "\"Legendre pair\" \"275\" ternary \"cyclic\" periodic autocorrelation",
+      "finding": "No applicable theorem located for 119 or 275."
+    },
+    {
+      "where": "Indexed web",
+      "query": "\"ternary Legendre\" \"53\" OR \"56\" OR \"59\" OR \"62\" OR \"65\" OR \"68\" length",
+      "finding": "No applicable theorem located for 119 or 275."
+    },
+    {
+      "where": "Indexed web",
+      "query": "\"partitioned difference family\" \"(119\" 39 40 cyclic 3 frequency hopping ZDB",
+      "finding": "No applicable theorem located for 119 or 275."
+    },
+    {
+      "where": "Indexed web",
+      "query": "\"partitioned difference family\" \"(275\" 91 92 cyclic 3 frequency hopping ZDB",
+      "finding": "No applicable theorem located for 119 or 275."
+    },
+    {
+      "where": "Indexed web",
+      "query": "\"119,3,39\" \"275,3,91\" zero difference balanced functions cyclic difference systems of sets",
+      "finding": "No applicable theorem located for 119 or 275."
+    },
+    {
+      "where": "Indexed web",
+      "query": "\"39,40,40\" \"91,92,92\" cyclic partitioned difference family three block zero difference balanced function",
+      "finding": "No applicable theorem located for 119 or 275."
+    },
+    {
+      "where": "Indexed web",
+      "query": "\"275\" \"91\" partitioned difference family three blocks \"92\" cyclic group optimal frequency hopping sequences",
+      "finding": "No applicable theorem located for 119 or 275."
+    },
+    {
+      "where": "Indexed web",
+      "query": "\"(275, 3, 91)\" \"cyclic\" zero-difference balanced OR \"frequency-hopping\" OR \"difference family\" OR \"ZDB\"",
+      "finding": "No applicable theorem located for 119 or 275."
+    },
+    {
+      "where": "Indexed web",
+      "query": "\"(275,3,91)\" cyclic balanced word, partitioned difference families frequency hopping sequence 275 constant composition code",
+      "finding": "No applicable theorem located for 119 or 275."
+    },
+    {
+      "where": "Indexed web",
+      "query": "\"275\" \"92\" \"91\" optimum constant composition codes frequency hopping sequences partitioned differences 3 blocks 275, 275, 184",
+      "finding": "No applicable theorem located for 119 or 275."
+    },
+    {
+      "where": "Indexed web",
+      "query": "\"almost p-ary perfect\" \"17\" \"3\" conference theorem constructions",
+      "finding": "Found classical one-zero perfect factors."
+    },
+    {
+      "where": "Indexed web",
+      "query": "\"almost p-ary\" perfect sequences p divides q-1 q+1 relative difference sets trace Gauss 17",
+      "finding": "Found classical one-zero perfect factors."
+    },
+    {
+      "where": "Indexed web",
+      "query": "\"almost p-ary\" \"perfect\" prime power \"q+1\" Ma Ng relative difference set ideal autocorrelation",
+      "finding": "Found classical one-zero perfect factors."
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://arxiv.org/pdf/2611.31067v1#page=13",
+      "title": "Kotsireas, Liu and Winterhof, k-ary Legendre pairs",
+      "relevance": "Conjecture 10. Its m-sequence lengths 3^r−1 omit both targets."
+    },
+    {
+      "url": "https://zenodo.org/records/24630538",
+      "title": "Cannon, Ternary Legendre pairs of lengths 35, 38, 41 and 44",
+      "relevance": "Priority correction and prior certificates at four smaller lengths."
+    },
+    {
+      "url": "https://github.com/benblackthorn/formalizations/tree/2b65ec37034d704c99a80e1992bdfea35cb6968d/cyclic-ternary-census",
+      "title": "Blackthorn, companion formalization",
+      "relevance": "Reports negatives at 47, 50 and 56. The restricted evidence and reported census do not decide these two lengths."
+    },
+    {
+      "url": "https://d-nb.info/105442005X/34#page=127",
+      "title": "Almost p-ary perfect sequences, section 5.2",
+      "relevance": "Classical affine relative difference sets explain the 17-factor. Additional identities are required for the 119 product."
+    },
+    {
+      "url": "https://www.aimsciences.org/article/doi/10.3934/amc.2020120",
+      "title": "Xu, Qu and Cao, Three classes of partitioned difference families",
+      "relevance": "The displayed families in Table 1 contain singleton blocks. The required cyclic partition at 275 has sizes 91,92,92."
+    }
+  ],
+  "priorArt": [
+    "Search covers the original conjecture, GitHub code and issue histories, OpenAlex citations and Zenodo data. Full-text and citation indexing of recent work is incomplete.",
+    "The length-275 conjugate-mate construction amounts to an optimal three-symbol cyclic partitioned difference family of index 91. Earlier results may be indexed under other terminology.",
+    "No claim of novelty. The candidate constructions were seen before the manual screen was recorded."
+  ],
+  "significance": "Explicit pairs certify Butson matrix constructions and give test cases for structure at larger composite lengths.",
+  "fullOrPartial": "A full positive answer for these two lengths is directly checkable by exact counts. Their status leaves the universal conjecture separate.",
+  "attacks": [
+    "Expand the 7 by 17 product and recompute all 118 combined difference histograms.",
+    "Expand the conjugating multiplier at 275 and check the 274 shifts using direct counts, then test the cyclic partition."
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "status": "not-independent",
+  "dataSha": "sha256:4d92218489ec779f034350245fb9506949febe4930afd8cc1c07c269e501667e",
+  "checkerSha": "sha256:bf8413f29ea95702162e1f6777843c386b63ba58a38c597708113e8c44d9909a",
+  "claimSha": "sha256:3cb829197527acd452c9259abad5cdc67e741fabdf7c345333e3811e1dfc3cd4",
+  "authorIdentity": "codex:manual:tlp-assembler-dec9",
+  "checkerIdentity": "codex:manual:cold-cert-dec9",
+  "independence": "same-runtime",
+  "declared": "codex",
+  "authorDeclared": "codex",
+  "lint": null,
+  "result": null,
+  "checkedAt": "2026-12-10T01:12:01.173Z",
+  "checkerFile": "checker.py"
+}
