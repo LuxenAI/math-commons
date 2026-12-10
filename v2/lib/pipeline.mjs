@@ -1,10 +1,12 @@
-import { cpSync, existsSync, readdirSync, realpathSync } from 'node:fs';
+import { cpSync, existsSync, lstatSync, readdirSync, realpathSync } from 'node:fs';
 import { isAbsolute, join, normalize, relative, resolve, sep } from 'node:path';
+import { attackLead } from './atlas.mjs';
 import { leanInfo, loadProblem, statementSha } from './bank.mjs';
 import { certify, checkedIndependence, declaredRuntime, independence } from './certs.mjs';
 import { changedFiles, digestFiles, isolatedDir, keepOutputs } from './isolation.mjs';
 import { leanGate, scanStatement, statementFingerprint } from './lean.mjs';
 import { lessonsFor } from './lessons.mjs';
+import { coverage, reusableScreen } from './screens.mjs';
 import { buildPacket } from './packet.mjs';
 import { runRole } from './runtimes.mjs';
 import { answerToLean, canonicalAnswer, scoreAnswer } from './score.mjs';
@@ -128,6 +130,17 @@ export function webUse(streamText) {
   return out;
 }
 
+// Both streamed and manual reviewers use the same strict schema. Preserve
+// benchmark compatibility and require a separate scope decision for open work.
+function roleSchema(root, role, track) {
+  const schema = readJson(join(root, 'schemas', `${role}.json`));
+  if (schema && role === 'review' && track === 'open') {
+    schema.properties.scope = { type: 'string', enum: ['full', 'partial', 'undetermined'] };
+    schema.required.push('scope');
+  }
+  return schema;
+}
+
 async function modelStep(ctx, run, role, { files = [], notes = [], cwd, prepare = null, boundTo = null }) {
   const runtime = routeRole(ctx, run, role);
   const settings = runtimeSettings(ctx, runtime, role, loadProblem(ctx.root, run.problem));
@@ -140,12 +153,17 @@ async function modelStep(ctx, run, role, { files = [], notes = [], cwd, prepare 
   const problem = loadProblem(ctx.root, run.problem);
   const lessons = lessonsFor(ctx.root, { role, problem, config: ctx.config });
   const packet = buildPacket({ role, problem, statementSha: run.statementSha, files, notes, lessons, budgetTokens, cwd, config: ctx.config, root: ctx.root });
-  const schema = readJson(join(ctx.root, 'schemas', `${role}.json`));
+  const schema = roleSchema(ctx.root, role, run.track);
   const step = { n, stage: run.stage, role, runtime, model: settings.model, budgetTokens, packetTokensEstimate: packet.tokens, lessons: lessons.map(l => l.from), closedBook: !!settings.closedBook, dir: rel(run.dir, dir), cwd: relInside(run.dir, cwd), startedAt: now() };
   // The hash of the files this packet shows. A manual step is answered later, so the
   // verdict binds to what the packet showed, not to the files present at record time.
   if (boundTo) step.boundTo = boundTo;
   ctx.log?.(`step ${n}: ${role} on ${runtime}${settings.model ? ` (${settings.model})` : ''}, budget ${budgetTokens.toLocaleString('en-US')} tokens`);
+  if (packet.overCap) {
+    Object.assign(step, { status: 'packet-too-large', usage: null, identity: null, detail: 'Required context exceeds packet.maxTokens even without file previews', finishedAt: now() });
+    run.steps.push(step); saveRun(run);
+    return { step, answer: null };
+  }
   if (budgetTokens <= 0) {
     Object.assign(step, { status: 'over-budget', usage: null, identity: null, detail: 'problem budget already spent', finishedAt: now() });
     run.steps.push(step); saveRun(run);
@@ -182,7 +200,7 @@ export function recordManual(run, answerFile, identity, { root = join(run.dir, '
   if (!MANUAL_IDENTITY.test(identity || '')) throw new McError('BAD_IDENTITY', `"${identity}" is not <declared>:manual:<session> (letters, digits, dot, dash, underscore)`);
   const answer = readJson(answerFile);
   if (!answer || typeof answer !== 'object' || Array.isArray(answer)) throw new McError('BAD_ANSWER', `${answerFile} is not a JSON object`);
-  const schema = readJson(join(root, 'schemas', `${step.role}.json`));
+  const schema = roleSchema(root, step.role, run.track);
   if (!schema) throw new McError('NO_SCHEMA', `schemas/${step.role}.json not found under ${root}`);
   const errors = schemaErrors(schema, answer);
   if (errors.length) throw new McError('BAD_ANSWER', `${answerFile} does not match schemas/${step.role}.json: ${errors.join('; ')}`);
@@ -274,29 +292,25 @@ async function ensureStatementAudit(ctx, run, problem) {
 // run of the problem is reused, so the prior-art search is paid for once per statement.
 // The gate is re-checked against the current config, and a screen older than
 // config.screen.reuseDays is searched again.
-function priorScreen(ctx, run) {
-  const { minQueries, minSources, reuseDays = 7 } = ctx.config.screen || {};
-  const usable = s => s?.verdict === 'eligible' && s.statementSha === run.statementSha
-    && (s.queries || []).length >= minQueries && (s.sources || []).length >= minSources
-    && Date.now() - Date.parse(s.at) <= reuseDays * 86_400_000;
-  if (usable(run.receipts.screen)) return run.receipts.screen;
+function priorScreen(ctx, run, problem) {
+  const records = [run.receipts.screen];
   for (const { id, state } of otherRuns(run)) {
     const screen = state?.receipts?.screen;
-    if (usable(screen)) return { ...screen, reusedFrom: screen.reusedFrom || `${run.problem}/${id}` };
+    if (screen) records.push({ ...screen, reusedFrom: screen.reusedFrom || `${run.problem}/${id}` });
   }
-  return null;
+  return reusableScreen(ctx.root, problem, run.statementSha, records, ctx.config.screen);
 }
 
 async function stageScreen(ctx, run, problem) {
   if (problem.track === 'open') {
-    const screened = problem.screen?.status === 'eligible' && problem.screen?.statementSha === run.statementSha;
-    const prior = screened ? null : priorScreen(ctx, run);
+    const answered = run.steps.some(s => s.role === 'screen' && s.manualAnswer && !s.consumed);
+    const prior = answered || ctx.reaudit ? null : priorScreen(ctx, run, problem);
     if (prior) run.receipts.screen = prior;
-    else if (!screened) {
+    else {
       const { step, answer } = await roleOnce(ctx, run, 'screen', { cwd: join(run.dir, 'screen') });
       if (step.status === 'pending') return { pending: true };
       if (!answer) return { park: `screen did not finish (${step.status})` };
-      const queries = (answer.queries || []).length, sources = (answer.sources || []).length;
+      const { queries, sources } = coverage(answer);
       run.receipts.screen = { ...answer, statementSha: run.statementSha, identity: step.identity, at: now() };
       const { minQueries, minSources } = ctx.config.screen;
       if (answer.verdict !== 'eligible') return { park: `screen verdict ${answer.verdict}: ${answer.summary || ''}` };
@@ -328,6 +342,70 @@ function insideWork(work, path, ranIn = work) {
   }
   const full = resolve(work, normalize(inner));
   return full.startsWith(resolve(work) + sep) ? full : null;
+}
+
+// A lexical prefix alone still allows an intermediate link to leave the work tree.
+// Never read a directory, pipe or link as certificate data or a checker.
+function regularInput(root, path, ranIn = root) {
+  const file = insideWork(root, path, ranIn);
+  try {
+    if (file && lstatSync(file).isFile() && realpathSync(file) === resolve(realpathSync(root), relative(root, file))) return file;
+  } catch { /* Missing or inaccessible. */ }
+  return null;
+}
+
+function certificateManifest(work, answer) {
+  const certificates = [], errors = [], names = new Set();
+  for (const [i, cert] of (answer.certificates || []).entries()) {
+    const name = cert?.name;
+    if (typeof name !== 'string' || !/^[a-z0-9][a-z0-9_-]{0,39}$/i.test(name) || names.has(name.toLowerCase())) {
+      errors.push(`certificate #${i + 1} has an invalid or duplicate name`);
+      continue;
+    }
+    names.add(name.toLowerCase());
+    const data = regularInput(work, cert.dataFile);
+    if (!data || !cert.claim?.trim()) {
+      errors.push(`certificate ${name} needs a claim and a regular data file inside work`);
+      continue;
+    }
+    certificates.push({ name, dataFile: rel(work, data), dataSha: 'sha256:' + fileSha256(data), claim: cert.claim, format: cert.format || '' });
+  }
+  for (const claim of answer.claims || []) {
+    if (claim.status !== 'computed') continue;
+    const name = /^cert:([a-z0-9_-]+)(?:\s|$)/i.exec(claim.evidence)?.[1];
+    const cert = certificates.find(c => c.name === name);
+    if (!cert) errors.push(`computed claim ${claim.id} needs evidence starting with cert:<name> for a declared certificate`);
+    // The exact proposition, not just its ID or an author's gloss, reaches the
+    // checker and is covered by claimSha. One data file can support many claims.
+    else cert.claim += `\n[${claim.id}] ${claim.statement}`;
+  }
+  return { certificates, errors };
+}
+
+// Recheck before paying for review and again at write-up, including after a manual pause.
+function certificateErrors(run, requireReceipts) {
+  if (!run.attack) return [];
+  const errors = [...(run.attack.certificateErrors || [])];
+  const work = join(run.dir, 'work'), certs = run.attack.certificates || [];
+  const receipts = run.receipts.certificates || {};
+  const answer = readJson(join(work, 'ANSWER.json'), {});
+  const manifest = answer?.certificates;
+  if (run.attack.answerSha && run.attack.answerSha !== sha256(canonicalJson(answer))) errors.push('submitted answer changed after the attack');
+  if (!run.attack.answerSha && !certs.length && answer.claims?.some(c => c.status === 'computed')) errors.push('computed claim without a certificate');
+  if ((certs.length || manifest) && canonicalJson(manifest) !== canonicalJson(certs)) errors.push('certificate manifest missing or changed');
+  for (const cert of certs) {
+    const c = Object.hasOwn(receipts, cert.name) ? receipts[cert.name] : null;
+    const data = regularInput(work, cert.dataFile);
+    if (!data || 'sha256:' + fileSha256(data) !== cert.dataSha) errors.push(`certificate ${cert.name}: data missing or changed`);
+    if (!c && requireReceipts) errors.push(`certificate ${cert.name}: missing receipt`);
+    if (c?.status !== 'pass') continue;
+    const checker = regularInput(join(run.dir, 'checkers', cert.name), c.checkerFile);
+    if (!checker || 'sha256:' + fileSha256(checker) !== c.checkerSha || c.dataSha !== cert.dataSha ||
+        c.claimSha !== 'sha256:' + sha256(cert.claim) || c.authorIdentity !== run.attack.identity ||
+        !c.checkerIdentity || c.result?.ok !== true) errors.push(`certificate ${cert.name}: stale or incomplete checker receipt`);
+  }
+  for (const name of Object.keys(receipts)) if (!certs.some(c => c.name === name)) errors.push(`certificate ${name}: undeclared receipt`);
+  return errors;
 }
 
 function prepareWork(ctx, run, problem) {
@@ -384,7 +462,10 @@ function priorRuns(run) {
 async function stageAttack(ctx, run, problem) {
   const work = join(run.dir, 'work');
   const lean = leanInfo(ctx.root, problem);
-  const notes = [];
+  const notes = [
+    ...attackLead(ctx.root, problem),
+    'For each computed claim start its evidence with cert:<name> followed by a space and the explanation. Declare that certificate with a nonempty mathematical claim and a regular data file inside work. Use unique names of 1–40 letters, digits, underscores or hyphens starting with a letter or digit. Put optional illustrations outside the claims table. Pure proofs need no certificates.',
+  ];
   if (problem.track === 'benchmark') notes.push(`Benchmark problem: give the answer as the ${problem.answer.kind} kind. The harness scores it against a sealed commitment.`);
   if (problem.track === 'benchmark' && ctx.config.attack?.closedBookBenchmark) notes.push('Closed book: solve from your own knowledge and computation. Do not use the network in any form (no web tools, curl, wget, git clone, pip or package downloads, HTTP from scripts). The transcript is scanned for network use.');
   if (lean) notes.push(`A pinned Lean statement is in lean/Statement.lean (namespace MC). Prove it in lean/Proof.lean as \`theorem MCProof.main : MC.Claim${lean.answerType ? ` (<your answer> : ${lean.answerType})` : ''}\`, importing Statement. No sorry, axioms or native_decide. \`Claim\` is a def, so \`unfold MC.Claim\` (or \`show\`) before \`decide\` or \`omega\`. Check with \`cd lean && lake build\`.`);
@@ -406,6 +487,9 @@ async function stageAttack(ctx, run, problem) {
   if (problem.track === 'benchmark') {
     try { record.canonical = canonicalAnswer(problem.answer.kind, answer.answer); } catch (error) { record.canonical = null; record.parseError = error.message; }
   }
+  const { certificates, errors } = certificateManifest(work, answer);
+  // The reviewer sees the exact claims, file names and hashes via ANSWER.json.
+  if (certificates.length) record.certificates = certificates;
   writeJson(join(work, 'ANSWER.json'), record);
   // Scan the harness's own copy of the transcript: steps/NN-attack/stream.jsonl sits
   // where the attack can write. Only a manual step, which has no live transcript,
@@ -415,13 +499,10 @@ async function stageAttack(ctx, run, problem) {
   run.receipts.peek = { flagged: peeks.length > 0, matches: peeks };
   run.receipts.web = { closedBook: !!step.closedBook, ...webUse(stream) };
   if (!existsSync(join(work, 'PROOF.md'))) writeText(join(work, 'PROOF.md'), `# Proof\n\n${answer.proof || '(the attack step wrote no PROOF.md)'}\n`);
-  const certificates = [];
-  for (const cert of answer.certificates || []) {
-    const data = insideWork(work, cert.dataFile);
-    if (data && existsSync(data)) certificates.push({ name: String(cert.name || 'cert').replace(/[^a-z0-9-]/gi, '-').slice(0, 40), dataFile: rel(work, data), claim: cert.claim || '', format: cert.format || '' });
-  }
   const leanProof = answer.leanProofFile ? insideWork(work, answer.leanProofFile) : null;
   run.attack = { step: step.n, identity: step.identity, certificates, leanProof: leanProof ? rel(work, leanProof) : (lean && existsSync(join(work, 'lean', 'Proof.lean')) ? 'lean/Proof.lean' : null) };
+  run.attack.answerSha = sha256(canonicalJson(record));
+  if (errors.length) run.attack.certificateErrors = errors;
   return { next: 'verify' };
 }
 
@@ -481,12 +562,13 @@ async function stageVerify(ctx, run, problem) {
   // A run that a hard gate has already made unverifiable gets no paid checker or
   // review, since neither can change its label (config.verify.reviewBlockedRuns
   // buys them anyway). computeLabel still lists each blocker as its own reason.
-  let blockers = hardBlockers(ctx, run, lean);
+  let blockers = [...certificateErrors(run, false), ...hardBlockers(ctx, run, lean)];
 
   // 3. Certificates: checker written by a different agent from the data format only.
   run.receipts.certificates ||= {};
   for (const cert of run.attack?.certificates || []) {
-    if (run.receipts.certificates[cert.name]?.status === 'pass') continue;
+    // Never overwrite a failed check as "skipped" after a manual pause.
+    if (Object.hasOwn(run.receipts.certificates, cert.name)) continue;
     if (blockers.length) { run.receipts.certificates[cert.name] = { status: 'skipped', detail: `skipped: ${blockers.join('; ')}` }; continue; }
     const keep = join(run.dir, 'checkers', cert.name);
     const { step, answer } = await isolatedRole(ctx, run, 'cert-check', keep, {
@@ -495,20 +577,29 @@ async function stageVerify(ctx, run, problem) {
     });
     if (step.status === 'pending') return { pending: true };
     // A worker may name its checker by absolute path inside the directory it ran in.
-    const checker = answer && insideWork(keep, answer.checkerFile, resolve(run.dir, step.cwd || keep));
-    if (!checker || !existsSync(checker)) { run.receipts.certificates[cert.name] = { status: 'error', detail: `no checker (${step.status})` }; continue; }
+    const checker = answer && regularInput(keep, answer.checkerFile, resolve(run.dir, step.cwd || keep));
+    if (!checker) {
+      const receipt = { status: 'error', detail: `no checker (${step.status})` };
+      run.receipts.certificates[cert.name] = receipt;
+      writeJson(join(receiptsDir, `cert-${cert.name}.json`), receipt);
+      saveRun(run);
+      blockers = hardBlockers(ctx, run, lean);
+      continue;
+    }
     const receipt = await certify({
       dataFile: join(work, cert.dataFile), checkerFile: checker, language: answer.language === 'node' ? 'node' : 'python',
       claimText: cert.claim, authorIdentity: author, checkerIdentity: step.identity,
       allowSameRuntime: !ctx.config.verify.requireDifferentRuntime, trustDeclaredRuntime: !!ctx.config.verify.trustDeclaredRuntime, cwd: keep,
     });
+    receipt.checkerFile = rel(keep, checker);
     run.receipts.certificates[cert.name] = receipt;
     writeJson(join(receiptsDir, `cert-${cert.name}.json`), receipt);
     saveRun(run);
+    blockers = hardBlockers(ctx, run, lean);
   }
 
   // 4. Independent review bound to the exact files.
-  blockers = hardBlockers(ctx, run, lean);
+  blockers = ctx.config.verify.reviewBlockedRuns ? [] : [...certificateErrors(run, true), ...hardBlockers(ctx, run, lean)];
   if (ctx.config.verify.requireReview && blockers.length) {
     run.receipts.review = { verdict: 'skipped', detail: `skipped: ${blockers.join('; ')}`, boundTo: null };
     writeJson(join(receiptsDir, 'review.json'), run.receipts.review);
@@ -522,6 +613,7 @@ async function stageVerify(ctx, run, problem) {
     if (lean) files.push({ label: 'Pinned Lean statement', path: lean.statementFile, display: 'Statement.lean' });
     if (run.attack?.leanProof) files.push({ label: 'Lean proof', path: join(work, run.attack.leanProof), display: 'Proof.lean' });
     const receiptLines = [];
+    if (problem.track === 'open') receiptLines.push('Set scope to full only if the result settles the exact question. Use partial for a restricted result even if correct, and undetermined for an unresolved gap. A pass on a restricted lemma does not close the question.');
     // The score is enforced by computeLabel; telling the reviewer it matched would anchor the review.
     if (run.receipts.score && !run.receipts.score.ok) receiptLines.push('Answer check: does not match the sealed answer.');
     if (run.receipts.lean) receiptLines.push(`Lean gate: ${run.receipts.lean.status}${run.receipts.lean.checks ? ` (${run.receipts.lean.checks.filter(c => !c.ok).map(c => c.name).join(', ') || 'all checks passed'})` : ''}.`);
@@ -534,7 +626,7 @@ async function stageVerify(ctx, run, problem) {
     if (answer) {
       const ind = checkedIndependence(author, step.identity, { trustDeclared: !!ctx.config.verify.trustDeclaredRuntime });
       // A manual review keeps the hash taken when its packet was written.
-      run.receipts.review = { verdict: answer.verdict, defects: answer.defects || [], summary: answer.summary || '', checked: answer.checked || [], boundTo: step.boundTo ?? boundTo, reviewer: step.identity, author, ...ind, at: now() };
+      run.receipts.review = { verdict: answer.verdict, scope: answer.scope, defects: answer.defects || [], summary: answer.summary || '', checked: answer.checked || [], boundTo: step.boundTo ?? boundTo, reviewer: step.identity, author, ...ind, at: now() };
     } else run.receipts.review = { verdict: 'missing', detail: step.status, boundTo: null };
     writeJson(join(receiptsDir, 'review.json'), run.receipts.review);
     saveRun(run);
@@ -562,6 +654,7 @@ export function computeLabel(ctx, run, problem) {
   if (run.parkReason) reasons.push(`parked at ${run.parkedAt}: ${run.parkReason}`);
   else if (run.stage !== 'writeup' && run.stage !== 'done') reasons.push(`stopped at ${run.stage}`);
   const sameRuntimeCerts = [];
+  reasons.push(...certificateErrors(run, true));
   for (const [name, c] of Object.entries(r.certificates || {})) {
     if (c.status !== 'pass') { reasons.push(`certificate ${name}: ${c.status}`); continue; }
     const ind = independenceOf(c.authorIdentity, c.checkerIdentity, c.independence);
@@ -579,7 +672,7 @@ export function computeLabel(ctx, run, problem) {
     const review = r.review;
     if (!review || review.verdict !== 'pass') reasons.push(`review ${review?.verdict || 'missing'}`);
     else {
-      if (existsSync(work) && review.boundTo !== reviewHash(work)) reasons.push('review is stale (files changed after review)');
+      if ((run.attack || existsSync(work)) && review.boundTo !== reviewHash(work)) reasons.push('review is stale (files changed after review)');
       if (reviewIndependence === 'same-session') reasons.push('review came from the author session');
       if (reviewIndependence === 'same-runtime' && requireDifferentRuntime) reasons.push('review came from the same runtime');
       if ((review.defects || []).some(d => d.severity === 'blocking')) reasons.push('review lists a blocking defect');
@@ -595,6 +688,14 @@ export function computeLabel(ctx, run, problem) {
   if (declaredIn.length) notes.push(`${declaredIn.join(', ')}: runtime declared with mc record --as, not observed${policy.trustDeclaredRuntime ? '; trusted by verify.trustDeclaredRuntime' : ', so it counts as the same runtime'}`);
   const claims = readJson(join(work, 'ANSWER.json'), {})?.claims || [];
   const statuses = claims.map(c => String(c?.status || '').toLowerCase());
+  if (problem.track === 'open') {
+    if (!run.attack) reasons.push('missing open-track submission');
+    if (!policy.requireReview) reasons.push('open-track review disabled');
+    if (r.screen?.verdict !== 'eligible' || r.screen.statementSha !== run.statementSha) reasons.push('missing eligible screen for this statement');
+    if (r.review?.scope !== 'full' || r.review?.verdict !== 'pass') reasons.push('full resolution not confirmed by review');
+    if (!statuses.some(s => s === 'proved' || s === 'computed')) reasons.push('no proved or computed open-track claim');
+    if (!regularInput(work, 'PROOF.md') || !readText(join(work, 'PROOF.md'), '').trim()) reasons.push('missing open-track proof');
+  }
   if (statuses.length && statuses.every(s => s === 'cited')) notes.push('every claim is cited: the result is a literature lookup, not a new proof');
   if (problem.answer?.kind === 'boolean') notes.push('boolean answer: the commitment check alone has a 50% guess rate');
   const web = r.web;
@@ -608,6 +709,8 @@ export function computeLabel(ctx, run, problem) {
 
 export async function advance(ctx, run, { until = 'done' } = {}) {
   const problem = loadProblem(ctx.root, run.problem);
+  if (run.statementSha && (statementSha(problem) !== run.statementSha || problem.track !== run.track))
+    throw new McError('TARGET_CHANGED', 'The pinned target changed. Start a new run.');
   const stop = STAGES.indexOf(until);
   while (run.status === 'running' && STAGES.indexOf(run.stage) < Math.min(stop + 1, STAGES.indexOf('done'))) {
     if (run.stage === 'writeup') {
@@ -685,8 +788,12 @@ export async function resumeRun(ctx, run, { author = null, reviewer = null, unti
   const reviewMissing = run.receipts?.review && run.receipts.review.verdict === 'missing';
   const stage = run.parkedAt || (reviewMissing ? 'verify' : null);
   if (!stage) throw new McError('NOT_RESUMABLE', `${run.problem}/${run.runId} did not stop on a failure (label ${run.label})`);
+  const problem = loadProblem(ctx.root, run.problem);
+  if (statementSha(problem) !== run.statementSha || problem.track !== run.track)
+    throw new McError('TARGET_CHANGED', 'The pinned target changed. Start a new run.');
   if (reviewMissing) delete run.receipts.review;
-  Object.assign(run, { stage, status: 'running', label: null, reasons: [], parkReason: null, parkedAt: null, resumedAt: now() });
+  const refresh = stage === 'attack' && problem.track === 'open' && (ctx.reaudit || !priorScreen(ctx, run, problem));
+  Object.assign(run, { stage: refresh ? 'screen' : stage, status: 'running', label: null, reasons: [], parkReason: null, parkedAt: null, resumedAt: now() });
   if (author) run.routing.author = author;
   if (reviewer) run.routing.reviewer = reviewer;
   saveRun(run);

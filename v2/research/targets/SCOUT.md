@@ -1,5 +1,7 @@
 # Target scout: open problems for a verified-math team (2026-12-07)
 
+> [December 9 follow-up](README.md) · [Other domains](../ATLAS.md). This page preserves the initial search.
+
 Scout run 2026-12-07, 00:08 to about 00:35 America/New_York. Read-only on other people's repositories. This note is a screen, not a result. Nothing here is a claimed solve.
 
 ## Evidence tags and access limits

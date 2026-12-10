@@ -22,6 +22,15 @@ Strictly verified: labelled under a policy that required a different runtime, re
 
 8 verified run(s) were labelled with a same-runtime review allowed (`--allow-same-runtime`).
 
+## Machine checks on verified runs
+
+| Track | Verified | Certificates checked | Lean passed | Either or both | Answer only | Incomplete certificates |
+|---|---|---|---|---|---|---|
+| benchmark | 11 | 4 | 3 | 7 | 4 | 0 |
+| open | 0 | 0 | 0 | 0 | 0 | 0 |
+
+These counts describe stored receipts. They preserve historical labels. A certificate checks its stated claim only. Answer only means the commitment matched without a certificate or a passing Lean gate. Reviewer independence is counted separately.
+
 14 run(s), 10 of them verified, include a step with no reported usage (a manual step, or a runtime step stopped before it reported usage); their tokens are undercounted, so the per-result figures are lower bounds (≥). Fully metered runs only: 2,514,793 tokens, 1 verified, 2,514,793 tokens per verified result.
 
 2 run(s) are unfinished (running, waiting on a manual step, or abandoned): their tokens count and they stay in the solve-rate denominator, but none counts as verified.

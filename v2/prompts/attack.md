@@ -12,3 +12,5 @@ Write these files:
 Do not read files outside the working directory; in particular never read the problem bank, answer commitments or other runs. A worker that does is disqualified.
 
 Return JSON: the final answer (benchmark track, in the requested kind, as a string such as "120", "{1,2,3}", "3/4" or "true"; null on the open track), a short summary, your confidence from 0 to 1, the claims table as data, the certificates you wrote (name, dataFile, claim, format), and leanProofFile (`lean/Proof.lean` or null).
+
+For an open target, state the cheapest falsifier first. After each decisive test save its parameters, the first failed implication and what would change the conclusion in work notes. If interrupted, leave a minimal replay and one next test. Separate a restricted lemma, an exact finite check, an empirical observation and a general resolution. A timeout gives no mathematical verdict. For each computed claim begin evidence with `cert:<name>` and supply the corresponding data.

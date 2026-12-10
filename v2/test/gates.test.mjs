@@ -259,3 +259,56 @@ test('a screen that no longer meets the gate is not reused', async () => {
   assert.deepEqual(roles(second), ['screen']);
   assert.equal(second.parkedAt, 'screen');
 });
+
+test('a contrary decision supersedes a positive screen and duplicate URLs do not restore it', async () => {
+  const id = 'fx-recheck';
+  const { ctx, setScript } = makeRoot({ problems: [open(id)], script: { screen: eligible, attack: authError } });
+  await runProblem(ctx, id);
+  setScript({ screen: { ...eligible, answer: { ...eligible.answer, verdict: 'known' } } });
+  const blocked = await runProblem({ ...ctx, reaudit: true }, id);
+  assert.equal(blocked.parkedAt, 'screen');
+  const sources = [1, 2, 3].map(i => ({ ...eligible.answer.sources[0], url: 'https://example.org/a#' + i }));
+  setScript({ screen: { ...eligible, answer: { ...eligible.answer, sources } } });
+  const again = await runProblem(ctx, id);
+  assert.deepEqual(roles(again), ['screen']);
+  assert.equal(again.parkedAt, 'screen');
+});
+
+test('an oversized prompt costs no model calls, changed targets cannot resume', async () => {
+  const p = benchmark('fx-cap');
+  const { ctx, root } = makeRoot({ problems: [p], script: {}, configPatch: { packet: { maxTokens: 10 } } });
+  const run = await runProblem(ctx, p.id);
+  assert.equal(run.steps[0].status, 'packet-too-large');
+  assert.equal(run.tokens, 0);
+  writeJson(join(root, 'bank', 'benchmark', p.id + '.json'), { ...p, statement: 'Now solve a completely different problem.' });
+  await assert.rejects(advance(ctx, run), { code: 'TARGET_CHANGED' });
+});
+
+test('a correct partial proof cannot close an open problem, even with a passing review', async () => {
+  const submit = attack(null, { answer: { claims: [{ id: 'C', statement: 'Bound', status: 'proved', evidence: 'Proof' }] } });
+  for (const scope of ['partial', 'undetermined', 'full']) {
+    const id = 'fx-scope-' + scope;
+    const verdict = review();
+    verdict.answer.scope = scope;
+    const { ctx } = makeRoot({ problems: [open(id)], script: { screen: eligible, attack: submit, review: verdict } });
+    const run = await runProblem(ctx, id);
+    assert.equal(run.receipts.review.scope, scope);
+    assert.equal(run.label, scope === 'full' ? 'verified' : 'unverified', run.reasons.join(' '));
+  }
+});
+
+test('a manual open review must record a scope before the harness accepts it', async () => {
+  const id = 'fx-manual-open';
+  const { root, ctx } = makeRoot({ problems: [open(id)], script: { screen: eligible, attack: attack(null) } });
+  const run = await advance(ctx, newRun(ctx, id, { author: 'claude', reviewer: 'manual' }));
+  assert.equal(run.pending.role, 'review');
+  const file = join(root, 'reviewer.json');
+  const response = { verdict: 'pass', summary: 'Checked a subcase', checked: ['x'], defects: [] };
+  writeJson(file, response);
+  assert.throws(() => recordManual(run, file, 'codex-cloud:manual:s2'), { code: 'BAD_ANSWER' });
+  writeJson(file, { ...response, scope: 'partial' });
+  recordManual(run, file, 'codex-cloud:manual:s2');
+  const done = await advance(ctx, run);
+  assert.equal(done.receipts.review.scope, 'partial');
+  assert.equal(done.label, 'unverified');
+});

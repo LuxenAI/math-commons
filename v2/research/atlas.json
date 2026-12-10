@@ -1,0 +1,219 @@
+[
+  {
+    "id": "degree-sensitivity-c37",
+    "domain": "complexity",
+    "title": "Beat the Kushilevitz sensitivity exponent",
+    "kind": "local",
+    "methods": [
+      "symmetry",
+      "duality",
+      "fourier"
+    ],
+    "source": "https://teorth.github.io/optimizationproblems/constants/37a.html",
+    "first": "For a point-transitive (19,6) witness, rederive complement symmetry on both profiles. Impose even incidences at five-sets on the sextic coefficients under a 19-cycle.",
+    "stop": "Record a violated integer constraint or a feasible partial table. Only an exact fully sensitive witness beating the threshold settles the construction.",
+    "impact": "Separates two measures of Boolean computation.",
+    "evidence": [
+      "research/targets/README.md",
+      "research/targets/c37-block/n20/README.md",
+      "research/targets/c37-block/degree6.md",
+      "research/targets/c37-orbits/n19/README.md",
+      "research/targets/c37-orbits/README.md",
+      "research/targets/c37-weighted/README.md",
+      "research/targets/c37-block/README.md",
+      "runs/degree-sensitivity-c37/20261207-055536-c98f/RESULT.md"
+    ],
+    "statementSha": "e482d610f052ae4071f501c6391ce1a71e9a2aa8869b67438faf261ed1812d37"
+  },
+  {
+    "id": "bernasconi-escape",
+    "domain": "statistical-physics",
+    "title": "Which traps control annealing difficulty?",
+    "kind": "local",
+    "methods": [
+      "symmetry",
+      "cuts",
+      "dynamics"
+    ],
+    "source": "https://arxiv.org/abs/cond-mat/0006478",
+    "first": "Check the 30-spin maximum by an independent sublevel algorithm before scaling. Bound memory for 32 spins before enumeration.",
+    "stop": "A counterexample needs an upper bound for every first-tier trap and a strictly larger certified ratio elsewhere. Stop at a finite claim if only one size is checked.",
+    "impact": "Distinguishes short paths from low energy barriers. This is a local follow-up.",
+    "evidence": [
+      "research/physical/README.md",
+      "research/physical/barriers.csv"
+    ],
+    "statementSha": "3f867d2d1aa2626b8e8e486174f92c45a7e91edc5715cc555ea3822d2b066c8c"
+  },
+  {
+    "id": "earth-moon",
+    "domain": "graph-theory",
+    "title": "Find a ten-chromatic union of two planar graphs",
+    "kind": "screen",
+    "methods": [
+      "cuts",
+      "symmetry"
+    ],
+    "source": "https://arxiv.org/abs/2609.28102",
+    "first": "Start with independence number at least three. Test both planar layers separately before checking coloring.",
+    "stop": "Reject a drawing without two planar embeddings or a graph with a nine-coloring.",
+    "impact": "Models routing across two planar layers.",
+    "evidence": [
+      "research/targets/earth-moon-10-chromatic.md"
+    ]
+  },
+  {
+    "id": "low-autocorrelation",
+    "domain": "signal-design",
+    "title": "Bound the asymptotic binary merit factor",
+    "kind": "screen",
+    "methods": [
+      "fourier",
+      "dynamics"
+    ],
+    "source": "https://arxiv.org/abs/1512.02475",
+    "first": "Replay small open chains using both direct sums and zero-padded convolution. Compare N²/(2E) for exactly the same strings.",
+    "stop": "A periodic convolution, a single good sequence or a finite optimum cannot establish an asymptotic bound.",
+    "impact": "Measures sidelobe suppression in binary signal design.",
+    "evidence": [
+      "research/physical/README.md"
+    ]
+  },
+  {
+    "id": "sic",
+    "domain": "quantum-information",
+    "title": "Do symmetric informationally complete measurements exist in every dimension?",
+    "kind": "screen",
+    "methods": [
+      "symmetry",
+      "duality"
+    ],
+    "source": "https://arxiv.org/abs/quant-ph/0310075",
+    "first": "Check the qubit tetrahedron with exact Gram entries before lifting any dimension-specific construction.",
+    "stop": "Reject floating residuals as existence certificates. Compare with known families first.",
+    "impact": "Targets efficient quantum state tomography.",
+    "evidence": []
+  },
+  {
+    "id": "kissing-five",
+    "domain": "geometry",
+    "title": "Determine the five-dimensional kissing number",
+    "kind": "screen",
+    "methods": [
+      "symmetry",
+      "duality"
+    ],
+    "source": "https://arxiv.org/abs/2301.08272",
+    "first": "Verify the 40 normalized D5 roots by exact dot products. Search for sharper dual inequalities and check current bounds.",
+    "stop": "A new arrangement needs an exact Gram realization. A universal upper bound needs a feasible dual proof.",
+    "impact": "Tests packing and spherical code bounds.",
+    "evidence": []
+  },
+  {
+    "id": "radial-grid",
+    "domain": "energy-systems",
+    "title": "Identify where radial power-flow relaxations lose exactness",
+    "kind": "screen",
+    "methods": [
+      "duality",
+      "stability"
+    ],
+    "source": "https://arxiv.org/abs/1311.7170",
+    "first": "Reconstruct the sufficient conditions on a synthetic three-bus case. Relax one assumption at a time and verify primal feasibility.",
+    "stop": "A solver gap alone is inconclusive. Require a feasible point and a certified separation under stated constraints.",
+    "impact": "Affects confidence in optimization bounds for distribution networks.",
+    "evidence": []
+  },
+  {
+    "id": "brenti",
+    "domain": "combinatorics",
+    "title": "Prove total positivity of the Eulerian triangle",
+    "kind": "screen",
+    "methods": [
+      "duality",
+      "symmetry"
+    ],
+    "source": "https://arxiv.org/abs/2608.29224",
+    "first": "Group the negative order-five term with its neighbors on actual Eulerian seeds. Check the known cancellation first.",
+    "stop": "A negative summand alone does not give a negative minor. Record the first failed grouping.",
+    "impact": "Connects permutation statistics to determinant inequalities.",
+    "evidence": []
+  },
+  {
+    "id": "fc-erdos-307",
+    "domain": "number-theory",
+    "title": "Can two finite sums of reciprocal primes multiply to one?",
+    "kind": "hold",
+    "methods": [
+      "cuts"
+    ],
+    "source": "https://www.erdosproblems.com/307",
+    "first": "Confirm live status and the exact statement on the primary page before resuming. Then use reduced denominators to prune the timed-out search.",
+    "stop": "A cutoff without a tail argument gives a bounded result only.",
+    "impact": "Tests exact arithmetic and search pruning.",
+    "evidence": [],
+    "statementSha": "43f016f3cf7711ec6779c8e59610c8aaf0b4225e9cd9328e55f59cd25406c63e"
+  },
+  {
+    "id": "hubble",
+    "domain": "cosmology",
+    "title": "Reconcile late- and early-universe expansion estimates",
+    "kind": "watch",
+    "methods": [
+      "uncertainty",
+      "stability"
+    ],
+    "source": "https://arxiv.org/abs/2610.14881",
+    "first": "Reproduce the lensing result using the reported covariance and lens assumptions. Compare conditional estimates under one cosmological model.",
+    "stop": "Stop if the required likelihood is missing. Never treat shared calibrators as independent samples.",
+    "impact": "Distinguishes model dependence from observational tension.",
+    "evidence": []
+  },
+  {
+    "id": "navier-stokes",
+    "domain": "fluid-dynamics",
+    "title": "Global regularity for three-dimensional incompressible flow",
+    "kind": "watch",
+    "methods": [
+      "stability",
+      "dynamics"
+    ],
+    "source": "https://www.claymath.org/millennium/navier-stokes-equation/",
+    "first": "Select one official domain. Check the scaling of a proposed a priori estimate against the energy inequality.",
+    "stop": "Stop if the bound assumes the missing regularity or depends on a numerical cutoff.",
+    "impact": "Clarifies what finite simulations can establish about singularities.",
+    "evidence": []
+  },
+  {
+    "id": "yang-mills",
+    "domain": "field-theory",
+    "title": "Construct four-dimensional Yang–Mills theory with a mass gap",
+    "kind": "watch",
+    "methods": [
+      "stability",
+      "dynamics"
+    ],
+    "source": "https://www.claymath.org/millennium/yang-mills-the-maths-gap/",
+    "first": "Track volume and lattice spacing explicitly in a proposed spectral lower bound.",
+    "stop": "Do not extrapolate a finite lattice gap to the continuum without uniform bounds and a construction.",
+    "impact": "Connects gauge-field theory to spectral estimates.",
+    "evidence": []
+  },
+  {
+    "id": "heesch",
+    "domain": "tilings",
+    "title": "Pin the exact Heesch-seven target and allowed motions",
+    "kind": "hold",
+    "methods": [
+      "symmetry",
+      "cuts"
+    ],
+    "source": "https://epoch.ai/frontiermath/open-problems/heesch-number",
+    "first": "Compare the primary statement with the screened convention for flips, holes and coronas.",
+    "stop": "Hold until the target and non-tiling certificate are explicit.",
+    "impact": "Finite local constraints can obstruct global tilings.",
+    "evidence": [
+      "research/targets/heesch-number-7.md"
+    ]
+  }
+]

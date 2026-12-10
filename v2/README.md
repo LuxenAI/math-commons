@@ -1,15 +1,23 @@
 # math-commons v2
 
-A small harness that takes one math problem through **scout → screen → attack →
+A harness that takes one mathematics or science question through **scout → screen → attack →
 verify → write-up** with Claude Code and Codex workers. It counts a result only after
 machine checks and a review by a different agent pass.
 
-v2 lives inside [math-commons](https://github.com/g4nesh/math-commons) and builds on
+v2 lives inside [LuxenAI/math-commons](https://github.com/LuxenAI/math-commons) and builds on
 its v1 discovery harness (`../harness/`). **Maintainers:** Ishaan
 ([@IshaanAyaan](https://github.com/IshaanAyaan)) and Ganesh
 ([@g4nesh](https://github.com/g4nesh)), co-maintainer and author of math-commons,
 whose v1 design (statement-first Lean gate, hash-bound independent review) is the
 core v2 keeps.
+
+## Start with one question
+
+- [Degree versus sensitivity](research/targets/README.md) · A local proof narrows the degree-six maximum to 18 or 19. The full C37 construction remains open.
+- [Spin-chain barriers](research/physical/README.md) · Exact finite results at six lengths show why the shortest escape can cost more energy.
+- [Discovery atlas](research/ATLAS.md) · Explore 13 fields by method or select one test. Run `node bin/mc.mjs atlas next` here. Follow `atlas show ID --json` for evidence hashes, the stop condition and current local activity.
+
+Use the [operating guide](docs/discovery-practice.md) for parallel work and commit order. [Evidence coverage](docs/evidence.md) separates a matching answer, a checked computation and a formal proof. The research above is awaiting independent review.
 
 ## What changed from v1
 
@@ -55,17 +63,17 @@ see [docs/cloud.md](docs/cloud.md). For several workers, `mc enqueue <id...>` th
    runtime audits it against the informal text, and the audit is bound to the
    statement's fingerprint.
 3. **Attack** writes `PROOF.md` (claims table), optional certificates and
-   `lean/Proof.lean`. Its answer is scored against a salted hash, so neither the bank
+   `lean/Proof.lean`. A benchmark answer is scored against a salted hash, so neither the bank
    nor any packet holds the plaintext. An attack whose transcript touches the
    commitment file or an earlier run of the same problem is disqualified.
 4. **Verify**: the answer check, then independent exact-arithmetic checkers that the
    other runtime writes from the data format alone, then the Lean gate, then a
    review by the other runtime. The review is bound to the hashes of `PROOF.md` and
-   `ANSWER.json`.
+   `ANSWER.json`. Open reviews also report `full`, `partial` or `undetermined` scope. Only a full pass can close an open problem.
 5. **Write-up** generates `RESULT.md` and the metrics from the receipts. The label
    (`verified`, `refuted`, `unverified`) is computed, never written by a model.
 
-## Results so far
+## Historical smoke tests
 
 First end-to-end runs (2026-11-29), all on the benchmark track:
 
@@ -75,7 +83,7 @@ First end-to-end runs (2026-11-29), all on the benchmark track:
 | [frobenius-6-9-20](runs/frobenius-6-9-20/20261130-042510-4340/RESULT.md) | verified | Codex `gpt-6.1-sol` | pass (propext, Quot.sound) | pass, Claude (manual path) | 294,471 |
 | [abundancy-3](runs/abundancy-3/20261130-042525-7802/RESULT.md) | verified | Codex `gpt-6.1-sol` | pass (no axioms) | pass, Claude (manual path) | 384,735 |
 
-Headline: **310,689 tokens per verified result** (3 of 3 verified; [results/METRICS.md](results/METRICS.md)).
+The first three runs used **310,689 reported tokens per verified result**. See [current metrics](results/METRICS.md) for all recorded runs.
 
 Three caveats:
 

@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { view } from '../lib/atlas.mjs';
 import { existsSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { listProblems, loadProblem, validateProblem } from '../lib/bank.mjs';
@@ -15,6 +16,7 @@ import { McError, REPO_ROOT, parseArgs, randomHex, readJson, short, writeText } 
 
 const HELP = `mc: math-commons-v2 harness
 
+  mc atlas list | next | show ID | graph | check  [--domain NAME] [--method NAME] [--json]
   mc doctor                                   runtimes, lake, config, bank
   mc bank list | show ID | check              problems and validation
   mc bank commit --kind K --value V           print a salted answer commitment
@@ -60,6 +62,20 @@ async function main(argv) {
   const [cmd, sub, ...rest] = args._;
   if (!cmd || cmd === 'help' || args.help) { console.log(HELP); return; }
   const ctx = ctxFrom(args);
+
+  if (cmd === 'atlas') {
+    const result = view(ctx.root, sub || 'list', rest[0], args);
+    if (args.json) console.log(JSON.stringify(result, null, 2));
+    else if (typeof result === 'string') console.log(result);
+    else if (Array.isArray(result)) {
+      for (const r of result) console.log([r.id, r.domain, r.kind, r.activity.state, r.activity.worker || ''].join('  '));
+    } else if (result.title) {
+      console.log([result.title, result.source, result.impact, 'First test — ' + result.first, 'Stop — ' + result.stop,
+        ...result.evidence.map(e => e.file + '  ' + short(e.sha256)),
+        'Related — ' + result.related.join(', '), JSON.stringify(result.activity), result.action].join('\n'));
+    } else console.log(JSON.stringify(result));
+    return;
+  }
 
   if (cmd === 'doctor') {
     const report = await doctor(ctx.config.runtimes || {});

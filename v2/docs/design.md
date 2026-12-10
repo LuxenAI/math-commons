@@ -262,6 +262,7 @@ mc bank list|show|check|commit    inspect problems; compute an answer commitment
 mc run <problem> [--author R] [--reviewer R] [--until STAGE] [--budget N]
 mc resume <problem> [--run RUN]   re-open a run parked by a transient failure
 mc step <problem>                 interactive: write the next packet; mc record <problem> <file> [--run RUN] [--role R] --as NAME --session S
+mc atlas list | next | show ID | graph | check [--method NAME] [--domain NAME] [--json]
 mc status <problem> [--run RUN]
 mc enqueue <problem...>; mc work [--max N] [--sync]; mc queue list|reclaim
 mc metrics [--json]               headline metric and breakdown
@@ -284,9 +285,9 @@ first version:
 | 7 | Cloud workers through Actions | `v2-run.yml` dispatch, draft PR per run. |
 | 8 | Cloud Lean gate with Mathlib, leanchecker, comparator | Core-Lean gate and receipt recheck in CI. Mathlib cache, leanchecker replay and `lake comparator` (Lean ≥ 4.35) not yet. |
 | 9 | Misread check | The review starts by restating the claim and diffing it against the statement; a misread is blocking. Not a separate model-family step. |
-| 10 | Two status axes | Not yet. |
-| 11 | Withdrawn and known-targets ledger | Screen reads the public withdrawn lists; no local ledger yet. |
-| 12 | Cheap-first triage | Not yet. |
+| 10 | Two status axes | Open reviews separate correctness from scope. Machine coverage and strict review are counted separately. |
+| 11 | Withdrawn and known-targets ledger | A contrary screen blocks older positive receipts. The atlas holds targets for inspection. Full revocation tracking remains open. |
+| 12 | Cheap-first triage | An [atlas card](../research/ATLAS.md) supplies one test and a stopping condition. Blocked certificates skip later work by default. |
 | 13 | Fast REPL pool | Not yet. |
 | 14 | Write gates by permission | Workers write only their run directory; cloud runs land as draft PRs that humans merge. |
-| 15 | Content-addressed claims with revocation | Not yet. |
+| 15 | Content-addressed claims with revocation | [Computed claims](evidence.md) link to hashed data and checkers. No transitive revocation yet. |
