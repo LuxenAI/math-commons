@@ -1,5 +1,36 @@
 [
   {
+    "id": "ternary-legendre-119-275",
+    "domain": "sequence-design",
+    "title": "Verify ternary Legendre pairs at 119 and 275",
+    "kind": "local",
+    "methods": [
+      "symmetry",
+      "fourier",
+      "cuts"
+    ],
+    "source": "https://arxiv.org/pdf/2611.31067v1#page=13",
+    "first": "Reconstruct the proposed pairs from research/targets/ternary-legendre and submit the four exact words. Route certificate checking to a different runtime. A same-runtime manual attempt already exists.",
+    "stop": "Require all 392 nonzero shifts at the two pinned lengths or record a failing shift for repair. Keep the structural classifications and the universal conjecture outside this certificate.",
+    "impact": "Tests cyclic designs with exact correlation and optimal worst-case matching at 275.",
+    "evidence": [
+      "research/targets/ternary-legendre/README.md",
+      "research/targets/ternary-legendre/screen.md",
+      "research/targets/ternary-legendre/beyond/README.md",
+      "research/targets/ternary-legendre/beyond/rigidity.md",
+      "research/targets/ternary-legendre/family/product119.md",
+      "research/targets/ternary-legendre/family/endpoint.md",
+      "research/targets/ternary-legendre/family/sieve.md",
+      "research/targets/ternary-legendre/family/README.md",
+      "research/targets/ternary-legendre/family/symmetry.md",
+      "research/targets/ternary-legendre/family/noncyclic.md",
+      "research/targets/ternary-legendre/length38/README.md",
+      "runs/ternary-legendre-119-275/20261210-010912-c549/work/cert/pairs.json",
+      "runs/ternary-legendre-119-275/20261210-010912-c549/RESULT.md"
+    ],
+    "statementSha": "f5e5830a12cc06daf08028f731cb6d7fcaa9dc0c973a8a1e216045a4b41493b5"
+  },
+  {
     "id": "degree-sensitivity-c37",
     "domain": "complexity",
     "title": "Beat the Kushilevitz sensitivity exponent",

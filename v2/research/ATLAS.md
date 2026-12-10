@@ -1,6 +1,6 @@
 # Discovery atlas
 
-Start with [Boolean sensitivity](targets/README.md) or [spin-chain barriers](physical/README.md). The map connects questions by reusable methods. An edge is a reason to try a technique, not evidence that a theorem transfers. This is a curated starting set. Several cards are local investigations inspired by published work.
+Start with [ternary Legendre pairs](targets/ternary-legendre/README.md), [Boolean sensitivity](targets/README.md) or [spin-chain barriers](physical/README.md). The map connects questions by reusable methods. An edge is a reason to try a technique, not evidence that a theorem transfers. This is a curated starting set. Several cards are local investigations inspired by published work.
 
 ## Choose one test
 
@@ -12,6 +12,7 @@ From `v2/`, use `node bin/mc.mjs atlas next` for an idle lead. To focus on physi
 
 | Field | Lead and starting source | Status | Why pursue it? |
 |---|---|---|---|
+| sequence-design | [Verify ternary Legendre pairs at 119 and 275](targets/ternary-legendre/README.md) | local | Tests cyclic designs with exact correlation and optimal worst-case matching at 275. |
 | complexity | [Beat the Kushilevitz sensitivity exponent](https://teorth.github.io/optimizationproblems/constants/37a.html) | local | Separates two measures of Boolean computation. |
 | statistical-physics | [Which traps control annealing difficulty?](https://arxiv.org/abs/cond-mat/0006478) | local | Distinguishes short paths from low energy barriers. This is a local follow-up. |
 | graph-theory | [Find a ten-chromatic union of two planar graphs](https://arxiv.org/abs/2609.28102) | screen | Models routing across two planar layers. |
@@ -32,6 +33,10 @@ Use `node bin/mc.mjs atlas graph --method fourier` for a smaller view. After edi
 
 ```mermaid
 flowchart LR
+  d_sequence-design["sequence-design"] --> p_ternary-legendre-119-275["Verify ternary Legendre pairs at 119 and 275"]
+  p_ternary-legendre-119-275 --> m_symmetry(["symmetry"])
+  p_ternary-legendre-119-275 --> m_fourier(["fourier"])
+  p_ternary-legendre-119-275 --> m_cuts(["cuts"])
   d_complexity["complexity"] --> p_degree-sensitivity-c37["Beat the Kushilevitz sensitivity exponent"]
   p_degree-sensitivity-c37 --> m_symmetry(["symmetry"])
   p_degree-sensitivity-c37 --> m_duality(["duality"])
