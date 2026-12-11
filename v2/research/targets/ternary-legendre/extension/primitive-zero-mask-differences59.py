@@ -20,10 +20,13 @@ def norm_degree(norm, p):
             stabilizer.append(s)
     need(stabilizer == [1, p-1], "primitive norm multiplier stabilizer")
     value = primitive
+    trace = 0
     for degree in range(1, p):
+        trace ^= value
         value = base["field_product"](value, value, p)
         if value == primitive:
             need(degree == (p-1)//2, "primitive norm Frobenius degree")
+            need(trace == 0, "primitive norm trace")
             return primitive
     raise ValueError("primitive norm has no Frobenius period")
 

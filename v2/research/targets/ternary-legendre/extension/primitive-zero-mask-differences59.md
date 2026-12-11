@@ -29,24 +29,28 @@ For **every** 19- or 20-site mask $A$ at period 59, its primitive overlap
 norm $AA^*(z)$ has degree exactly 29 over $\mathbb F_2$. This conclusion
 requires no singularity or pair assumption.
 
-Write $n_d=|A\cap(A+d)|$ and $w=|A|$. The binary coefficients at opposite
-differences agree. If they were constant on all 58 nonzero differences,
-their common parity would equal $\binom{w}{2}\bmod2$, since one
-representative of each of the 29 sign classes counts every unordered pair
-once. The two counts are 171 for $w=19$ and 190 for $w=20$. In both
-cases this parity equals the central coefficient $w\bmod2$. The entire
-binary overlap mask would then be $J$ or zero. Both vanish at $z$, whereas
-$A(z)$ and $A^*(z)$ are nonzero by irreducibility.
+Write $\alpha=A(z)A(z^{-1})$ and $w=|A|$. Squaring at the primitive factor
+is dilation by 2, and 29 squarings act as reversal. Thus $\alpha$ lies in
+$K=\mathbb F_{2^{29}}$. The absolute trace of 1 in $K$ is 1. For any
+$d\ne0$, the 29 conjugates of $z^d+z^{-d}$ sum to
+$\sum_{j=1}^{58}z^j=1$, since 2 cycles through all differences modulo sign.
+Expanding the norm by its lag coefficients gives
+\[
+  \operatorname{Tr}_{K/\mathbb F_2}(\alpha)
+      =w+\sum_{d=1}^{29}|A\cap(A+d)|
+      =w+\binom{w}{2}\pmod2 .
+\]
+The trace is zero for both 19 and 20 sites. Irreducibility of the binary
+cyclotomic polynomial gives $A(z)A(z^{-1})\ne0$ for any nonempty proper
+mask. Since $\operatorname{Tr}(1)=1$, $\alpha$ lies outside
+$\mathbb F_2$. The extension degree 29 is prime, so $\alpha$ has degree
+29. Every multiplier is $2^e\bmod59$, and it fixes $\alpha$ exactly when
+$29\mid e$, giving precisely $\{1,-1\}$.
 
-As 2 generates the units modulo 59, squaring at the primitive factor acts
-as dilation by 2. Applying 29 squarings reverses positions. Thus
-the norm lies in $\mathbb F_{2^{29}}$. If it were fixed by any multiplier
-other than $\pm1$, that multiplier would cycle through all 29 sign classes.
-A primitive equality of two dilates of the overlap mask lifts to an actual
-mask equality: the dilates have the same augmentation, and adding $J$
-changes the augmentation. The resulting constant parity is impossible by
-the preceding count. The multiplier stabilizer is therefore exactly
-$\{1,-1\}$, and the Frobenius orbit has size 29, proving the degree.
+The $2^{28}-1$ nonzero elements of trace zero split into Frobenius orbits
+of size 29. Thus there are at most $(2^{28}-1)/29=9{,}256{,}395$ possible
+norm orbits for color masks of these sizes. Determining which orbits are
+realized by physical masks or by a singular pair requires additional information.
 
 In a singular pair, all six colors start with this same primitive norm.
 After independent affine site changes, their norms agree exactly when
@@ -59,7 +63,7 @@ distinct underlying colors within each class after a common dilation.
 
 ## Controls
 
-At period 11, a [direct check](primitive-zero-mask-differences59.py) groups all masks of sizes 3, 4, 7 and 8 by primitive overlap norm. Among pairs within each group with a nonzero proper reflected difference, it finds 5,280 reflected-image and 5,280 reflected-complement cases. These are all the outcomes. At period 59 the check multiplies every translated exceptional mask by both periods and confirms the singleton or complementary case at all 59 centers. It also tests the multiplier stabilizer and Frobenius degree on all 495 masks of sizes three and four at period 11 and on the three colors of the explicit singular-row fixture at 59.
+At period 11, a [direct check](primitive-zero-mask-differences59.py) groups all masks of sizes 3, 4, 7 and 8 by primitive overlap norm. Among pairs within each group with a nonzero proper reflected difference, it finds 5,280 reflected-image and 5,280 reflected-complement cases. These are all the outcomes. At period 59 the check multiplies every translated exceptional mask by both periods and confirms the singleton or complementary case at all 59 centers. It also tests the multiplier stabilizer, Frobenius degree and trace on all 495 masks of sizes three and four at period 11 and on the three colors of the explicit singular-row fixture at 59.
 
 ~~~sh
 python3 -IB primitive-zero-mask-differences59.py
