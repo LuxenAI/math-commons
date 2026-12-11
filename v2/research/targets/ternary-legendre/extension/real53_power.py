@@ -1,7 +1,7 @@
 """Certify the Fourier ceiling and the minimum peak among supplied real words.
 
 No floating-point comparisons are used. Give word files, or --word E F.
-The catalog coverage receipt is separate. Only --complete coverage of the
+The catalog coverage receipt is separate. Only a complete coverage audit of the
 input catalog can turn a minimum for supplied words into a family theorem.
 """
 from argparse import ArgumentParser

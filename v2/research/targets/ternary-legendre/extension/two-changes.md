@@ -12,7 +12,7 @@ $$
 $$
 The support of $D$ is precisely the set of positions at which the original words disagree.
 
-If $D=AZ^i+BZ^j$ with $i\ne j$, then $D^\dagger=(AB)^{-1}Z^{-i-j}D$. Consequently $D(Y-AB Z^{i+j}X^\dagger)=0$. For prime period $p>3$ neither primitive coordinate of this binomial can vanish: $\zeta^{j-i}$ has order $p$ whereas $A/B$ has order dividing three. More generally it is nonzero at every nontrivial $n$th root for odd $n$ coprime to three when $j-i$ generates $\mathbb Z_n$. A monomial $D=AZ^i$ gives the same conclusion with $j=i$, $B=A$. Thus
+If $D=AZ^i+BZ^j$ with $i\ne j$, then $D^\dagger=(AB)^{-1}Z^{-i-j}D$. Consequently $D(Y-AB Z^{i+j}X^\dagger)=0$. For prime period $p>3$ this binomial cannot vanish at any primitive root since $\zeta^{j-i}$ has order $p$ whereas $A/B$ has order dividing three. More generally it is nonzero at every nontrivial $n$th root for odd $n$ coprime to three when $j-i$ generates $\mathbb Z_n$. A monomial $D=AZ^i$ gives the same conclusion with $j=i$, $B=A$. Thus
 $$
     Y=AB Z^{i+j}X^\dagger+cJ,\qquad J=1+Z+\cdots+Z^{p-1}
 $$

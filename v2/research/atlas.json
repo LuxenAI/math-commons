@@ -16,6 +16,8 @@
     "evidence": [
       "research/targets/ternary-legendre/README.md",
       "research/targets/ternary-legendre/screen.md",
+      "research/targets/ternary-legendre/frontier.md",
+      "research/targets/ternary-legendre/proof-map.md",
       "research/targets/ternary-legendre/beyond/README.md",
       "research/targets/ternary-legendre/beyond/rigidity.md",
       "research/targets/ternary-legendre/family/product119.md",
@@ -87,6 +89,8 @@
       "research/targets/ternary-legendre/extension/skew-lags.md",
       "research/targets/ternary-legendre/extension/skew-two.md",
       "research/targets/ternary-legendre/extension/two-changes.md",
+      "research/targets/ternary-legendre/extension/even-windings53.md",
+      "research/targets/ternary-legendre/extension/nonreal53-search.md",
       "research/targets/ternary-legendre/extension/angular53.md",
       "research/targets/ternary-legendre/extension/angular53_kummer.md",
       "research/targets/ternary-legendre/extension/angular-general.md",

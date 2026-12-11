@@ -42,4 +42,6 @@ python3 -IB real53_power.py /path/to/catalog/*.words --json /tmp/powers.json
 python3 -B real53_mate_norm.py --spectra /tmp/powers.json --json /tmp/norms.json
 ~~~
 
+A [larger frozen snapshot](real53-snapshot.json) pins the first 86,333 rows used across the eight shard files by length and SHA-256. Of these words, 29 pass the power ceiling. Exact mate arithmetic rejects all 29. There are 19 forced valuations, four cases with no eligible split prime, two without an admissible signed divisor and four with a nonzero character for every admissible choice. The receipt includes the class masks, reduced spectra, factorizations and character values. To reconstruct the input from a longer run, take the first recorded number of bytes in each named shard and check its SHA-256 before running the two catalog commands above. The least observed peak is between 95.7 and 95.9, attained at frequencies $\pm26$ for the masks in the receipt. These are conclusions for the supplied prefixes.
+
 An unresolved character allocation remains unresolved in the output. A complete input-word count requires its own authenticated [coverage receipt](real53-coverage.md).
