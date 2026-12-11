@@ -2,7 +2,7 @@
 
 ## Target and fixed-coordinate checks
 
-The reviewed [classification](codes108.md) has SHA-256 `30e0302266700cc4a1410f7595033df08977a4e7713b204883bb5b3d76132e07` and its [checker](codes108.py) has SHA-256 `7cbe6c26447aba168a70e1838d7d2958e954596d65313346d66a36f8da555873`. The target is all Euclidean self-dual ternary codes on 108 coordinates with an order-53 **monomial** automorphism, up to full monomial equivalence. No assumption on minimum distance is needed to normalize the code.
+The reviewed [classification at its original commit](https://github.com/LuxenAI/math-commons/blob/2828b94d/v2/research/targets/ternary-legendre/extension/codes108.md) has SHA-256 `30e0302266700cc4a1410f7595033df08977a4e7713b204883bb5b3d76132e07` and its [checker](codes108.py) has SHA-256 `7cbe6c26447aba168a70e1838d7d2958e954596d65313346d66a36f8da555873`. The target is all Euclidean self-dual ternary codes on 108 coordinates with an order-53 **monomial** automorphism, up to full monomial equivalence. No assumption on minimum distance is needed to normalize the code.
 
 Signs around each 53-cycle have product $+1$, and signs on fixed positions must be $+1$. Thus diagonal conjugation makes the order-53 element a genuine permutation. The nontrivial irreducible summand of one 53-cycle has dimension 52 over $\mathbb F_3$ and dimension one over $K=\mathbb F_{3^{52}}$. A self-dual constituent on that single summand would have dimension 26 over $\mathbb F_3$, impossible for a $K$-linear space. Averaging over the cyclic group splits off the constants orthogonally, so the two-cycle conclusion also holds when the automorphism has many fixed points in the initially proposed cycle type.
 
