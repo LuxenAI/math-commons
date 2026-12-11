@@ -4,7 +4,7 @@ A *difference* here is the sum of the two phase words in characteristic two. Its
 
 For each of these eight shapes, fix the orientations of its changes and the deficient letter of the first row. One parameter in a group of order **536,870,913** then leaves at most **eight** possible fillings. The [pilot](asymmetric59-pilot.json) exhausts all phases for one sign assignment per shape and all its compatible deficient letters. The 20 resulting tasks gave 1,187 balanced candidates. All failed at least one original shift equation. The [three complete weight-15 orbits](asymmetric59-results.json) are now excluded. For missing-letter counts 4, 8 and 3, the arithmetic screens exclude 1,407 of 2,184 balanced signs. The remaining 777 tasks covered 417,148,699,401 phases and left 90,279 balanced candidates. For counts 5, 5 and 5, 403 signs each permit three deficient letters. All 1,209 tasks covered 649,076,933,817 phases and left 149,340 balanced candidates. For counts 4, 4 and 7, all 769 remaining tasks covered 412,853,732,097 phases and left 89,292 balanced candidates. Across the three shapes, none of the 328,911 balanced candidates passed the original equations. Together with the reciprocal exclusion, this proves that a nonzero difference vanishing at either primitive factor has at least **16 changed positions**, with no symmetry assumption.
 
-The first of the five asymmetric weight-16 shapes is also excluded. Its 2,046 surviving tasks cover 1,098,437,887,998 phases and yield 79,643 balanced candidates, all failing at least one integer lag. The other four asymmetric weight-16 shapes remain outside this receipt.
+The [first three of five asymmetric weight-16 shapes](asymmetric59-results.json) are excluded as well. Their 2,046, 2,139 and 1,962 tasks leave 79,643, 82,955 and 76,267 balanced candidates respectively. All 238,865 fail an integer lag. The [restart data](search-checkpoint.md) also contain 1,190 completed tasks of the fourth shape. Neither of the last two shapes is claimed as complete here.
 
 ## From the actual roots to two finite fields
 
@@ -60,7 +60,7 @@ c++ -O3 -std=c++17 asymmetric59-lift.cpp -o "$D/phase"
 python3 -IB asymmetric59-lift.py
 python3 -IB asymmetric59-controls.py "$D/phase" --pilot
 python3 -IB asymmetric59-norm.py --frontier "$D/frontier.json"
-python3 -IB asymmetric59-sweep.py "$D/phase" "$D/frontier.json" "$D/tasks" --orbits 0 1 2 3
+python3 -IB asymmetric59-sweep.py "$D/phase" "$D/frontier.json" "$D/tasks" --orbits 0 1 2 3 4 5
 python3 -IB asymmetric59-receipt.py "$D/frontier.json" "$D/tasks" --compare asymmetric59-results.json --packets
 ~~~
 

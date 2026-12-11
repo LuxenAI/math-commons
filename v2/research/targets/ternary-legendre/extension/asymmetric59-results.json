@@ -82,6 +82,44 @@
       },
       "pairs": [],
       "task_sha256": "78c01dd0d965941e55aab29f96e9e6931b69099726708f4013f6383f8e77ef9b"
+    },
+    {
+      "index": 4,
+      "planes": [
+        8594147606,
+        306526327031212293
+      ],
+      "changes": 16,
+      "orientations": 713,
+      "tasks": 2139,
+      "counts": {
+        "phases": 1148366882907,
+        "consistent": 35886236186,
+        "nonzero": 1217088,
+        "balanced": 82955,
+        "exact": 0
+      },
+      "pairs": [],
+      "task_sha256": "663bb0a32411b8c1bcdd6936cd1805105f1493a7939c1d55607c49546e2503ff"
+    },
+    {
+      "index": 5,
+      "planes": [
+        9261375490,
+        9148211789209642
+      ],
+      "changes": 16,
+      "orientations": 654,
+      "tasks": 1962,
+      "counts": {
+        "phases": 1053340731306,
+        "consistent": 131667852086,
+        "nonzero": 1116750,
+        "balanced": 76267,
+        "exact": 0
+      },
+      "pairs": [],
+      "task_sha256": "5e1956d82c8b78492076b332438900d06011fb1857a7fe6a2fb612da12bd96d4"
     }
   ]
 }
