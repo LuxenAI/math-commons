@@ -76,19 +76,26 @@ def count(p,write=None):
     unresolved=[{"shape":s,"phase":k,"norm_status":"composite cofactor" if (s,k) in partial else "complete factorization"}
                 for s,k in sorted(live)]
     symmetric=set()
+    non_sidon=set()
     for shape in shapes:
         sites=set(base["positions"](shape))
+        if len({(i-j)%p for i in sites for j in sites if i!=j})<12:
+            non_sidon.add(shape)
         if any({(j-i)%p for i in sites}==sites for j in range(p)):
             symmetric.add(shape)
     live_shapes={s for s,k in live}
     symmetric_sets=sum(shapes[s] for s in symmetric)
     require(symmetric_sets==p*((p-1)//2)*((p-3)//2)//2,"wrong count of labeled parallelograms")
+    non_sidon_sets=sum(shapes[s] for s in non_sidon)
+    require(non_sidon_sets==p*(p-1)*(5*p-31)//8,"wrong count of four-sets with a repeated difference")
     result={"p":p,"total":len(all_keys),"disjoint_exclusions":stages,"remaining":len(live),
             "surviving_support_orbits":len(live_shapes),"remaining_with_complete_norm":len(live&complete),
             "minimum_unresolved_affine_diameter":min((base["positions"](s)[-1] for s in live_shapes),default=None),
             "fully_excluded_labeled_supports":sum(size for s,size in shapes.items() if s not in live_shapes),
             "symmetric_support_orbits":len(symmetric),"labeled_symmetric_supports":symmetric_sets,
             "remaining_on_symmetric_supports":sum(s in symmetric for s,k in live),
+            "non_sidon_support_orbits":len(non_sidon),"labeled_non_sidon_supports":non_sidon_sets,
+            "remaining_on_non_sidon_supports":sum(s in non_sidon for s,k in live),
             "remaining_by_diameter":dict(sorted(Counter(base["positions"](s)[-1] for s,k in live).items()))}
     if write:
         write.write_text(json.dumps({"counts":result,"unresolved":unresolved},indent=2)+"\n")
