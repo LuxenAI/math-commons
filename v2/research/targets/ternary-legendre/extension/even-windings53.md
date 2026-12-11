@@ -14,7 +14,7 @@ For representatives $s=1,\ldots,26$, summing the two directions of $E,F$ transit
 
 ## Consequences over the four-element field
 
-By the primitive-zero implication below, both phase polynomials of a pair are units modulo $Z^{53}-1$. Their principal values are nonzero by the prescribed color counts. In characteristic two the pair equation becomes $XX^\dagger=YY^\dagger$, so $U=Y/X$ obeys $UU^\dagger=1$.
+By the primitive-zero implication below, both phase polynomials of a pair are units modulo $Z^{53}-1$. Their principal values are nonzero by the prescribed color counts. In characteristic two the pair equation becomes $XX^\dagger=YY^\dagger$, so $U=Y/X$ obeys $UU^\dagger=1$. The [weight-13 witness and fifth-power classification](binary-unitary-53-quartic.md) give an explicit family of candidate quotients.
 
 In fact, **no difference $Y-\lambda Z^aX$ can vanish at a primitive root**, for any shift $a$ or nonzero phase $\lambda$ in the four-element field. Otherwise $V=U/(\lambda Z^a)$ is unitary and equals 1 on a primitive factor. The involution exchanges the two primitive factors, so $V^\dagger=1/V$ forces value 1 on the other factor too. The difference must then equal $cJ$ for some scalar $c$. If $c\ne0$, one of the three symbols occurring in $\lambda Z^aX$ becomes zero in $Y$, impossible. If $c=0$, the rows are affine copies, already [excluded](affine53-words.md). Thus this difference has circulant rank 52 or 53 according as its principal value vanishes or not. The proof also applies after any transformation preserving the pair equations. It uses the exchange of primitive factors at 53 and makes no such inference at 59.
 
