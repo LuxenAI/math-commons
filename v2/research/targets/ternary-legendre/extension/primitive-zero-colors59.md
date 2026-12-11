@@ -23,6 +23,8 @@ In either case check disjointness, union and the sizes \(19,20,20\). Any accepte
 
 An affine site change preserves singularity. A shift multiplies a primitive evaluation by a unit, and a dilation permutes the two primitive factors. The reconstruction is therefore equivariant for unlabelled partitions. An affine map fixing a single color or carrying it to another color in the same row must carry the entire partition to itself. An affine map carrying a color to a color of the other singular row would carry one partition onto the other. The period-59 results rule out a nonidentity site symmetry of either component even with a color permutation, and rule out two affine-copy rows even with relabelling. These give the six disjoint orbits, each of size \(59\cdot58=3{,}422\). [Component symmetries](replay59.md) · [Affine-copy exclusions](affine59-search.md)
 
+The two deficient masks of such a pair also have identical binary overlap parities at every lag. They determine a [binary unitary quotient of large order](primitive-zero-color-quotient59.md), even though the individual row polynomials have a zero primitive component.
+
 ## Controls
 
 A [standalone check](primitive-zero-colors59.py) enumerates all 5,775 unlabelled partitions with sizes \(3,4,4\) at period 11 and tests both primitive evaluations by polynomial arithmetic. The 55 singular partitions agree with reconstruction from every possible 3-site or 4-site input. At 59 the three masks
