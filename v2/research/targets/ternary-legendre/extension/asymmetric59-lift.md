@@ -8,6 +8,8 @@ The [first three of five asymmetric weight-16 shapes](asymmetric59-results.json)
 
 ## From the actual roots to two finite fields
 
+When one word is translated and phase-rotated against the other, the resulting difference can have a primitive zero at 0, 1, 2 or all 177 alignments. The two primitive factors cannot supply the same alignment. [Proof and circulant ranks](primitive-zero-alignments59.md)
+
 Write $X,Y$ for the phase rows, $m$ for the physical missing cube root at each change and zero elsewhere, and $A$ for $m$ restricted to the changes with negative orientation. On a positive change the ordered letters are $(m\omega,m\omega^2)$, and on a negative change they are interchanged. Let $T$ be their common root on each unchanged site, zero elsewhere. Thus $X+Y=2T-m$ and $X-Y=(\omega-\omega^2)(m-2A)$. In the cyclic ring with $J=1+\cdots+Z^{58}$ the ordinary pair equations imply
 \[
  (2T-m)(2T-m)^\dagger+3(m-2A)(m-2A)^\dagger=240-4J.
