@@ -16,6 +16,11 @@ from ideals59 import BLOCK, ROWS
 ROW_COUNTS = {"residue", "odd inert", "forced bound", "no eligible split",
               "small denominator", "local bound", "character", "survives"}
 PINNED = {
+    (0, ROWS): (
+        "67db0f31553bb43340593a91e4322972205ef4dad0d0e2677f97ccb6ade74b8b",
+        {"character": 1686633, "forced bound": 1500702, "no eligible split": 950201,
+         "odd inert": 2645300, "small denominator": 610258, "survives": 27115},
+        {"tested": 4927500, "pass3": 1644074, "pass59": 27572}),
     (0, 56*BLOCK): (
         "ae01c5807ee11ca7ae91f6d5528b4e56dfa9fc8783fd23d8fc900c747a9358be",
         {"character": 416623, "forced bound": 371687, "no eligible split": 234688,
@@ -102,7 +107,7 @@ def collect(paths, partial=False):
         if (h.hexdigest(), dict(totals), dict(trials)) != pin:
             raise ArithmeticError("changed first-sieve input or coverage")
     elif complete:
-        raise ArithmeticError("the full first-sieve stream has not been pinned")
+        raise ArithmeticError("missing full first-sieve reference")
     required = {q for _, _, options in data for terms in options for q, _, _ in terms}
     print("full" if complete else "partial", start, stop, dict(totals), dict(trials),
           len(required), "distinct primes", flush=True)

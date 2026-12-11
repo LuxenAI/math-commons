@@ -67,16 +67,22 @@ def screen(raw):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--partial", type=Path, help="check another partial pattern file")
+    source_options = parser.add_mutually_exclusive_group()
+    source_options.add_argument("--partial", type=Path, help="check another partial pattern file")
+    source_options.add_argument("--prefix", action="store_true", help="replay the pinned 56-block prefix")
     args = parser.parse_args()
-    source = args.partial or Path(__file__).with_name("prefix59.jsonl")
+    source = args.partial or Path(__file__).with_name("prefix59.jsonl" if args.prefix else "survivors59.jsonl")
     data = source.read_bytes()
     digest = sha256(data).hexdigest()
-    print("Partial input SHA256", digest, flush=True)
-    if not args.partial and digest != "822d0ccf2537d12004d852f7f94c9ed93e588ab0f01970127a5e6d4dfe164a12":
-        raise ArithmeticError("changed prefix records")
+    expected = ("822d0ccf2537d12004d852f7f94c9ed93e588ab0f01970127a5e6d4dfe164a12" if args.prefix
+                else "4c8bef13253f928f06605ad086e4de2eb978dcaa866f9b483a6f33ac7a997c9d")
+    print("Partial" if args.partial or args.prefix else "Full", "input SHA256", digest, flush=True)
+    if not args.partial and digest != expected:
+        raise ArithmeticError("changed final input")
     controls()
     stats = screen(data)
-    if not args.partial and stats != Counter({"assignments": 26, "patterns": 26,
-                                             "no weight 19": 18, "no matching partition": 8}):
-        raise ArithmeticError("changed prefix results")
+    totals = ({"assignments": 26, "patterns": 26, "no weight 19": 18, "no matching partition": 8}
+              if args.prefix else {"assignments": 127, "patterns": 127, "no weight 19": 78,
+                                   "no weight 20": 1, "no matching partition": 48})
+    if not args.partial and stats != Counter(totals):
+        raise ArithmeticError("changed binary results")
