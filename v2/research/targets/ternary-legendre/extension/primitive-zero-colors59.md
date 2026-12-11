@@ -19,6 +19,11 @@ Thus \(B(z)=\omega M(z)\) and \(C(z)=\omega^2 M(z)\). In either order the two pr
 
 In either case check disjointness, union and the sizes \(19,20,20\). Any accepted partition supplies a singular row: select the assignment of the two cube roots giving the displayed primitive equalities. For a deficient input \(M\), disjointness has a direct interpretation. At each site of \(M\) the number of other sites whose difference to it is a nonzero square must be odd. Outside \(M\), exactly one of the two proposed majority masks already contains each site.
 
+Adding a point at infinity to the deficient mask gives a partition into
+three equal blocks. The [projective symmetry](singular59-projective.md)
+of this partition permits any point to be removed after a change of
+coordinates, yielding another singular row.
+
 ## Consequences for a pair
 
 An affine site change preserves singularity. A shift multiplies a primitive evaluation by a unit, and a dilation permutes the two primitive factors. The reconstruction is therefore equivariant for unlabelled partitions. An affine map fixing a single color or carrying it to another color in the same row must carry the entire partition to itself. An affine map carrying a color to a color of the other singular row would carry one partition onto the other. The period-59 results rule out a nonidentity site symmetry of either component even with a color permutation, and rule out two affine-copy rows even with relabelling. These give the six disjoint orbits, each of size \(59\cdot58=3{,}422\). [Component symmetries](replay59.md) · [Affine-copy exclusions](affine59-search.md)
