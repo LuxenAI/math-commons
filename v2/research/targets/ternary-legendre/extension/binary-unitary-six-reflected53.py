@@ -112,6 +112,20 @@ def direct_controls(s, meta):
     return counts
 
 
+def check_last_pair_of_assignments():
+    s, a = 738835574146, 916529043103921
+    b = convolution(a,s)
+    finalists = ((3518751838408268, 774691879172547, [32,34,40]),
+                 (4571918373228802, 3385853718643764, [32,40,34]))
+    for f,g,tenth in finalists:
+        need(f.bit_count() == g.bit_count() == 18 and not (a & f or b & g)
+             and convolution(f,s) == g, "invalid lag-nine completer")
+        counts = CHECK["literal_pair_counts"]((a,f,FULL^a^f),(b,g,FULL^b^g))
+        need(counts[:10] == [[34,36,36]]*9+[tenth], "literal tenth lag")
+    print("Two lag-nine assignments fail direct tenth-lag counts",flush=True)
+
+
+
 def pins():
     names = ("binary-unitary-six-reflected53.cpp","binary-unitary-reflected53.cpp","binary-unitary-53-13.json")
     return {name: digest((HERE/name).read_bytes()) for name in names}
@@ -235,6 +249,7 @@ def main():
             parser.error("require a nonnegative limit")
         run(binary,args.work,rows,args.limit,args.output)
     else:
+        check_last_pair_of_assignments()
         for s,group in rows.items():
             meta = max(group,key=lambda m:m[3])
             output = subprocess.check_output([binary,"stream"],input=f"{s} {meta[0]}\n",text=True)
