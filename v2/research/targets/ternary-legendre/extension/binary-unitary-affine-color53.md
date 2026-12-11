@@ -25,6 +25,37 @@ In the binary cyclic ring, the column at site \(j\) of \(U-D_s\) is \(Z^jU+Z^{sj
 
 There is a direct explanation for the two zero entries in the majority column. Since \(BB^*=AA^*\) in the binary ring, the parity of \(n_d=|A\cap(A+d)|\) is constant on each multiplicative \(s\)-orbit of nonzero differences modulo sign. At orders 4 and 52 these orbits have even sizes 2 and 26. Thus the sum of \(n_d\) over one representative of each sign class is even. It counts the \(\binom{|A|}{2}\) unordered pairs of sites. For \(|A|=18\) this count is 153. The parity obstruction holds for every binary unitary quotient at 53.
 
+### Difference parities at multiplier orders 13, 26 and 52
+
+For any binary unitary quotient, multipliers of order 13 or 26 generate,
+together with negation, the subgroup of nonzero squares. Write $Q,N$ for
+the indicators of the squares and nonsquares. Each is a single orbit of 13
+differences modulo sign. The sum of their two parities equals
+$\binom{|A|}{2}\bmod2$. A 17-site mask therefore has equal parities.
+If both were odd then $AA^*=J$, the all-ones mask. This is impossible
+at the primitive field factor, where $J$ vanishes and both $A$ and $A^*$
+are nonzero. Thus $AA^*=1$. An 18-site mask has opposite parities and
+$AA^*$ equals $Q$ or $N$. At order 52 the two orbits merge. The same
+argument forces $AA^*=1$ for a 17-site mask and excludes size 18.
+
+Order 13 also restricts the quotient. For $s=2^e$ of that order,
+$\gcd(e,52)=4$. The primitive component $u=x^{2^e-1}$ is a fifth power,
+and $2^{52}-1$ contains just one factor of 5. Thus the order of $u$ is
+prime to 5. Conversely the exponent map has image of index
+$\gcd(2^e-1,2^{52}-1)=15$, and the binary norm-one group has order
+$2^{26}+1$, coprime to 3. Within this group an element of order prime to 5
+therefore admits a nonzero primitive solution $x$. At weight 13 the
+[orders modulo monomials](binary-unitary-53-census.md#orders-modulo-monomials)
+exclude 33,708 of the 50,244 labeled quotients from an order-13 match
+before any mask-weight or color-completion test. The shift group has order
+53, so it preserves the condition on the factor 5.
+
+A [direct difference count](binary-unitary-affine-norm53.py) on all 28 mask
+cases at these three orders gives 10 with $AA^*=1$, eight with $AA^*=Q$
+and ten with $AA^*=N$. It also checks three planted nonmonomial quotients
+at the prescribed mask weights, one for each norm. Replay with
+`python3 -IB binary-unitary-affine-norm53.py`.
+
 ## Completing the other colors
 
 Choose a second input mask \(F\) disjoint from \(A\), and require \(G=UF\) disjoint from \(B\). These are binary linear constraints on the sites outside \(A\). The third input and output masks are then the respective complements, since \(U\) fixes the all-ones mask. If \(|A|=17\), assign size 18 to \(F,G\). If \(|A|=18\), use the deficient color for \(F,G\) and assign it size 17. In each ordering the third class has size 18. A common renaming of the three letters preserves the required difference counts.
