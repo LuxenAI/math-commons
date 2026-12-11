@@ -16,17 +16,17 @@ def main():
     w = tuple(map(int, WORD))
     require(len(w) == P and Counter(w) == {0: 19, 1: 20, 2: 20}, "wrong witness")
     m = matches(w)
-    require(max(m) == 20 and sum(m) == 19*58, "wrong Hamming ceiling")
+    require(Counter(m) == {17: 4, 18: 8, 19: 30, 20: 16}, "wrong witness profile")
     print("witness histogram over 58 lags", sorted(Counter(m).items()))
     seed, a, b = generators()
-    for i, j, mask1, mask2 in LAST:
+    for (i, j, mask1, mask2), expected in zip(LAST, (19, 19, 20)):
         w = lift(mul(seed, mul(power(a, i), power(b, j))))
         require(Counter(w) == {0: 19, 1: 20, 2: 20}, "last word composition")
         require(all(x == ((mask1>>t)&1)+2*((mask2>>t)&1) for t, x in enumerate(w)),
                 "last word reconstruction")
         m = matches(w)
         s = next(s for s, x in enumerate(m, 1) if x != 19)
-        require(s in (19, 20), "wrong final lag")
+        require((s, m[s-1]) == (expected, 22), "wrong final lag or agreement")
         print(i, j, "fails at lag", s, "with", m[s-1], "agreements")
 
 
