@@ -29,6 +29,21 @@ def need(ok, why):
         raise ArithmeticError(why)
 
 
+def verified_factors(n):
+    need(n >= 1, "positive norm required")
+    if n == 1:
+        return {}
+    if certified(n):
+        return {n: 1}
+    fs = Counter()
+    for q,e in fmpz(n).factor():
+        need(e >= 1, "invalid exponent")
+        fs[int(q)] += int(e)
+    need(prod(q**e for q,e in fs.items()) == n and all(map(certified, fs)),
+         f"incomplete factorization of {n}")
+    return dict(fs)
+
+
 def rows(path):
     with path.open("rb") as src:
         while block := src.read(29*2048):
@@ -46,9 +61,7 @@ def screen(item):
          and sum(x*x for x in d) <= 79 and any(x % 2 for x in d), "invalid norm record")
     if index <= 10 or index % 100003 == 0:
         need(mate_norm(profile) == n, "norm determinant disagreement")
-    factors = {int(q): int(v) for q, v in fmpz(n).factor()}
-    need(prod(q**v for q, v in factors.items()) == n and all(map(certified, factors)),
-         "uncertified factors")
+    factors = verified_factors(n)
     if any(q % P not in (1, P-1) for q in factors):
         return "residue", None
     if any(q % 159 == 158 and v % 2 for q, v in factors.items()):

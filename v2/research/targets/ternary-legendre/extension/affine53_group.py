@@ -9,9 +9,7 @@ from multiprocessing import Pool
 from pathlib import Path
 from struct import unpack_from
 
-from flint import fmpz
-from affine53_sieve import LOW, RATIO, need
-from factor53 import certified
+from affine53_sieve import LOW, RATIO, need, verified_factors as factors
 from ideals53 import places
 
 def read(src):
@@ -29,13 +27,6 @@ def read(src):
             parts.append(int.from_bytes(raw,"little"))
         i+=1
         yield i,d,n,parts
-
-def factors(n):
-    if n==1:return {}
-    if certified(n):return {n:1}
-    f={int(q):int(e) for q,e in fmpz(n).factor()}
-    need(prod(q**e for q,e in f.items())==n and all(map(certified,f)),"incomplete factors")
-    return f
 
 def grouped(item):
     index,d,n,(a,b,c,g)=item

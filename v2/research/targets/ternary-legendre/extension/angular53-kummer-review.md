@@ -1,0 +1,33 @@
+**Pass as two necessary simultaneous conditions on valid odd affine profiles.** This bounded same-owner review covers [the proof](angular53_kummer.md) at SHA-256 `6364578c65a0da6cb1fcefc2beb56f0fbeed0336326939c70c94db6683c7a5ba` and [the checker](angular53_kummer.py) at `1f78cffa1fe0aa1d22b91c232b59a9e38c668c1641337c0f39e0c06c10631d81`.
+
+## Local and global argument
+
+In the manuscript's notation $g_{-j}=1/g_j$ exactly. At any place over 3, $\zeta$ still has order 53 and $\omega$ reduces to 1. Thus $g_j=(1+\omega)(1-\omega\zeta^j)/(1-\omega^2\zeta^j)$ reduces to $-1$. Opposite exponents sum to 53, so each $U_b$ reduces to 1 and has a 53rd root locally by Hensel lifting.
+
+I independently expanded the defining rational functions at $\zeta=1+T$ in $(\mathbb Z/53^2)[\omega,T]/(\omega^2+\omega+1,T^{54})$. For $U_b=1+\sum a_iT^i$, all $a_1,\ldots,a_{52}$ vanish modulo 53. The following pairs denote coefficients on $1,\omega$.
+
+| $b$ | $a_1$ mod $53^2$ | $a_{53}$ mod $53^2$ | $a_{53}-a_1/53$ mod 53 |
+|---:|---:|---:|---:|
+| 7 | (53,106) | (1560,311) | (22,44) |
+| 23 | (1908,1007) | (255,510) | (7,14) |
+
+These entries can be computed by multiplying the 52 truncated factors $((1+\omega)(1-\omega(1+T)^j)/(1-\omega^2(1+T)^j))^{[j^b]_{53}}$. For a denominator $a+b\omega$, expand the reciprocal as $(a-b-b\omega)/(a^2-ab+b^2)$. Specializing at $T=\pi=\zeta-1$ and using $53/\pi^{52}\equiv-1\pmod\pi$ gives the last column as the residue of $(U_b-1)/\pi^{53}$. Both entries are nonzero multiples of $1+2\omega$, whose trace to $\mathbb F_{53}$ vanishes. The reduced Artin–Schreier polynomial therefore has roots already in $\mathbb F_{53^2}$. Both Kummer extensions split completely at the prime over 53. At all other finite places the unit discriminant argument gives unramifiedness. The extensions are cyclic and the base field has no real places, so their Artin maps kill principal fractional ideals. [Sutherland, Theorem 24.19](https://math.mit.edu/classes/18.785/2019fa/LectureNotes24.pdf#page=9)
+
+For the divisor of $z$, at each real prime choose the less divisible of $E,F$ and use the integral ratio. If $q=3$ or 53, $Q$ is a unit by the [affine norm restrictions](affine53-norm.md). The integral numerator and denominator angular factors have unit product after removing the common ideal, as can also be seen after extending all valuations to $B$. Neither contributes to $(z)$. For $q\equiv2\pmod3$ in the permitted odd support, the degree-one real residue field has no primitive cube root. At the remaining primes, writing $d,d'$ for the two common-ideal exponents gives $d+d'=|t_j|+2\min(d,d')$ in the split case. In the inert case the common-ideal sum is twice one exponent and $t_j=0$. The resulting signed interval in the manuscript contains every actual $v_j$.
+
+When extending $(z)$ from $H$ to $B$, the two lifts at $q\equiv1\pmod{53}$ have the same scalar coordinate because $j^{-b-1}$ is even. At $q\equiv-1\pmod{53}$ there is one lift, with raw exponent $(q^2-1)/53$ on a norm-one unit. Since $q-1\equiv-2\pmod{53}$, the raw log is twice the manuscript's negative normalized log. Switching the prime over $\omega$ negates both character coordinates and the valuation. The factor four in the formula on principal ideals is thus uniform. Both projections are taken on the same signed divisor and the code updates one pair of residues per choice of $v_j$. The determinant at $q=211$, $j=1,2$, proves independence on this space of oriented ideals.
+
+## Signed principal-divisor controls
+
+I used genuine principal ratios $(y+c-\omega b)/(y+c-\omega^2b)$ with $y=\zeta+\zeta^{-1}$ and integer $c,b$. To obtain each **actual sign**, choose the implementation's cube root $w$ modulo $q$ and lift it at higher powers. Test the two real traces $y=bw-c$ and $y=bw^2-c$ in $\Phi_{53}^+(y)$. A zero at the first belongs to the numerator, a zero at the second to the denominator. The valuation of that polynomial at the lifted trace gives the multiplicity. To compute a character at this trace directly, take $S$ to be the polynomial generator of $\mathbb F_q[S]/(S^2-yS+1)$, multiply all 52 original $g_i$ evaluated at $(S,w)$, and take its raw Euler symbol. In residue degree two divide the raw logarithm by two modulo 53.
+
+* For $(c,b)=(-3,2)$ the real norm factors as $346939\cdot5755483\cdot11902960903$. The first two split at 53 and the last is inert in $B/H$. In that order the local data $(j,v_j,c_{7,j},c_{23,j})$ were $(5,-1,31,5),(15,-1,25,42),(22,1,3,47)$. The actual signed totals were $(-53,0)$.
+* For $(-2,3)$ the norm is $211^2\cdot3389372683\cdot23224612507$. The four local rows were $(6,1,33,24),(25,-1,23,28),(25,-1,44,48),(7,-1,19,1)$. The two occurrences at 211 are distinct real places. The totals were $(-53,-53)$. Three additional pairs $(-2,2),(-3,3),(3,3)$ gave signed totals $(0,0),(53,0),(0,0)$. All rows matched the implementation.
+* For $b=1$ there are genuine single-place valuation-two controls at both prime types. At $c=6301$, the only occupied place above 211 has $(j,e_j,c_{7,j},c_{23,j})=(8,2,23,28)$. At $c=4541942$ the place above 3181 gives $(9,2,26,14)$. The trace lifts in the implementation matched the independent lifts of $w$.
+* To test partial occupation by a nontrivial phase, use $D=2-\zeta^{18}$, $E=Dy$, $F=3D$. The angular ratio stays $(y-3\omega)/(y-3\omega^2)$, and $\operatorname{Norm}(D)=2^{53}-1=6361\cdot69431\cdot20394401$. The ordinary phase terms were $(6361,4,1),(69431,21,1),(20394401,24,1)$. The real energy $(5-2(\zeta^{18}+\zeta^{-18}))(y^2+3y+9)$ has valuation two at $q=6361,j=4$. The simultaneous filter retained the example with exactly one remaining valuation available at that place. These algebraic examples test principal divisors. The source also tests three actual digit words.
+
+The supplied controls passed. The pinned stream with SHA-256 `9e5c70ba3555a243f1fdcd13c4feff92642beb27679870ca389b81af4dcec4d1` reproduced 1,719 to zero surviving patterns in the first 2,000 profiles, with 983 distinct support primes entering the Kummer stage.
+
+## Scope
+
+The API assumes a complete verified odd norm factorization and correctly localized phase terms. When all of a prime's exponent is occupied, `prepare` skips local recomputation because the angular contribution is zero. It can therefore accept malformed allocations at a completely occupied prime if called outside its stated contract. With the validated upstream terms this shortcut cannot exclude a valid word. The conditions are necessary and the sample result concerns only its 2,000 input profiles. The general affine reduction and earlier support bounds remain separate dependencies.

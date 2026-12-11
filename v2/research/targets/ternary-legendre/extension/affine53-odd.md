@@ -76,6 +76,25 @@ The grouped and direct first sieves also agree on every profile and signed divis
 
 A [quadratic norm test](angular53.md) and an [improved quotient bound](quotient.md) can precede the character computation. Replaying them on all 109,028 edge patterns removes 513 by the quotient and 75,800 more by the quadratic norm. The 32,715 patterns that pass occupy 14,748 profiles. The original edge proof above used every pattern, so its conclusion is independent of these extra filters.
 
+## A second check and a larger completed interval
+
+The [two characters modulo 53](angular53_kummer.md) test simultaneous sign choices in the cubic splitting field. The [separate review](angular53-kummer-review.md) checks the descent, local arithmetic and sign convention. On the full edge stream they eliminate 32,687 of the 32,715 patterns above. The remaining 28 patterns use 21 primes. None passes the independently established ordinary character modulo 4,889. This checks the edge exclusion by a different chain of necessary conditions.
+
+The first grouped-prime pass has also finished on the whole grid. It retains **12,605,978** of the 32,971,002 norm records. The [16 interval receipts](affine53-grouped.json) pin the covering ranges and input and output digests. Run `python3 -IB affine53_group_receipt.py` to check their accounting. With the raw norm file and all grouped files `stripodd-0,stripodd-64,...,stripodd-960`, add `--files NORMFILE GROUP_DIRECTORY` to check their bytes.
+
+The same method finishes the first **2,097,152** consecutive records of the 32,971,002-row whole-grid norm stream. They have SHA-256 `614aed5765dd0164eefca05b9255053e2e89ff1c2d4a25c7f54647d1cf514303`. The grouped sieve retains 861,991. The local factors allow 1,307,304 patterns across 485,469 profiles. The improved quotient excludes 4,922, the quadratic norm excludes 904,247 more, and the two angular characters exclude a further 397,771. The remaining 364 patterns on 175 profiles use 236 certified rational primes. None passes the ordinary character. This interval overlaps the earlier cases.
+
+Starting with the full norm stream generated below, replay this interval using
+
+~~~sh
+python3 -B affine53_strip.py "$D/nall" "$D/prefixgroups" --start 0 --blocks 64 --jobs 4
+python3 -B affine53_group.py "$D/prefixgroups" "$D/prefixfirst" --jobs 4
+python3 -B affine53_angular_sieve.py "$D/prefixgroups" "$D/prefixfirst" "$D/prefixangular" --kummer --jobs 4
+python3 -B affine53_finish.py "$D/prefixangular" "$D/prefixfinal" --generate "$D/prefixvectors" --jobs 4
+~~~
+
+The respective output hashes are `e8daeb45030dc2a0eef78da03f6f024a867745408ce2acc33cff43b3a6a96f71`, `50f5e7634c9d20c06faf9f78cde3e24e89a6c88c6fcacdab92e463c57e2bf7e8`, `a3cde5e35b4bba0dd98a80c8db3b770b8b7ce0b2e97e9c7bc6678276113f4f11` and SHA-256 of the empty string. A first-sieve reader accumulates exponents when its factoring backend returns the same prime in more than one entry, and verifies the product and primality before use. One regression case is $5293450553704169308693=8693^2\cdot763943\cdot91693499$.
+
 ## Reproducing the bounded proof
 
 Use a new directory, Python 3.12 with `python-flint==0.9.0` and a C++17 compiler supporting 128-bit integers. From this directory run
