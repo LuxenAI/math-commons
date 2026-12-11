@@ -1,6 +1,6 @@
 # Three conjugated edits on an arithmetic progression
 
-**Current coverage.** At period 53 no ternary Legendre pair can differ in exactly three equally spaced sites in the conjugated comparison of [the two-edit reduction](conjugate-two-transfer.md). At 59 the three mixed orientations are excluded. The directed triangle has **12 of 32** shards saved at 59. Its remaining shards start at 12. Nothing here excludes nonprogressions. The computations still need separate review.
+**Current coverage.** At periods 53 and 59 the search excludes a ternary Legendre pair differing in exactly three equally spaced sites in the conjugated comparison of [the two-edit reduction](conjugate-two-transfer.md). The three mixed orientations and all 32 directed-triangle shards are complete at each period. Nonprogression edit sets remain open in this comparison. The computations still need separate review.
 
 ## Statement and normalization
 
@@ -64,7 +64,7 @@ Enumerate the binary solution space, test the exact number of zeros and physical
 | Period | Shards | Balanced winding words | Balanced residues | Exact |
 |---:|---|---:|---:|---:|
 |53|0–31|27,339,788,452,560|821,600|0|
-|59|0–11 only|983,818,171,321,944|3,682,800|0|
+|59|0–31|1,331,150,712,115,730|4,980,116|0|
 
 ## Cross-check and replay
 
@@ -82,11 +82,11 @@ python3 -IB conjugate-three-ap.py --controls "$D/ap" "$D/join" "$D/triangle" \
   --triangles conjugate-three-triangles.txt
 ~~~
 
-Resume in one process. Each completed shard replaces the receipt atomically. Repeating the command picks up at the next missing shard. Update this note after completion.
+Check that both periods have all 32 triangle shards and that their counts agree with the independent link calculation.
 
 ~~~sh
 python3 -IB conjugate-three-ap.py --triangles conjugate-three-triangles.txt \
-  --resume "$D/triangle" --require-complete
+  --require-complete
 ~~~
 
 For full native replay use each command separately. The supplementary group replay is optional.
