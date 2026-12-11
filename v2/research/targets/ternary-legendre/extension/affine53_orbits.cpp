@@ -170,14 +170,20 @@ struct Checkpoint {
     }
 };
 
+struct IgnoreRepresentative {
+    void operator()(Word, int) const {}
+};
+template<class Observer=IgnoreRepresentative>
 struct Search {
     const Options& opt;const Suffixes& suffix;Total total;
+    Observer observe;
     int one,two;
-    Search(const Options& o,const Suffixes& s):opt(o),suffix(s),
+    Search(const Options& o,const Suffixes& s,Observer callback={}):opt(o),suffix(s),observe(callback),
         one(o.weight==-1?16:o.weight),two(o.weight==-1?17:o.weight){}
     void accept(Word e,int stabilizer) {
         ++total.reps;total.centered+=n/stabilizer;
         Word h=mix(e);total.sumhash+=h;total.xorhash^=h;
+        observe(e,stabilizer);
         if(opt.mode==Mode::emit) std::cout<<e<<'\n';
         if(opt.mode!=Mode::solve) return;
         Word before=total.st.affine; filter(e,total.st);
@@ -263,7 +269,9 @@ int run(int argc,char** argv) {
     return 0;
 }
 }
+#ifndef AFFINE53_ORBITS_LIBRARY
 int main(int argc,char** argv) {
     try{return orbits::run(argc,argv);}
     catch(const std::exception& x){std::cerr<<"error: "<<x.what()<<'\n';return 2;}
 }
+#endif
