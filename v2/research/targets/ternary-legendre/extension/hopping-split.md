@@ -45,6 +45,8 @@ For every candidate the symbol counts determine the only possible $\lambda$ by $
 
 ## Replay
 
+The [audit](hopping-split-audit.md) reconstructs each hit from its supplied generator and exponents. An independent finite-field enumeration at 23 tested 708,584 nonzero normalized candidates without exponent folding and recovered all 184 normalized words.
+
 The [four deposited outputs](hopping-split-data) contain every hit, the generator masks and the survivor count at each integer lag. For a fast check run `python3 -IB hopping_split_check.py 59 hopping-split-data/59.txt` and likewise for each other period.
 
 From this directory, compile the [split-factor enumerator](hopping_split.cpp) and replay the integer checks. The final period is the expensive case. Four threads are an example.
