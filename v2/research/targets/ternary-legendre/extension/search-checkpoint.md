@@ -22,7 +22,7 @@ Use one writer per job. For the three searches below the optional `--shard 0/2` 
 
 ## Five search queues
 
-1. **Four edits at 59.** [Build, resume, and merge the modulo-four receipts](four-frontier-mod4.md#continuing-the-period-59-search). The published union leaves 520 templates. Continue any existing work tree using its original receipts and solver version.
+1. **Four edits at 59.** [Build, resume, and merge the modulo-four receipts](four-frontier-mod4.md#continuing-the-period-59-search). The [completed union](four-frontier-coverage.md) now excludes all 5,264 templates. To regenerate the final 520, use their original baseline and solver revision.
 2. **Three conjugated edits on a progression.** [Rebuild the three controls](conjugate-three-ap.md). The mixed orientations and all 32 triangle shards are complete at both 53 and 59. Check the tracked receipt with `python3 -IB conjugate-three-ap.py --triangles conjugate-three-triangles.txt --require-complete`.
 3. **Primitive-zero differences at 59.** The archive contains 10,092 completed tasks, covering orbits 0 through 5 and 1,190 tasks in orbit 6. Regenerate packets for the six complete orbits, continue 6 and 7, then write a new *separate* [full receipt](asymmetric59-lift.md).
 

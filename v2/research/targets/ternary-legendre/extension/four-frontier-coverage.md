@@ -1,7 +1,7 @@
 # Four edits at lengths 53 and 59
 
 <!-- digest -->
-**At length 53, any ternary Legendre pair must have Hamming distance at least five.** The calculation excludes all 4,213 balanced four-change templates. This includes all 292,825 choices of four positions. At length 59, any four changes must form a Sidon set of affine diameter at least 12. There are 520 unresolved templates at this checkpoint. Existence of a pair at either length is still open.
+**Any ternary Legendre pair at length 53 or 59 must have Hamming distance at least five.** The calculation excludes all 4,213 balanced four-change templates at 53 and all 5,264 at 59. These cover 292,825 and 455,126 labeled four-position supports, respectively. Existence at both lengths remains open.
 <!-- /digest -->
 
 ## Exhaustion at length 53
@@ -27,15 +27,17 @@ Each row of the following table counts newly excluded orbits. A template with ev
 
 In the last row, every possible completion would give a [modulo-four join](four-frontier-mod4.md). The searches found none, even before checking balance or exact integer lags. Thus no assignment on the unchanged sites completes any remaining template. Combined with the [exclusion of zero through three changes](three-mixed.md), this proves the lower bound. It applies after any independent shifts, phase rotations or conjugate reversals and a common dilation, since each operation preserves the pair equations. It does not assert that five is attainable.
 
-## Geometric restrictions at length 59
+## Exhaustion at length 59
 
 At length 59, all four changes within **twelve consecutive slots** of an arbitrary cyclic arithmetic progression are excluded. This covers 80 support orbits, 2,924 balanced templates and 249,806 of the 455,126 labeled four-site sets. The full census has 140 orbits of supports and 5,264 orbits of balanced templates. The same literal audit as at length 53 covers 450 balanced orientations per support, hence 204,806,700 labeled balanced templates. The common positions now number 55 and each word has counts $19,20,20$ in some order.
 
-The tests exclude 4,744 templates, leaving 520 on 49 support orbits. In all, 287,448 labeled four-site sets are fully excluded. This checkpoint adds 41 direct parity searches and 554 additive searches to the previous 1,115 open templates. The former checked 1,094,070,059 balanced parity joins without finding a pair. The latter found zero modular matches. Of these 595 searches, the 41 parity searches and 92 additive searches finish the supports with repeated directed differences. The remaining additive searches settle 331 Sidon templates through diameter 11 and 131 more at diameter 12. At diameters 12 through 17 the unresolved counts are respectively 32, 217, 112, 93, 50 and 16.
+Before the final search, the tests excluded 4,744 templates, leaving 520 on 49 support orbits. At that point 287,448 labeled four-site sets were fully excluded. That checkpoint added 41 direct parity searches and 554 additive searches to the previous 1,115 open templates. The former checked 1,094,070,059 balanced parity joins without finding a pair. The latter found zero modular matches. Of these 595 searches, the 41 parity searches and 92 additive searches finish the supports with repeated directed differences. The remaining additive searches settle 331 Sidon templates through diameter 11 and 131 more at diameter 12. At diameters 12 through 17 the remaining counts were respectively 32, 217, 112, 93, 50 and 16.
+
+Two disjoint search shards exhausted those 520 templates (261 and 259). The [receipt](four-frontier-mod4.json) gives 1,068 leaves for these templates. None of the leaves had a modulo-four match. Every completion satisfying the integer lag equations would give a match by the [additive identity](four-frontier-mod4.md). Together with the preceding 4,744 exclusions this covers all 5,264 templates, across all 140 support orbits. Combining the result with the [zero- through three-change exclusions](three-mixed.md) gives the distance bound at 59 under the same alignments as at 53.
 
 All centrally symmetric supports are excluded at both lengths. A centrally symmetric four-site set is $b+\{u,-u,v,-v\}$ with $u,v$ distinct up to sign. Equivalently it is a nondegenerate cyclic parallelogram $\{a,a+s,a+t,a+s+t\}$. The center is unique, since two centers would compose to a nontrivial translation fixing a four-set in a prime-length cycle. Thus there are exactly $p\binom{(p-1)/2}{2}$ labeled such sets, giving 17,225 at length 53 and 23,954 at length 59. They constitute 13 and 14 affine orbits, respectively. All these supports fit inside the twelve-slot bound at length 59.
 
-Consequently any possible four-edit support at length 59 has **trivial affine stabilizer**. A nonzero translation cannot preserve four sites in a prime-length cycle. Any other nonidentity affine symmetry has one fixed point, and all its other orbits have length $m>1$ dividing $p-1$. If the fixed point belongs to the support then $m$ divides three, impossible here since both primes are $2\bmod3$. Otherwise $m$ divides four. In that case a power of the symmetry acts by reflection about its fixed point, and the parallelogram exclusion applies.
+The exclusion of symmetric supports alone forces a surviving support at that stage of the search to have **trivial affine stabilizer**. A nonzero translation cannot preserve four sites in a prime-length cycle. Any other nonidentity affine symmetry has one fixed point, and all its other orbits have length $m>1$ dividing $p-1$. If the fixed point belongs to the support then $m$ divides three, impossible here since both primes are $2\bmod3$. Otherwise $m$ divides four. In that case a power of the symmetry acts by reflection about its fixed point, and the parallelogram exclusion applies.
 
 ## Counting supports with repeated differences
 
