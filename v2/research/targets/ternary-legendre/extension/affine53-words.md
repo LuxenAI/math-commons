@@ -1,7 +1,7 @@
 # Direct search over words for an affine-copy pair at length 53
 
 <!-- digest -->
-After the [odd-spectral-norm reduction](affine53-even.md), the remaining affine-copy problem admits a search over exactly **11,723,100,775** orbits of size-17 position sets. For each set a binary linear system returns a short list of candidate colorings. Testing the colorings uses ordinary integer comparisons at every necessary lag. The whole-scan result requires every orbit and both coverage checks below.
+**No length-53 ternary Legendre pair consists of affine copies**, even allowing a permutation of the three symbols. The [even spectral norm](affine53-even.md) was already impossible. In the odd case the direct word search covered all **11,723,100,775** classes of size-17 position sets and found zero pairs. This leaves the problem for two unrelated words open.
 <!-- /digest -->
 
 ## The binary system for one 17-set
@@ -40,6 +40,25 @@ A [second count](affine53_orbit_audit.py) uses dynamic programming for centered 
 ## Symmetric control
 
 There are only $\binom{26}{8}$ centered 17-sets fixed by inversion. The [separate search](affine53_symmetric_classes.cpp) directly chooses eight opposite pairs together with zero and reduces them by cyclic rotations. It recovers 60,115 classes. Among them 59,141 binary systems are consistent, giving 1,948,320 partitions before oddness and 1,947,868 after oddness. Of these **369,655** are balanced, all are real and none forms an affine pair. If $E=\bar E$, then reality at the primitive root and $E\ne0$ force $F=\bar F$. Thus this count also isolates all reflection-centered words in the real stage of the main search. Counts identify the two equal-sized symbol classes with one another as above. We do not further divide these coloring counts by stabilizers of $E$.
+
+## Complete result
+
+All eight shards finished successfully. Their 8,799 disjoint cuts produced 11,723,100,775 classes with total orbit size 609,599,676,595, agreeing with both analytical counts. The [deposited receipt](affine53-word-receipt.json) contains all terminal checkpoints, the two source hashes and the executable digest. The code used for the full run is [pinned here](https://github.com/LuxenAI/math-commons/tree/cb168eb75521b1b75584993ddbaa9e7fae3a7b04/v2/research/targets/ternary-legendre/extension).
+
+| Filter | Remaining |
+|---|---:|
+| Centered suffix joins | 29,932,832,487 |
+| Orbit representatives | 11,723,100,775 |
+| Consistent binary systems | 713,121,838 |
+| Solutions up to exchanging the two 18-sets | 737,926,859 |
+| Odd energy | 737,747,783 |
+| Balanced | 193,893,722 |
+| Exact real autocorrelation | 369,730 |
+| Exact match against the 23-decimation | **0** |
+
+The separate symmetric enumeration accounts for 369,655 of the real colorings. Exactly **75** have asymmetric 17-sets. This intermediate count is useful for checking a subsequent scan that retains the words themselves. The 75 colorings were tested against their specified affine partner here. An arbitrary partner is a different question.
+
+Run `python3 -IB affine53_orbit_audit.py --receipt` for a short accounting check. A new run using the commands below recomputes the mathematical search.
 
 ## Replay
 

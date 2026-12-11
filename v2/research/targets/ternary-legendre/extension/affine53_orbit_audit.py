@@ -100,6 +100,27 @@ def checkpoints(paths, complete):
         require(totals["cuts"]==ncuts and totals["reps"]==11723100775
                 and totals["centered"]==609599676595,"whole-scan coverage disagrees")
     print("complete" if complete else "progress",json.dumps(totals,sort_keys=True))
+    return dict(totals)
+
+
+def receipt():
+    from hashlib import sha256
+    from tempfile import TemporaryDirectory
+    record=json.loads(Path(__file__).with_name("affine53-word-receipt.json").read_text())
+    require(record["commit"]=="cb168eb75521b1b75584993ddbaa9e7fae3a7b04"
+            and len(record["shards"])==8,"wrong source or shard count")
+    with TemporaryDirectory() as temp:
+        paths=[]
+        for j in range(8):
+            row=record["shards"][str(j)]
+            raw=("\n".join(row["checkpoint"])+"\n").encode("ascii")
+            require(sha256(raw).hexdigest()==row["sha256"],"shard SHA-256 mismatch")
+            path=Path(temp)/str(j);path.write_bytes(raw);paths.append(path)
+        got=checkpoints(paths,True)
+    require(got==record["totals"] and got["affine"]==0 and got["real"]==369730
+            and record["real_reflection_centered"]==369655 and record["real_asymmetric"]==75,
+            "receipt mismatch")
+    print("eight pinned shards verified")
 
 
 if __name__ == "__main__":
@@ -107,12 +128,15 @@ if __name__ == "__main__":
     parser.add_argument("--word", nargs=2, type=int, metavar=("E","F"),
                         help="check a candidate from its decimal bit masks")
     g=parser.add_mutually_exclusive_group()
+    g.add_argument("--receipt",action="store_true",help="verify the eight deposited terminal checkpoints")
     g.add_argument("--complete",nargs="+",type=Path,help="require a fully covered set of default-cut solve shards")
     g.add_argument("--progress",nargs="+",type=Path,help="inspect incomplete default-cut solve shards")
     args=parser.parse_args()
     if args.word is not None:
-        require(not (args.complete or args.progress),"pick one operation")
+        require(not (args.complete or args.progress or args.receipt),"pick one operation")
         witness(*args.word)
+    elif args.receipt:
+        receipt()
     elif args.complete or args.progress:
         checkpoints(args.complete or args.progress,bool(args.complete))
     else:

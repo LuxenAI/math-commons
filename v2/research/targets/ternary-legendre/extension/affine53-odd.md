@@ -1,7 +1,7 @@
 # The remaining odd spectral norms at length 53
 
 <!-- digest -->
-For a pair of affine copies at 53, the only remaining slope is $\pm23$ and the real energy norm must be odd. The full bounded grid has 42,446,601 profiles. The completed word tests imply **$2\le\max_i|d_i|\le4$ and $\sum_i d_i^2\ge9$**. Both inequalities are necessary. The middle of the grid has not all passed through the word test.
+For a pair of affine copies at 53, the only remaining slope is $\pm23$ and the real energy norm must be odd. The full bounded grid has 42,446,601 profiles. The completed word tests imply **$2\le\max_i|d_i|\le4$ and $\sum_i d_i^2\ge9$**. Both inequalities are necessary. This spectral route has not exhausted the middle of the grid. The [complete independent route over words](affine53-words.md) subsequently excluded all affine copies at 53.
 <!-- /digest -->
 
 ## Which integers are candidates?
