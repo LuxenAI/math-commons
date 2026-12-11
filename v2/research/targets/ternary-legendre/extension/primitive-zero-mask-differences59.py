@@ -9,6 +9,25 @@ mask, affine = base["mask"], base["affine"]
 convolve, need = base["convolution"], base["need"]
 
 
+def norm_degree(norm, p):
+    full = (1 << p)-1
+    # Reduce a cyclic binary mask modulo Phi_p by eliminating bit p-1.
+    primitive = norm ^ full if norm >> (p-1) else norm
+    stabilizer = []
+    for s in range(1, p):
+        dilated = affine(norm, s, 0, p)
+        if dilated in (norm, norm ^ full):
+            stabilizer.append(s)
+    need(stabilizer == [1, p-1], "primitive norm multiplier stabilizer")
+    value = primitive
+    for degree in range(1, p):
+        value = base["field_product"](value, value, p)
+        if value == primitive:
+            need(degree == (p-1)//2, "primitive norm Frobenius degree")
+            return primitive
+    raise ValueError("primitive norm has no Frobenius period")
+
+
 def reflection_control():
     p = 11
     full = (1 << p)-1
@@ -18,6 +37,8 @@ def reflection_control():
             m = mask(sites)
             norm = convolve(m,affine(m,-1,0,p),p)
             groups[min(norm, norm ^ full)].append(m)
+            if w in (3,4):
+                norm_degree(norm, p)
     reflected = defaultdict(list)
     for d in range(1,full):
         for t in range(p):
@@ -49,7 +70,11 @@ def period_control():
             translated = affine(d,1,t,p)
             need(any(convolve(u,translated,p) in (1 << t, full ^ (1 << t))
                      for u in (q,n)), "translated exceptional difference")
-    print("Period 59: checked both sizes and all 59 centers of each order-29 case")
+    fixture = (570831255185130367, 1118844439888000, 4510652678405120)
+    need(all(base["reconstruct"](m, p, q) == fixture for m in fixture), "singular fixture")
+    norms = {norm_degree(convolve(m, affine(m,-1,0,p), p), p) for m in fixture}
+    need(len(norms) == 1, "common primitive norm of the three fixture colors")
+    print("Period 59: checked all 59 centers and the degree-29 norm of the singular fixture")
 
 
 if __name__ == "__main__":
