@@ -34,6 +34,8 @@ One elementary consequence concerns comparisons after translations and reflectio
 \]
 The first factor is nonzero at a primitive root. The second factor has even augmentation, so cancelling at the primitive factor and checking at 1 gives \(S=Z^{r+s}S^*\) in the whole ring. Reflection about \((r+s)/2\) therefore exchanges the two sets. Because translations and reflections preserve binary autocorrelation, any two *different* equal-size color classes among the six must still differ in at least four sites after arbitrary translations or reflections. The [distinct affine orbits](primitive-zero-colors59.md) exclude both distance zero and the single exchange.
 
+The same cancellation works at the primitive factor for unequal sizes. In fact the [symmetric difference of any two distinct color classes](primitive-zero-mask-differences59.md) must have trivial affine stabilizer after independent translations or reflections.
+
 ## Replay
 
 A [direct check](primitive-zero-color-quotient59.py) grouped the 55 balanced singular partitions of period 11 into five deficient-mask norm classes of size 11. It tested all 3,025 ordered comparisons. All 605 equal-norm comparisons, including 55 diagonal cases, have translated masks. None gave an exact pair. At period 59 the check multiplies all 177 shift-and-period operators into a physical 19-mask. Exactly the 59 shifts preserve its size. A separate unit of maximum order sends this mask to weight 31, illustrating the remaining physical constraint.
