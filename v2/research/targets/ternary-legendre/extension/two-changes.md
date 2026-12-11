@@ -1,7 +1,7 @@
 # How closely can the two ternary words agree?
 
 <!-- digest -->
-At 53 and 59, two complementary ternary words **must differ at least three times** after any independent translations, phase rotations, or conjugate reversals. At 53 their difference over the four-element field cannot have conjugate-reflection symmetry at any center, regardless of the number of differences. At 59 the finite-field minimum is 14. An [exact completion test modulo eight](reciprocal59-completion.md) excludes the five shortest orbits. Its [extension through weight 19](reciprocal59-code.md#exact-completion-results) shows that a difference with that symmetry in an actual pair must have **at least 20** nonzero positions. The complete weight distribution and all masks through weight 21 have a separate dual check.
+At 53 and 59, two complementary ternary words **must differ in at least four positions** after independent translations, phase rotations, or conjugate reversals. This note excludes distances one and two. The [distance-three proof](three-mixed.md) covers the remaining short case. At 53 their difference over the four-element field cannot have conjugate-reflection symmetry at any center. At 59 the finite-field minimum is 14. The [completion proof](reciprocal59-completion.md) and [full receipt through weight 21](reciprocal59-code.md#exact-completion-results) require **at least 22** nonzero positions for a difference with that symmetry in an actual pair.
 <!-- /digest -->
 
 ## From a sparse difference to a reflection

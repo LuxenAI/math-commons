@@ -17,7 +17,7 @@ The [original question](https://arxiv.org/pdf/2611.31067v1#page=13) asks about e
 
 ## Proof map
 
-* [Current work at 53 and 59](frontier.md) separates the completed exclusions from the remaining existence questions and gives the exact next check for each search.
+* [Current work at 53 and 59](frontier.md) shows that any pair must differ in at least four positions after every alignment preserving the equations. At 59 a difference with conjugate-reflection symmetry must occupy at least 22 positions. Existence at both lengths remains open.
 * [The detailed proof map](proof-map.md) covers the product constructions, external census, affine exclusions and every supporting result.
 * For applications, start with [frequency-hopping minima](extension/hopping.md), [cyclic partitioned difference families](extension/hopping-split.md) or [ternary self-dual codes of length 108](extension/codes108.md).
 

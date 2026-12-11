@@ -36,12 +36,21 @@ cmp "$D/direct" reciprocal59-code-data.txt && cmp "$D/dual" reciprocal59-code-du
 
 ## Exact completion results
 
-The [per-orbit receipt](reciprocal59-lift-receipt.json) covers all twelve orbits at weight 18 and all six at weight 19. Weight 18 gave 742,653,952 sign and profile systems. Weight 19 gave 364,830,720. None admitted even the relaxed solution used in the completion proof. Together with the five shorter orbits, **a conjugate-reciprocal difference between the rows of a period-59 pair must have weight at least 20**. Higher weights and unrelated differences are open here.
+The [per-orbit receipt](reciprocal59-lift-receipt.json) covers all 194 orbits at weights 18 through 21. Each row below gives the number of sign and profile systems checked. None admitted a solution to the relaxed completion equations.
+
+| Weight | Centered orbits | Systems tested |
+|---:|---:|---:|
+| 18 | 12 | 742,653,952 |
+| 19 | 6 | 364,830,720 |
+| 20 | 93 | 5,227,274,240 |
+| 21 | 83 | 4,452,476,928 |
+
+Together with the [five shorter orbits](reciprocal59-completion.md), **a conjugate-reciprocal difference between the rows of a period-59 pair must have weight at least 22**. Existence with higher weights or unrelated differences remains open.
 
 For any weight interval through 21, the [batch checker](reciprocal59-sweep.py) verifies that the supplied orbit sizes fill the authenticated bins before invoking the digit completion program. It records each completed orbit separately, with immutable source, executable and input hashes. Each replay independently recomputes the full set of compatible group IDs and sign counts from the input mask, then compares all group subtotals with the exhaustive summary. The [audit and planted controls](reciprocal59-lift-review.md) also check both possible principal-sum cases. Rerunning the same command validates and resumes the earlier receipts. A partial collection does not exclude a complete weight interval.
 
 ```sh
 c++ -std=c++17 -O3 -Wall -Wextra reciprocal59-completion.cpp -o "$D/complete"
-python3 -IB reciprocal59-sweep.py "$D/complete" "$D/direct" "$D/lifts" --from-weight 18 --to-weight 19
+python3 -IB reciprocal59-sweep.py "$D/complete" "$D/direct" "$D/lifts" --from-weight 18 --to-weight 21
 python3 -IB reciprocal59-receipt.py --replay "$D/lifts"
 ```

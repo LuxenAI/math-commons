@@ -1,6 +1,6 @@
 # Additional norm tests for three changed positions
 
-The [distance-three reduction](three-changes53.md) leaves 11 balanced templates at 53 and 22 at 59. The [supplemental certificates](three-norm-supplement.json) exclude another **five at 53 and seven at 59**. This leaves at most **six and fifteen** respectively after these norm tests. This is a bound for alignments differing in exactly three positions. It does not assume that all possible pairs admit such an alignment.
+The [distance-three reduction](three-changes53.md) leaves 11 balanced templates at 53 and 22 at 59. The [supplemental certificates](three-norm-supplement.json) exclude another **five at 53 and seven at 59**. This leaves at most **six and fifteen** respectively after these norm tests. The [full digit check](three-mixed.md) excludes the residual templates at both lengths. These norm bounds concern alignments differing in exactly three positions. It does not assume that all possible pairs admit such an alignment.
 
 ## Recompute the integers before checking their divisors
 
