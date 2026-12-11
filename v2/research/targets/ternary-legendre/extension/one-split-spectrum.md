@@ -1,6 +1,6 @@
 # A single unequal opposed pair with an unrestricted mate
 
-Suppose a component differs from its ordinary reflection in exactly two positions. At length **53** it must have **6, 8, 10, 12, 14 or 16** nonreal autocorrelation lags, counted up to sign. At **59** the possibilities are **6 through 18 in steps of two**. At every such lag the two directed transition counts differ by exactly three. The two components in any pair must have opposite winding at each lag. This result applies with an arbitrary mate. The [two-component argument](one-split-pair.md) separately rules out one split in both components.
+Suppose a component differs from its ordinary reflection in exactly two positions. At length **53** its directed counts and individual Fourier ceiling allow **6, 8, 10, 12, 14 or 16** nonreal autocorrelation lags, counted up to sign. The [separate arbitrary-mate proof](one-split-six.md) excludes six at 53, raising the lower bound for a pair to eight. At **59** the possibilities are **6 through 18 in steps of two**. At every such lag the two directed transition counts differ by exactly three. The two components in any pair must have opposite winding at each lag. This result applies with an arbitrary mate. The [two-component argument](one-split-pair.md) separately rules out one split in both components.
 
 ## The number of exceptional lags
 

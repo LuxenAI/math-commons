@@ -1,0 +1,17 @@
+{
+  "p": 53,
+  "six_lag_rows": 427,
+  "arithmetic_residuals": 43,
+  "physically_tested": 55,
+  "covered_arithmetic_residuals": 43,
+  "remaining": [],
+  "mates": {},
+  "totals": {
+    "batch_first_masks": 4212,
+    "batch_first_rows": 48,
+    "batch_second_masks": 0,
+    "single_first_prime_masks": 1330,
+    "single_first_rows": 7,
+    "single_second_prime_masks": 0
+  }
+}

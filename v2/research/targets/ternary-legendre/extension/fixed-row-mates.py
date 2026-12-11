@@ -15,6 +15,9 @@ CONTROL11 = "00202111221"
 ROWS = {11:CONTROL11,17:CONTROL,53:ANCHOR}
 
 
+count_bits = getattr(int, "bit_count", lambda value: bin(value).count("1"))
+
+
 def need(test, message):
     if not test:
         raise ArithmeticError(message)
@@ -237,8 +240,8 @@ def literal_small(s):
     def directed(z,a,b,lag):
         def rot(v):return ((v<<lag)&allbits)|(v>>(p-lag))
         zz,aa,bb=map(rot,(z,a,b))
-        equal=(z&zz).bit_count()+(a&aa).bit_count()+(b&bb).bit_count()
-        one=(a&zz).bit_count()+(b&aa).bit_count()+(z&bb).bit_count()
+        equal=count_bits(z&zz)+count_bits(a&aa)+count_bits(b&bb)
+        one=count_bits(a&zz)+count_bits(b&aa)+count_bits(z&bb)
         return equal,one
     x=tuple(sum(1<<i for i,d in enumerate(s) if d==str(c)) for c in range(3))
     target=[]
@@ -296,8 +299,8 @@ def check_search(path,p,complete,custom=None):
         f=line.split()
         if f[:1]==["mask"]:
             _,j,b=f;j=int(j);b=int(b)
-            need(j not in rows and 0<=j<=k and 0<=b<1<<p and b.bit_count()==k and
-                 (b&((1<<half)-1)).bit_count()==j and b not in masks,"mask identity")
+            need(j not in rows and 0<=j<=k and 0<=b<1<<p and count_bits(b)==k and
+                 count_bits(b&((1<<half)-1))==j and b not in masks,"mask identity")
             z=[i for i in range(p) if b>>i&1]
             need(sum(z)%p==0 and c["admissible_moments"](x,z) is not None,"mask moments")
             masks[b]=j
@@ -336,6 +339,8 @@ def check_search(path,p,complete,custom=None):
         known="02201121012" if p==11 else CONTROL_MATE
         need(any(y==c["raw"](c["centered"](c["digits"](known))) for _,y in hits),"positive control")
     print("checked",p,"splits",list(rows),"totals",sums,"second-prime masks",len(survivors),"signed orientations",signed,"full mates",hits)
+    return {"first_prime_masks":len(masks),"second_prime_masks":len(survivors),
+            "signed_orientations":signed,"mates":sorted(hits)}
 
 
 if __name__=="__main__":
