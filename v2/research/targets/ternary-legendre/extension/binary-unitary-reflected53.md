@@ -1,5 +1,9 @@
 # Reflected deficient masks for quartic quotients at 53
 
+No period-53 ternary Legendre pair with a fourth-power coset quotient
+can have a reflected deficient class in either row. The complete search
+excludes 880 mask orbits after the composition and moment filters.
+
 Fix the [fourth-power coset quotient](binary-unitary-53-quartic.md).
 As in the [order-four case](binary-unitary-quartic-completion53.md), a
 phase rotation and translation of the output followed by a common dilation
@@ -64,6 +68,29 @@ python3 -IB binary-unitary-reflected53.py "$R/reflected53" run "$R/cases" --limi
 ~~~
 Omit the output option until all cases are complete. Each completed mask is
 saved atomically under its own name. A restart with the same source, executable
-and inventory verifies the saved records and skips those masks. The full
-pass comprises 922,746,880 physical assignments. The initial pilot checked
-12 of 880 cases; the complete aggregate was pending at this checkpoint.
+and inventory verifies the saved records and skips those masks. The [full receipt](binary-unitary-reflected53-results.json.gz)
+covers all 880 mask orbits, with digest
+~~~
+0b0f323d3efd3a06a3b1ce8e5a674403fd5f730aa773b63d779f14b8de8e6ac6
+~~~
+Verify it against the rebuilt inventory with
+~~~
+python3 -IB binary-unitary-reflected53.py "$R/reflected53" verify binary-unitary-reflected53-results.json.gz
+~~~
+
+## Completed search
+
+Of 922,746,880 physical assignments, 121,870,754 balanced the first
+row and 64,372,378 balanced both rows. The numbers surviving successive
+directed lags were
+
+| Through lag | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Assignments | 5,323,808 | 455,198 | 38,800 | 3,308 | 286 | 12 | 2 | 0 |
+
+Both survivors through lag 7 have $A=141507674980417$ and
+$B=1409144948279090$. A separate subset join recovered their second-color
+masks. Literal integer counts on their digit words give $(38,40,28)$ and
+$(38,28,40)$ at lag 8, in place of $(34,36,36)$. The control also checks
+these two completions directly. This leaves only pairs with asymmetric
+deficient classes in both rows for the quartic-coset quotient.

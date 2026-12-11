@@ -1,6 +1,6 @@
 """Verify, run and pack the reflected quartic-quotient search at period 53."""
 from argparse import ArgumentParser
-from collections import Counter, defaultdict
+from collections import defaultdict
 import fcntl
 import gzip
 from hashlib import sha256
@@ -80,6 +80,20 @@ def direct_control(meta):
                     break
                 counts[2+j] += 1
     return counts
+
+
+def check_finalists():
+    a = 141507674980417
+    b = CHECK["literal_product"](a)
+    finalists = ((1432683603305868, 4776555796570125, [38, 40, 28]),
+                 (7433007976454706, 2821498509891776, [38, 28, 40]))
+    for f, g, eighth in finalists:
+        need(CHECK["literal_product"](f) == g and not (f & a or g & b)
+             and f.bit_count() == g.bit_count() == 18, "finalist masks")
+        differences = CHECK["literal_pair_counts"]((a,f,FULL^a^f), (b,g,FULL^b^g))
+        need(differences[:8] == [[34,36,36]]*7+[eighth], "literal finalist differences")
+    print("Both lag-seven survivors fail the literal eighth-lag count")
+
 
 
 def parse(meta, data):
@@ -181,6 +195,7 @@ if __name__ == "__main__":
     rows = inventory(binary)
     if args.mode == "controls":
         CHECK["check_controls"]()
+        check_finalists()
         for meta in (rows[0], next(m for m in rows if m[0] == 35539769262337)):
             counts = parse(meta, capture(binary, "solve", meta[0]))
             need(counts == direct_control(meta), "direct subset control mismatch")
