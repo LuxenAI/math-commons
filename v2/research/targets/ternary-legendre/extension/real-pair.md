@@ -49,7 +49,7 @@ $$
  N_X=N_Y=324a^2-53b^2\quad(a,b\in\mathbb Z),\qquad
  R_X\equiv R_Y\equiv1\pmod3.
 $$
-Indeed put $L=\mathbb Q(\sqrt{53})\subset K^+$ and $T=\mathrm{Norm}_{K^+/L}(Q_X)$. The involution $\sigma_u$ of $K^+$ acts nontrivially on $L$ since its class modulo sign has order two and the subgroup fixing $L$ has odd order 13. Thus the conjugate of $T$ in $L$ is the relative norm of $36-Q_X$, congruent to $-T$ modulo 36 since the relative degree is odd. The trace of $T$ is divisible by 36, so $T=18a+b\sqrt{53}$ with integral $a,b$ by the quadratic integer basis. Taking its norm gives the formula. Since $3\nmid N_X$ and $-53\equiv1\pmod3$, reduction gives the congruence. The order-two case is still open here.
+Indeed put $L=\mathbb Q(\sqrt{53})\subset K^+$ and $T=\mathrm{Norm}_{K^+/L}(Q_X)$. The involution $\sigma_u$ of $K^+$ acts nontrivially on $L$ since its class modulo sign has order two and the subgroup fixing $L$ has odd order 13. Thus the conjugate of $T$ in $L$ is the relative norm of $36-Q_X$, congruent to $-T$ modulo 36 since the relative degree is odd. The trace of $T$ is divisible by 36, so $T=18a+b\sqrt{53}$ with integral $a,b$ by the quadratic integer basis. Taking its norm gives the formula. Since $3\nmid N_X$ and $-53\equiv1\pmod3$, reduction gives the congruence. The [prime-divisor argument](affine53-norm.md) restricts the spectral norm, and the [even-norm search](affine53-even.md) rules out its even case. The odd-norm case remains open.
 
 ## A bounded exclusion without reflection assumptions on the mate search
 
