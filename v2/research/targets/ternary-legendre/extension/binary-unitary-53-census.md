@@ -39,3 +39,40 @@ From this directory, verify the continuation against the authenticated migration
 python3 -IB binary-unitary-receipt.py verify binary-unitary-53-13.json
 python3 -IB binary-unitary-labels.py binary-unitary-53-13.json --require-complete
 ~~~
+
+## Orders modulo monomials
+
+Let $M=\{\lambda Z^k:\lambda\in\mathbb F_4^\times,\ k\in\mathbb Z/53\}$.
+The order of $U$ modulo $M$ is the least $d>0$ with $U^d\in M$. Among the
+50,244 weight-13 units, **636 have order 5, 16,536 have order 253,241, and
+33,072 have order 1,266,205 modulo $M$**. Multiplication by a monomial
+leaves this order unchanged. Dilation $Z\mapsto Z^s$ is a ring automorphism
+preserving $M$, so each row of the census contributes its full labeled count.
+
+For a binary representative the principal value is 1. At a primitive root,
+the binary cyclic ring has field $\mathbb F_{2^{52}}$ because 2 has order
+52 modulo 53. Reversal raises the primitive component to $2^{26}$,
+since $2^{26}\equiv-1\pmod{53}$. The binary unitary group is therefore
+the cyclic norm-one group of size $2^{26}+1=5\cdot53\cdot157\cdot1613$.
+Its intersection with $M$ is the subgroup of 53 shifts. The largest possible
+order of a binary Hermitian unit modulo $M$ is consequently $5\cdot157\cdot1613=1{,}266{,}205$.
+
+| Centered mask $U$ | Order of $U$ | Order $d$ modulo $M$ | $k$ in $U^d=Z^k$ |
+|---:|---:|---:|---:|
+| 81536280954894 | 67,108,865 | 1,266,205 | 6 |
+| 796115423306754 | 5 | 5 | 0 |
+| 97001837431075 | 13,421,773 | 253,241 | 7 |
+| 8976818252114 | 67,108,865 | 1,266,205 | 1 |
+| 175925667430658 | 13,421,773 | 253,241 | 3 |
+| 738835574146 | 67,108,865 | 1,266,205 | 8 |
+| 140808433329410 | 67,108,865 | 1,266,205 | 14 |
+
+The [order checker](binary-unitary-53-orders.py) forms every displayed power
+by cyclic convolution. For each prime $q\mid d$ it also checks that
+$U^{d/q}$ has weight greater than one, which proves minimality. The order
+of $U$ itself is $d$ times the order of $Z^k$. A separate primitive-field
+discrete logarithm reproduces each of these seven orders.
+
+~~~sh
+python3 -IB binary-unitary-53-orders.py
+~~~
