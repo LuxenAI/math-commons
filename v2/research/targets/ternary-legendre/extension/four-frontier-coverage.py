@@ -44,6 +44,10 @@ def count(p,write=None):
     remove("additional_factors",{(r[0],r[1]) for r in factors if r[2] not in ("partial","complete_pass")})
     complete|=newly_complete
     partial-=newly_complete
+    local=read("four-frontier-places")[str(p)]
+    place_keys={(r[0],r[1]) for r in local}
+    require(len(place_keys)==len(local) and all(0<r[3]<2*r[4] for r in local),"individual-place certificates")
+    remove("individual_places",place_keys)
     recur={(s,k) for s,k in live if base["square_failure"](p,s,tuple(map(int,k)))}
     remove("reciprocal_square",recur)
     srows=read("four-frontier-shared").get(str(p),[])
@@ -76,9 +80,15 @@ def count(p,write=None):
         sites=set(base["positions"](shape))
         if any({(j-i)%p for i in sites}==sites for j in range(p)):
             symmetric.add(shape)
+    live_shapes={s for s,k in live}
+    symmetric_sets=sum(shapes[s] for s in symmetric)
+    require(symmetric_sets==p*((p-1)//2)*((p-3)//2)//2,"wrong count of labeled parallelograms")
     result={"p":p,"total":len(all_keys),"disjoint_exclusions":stages,"remaining":len(live),
-            "surviving_support_orbits":len({s for s,k in live}),"remaining_with_complete_norm":len(live&complete),
-            "symmetric_support_orbits":len(symmetric),"remaining_on_symmetric_supports":sum(s in symmetric for s,k in live),
+            "surviving_support_orbits":len(live_shapes),"remaining_with_complete_norm":len(live&complete),
+            "minimum_unresolved_affine_diameter":min((base["positions"](s)[-1] for s in live_shapes),default=None),
+            "fully_excluded_labeled_supports":sum(size for s,size in shapes.items() if s not in live_shapes),
+            "symmetric_support_orbits":len(symmetric),"labeled_symmetric_supports":symmetric_sets,
+            "remaining_on_symmetric_supports":sum(s in symmetric for s,k in live),
             "remaining_by_diameter":dict(sorted(Counter(base["positions"](s)[-1] for s,k in live).items()))}
     if write:
         write.write_text(json.dumps({"counts":result,"unresolved":unresolved},indent=2)+"\n")
