@@ -3,6 +3,9 @@ from collections import Counter
 
 WORDS = {
     5: "01221",
+    11: "02210011212",
+    23: "00100212011211001212222",
+    47: "00010222211010221102201122102202021200112110101",
     29: "21002221121012011010102111112",
     41: "22020112120211010012211222111020020002110",
     134: "01121112222101111011012012102122212001221202010022112112111200112220020201120001020211021020100200210022000111122020120012122202021000",
@@ -14,6 +17,9 @@ WORDS = {
 }
 HIST = {
     5:{1:4},
+    11:{3:10},
+    23:{3:2,7:12,8:8},
+    47:{12:4,13:2,14:4,15:16,16:20},
     29:{10:28},
     41:{12:14,13:12,14:14},
     134:{26:1,41:18,43:6,44:30,45:78},
@@ -49,13 +55,13 @@ def verify(n,w):
     require(n>1 and n%3==2 and len(w)==n and set(w)<=set("012"), "invalid parameters")
     h = (n+1)//3
     d = next((j for j in range(1,n) if pow(3,j,n)==n-1),None)
-    if n not in (5,29,41):
+    if n not in (5,11,23,29,41,47):
         require(d is not None and h%3==0, "lower-bound hypotheses fail")
     hist = Counter(sum(a==w[(i+s)%n] for i,a in enumerate(w)) for s in range(1,n))
-    require(hist==HIST[n] and max(hist)==(h-1 if n==5 else h) and sum(hist.values())==n-1,"wrong shift counts")
+    require(hist==HIST[n] and max(hist)==(h-1 if n in (5,11) else h) and sum(hist.values())==n-1,"wrong shift counts")
     require(sum(k*v for k,v in hist.items()) == sum(t*(t-1) for t in Counter(w).values()),
             "total match count disagrees")
-    lower = "averaging" if n==5 else "constant-agreement census" if n in (29,41) else f"self-conjugacy exponent {d}"
+    lower = "averaging" if n in (5,11) else "constant-agreement census" if n in (23,29,41,47) else f"self-conjugacy exponent {d}"
     print(n,"peak",max(hist),lower,"histogram",dict(sorted(hist.items())))
 
 

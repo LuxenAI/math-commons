@@ -1,7 +1,7 @@
 # Cyclic partitioned difference families with three blocks at 5, 17, 29, 41 and 53
 
 <!-- digest -->
-At the five primes $p\equiv5\pmod{12}$ through 53, the table below gives **every** partition of the cyclic group into three nonempty blocks whose within-block differences cover each nonzero value equally often. Each listed type is a single orbit under a common affine permutation of positions and permutations of the blocks. At 53 precisely two types occur, with sizes $(1,26,26)$ and $(13,14,26)$. Both constructions are known. The exhaustive classification is a separate claim.
+At the five primes $p\equiv5\pmod{12}$ through 53, the table below gives **every** partition of the cyclic group into three nonempty blocks whose within-block differences cover each nonzero value equally often. Each listed type is a single orbit under a common affine permutation of positions and permutations of the blocks. At 53 precisely two types occur, with sizes $(1,26,26)$ and $(13,14,26)$. Both constructions are known. The exhaustive classification is a separate claim. A [companion census](hopping-split.md) covers the four primes $11\bmod12$ through 59.
 <!-- /digest -->
 
 ## The classifications
