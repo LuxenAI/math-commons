@@ -53,6 +53,8 @@ Two 59-bit masks encode digits one and two. Their disjointness leaves digit zero
 
 These are work counts for the 493 batches, including the extra representatives. At $(i,j)=(214,16929642)$ and $(497,18548277)$ lag 19 has 22 matches. At $(793,15045625)$ lag 20 has 22 matches. The [independent polynomial calculation](affine59_control.py) reconstructs all three from the group coordinates. The [short replay](fhs59.py) checks their binary masks and their first failing lags directly.
 
+The [prior-art search](affine59-literature.md) found the general Lempel–Greenberger lower bound and a length-59 ternary construction with 28 agreements. It found no prior result fixing the minimum peak at these parameters. Priority remains unconfirmed.
+
 ## Attainment and replay
 
 The following word has counts $(19,20,20)$. Its 58 nonzero shifts give 17 matches four times, 18 matches eight times, 19 matches thirty times and 20 matches sixteen times.

@@ -1,0 +1,27 @@
+# Constant agreement at length 59 in the literature
+
+**Search completed 10 December 2026.** No prior construction or nonexistence theorem for a cyclic ternary word of length 59 with 19 agreements at every nonzero shift surfaced in the primary sources checked below. A published construction at the same length with the same number of symbols has 28 agreements. Priority of the length-59 exclusion remains unconfirmed.
+
+## Equivalent parameters
+
+For a word $x$ let $M(s)=|\{j:x_j=x_{j+s}\}|$. If the three symbols occur $a_i$ times, then $\sum_{s\ne0}M(s)=\sum_i a_i(a_i-1)\ge1102=58\cdot19$. Equality requires the multiset of counts $[19,20,20]$, by transferring one occurrence from a larger class to a smaller one whenever the counts differ by at least two. Thus $\max_{s\ne0}M(s)\le19$ forces $M(s)=19$ at all 58 shifts. The same statement can be searched under three names.
+
+| Literature | Exact object |
+|---|---|
+| Design theory | A partitioned cyclic difference family in $\mathbb Z_{59}$ with block sizes $[19,20,20]$ and index 19. It counts ordered differences inside blocks. Across distinct blocks the corresponding total is 40. |
+| Zero-difference balanced functions | A $(59,3,19)$-ZDB function. Its three fibers are the blocks. See [Ding, Wang and Xiong, §I, p. 2407](https://www.cse.ust.hk/faculty/cding/JOURNALS/it141.pdf#page=1). |
+| Frequency hopping | A **single** ternary sequence of period 59 attaining the Lempel–Greenberger bound 19 for maximum out-of-phase periodic Hamming autocorrelation. Chee, Ling and Yin give the equivalence with partitioned cyclic difference packings and also use “optimal” for a minimizer. Specifying the bound avoids that ambiguity. See [Lempel and Greenberger, Lemma 4](https://doi.org/10.1109/TIT.1974.1055169), [Ding, Moisio and Yuan, Lemma 1](https://cse.hkust.edu.hk/faculty/cding/JOURNALS/it073.pdf#page=1) and [Chee, Ling and Yin, Theorem 3.1 and the preceding definition, p. 2](https://arxiv.org/pdf/1008.1615v1#page=2). |
+
+## Parameter and theorem checks
+
+| Source | Consequence at 59 |
+|---|---|
+| [Ding, Wang and Xiong, Theorem 1, p. 2409](https://www.cse.ust.hk/faculty/cding/JOURNALS/it141.pdf#page=3) | Taking $n=59,e=29$ gives $(59,3,28)$. The blocks are zero, the nonzero squares and the nonsquares, of sizes $1,29,29$. For each nonzero shift $s$ and each square $h\ne1$, exactly one ordered pair with difference $s$ has ratio $h$. This accounts for all 28 agreements. |
+| [Xu, Qu and Cao, Table 1, Theorems 3.4, 3.6, 3.9](https://www.aimsciences.org/article/doi/10.3934/amc.2020120) and [Chee, Ling and Yin, p. 1](https://arxiv.org/pdf/1008.1615v1#page=1) | Every one of the three displayed PDF constructions has singleton blocks. The latter paper's existence result for groups of order $3m$ uses $m$ blocks of size three. |
+| [Zeng, Cai, Tang and Yang, Corollaries 1–2 and Remark 3](https://doi.org/10.1109/TIT.2013.2237754) and [Wang et al., Table 2, p. 29160](https://www.aimspress.com/aimspress-data/math/2023/12/PDF/math-08-12-1493.pdf#page=3) | Zeng et al.'s every-odd-length statement allows the alphabet size to vary. None of the optimal families displayed in Wang et al.'s table gives $(59,3,19)$. For example, its prime-length row $(p,M,f)$ requires $M\mid p-1$, while $3\nmid58$. Its trace rows with alphabet size three require $3^d=59e+1$ with $e\mid2$, for which neither 60 nor 119 is a power of three. |
+| [Pott and Wang, §1, pp. 1–2](https://arxiv.org/pdf/1309.7842v1#page=1) | Their difference-balanced functions constrain **all** derivative values and use domain $\mathbb F_{q^d}^{*}$ with output $\mathbb F_q$. For $q=3$, length 59 would require $3^d=60$. The Gong–Song conjecture in that work concerns homogeneity of those functions. Here only the number of zero differences is prescribed. |
+| [Kotsireas, Liu and Winterhof, Conjecture 10, p. 13](https://arxiv.org/pdf/2611.31067v1#page=13) and [Blackthorn, Theorem 1.2 and Table 1, p. 2](https://zenodo.org/records/24992746/files/cyclic-ternary-census.pdf#page=2) | Conjecture 10 permits two arbitrary components. Blackthorn's census covers admissible lengths through 50, separately excludes 56, and identifies 53 as the first unresolved admissible length. The “59” in its length-44 table entry counts equivalence classes. Earlier deposits give [35, 41, 44](https://zenodo.org/records/24526883), [35](https://zenodo.org/records/24531165), [38](https://zenodo.org/records/24601263), and [35, 38, 41, 44](https://zenodo.org/records/24630538). |
+
+## Search coverage
+
+Indexed searches used the exact parameter strings “59, 3, 19” and “19, 20, 20”, plus “59” with *partitioned difference family*, *zero-difference balanced*, *ternary frequency hopping*, *constant Hamming autocorrelation*, *ternary Legendre pairs*, *three blocks* and *resolvable BIBD (60,20,19)*. The live [Zenodo phrase query](https://zenodo.org/api/records?q=%22ternary%20Legendre%22&size=25) returned six records. The [OpenAlex citing-works query](https://api.openalex.org/works?filter=cites:W7239348153) returned zero. A GitHub title and body search located the team's own PR, smaller-length searches and a [formal statement of the general conjecture](https://github.com/lefttosolve2/open-math-agents/pull/43992). Google Scholar returned HTTP 403. These searches cover indexed material and the named primary sources. Unindexed tables and differently named constructions remain a priority-search limitation.
