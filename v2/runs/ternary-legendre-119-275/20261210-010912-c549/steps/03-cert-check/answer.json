@@ -1,0 +1,5 @@
+{
+  "checkerFile": "checker.py",
+  "language": "python",
+  "summary": "Verified all four ternary words and all 392 nonzero shifts. The residue counts were (78, 80, 80) at length 119 and (182, 184, 184) at length 275. Each sum reduces exactly to −2 using ω² = −1 − ω. The checker rejected single-digit changes in each word and malformed inputs."
+}

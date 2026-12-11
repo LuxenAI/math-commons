@@ -1,0 +1,125 @@
+{
+  "version": 1,
+  "pins": {
+    "source": "f1d943d95099ebacdce268d5e421021b4e0dfbeabc022288d0a3bf383cf33acd",
+    "layout": "fc429ec2ea7a89c4bab5231ffa78815f1c14f87bf0692062350713a19a9aeda7",
+    "frontier": "c6646d30dd165f9db1603620941856f45f0d8e08d84ba8f8816a13ded9e6c0da",
+    "norm_receipt": "19c5156ba86b9287c7336a7d0f5d58ba6e1f2d4350f18a709ecd2573776112d0"
+  },
+  "orbits": [
+    {
+      "index": 0,
+      "planes": [
+        111820669440,
+        46443646220763649
+      ],
+      "changes": 15,
+      "orientations": 777,
+      "tasks": 777,
+      "counts": {
+        "phases": 417148699401,
+        "consistent": 104287089382,
+        "nonzero": 1328809,
+        "balanced": 90279,
+        "exact": 0
+      },
+      "pairs": [],
+      "task_sha256": "1448d3daeef34cab76a5b0d0df72c0c9f92e9a0f86ae07a1cc192d747c6e86f3"
+    },
+    {
+      "index": 1,
+      "planes": [
+        158984209152,
+        144117623523672064
+      ],
+      "changes": 15,
+      "orientations": 403,
+      "tasks": 1209,
+      "counts": {
+        "phases": 649076933817,
+        "consistent": 81134185950,
+        "nonzero": 2066403,
+        "balanced": 149340,
+        "exact": 0
+      },
+      "pairs": [],
+      "task_sha256": "741465b3e957b7126183dedf7881680b18a92e93a59042a1fdc85b76dc0135ca"
+    },
+    {
+      "index": 2,
+      "planes": [
+        1657925847424,
+        9906681036928
+      ],
+      "changes": 15,
+      "orientations": 769,
+      "tasks": 769,
+      "counts": {
+        "phases": 412853732097,
+        "consistent": 103213608198,
+        "nonzero": 1314161,
+        "balanced": 89292,
+        "exact": 0
+      },
+      "pairs": [],
+      "task_sha256": "2c237240f8d4e707258391b164d25f657a54d760ca25b3fbce6c8239be69afa8"
+    },
+    {
+      "index": 3,
+      "planes": [
+        283752267776,
+        72128532416593920
+      ],
+      "changes": 16,
+      "orientations": 682,
+      "tasks": 2046,
+      "counts": {
+        "phases": 1098437887998,
+        "consistent": 68652208555,
+        "nonzero": 1165917,
+        "balanced": 79643,
+        "exact": 0
+      },
+      "pairs": [],
+      "task_sha256": "78c01dd0d965941e55aab29f96e9e6931b69099726708f4013f6383f8e77ef9b"
+    },
+    {
+      "index": 4,
+      "planes": [
+        8594147606,
+        306526327031212293
+      ],
+      "changes": 16,
+      "orientations": 713,
+      "tasks": 2139,
+      "counts": {
+        "phases": 1148366882907,
+        "consistent": 35886236186,
+        "nonzero": 1217088,
+        "balanced": 82955,
+        "exact": 0
+      },
+      "pairs": [],
+      "task_sha256": "663bb0a32411b8c1bcdd6936cd1805105f1493a7939c1d55607c49546e2503ff"
+    },
+    {
+      "index": 5,
+      "planes": [
+        9261375490,
+        9148211789209642
+      ],
+      "changes": 16,
+      "orientations": 654,
+      "tasks": 1962,
+      "counts": {
+        "phases": 1053340731306,
+        "consistent": 131667852086,
+        "nonzero": 1116750,
+        "balanced": 76267,
+        "exact": 0
+      },
+      "pairs": [],
+      "task_sha256": "5e1956d82c8b78492076b332438900d06011fb1857a7fe6a2fb612da12bd96d4"
+    }
+  ]
+}

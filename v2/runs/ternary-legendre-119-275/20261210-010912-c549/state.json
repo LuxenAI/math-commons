@@ -1,0 +1,379 @@
+{
+  "problem": "ternary-legendre-119-275",
+  "track": "open",
+  "runId": "20261210-010912-c549",
+  "createdAt": "2026-12-10T01:09:12.052Z",
+  "stage": "done",
+  "status": "done",
+  "routing": {
+    "author": "manual",
+    "reviewer": "manual"
+  },
+  "budget": {
+    "problem": 6000000
+  },
+  "statementSha": "f5e5830a12cc06daf08028f731cb6d7fcaa9dc0c973a8a1e216045a4b41493b5",
+  "steps": [
+    {
+      "n": 1,
+      "stage": "screen",
+      "role": "screen",
+      "runtime": "manual",
+      "model": null,
+      "budgetTokens": 600000,
+      "packetTokensEstimate": 696,
+      "lessons": [],
+      "closedBook": false,
+      "dir": "steps/01-screen",
+      "cwd": "screen",
+      "startedAt": "2026-12-10T01:09:12.090Z",
+      "status": "ok",
+      "identity": "codex:manual:tlp-screen-dec9",
+      "usage": null,
+      "detail": "recorded manually; usage not reported",
+      "finishedAt": "2026-12-10T01:09:57.480Z",
+      "manualAnswer": true,
+      "consumed": true
+    },
+    {
+      "n": 2,
+      "stage": "attack",
+      "role": "attack",
+      "runtime": "manual",
+      "model": null,
+      "budgetTokens": 2500000,
+      "packetTokensEstimate": 1527,
+      "lessons": [
+        "degree-sensitivity-c37",
+        "fc-erdos-307",
+        "fc-erdos-307",
+        "sig-u-kneser-z60-deficient",
+        "sig-u-gallai-trees-9",
+        "sig-u-gallai-trees-9",
+        "sig-u-rsk-involution-shapes",
+        "sig-u-discrete-chebyshev-6-14",
+        "sig-u-discrete-chebyshev-6-14",
+        "fc-erdos-1080"
+      ],
+      "closedBook": false,
+      "dir": "steps/02-attack",
+      "cwd": "work",
+      "startedAt": "2026-12-10T01:09:57.496Z",
+      "status": "ok",
+      "identity": "codex:manual:tlp-assembler-dec9",
+      "usage": null,
+      "detail": "recorded manually; usage not reported",
+      "finishedAt": "2026-12-10T01:10:48.725Z",
+      "manualAnswer": true,
+      "consumed": true
+    },
+    {
+      "n": 3,
+      "stage": "verify",
+      "role": "cert-check",
+      "runtime": "manual",
+      "model": null,
+      "budgetTokens": 400000,
+      "packetTokensEstimate": 770,
+      "lessons": [],
+      "closedBook": false,
+      "dir": "steps/03-cert-check",
+      "cwd": "checkers/pairs",
+      "startedAt": "2026-12-10T01:10:48.740Z",
+      "status": "ok",
+      "identity": "codex:manual:cold-cert-dec9",
+      "usage": null,
+      "detail": "recorded manually; usage not reported",
+      "finishedAt": "2026-12-10T01:12:01.154Z",
+      "manualAnswer": true,
+      "consumed": true
+    }
+  ],
+  "receipts": {
+    "scout": {
+      "statementSha": "f5e5830a12cc06daf08028f731cb6d7fcaa9dc0c973a8a1e216045a4b41493b5",
+      "source": {
+        "url": "https://arxiv.org/pdf/2611.31067v1#page=13",
+        "citation": "Kotsireas, Liu and Winterhof, k-ary Legendre pairs, equation (1) and Conjecture 10. The two lengths are our selection."
+      },
+      "pinnedAt": "2026-12-10T01:09:12.054Z",
+      "tokens": 0
+    },
+    "screen": {
+      "verdict": "eligible",
+      "summary": "Retrospective screen of the exact 119 and 275 target on 9 December 2026. Local constructions were known to the screener. No prior solution at either length was located in the reviewed material. This clears a verification attempt. Priority remains unconfirmed.",
+      "queries": [
+        {
+          "where": "OpenAlex",
+          "query": "\"ternary Legendre pairs\"",
+          "finding": "Source and four deposits involving lengths 35 through 44."
+        },
+        {
+          "where": "OpenAlex",
+          "query": "filter=cites:W7239348153",
+          "finding": "Zero indexed citations. Scholar was blocked and Semantic Scholar returned 429."
+        },
+        {
+          "where": "arXiv export and all-fields search",
+          "query": "all:\"ternary Legendre pairs\"",
+          "finding": "Newest first returned only the source. PDF and indexed text queries supplement metadata."
+        },
+        {
+          "where": "Zenodo",
+          "query": "\"ternary Legendre\" AND \"119\"",
+          "finding": "No results."
+        },
+        {
+          "where": "Zenodo",
+          "query": "\"ternary Legendre\" AND \"275\"",
+          "finding": "No results."
+        },
+        {
+          "where": "GitHub code",
+          "query": "\"ternary Legendre pair\" \"119\" \"275\"",
+          "finding": "Results contained quaternary Hadamard notes."
+        },
+        {
+          "where": "GitHub issues",
+          "query": "\"ternary Legendre\" OR \"2611.31067\"",
+          "finding": "Omega confirms 35 and a restricted negative for 38."
+        },
+        {
+          "where": "DataCite",
+          "query": "titles.title:\"ternary Legendre\"",
+          "finding": "Positive records through 44. The DOI for the later census is reserved."
+        },
+        {
+          "where": "Indexed web",
+          "query": "\"ternary Legendre pairs\" site:github.com OR site:zenodo.org OR site:hexagonmath.org OR site:palomar.ai OR site:aixiv.online",
+          "finding": "Left to Solve carries the general statement, no matching 119 or 275 result located."
+        },
+        {
+          "where": "Indexed web",
+          "query": "\"Legendre pairs\" site:mathoverflow.net OR site:math.stackexchange.com OR site:lefttosolve.com",
+          "finding": "Left to Solve carries the general statement, no matching 119 or 275 result located."
+        },
+        {
+          "where": "Indexed web",
+          "query": "\"Legendre pairs\" site:github.com/1337isnot1337 OR site:github.com/google-deepmind/formal-conjectures OR site:github.com/teorth/erdosproblems OR site:github.com/leanprover-community/mathlib4",
+          "finding": "Left to Solve carries the general statement, no matching 119 or 275 result located."
+        },
+        {
+          "where": "Indexed web",
+          "query": "\"ternary Legendre pairs\" site:arxiv.org after:2026-11-23",
+          "finding": "Left to Solve carries the general statement, no matching 119 or 275 result located."
+        },
+        {
+          "where": "Indexed web",
+          "query": "\"ternary Legendre pairs\" \"119\" OR \"275\" sequences ternary periodic Kotsireas",
+          "finding": "No applicable theorem located for 119 or 275."
+        },
+        {
+          "where": "Indexed web",
+          "query": "\"Legendre pair\" \"119\" cyclic 3-ary cube roots sequence design multiplier",
+          "finding": "No applicable theorem located for 119 or 275."
+        },
+        {
+          "where": "Indexed web",
+          "query": "\"Legendre pair\" \"275\" ternary \"cyclic\" periodic autocorrelation",
+          "finding": "No applicable theorem located for 119 or 275."
+        },
+        {
+          "where": "Indexed web",
+          "query": "\"ternary Legendre\" \"53\" OR \"56\" OR \"59\" OR \"62\" OR \"65\" OR \"68\" length",
+          "finding": "No applicable theorem located for 119 or 275."
+        },
+        {
+          "where": "Indexed web",
+          "query": "\"partitioned difference family\" \"(119\" 39 40 cyclic 3 frequency hopping ZDB",
+          "finding": "No applicable theorem located for 119 or 275."
+        },
+        {
+          "where": "Indexed web",
+          "query": "\"partitioned difference family\" \"(275\" 91 92 cyclic 3 frequency hopping ZDB",
+          "finding": "No applicable theorem located for 119 or 275."
+        },
+        {
+          "where": "Indexed web",
+          "query": "\"119,3,39\" \"275,3,91\" zero difference balanced functions cyclic difference systems of sets",
+          "finding": "No applicable theorem located for 119 or 275."
+        },
+        {
+          "where": "Indexed web",
+          "query": "\"39,40,40\" \"91,92,92\" cyclic partitioned difference family three block zero difference balanced function",
+          "finding": "No applicable theorem located for 119 or 275."
+        },
+        {
+          "where": "Indexed web",
+          "query": "\"275\" \"91\" partitioned difference family three blocks \"92\" cyclic group optimal frequency hopping sequences",
+          "finding": "No applicable theorem located for 119 or 275."
+        },
+        {
+          "where": "Indexed web",
+          "query": "\"(275, 3, 91)\" \"cyclic\" zero-difference balanced OR \"frequency-hopping\" OR \"difference family\" OR \"ZDB\"",
+          "finding": "No applicable theorem located for 119 or 275."
+        },
+        {
+          "where": "Indexed web",
+          "query": "\"(275,3,91)\" cyclic balanced word, partitioned difference families frequency hopping sequence 275 constant composition code",
+          "finding": "No applicable theorem located for 119 or 275."
+        },
+        {
+          "where": "Indexed web",
+          "query": "\"275\" \"92\" \"91\" optimum constant composition codes frequency hopping sequences partitioned differences 3 blocks 275, 275, 184",
+          "finding": "No applicable theorem located for 119 or 275."
+        },
+        {
+          "where": "Indexed web",
+          "query": "\"almost p-ary perfect\" \"17\" \"3\" conference theorem constructions",
+          "finding": "Found classical one-zero perfect factors."
+        },
+        {
+          "where": "Indexed web",
+          "query": "\"almost p-ary\" perfect sequences p divides q-1 q+1 relative difference sets trace Gauss 17",
+          "finding": "Found classical one-zero perfect factors."
+        },
+        {
+          "where": "Indexed web",
+          "query": "\"almost p-ary\" \"perfect\" prime power \"q+1\" Ma Ng relative difference set ideal autocorrelation",
+          "finding": "Found classical one-zero perfect factors."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/pdf/2611.31067v1#page=13",
+          "title": "Kotsireas, Liu and Winterhof, k-ary Legendre pairs",
+          "relevance": "Conjecture 10. Its m-sequence lengths 3^r−1 omit both targets."
+        },
+        {
+          "url": "https://zenodo.org/records/24630538",
+          "title": "Cannon, Ternary Legendre pairs of lengths 35, 38, 41 and 44",
+          "relevance": "Priority correction and prior certificates at four smaller lengths."
+        },
+        {
+          "url": "https://github.com/benblackthorn/formalizations/tree/2b65ec37034d704c99a80e1992bdfea35cb6968d/cyclic-ternary-census",
+          "title": "Blackthorn, companion formalization",
+          "relevance": "Reports negatives at 47, 50 and 56. The restricted evidence and reported census do not decide these two lengths."
+        },
+        {
+          "url": "https://d-nb.info/105442005X/34#page=127",
+          "title": "Almost p-ary perfect sequences, section 5.2",
+          "relevance": "Classical affine relative difference sets explain the 17-factor. Additional identities are required for the 119 product."
+        },
+        {
+          "url": "https://www.aimsciences.org/article/doi/10.3934/amc.2020120",
+          "title": "Xu, Qu and Cao, Three classes of partitioned difference families",
+          "relevance": "The displayed families in Table 1 contain singleton blocks. The required cyclic partition at 275 has sizes 91,92,92."
+        }
+      ],
+      "priorArt": [
+        "Search covers the original conjecture, GitHub code and issue histories, OpenAlex citations and Zenodo data. Full-text and citation indexing of recent work is incomplete.",
+        "The length-275 conjugate-mate construction amounts to an optimal three-symbol cyclic partitioned difference family of index 91. Earlier results may be indexed under other terminology.",
+        "No claim of novelty. The candidate constructions were seen before the manual screen was recorded."
+      ],
+      "significance": "Explicit pairs certify Butson matrix constructions and give test cases for structure at larger composite lengths.",
+      "fullOrPartial": "A full positive answer for these two lengths is directly checkable by exact counts. Their status leaves the universal conjecture separate.",
+      "attacks": [
+        "Expand the 7 by 17 product and recompute all 118 combined difference histograms.",
+        "Expand the conjugating multiplier at 275 and check the 274 shifts using direct counts, then test the cyclic partition."
+      ],
+      "statementSha": "f5e5830a12cc06daf08028f731cb6d7fcaa9dc0c973a8a1e216045a4b41493b5",
+      "identity": "codex:manual:tlp-screen-dec9",
+      "at": "2026-12-10T01:09:57.481Z"
+    },
+    "watch": {
+      "lessons": false
+    },
+    "inputs": {
+      "bank/open/ternary-legendre-119-275.json": "e3cf05051c1994fbc55a5abd57414b98b04189037c01b94c654b0ab7ec8674c3",
+      "config.json": "2a09b768787880046822433ae746461f12f14c64eaf7f68ac7a05fc71075f622",
+      "prompts/attack.md": "a96671ba34a5473cd6afd4f2abbf9060a9e78acda7d6e3882e565ef0ef2f4e14",
+      "prompts/audit-statement.md": "3ee72eb431019aacea7ecdbc3c53a664ab5bb21521537600c24c7e81fae61e5a",
+      "prompts/cert-check.md": "d2a59e9355dfdb0fceabd48f678f9f6a45bba563684a25558e8d385c1367f1fe",
+      "prompts/review.md": "547c193cbe95e05838799e75ba3046366aafa4ecfbe763351ee2401a8ae9e797",
+      "prompts/scout.md": "91c307fe29129d1e81fbeac542c688b440c481116ca7b3843eccd89b2024bbc8",
+      "prompts/screen.md": "1c323ec86c7ff8cbb10dfcf5ccfbc8c5c54a996c5b5ab8fedea407eecee39932",
+      "schemas/attack.json": "8c91942909832ecfa31bfcebf72e4de83318eab1053cb51da30cfca0f52ccae5",
+      "schemas/audit-statement.json": "3f6abe65da6d58c9c030872fd37264f6adc26803e8786ed097de464370e848fe",
+      "schemas/cert-check.json": "1cd1e02ab4cd6b95f0539e2b98bfbd7d1fb1075186c0e90f84d6de3c623fe875",
+      "schemas/review.json": "d04836902108794a6668c81bd244445941d504419e86ec6129534a200d135ca5",
+      "schemas/scout.json": "04505c55835d16ad8015684518b68d974b40d57bbd83ff528b8c8148145a9394",
+      "schemas/screen.json": "6543cfccbe4e3eb3986a0526284a27104081f0bae553e113e20ba0c379fccbc9",
+      "templates/lean-mathlib/lakefile.toml": "5c9818613b2cb1a72fabbf31a2ce88225fae50f29a79a47a00e431aa20e2e74a",
+      "templates/lean-mathlib/lean-toolchain": "42779d67b81608af8a12aa4328d2ab47ca201925b3b2bd68369587b5340bb434",
+      "templates/lean/lakefile.toml": "87cf0c5b66d2cc15bd6ad1e01310e91cf508c094ca1dd161cb1437410fa5c011",
+      "templates/lean/lean-toolchain": "42779d67b81608af8a12aa4328d2ab47ca201925b3b2bd68369587b5340bb434"
+    },
+    "priorRuns": [],
+    "tamper": {
+      "flagged": false,
+      "files": []
+    },
+    "peek": {
+      "flagged": false,
+      "matches": []
+    },
+    "web": {
+      "closedBook": false,
+      "searches": 0,
+      "fetches": 0,
+      "shell": 0,
+      "targets": []
+    },
+    "certificates": {
+      "pairs": {
+        "status": "not-independent",
+        "dataSha": "sha256:4d92218489ec779f034350245fb9506949febe4930afd8cc1c07c269e501667e",
+        "checkerSha": "sha256:bf8413f29ea95702162e1f6777843c386b63ba58a38c597708113e8c44d9909a",
+        "claimSha": "sha256:3cb829197527acd452c9259abad5cdc67e741fabdf7c345333e3811e1dfc3cd4",
+        "authorIdentity": "codex:manual:tlp-assembler-dec9",
+        "checkerIdentity": "codex:manual:cold-cert-dec9",
+        "independence": "same-runtime",
+        "declared": "codex",
+        "authorDeclared": "codex",
+        "lint": null,
+        "result": null,
+        "checkedAt": "2026-12-10T01:12:01.173Z",
+        "checkerFile": "checker.py"
+      }
+    },
+    "review": {
+      "verdict": "skipped",
+      "detail": "skipped: certificate pairs: not-independent",
+      "boundTo": null
+    }
+  },
+  "label": "unverified",
+  "reasons": [
+    "certificate pairs: not-independent",
+    "review skipped",
+    "full resolution not confirmed by review"
+  ],
+  "pending": null,
+  "fixture": false,
+  "tag": null,
+  "attack": {
+    "step": 2,
+    "identity": "codex:manual:tlp-assembler-dec9",
+    "certificates": [
+      {
+        "name": "pairs",
+        "dataFile": "cert/pairs.json",
+        "dataSha": "sha256:4d92218489ec779f034350245fb9506949febe4930afd8cc1c07c269e501667e",
+        "claim": "For n=119 and n=275, the two supplied words at that length consist of n ternary digits each. For every shift 1 through n-1, their combined exponent difference counts in residue order 0,1,2 are (78,80,80) and (182,184,184), respectively.\n[C1] For n=119 and n=275, the two supplied words at that length consist of n ternary digits each. For every shift 1 through n-1, their combined exponent difference counts in residue order 0,1,2 are (78,80,80) and (182,184,184), respectively.",
+        "format": "UTF-8 JSON object with exactly the keys 119 and 275 as strings. Each value is an array of two digit strings in order a,b. Index from 0. For s nonzero count digit[j] minus digit[(j+s) mod n] modulo 3 across both words."
+      }
+    ],
+    "leanProof": null,
+    "answerSha": "3896ba2b0fa28d51622ff5e6fe2edc57c74508433e5d5b0e2b01dafc153a0fb8"
+  },
+  "policy": {
+    "requireReview": true,
+    "requireDifferentRuntime": true,
+    "requireLeanWhenStated": true,
+    "trustDeclaredRuntime": false
+  },
+  "labelNotes": [],
+  "tokens": 0,
+  "finishedAt": "2026-12-10T01:12:01.175Z"
+}

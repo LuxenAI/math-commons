@@ -1,0 +1,117 @@
+{
+  "PSD_passes": 280144,
+  "artifacts": {
+    "even-master": "a59d5833cebdb38010c26d06a6084a9d4a7b1a4ed00f11061dbdc89e3f2d3014",
+    "even-source.txt": "ddfea260365e16eb8b9fab131d6ab78ef2d201bfbb0750a985a20b82cdf8ad26"
+  },
+  "candidates_sha256": "dd08eae086cfd2d4f2c3d12951eac356af1f1b72ff20d6ae19356502ae3c7dce",
+  "counters": {
+    "E_pass": 7476286930,
+    "balanced": 1011063096333,
+    "boundary": 14,
+    "certified": 280139,
+    "inputs": 11723100775,
+    "kernel": 3835474869248,
+    "paired_probes": 1227329882351,
+    "symmetric_skipped": 60115,
+    "zero_winding": 72
+  },
+  "cuts": 8799,
+  "historical_per_cut_counts_available": 8799,
+  "historical_shards_verified": 8,
+  "literal_pair_witnesses": [],
+  "observed_complementary_profiles": 0,
+  "primitive_zero_PSD_passes": 0,
+  "prior_common_cuts": {
+    "real": 8799,
+    "skew": 8799
+  },
+  "shards": {
+    "even-0.journal": {
+      "committed_sha256": "4ac82a42714807bd49a6a0bc5098a3e079c49fb7cfba95143ce2b71703bb96c2",
+      "configured": 1100,
+      "cuts": 1100,
+      "pending_stdout_bytes": 0,
+      "stdout_sha256": "3efd7a380d8bc0d92fbb5658bfd4f55490595147e002fa902570f7fcfd68243d",
+      "uncommitted_tail": 0
+    },
+    "even-1.journal": {
+      "committed_sha256": "74f5b9ac8b9849e466bc0db724e604bff76435da2996199203bbbf40054adce7",
+      "configured": 1100,
+      "cuts": 1100,
+      "pending_stdout_bytes": 0,
+      "stdout_sha256": "711f344c36987684cb04cda0a551e280fcef71f29692d858396dc7ae89b258b9",
+      "uncommitted_tail": 0
+    },
+    "even-2.journal": {
+      "committed_sha256": "50dc95a91bd04630e4359fd597ff8ce1dc9947c2c2da772fc11f15af811bd077",
+      "configured": 1100,
+      "cuts": 1100,
+      "pending_stdout_bytes": 0,
+      "stdout_sha256": "a958923812d42601c590f6791adab5b4173a8181bec443b57ede009c15890c47",
+      "uncommitted_tail": 0
+    },
+    "even-3.journal": {
+      "committed_sha256": "53101d1b898cc91f15a7fbea7ce1e882786f917203084e54698bc537bf038034",
+      "configured": 1100,
+      "cuts": 1100,
+      "pending_stdout_bytes": 0,
+      "stdout_sha256": "2ba601005381cf7f4688fe8a0504ea75de83989a226e1db6a6dc381a4d60e836",
+      "uncommitted_tail": 0
+    },
+    "even-4.journal": {
+      "committed_sha256": "bfdbef4b2f4b3683b95d0b09e455ccecce476967b9b1d377ebc3c5023ced3dfd",
+      "configured": 1100,
+      "cuts": 1100,
+      "pending_stdout_bytes": 0,
+      "stdout_sha256": "d35ef1f69c04b9b72d62c318a0ce5b13b15cd199762bb83e316079934e3222ae",
+      "uncommitted_tail": 0
+    },
+    "even-5.journal": {
+      "committed_sha256": "1ed4442a4ce5d8a1f54e0976c136b833e8a1a5e718fd8c1537001c094b5acc00",
+      "configured": 1100,
+      "cuts": 1100,
+      "pending_stdout_bytes": 0,
+      "stdout_sha256": "426a1d5569aacf42f1c2036ddc22e411d0acbd4b05f3b2c9ff03cfdbeac91859",
+      "uncommitted_tail": 0
+    },
+    "even-6.journal": {
+      "committed_sha256": "00088b704cf4eb5092166d6b77e7530f559800525253725ac6a879447b8f0ee8",
+      "configured": 1100,
+      "cuts": 1100,
+      "pending_stdout_bytes": 0,
+      "stdout_sha256": "e380977268c44ae064263ecc00c8e95a24e292ff06c2699bb9f6c5210de0f147",
+      "uncommitted_tail": 0
+    },
+    "even-7.journal": {
+      "committed_sha256": "a5d17e92cd1d67f2853bd90b38ff42f0677e8fc598938318f33faf140effb545",
+      "configured": 1099,
+      "cuts": 1099,
+      "pending_stdout_bytes": 0,
+      "stdout_sha256": "5d0826a219e89d6b36e9168f8a0c297f739cbbac41044578caed9c933689b00f",
+      "uncommitted_tail": 0
+    }
+  },
+  "source_sha256": "07ef425414cffba8e10448f50e6b6dc638f812eff1f91e75b5488a0c91ae420f",
+  "status": "complete",
+  "support_histogram": {
+    "0": 72,
+    "1": 31,
+    "2": 253,
+    "3": 1158,
+    "4": 4317,
+    "5": 12156,
+    "6": 26007,
+    "7": 41988,
+    "8": 53441,
+    "9": 52902,
+    "10": 41585,
+    "11": 25970,
+    "12": 12850,
+    "13": 5275,
+    "14": 1646,
+    "15": 384,
+    "16": 91,
+    "17": 18
+  }
+}

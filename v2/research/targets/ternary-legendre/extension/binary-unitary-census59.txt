@@ -1,0 +1,15 @@
+p 59 rotations 9099507
+weight 1 all 1 admissible 0
+weight 13 all 232 admissible 232
+weight 17 all 17690 admissible 17690
+weight 21 all 323756 admissible 323756
+weight 25 all 1918756 admissible 1918756
+weight 29 all 3731084 admissible 3731082
+weight 33 all 2495044 admissible 2495044
+weight 37 all 572054 admissible 572054
+weight 41 all 39962 admissible 39962
+weight 45 all 928 admissible 928
+minimum 13 mask 42147678219 rotations 58
+minimum 13 mask 152950555145 rotations 58
+minimum 13 mask 558568772617 rotations 58
+minimum 13 mask 562658353245 rotations 58

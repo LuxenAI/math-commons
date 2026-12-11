@@ -1,0 +1,8 @@
+11 size 4 geom 4 masks 12 weight 7 exact 6 systems 24 soluble 4 solutions 4 balanced 0 hits 0 maxnull 0
+11 size 3 geom 4 masks 12 weight 6 exact 5 systems 10 soluble 2 solutions 4 balanced 0 hits 0 maxnull 1
+17 size 6 geom 7 masks 140 weight 39 exact 22 systems 88 soluble 24 solutions 32 balanced 12 hits 0 maxnull 1
+17 size 5 geom 7 masks 105 weight 35 exact 13 systems 26 soluble 8 solutions 24 balanced 8 hits 0 maxnull 2
+53 size 18 geom 25 masks 32687600 weight 2249574 exact 68222 systems 272888 soluble 268672 solutions 8738560 balanced 675360 hits 0 maxnull 7
+53 size 17 geom 25 masks 18386775 weight 1093021 exact 18372 systems 36744 soluble 36168 solutions 2352896 balanced 182076 hits 0 maxnull 8
+59 size 20 geom 28 masks 236215980 weight 15741699 exact 341244 systems 1364976 soluble 1353904 solutions 87348224 balanced 6012936 hits 0 maxnull 8
+59 size 19 geom 28 masks 131231100 weight 6011588 exact 66722 systems 133444 soluble 132474 solutions 17089536 balanced 1172184 hits 0 maxnull 9

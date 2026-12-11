@@ -1,0 +1,205 @@
+{
+  "bundle_manifest_sha256": "3b36ceb5919f659d881999efa67e379e45330b38e5d0ca8fa6ed128f9c96a7c2",
+  "claims": [
+    {
+      "claim": "families/k-ary-legendre-pairs/results/k-003/length-002/complete/claim.json",
+      "counts": {
+        "orbits": "1",
+        "ordered-tuples": "36"
+      },
+      "manifest": "8d6b88de6ad65519d8cc9bb6f947c2e46c70c19584b48138167510727b6a0c80",
+      "output_sha256": "eaf506f5f2c79013df1f119ef5d8c048c3451649784c1928eecb1a573b8b5963",
+      "profile": "domain-replay-v1"
+    },
+    {
+      "claim": "families/k-ary-legendre-pairs/results/k-003/length-005/complete/claim.json",
+      "counts": {
+        "orbits": "1",
+        "ordered-tuples": "900"
+      },
+      "manifest": "18fbf633cff38d23ec7c59e57b7358586a6063775ca06dbf095e599651b29f77",
+      "output_sha256": "9db88a2dcc15247631fd8ebf9eff54fa1af2825f34cd92bd609aff3ccc30a1f9",
+      "profile": "domain-replay-v1"
+    },
+    {
+      "claim": "families/k-ary-legendre-pairs/results/k-003/length-008/complete/claim.json",
+      "counts": {
+        "orbits": "2",
+        "ordered-tuples": "3456"
+      },
+      "manifest": "9b4d6b739f08a6fb73065e9372d1ed72ce1ec7b1ac12156469e4fdb1621ee16b",
+      "output_sha256": "e207a6cf64c1a2da514615a6d11c461924e956a0a68163ac7fa383b9d96098a7",
+      "profile": "domain-replay-v1"
+    },
+    {
+      "claim": "families/k-ary-legendre-pairs/results/k-003/length-011/complete/claim.json",
+      "counts": {
+        "orbits": "2",
+        "ordered-tuples": "130680"
+      },
+      "manifest": "02425a354149d357066252d226f15b24708ed7038866d6c608fcab5a5fe19a68",
+      "output_sha256": "6d6e49aca1978df8f86208b914d180992571db7ba78904e320c397b0d6f9d08d",
+      "profile": "domain-replay-v1"
+    },
+    {
+      "claim": "families/k-ary-legendre-pairs/results/k-003/length-014/complete/claim.json",
+      "counts": {
+        "orbits": "2",
+        "ordered-tuples": "127008"
+      },
+      "manifest": "6172a673e18884bd79b7b8cf61f170185243016c616b5c234e3c924e256353f8",
+      "output_sha256": "01c1ef370fd10d6a02204da09186b533356ea392795619e8d46486a9b1f1fed1",
+      "profile": "domain-replay-v1"
+    },
+    {
+      "claim": "families/k-ary-legendre-pairs/results/k-003/length-017/complete/claim.json",
+      "counts": {
+        "orbits": "4",
+        "ordered-tuples": "749088"
+      },
+      "manifest": "8694a3e7fc12d35f49b5f1a4a0c899bce64970cd1c31fb71c87f9baa067e1608",
+      "output_sha256": "0664e2460c3fb404b9b0d179d7ce5ed8282e3d1a86869006f82ab30b67bf01d1",
+      "profile": "work-unit-v1",
+      "traceability_bundle_sha256": "67b312c60c49bd6302df949734448936d33c6f011c3fed0b33639d74934ebb18"
+    },
+    {
+      "claim": "families/k-ary-legendre-pairs/results/k-003/length-020/complete/claim.json",
+      "counts": {
+        "orbits": "14",
+        "ordered-tuples": "2707200"
+      },
+      "manifest": "b223ba436c960d5c9e9a32d735f01df8b4e58bc507e42543b7372e6b9a6a03df",
+      "output_sha256": "cc5e12b0afd3d8001481b69c7598722113e1a27fa738a0102f7d5d6ef5bf77ba",
+      "profile": "work-unit-v1",
+      "traceability_bundle_sha256": "50473d947f467a864344bf9ea1a7055aea3bbf9f3bfa48972365efa0522b4662"
+    },
+    {
+      "claim": "families/k-ary-legendre-pairs/results/k-003/length-023/complete/claim.json",
+      "counts": {
+        "orbits": "3",
+        "ordered-tuples": "2513808"
+      },
+      "manifest": "f4b6a621d97a1719fc043c8b4c4eff373ee6350f91f17d322218b4923f71ff5f",
+      "output_sha256": "0201673310f4cbe8934ea09e1cf03702b35dd78bd0b4d182ff4805d809b296ab",
+      "profile": "work-unit-v1",
+      "traceability_bundle_sha256": "cc3ec722bbd00b08311360f7052b8ba1dfee3f5bb6a713af3f404e17b2d9b451"
+    },
+    {
+      "claim": "families/k-ary-legendre-pairs/results/k-003/length-026/complete/claim.json",
+      "counts": {
+        "orbits": "32",
+        "ordered-tuples": "8663616"
+      },
+      "manifest": "828a0cce465f422f5bdc8282c855605ad39b7d053b69ad44bc8fc58f6a7c38ec",
+      "output_sha256": "96cb70f6f682407fa1b82da7144f1272119da665ed11792167fa2b30039d9652",
+      "profile": "work-unit-v1",
+      "traceability_bundle_sha256": "8fd3511ba37b2a090cfeee67026fe3e2e63d8d3daf338b4db855127db8b2a772"
+    },
+    {
+      "claim": "families/k-ary-legendre-pairs/results/k-003/length-029/complete/claim.json",
+      "counts": {
+        "orbits": "5",
+        "ordered-tuples": "5086368"
+      },
+      "manifest": "a890e625745f2f87929e6c27006380f98d2fef599988c4fa71d9e4887b095f7d",
+      "output_sha256": "1097293add429883383ac923892f25791399aa718ceaad166e54e9331be3a88b",
+      "profile": "work-unit-v1",
+      "traceability_bundle_sha256": "b9cfa5543da841973c0314e8b114b806d03e38641d8d34a00c8ca3bf2a2a7a1e"
+    },
+    {
+      "claim": "families/k-ary-legendre-pairs/results/k-003/length-032/complete/claim.json",
+      "counts": {
+        "orbits": "8",
+        "ordered-tuples": "9437184"
+      },
+      "manifest": "529fda044deafcd0968557fbdcf554a83dd1874adbdbe4ba583b37e16dd75cc0",
+      "output_sha256": "88d4862e9fe3761a883213397da188ffdc70a2178c6af209f67385ed39a353f8",
+      "profile": "work-unit-v1",
+      "traceability_bundle_sha256": "a88947e177672afd4263fda1b09434395c1b2acd095daa109459148e5f81d1f4"
+    },
+    {
+      "claim": "families/k-ary-legendre-pairs/results/k-003/length-035/complete/claim.json",
+      "counts": {
+        "orbits": "14",
+        "ordered-tuples": "17463600"
+      },
+      "manifest": "1dccd68a8ecf7451602473b81f2af0aa34ac85a15052ce91d424c8029bd7dd30",
+      "output_sha256": "f4bae06bed9c61bf4996da46fe701abb68c464473c85fb84f6c117e2cbdcb368",
+      "profile": "work-unit-v1",
+      "traceability_bundle_sha256": "dfe568e9beaf654109b0a28b922a900880c18802c59609f384613f262585fa37"
+    },
+    {
+      "claim": "families/k-ary-legendre-pairs/results/k-003/length-038/complete/claim.json",
+      "counts": {
+        "orbits": "5",
+        "ordered-tuples": "9357120"
+      },
+      "manifest": "9b7bfe24d6731ac458527185033f3b21ead630a7018c430025e4061cbbf8cc68",
+      "output_sha256": "473a625aeed22a0de304713f471c42f6d7af9dc52b93218820e7f5ccf0bb7bbb",
+      "profile": "work-unit-v1",
+      "traceability_bundle_sha256": "a8215d073be1ec9e0b573fab62adbbc6938be7111ce1d924547f5d8c86682426"
+    },
+    {
+      "claim": "families/k-ary-legendre-pairs/results/k-003/length-041/complete/claim.json",
+      "counts": {
+        "orbits": "3",
+        "ordered-tuples": "1815480"
+      },
+      "manifest": "fbe3be698fa25fc5d8a5bf74718f3d9d70c606ac810825d20027a8dcbba43405",
+      "output_sha256": "1e21a0383757f6317d323c673cec66cb3b3df840fd19a82fdc3d960efa5dc52e",
+      "profile": "work-unit-v1",
+      "traceability_bundle_sha256": "379cbaf093cec4e1c50883d6a33482e02b6bf8d74c23d94ff016df69d4b4e4a6"
+    },
+    {
+      "claim": "families/k-ary-legendre-pairs/results/k-003/length-044/complete/claim.json",
+      "counts": {
+        "orbits": "59",
+        "ordered-tuples": "82241280"
+      },
+      "manifest": "643b404759b8d0ceb4796c53157f6816f0554683b658c39d56c033c3aba87ab4",
+      "output_sha256": "31e780392049752de55a370e89e3588b258f33d2b3c97ced05d3871dc476acab",
+      "profile": "work-unit-v1",
+      "traceability_bundle_sha256": "a1727df90e48358e92d6f805f00f91e4bcb80c3fc73e62591cbad6df5b15c40d"
+    },
+    {
+      "claim": "families/k-ary-legendre-pairs/results/k-003/length-047/complete/claim.json",
+      "counts": {
+        "orbits": "0",
+        "ordered-tuples": "0"
+      },
+      "manifest": "f3739f112fefe269da626e5f26bde6a7cf927bb261af6138bae36e9a48c3c71d",
+      "output_sha256": "d18cacfe2eac3576c0d7d6a7449677f37f30a12a802a1cc3607af43f4eca2f95",
+      "profile": "work-unit-v1",
+      "traceability_bundle_sha256": "99ae0c2078096784e99264fabb8d7244152e102387597e37ed6124721868891d"
+    },
+    {
+      "claim": "families/k-ary-legendre-pairs/results/k-003/length-050/complete/claim.json",
+      "counts": {
+        "orbits": "0",
+        "ordered-tuples": "0"
+      },
+      "manifest": "665c9eda38bd8662393795b2717c7241ce3a4096e8b2edc139203b6861005bb4",
+      "output_sha256": "e263012f4bd9df0f7936603887ab00c4c7d40b9358ea0513a1eaecb5361cac46",
+      "profile": "work-unit-v1",
+      "traceability_bundle_sha256": "306bbf39dd06a46d35209f4d7f8f54e7d099e8e0b8f8f471c727f2508c51cc21"
+    },
+    {
+      "claim": "families/k-ary-legendre-pairs/results/k-003/length-056/complete/claim.json",
+      "counts": {
+        "orbits": "0",
+        "ordered-tuples": "0"
+      },
+      "manifest": "de07b5b893bad3d8e0950d0082eaf92d1858ccd389b18a5c87a7d214ea9e5fc7",
+      "output_sha256": "7810888302e97183fae4ec71f963718af41cc7fc4a529df53880d6e81721165d",
+      "profile": "work-unit-v1",
+      "traceability_bundle_sha256": "b9624935aa5653604dcfd15c6c6d075f37e02a8a30c8dd4c7cbffe050081d8b7"
+    }
+  ],
+  "claims_verified": 18,
+  "family": "k-ary-legendre-pairs",
+  "files_verified": 918,
+  "source_trees": [
+    "2b88f567aa3080850f9a66523c7a8912640c04ab"
+  ],
+  "status": "verified"
+}

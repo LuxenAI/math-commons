@@ -1,0 +1,255 @@
+{
+  "counts": {
+    "coarse size": 14757,
+    "common ideal": 1489058,
+    "denominator": 7250815,
+    "large inert": 4623779,
+    "odd inert": 4582608,
+    "pass": 12605978,
+    "unsplittable prime": 2404007
+  },
+  "input": "6d59404ecf38d5d8f2916516370fd3e0f1a3cd991a1d96986030b115520303ce",
+  "intervals": [
+    {
+      "data": "e8daeb45030dc2a0eef78da03f6f024a867745408ce2acc33cff43b3a6a96f71",
+      "groups": {
+        "coarse size": 374,
+        "common ideal": 88241,
+        "denominator": 435018,
+        "large inert": 276878,
+        "odd inert": 291786,
+        "pass": 861991,
+        "unsplittable prime": 142864
+      },
+      "input": "614aed5765dd0164eefca05b9255053e2e89ff1c2d4a25c7f54647d1cf514303",
+      "start": 0,
+      "stop": 2097152
+    },
+    {
+      "data": "97dc498263b5e3fdfbb49b41169dc8c049aa63adf01afec06f5346abea3f7335",
+      "groups": {
+        "coarse size": 422,
+        "common ideal": 89198,
+        "denominator": 440065,
+        "large inert": 281074,
+        "odd inert": 291221,
+        "pass": 849753,
+        "unsplittable prime": 145419
+      },
+      "input": "b689d48f7a946f63f63bdf1bcdeae01b7c9296fbda98246dabb0ba653384eb48",
+      "start": 2097152,
+      "stop": 4194304
+    },
+    {
+      "data": "4e86ced7c8f05e30009364233509b242c07a8258d028befb0f7c3165c9422ff5",
+      "groups": {
+        "coarse size": 520,
+        "common ideal": 90628,
+        "denominator": 446343,
+        "large inert": 284154,
+        "odd inert": 291029,
+        "pass": 837152,
+        "unsplittable prime": 147326
+      },
+      "input": "e1deaaf93509a7f6b07e68a1e649fdb44a7abb795534f64183a78b7d348bc6cd",
+      "start": 4194304,
+      "stop": 6291456
+    },
+    {
+      "data": "6c42cfa19a95d440d826d6c49c157fb2e6d215409893e2c0efa6c19d0f16f85a",
+      "groups": {
+        "coarse size": 599,
+        "common ideal": 91877,
+        "denominator": 447781,
+        "large inert": 286753,
+        "odd inert": 292103,
+        "pass": 829458,
+        "unsplittable prime": 148581
+      },
+      "input": "dde6ca0cfdbe89a42b1ed7375b12d33c921339dea8ba608d3e9c9f25783033ad",
+      "start": 6291456,
+      "stop": 8388608
+    },
+    {
+      "data": "ab5ab41f47b7f9f5df62058e17ab331513c1b8827a0ce89dffa8e0427505cd02",
+      "groups": {
+        "coarse size": 846,
+        "common ideal": 94193,
+        "denominator": 460132,
+        "large inert": 293564,
+        "odd inert": 291153,
+        "pass": 804676,
+        "unsplittable prime": 152588
+      },
+      "input": "27e4e788bc9e91a85d0b35f068e1357e9a98d55de0016eace20c7bfa58e0663c",
+      "start": 8388608,
+      "stop": 10485760
+    },
+    {
+      "data": "1eb0cef2daaee346a12e4b725f315982c4f85475dee0cfc25bd1ce04ab9c6919",
+      "groups": {
+        "coarse size": 928,
+        "common ideal": 94842,
+        "denominator": 463886,
+        "large inert": 295718,
+        "odd inert": 292261,
+        "pass": 795380,
+        "unsplittable prime": 154137
+      },
+      "input": "d3b463f02aedfdde37ed9c4c19c4bbba53ee55c41fee8f9feb00d7a393201cea",
+      "start": 10485760,
+      "stop": 12582912
+    },
+    {
+      "data": "b62f761769223839d16c29d52072c52856b4d93ceaa8e0c97bc5da8d907af4c8",
+      "groups": {
+        "coarse size": 818,
+        "common ideal": 94058,
+        "denominator": 459291,
+        "large inert": 292869,
+        "odd inert": 290958,
+        "pass": 806397,
+        "unsplittable prime": 152761
+      },
+      "input": "cd2c56c713e08830541f145e865b11b66d91c8d8fc90e7470e2256c9677fa83a",
+      "start": 12582912,
+      "stop": 14680064
+    },
+    {
+      "data": "284c283270f093d920e9354b12cda1da94a48d6a635612d11d6fd30eab162d55",
+      "groups": {
+        "coarse size": 982,
+        "common ideal": 95405,
+        "denominator": 463024,
+        "large inert": 295014,
+        "odd inert": 290737,
+        "pass": 799191,
+        "unsplittable prime": 152799
+      },
+      "input": "d636ef72829934dd125d36c9155456ea3d55d048e290ff09d753446e815242a5",
+      "start": 14680064,
+      "stop": 16777216
+    },
+    {
+      "data": "0bcb5f31e923ea5e1c958a40309fab96acdb852be46e775be308878484521eed",
+      "groups": {
+        "coarse size": 850,
+        "common ideal": 94327,
+        "denominator": 458833,
+        "large inert": 292714,
+        "odd inert": 291221,
+        "pass": 807148,
+        "unsplittable prime": 152059
+      },
+      "input": "a1a63908a230f651c30db35183759f7c24c2278d683620ef3c69be1536138e99",
+      "start": 16777216,
+      "stop": 18874368
+    },
+    {
+      "data": "ecbba978a10e38c492fea79df0fc6dc38076b9e1fc8f9ad3773dd420e8386958",
+      "groups": {
+        "coarse size": 995,
+        "common ideal": 95789,
+        "denominator": 464426,
+        "large inert": 296981,
+        "odd inert": 291298,
+        "pass": 793226,
+        "unsplittable prime": 154437
+      },
+      "input": "5e4c84c58edaa40281aeb696416b0a2b14a2cb9a1651a003a652d2c0f04aa6ea",
+      "start": 18874368,
+      "stop": 20971520
+    },
+    {
+      "data": "ac2afc500c0a2924ae421a13ab2497d99c02e5f53fdd1a2b493a15c54ac9ad67",
+      "groups": {
+        "coarse size": 1012,
+        "common ideal": 95756,
+        "denominator": 464761,
+        "large inert": 295804,
+        "odd inert": 290583,
+        "pass": 794799,
+        "unsplittable prime": 154437
+      },
+      "input": "2a5ed6d620b27bee2ed3e6a1bf27eb78157743b3650840d2e4aa4fa085269fbd",
+      "start": 20971520,
+      "stop": 23068672
+    },
+    {
+      "data": "4dae98383367e619fc6d41f5067ffa18850d91e7c1a14da51492932c3e399ed5",
+      "groups": {
+        "coarse size": 917,
+        "common ideal": 95089,
+        "denominator": 461983,
+        "large inert": 294548,
+        "odd inert": 292657,
+        "pass": 798610,
+        "unsplittable prime": 153348
+      },
+      "input": "44a6e38b780f43debf0ff75d7d3a78b2d800e350fd887d341d51cc700e990698",
+      "start": 23068672,
+      "stop": 25165824
+    },
+    {
+      "data": "41493e5f388c291e876b3c27142313d48d45e4a18a7730744899f9e046c531b4",
+      "groups": {
+        "coarse size": 1229,
+        "common ideal": 97543,
+        "denominator": 472354,
+        "large inert": 301341,
+        "odd inert": 292195,
+        "pass": 775410,
+        "unsplittable prime": 157080
+      },
+      "input": "2e6376d3f2811975c1cf7817ea5f0b573e12433a230c7349c70aa6a310a844ef",
+      "start": 25165824,
+      "stop": 27262976
+    },
+    {
+      "data": "f6ab21a49f8981b953c621a84229ecbba97fc763b68f3bd27110c950cca0c1d7",
+      "groups": {
+        "coarse size": 1434,
+        "common ideal": 99353,
+        "denominator": 479687,
+        "large inert": 305794,
+        "odd inert": 290608,
+        "pass": 760756,
+        "unsplittable prime": 159520
+      },
+      "input": "6e2884e635353d3a1450414e59119e1c9c159e2a2e4669d7cbfd0419dfebf6b4",
+      "start": 27262976,
+      "stop": 29360128
+    },
+    {
+      "data": "ff89690a883588ecdfd7b9a099f9e907aae803e2c4c81dd9aa5567b469c4e94a",
+      "groups": {
+        "coarse size": 1469,
+        "common ideal": 99652,
+        "denominator": 480275,
+        "large inert": 306133,
+        "odd inert": 292458,
+        "pass": 758087,
+        "unsplittable prime": 159078
+      },
+      "input": "e1dfe66d338d173653070445b1e6441b5fcb7ab1535b55ddeca8d472bf6384b7",
+      "start": 29360128,
+      "stop": 31457280
+    },
+    {
+      "data": "37d3c069f8448035e678b91464dc58e0a4a841ff9eaf6586473b59fd7e5bc44b",
+      "groups": {
+        "coarse size": 1362,
+        "common ideal": 73107,
+        "denominator": 352956,
+        "large inert": 224440,
+        "odd inert": 210340,
+        "pass": 533944,
+        "unsplittable prime": 117573
+      },
+      "input": "7e03227d923300c3cfc73ff232ec6943d2e84967fe7badb059c17331b319e1f3",
+      "start": 31457280,
+      "stop": 32971002
+    }
+  ],
+  "rows": 32971002
+}

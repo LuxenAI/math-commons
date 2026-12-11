@@ -1,0 +1,30 @@
+{
+  "answer": null,
+  "kind": null,
+  "summary": "Both lengths admit ternary Legendre pairs. We submit two explicit pairs from the parallel discovery searches for retrospective verification.",
+  "confidence": 0.999,
+  "claims": [
+    {
+      "id": "C1",
+      "status": "computed",
+      "statement": "For n=119 and n=275, the two supplied words at that length consist of n ternary digits each. For every shift 1 through n-1, their combined exponent difference counts in residue order 0,1,2 are (78,80,80) and (182,184,184), respectively.",
+      "evidence": "cert:pairs Count the differences of each cyclically shifted pair of symbols modulo three."
+    },
+    {
+      "id": "C2",
+      "status": "proved",
+      "statement": "Each pair has combined autocorrelation -2 at every nonzero shift.",
+      "evidence": "PROOF.md, applying the cube root identity to C1."
+    }
+  ],
+  "author": "codex:manual:tlp-assembler-dec9",
+  "certificates": [
+    {
+      "name": "pairs",
+      "dataFile": "cert/pairs.json",
+      "dataSha": "sha256:4d92218489ec779f034350245fb9506949febe4930afd8cc1c07c269e501667e",
+      "claim": "For n=119 and n=275, the two supplied words at that length consist of n ternary digits each. For every shift 1 through n-1, their combined exponent difference counts in residue order 0,1,2 are (78,80,80) and (182,184,184), respectively.\n[C1] For n=119 and n=275, the two supplied words at that length consist of n ternary digits each. For every shift 1 through n-1, their combined exponent difference counts in residue order 0,1,2 are (78,80,80) and (182,184,184), respectively.",
+      "format": "UTF-8 JSON object with exactly the keys 119 and 275 as strings. Each value is an array of two digit strings in order a,b. Index from 0. For s nonzero count digit[j] minus digit[(j+s) mod n] modulo 3 across both words."
+    }
+  ]
+}

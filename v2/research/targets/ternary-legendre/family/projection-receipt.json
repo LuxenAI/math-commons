@@ -1,0 +1,194 @@
+{
+  "first_rejection": {
+    "alpha moment": 44,
+    "gamma": 4992666,
+    "not coprime": 980392,
+    "one prime in d": 1009079,
+    "one prime in k": 1351150,
+    "parity": 1
+  },
+  "last_cases": [
+    [
+      -91253305,
+      "alpha moment"
+    ],
+    [
+      -79885417,
+      "alpha moment"
+    ],
+    [
+      -71961505,
+      "alpha moment"
+    ],
+    [
+      -62864065,
+      "alpha moment"
+    ],
+    [
+      -58641457,
+      "alpha moment"
+    ],
+    [
+      -57439873,
+      "alpha moment"
+    ],
+    [
+      -44485897,
+      "alpha moment"
+    ],
+    [
+      -32206489,
+      "alpha moment"
+    ],
+    [
+      -31850377,
+      "alpha moment"
+    ],
+    [
+      -31513825,
+      "alpha moment"
+    ],
+    [
+      -27767857,
+      "alpha moment"
+    ],
+    [
+      -21102913,
+      "alpha moment"
+    ],
+    [
+      -7364617,
+      "alpha moment"
+    ],
+    [
+      -5576497,
+      "alpha moment"
+    ],
+    [
+      -4269265,
+      "alpha moment"
+    ],
+    [
+      -4166617,
+      "alpha moment"
+    ],
+    [
+      -2391865,
+      "alpha moment"
+    ],
+    [
+      -1613473,
+      "parity"
+    ],
+    [
+      -1195537,
+      "alpha moment"
+    ],
+    [
+      -555817,
+      "alpha moment"
+    ],
+    [
+      47135,
+      "alpha moment"
+    ],
+    [
+      103943,
+      "alpha moment"
+    ],
+    [
+      240143,
+      "alpha moment"
+    ],
+    [
+      578423,
+      "alpha moment"
+    ],
+    [
+      2420543,
+      "alpha moment"
+    ],
+    [
+      4797863,
+      "alpha moment"
+    ],
+    [
+      8851583,
+      "alpha moment"
+    ],
+    [
+      9153503,
+      "alpha moment"
+    ],
+    [
+      17813543,
+      "alpha moment"
+    ],
+    [
+      21214343,
+      "alpha moment"
+    ],
+    [
+      26248103,
+      "alpha moment"
+    ],
+    [
+      27416183,
+      "alpha moment"
+    ],
+    [
+      30314063,
+      "alpha moment"
+    ],
+    [
+      35802815,
+      "alpha moment"
+    ],
+    [
+      37627583,
+      "alpha moment"
+    ],
+    [
+      45700655,
+      "alpha moment"
+    ],
+    [
+      48659303,
+      "alpha moment"
+    ],
+    [
+      51261335,
+      "alpha moment"
+    ],
+    [
+      53362343,
+      "alpha moment"
+    ],
+    [
+      74972183,
+      "alpha moment"
+    ],
+    [
+      75537623,
+      "alpha moment"
+    ],
+    [
+      92860823,
+      "alpha moment"
+    ],
+    [
+      93186383,
+      "alpha moment"
+    ],
+    [
+      94108295,
+      "alpha moment"
+    ],
+    [
+      95492639,
+      "alpha moment"
+    ]
+  ],
+  "limit": 100000000,
+  "parameter_count": 8333332
+}
