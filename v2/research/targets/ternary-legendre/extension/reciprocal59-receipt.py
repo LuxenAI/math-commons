@@ -38,7 +38,7 @@ def get(directory,masks):
         w,c,a,b,_=m;name=f"{w}-{c}-{a}-{b}"
         r=json.loads((directory/(name+".json")).read_text())
         need(r["mask"]==m and r["source_sha256"]==sweep.digest(SRC) and r["catalog_sha256"]==sweep.digest(CAT),"receipt pins")
-        result=sweep.parse(directory/(name+".out"),directory/(name+".groups"))
+        result=sweep.parse(directory/(name+".out"),directory/(name+".groups"),(c,a,b))
         need(r["result"]==result,"group totals")
         execs.add(r["executable_sha256"]);out.append({"mask":m,"result":result})
     need(len(execs)==1,"mixed binaries within one replay")

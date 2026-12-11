@@ -1,6 +1,8 @@
 """Replay the completion test on each short orbit from a verified centered-code catalog."""
 from argparse import ArgumentParser
 from collections import Counter
+from functools import lru_cache
+from importlib.util import module_from_spec, spec_from_file_location
 from hashlib import sha256
 from pathlib import Path
 import json
@@ -25,7 +27,20 @@ def digest(path):
     return h.hexdigest()
 
 
-def parse(out,err):
+@lru_cache(None)
+def group_audit():
+    src=Path(__file__).resolve().with_name("reciprocal59-lift-review.py")
+    spec=spec_from_file_location("independent_lift_review",src)
+    mod=module_from_spec(spec);spec.loader.exec_module(mod)
+    return mod
+
+
+@lru_cache(None)
+def expected(center,low,high):
+    return group_audit().expected_groups(center,low,high)
+
+
+def parse(out,err,mask):
     with out.open() as f:
         summaries=[list(map(int,m.groups())) for line in f if (m:=SUMMARY.fullmatch(line.strip()))]
     need(len(summaries)==1,"missing/duplicated complete-orbit summary")
@@ -34,13 +49,15 @@ def parse(out,err):
         m=HEADER.fullmatch(next(f,"").strip())
         need(m is not None,"unexpected principal constraint header")
         h=list(map(int,m.groups()))
-        counts=[];used=set()
+        counts=[];used={}
         for line in f:
             g=GROUP.fullmatch(line.strip())
             need(g is not None,"unknown orbit group detail")
             g,sg,pr,li,ba=map(int,g.groups())
             need(g not in used and pr==1<<rec["nullity"],"partial/repeated trace group")
-            counts.append((sg,pr,li,ba));used.add(g)
+            counts.append((sg,pr,li,ba));used[g]=sg
+    required_nullity,groups=expected(*mask)
+    need(used==groups and rec["nullity"]==required_nullity,"missing, extraneous or miscounted orientation group")
     need(rec["nullity"]==h[-1] and rec["groups"]==len(used) and rec["groups"]<=h[2] and rec["signs"]<=h[3],"trace/principal coverage")
     need((sum(a for a,b,c,d in counts),sum(b for a,b,c,d in counts),
           sum(a*b for a,b,c,d in counts),sum(c for a,b,c,d in counts),sum(d for a,b,c,d in counts))==
@@ -75,13 +92,13 @@ def main():
         if dest.exists():
             data=json.loads(dest.read_text())
             need(all(data.get(k)==v for k,v in pin.items()),"stale pinned orbit")
-            need(data["result"]==parse(stdout,stderr),"invalid resumed receipt")
+            need(data["result"]==parse(stdout,stderr,(c,a,b)),"invalid resumed receipt")
         else:
             with tempfile.TemporaryDirectory(dir=args.output) as tmp:
                 op,ep=Path(tmp)/"stdout",Path(tmp)/"groups"
                 with op.open("wb") as o,ep.open("wb") as e:
                     subprocess.run([str(args.binary.resolve()),"--word",str(c),str(a),str(b)],stdout=o,stderr=e,check=True)
-                result=parse(op,ep)
+                result=parse(op,ep,(c,a,b))
                 data={**pin,"mask":[w,c,a,b,period],"result":result}
                 j=Path(tmp)/"receipt";j.write_text(json.dumps(data,sort_keys=True)+"\n")
                 op.replace(stdout);ep.replace(stderr);j.replace(dest)
