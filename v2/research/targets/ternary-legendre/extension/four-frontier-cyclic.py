@@ -135,7 +135,7 @@ def check(p,which=()):
         cover["count"](p,path)
         live={(r["shape"],r["phase"]) for r in json.loads(path.read_text())["unresolved"]}
     if which:
-        need(tuple(which) in live,"template is outside the current unresolved set")
+        need(tuple(which) in factorizations,"template has no original partial factorization")
         live={tuple(which)}
     known_inert=0
     for shape,phases in sorted(live):

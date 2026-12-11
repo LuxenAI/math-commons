@@ -36,6 +36,7 @@ The checker independently forms all twelve directed differences of each affine r
 | Reciprocal square and eight-slot geometric searches | [Progression search](four-progressions.md) |
 | Four changes exchanging the same two letters anywhere | [Common-letter search](four-frontier-shared.md) |
 | Mixed templates with arbitrary support | [General finite join](four-frontier-join.md) |
+| Additive modulo-four autocorrelation for fixed edits | [Modulo-four join](four-frontier-mod4.md) |
 
 ~~~sh
 python3 -IB four-frontier-coverage.py

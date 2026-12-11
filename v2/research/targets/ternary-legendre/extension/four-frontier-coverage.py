@@ -72,6 +72,15 @@ def count(p,write=None):
         join["verify_tree"](r,r["tree"],None)
         direct.add(key)
     remove("other_direct_joins",direct)
+    mod4=runpy.run_path(str(HERE/"four-frontier-mod4.py"))
+    lift_keys=set()
+    for row in read("four-frontier-mod4")["rows"]:
+        if row["p"]!=p:continue
+        key=(row["shape"],row["phase"])
+        require(key not in lift_keys,"duplicate modulo-four join")
+        mod4["verify_tree"](p,*key,row["tree"],(),None)
+        lift_keys.add(key)
+    remove("modulo_four_joins",lift_keys)
     require(len(live)+sum(stages.values())==len(all_keys),"coverage mismatch")
     unresolved=[{"shape":s,"phase":k,"norm_status":"composite cofactor" if (s,k) in partial else "complete factorization"}
                 for s,k in sorted(live)]

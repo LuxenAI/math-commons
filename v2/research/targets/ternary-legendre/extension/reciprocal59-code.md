@@ -45,7 +45,7 @@ The [per-orbit receipt](reciprocal59-lift-receipt.json) covers all 194 orbits at
 | 20 | 93 | 5,227,274,240 |
 | 21 | 83 | 4,452,476,928 |
 
-A [second code catalog](reciprocal59-code23-data.txt) extends the dual-checked short orbits through weight 23. All **353** orbits at weight 22 now have a [complete digit-lift receipt](reciprocal59-weight22.json). They gave 54,245,559 sign choices and 18,287,004,160 systems, all inconsistent. Together with the [five shorter orbits](reciprocal59-completion.md), **a conjugate-reciprocal difference between the rows of a period-59 pair must have weight at least 23**. The 367 weight-23 orbits require separate completion receipts.
+A [second code catalog](reciprocal59-code23-data.txt) extends the dual-checked short orbits through weight 23. All **353** orbits at weight 22 now have a [complete digit-lift receipt](reciprocal59-weight22.json). They gave 54,245,559 sign choices and 18,287,004,160 systems, all inconsistent. At weight 23, the [separate complete receipt](reciprocal59-weight23.json) covers all 367 orbits, 103,889,294 sign choices and 18,184,904,704 systems. Two systems were soluble. None of their four fillings had nonzero phase symbols everywhere. Together with the [five shortest orbits](reciprocal59-completion.md) and the intermediate weights, all 919 orbits through 23 fail. A conjugate-reciprocal difference between the rows of a period-59 pair must have weight **at least 24**.
 
 For any weight interval through 21, the [batch checker](reciprocal59-sweep.py) verifies that the supplied orbit sizes fill the authenticated bins before invoking the digit completion program. It records each completed orbit separately, with immutable source, executable and input hashes. Each replay independently recomputes the full set of compatible group IDs and sign counts from the input mask, then compares all group subtotals with the exhaustive summary. The [audit and planted controls](reciprocal59-lift-review.md) also check both possible principal-sum cases. Rerunning the same command validates and resumes the earlier receipts. A partial collection does not exclude a complete weight interval.
 
@@ -55,6 +55,7 @@ python3 -IB reciprocal59-sweep.py "$D/complete" "$D/direct" "$D/lifts" --from-we
 python3 -IB reciprocal59-receipt.py --replay "$D/lifts"
 "$D/code" 23 > "$D/direct23"
 python3 -IB reciprocal59-code.py --verify "$D/direct23" "$D/dual" --cap 23
-python3 -IB reciprocal59-sweep.py "$D/complete" "$D/direct23" "$D/lifts22" --from-weight 22 --to-weight 22
+python3 -IB reciprocal59-sweep.py "$D/complete" "$D/direct23" "$D/lifts22" --from-weight 22 --to-weight 23
 python3 -IB reciprocal59-receipt.py --catalog "$D/direct23" --receipt reciprocal59-weight22.json --replay "$D/lifts22"
+python3 -IB reciprocal59-receipt.py --catalog "$D/direct23" --receipt reciprocal59-weight23.json --replay "$D/lifts22"
 ```
