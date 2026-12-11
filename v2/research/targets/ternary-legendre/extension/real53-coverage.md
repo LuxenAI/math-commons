@@ -1,5 +1,7 @@
 # Coverage checks for the two length-53 real-word catalogs
 
+All 8,799 cuts have been cross-checked. The independent proper-subfield traversal reproduced all 75 corresponding words in the complete 224,243-word catalog. [Completed proof](real53-result.md) · [Coverage receipt](real53-final-coverage.json)
+
 The [coverage checker](real53_coverage.py) checks one unrestricted catalog of balanced real words with an asymmetric 17-set, and one restricted to proper-subfield reduced energies. It checks exact sets of words on every cut completed by both searches. A partial result certifies only the reported prefix of each shard. The [mate checker](real53_mates.py) addresses the separate question of complementary integer profiles.
 
 ```sh

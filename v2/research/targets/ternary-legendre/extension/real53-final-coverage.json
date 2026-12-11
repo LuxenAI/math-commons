@@ -1,0 +1,150 @@
+{
+  "archived_binaries_sha256_checked": [
+    "real-master",
+    "subfield-master"
+  ],
+  "catalogs": {
+    "real": {
+      "coverage": "complete",
+      "degrees": {
+        "f8192": 75,
+        "full": 224168
+      },
+      "independently_replayed_fixed_E": {
+        "17649165912470": 0,
+        "48796198617430": 1,
+        "59057052087": 1,
+        "8812199353310": 10,
+        "950528893857078": 22
+      },
+      "journals_with_uncommitted_tail": 0,
+      "matched_legacy_shards": 8,
+      "normalized_word_sha256": "7df25df93ba2026f95ae68a92153e78c12e965ebdea783fb42507a9a3eb3cd3a",
+      "orbit": {
+        "centered": 609599676595,
+        "cuts": 8799,
+        "joined": 29932832487,
+        "reps": 11723100775,
+        "sumhash": 14105119095177563986,
+        "xorhash": 1428830030558771446
+      },
+      "reflections_skipped": 60115,
+      "shards": {
+        "real-0.journal": {
+          "cut_count": 1100,
+          "cuts_expected": 1100,
+          "journal_committed_sha256": "c993b158d6a5479fd426fd419782ce32801e973dd2564dcea3d49647e2a5045a",
+          "stdout_sha256": "9ae19053859db6b7005a0fb2ff2b4778c74ba5c54c29bb179ae8bd6c1c09d4e2"
+        },
+        "real-1.journal": {
+          "cut_count": 1100,
+          "cuts_expected": 1100,
+          "journal_committed_sha256": "576fc52b3ea2380c4adcb5129210eecd03127fb6b127fbd2a6f2c90d6b527a99",
+          "stdout_sha256": "591a4569f4d9ef080b6692bf1d71de09684b87a1d5d1a1acda623e8d96c588fa"
+        },
+        "real-2.journal": {
+          "cut_count": 1100,
+          "cuts_expected": 1100,
+          "journal_committed_sha256": "07d42502320c9225a37e88930c1ac3bd0270f4aa39d0f4a80620e38df395a53e",
+          "stdout_sha256": "93df169a2b6df46489b5c1abbab263bbd4d62abfb6fa90f8ec94e5ee5439674c"
+        },
+        "real-3.journal": {
+          "cut_count": 1100,
+          "cuts_expected": 1100,
+          "journal_committed_sha256": "418bc5646f1e0ff28fc9f1d7351cbe05ad2ed3ed806acf4fbc130694518f9218",
+          "stdout_sha256": "c7f048fb989c1799ba4e777a53adfd3cfa8d25ab4b1e3fc9368f362a82726109"
+        },
+        "real-4.journal": {
+          "cut_count": 1100,
+          "cuts_expected": 1100,
+          "journal_committed_sha256": "58b2a7e9bfafae9850da3fd01d848868324a840f5f92e69d4e916fbd4d093301",
+          "stdout_sha256": "d57e6f767753cad89fc345ae83e55711a1bda08c49e0f2ae03873956ff995c7d"
+        },
+        "real-5.journal": {
+          "cut_count": 1100,
+          "cuts_expected": 1100,
+          "journal_committed_sha256": "5c9ed9496cd96e3690d63b9c3566f46c01593ef153a55d0225efc8620eb7d15a",
+          "stdout_sha256": "ee96e56adfc378bbc830c484b99747104da5673130277cc1fce08551ff7bd254"
+        },
+        "real-6.journal": {
+          "cut_count": 1100,
+          "cuts_expected": 1100,
+          "journal_committed_sha256": "d6a07da1eed48382d3f530ef7436f59f04eb788acb434f5b54d0065a161bcbd1",
+          "stdout_sha256": "41829a302a6d441144c936d04b9c4b8dc35bf46fc6d0dffc5a9f0b899acf24a8"
+        },
+        "real-7.journal": {
+          "cut_count": 1099,
+          "cuts_expected": 1099,
+          "journal_committed_sha256": "ab56bf902d55f2767bbc6891f7af56194f3256af9bb675a8cfd9e3e585f3a4c1",
+          "stdout_sha256": "6c008d9ebd76facf745d5e6b88238b3196318d92957b8da19326f26f55cbf68e"
+        }
+      },
+      "stdout_bytes_pending": 0,
+      "words": 224243
+    },
+    "sf": {
+      "coverage": "complete",
+      "degrees": {
+        "f8192": 75
+      },
+      "independently_replayed_fixed_E": {
+        "17649165912470": 0,
+        "48796198617430": 1,
+        "59057052087": 0,
+        "8812199353310": 0,
+        "950528893857078": 1
+      },
+      "journals_with_uncommitted_tail": 0,
+      "matched_legacy_shards": 8,
+      "normalized_word_sha256": "92938913613395aad067b14b30e97862672080faa5f2f4d5daa2b6b1de987d9f",
+      "orbit": {
+        "centered": 609599676595,
+        "cuts": 8799,
+        "joined": 29932832487,
+        "reps": 11723100775,
+        "sumhash": 14105119095177563986,
+        "xorhash": 1428830030558771446
+      },
+      "reflections_skipped": 60115,
+      "shards": {
+        "sf-0.journal": {
+          "cut_count": 2200,
+          "cuts_expected": 2200,
+          "journal_committed_sha256": "770b180d553aadf2c71cef3b0b3179200c5b79fd04fcf1e6886d367ce2a27343",
+          "stdout_sha256": "0bade049d8fa04552ac0acdd44cb0393079dd3fca0b6807bf0a50abb702bf5ad"
+        },
+        "sf-1.journal": {
+          "cut_count": 2200,
+          "cuts_expected": 2200,
+          "journal_committed_sha256": "cad945176c038f14f8938e7eef2bb57b8c97ca0ce356ae613e7a22e011431419",
+          "stdout_sha256": "dcaea3f633a25ff642e2bc1a719bbe44888cc259def1169518575ce98c4f1cbf"
+        },
+        "sf-2.journal": {
+          "cut_count": 2200,
+          "cuts_expected": 2200,
+          "journal_committed_sha256": "6d2bf62283b9d454affdb1096de5686e4d2c7ad8f5a1e9b8fb01af8107682ac2",
+          "stdout_sha256": "51c837f36a3a1f409e786b8af90d7054c8f51d9ec945336c58d13b9d485b45f0"
+        },
+        "sf-3.journal": {
+          "cut_count": 2199,
+          "cuts_expected": 2199,
+          "journal_committed_sha256": "b66e3896fbd0116aedfa294321b1a6bbbf44b4fe86262cf1271876fe652147e7",
+          "stdout_sha256": "a0629812fc7e646e611b347f037b10a4f187f5829b905d8884d626d9796f22b5"
+        }
+      },
+      "stdout_bytes_pending": 0,
+      "words": 75
+    }
+  },
+  "compilation_manifests_checked": [
+    "real-source.txt",
+    "subfield-source.txt"
+  ],
+  "cross_checked_cuts": 8799,
+  "cross_checked_proper_subfield_words": 75,
+  "expected_complete_nonzero_subfield_words": 75,
+  "historical_embedded_checkpoints_checked": 8,
+  "historical_per_cut_counts_available": 8799,
+  "historical_raw_checkpoints_checked": 8,
+  "status": "complete"
+}

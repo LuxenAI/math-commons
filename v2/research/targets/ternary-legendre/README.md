@@ -17,7 +17,7 @@ The [original question](https://arxiv.org/pdf/2611.31067v1#page=13) asks about e
 
 ## Proof map
 
-* [Current work at 53 and 59](frontier.md) shows that any pair must differ in at least four positions after every alignment preserving the equations. The [run bound](extension/run-bound.md) forces every two colors chosen from opposite words to occupy at least 12 combined intervals at 53 and 14 at 59 in each nonzero stride. The [reconstruction theorem](extension/ternary-lift.md) leaves at most two mates for a fixed word and fixed positions of the mate’s deficient color. Existence at both lengths remains open.
+* At 53 the [complete real-correlation proof](extension/real53-result.md) eliminates every pair with a real component. At both 53 and 59 the [current search](frontier.md) shows that any pair must differ in at least four positions after every alignment preserving the equations. The [run bound](extension/run-bound.md) forces every two colors chosen from opposite words to occupy at least 12 combined intervals at 53 and 14 at 59 in each nonzero stride. The [reconstruction theorem](extension/ternary-lift.md) leaves at most two mates for a fixed word and fixed positions of the mate’s deficient color. Existence at both lengths remains open.
 * [The detailed proof map](proof-map.md) covers the product constructions, external census, affine exclusions and every supporting result.
 * For applications, start with [frequency-hopping minima](extension/hopping.md), [cyclic partitioned difference families](extension/hopping-split.md) or [ternary self-dual codes of length 108](extension/codes108.md).
 

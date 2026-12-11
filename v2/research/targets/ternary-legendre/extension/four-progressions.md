@@ -1,20 +1,22 @@
 # Four changed positions in cyclic ternary Legendre pairs
 
 <!-- digest -->
-At lengths 53 and 59, the four differing positions of a ternary Legendre pair cannot lie in an affine six-term arithmetic progression. This includes four consecutive changes for every starting point and every nonzero cyclic step. A separate norm test applies to every possible four-position support and rules out 1,905 of 4,213 balanced change templates at 53 and 2,258 of 5,264 at 59. The unrestricted distance-four question remains open.
+At lengths 53 and 59, the four differing positions of a ternary Legendre pair cannot lie in an affine eight-term arithmetic progression. This includes four consecutive changes for every starting point and every nonzero cyclic step. A separate norm test applies to every possible four-position support and rules out 1,905 of 4,213 balanced change templates at 53 and 2,258 of 5,264 at 59. The unrestricted distance-four question remains open.
 <!-- /digest -->
 
 ## Scope of the finite calculation
 
 An affine progression with $m$ slots is $b+d\{0,1,\ldots,m-1\}$ in $\mathbb Z/p$, for $d\ne0$. The **affine diameter** of a support is the smallest $m-1$ for which it fits. A template specifies both the support and the four ordered letter changes. Each row below is a disjoint diameter tier. The two last columns count complete words that passed the parity, composition and first-two-lag conditions and were checked at all $p-1$ ordered lags. Every final count is zero.
 
-| Minimum affine diameter | Support orbits per prime | Balanced templates per prime | Reciprocal-square exclusions per prime | Full joins at 53 | Full joins at 59 |
+| Minimum affine diameter | Support orbits per prime | Balanced templates per prime | Arithmetic exclusions (53 / 59) | Full joins at 53 | Full joins at 59 |
 |---:|---:|---:|---:|---:|---:|
-| 3 (four consecutive positions) | 1 | 25 | 11 | 99,758 | 883,990 |
-| 4 | 2 | 64 | 11 | 337,645 | 3,289,525 |
-| 5 | 4 | 128 | 22 | 629,863 | 6,216,441 |
+| 3 (four consecutive positions) | 1 | 25 | 11 / 11 | 99,758 | 883,990 |
+| 4 | 2 | 64 | 11 / 11 | 337,645 | 3,289,525 |
+| 5 | 4 | 128 | 22 / 22 | 629,863 | 6,216,441 |
+| 6 | 5 | 181 | 94 / 87 | 580,223 | 7,019,612 |
+| 7 | 9 | 309 | 168 / 152 | 827,614 | 9,703,196 |
 
-The seven support shapes are represented by $0123,0124,0134,0125,0135,0145,0235$, with digits denoting site indices. Among all four-site subsets they account for 13,780 of 292,825 at 53 and 17,110 of 455,126 at 59. Independent shifts or phase rotations of the words may be applied before testing their distance, as may independent conjugate reversals and a common index dilation, since these preserve the pair equations.
+The first seven support shapes are represented by $0123,0124,0134,0125,0135,0145,0235$, with digits denoting site indices. Diameter six adds $0126,0136,0146,0156,0236$. At that tier the inert-prime test excludes 91 templates at 53 and 80 at 59, followed by three and seven reciprocal-square exclusions respectively. The other 87 and 94 templates were searched directly with the rank filter. Diameter seven adds $0127,0137,0147,0157,0167,0237,0247,0257,0347$. Its arithmetic counts split into 149 inert and 19 square exclusions at 53, and 136 inert and 16 square exclusions at 59. The 21 completed orbits cover 46,852 of 292,825 labeled four-site sets at 53 and 58,174 of 455,126 at 59. All 707 balanced oriented templates within this geometric bound have been settled at each length. Independent shifts or phase rotations of the words may be applied before testing their distance, as may independent conjugate reversals and a common index dilation, since these preserve the pair equations.
 
 ## Accounting for orientations and balance
 

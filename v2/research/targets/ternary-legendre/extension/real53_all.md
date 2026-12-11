@@ -1,7 +1,7 @@
 # Enumerating all asymmetric balanced words with real autocorrelation at 53
 
 <!-- digest -->
-The [enumerator](real53_all.cpp) lists every length-53 ternary word of counts $(17,18,18)$ that has real periodic autocorrelation and lacks a reflection center, up to an affine change of positions and a permutation of colors. A checked cut produced 20 words from 538,041 orbits of the 17-element color class. A ten-million-mask pilot projects roughly 223,000 records and about seven single-worker hours for the fixed-class tests. The pilot leaves the total and the existence of a real complementary pair undecided.
+The completed enumeration gives 224,243 balanced real words up to the stated symmetries with an asymmetric deficient set. No two have complementary agreement profiles. Combined with the separate reflection exclusion this proves that every component of a possible length-53 pair is nonreal at some shift. [Proof, catalog and checks](real53-result.md)
 <!-- /digest -->
 
 ## Fixing the 17-element class

@@ -2,6 +2,8 @@
 
 Given a catalog of balanced integer-real words with an asymmetric 17-set, [the matcher](real53_distance.cpp) finds the least possible sum of the squared complex errors at all 52 nonzero lags. Both words range over the input, and the second word can be read at any nonzero multiplier modulo 53. The output includes the two digit masks, the multiplier and a histogram recomputed from their 53 positions. An error of zero gives a ternary Legendre pair.
 
+The complete asymmetric real-word catalog attains a minimum of 288, both with and without equivalent word pairs. The [full result](real53-result.md#how-close-can-two-such-words-come) gives the attaining masks and residual counts.
+
 ## Replay
 
 Run these commands in this directory with a C++17 compiler. Freeze a copy of the input files before running. The [coverage checker](real53-coverage.md) separately determines which portion of the search the files cover.

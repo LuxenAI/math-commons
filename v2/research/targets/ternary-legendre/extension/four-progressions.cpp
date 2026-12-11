@@ -367,6 +367,7 @@ int inert_sieve(int p,int cap) {
     return 0;
 }
 
+#ifndef FOUR_PROGRESSIONS_LIBRARY
 int main(int argc,char** argv) {
     try {
         if(argc==4 && std::string(argv[1])=="--sieve") return inert_sieve(number(argv[2]),number(argv[3]));
@@ -374,3 +375,4 @@ int main(int argc,char** argv) {
         Solver(number(argv[1]),argv[2],argv[3],number(argv[4]),argc==6).run();
     } catch(const std::exception& err) {std::cerr<<err.what()<<'\n';return 2;}
 }
+#endif
