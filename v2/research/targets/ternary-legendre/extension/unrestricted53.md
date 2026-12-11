@@ -1,7 +1,7 @@
 # Linear independence of paired windows at length 53
 
 <!-- digest -->
-For any ternary Legendre pair of length 53, take **26 consecutive cyclic shifts of each normalized digit vector**. The resulting 52 vectors form a basis of the zero-sum space over the field of three elements. The two windows may start independently and use any common nonzero step. A separate finite test rules out a linear relation with at most **five arbitrary shifts on one side and six on the other**. With six on each side only two signed filter patterns meet the modular condition. These restrictions apply to unrestricted pairs. Existence at length 53 remains open.
+For any ternary Legendre pair of length 53, take **26 consecutive cyclic shifts of each normalized digit vector**. The resulting 52 vectors form a basis of the zero-sum space over the field of three elements. The two windows may start independently and use any common nonzero step. The [complete short-support census](short-filters53.md) shows that **any eleven shifts chosen from both words are linearly independent**, with no restriction on how the eleven split between words. With six on each side only two signed filter patterns meet the modular condition. These restrictions apply to unrestricted pairs. Existence at length 53 remains open.
 <!-- /digest -->
 
 ## Two windows give a basis
@@ -61,7 +61,7 @@ The finite check anchors two distinct members of a support at 0 and 1. It traver
 | 5 | 1,048 | 16,587 |
 | 6 | 8,380 | 265,726 |
 
-There is also a single-filter consequence that needs no search. If $y=hx$ in the cyclic ternary ring, then at $z$ the multiplier $h$ has norm $-1$. Thus $hh^*=cJ-1$ with $c=1+|\operatorname{supp} h|\pmod3$. Evaluation at 1 excludes $c=0$ since $-1$ is a nonsquare. Every nonzero lag is therefore a difference of two support positions, so $w(w-1)\ge52$ for $w=|\operatorname{supp}h|$. The first possible weight, 8, would give $c=0$. Every lift of the multiplier has **at least nine terms**. A weight congruent to two modulo three is impossible at any size.
+There is also a single-filter consequence that needs no search. If $y=hx$ in the cyclic ternary ring, then at $z$ the multiplier $h$ has norm $-1$. Thus $hh^*=cJ-1$ with $c=1+|\operatorname{supp} h|\pmod3$. Evaluation at 1 excludes $c=0$ since $-1$ is a nonsquare. Every nonzero lag is therefore a difference of two support positions, so $w(w-1)\ge52$ for $w=|\operatorname{supp}h|$. The first possible weight, 8, would give $c=0$. This elementary argument gives at least nine terms. The [exact minimum in the modular equation is 13](short-filters53.md). A weight congruent to two modulo three is impossible at any size.
 
 ## Replay and scope
 
