@@ -1,6 +1,6 @@
 # Three conjugated edits on an arithmetic progression
 
-**Current coverage.** At periods 53 and 59 the search excludes a ternary Legendre pair differing in exactly three equally spaced sites in the conjugated comparison of [the two-edit reduction](conjugate-two-transfer.md). The three mixed orientations and all 32 directed-triangle shards are complete at each period. Nonprogression edit sets remain open in this comparison. The computations still need separate review.
+**Current coverage.** At periods 53 and 59 the search excludes a ternary Legendre pair differing in exactly three equally spaced sites in the conjugated comparison of [the two-edit reduction](conjugate-two-transfer.md). The three mixed orientations and all 32 directed-triangle shards are complete at each period. For the open nonprogression cases, the [support and orientation census](conjugate-three-nonprogressions.md) gives 72 composition-specific inputs at 53 and 81 at 59. The computations still need separate review.
 
 ## Statement and normalization
 
