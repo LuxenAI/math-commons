@@ -1,7 +1,7 @@
 # Four changed positions in cyclic ternary Legendre pairs
 
 <!-- digest -->
-At lengths 53 and 59, the four differing positions of a ternary Legendre pair cannot lie in an affine eight-term arithmetic progression. This includes four consecutive changes for every starting point and every nonzero cyclic step. A separate norm test applies to every possible four-position support and rules out 1,905 of 4,213 balanced change templates at 53 and 2,258 of 5,264 at 59. The unrestricted distance-four question remains open.
+At lengths 53 and 59, the four differing positions of a ternary Legendre pair cannot lie in an affine eight-term arithmetic progression. This includes four consecutive changes for every starting point and every nonzero cyclic step. A separate norm test applies to every possible four-position support and rules out 1,905 of 4,213 balanced change templates at 53 and 2,258 of 5,264 at 59. The [full distance-four calculation](four-frontier-coverage.md) now excludes all supports at length 53. Cases remain at 59.
 <!-- /digest -->
 
 ## Scope of the finite calculation

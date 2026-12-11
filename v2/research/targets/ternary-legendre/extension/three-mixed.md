@@ -1,7 +1,7 @@
 # A meet-in-the-middle proof for three changes
 
 <!-- digest -->
-**At lengths 53 and 59, the two words of a ternary Legendre pair must differ in at least four positions.** The earlier obstructions left 33 possible templates for exactly three changes. The meet-in-the-middle calculation here completed all 33 and rejected every full candidate. Whether a pair exists at either length, or attains distance four, remains open.
+**At lengths 53 and 59, the two words of a ternary Legendre pair must differ in at least four positions.** The earlier obstructions left 33 possible templates for exactly three changes. The meet-in-the-middle calculation here completed all 33 and rejected every full candidate. The [subsequent four-change calculation](four-frontier-coverage.md) raises this bound to five at 53. Existence at both periods remains open.
 <!-- /digest -->
 
 The [first three-change calculation](three-changes53.md) accounts for all but the templates in this table. The present search uses the finite-field parity equations, the digit counts and two exact lags to form complete candidates, then verifies each at every nonzero ordered lag.

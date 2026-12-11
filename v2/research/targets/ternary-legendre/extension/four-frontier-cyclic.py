@@ -1,6 +1,7 @@
 """Certify cyclic local quotients for the original cofactors of the four-edit frontier."""
 from argparse import ArgumentParser
 from functools import lru_cache
+from hashlib import sha256
 from math import gcd,prod
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -127,13 +128,32 @@ def field_controls():
     print("two field-norm examples excluded by finite digit joins; one negative field-norm example")
 
 
-def check(p,which=()):
+HISTORICAL={
+    53:"1207c54cf19243e75a250a906334e2741423f094e2b0af9976cba034c163598f",
+    59:"8b7be7b5304469cf2a6f65b49399deaf45a03c06593eee8a27ac488ab428255f",
+}
+
+
+def labels(p,export):
+    data=json.loads(export.read_text())
+    need(data["counts"]["p"]==p,"wrong historical prime")
+    rows=[(r["shape"],r["phase"]) for r in data["unresolved"]]
+    need(len(set(rows))==len(rows),"duplicate historical template")
+    raw="".join(f"{s} {k}\n" for s,k in sorted(rows)).encode()
+    need(sha256(raw).hexdigest()==HISTORICAL[p],"wrong historical template set")
+    return set(rows)
+
+
+def check(p,which=(),historical=None):
     old=json.loads((HERE/"four-frontier-norm.json").read_text())[str(p)]["partial"]
     factorizations={(s,k):fs for s,k,fs in old}
-    with TemporaryDirectory() as directory:
-        path=Path(directory)/"live.json"
-        cover["count"](p,path)
-        live={(r["shape"],r["phase"]) for r in json.loads(path.read_text())["unresolved"]}
+    if historical:
+        live=labels(p,historical)
+    else:
+        with TemporaryDirectory() as directory:
+            path=Path(directory)/"live.json"
+            cover["count"](p,path)
+            live={(r["shape"],r["phase"]) for r in json.loads(path.read_text())["unresolved"]}
     if which:
         need(tuple(which) in factorizations,"template has no original partial factorization")
         live={tuple(which)}
@@ -163,6 +183,7 @@ if __name__=="__main__":
     parser.add_argument("--p",type=int,choices=(53,59))
     parser.add_argument("--template",nargs=2,metavar=("SUPPORT","PHASES"))
     parser.add_argument("--controls",action="store_true")
+    parser.add_argument("--historical",type=Path,help="complete coverage export from the pinned parallelogram checkpoint")
     args=parser.parse_args()
     if args.controls:
         lifted_control_353()
@@ -174,6 +195,7 @@ if __name__=="__main__":
         try:monic_gcd([0,-1,1],[0,5],35)
         except ArithmeticError:pass
         else:raise ArithmeticError("nonunit division accepted")
-    if args.template and not args.p:parser.error("--template requires one length")
+    if (args.template or args.historical) and not args.p:parser.error("choose a prime for a named input")
+    if args.template and args.historical:parser.error("choose the complete historical set or one template")
     for p in ([args.p] if args.p else (53,59)):
-        check(p,args.template or ())
+        check(p,args.template or (),args.historical)

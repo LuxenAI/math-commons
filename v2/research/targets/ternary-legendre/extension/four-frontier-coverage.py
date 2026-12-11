@@ -1,6 +1,8 @@
 """Reconcile the four-edit exclusions without counting a template twice."""
 from argparse import ArgumentParser
 from collections import Counter
+from itertools import permutations, product
+from math import comb
 from pathlib import Path
 import json
 import runpy
@@ -13,6 +15,48 @@ require=base["require"]
 
 def read(stem):
     return json.loads((HERE/(stem+".json")).read_text())
+
+
+def audit_orbits(p):
+    """Expand the compact census by literal affine maps, label permutations and row swaps."""
+    h=(p+1)//3
+    letters=range(3)
+    targets=set(permutations((h,h,h-1)))
+    def exteriors(row):
+        counts=tuple(row.count(a) for a in letters)
+        return {tuple(t-c for t,c in zip(target,counts)) for target in targets
+                if all(t>=c for t,c in zip(target,counts))}
+    balanced=set()
+    for labels in product(permutations(letters,2),repeat=4):
+        x,y=zip(*labels)
+        if exteriors(x)&exteriors(y):
+            balanced.add(labels)
+    seen=set()
+    shapes=base["all_shapes"](p)
+    for shape,size in shapes.items():
+        sites=base["positions"](shape)
+        orbit=set()
+        symmetries=[]
+        for d in range(1,p):
+            for b in range(p):
+                image=tuple((d*i+b)%p for i in sites)
+                support=tuple(sorted(image))
+                orbit.add(support)
+                if support==sites:
+                    symmetries.append(tuple(image.index(i) for i in sites))
+        require(len(orbit)==size and seen.isdisjoint(orbit),"overlapping or miscounted support "+shape)
+        seen.update(orbit)
+        covered=set()
+        for key in base["templates"](p,shape):
+            arrows=tuple(base["ARROWS"][e] for e in key)
+            labels={tuple((perm[arrows[i][swap]],perm[arrows[i][1-swap]]) for i in order)
+                    for order in symmetries for perm in permutations(letters) for swap in (0,1)}
+            require(covered.isdisjoint(labels),"overlapping labels "+shape)
+            covered.update(labels)
+        require(covered==balanced,"incomplete or unbalanced labels "+shape)
+    require(len(seen)==comb(p,4),"incomplete support census")
+    return {"p":p,"support_orbits":len(shapes),"labeled_supports":len(seen),
+            "balanced_labelings_per_support":len(balanced),"labeled_templates":len(seen)*len(balanced)}
 
 
 def count(p,write=None):
@@ -113,9 +157,11 @@ def count(p,write=None):
 
 if __name__=="__main__":
     parser=ArgumentParser(description=__doc__)
+    parser.add_argument("--audit-orbits",action="store_true",help="expand all support and label orbits independently")
     parser.add_argument("--p",type=int,choices=(53,59))
     parser.add_argument("--export",type=Path,help="save the residual template list for the selected length")
     args=parser.parse_args()
     if args.export and not args.p:parser.error("--export requires one length")
     for p in ([args.p] if args.p else (53,59)):
+        if args.audit_orbits:print(json.dumps(audit_orbits(p)))
         print(json.dumps(count(p,args.export)))

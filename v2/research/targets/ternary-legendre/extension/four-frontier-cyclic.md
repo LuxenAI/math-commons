@@ -49,3 +49,18 @@ python3 -B four-frontier-cyclic.py --p 53 --template 0.1.10.13 0032
 ~~~
 
 The first command reconstructs the current unresolved list, recovers each original cofactor from the exact real-field resultant, checks the Euclidean divisions and verifies the complementary known-prime conditions. Omit `--p 53` to replay both lengths. The controls independently test the two nontrivial inert places and the positive and negative field examples above. The second prints the cofactor and its root for one specified original template, including one subsequently excluded by a digit search. The checker validates that a nonunit leading coefficient is detected on a synthetic composite control. An updated frontier can be rechecked after every new branch.
+
+### Replaying the full parallelogram checkpoint
+
+The default follows the current residual set. To repeat the historical calculation on all 768 and 1,186 original templates, run these commands from the repository root. The historical verifier checks the SHA-256 of the sorted support and phase labels before checking every field norm.
+
+~~~sh
+work=$(mktemp -d)
+node=v2/research/targets/ternary-legendre/extension
+git archive ddc288e288f04bf2b76160bdf2930225e9457804 "$node" | tar -xf - -C "$work"
+for p in 53 59
+do
+  python3 -IB "$work/$node/four-frontier-coverage.py" --p "$p" --export "$work/p$p.json"
+  python3 -B "$node/four-frontier-cyclic.py" --p "$p" --historical "$work/p$p.json"
+done
+~~~
