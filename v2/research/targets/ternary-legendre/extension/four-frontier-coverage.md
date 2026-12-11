@@ -1,7 +1,7 @@
 # Four edits at lengths 53 and 59
 
 <!-- digest -->
-**At length 53, any ternary Legendre pair must have Hamming distance at least five.** The calculation excludes all 4,213 balanced four-change templates. This includes all 292,825 choices of four positions. At length 59, the four-change calculation is partial. Existence of a pair at either length is still open.
+**At length 53, any ternary Legendre pair must have Hamming distance at least five.** The calculation excludes all 4,213 balanced four-change templates. This includes all 292,825 choices of four positions. At length 59, any four changes must form a Sidon set of affine diameter at least 12. There are 520 unresolved templates at this checkpoint. Existence of a pair at either length is still open.
 <!-- /digest -->
 
 ## Exhaustion at length 53
@@ -29,15 +29,19 @@ In the last row, every possible completion would give a [modulo-four join](four-
 
 ## Geometric restrictions at length 59
 
-At length 59, all four changes within **nine consecutive slots** of an arbitrary cyclic arithmetic progression are excluded. This covers 31 support orbits, 1,069 balanced templates and 88,972 labeled four-site sets. The final 96 direct templates in the ninth-slot tier produced 2,298,422,252 balanced parity joins and zero exact completions.
+At length 59, all four changes within **twelve consecutive slots** of an arbitrary cyclic arithmetic progression are excluded. This covers 80 support orbits, 2,924 balanced templates and 249,806 of the 455,126 labeled four-site sets. The full census has 140 orbits of supports and 5,264 orbits of balanced templates. The same literal audit as at length 53 covers 450 balanced orientations per support, hence 204,806,700 labeled balanced templates. The common positions now number 55 and each word has counts $19,20,20$ in some order.
 
-All centrally symmetric supports are excluded at both lengths. A centrally symmetric four-site set is $b+\{u,-u,v,-v\}$ with $u,v$ distinct up to sign. Equivalently it is a nondegenerate cyclic parallelogram $\{a,a+s,a+t,a+s+t\}$. The center is unique, since two centers would compose to a nontrivial translation fixing a four-set in a prime-length cycle. Thus there are exactly $p\binom{(p-1)/2}{2}$ labeled such sets, giving 17,225 at length 53 and 23,954 at length 59. They constitute 13 and 14 affine orbits, respectively. The nine-slot and parallelogram classes together cover 95,816 of 455,126 labeled sets at length 59. The tests below can also settle individual orientations on larger supports.
+The tests exclude 4,744 templates, leaving 520 on 49 support orbits. In all, 287,448 labeled four-site sets are fully excluded. This checkpoint adds 41 direct parity searches and 554 additive searches to the previous 1,115 open templates. The former checked 1,094,070,059 balanced parity joins without finding a pair. The latter found zero modular matches. Of these 595 searches, the 41 parity searches and 92 additive searches finish the supports with repeated directed differences. The remaining additive searches settle 331 Sidon templates through diameter 11 and 131 more at diameter 12. At diameters 12 through 17 the unresolved counts are respectively 32, 217, 112, 93, 50 and 16.
+
+All centrally symmetric supports are excluded at both lengths. A centrally symmetric four-site set is $b+\{u,-u,v,-v\}$ with $u,v$ distinct up to sign. Equivalently it is a nondegenerate cyclic parallelogram $\{a,a+s,a+t,a+s+t\}$. The center is unique, since two centers would compose to a nontrivial translation fixing a four-set in a prime-length cycle. Thus there are exactly $p\binom{(p-1)/2}{2}$ labeled such sets, giving 17,225 at length 53 and 23,954 at length 59. They constitute 13 and 14 affine orbits, respectively. All these supports fit inside the twelve-slot bound at length 59.
 
 Consequently any possible four-edit support at length 59 has **trivial affine stabilizer**. A nonzero translation cannot preserve four sites in a prime-length cycle. Any other nonidentity affine symmetry has one fixed point, and all its other orbits have length $m>1$ dividing $p-1$. If the fixed point belongs to the support then $m$ divides three, impossible here since both primes are $2\bmod3$. Otherwise $m$ divides four. In that case a power of the symmetry acts by reflection about its fixed point, and the parallelogram exclusion applies.
 
 ## Counting supports with repeated differences
 
 A four-site set is **Sidon** if its twelve ordered differences $a-b$, $a\ne b$, are all distinct. At length 53 the 36 affine support orbits violating this condition cover 80,613 labeled four-sets. The final 52 direct templates outside the ten-slot calculation gave 121,977,457 balanced parity joins and zero pairs at the original integer lags.
+
+At length 59 the checker excludes all 40 non-Sidon support orbits, or 112,926 labeled four-sets. The 1,364 balanced template orbits on these supports include every orientation containing a three-term progression or a parallelogram. Thus any four-site support of a pair must have twelve distinct directed differences.
 
 A repeated directed difference with four distinct endpoints makes the support a parallelogram, since $a-b=c-d$ gives $a+d=b+c$. With three distinct endpoints it gives a three-term arithmetic progression. Conversely, each such configuration repeats a directed difference. These two geometric classes account for the entire test.
 
@@ -66,6 +70,6 @@ python3 -IB four-frontier-coverage.py --audit-orbits
 python3 -IB four-frontier-coverage.py --p 59 --export /tmp/four-edit-59-open.json
 ~~~
 
-For an individual open template the [checkpointed solver](four-frontier-worker.md) runs one process and records a replayable search tree. The [cofactor criterion](four-frontier-cyclic.md) proves that the field equation for the residual templates has a solution precisely when their integer spectral norm is an Eisenstein norm.
+The [batch worker](four-frontier-mod4.md#continuing-the-period-59-search) rebuilds the pending list from this coverage calculation and resumes saved subdivisions. For an individual open template the [checkpointed solver](four-frontier-worker.md) runs one process and records a replayable search tree. The [cofactor criterion](four-frontier-cyclic.md) proves that the field equation for the residual templates has a solution precisely when their integer spectral norm is an Eisenstein norm.
 
 The first command checks the affine template universe and receipt structure, then counts the remaining orientations, support geometries, affine diameters and cases with complete norm factorization. The export gives the actual residual list. Neither command reruns the expensive searches. To verify the input claims, use the separate replays in the evidence table. A complete factorization only settles the arithmetic projection tests. A residual template is an unresolved possibility; constructing a pair requires a completion of its unchanged positions passing every integer correlation equation.

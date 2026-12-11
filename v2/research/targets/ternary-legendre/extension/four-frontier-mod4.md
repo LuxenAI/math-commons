@@ -41,6 +41,12 @@ Partition the free sites in two. On each side, the residual after an assigned pr
 
 Store the exact masks of each surviving left assignment. A hash of its full additive sum selects a bucket. Every matching hash on the right is followed by recomputing and comparing the full left syndrome. The word then passes through the original composition and integer correlation checks at every lag. Partition and order heuristics affect runtime alone. Each receipt pins the literal partition, and any pinned-digit split requires all three possible children.
 
+## Accelerating an exact replay
+
+The [block implementation](four-frontier-mod4-fast.cpp) uses the same partition, character order and exact leaf test. A character added at site $i$ annihilates every column at sites visited after $i$. In particular, once the corresponding residual character is tested, its value never changes again along that path. For any consecutive block of sites, the test at the end is therefore equivalent to all intermediate tests, provided the entering residual passed the preceding block.
+
+For up to eight sites introducing at most seven new characters, tabulate every ternary assignment. Group these assignments by their required entering residues on the new characters, with two bits for each residue. Every entry also carries its change to **all** residual characters, its full sum of columns and the masks of its digits. At a block boundary, visit the entire bucket matching the entering residues. This preserves all surviving prefixes at the boundary. In particular a zero-width character block has a single bucket containing every assignment. A second table counts surviving partial assignments at each depth by projecting the required residues to just the characters active by then. This recovers the intermediate node counts of the single-site walk as well. Either program can replay the identical receipt, including any pinned subdivision.
+
 ## Replay and controls
 
 ~~~sh
@@ -59,4 +65,44 @@ c++ -std=c++17 -O3 -Wall -Wextra -pedantic four-frontier-mod4-control.cpp -o /tm
 /tmp/four-mod4-controls
 ~~~
 
+The same controls can check the block implementation. With the extra compile flag, each planted half-path must recover its exact masks, full sum and residue change exactly once at every block. The two replays below exercise the same split tree at length 53 with both implementations. Omit the shape filter to replay the full length.
+
+~~~sh
+c++ -std=c++17 -O3 -Wall -Wextra -pedantic four-frontier-mod4-fast.cpp -o /tmp/four-mod4-fast
+c++ -std=c++17 -O3 -Wall -Wextra -pedantic -DFOUR_FRONTIER_MOD4_TEST_BLOCKS four-frontier-mod4-control.cpp -o /tmp/four-mod4-block-controls
+/tmp/four-mod4-block-controls
+python3 -IB four-frontier-mod4.py --controls /tmp/four-mod4-fast
+python3 -IB four-frontier-mod4.py --replay /tmp/four-mod4 --p 53 --shape 0.1.10.16
+python3 -IB four-frontier-mod4.py --replay /tmp/four-mod4-fast --p 53 --shape 0.1.10.16
+~~~
+
 The [per-template receipt](four-frontier-mod4.json) lists completed cases. Each leaf gives the left mask, total subgroup rank in bits, search nodes on the left and right, surviving leaves on both sides, exact modulo-four joins, balanced joins, and integer pairs. A zero join count certifies failure already at the additive modular condition for that template.
+
+## Continuing the period-59 search
+
+The [batch worker](four-frontier-mod4-batch.py) builds its queue from the [current coverage](four-frontier-coverage.md). The receipts already include every completed period-53 and period-59 template from the previous run. Only unresolved labels are eligible for more work. Build the three executables on the destination host using a C++17 compiler supporting unsigned 128-bit integers. Use the extension directory as the working directory. The example uses a persistent directory under the home directory for checkpoints.
+
+~~~sh
+work="$HOME/four-edit-59"
+bin="$work/bin"
+mkdir -p "$bin"
+for stem in four-frontier-join four-frontier-mod4 four-frontier-mod4-fast
+do
+  c++ -O3 -std=c++17 -Wall -Wextra -pedantic "$stem.cpp" -o "$bin/$stem" || exit 1
+done
+python3 -IB four-frontier-mod4.py --controls "$bin/four-frontier-mod4-fast"
+python3 -IB four-frontier-coverage.py --audit-orbits --p 59
+python3 -IB four-frontier-mod4-batch.py --work "$work"
+python3 -IB four-frontier-mod4-batch.py --work "$work" --bin-dir "$bin" --run
+~~~
+
+The status command performs no search. The final command uses one solver process at a time. Add a positive limit such as `--limit 10` for a bounded run. For parallel workers on the same filesystem use `--shards N --index I` with distinct indices from zero to $N-1$. A stable hash of the template selects its shard. An operating-system lock prevents concurrent writes to one template. Preserve the work directory between runs. The worker atomically saves a checksummed tree on every split and completed leaf, so an interrupted run repeats only unfinished leaves. Every split covers the three digits of a previously free site. A verified pair stops the worker and is saved as explicit words.
+
+The first command below validates the saved tree structure and aggregates all completed local results with the original receipt. It leaves incomplete trees out. The second reruns the local leaves using the original single-site solver and requires identical counters, including the masks. Keep the same source revision for each replay. Recompiling for a new host needs no copy of the previous executable.
+
+~~~sh
+python3 -IB four-frontier-mod4-batch.py --work "$work" --output "$work/four-frontier-mod4.json"
+python3 -IB four-frontier-mod4-batch.py --work "$work" --bin-dir "$bin" --replay
+~~~
+
+After verification, bring the combined file into the extension directory on the assigned branch, rerun the receipt check and the coverage audit, and report the precise remaining count. The planning heuristic uses only subgroup sizes. Any estimate that exceeds the search limits or a left-table cap triggers subdivision. The only exclusions counted are complete trees with no exact pair.

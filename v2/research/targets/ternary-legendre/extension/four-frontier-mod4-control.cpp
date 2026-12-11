@@ -1,7 +1,12 @@
 // Independent integer-error controls at production lengths.
+#ifdef FOUR_FRONTIER_MOD4_TEST_BLOCKS
+#define FOUR_FRONTIER_MOD4_FAST_LIBRARY
+#include "four-frontier-mod4-fast.cpp"
+#else
 #define main published_mod4_main
 #include "four-frontier-mod4.cpp"
 #undef main
+#endif
 #include <random>
 namespace {
 using mod4::Vec;
@@ -38,9 +43,44 @@ Vec error_product(const Solver& solver,const std::array<int,60>& x,const std::ar
     }
     return v;
 }
+#ifdef FOUR_FRONTIER_MOD4_TEST_BLOCKS
+void check_blocks(const mod4::System& sys,const mod4::Arm& arm,const std::vector<mod4::Block>& blocks,
+                  const std::array<int,60>& y){
+    size_t j=0;
+    auto wanted=arm.initial;
+    for(const auto& block:blocks){
+        size_t begin=j;
+        int offset=begin?mod4::count(arm.cutoff[begin-1]):0;
+        U zero=0,one=0;
+        Vec value,delta;
+        while(j<arm.site.size() && j<begin+8 && mod4::count(arm.cutoff[j])-offset<=7){
+            int i=arm.site[j++];
+            zero|=y[i]==0?bit(i):0;
+            one|=y[i]==1?bit(i):0;
+            value=value+sys.col[i][y[i]];
+            delta=delta+arm.residue[i][y[i]];
+        }
+        const auto& row=block.buckets.at(block.key(wanted));
+        unsigned matches=0;
+        for(unsigned i=row.begin;i<row.end;i++){
+            const auto& a=block.entries.at(i);
+            if(a.zero==zero && a.one==one && a.value==value && a.remainder==delta)++matches;
+        }
+        if(matches!=1 || j==begin)throw std::logic_error("plant absent or duplicated in block");
+        wanted=wanted+delta;
+    }
+    if(j!=arm.site.size())throw std::logic_error("incomplete block path");
+}
+#endif
 void plant(int p,std::string shape,std::string phase,int seed){
     Solver core(p,shape,phase,p/4,true);mod4::System sys(core);mod4::Search engine(sys);
     U m=0;for(int i=0;i<p;i++)if((sys.free&bit(i)) && i%2==0)m|=bit(i);
+#ifdef FOUR_FRONTIER_MOD4_TEST_BLOCKS
+    mod4::BlockSearch blocked(sys);
+    blocked.arms[0]=engine.prepare(m);
+    blocked.arms[1]=engine.prepare(sys.free^m);
+    blocked.pack(0);blocked.pack(1);
+#endif
     auto full=sys.basis(sys.free);
     int dx=0,dy=0;
     for(int i:core.sites){
@@ -62,6 +102,10 @@ void plant(int p,std::string shape,std::string phase,int seed){
         if(!(sum==wanted) || !full.contains(wanted))throw std::logic_error("direct production target mismatch");
         Vec old=sys.target;sys.target=wanted;
         auto L=engine.prepare(m);auto R=engine.prepare(sys.free^m);
+#ifdef FOUR_FRONTIER_MOD4_TEST_BLOCKS
+        check_blocks(sys,L,blocked.blocks[0],y);
+        check_blocks(sys,R,blocked.blocks[1],y);
+#endif
         for(const auto* arm:{&L,&R}){
             auto v=arm->initial;
             for(size_t j=0;j<arm->site.size();j++){
