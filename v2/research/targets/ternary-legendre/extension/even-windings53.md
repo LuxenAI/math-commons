@@ -1,6 +1,22 @@
 # Testing all even windings at length 53
 
-A possible ternary Legendre partner forces every nonprincipal Fourier power of a word to be at most 108. If the signed winding of the word is even at every lag, its full set of possible partners has the same property. The [enumerator](even-windings53.cpp) imposes both conditions without restricting the number of nonreal lags. A bounded pilot found 53 asymmetric passing words, with between four and fourteen nonreal lags up to sign. The full pair question for this class requires a complete audited catalog and signed profile join.
+A possible ternary Legendre partner forces every nonprincipal Fourier power of a word to be at most 108. If the signed winding of the word is even at every lag, its full set of possible partners has the same property. The [enumerator](even-windings53.cpp) imposes both conditions without restricting the number of nonreal lags. **No such pair exists at period 53.** Any pair must have at least two common lags up to sign with odd winding. The existence question with odd windings remains open.
+
+## Full scan
+
+The [audit](even-windings53-result.json) covers every one of the 8,799 cuts, with the reflected case handled by the separate proof below. Of 11,723,040,660 asymmetric deficient sets up to affine equivalence, 7,476,286,930 passed the first screen. The algorithm tested 3,835,474,869,248 disjoint binary assignments, of which 1,011,063,096,333 were balanced. There were 1,227,329,882,351 paired-frequency probes.
+
+The integer filter certified 280,139 passing records and retained 14 boundary cases. Exact interval refinement accepted five more. The 280,144 passing words include 72 real rows, 31 with a single nonreal lag up to sign and 253 with two. The signed join returned zero complementary profiles, including all relative dilations and self-comparisons. No passing asymmetric word had a primitive zero in characteristic two.
+
+A [separate C++ check](even-windings53-join.cpp) keeps even the nine rejected boundary records. It reconstructs the digits, counts differences at all 52 directed lags and orders coordinates by numeric strides, independently of the logarithmic ordering below. It also relaxes the problem to matching $(M,|D|)$ against $(34-M,|D|)$, discarding the sign at each lag independently. A true match must survive this relaxation. All 280,153 relaxed profiles were distinct up to dilation and there were zero complementary endpoints. The period-11 positive control recovers a known pair under every relative dilation. [Replay the full archive](catalog-bundle.md#verify-the-deposited-run) to check cut coverage and both joins.
+
+For representatives $s=1,\ldots,26$, summing the two directions of $E,F$ transitions counts all $17\cdot18$ pairs exactly once. This is even, and modulo two this sum is $\sum_sD(s)$. Hence a nonempty odd support contains at least two lags. Also $M(s)\equiv1-D(s)\pmod 2$, so these are exactly the lags with even agreement count. A mate has the opposite winding and the same odd support.
+
+## Consequences over the four-element field
+
+By the primitive-zero implication below, both phase polynomials of a pair are units modulo $Z^{53}-1$. Their principal values are nonzero by the prescribed color counts. In characteristic two the pair equation becomes $XX^\dagger=YY^\dagger$, so $U=Y/X$ obeys $UU^\dagger=1$.
+
+In fact, **no difference $Y-\lambda Z^aX$ can vanish at a primitive root**, for any shift $a$ or nonzero phase $\lambda$ in the four-element field. Otherwise $V=U/(\lambda Z^a)$ is unitary and equals 1 on a primitive factor. The involution exchanges the two primitive factors, so $V^\dagger=1/V$ forces value 1 on the other factor too. The difference must then equal $cJ$ for some scalar $c$. If $c\ne0$, one of the three symbols occurring in $\lambda Z^aX$ becomes zero in $Y$, impossible. If $c=0$, the rows are affine copies, already [excluded](affine53-words.md). Thus this difference has circulant rank 52 or 53 according as its principal value vanishes or not. The proof also applies after any transformation preserving the pair equations. It uses the exchange of primitive factors at 53 and makes no such inference at 59.
 
 ## Exact reduction
 

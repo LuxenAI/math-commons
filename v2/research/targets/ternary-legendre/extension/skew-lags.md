@@ -1,7 +1,7 @@
 # One nonreal autocorrelation lag in a ternary Legendre pair
 
 <!-- digest -->
-At periods 53 and 59, a complementary pair with exactly one nonreal lag up to sign must have absolute winding number **2, 4, 6, 8 or 10** there. Each word's three color transforms are pairwise coprime in the cyclotomic integer ring; each is also coprime to its own conjugate. At 53 the even winding makes the single-lag case accessible to the same fixed-class binary kernel used for real words. A bounded cut found four single-lag words; none can have a mate. A period-11 positive pair and two period-53 positive individual words rule out broader impossibility statements. A full length-53 single-lag census is required to decide the case there.
+At length 53 a pair with just one nonreal lag up to sign is impossible. The [full census](skew-lags53-result.json) contains 60,602 distinct normalized single-lag profiles and zero matches. At length 59 the necessary absolute winding magnitudes are **2, 4, 6, 8 or 10**. Each word's three color transforms must be pairwise coprime in the cyclotomic integer ring, and each must be coprime to its own conjugate. The length-59 case remains open.
 <!-- /digest -->
 
 ## The parity and spectral restrictions
@@ -96,4 +96,6 @@ Five fixed-set controls independently traversed all $2^{25}$ raw convolution mas
 
 At 53, $E=4520253034857473$, $F=335144947550684$ has $(t,a)=(12,2)$; $E=319874132884998$, $F=1205075302105256$ has $(20,-2)$. Their normalized negative mate forms are $-160837795$ at $k=7$ and $-73291363$ at $k=13$, respectively. Default-depth cut 7044 covers 2,053,711 input representatives and yields 67 real words and four single-skew words. The latter all violate (3). Its 71-row output SHA-256 is `2e41b0bb00995dc6792d6e58fd0009b9f08139e70b64839cba2a614f5b748f29`, including after journal resumption.
 
-The two unselected pilots `--pilot 750000 53202` and `--pilot 3000000 53710` returned 64 zero-skew and 17 single-skew records in total. All 17 had absolute amplitude 2 and a negative mate form. Larger-sample observed throughput was about 0.24 million inputs per worker-second, projecting roughly 13–18 single-worker hours and 53,000 single-skew records in addition to the real records. Load and sampling variation affect these estimates. A population total or exclusion at 53 requires a complete checked scan.
+## Full length-53 result
+
+The [complete audit](skew-lags53-result.json) checks 8,799 cuts and 1,585,428,048,970 balanced assignments, without imposing the individual power ceiling. It recovers exactly the same 224,243 real records as the real-word scan. Among single-lag records, 59,417 have absolute winding 2, 1,174 have 4, ten have 6 and one has 8. The resulting 60,602 distinct profiles have no complementary pair under the normalized join. A reflected deficient class gives real correlations if all windings are even, so contributes no single-lag case. The [broader even-winding test](even-windings53.md) independently rules out a mate for every single-lag row passing the Fourier ceiling. The [archived journals](catalog-bundle.md#verify-the-deposited-run) include both calculations.

@@ -1,6 +1,21 @@
 # Portable receipts for four period-53 word catalogs
 
-The [bundle tool](catalog-bundle.py) packages the four catalogs on their shared 8,799-cut partition. A reviewer can recover the exact emitted words, check historical orbit coverage and rerun all four catalogs' checks with Python 3.9 or later and the standard library. The production binaries are unnecessary. The examples below describe how to package a completed run. The example receipts at the end cover bounded prefixes only.
+The [bundle tool](catalog-bundle.py) packages the four catalogs on their shared 8,799-cut partition. A reviewer can recover the exact emitted words, check historical orbit coverage and rerun all four catalogs' checks with Python 3.9 or later and the standard library. The production binaries are unnecessary. The [full ZIP](catalog-bundle.zip) contains 28 journals and 789,316 word records across all four scans, including their overlaps.
+
+## Verify the deposited run
+
+Work in this directory. The transport SHA-256 of the 15,811,155-byte file is `5458a5a632b2ddc9e455d007c591c98b1a34690eda7196f8b6b826ef46e23959`. Its canonical manifest SHA-256 is `8fbdaa1d0cc9e823d9f14b8e4f0f1c484f6ed351171ba962ef05974b977d8861`. Use a fresh destination.
+
+~~~sh
+D=$(mktemp -d)
+python3 -IB catalog-bundle.py verify catalog-bundle.zip \
+  --sha256 5458a5a632b2ddc9e455d007c591c98b1a34690eda7196f8b6b826ef46e23959 \
+  --extract "$D/review" --audit
+c++ -std=c++17 -O3 -Wall -Wextra even-windings53-join.cpp -o "$D/join"
+"$D/join" "$D/review"/data/even-?.words
+~~~
+
+Omit `--audit` for a quicker integrity, coverage and reconstruction check followed by the C++ join. The latter recomputes literal forward differences at every lag for all 280,153 conservatively retained records. Expected counts are 280,153 distinct keys even when all winding signs are ignored and zero complementary endpoints. See [even windings](even-windings53.md) and [exactly one nonreal lag](skew-lags.md) for the conclusions. The archive verifies the submitted records. Independent regeneration of the underlying enumeration remains valuable.
 
 ## Create a release
 
