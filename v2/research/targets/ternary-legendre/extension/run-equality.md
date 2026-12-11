@@ -1,6 +1,6 @@
 # Doubled-lag winding and equality in the color-run bound
 
-At **period 53**, any color chosen in one word and any color chosen in its mate must have **at least 13 cyclic runs combined** in every nonzero stride. In particular, opposite any four-run color, every color has at least nine runs. The complete equality search allows arbitrary ternary rows and treats their translations independently. At **period 59**, two classes of size 20 attaining a combined 14 runs must split six plus eight or seven plus seven. The four-plus-ten and five-plus-nine cases are excluded. A small combined run count at any period also bounds the individual imaginary autocorrelations at twice the stride. [Original run bound](run-bound.md)
+At **period 53**, any color chosen in one word and any color chosen in its mate must have **at least 13 cyclic runs combined** in every nonzero stride. In particular, opposite any four-run color, every color has at least nine runs. The complete equality search allows arbitrary ternary rows and treats their translations independently. At **period 59**, two classes of size 20 require **at least 15 combined runs** by the smaller splits below and the [completed $6+8$ and $7+7$ searches](run-equality59.md). A small combined run count at any period also bounds the individual imaginary autocorrelations at twice the stride. [Original run bound](run-bound.md)
 
 ## A signed form of the window count
 
@@ -78,7 +78,7 @@ The indexed implementation folds each anchor under reflection as well as transla
 
 At 53 the original bound already requires $R$ at least 13 when either color has 18 sites. The finite checks eliminate all three remaining run splits for the two deficient colors, proving the unconditional bound 13. Existence at this period and attainment at 13 remain open.
 
-At period 59 the full $5+9$ index covered 36,573 folded first masks and 595,373 folded second masks. Exactly 90,447 geometries passed the joint bound. The two possible secondary-mass assignments per geometry yielded 180,894 systems, with up to 27 free bits. None has a binary winding solution. Together with the $4+10$ exclusion, this leaves $6+8$ and $7+7$ for the zero-slack case of two size-20 colors. The other choices of color sizes at 59 can have positive slack at 14 runs.
+At period 59 the full $5+9$ index covered 36,573 folded first masks and 595,373 folded second masks. Exactly 90,447 geometries passed the joint bound. The two possible secondary-mass assignments per geometry yielded 180,894 systems, with up to 27 free bits. None has a binary winding solution. Together with the $4+10$ exclusion, this reduces the zero-slack case of two size-20 colors to $6+8$ and $7+7$. The [remaining 12,597,628 systems](run-equality59.md) exclude both, giving a lower bound of 15. The other choices of color sizes at 59 can have positive slack at 14 runs.
 
 From this directory:
 
