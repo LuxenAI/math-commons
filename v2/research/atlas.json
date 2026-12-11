@@ -67,6 +67,8 @@
       "research/targets/ternary-legendre/extension/sharp59.md",
       "research/targets/ternary-legendre/extension/inert59.md",
       "research/targets/ternary-legendre/extension/replay59.md",
+      "research/targets/ternary-legendre/extension/affine59.md",
+      "research/targets/ternary-legendre/extension/affine59-search.md",
       "research/targets/ternary-legendre/family/README.md",
       "research/targets/ternary-legendre/family/symmetry.md",
       "research/targets/ternary-legendre/family/noncyclic.md",
