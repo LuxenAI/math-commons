@@ -11,7 +11,9 @@ Pick any one color in each word of a cyclic ternary Legendre pair of length \(n=
 | 53 | 12 | 13 | 13 |
 | 59 | 14 | 14 | 14 |
 
-For example, a four-run color in a period-59 word forces **each** color in its mate to have at least ten runs in that same stride. At 53 the mate needs at least eight runs, or nine when at least one chosen color has 18 sites. Every individual color also has at least four runs at both primes by a [separate exact enumeration](winding-construction.md#complete-single-color-check-up-to-four-runs).
+The [equality calculation](run-equality.md) excludes the entry 12 at 53, raising the bound to **13 for all color choices** there. It also gives a winding-dependent refinement at both periods.
+
+For example, a four-run color in a period-59 word forces **each** color in its mate to have at least ten runs in that same stride. At 53 the mate now needs at least nine runs for every choice of colors. Every individual color also has at least four runs at both primes by a [separate exact enumeration](winding-construction.md#complete-single-color-check-up-to-four-runs).
 
 ## Counting triples
 

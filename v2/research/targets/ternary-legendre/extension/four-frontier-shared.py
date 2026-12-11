@@ -154,9 +154,16 @@ if __name__=="__main__":
     args=parser.parse_args()
     if args.controls:controls(args.controls.resolve())
     if args.exceptions:
-        got=check_exception(53,"0.3.4.11","0330",4559891619660256)
-        need(got==(25,{10:8,12:12,14:24,16:40,18:24,20:12,22:8},40,0),"fixed E mismatch")
-        print(53,got)
+        cases=[
+            (53,"0.3.4.11","0330",4559891619660256,25,40,{10:8,12:12,14:24,16:40,18:24,20:12,22:8}),
+            (59,"0.4.7.12","0330",253073827136823304,28,70,{10:3,12:5,14:26,16:59,18:70,20:59,22:26,24:5,26:3}),
+            (59,"0.6.7.16","0303",28720792114729476,27,76,{12:9,13:17,14:9,15:17,16:38,17:38,18:38,19:38,20:17,21:9,22:17,23:9}),
+            (59,"0125","0303",91838514344375040,27,70,{9:1,11:5,12:3,13:13,14:15,15:25,16:31,17:35,18:35,19:31,20:25,21:15,22:13,23:3,24:5,26:1})
+        ]
+        for p,shape,key,e,rank,balanced,weights in cases:
+            got=check_exception(p,shape,key,e)
+            need(got==(rank,weights,balanced,0),"fixed E mismatch")
+            print(p,shape,got)
     if args.replay:
         data=json.loads((HERE/"four-frontier-shared.json").read_text())
         if args.p:need(str(args.p) in data,"no complete receipt for selected length")

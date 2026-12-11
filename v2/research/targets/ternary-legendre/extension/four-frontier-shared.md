@@ -1,7 +1,7 @@
 # Four changes exchanging two letters
 
 <!-- digest -->
-At length 53, no two members of a cyclic ternary Legendre pair differ by four changes exchanging the same two letters, for **any** four positions. Hence a pair at distance four would have to use all three letters among its edits. The [receipt](four-frontier-shared.json) covers 113 affine support orbits and 338 oriented templates. A length-59 run is separate.
+At lengths 53 and 59, no two members of a cyclic ternary Legendre pair differ by four changes exchanging the same two letters, for **any** four positions. Hence a pair at distance four would have to use all three letters among its edits. The [receipt](four-frontier-shared.json) covers 113 affine support orbits and 338 oriented templates at 53, and 140 affine support orbits and 420 orientations at 59.
 <!-- /digest -->
 
 ## The common letter reduces the search dimension
@@ -35,8 +35,17 @@ The [template enumerator](four-progressions.md) quotients by the affine action o
 | Length | Support orbits | Orientations | Binary support masks tested | Exact weight, disjoint | Consistent orientation/supports | Binary lifts | True pairs |
 |---:|---:|---:|---:|---:|---:|---:|---:|
 | 53 | 113 | 338 | 2,113,929,216 | 80,158,763 | 1 | 128 | 0 |
+| 59 | 140 | 420 | 20,669,530,112 | 551,529,985 | 3 | 768 | 0 |
 
 At 53 the single consistent case has support $(0,3,4,11)$, phases $0330$ and $E$ equal to the bit mask 4559891619660256 (bit $i$ denotes position $i$). An independent dense binary system using all 52 ordered lags has rank 25 on 32 variables. The 128 lifts have weights $10,12,14,16,18,20,22$ with multiplicities $8,12,24,40,24,12,8$. The 40 weight-16 candidates each fail an exact lag equation.
+
+At 59 the three independent, all-lag linear reconstructions have eight free bits apiece. Each of their 216 balanced lifts fails at least one original lag equation. The Python control verifies the full weight histogram in each row.
+
+| Changed sites | Phases | Common-letter mask $E$ | Weight of $E$ | Rank | Balanced lifts |
+|---|---|---:|---:|---:|---:|
+| $(0,4,7,12)$ | 0330 | 253073827136823304 | 19 | 28 | 70 |
+| $(0,6,7,16)$ | 0303 | 28720792114729476 | 20 | 27 | 76 |
+| $(0,1,2,5)$ | 0303 | 91838514344375040 | 20 | 27 | 70 |
 
 ## Replay
 

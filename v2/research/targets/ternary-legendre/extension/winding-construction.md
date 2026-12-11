@@ -1,6 +1,6 @@
 # How often must each color change?
 
-In any generating step, each individual color of a ternary Legendre pair at period 53 or 59 has at least **four cyclic runs**. The stronger three-position window bound gives at least **12 combined runs at 53** or **14 at 59** for any chosen colors in opposite words. Thus a four-run color forces each color in its mate to have at least eight runs at 53 or ten at 59. A separate Fourier argument below gives the sharp coefficient available from a class of line kernels and extends to steps of order at least four. [Three-position window bound](run-bound.md)
+In any generating step, each individual color of a ternary Legendre pair at period 53 or 59 has at least **four cyclic runs**. The three-position window bound and [subsequent equality test](run-equality.md) give at least **13 combined runs at 53** or **14 at 59** for any chosen colors in opposite words. Thus a four-run color forces each color in its mate to have at least nine runs at 53 or ten at 59. A separate Fourier argument below gives the sharp coefficient available from a class of line kernels and extends to steps of order at least four. [Three-position window bound](run-bound.md)
 
 These restrictions apply to asymmetric words and arbitrary mates. A further class at 53 can be excluded by solving the winding equations in both rows before filling the words. [Two-anchor winding search](winding-construction-quarter.md)
 

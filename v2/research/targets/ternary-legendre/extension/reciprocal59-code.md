@@ -8,9 +8,9 @@ Center the conjugate reflection at zero and scale the phase so $D^\dagger=D$. Ch
 
 The [direct enumerator](reciprocal59-code.cpp) represents a primitive root by the cyclic binary polynomial ring modulo $\Phi_{59}$ and gets $\omega$ as a quadratic period. Gaussian elimination produces 30 explicit kernel generators. A binary Gray traversal visits each word once. If $a,b$ are the two 29-bit coefficient planes, its full Hamming weight is $c+2\,\mathrm{popcount}(a\mathbin{\mathrm{OR}}b)$. Dilation by four acts with order 29. For short masks the program keeps one representative of each orbit, then recovers every bin by summing the actual orbit sizes. Every listed short orbit has size 29.
 
-| Full weight | 1–13 | 14 | 15 | 16 | 17 | 18 | 19 | 20 | 21 |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Centered dilation orbits for one primitive factor | 0 | 1 | 1 | 1 | 2 | 12 | 6 | 93 | 83 |
+| Full weight | 1–13 | 14 | 15 | 16 | 17 | 18 | 19 | 20 | 21 | 22 | 23 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Centered dilation orbits for one primitive factor | 0 | 1 | 1 | 1 | 2 | 12 | 6 | 93 | 83 | 353 | 367 |
 
 ## A second check using characters
 
@@ -45,7 +45,7 @@ The [per-orbit receipt](reciprocal59-lift-receipt.json) covers all 194 orbits at
 | 20 | 93 | 5,227,274,240 |
 | 21 | 83 | 4,452,476,928 |
 
-Together with the [five shorter orbits](reciprocal59-completion.md), **a conjugate-reciprocal difference between the rows of a period-59 pair must have weight at least 22**. Existence with higher weights or unrelated differences remains open.
+A [second code catalog](reciprocal59-code23-data.txt) extends the dual-checked short orbits through weight 23. All **353** orbits at weight 22 now have a [complete digit-lift receipt](reciprocal59-weight22.json). They gave 54,245,559 sign choices and 18,287,004,160 systems, all inconsistent. Together with the [five shorter orbits](reciprocal59-completion.md), **a conjugate-reciprocal difference between the rows of a period-59 pair must have weight at least 23**. The 367 weight-23 orbits require separate completion receipts.
 
 For any weight interval through 21, the [batch checker](reciprocal59-sweep.py) verifies that the supplied orbit sizes fill the authenticated bins before invoking the digit completion program. It records each completed orbit separately, with immutable source, executable and input hashes. Each replay independently recomputes the full set of compatible group IDs and sign counts from the input mask, then compares all group subtotals with the exhaustive summary. The [audit and planted controls](reciprocal59-lift-review.md) also check both possible principal-sum cases. Rerunning the same command validates and resumes the earlier receipts. A partial collection does not exclude a complete weight interval.
 
@@ -53,4 +53,8 @@ For any weight interval through 21, the [batch checker](reciprocal59-sweep.py) v
 c++ -std=c++17 -O3 -Wall -Wextra reciprocal59-completion.cpp -o "$D/complete"
 python3 -IB reciprocal59-sweep.py "$D/complete" "$D/direct" "$D/lifts" --from-weight 18 --to-weight 21
 python3 -IB reciprocal59-receipt.py --replay "$D/lifts"
+"$D/code" 23 > "$D/direct23"
+python3 -IB reciprocal59-code.py --verify "$D/direct23" "$D/dual" --cap 23
+python3 -IB reciprocal59-sweep.py "$D/complete" "$D/direct23" "$D/lifts22" --from-weight 22 --to-weight 22
+python3 -IB reciprocal59-receipt.py --catalog "$D/direct23" --receipt reciprocal59-weight22.json --replay "$D/lifts22"
 ```

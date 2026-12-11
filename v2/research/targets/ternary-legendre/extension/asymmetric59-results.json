@@ -25,6 +25,25 @@
       },
       "pairs": [],
       "task_sha256": "1448d3daeef34cab76a5b0d0df72c0c9f92e9a0f86ae07a1cc192d747c6e86f3"
+    },
+    {
+      "index": 1,
+      "planes": [
+        158984209152,
+        144117623523672064
+      ],
+      "changes": 15,
+      "orientations": 403,
+      "tasks": 1209,
+      "counts": {
+        "phases": 649076933817,
+        "consistent": 81134185950,
+        "nonzero": 2066403,
+        "balanced": 149340,
+        "exact": 0
+      },
+      "pairs": [],
+      "task_sha256": "741465b3e957b7126183dedf7881680b18a92e93a59042a1fdc85b76dc0135ca"
     }
   ]
 }
