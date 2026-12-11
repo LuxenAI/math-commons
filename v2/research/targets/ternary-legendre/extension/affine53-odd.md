@@ -74,6 +74,8 @@ Selecting these extremes from the full norm stream gives 210,141 records. The [g
 
 The grouped and direct first sieves also agree on every profile and signed divisor on the cap-8 sample, where each is feasible to replay separately. Their row numbers differ because the first grouped step has already removed some records. Hashing the ordered profiles and directives without these row numbers gives the same stream. These two completed regions overlap and their counts should not be added.
 
+A [quadratic norm test](angular53.md) and an [improved quotient bound](quotient.md) can precede the character computation. Replaying them on all 109,028 edge patterns removes 513 by the quotient and 75,800 more by the quadratic norm. The 32,715 patterns that pass occupy 14,748 profiles. The original edge proof above used every pattern, so its conclusion is independent of these extra filters.
+
 ## Reproducing the bounded proof
 
 Use a new directory, Python 3.12 with `python-flint==0.9.0` and a C++17 compiler supporting 128-bit integers. From this directory run
