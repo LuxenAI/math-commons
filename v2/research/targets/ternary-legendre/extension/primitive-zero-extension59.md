@@ -100,7 +100,8 @@ Neither this weight nor its complement in 56 can equal 14. Hence the
 extended counts must be **$(2,6,10)$ or $(6,6,6)$**. In the finite word
 the nonzero symbols are the missing letters at changed sites. To recover
 the extended counts, add one copy of the third letter distinct from the
-two deficient letters.
+two deficient letters. The [six projective orbits](primitive-zero-extended18.md)
+sharpen this to counts $(6,6,6)$ in every case.
 
 For a fixed orientation of the changes, subtract the second row's
 changed-letter counts from the first row's. The common sites cancel.
