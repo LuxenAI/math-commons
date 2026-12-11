@@ -12,7 +12,7 @@
     "source": "https://arxiv.org/pdf/2611.31067v1#page=13",
     "first": "Reconstruct the proposed pairs from research/targets/ternary-legendre and submit the four exact words. Route certificate checking to a different runtime. A same-runtime manual attempt already exists.",
     "stop": "Require all 392 nonzero shifts at the two pinned lengths or record a failing shift for repair. Keep the structural classifications and the universal conjecture outside this certificate.",
-    "impact": "Checks two exact examples. The linked proofs bound a product construction and restrict symmetric pairs at 53 and 59.",
+    "impact": "Checks two exact examples. The linked proofs bound a product construction, exclude any affine symmetry of either component at 53 and restrict symmetric pairs at 59.",
     "evidence": [
       "research/targets/ternary-legendre/README.md",
       "research/targets/ternary-legendre/screen.md",
@@ -52,6 +52,8 @@
       "research/targets/ternary-legendre/extension/height-lattice.md",
       "research/targets/ternary-legendre/extension/character53.md",
       "research/targets/ternary-legendre/extension/sharp53.md",
+      "research/targets/ternary-legendre/extension/split53.md",
+      "research/targets/ternary-legendre/extension/replay53.md",
       "research/targets/ternary-legendre/family/README.md",
       "research/targets/ternary-legendre/family/symmetry.md",
       "research/targets/ternary-legendre/family/noncyclic.md",

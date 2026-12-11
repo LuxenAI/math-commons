@@ -1,10 +1,10 @@
 # An affine symmetry obstruction at 53 and 59
 
 <!-- digest -->
-At lengths 53 and 59, a ternary Legendre pair would have **at least one word with trivial affine stabilizer**, even allowing a simultaneous permutation of its symbols. A [separate exact spectral search](conjugate.md) rules out a conjugate reflection on either component, even when the other word is unrestricted. Ordinary reflection of one component is treated below. This leaves unrestricted existence open at both lengths.
+At 53 **both words** of a ternary Legendre pair must have trivial affine stabilizers. At 59 **at least one word** must. These statements allow simultaneous permutations of the symbols. A [spectral search](conjugate.md) excludes a conjugate reflection on either component at both lengths. At 53 the [single-reflection proof](split53.md) and [complete replay](replay53.md) exclude an ordinary reflection even against an arbitrary mate. The unrestricted existence questions remain open here.
 <!-- /digest -->
 
-A symmetry means an affine permutation of the positions $j\mapsto uj+t$ and a permutation of the three symbols carrying a word to itself. Each word is allowed its own symmetry, center and symbol permutation. The finite part of the proof excludes pairs of reflection-symmetric words. The mixed and conjugate-reflected two-word types are excluded algebraically. A stronger [one-word bound](conjugate.md) gives the exact minimum peak power for conjugate reflections.
+A symmetry means an affine permutation of the positions $j\mapsto uj+t$ and a permutation of the three symbols carrying a word to itself. Each word is allowed its own symmetry, center and symbol permutation. The finite comparison on this page excludes pairs of reflection-symmetric words. The mixed and conjugate-reflected two-word types are excluded algebraically. A stronger [one-word bound](conjugate.md) gives the exact minimum peak power for conjugate reflections.
 
 ## Why reflections suffice
 
@@ -69,6 +69,6 @@ The default arguments run 41 and 53. Length 59 needs more memory for sorting, wi
 
 These local finite exclusions concern pairs in which **both** words have a nontrivial affine symmetry. No conclusion about unrestricted nonexistence or priority follows.
 
-The [prime-ideal argument](prime.md) tests a symmetric first word against necessary conditions for **any** mate. At 53 it excludes 424,327 additional first-word assignments from consideration in this wider search.
+The [prime-ideal argument](prime.md) tests a symmetric first word against necessary conditions for **any** mate. At 53 its initial tests reject 424,327 first-word assignments. The [complete factorization and binary search](replay53.md) finish the wider search.
 
 At 59 a [binary calculation](order29.md) rules out every common prime of residue degree 29. A concrete asymmetric word passes the spectral ceiling but its required mate fails a quadratic-form test. The [bounds on phase denominators and spectral quotients](height.md) apply to both lengths, even without a spectral ceiling. The [coefficient lattice calculation](height-lattice.md) raises the respective phase denominator bounds to 48,001 and 147,001. At 53, a [field-wide minimum](sharp53.md) improves the first bound to **2,965,351** and exhibits a word attaining it.

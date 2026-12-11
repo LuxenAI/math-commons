@@ -1,7 +1,7 @@
 # A symmetric word and an unrestricted mate at prime length
 
 <!-- digest -->
-At 53 or 59, if one word is reflection-symmetric, the digit classes of any mate must have a common prime ideal divisor that differs from its complex conjugate. This restricts a norm computable from the first word alone. At 53 the tests below discard 424,327 of the 1,254,122 assignments surviving the [reflection search](README.md), leaving 829,795 undecided. These counts are assignments of the first word, not pairs or inequivalent classes.
+At 53 or 59, if one word is reflection-symmetric, the digit classes of any mate must have a common prime ideal divisor that differs from its complex conjugate. This restricts a norm computable from the first word alone. At 53 the tests below discard 424,327 of the 1,254,122 assignments surviving the [reflection search](README.md), leaving 829,795 undecided at this stage. The [full replay](replay53.md) later resolves every one of these assignments. These counts are assignments of the first word, not pairs or inequivalent classes.
 <!-- /digest -->
 
 ## A common phase for the three digit classes

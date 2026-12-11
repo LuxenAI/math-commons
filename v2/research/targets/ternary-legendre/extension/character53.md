@@ -52,6 +52,6 @@ $$
  B=\prod_{q}\prod_{j=1}^{52}
      (\sigma_{j^{-1}}J_q)^{d_{q,j}}
 $$
-have identical valuations. Indeed $v_{P_{q,k}}(\sigma_t x)=v_{P_{q,kt}}(x)$. Both valuations at $P_{q,k}$ equal $\sum_{j:\ k/j\in H}d_{q,j}$. All valuations away from the support primes vanish. Moreover all conjugates of $A,B$ have modulus one, using $\sum_j d_{q,j}=0$ for each $q$. Their quotient is therefore a unit of the preceding kind.
+have identical valuations. Indeed $v_{P_{q,k}}(\sigma_t x)=v_{P_{q,kt}}(x)$. Both valuations at $P_{q,k}$ equal $\sum_{j:\ k/j\in H}d_{q,j}$. All valuations away from the primes over the supported rational primes vanish. Moreover all conjugates of $A,B$ have modulus one, using $\sum_j d_{q,j}=0$ for each $q$. Their quotient is therefore a unit of the preceding kind.
 
 Now $F(A)=F(r)\sum_{s\in H}\chi(s)=0$. On the other side $F(B)=\sum_{q,j} d_{q,j}\chi(j)c(q)$. Opposite indices contribute equally. Dividing by two gives (1). The [controls](jacobi53.py) test the action of all 52 conjugations on two direct examples, with $c(107)=1748$ and $c(743)=2748$.
