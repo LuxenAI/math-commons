@@ -13,7 +13,7 @@ from pathlib import Path
 
 from flint import fmpz, fmpz_mat
 
-from binary import compatible, matches, partitions, shifts
+from binary import compatible, matches, partitions, shifts, verify_word
 from jacobi53 import CHI, ELL, MOD, P, certified, coefficient, controls, root
 from reflect import parameters
 from sharp53 import BOUND as MINIMUM, primes
@@ -98,7 +98,7 @@ def mate_coefficient(q):
 
 
 def mate_screen(d, stats):
-    """The squarefree +/-1 case suffices for this note. Fail closed otherwise."""
+    """Test the squarefree case directly and lift valuations for repeated factors."""
     n = mate_norm(d)
     if n <= 0:
         stats["nonpositive"] += 1
@@ -106,8 +106,27 @@ def mate_screen(d, stats):
     factors = {int(q): int(e) for q, e in fmpz(n).factor()}
     require(prod(q**e for q, e in factors.items()) == n and all(map(certified, factors)),
             f"unverified factors at {n}")
-    require(all(e == 1 and q % P in (1, P-1) for q, e in factors.items()),
-            f"outside squarefree +/-1 case at {n}")
+    if any(e != 1 or q % P not in (1, P-1) for q, e in factors.items()):
+        from ideals53 import prefilter, candidates
+        local = Counter()
+        pre = prefilter(n, factors, local)
+        tested = passed = 0
+        if pre is not None:
+            forced, split = pre
+            for terms in candidates(n, forced, split, " ".join(map(str, d))):
+                tested += 1
+                if sum(t*CHI[j]*mate_coefficient(q) for q, j, t in terms) % MOD:
+                    continue
+                passed += 1
+                result = compatible(terms)
+                require(result is not None, f"uncertified mate phase {terms}")
+                hit = next(partitions(*result, [17-2*x for x in d]), None)
+                if hit is not None:
+                    raise ArithmeticError(("possible paired word", verify_word(hit, d), d))
+        stats["general patterns"] += tested
+        stats["general phases"] += passed
+        stats["general valuations"] += 1
+        return
     if any(q % P == P-1 and q % 3 == 2 for q in factors):
         stats["inert"] += 1
         return
@@ -168,7 +187,7 @@ def screen(supports, *, verbose=False):
         if verbose:
             print(support, len(zeros), len(ones), total, passed, flush=True)
     require(stats["spectral survivors"] == sum(stats[k] for k in
-            ("inert", "symmetric only", "character", "nonpositive")), "unresolved rows")
+            ("inert", "symmetric only", "character", "nonpositive", "general valuations")), "unresolved rows")
     return stats
 
 

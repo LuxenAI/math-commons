@@ -1,7 +1,7 @@
 # Two asymmetric words with real autocorrelations at length 53
 
 <!-- digest -->
-Suppose both words in a length-53 ternary Legendre pair have real periodic autocorrelation and neither has a reflection center. For each word the denominator norm $R$ of its common phase must either be a prime greater than $2{,}965{,}351$ or exceed $317{,}292{,}557$. This note leaves the intermediate single primes open. The two phases are multiplicatively independent modulo roots of unity and their denominator norms agree modulo 3. Even without assuming reality, an affine relation between the two words forces both autocorrelations to be real, the multiplier to be $\pm23$ and both denominator norms to be 1 modulo 3.
+Suppose both words in a length-53 ternary Legendre pair have real periodic autocorrelation and neither has a reflection center. For each word the denominator norm $R$ of its common phase must exceed $317{,}292{,}557$. The [single-prime replay](singles53.md) completes the composite calculation below. The two phases are multiplicatively independent modulo roots of unity and their denominator norms agree modulo 3. Even without assuming reality, an affine relation between the two words forces both autocorrelations to be real, the multiplier to be $\pm23$ and both denominator norms to be 1 modulo 3.
 <!-- /digest -->
 
 ## Joint ideal restrictions
@@ -77,4 +77,4 @@ The first rejection follows from the [local valuation lemma](order29.md#common-i
 
 Run `python3 -B real_pair.py` with Python 3.12 and python-flint 0.9.0. The [script](real_pair.py) needs the existing `sharp53.txt.gz` in this directory. Lattice reduction only proposes certificates.
 
-For a separate collection of prime supports call `screen([[(q, 1)] for q in primes])`. Each support is a nonempty list of numerator prime occurrences, with the root convention of [character53.md](character53.md). The caller supplies the support coverage. The routine raises on a missing certificate, a mate norm outside the squarefree $\pm1$ case, or a surviving mate pattern. The default calculation does not test single primes above $A$ or composite norms beyond $B$.
+For a separate collection of prime supports call `screen([[(q, 1)] for q in primes])`. Each support is a nonempty list of numerator prime occurrences, with the root convention of [character53.md](character53.md). The caller supplies the support coverage. For repeated factors it uses the full [local valuation test](split53.md). Missing certificates stop the check. The default calculation here covers composites through $B$ and the minimum prime, while the [single-prime replay](singles53.md) treats the higher primes through $B$.
