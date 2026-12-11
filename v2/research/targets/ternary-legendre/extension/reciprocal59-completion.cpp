@@ -1,5 +1,7 @@
-// Period 59, weight 14. Run without arguments for the complete centered representative;
-// optional arguments are first group, exclusive last group, and per-group profile limit.
+// Exhaust the next two binary digits of the ternary pair condition at period 59.
+// Default orbit 14. Select --orbit 15, 16, 17a, or 17b for the others.
+// Explicit words: --word CENTER LOW HIGH, where bit j-1 encodes the coefficient at j (1..29).
+// Optional positional arguments: first group, exclusive last group, per-group profile cap.
 #include <algorithm>
 #include <array>
 #include <cstdint>
@@ -87,23 +89,34 @@ struct Basis {
         return true;
     }
 };
-const int pos[7] = {1, 6, 10, 16, 19, 24, 29}, roots[7] = {1, 3, 1, 2, 2, 2, 2};
+struct Orbit {
+    std::string name;
+    bool center;
+    std::vector<int> pos, roots;
+};
+const std::vector<Orbit> orbits = {{"14", false, {1, 6, 10, 16, 19, 24, 29}, {1, 3, 1, 2, 2, 2, 2}},
+                                   {"15", true, {1, 2, 6, 10, 11, 27, 28}, {1, 2, 1, 2, 2, 2, 3}},
+                                   {"16", false, {1, 2, 3, 12, 18, 21, 23, 27}, {1, 2, 2, 3, 3, 1, 1, 1}},
+                                   {"17a", true, {1, 2, 10, 15, 18, 20, 23, 26}, {1, 3, 2, 3, 2, 2, 1, 2}},
+                                   {"17b", true, {1, 3, 6, 14, 15, 16, 22, 23}, {1, 2, 3, 1, 3, 3, 3, 3}}};
 struct Orientation {
-    int sig;
+    U sig;
     U rhs;
 };
 struct Candidate {
     W T, P0;
-    std::array<W, 50> vars;
+    std::array<W, 59> vars;
     int dim = 0;
 };
 struct Search {
+    const Orbit &orbit;
+    int pairs;
     W m, mm, ones{all, 0};
     U support = 0;
     W diagonal[30][4], kernel_zero[30][4];
-    std::vector<Orientation> signs[128];
+    std::map<int, std::vector<Orientation>> signs;
     Basis trace;
-    // Multiply the ordinary root lift of a Hermitian trace profile by m, then divide by two.
+    // Take the ordinary root lift, multiply in (Z/4)[omega], and divide by two.
     W mhalf(W H) const {
         // Add the physical root products in (Z/4)[omega], in basis 1,omega.
         U alo = 0, blo = 0, ahi = 0, bhi = 0;
@@ -119,9 +132,11 @@ struct Search {
         require(!alo && !blo, "trace is not in kernel");
         return {ahi, bhi};
     }
-    Search() {
-        for (int j = 0; j < 7; j++)
-            m = m ^ herm(pos[j], roots[j]);
+    explicit Search(const Orbit &o) : orbit(o), pairs(o.pos.size()) {
+        if (o.center)
+            m = impulse(0, 1);
+        for (int j = 0; j < pairs; j++)
+            m = m ^ herm(orbit.pos[j], orbit.roots[j]);
         support = m.a | m.b;
         mm = sq(m);
         require(star(m) == m, "center");
@@ -136,11 +151,13 @@ struct Search {
                     continue;
                 trace.insert(pack(mul(m, p)), pack(p));
             }
-        for (int sig = 0; sig < 1 << 14; sig++) {
+        int sum = __builtin_popcountll(m.a & ~m.b) - __builtin_popcountll(m.a & m.b);
+        bool unit = sum % 2 != 0;
+        for (U sig = 0; sig < (U(1) << (2 * pairs + orbit.center)); sig++) {
             W a, cc;
             int alpha = 0, beta = 0, b = 0;
-            for (int j = 0; j < 7; j++) {
-                int i = pos[j];
+            for (int j = 0; j < pairs; j++) {
+                int i = orbit.pos[j];
                 for (int k = 0; k < 2; k++) {
                     int l = k ? 59 - i : i, t = digit(m, l), sgn = (sig >> (2 * j + k) & 1) ? -1 : 1;
                     if (sgn < 0)
@@ -152,14 +169,22 @@ struct Search {
                 if (pair == 1 || pair == 2)
                     b |= 1 << j;
                 if (pair == 3)
-                    cc = cc ^ herm(i, roots[j]);
+                    cc = cc ^ herm(i, orbit.roots[j]);
             }
-            if (alpha != 1 || beta)
+            bool center_minus = orbit.center && (sig >> (2 * pairs) & 1);
+            if (orbit.center) {
+                alpha += center_minus ? -1 : 1;
+                if (center_minus) {
+                    a = a ^ impulse(0, 1);
+                    cc = cc ^ impulse(0, 1);
+                }
+            }
+            if (alpha != int(unit) || beta || (!unit && (sig & 1)))
                 continue;
             signs[b].push_back({sig, pack(mul(a, star(a)) ^ mul(m, cc))});
         }
     }
-    // h is supported on unchanged sites. Fix one root choice for each allowed trace.
+    // Select the initial unchanged letters and describe their Hermitian variations.
     Candidate baseline(W h) const {
         Candidate c;
         for (int i = 0; i <= 29; i++) {
@@ -188,7 +213,7 @@ struct Search {
         }
         return c;
     }
-    static void integral(W m, W T, int sig, std::array<int, 59> &u, std::array<int, 59> &v) {
+    bool integral(W m, W T, U sig, std::array<int, 59> &u, std::array<int, 59> &v) const {
         // Use literal letters: at a changed site with sign +, X=m*omega, Y=m*omega^2.
         std::array<int, 59> x{}, y{};
         int exp[4] = {-1, 0, 1, 2};
@@ -197,12 +222,30 @@ struct Search {
                 x[i] = y[i] = exp[digit(T, i)];
             else
                 x[i] = y[i] = -1;
-        for (int j = 0; j < 7; j++)
+        for (int j = 0; j < pairs; j++)
             for (int k = 0; k < 2; k++) {
-                int i = k ? 59 - pos[j] : pos[j], e = exp[digit(m, i)], flip = (sig >> (2 * j + k)) & 1;
+                int i = k ? 59 - orbit.pos[j] : orbit.pos[j], e = exp[digit(m, i)],
+                    flip = (sig >> (2 * j + k)) & 1;
                 x[i] = (e + 1 + flip) % 3;
                 y[i] = (e + 2 - flip) % 3;
             }
+        if (orbit.center) {
+            int flip = sig >> (2 * pairs) & 1;
+            x[0] = 1 + flip;
+            y[0] = 2 - flip;
+        }
+        bool balanced = true;
+        for (const auto *w : {&x, &y}) {
+            std::array<int, 3> counts{};
+            for (int t : *w) {
+                if (t < 0)
+                    balanced = false;
+                else
+                    ++counts[t];
+            }
+            std::sort(counts.begin(), counts.end());
+            balanced &= (counts == std::array<int, 3>{19, 20, 20});
+        }
         for (int s = 0; s < 59; s++) {
             int counts[3]{};
             for (int j = 0; j < 59; j++)
@@ -214,8 +257,9 @@ struct Search {
             u[s] = counts[0] - counts[2] + 2 - (s ? 0 : 120);
             v[s] = counts[1] - counts[2];
         }
+        return balanced;
     }
-    // The original pair residual is already even. Its half tests the next binary digit.
+    // The original pair residual is even. Its quotient by two tests the next bit.
     static U parity(const std::array<int, 59> &a, const std::array<int, 59> &b) {
         W r;
         for (int j = 0; j < 59; j++) {
@@ -233,18 +277,27 @@ struct Search {
           exact = 0;
         std::map<int, U> dims;
         std::map<int, U> next;
-        for (int b = b0; b < b1; b++) {
-            if (signs[b].empty())
+        U principal_signs = 0;
+        for (const auto &group : signs)
+            principal_signs += group.second.size();
+        int msum = __builtin_popcountll(m.a & ~m.b) - __builtin_popcountll(m.a & m.b);
+        std::cerr << "missing-root sum " << msum << " delta sum " << (msum % 2 != 0)
+                  << " principal orientation groups " << signs.size() << " principal signs "
+                  << principal_signs << " trace rank "
+                  << (59 - 2 * pairs - orbit.center - trace.null.size()) << " nullity " << trace.null.size()
+                  << "\n";
+        for (const auto &[b, members] : signs) {
+            if (b < b0 || b >= b1)
                 continue;
             W bb;
-            for (int j = 0; j < 7; j++)
+            for (int j = 0; j < pairs; j++)
                 if (b >> j & 1)
-                    bb = bb ^ herm(pos[j], roots[j]);
+                    bb = bb ^ herm(orbit.pos[j], orbit.roots[j]);
             U hcode = 0;
             if (!trace.solve(pack(mul(m, bb)), hcode))
                 continue;
             ++groups;
-            ori += signs[b].size();
+            ori += members.size();
             U gprof = 0, gsol = 0, gvalid = 0;
             for (U j = 0; j < std::min(cap, U(1) << trace.null.size()); j++) {
                 if (j)
@@ -255,7 +308,7 @@ struct Search {
                 auto c = baseline(h);
                 require((c.T ^ star(c.T)) == h, "baseline trace");
                 U rhs = pack(ones ^ mm ^ mul(c.T, star(c.T)) ^ mhalf(h ^ bb) ^ mul(m, c.P0));
-                // The linear part of the residual is P squared + hP + mP_zero in GF(4).
+                // The variation is P squared + hP + mP_zero.
                 Basis lift;
                 for (int l = 0; l < c.dim; l++) {
                     W p = c.vars[l];
@@ -267,7 +320,7 @@ struct Search {
                     lift.insert(pack(y), U(1) << l);
                 }
                 if (j < 4) {
-                    auto rr = signs[b].front();
+                    auto rr = members.front();
                     std::array<int, 59> a, v;
                     integral(m, c.T, rr.sig, a, v);
                     require(parity(a, v) == (rhs ^ rr.rhs), "literal full baseline");
@@ -285,7 +338,7 @@ struct Search {
                     require(parity(a, v) == (rhs ^ rr.rhs ^ pack(sq(p) ^ mul(h, p) ^ mul(m, z0))),
                             "literal variation");
                 }
-                for (auto sr : signs[b]) {
+                for (auto sr : members) {
                     ++systems;
                     U masks = 0;
                     if (!lift.solve(rhs ^ sr.rhs, masks))
@@ -303,13 +356,11 @@ struct Search {
                         if ((T.a | T.b) != (all ^ support))
                             continue;
                         ++allowed;
-                        if (__builtin_popcountll(T.a & ~T.b) != 15 ||
-                            __builtin_popcountll(T.b & ~T.a) != 15)
+                        std::array<int, 59> a, v;
+                        if (!integral(m, T, sr.sig, a, v))
                             continue;
                         ++balanced;
                         ++gvalid;
-                        std::array<int, 59> a, v;
-                        integral(m, T, sr.sig, a, v);
                         require(parity(a, v) == 0, "literal lifted residual");
                         int err = 0, mod4 = 0;
                         for (int s = 1; s < 59; s++) {
@@ -325,7 +376,7 @@ struct Search {
                     }
                 }
             }
-            std::cerr << "group " << b << " signs " << signs[b].size() << " trace profiles " << gprof
+            std::cerr << "group " << b << " signs " << members.size() << " trace profiles " << gprof
                       << " lifted " << gsol << " balanced " << gvalid << "\n";
         }
         std::cout << "trace nullity " << trace.null.size() << " groups " << groups << " signs " << ori
@@ -340,9 +391,52 @@ struct Search {
 };
 int main(int argc, char **argv) {
     try {
-        Search s;
-        int lo = argc > 1 ? std::stoi(argv[1]) : 0, hi = argc > 2 ? std::stoi(argv[2]) : 128;
-        U cap = argc > 3 ? std::stoull(argv[3]) : ~U(0);
+        Orbit input = orbits.front();
+        int index = 1;
+        if (argc > 1 && std::string(argv[1]) == "--orbit") {
+            require(argc >= 3, "--orbit requires 14,15,16,17a,17b");
+            const std::string name = argv[2];
+            auto it =
+                std::find_if(orbits.begin(), orbits.end(), [&](const auto &o) { return o.name == name; });
+            require(it != orbits.end(), "unknown orbit name");
+            input = *it;
+            index = 3;
+        } else if (argc > 1 && std::string(argv[1]) == "--word") {
+            require(argc >= 5, "--word requires center low-mask high-mask");
+            const std::string center = argv[2];
+            require(center == "0" || center == "1", "center must be 0 or 1");
+            auto parse = [](std::string arg) {
+                size_t used = 0;
+                U v = std::stoull(arg, &used, 0);
+                require(used == arg.size() && v < (U(1) << 29), "expected a 29-bit unsigned mask");
+                return v;
+            };
+            U low = parse(argv[3]), high = parse(argv[4]);
+            input = {"custom", center == "1", {}, {}};
+            for (int i = 0; i < 29; i++) {
+                int c = ((low >> i) & 1) + 2 * ((high >> i) & 1);
+                if (c) {
+                    input.pos.push_back(i + 1);
+                    input.roots.push_back(c);
+                }
+            }
+            require(input.center || !input.pos.empty(), "the zero difference is excluded");
+            index = 5;
+        }
+        require(argc <= index + 3, "too many group/profile arguments");
+        Search s(input);
+        int groups = 1 << s.pairs;
+        int lo = argc > index ? std::stoi(argv[index]) : 0,
+            hi = argc > index + 1 ? std::stoi(argv[index + 1]) : groups;
+        U cap = argc > index + 2 ? std::stoull(argv[index + 2]) : ~U(0);
+        require(lo >= 0 && lo < hi && hi <= groups, "group range");
+        if (input.name != "14") {
+            std::cout << "orbit " << input.name << " center " << input.center
+                      << " positive positions:roots";
+            for (unsigned k = 0; k < input.pos.size(); k++)
+                std::cout << " " << input.pos[k] << ":" << input.roots[k];
+            std::cout << "\n";
+        }
         s.run(lo, hi, cap);
     } catch (const std::exception &e) {
         std::cerr << e.what() << "\n";

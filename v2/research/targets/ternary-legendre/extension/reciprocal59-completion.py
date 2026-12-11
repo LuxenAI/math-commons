@@ -1,18 +1,33 @@
-"""Independent, literal positive and exhaustive small-completion controls for the 59-point lift."""
-from itertools import product
+"""Literal planted and exhaustive tiny-domain controls for the period-59 lifting equations.
+
+Use --discover to reconstruct the five centered orbit representatives from an irreducible
+factor, and --orbit all to exercise the carry at every weight.
+"""
+from itertools import product, combinations
+from collections import defaultdict
+from argparse import ArgumentParser
 from functools import reduce
 from operator import xor
 
 P = 59
-POSITIONS = (1,6,10,16,19,24,29)
-ROOTS = (1,3,1,2,2,2,2)
+ORBITS = {
+    "14": (0,(1,6,10,16,19,24,29),(1,3,1,2,2,2,2)),
+    "15": (1,(1,2,6,10,11,27,28),(1,2,1,2,2,2,3)),
+    "16": (0,(1,2,3,12,18,21,23,27),(1,2,2,3,3,1,1,1)),
+    "17a": (1,(1,2,10,15,18,20,23,26),(1,3,2,3,2,2,1,2)),
+    "17b": (1,(1,3,6,14,15,16,22,23),(1,2,3,1,3,3,3,3)),
+}
 BAR = (0,1,3,2)
 MUL = ((0,0,0,0),(0,1,2,3),(0,2,3,1),(0,3,1,2))
 EXP = (None,0,1,2)
-S = set(POSITIONS) | {P-i for i in POSITIONS}
-m = [0]*P
-for i,t in zip(POSITIONS,ROOTS):
-    m[i],m[-i] = t,BAR[t]
+def configure(orbit):
+    global CENTER, POSITIONS, ROOTS, S, m
+    CENTER,POSITIONS,ROOTS = ORBITS[orbit]
+    S = set(POSITIONS) | {P-i for i in POSITIONS} | ({0} if CENTER else set())
+    m = [0]*P
+    m[0]=CENTER
+    for i,t in zip(POSITIONS,ROOTS):
+        m[i],m[-i] = t,BAR[t]
 
 
 def check(ok, msg):
@@ -83,7 +98,8 @@ class Basis:
 
 def orientations():
     groups={}
-    for mask in range(1<<14):
+    principal_mod_two = (m.count(1)-m.count(3))%2
+    for mask in range(1<<(len(POSITIONS)*2+CENTER)):
         a=[0]*P
         u=v=b=0
         for j,i in enumerate(POSITIONS):
@@ -95,7 +111,11 @@ def orientations():
                 v+=sign*((m[r]==2)-(m[r]==3))
             if ((mask>>(2*j))&3) in (1,2):
                 b|=1<<j
-        if (u,v)==(1,0):
+        if CENTER:
+            neg=(mask>>(2*len(POSITIONS)))&1
+            u+=1-2*neg
+            a[0]=neg
+        if (u,v)==(principal_mod_two,0) and (principal_mod_two or not (mask&1)):
             groups.setdefault(b,[]).append((mask,a))
     return groups
 
@@ -225,13 +245,20 @@ def stage_controls(T,a,h):
     return len(actual),len(out)
 
 
-def run():
+def run(orbit):
+    configure(orbit)
     groups=orientations()
-    check(len(groups)==64 and sum(map(len,groups.values()))==1126,"deficiency and orientation")
+
     basis=trace_basis()
-    check(len(basis.rows)==29 and len(basis.null)==16,"trace rank and nullity")
+
     controls=[]
-    for b in (0,1,62,125):
+    possible = [b for b in sorted(groups) if not basis.reduce(pack(mul(m,add(groups[b][0][1],
+                                                                           dagger(groups[b][0][1])))))[0]]
+    if orbit=="14":
+        check(len(possible)==64 and sum(map(len,groups.values()))==1126,"orientation census")
+        check(len(basis.rows)==29 and len(basis.null)==16,"trace dimension")
+    sample=(0,1,62,125) if orbit=="14" else [possible[i] for i in (0,1,len(possible)//2,-1)]
+    for b in sample:
         _,a=groups[b][0]
         bb=add(a,dagger(a))
         rem,hcode=basis.reduce(pack(mul(m,bb)))
@@ -243,10 +270,61 @@ def run():
         T=representative(h)
         check(residual(T,a)==0,"direct mod-four baseline")
         controls.append(stage_controls(T,a,h))
-    print("orientation groups",len(groups),"signs",sum(map(len,groups.values())),
+    print("orbit",orbit,"orientation groups",len(groups),"signs",sum(map(len,groups.values())),
+          "trace-compatible groups",len(possible),"compatible signs",sum(len(groups[b]) for b in possible),
           "mod-four rank",len(basis.rows),"nullity",len(basis.null))
     print("literal tiny-domain sizes at mod four and eight",controls)
 
 
+def discover():
+    F=tuple(map(int,"131132103132113211321201321121"))
+    bar=BAR; mt=MUL
+    polynomial=[0]*59
+    for i,x in enumerate(F):
+        for j,y in enumerate(F):
+            polynomial[i+j]^=MUL[x][BAR[y]]
+    check(polynomial==[1]*59 and next(i for i in range(1,59) if pow(4,i,59)==1)==29,
+          "two irreducible primitive factors")
+    def enc(a):return sum(v<<(2*i) for i,v in enumerate(a))
+    z=[1]+[0]*28;pc=[]
+    for _ in range(59):
+     pc.append([enc([mt[c][s] for s in z]) for c in range(4)])
+     hi=z[-1];z=[a^mt[hi][b] for a,b in zip([0]+z[:-1],F)]
+    check(z==[1]+[0]*28,"order of primitive root")
+    w=[[pc[j][c]^pc[-j][bar[c]] for c in range(4)] for j in range(30)]
+    def terms(k):
+     for ids in combinations(range(2,30),k):
+      for cs in product((1,2,3),repeat=k):
+       yield reduce(xor,(w[j][c] for j,c in zip(ids,cs))),tuple(zip(ids,cs))
+    def canonical(p):
+     v=[0]*59
+     for i,c in p:v[i]=c;v[-i]=bar[c]
+     return min(tuple((i,v[i*d%59]) for i in range(1,30) if v[i*d%59]) for d in [pow(4,k,59) for k in range(29)])
+    h=defaultdict(list)
+    for k,p in terms(3):h[k].append(p)
+    ans=defaultdict(set);count=defaultdict(int)
+    for size in (3,4):
+     for v,p in terms(size):
+      for c in (1,2,3):
+       for center in (0,1):
+        key=v^w[1][c]^center
+        for q in h.get(key,()):
+         if q[-1][0]>=p[0][0]:continue
+         a=((1,c),)+q+p;ans[(center,size+4)].add(canonical(a));count[center,size+4]+=1
+    expected=defaultdict(set)
+    for center,positions,roots in ORBITS.values():
+        expected[center,len(positions)].add(canonical(tuple(zip(positions,roots))))
+    check(ans==expected,"anchored reciprocal difference orbits")
+    check(dict(count)=={(0,7):7,(1,7):7,(0,8):8,(1,8):16},"anchored counts")
+    for key in sorted(ans):
+        print("center/pairs",key,"anchored",count[key],"classes",len(ans[key]))
+
 if __name__=="__main__":
-    run()
+    parser=ArgumentParser(description=__doc__)
+    parser.add_argument("--orbit",choices=tuple(ORBITS)+("all",),default="14")
+    parser.add_argument("--discover",action="store_true",help="independently regenerate the five orbit representatives")
+    args=parser.parse_args()
+    if args.discover:
+        discover()
+    for orbit in (ORBITS if args.orbit=="all" else (args.orbit,)):
+        run(orbit)
