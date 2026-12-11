@@ -44,6 +44,8 @@
       "research/targets/ternary-legendre/family/k-repeat.md",
       "research/targets/ternary-legendre/family/k-square.md",
       "research/targets/ternary-legendre/family/k-same.md",
+      "research/targets/ternary-legendre/family/k-opposite.md",
+      "research/targets/ternary-legendre/family/k-opposite-search.md",
       "research/targets/ternary-legendre/family/tilings.md",
       "research/targets/ternary-legendre/census/bundle-receipt.json",
       "research/targets/ternary-legendre/census/README.md",
