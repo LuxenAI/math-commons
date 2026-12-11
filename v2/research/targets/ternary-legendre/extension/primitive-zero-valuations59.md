@@ -1,5 +1,7 @@
 # Lifting a period-59 phase and shift alignment modulo four
 
+The [projective census](singular59-census.md) now excludes the case of singular rows in a physical pair at 59. The conditional calculations below describe the local restrictions.
+
 Among the 177 relative phase rotations and cyclic shifts of a period-59 ternary Legendre pair, **at most one alignment can make the difference vanish modulo four at a primitive place above two**. Such an alignment is possible only when both words already vanish modulo two at that place. If both words are units there, every alignment which matches modulo two has valuation exactly one. No alignment of physical words can match modulo 64 at either primitive place.
 
 ## The next binary digit

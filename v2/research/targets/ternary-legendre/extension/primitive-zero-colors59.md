@@ -36,7 +36,7 @@ A [standalone check](primitive-zero-colors59.py) enumerates all 5,775 unlabelled
 \[
      570831255185130367,\qquad 1118844439888000,\qquad 4510652678405120
 \]
-give an explicit singular row. The first mask is deficient and reflected. Reflection exchanges the other two, so the whole row has a symmetry that excludes it from a Legendre pair. The control recovers the partition from each color after all 58 dilations and three translations. Existence of a singular pair at 59 remains open.
+give an explicit singular row. The first mask is deficient and reflected. Reflection exchanges the other two, so the whole row has a symmetry that excludes it from a Legendre pair. The control recovers the partition from each color after all 58 dilations and three translations. The [full census](singular59-census.md) excludes all singular pairs at 59.
 
 ~~~sh
 python3 -IB primitive-zero-colors59.py

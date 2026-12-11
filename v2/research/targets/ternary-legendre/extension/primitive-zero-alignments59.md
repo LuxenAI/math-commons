@@ -1,5 +1,7 @@
 # Counting relative alignments with a primitive zero at 59
 
+The [projective census](singular59-census.md) now excludes the case of singular rows in a physical pair at 59. The conditional calculations below describe the local restrictions.
+
 Let $X,Y$ be the two words of a ternary Legendre pair of period 59. Reduce their cube-root entries modulo two and fix $Y$. For each phase $\lambda\in\mathbb F_4^\times$ and shift $a\in\mathbb Z/59$, form
 \[
  D_{\lambda,a}(Z)=Y(Z)-\lambda Z^aX(Z)\quad\text{in }R=\mathbb F_4[Z]/(Z^{59}-1).

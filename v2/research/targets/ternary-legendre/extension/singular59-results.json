@@ -1,0 +1,355 @@
+{
+  "audit": {
+    "affine": 784643,
+    "complementary": 0,
+    "labelled": 2682700854,
+    "profiles": 784643
+  },
+  "census": {
+    "avoider": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      59
+    ],
+    "cover": [
+      {
+        "blocks": 51330,
+        "nodes": [
+          1,
+          35,
+          279,
+          41,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "width": 3
+      },
+      {
+        "blocks": 205320,
+        "nodes": [
+          1,
+          37,
+          558,
+          2835,
+          1761,
+          19,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "width": 4
+      },
+      {
+        "blocks": 205320,
+        "nodes": [
+          1,
+          40,
+          792,
+          9567,
+          66777,
+          194933,
+          97766,
+          1403,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "width": 5
+      }
+    ],
+    "cpp_sha256": [
+      "58feae63ff59dc4b2c946306623021a1e77b9d1e87e89cd493af84f0dcf251c0",
+      "434ecce0d0f2ebfd2b078bbd744b21bdd93e60b589535b756e60bf4c7ff14a18"
+    ],
+    "cuts": [
+      {
+        "balanced": 42,
+        "left": 0,
+        "physical": 77,
+        "sha256": "a1eecd59d92d0f7a59c76c3661095cf2b3b304824a95365a2e542dfe3ac910df",
+        "tested": 626760
+      },
+      {
+        "balanced": 1046,
+        "left": 1,
+        "physical": 2079,
+        "sha256": "bc85bed1a2fb7693e3c5efa14ef7c6cdbbc10a93bd5a05f3c64015716e007874",
+        "tested": 16919570
+      },
+      {
+        "balanced": 11625,
+        "left": 2,
+        "physical": 23287,
+        "sha256": "4bd08609b59ab4cfdf282c483b804e5b6aa69cbf69c04f60ef5321eb93d51b00",
+        "tested": 190678272
+      },
+      {
+        "balanced": 73295,
+        "left": 3,
+        "physical": 145702,
+        "sha256": "9b970afaf278d3ab0dfb10145657cab261480c58a40b5f700aa95a9dfa34ff8a",
+        "tested": 1191737419
+      },
+      {
+        "balanced": 284471,
+        "left": 4,
+        "physical": 566656,
+        "sha256": "4ed12ac4a8230175a4c46bca86f06a69b5545b9be58def5ffa0c09b329903726",
+        "tested": 4626774258
+      },
+      {
+        "balanced": 725567,
+        "left": 5,
+        "physical": 1445632,
+        "sha256": "93279ee346d713a50dd4ad70b95594f389e10c71c3aebd15814ce583c9e09d0b",
+        "tested": 11824016408
+      },
+      {
+        "balanced": 1262508,
+        "left": 6,
+        "physical": 2518398,
+        "sha256": "bf4c5bf790575803280248612d40a927d371f77dd9d2bdec2e45201e56365663",
+        "tested": 20536377338
+      },
+      {
+        "balanced": 1514010,
+        "left": 7,
+        "physical": 3019352,
+        "sha256": "aabf364e4f84664f2762c08b7ba37ad8a6a6609ecc9473276e664f79fb7c3623",
+        "tested": 24643722086
+      },
+      {
+        "balanced": 1260783,
+        "left": 8,
+        "physical": 2514356,
+        "sha256": "99b0e17fd5a58f9a8111600b8c5f1bbb68f32f663689c25f93305e5adf8f2681",
+        "tested": 20536364000
+      },
+      {
+        "balanced": 728204,
+        "left": 9,
+        "physical": 1449207,
+        "sha256": "1acfd765a71c2dc24d5cd423dc261d61be71a278c0ee884cab791908fdf6d455",
+        "tested": 11823982627
+      },
+      {
+        "balanced": 284461,
+        "left": 10,
+        "physical": 566595,
+        "sha256": "0b774b9dff823d95d965f1dd04348276cb922fe5557ad50e52133f15f6815c4f",
+        "tested": 4626765204
+      },
+      {
+        "balanced": 73475,
+        "left": 11,
+        "physical": 146060,
+        "sha256": "12f5239a36a2af6a57d00cebdf1308fc226856758c96d83176d50a43b37bc2fb",
+        "tested": 1191728752
+      },
+      {
+        "balanced": 11754,
+        "left": 12,
+        "physical": 23485,
+        "sha256": "d737d509d54cc6abfcf4408a898aca12bb36c99574bca1b54c2f2791fa7177ba",
+        "tested": 190679388
+      },
+      {
+        "balanced": 1123,
+        "left": 13,
+        "physical": 2136,
+        "sha256": "c61e6109fe03e658bb7547c352d2c6567cae6dab4cb89ffd4153bd283d8bca11",
+        "tested": 16920404
+      },
+      {
+        "balanced": 36,
+        "left": 14,
+        "physical": 72,
+        "sha256": "d78d64d5baa80fa9758e260ca557c108e9aae9aa952f632630bc7b958dbafaa3",
+        "tested": 626844
+      }
+    ],
+    "expansion": {
+      "affine": 784643,
+      "anchored": 6232400,
+      "labelled": 2682700854,
+      "projective": 13518,
+      "sha256": "33857c35cb70ee96b6af547ca9d526567638fd0bb50a8207a5aa28c26aec6b32",
+      "stabilizers": {
+        "1": 783271,
+        "2": 1372
+      }
+    },
+    "totals": {
+      "balanced": 6232400,
+      "physical": 12423094,
+      "tested": 101417919330
+    },
+    "unfiltered": 3245372870670
+  },
+  "interleaved": [
+    {
+      "balanced": 29,
+      "left": 0,
+      "physical": 72,
+      "tested": 626536
+    },
+    {
+      "balanced": 989,
+      "left": 1,
+      "physical": 1990,
+      "tested": 16925682
+    },
+    {
+      "balanced": 11754,
+      "left": 2,
+      "physical": 23449,
+      "tested": 190678464
+    },
+    {
+      "balanced": 72445,
+      "left": 3,
+      "physical": 145127,
+      "tested": 1191769901
+    },
+    {
+      "balanced": 284285,
+      "left": 4,
+      "physical": 567250,
+      "tested": 4626772650
+    },
+    {
+      "balanced": 726747,
+      "left": 5,
+      "physical": 1450200,
+      "tested": 11824035458
+    },
+    {
+      "balanced": 1262798,
+      "left": 6,
+      "physical": 2518026,
+      "tested": 20536367390
+    },
+    {
+      "balanced": 1516118,
+      "left": 7,
+      "physical": 3019914,
+      "tested": 24643686914
+    },
+    {
+      "balanced": 1261666,
+      "left": 8,
+      "physical": 2512774,
+      "tested": 20536348272
+    },
+    {
+      "balanced": 725474,
+      "left": 9,
+      "physical": 1446733,
+      "tested": 11823975999
+    },
+    {
+      "balanced": 284314,
+      "left": 10,
+      "physical": 566153,
+      "tested": 4626754908
+    },
+    {
+      "balanced": 73056,
+      "left": 11,
+      "physical": 145930,
+      "tested": 1191747556
+    },
+    {
+      "balanced": 11556,
+      "left": 12,
+      "physical": 23231,
+      "tested": 190677324
+    },
+    {
+      "balanced": 1128,
+      "left": 13,
+      "physical": 2167,
+      "tested": 16925600
+    },
+    {
+      "balanced": 41,
+      "left": 14,
+      "physical": 78,
+      "tested": 626676
+    }
+  ],
+  "match": {
+    "candidates": [],
+    "groups_by_size": {
+      "1": 720537,
+      "2": 30683,
+      "3": 888,
+      "4": 19
+    },
+    "masks_sha256": "33857c35cb70ee96b6af547ca9d526567638fd0bb50a8207a5aa28c26aec6b32",
+    "matched_through": [
+      818104,
+      5245,
+      863,
+      141,
+      24,
+      7,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "norm_orbits": 752127,
+    "rows": 784643
+  }
+}

@@ -1,5 +1,7 @@
 # A binary quotient for two singular rows at 59
 
+The [projective census](singular59-census.md) now excludes the case of singular rows in a physical pair at 59. The conditional calculations below describe the local restrictions.
+
 Suppose the rows of a period-59 ternary Legendre pair vanish modulo two at a common primitive factor. Rotate their alphabets separately to name each deficient letter 1, and write \(A,B\) for the binary indicators of their 19-site deficient classes. Then
 \[
                          AA^*=BB^*
