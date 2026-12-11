@@ -9,6 +9,8 @@
 
 #ifdef CHECK_MATE_NORMS
 #include "prime.hpp"
+#elif defined(CHECK_MATE_59)
+#include "prime59.hpp"
 #endif
 
 using namespace std;
@@ -48,6 +50,9 @@ void store(Mask zeros, Mask ones) {
     }
 #ifdef CHECK_MATE_NORMS
     spectral::check(diff);
+    return;
+#elif defined(CHECK_MATE_59)
+    spectral59::check(diff);
     return;
 #endif
     // Store the smallest rotation of each sign separately, including ties.
@@ -149,6 +154,8 @@ int main() {
     h = (p + 1) / 3;
 #ifdef CHECK_MATE_NORMS
     if (p != 53 || g != 2) return 1;
+#elif defined(CHECK_MATE_59)
+    if (p != 59 || g != 2) return 1;
 #endif
     full = (Mask(1) << p) - 1;
     for (int i = 0, j = 1; i < m; ++i, j = j * g % p) {
@@ -171,11 +178,17 @@ int main() {
         } while (c > code);
         if (c == code) scan(code, size);
     }
+#ifdef CHECK_MATE_59
+    spectral59::finish();
+    cout << "# grid ";
+#endif
     cout << p << " " << zero_sets << " " << orbits << " " << orbits * choices.size()
          << " " << after_zero << " " << after_bins << endl;
 #ifdef CHECK_MATE_NORMS
     spectral::finish();
     return 0;
+#elif defined(CHECK_MATE_59)
+    return !cout;
 #endif
     sort(entries.begin(), entries.end(), [](const auto& a, const auto& b) {
         return a.profile < b.profile;

@@ -1,7 +1,7 @@
 # An affine symmetry obstruction at 53 and 59
 
 <!-- digest -->
-At 53 **both words** of a ternary Legendre pair must have trivial affine stabilizers. At 59 **at least one word** must. These statements allow simultaneous permutations of the symbols. A [spectral search](conjugate.md) excludes a conjugate reflection on either component at both lengths. At 53 the [single-reflection proof](split53.md) and [complete replay](replay53.md) exclude an ordinary reflection even against an arbitrary mate. The unrestricted existence questions remain open here.
+At 53 **both words** of a ternary Legendre pair must have trivial affine stabilizers. At 59 **at least one word** must. These statements allow simultaneous permutations of the symbols. A [spectral search](conjugate.md) excludes a conjugate reflection on either component at both lengths. At 53 the [single-reflection proof](split53.md) and [complete replay](replay53.md) exclude an ordinary reflection even against an arbitrary mate. At 59, a [partial one-reflection replay](replay59.md) covers the first 1,835,008 of the 7,420,209 rows surviving the norm range and small-prime tests. Both unrestricted existence questions remain open here.
 <!-- /digest -->
 
 A symmetry means an affine permutation of the positions $j\mapsto uj+t$ and a permutation of the three symbols carrying a word to itself. Each word is allowed its own symmetry, center and symbol permutation. The finite comparison on this page excludes pairs of reflection-symmetric words. The mixed and conjugate-reflected two-word types are excluded algebraically. A stronger [one-word bound](conjugate.md) gives the exact minimum peak power for conjugate reflections.
