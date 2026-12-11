@@ -35,3 +35,5 @@ The circulant rank over $\mathbb F_4$ is the rank of multiplication by $D_{\lamb
 In the 177-alignment case, exactly 59 differences have rank 29 and 118 have rank 30. The weight of each difference counts the disagreeing positions at that alignment, so the [short-difference bounds](asymmetric59-lift.md) apply individually to every alignment identified by the test.
 
 The [lift to cyclotomic integers](primitive-zero-valuations59.md) shows that at most one of these alignments can match modulo four at a primitive place. An alignment of valuation five must change at least 32 positions.
+
+In the 177-alignment case, [any one color determines its entire row partition](primitive-zero-colors59.md). All six color classes in the pair must therefore belong to different affine orbits with trivial stabilizers.
