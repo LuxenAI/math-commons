@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "pins": {
+    "source": "f1d943d95099ebacdce268d5e421021b4e0dfbeabc022288d0a3bf383cf33acd",
+    "layout": "fc429ec2ea7a89c4bab5231ffa78815f1c14f87bf0692062350713a19a9aeda7",
+    "frontier": "c6646d30dd165f9db1603620941856f45f0d8e08d84ba8f8816a13ded9e6c0da",
+    "norm_receipt": "19c5156ba86b9287c7336a7d0f5d58ba6e1f2d4350f18a709ecd2573776112d0"
+  },
+  "orbits": [
+    {
+      "index": 0,
+      "planes": [
+        111820669440,
+        46443646220763649
+      ],
+      "changes": 15,
+      "orientations": 777,
+      "tasks": 777,
+      "counts": {
+        "phases": 417148699401,
+        "consistent": 104287089382,
+        "nonzero": 1328809,
+        "balanced": 90279,
+        "exact": 0
+      },
+      "pairs": [],
+      "task_sha256": "1448d3daeef34cab76a5b0d0df72c0c9f92e9a0f86ae07a1cc192d747c6e86f3"
+    }
+  ]
+}
