@@ -1,12 +1,16 @@
 # Smaller QR symbols with fixed bytes
 
-**The [shortest forward exit](SHORTEST_EXIT.md) on one single-byte
-page takes 283 bits.** The example keeps all 15 characters and 21 bytes.
+**The [shortest forward exit](ONE_ASSIGNMENT.md) on one final
+declared assignment takes 283 bits.** This covers multibyte pages
+and optional mode changes. The example keeps all 15 characters and 21 bytes.
 At H the optimized base costs 480 bits and needs a 41×41 grid. The
 expanded version fits 33×33, saving 35.2% of the grid area. Removing
 the cap on excess bytes saves four bits in this family at versions 1–9.
 The exact minima at the two wider count widths stay at 315 and 317.
-Both readers passed. Historical priority is unverified.
+In reverse the minima are **309, 343 and 345 bits**. A single example
+reaches all three. At Q its optimized base needs version 6 and the
+expanded symbol fits version 4. Both readers passed. The bounds apply
+to the specified shared Hanzi pattern. Historical priority is unverified.
 
 **All 160 minimum grid sizes are determined** for the two encoder
 grammars, across 40 starting versions and four correction levels.

@@ -62,11 +62,12 @@ def passes(rules,wrap,limit,budget,*,ascii_cost=0,edges_for=arcs,states=N,trace=
     roots=set()
     for x,y,d in rules:
         y=y[0]
-        assert len(x)<=3 and y>=128 and x[0]>=128
+        assert len(x)<=3 and y>=128 and max(x)>=128
         if budget is None:
             d=0
         if len(x)>1 and x.endswith(bytes([y])):
             assert len(x)==2
+            assert x[0]>=128
             roots.add((x[0],d))
         assert min(x)>=64
         choices.add((x if weighted else bytes(b if b>=128 else 0 for b in x),y,d))

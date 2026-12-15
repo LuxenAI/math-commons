@@ -16,9 +16,10 @@ PAGES=(7,21,22,23)
 LIMIT=112
 
 
-def fronts(band,cap):
+def fronts(band,cap,direction=1):
     """Lower cost to reach a queue on S after the required dot."""
-    exact,longer,initial=catalog(dict(alphabet()),1)
+    assert direction in (1,-1)
+    exact,longer,initial=catalog(dict(alphabet()),direction)
     step=price_for_band(band)
     buckets=[[] for _ in range(cap+1)]
     seen=set()
@@ -46,12 +47,13 @@ def fronts(band,cap):
             if hit and paid+13>cap:
                 continue
             if not hit:
-                for y in identities(q):
+                for w in identities(q[::direction],direction<0):
+                    y=w[::direction]
                     add(q[len(y):]+y,26,4,False,paid+step(e,m,26,4,y))
             for n in range(1,min(3,len(q))+2):
                 row=longer.get(q,()) if n>min(3,len(q)) else exact.get(q[:n],())
                 for x,y,a,b,dot in row:
-                    if hit and a!=30:
+                    if a==0 or (hit and a!=30):
                         continue
                     t=paid+step(e,m,a,b,y)
                     if t>cap or len(q)+len(y)<=len(x) or not (q+y).startswith(x):
