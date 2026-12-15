@@ -65,3 +65,35 @@ and zero reverse visits. After the [setup](README.md) run
 
 The check uses the existing initial Hanzi lemma. No historical
 priority is claimed.
+
+## One missing opening at 663 bits for L
+
+In [row 301](l663.py) of the 663-bit L search the original
+opening cost is again 116, the retained cost 104 and the flag
+six. There are 23 native cells, zero non-ASCII Byte excess and
+room for at most 30 high Byte words, one ASCII character and
+one greedy join. The remaining charge is
+
+    663 − 116 − 13 × 23 = 248.
+
+The ASCII character must be present, since 30 high Byte words
+supply only 240 bits. A lone Numeric or Alphanumeric character
+leaves a nonmultiple of eight, forcing one Byte ASCII and 30
+high Byte words. The [profile replay](out/replay-L663-profile.txt)
+recovers all eight possible source rows.
+
+The same initial-alignment argument now gives 23 − n ≤ 1 − v + 1.
+The relaxed contact at forward visit 7,475,955 uses n = 13 and
+v = 1. Omitting ten initial native cells would force at least nine
+additional joins. For the standalone 43-scalar interior the
+[strict price](out/l663/strict.png) is 1,456 bits at 8-L and the
+[expanded price](out/l663/expanded.png) is 513 at 4-L. Both readers
+accept both symbols. This interior does not supply a strict 10-L
+candidate.
+
+The [refined replay](out/replay-L663-301.txt) excluded the whole
+row with 14,563,336 forward visits and zero reverse visits. The
+other 663-bit rows require separate checks. Run
+
+    python3 expanded_prices.py --case L 663 --tight --rows 301 301
+    python3 l663.py

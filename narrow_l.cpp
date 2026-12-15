@@ -1891,6 +1891,14 @@ struct Tight {
             int d=s.d+e.d, k=s.k+e.k;
             int n=s.pairs+(!e.byte), m=s.count+e.byte;
             if (d>lim.d || k>lim.k || n>lim.cells || m>lim.words) return;
+#if QR_FORWARD_M == 550 || (QR_REVERSE82 == 663 && QR_NARROW == 1857)
+            // A single missing opening with no excess. See ASCII6.md.
+            if (!reverse && lim.full==6 && j==104 && !lim.t && lim.ascii==1 &&
+                    ((QR_NARROW==1457 && lim.cells==18 && lim.words==24) ||
+                     (QR_NARROW==1857 && lim.cells==23 && lim.words==30)) &&
+                    lim.u==1 && (e.page<=18 || (e.page>=21 && e.page<=24)) &&
+                    lim.cells-n>lim.u-s.u-bool(common)+1) return;
+#endif
 #ifdef QR_FORWARD_M
             if (forwardM(e.page,j,n,s.u+bool(common))) return;
 #if QR_FORWARD_M == 551
@@ -1900,12 +1908,6 @@ struct Tight {
                 if (special551(82) && (initialPage==26 || initialPage==28)
                         && lim.cells!=n) return;
             }
-#endif
-#if QR_FORWARD_M == 550
-            if (!reverse && lim.full==6 && j==104 && !lim.t && lim.ascii==1 &&
-                    lim.cells==18 && lim.words==24 && lim.u==1 &&
-                    (e.page<=18 || (e.page>=21 && e.page<=24)) &&
-                    lim.cells-n>lim.u-s.u-bool(common)+1) return;
 #endif
             if (!reverse && j==128 && full128() && (e.page<=18 || (e.page>=21 && e.page<=24)) &&
                     ((lim.t && !extra) || 14-n>lim.u-s.u-bool(common)+1)) return;
