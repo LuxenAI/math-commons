@@ -46,7 +46,9 @@ def check_split():
         assert potential(False, m, True) <= 0 and potential(True, m, False) <= 0
 
 
-def prove(exe, records, codec, left, power):
+def prove(exe, records, codec, left, power, *, floor=FLOOR, slope=0):
+    # For a multiple-of-four slope, 4Y-G-slope*t is still a multiple of four.
+    assert floor % 4 == slope % 4 == 0 and 0 <= slope < 24
     starts = {(x, y, mode) for x, y, mode, *_ in records
               if len(y) > len(x) and y.startswith(x)}
     assert len(starts) == 3 and all(mode == 13 for _, _, mode in starts)
@@ -55,13 +57,13 @@ def prove(exe, records, codec, left, power):
     for x, y, mode, bad, _, mask in sorted(records, key=lambda t: (t[4], t)):
         assert 1 <= len(x) <= 3 and 1 <= len(y) <= 3 and mask
         assert not bad or mode == 13
-        cost = SCALE * (24*(len(y)-1) if mode == 4 else 12)
+        cost = SCALE * ((24-slope)*(len(y)-1) if mode == 4 else 12)
         if codec == 3:
             cost += sum(WEIGHT[b] for b in x) - sum(WEIGHT[b] for b in y)
         assert cost >= 0 and (codec == 20 or x == y or cost)
         rows.append(f'{x.hex()} {y.hex()} {mode} {int(bad)} {cost} {mask}\n')
-    # 4Y-G is a multiple of four, and an initial 64 was already reserved.
-    right = (FLOOR - 4 - NARROW.first) * SCALE - 1 - left
+    # The first Hanzi header already accounts for 64.
+    right = (floor - 4 - NARROW.first) * SCALE - 1 - left
     args = [str(exe), str(left), str(right), str(power), str(len(rows))]
     result = check_output(args, text=True, input=''.join(rows))
     assert result.endswith('No join\n')

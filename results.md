@@ -12,7 +12,10 @@ in the expanded plan. For X ≥ 267 every such plan costs at least
 X for an incompatible Hanzi spelling. The cycle family proves
 equality for t=1. For instance [1,848 strict bits](out/excess-slope/58-strict.png)
 give exactly [577 expanded bits](out/excess-slope/58-expanded.png).
-The best coefficient of t and historical priority are open.
+Holding the bound fixed at t=1, [three is the best integer
+coefficient](SLOPE_CEILING.md). For real coefficients the upper
+limit is **85/23**. It works for every copyable or implicit plan.
+Historical priority is unverified.
 
 **[Two improved version 10 lower bounds](ENDPOINTS.md#excluding-660-bits-at-l)**
 For an optimized base first fitting version 10, the expanded price
