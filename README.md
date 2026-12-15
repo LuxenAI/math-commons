@@ -1,5 +1,9 @@
 # Exact-payload QR lab
 
+The [shortest two-version drop](FIRST_TWO.md) takes **45 scalars
+and 87 bytes** at 11-M → 9-M. Its proof checks three inequalities
+on every edge of a finite graph.
+
 The [assignment change shortcut](SWITCHES.md) speeds up both
 solvers and preserves their tie order.
 The [shortest inputs at all four levels](GAP_LENGTHS.md) include

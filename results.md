@@ -1,5 +1,14 @@
 # Smaller QR symbols with fixed bytes
 
+**[The first two-version reduction](FIRST_TWO.md)**
+
+Across all levels a two-version reduction needs at least 45
+Unicode scalars and at least 87 bytes. One synthetic input attains
+both. Its [11-M grid](out/first-two/45-M-previous.png) shrinks to
+[9-M](out/first-two/45-M-paired.png), saving 24.51% of the modules.
+At 45 scalars the 1,455-bit paired price is also the minimum.
+Both pinned readers passed with the text and bytes held fixed.
+
 **[Fewer calculations on long ASCII runs](SWITCHES.md)**
 
 On the 499-character H example the paired optimizer evaluated
