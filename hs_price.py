@@ -17,6 +17,8 @@ def layouts():
 
     def grow(word, cost):
         here = word[-1]
+        if cost in (100,124) and here in 'BCH' and 'S' in word[1:-1]:
+            raise AssertionError(word)
         if cost == 112 and here in 'BCH' and 'S' in word[1:-1]:
             only_hanzi.add(word)
         if cost == 116 and here in 'BCH' and 'S' in word[1:-1]:
@@ -26,7 +28,7 @@ def layouts():
                 three.add(word)
             elif not set(tail) <= {'B','K'}:
                 two.add(word)
-        if cost + 12 <= 116:
+        if cost + 12 <= 124:
             for label,(page,amount) in labels.items():
                 if label != here or label == 'C':
                     change = page != labels[here][0] or label == 'C'

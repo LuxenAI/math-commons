@@ -421,7 +421,9 @@ struct GBStart {
             if (!fits(w) || !z.starts_with(e.x)) return;
             if (z.size()==e.x.size()) {
                 // One plus the maximum number of exterior joins.
-#ifdef QR_MIDDLE
+#if defined(QR_SIX)
+                found=count+1>=lim.tail-6;
+#elif defined(QR_MIDDLE)
                 found=count+1>=lim.tail-5;
 #elif defined(QR_EXTEND)
                 found=count+1>=lim.tail-4;
@@ -836,8 +838,27 @@ struct Tight {
         }
 #endif
 #ifdef QR_DOT_PRICE
+        // All y in this continuation are high. ASCII elsewhere
+        // in the full profile cannot rotate a high first byte.
+        if (!reverse && lim.headers==76 && lim.cells<=3 && s.page==26 &&
+                s.headers==24 && !s.marked && lim.d-s.d<=5 && lim.words<87 &&
+                all_of(r.begin(),r.end(),[](unsigned char c){return c>=128;})) {
+            struct Price { int page,m,d,k,dot,t,h,w[256]; };
+            static constexpr Price weights[]={
+#include "extra_dot_prices.inc"
+            };
+            int pages=(lim.d-s.d>=3?1<<22:0) | (lim.d-s.d>=4 ? 1<<7:0);
+            for (auto& w:weights) {
+                if (!(pages&(1<<w.page))) continue;
+                int bound=w.m*(lim.words-s.count)+w.d*(lim.d-s.d)+w.k*(lim.k-s.k)
+                         +w.dot+(lim.cells-1)*w.h+w.t*(lim.t-s.t);
+                for (unsigned char c:r) bound-=w.w[c-128];
+                if (bound<0) pages&=~(1<<w.page);
+            }
+            if (!pages) return;
+        }
         if (!reverse && lim.headers==76 && lim.cells==1 && s.page==26 &&
-                s.headers==24 && !s.marked && !lim.ascii && lim.d-s.d<=6 &&
+                s.headers==24 && !s.marked && lim.d-s.d<=6 &&
                 all_of(r.begin(),r.end(),[](unsigned char c){return c>=128;})) {
             struct DotPrice { int page,m,d,k,h,t,w[256]; };
             static constexpr DotPrice dotWeights[]={
@@ -909,6 +930,35 @@ struct Tight {
             int d=s.d+e.d, k=s.k+e.k;
             int n=s.pairs+(!e.byte), m=s.count+e.byte;
             if (d>lim.d || k>lim.k || n>lim.cells || m>lim.words) return;
+#ifdef QR_FOUR116
+            if (!reverse && lim.headers==112 && lim.d<=1 && !lim.ascii) {
+                // F, G or T; then S, both modes on 20 and one C.
+                if (j==24 && !e.byte) return;
+                if (j==52 && e.page!=30) return;
+                if ((j==76 || j==88) && (e.page!=20 || !marked)) return;
+                if (j==112 && (e.page==20 || e.page>=25)) return;
+                if (j!=24 && j!=52 && j!=76 && j!=88 && j!=112) return;
+            }
+#endif
+#ifdef QR_FOUR116
+            if (!reverse && lim.headers==116 && !lim.t && lim.cells<=24 && !lim.ascii &&
+                    lim.words<87 && lim.d==4 && lim.u<=2) {
+                // Induction over the compressed label word. Only HSBKC,
+                // HSKBC, (H or S)BKSC and (H or S)KBSC survive.
+                if (change || s.mode!=t.mode) {
+                    if (j==52 && (e.page!=20 || d>1)) return;
+                    if (j==56 && e.page!=30) return;
+                    if (j==64 && (e.page!=20 || d>1)) return;
+                    if (j==80 && (e.page!=20 || d!=3)) return;
+                    if (j==92 && (e.page==30 ? d>1 : e.page!=20 || d!=3)) return;
+                    if (j==116 && (e.page==20 || e.page==29 || e.page==30)) return;
+                    if (j!=52 && j!=56 && j!=64 && j!=80 && j!=92 && j!=116) return;
+                }
+                if (j==56 && marked && d!=3) return;
+                if ((j==52 || j==64 || (j==92 && e.page==30)) && d>1) return;
+            }
+#endif
+
 #ifdef QR_DROP
             // With 24 bits remaining a final Kanji segment can retain
             // only one word. AF is its only possible lead in physical order.
@@ -947,6 +997,21 @@ struct Tight {
                 // Every omitted non-ASCII Byte word contributes at most
                 // three excess bytes. The precise cache matches both counts.
                 if (precise && lim.t-extra>3*(lim.words-m)) return;
+#ifdef QR_SIX
+                if (!reverse && (e.page<=18 || (e.page>=21 && e.page<=24))) {
+                    // A lone missing 12-bit opening cannot hide native
+                    // cells outside these two Byte endpoints.
+                    if (lim.full==6 && (initialPage==26 || initialPage==28)
+                            && n!=lim.cells) return;
+                    // All omitted initial ordinary Hanzi and trailing
+                    // singletons align and save all but two openings.
+                    if (precise && lim.full==1 && lim.headers==104 &&
+                            initialPage==29 && !lim.t && !lim.ascii &&
+                            lim.cells-n+lim.words-m>lim.u-s.u-bool(common)
+                              +(n<lim.cells)+(m<lim.words))
+                        return;
+                }
+#endif
 #endif
                 if (precise && (e.page<=18 || (e.page>=21 && e.page<=24))) {
 #ifdef QR_REMAINDER
@@ -985,6 +1050,14 @@ struct Tight {
                     int R=lim.cells+lim.words-lim.u;
                     int N=2*lim.cells+lim.words+lim.t;
                     int credit=(8*N+24*R>=QR_NARROW+12 ? 12:0);
+#ifdef QR_SIX
+                    if (!reverse && lim.full==1 && lim.headers==104 && initialPage==29 &&
+                            !lim.t && (e.page<=18 || (e.page>=21 && e.page<=24))) {
+                        // All missing Hanzi cells are aligned on 29.
+                        K=min(U,k);
+                        if (n<lim.cells) credit=0;
+                    }
+#endif
                     if (8*N+32*R-5*U-4*K-credit>QR_MIDDLE) return;
                 }
 #endif
@@ -1037,7 +1110,7 @@ struct Tight {
         initialPage=-1;
         bool separate=precise;
 #ifdef QR_HANZI
-        separate=separate || v.full==3;
+        separate=separate || v.full==3 || v.full==6;
 #endif
         if (separate)
             stable_sort(start.begin(),start.end(),[](const Step& a,const Step& b) {
@@ -1047,6 +1120,9 @@ struct Tight {
             auto& e=t.e;
             int cost=e.byte ? int(e.y.size())-1:0;
             if (cost>v.t || (v.headers==100 && !e.byte)) continue;
+#ifdef QR_SIX
+            if (!reverse && v.headers==108 && e.byte) continue;
+#endif
             if (separate && initialPage!=e.page) {
                 initialPage=e.page;
                 cache.clear();
@@ -1065,6 +1141,13 @@ struct Tight {
 #ifdef QR_HS
         // See HS_PRICE.md. At 112 the sole layout ends on 29.
         // At 116 a third d permits a direct singleton exit.
+#ifdef QR_SIX
+        if ((reverse && (v.headers==108 || v.headers==120)) ||
+                (!v.t && (v.headers==100 || v.headers==124))) {
+            cout<<"Headers "<<v.headers<<" reverse "<<reverse<<" visits 0"<<endl;
+            return;
+        }
+#endif
         if (!v.t && (v.headers==112 ||
                 (v.headers==116 && v.cells<=24 && v.words<87 &&
                  (v.d<=2 || (v.d==3 && !v.ascii && v.u<=2))))) {
@@ -1179,6 +1262,11 @@ int main(int argc, char** argv) {
         if (p.full==2 && (p.headers!=76 || p.cells<1 || p.minimum!=p.cells)) return 6;
 #ifdef QR_EXTEND
 #ifdef QR_88
+#ifdef QR_SIX
+        if (p.full==6) {
+            if (p.headers!=104) return 6;
+        } else
+#endif
         if (p.full==5) {
             if (p.headers!=88 || p.ascii || p.minimum!=p.cells) return 6;
         } else

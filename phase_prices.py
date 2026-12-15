@@ -149,6 +149,49 @@ def dot_prices(path):
     print('Verified',len(prices),'prices on',checks,'edges')
 
 
+def extra_dot_prices(path):
+    data=Path(__file__).with_name('extra_dot_prices.inc').read_text()
+    prices=[]
+    for header,values in re.findall(r'\{([^{}]+)\{([^{}]+)\}\},',data):
+        page,m,d,k,dotprice,t,h=map(int,re.findall(r'-?\d+',header))
+        w=list(map(int,re.findall(r'-?\d+',values)))
+        assert page in (7,22) and min(m,d,k,t)>=0 and h>=max(0,dotprice)
+        assert len(w)==256 and all(a<=b for a,b in zip(w,w[128:]))
+        assert max(map(abs,[m,d,k,dotprice,t,h,*w]))<=30000
+        prices.append((page,m,d,k,dotprice,t,h,w))
+    assert len(prices)==data.count('}},')==4
+    checks=0
+    with path.open() as rows:
+        for line in rows:
+            old,new,p,mode,mask,dot=line.split()
+            x,y=bytes.fromhex(old),bytes.fromhex(new)
+            p,mask=int(p),int(mask)
+            if p not in (7,22,26,30):
+                continue
+            assert min(y)>=128 and bool(int(dot))==(p==30 and y==b'\xa1\xa4')
+            native=0xa1<=x[0]<=0xa4 or 0xb0<=x[0]<=0xfa
+            hanzi=len(x)==2 and native and bool(mask&(1<<29))
+            kanji=len(x)==2 and bool(mask&(1<<20))
+            fee=len(x)-1-hanzi-kanji
+            assert fee>=0
+            if min(x)<128:
+                continue
+            for page,m,d,k,dotprice,t,h,w in prices:
+                if p not in (26,30,page):
+                    continue
+                # Reserve three d for C below 87 words, four on page 7.
+                if p!=page and fee>(2 if page==22 else 1):
+                    continue
+                off=0 if p==page else -128
+                unit=(dotprice if int(dot) else h) if p==30 else m+t*(len(y)-1)
+                price=unit+d*fee+k*kanji
+                value=sum(w[c+off] for c in x)-sum(w[c+off] for c in y)
+                assert value<=price,(page,p,x,y,value,price)
+                checks+=1
+    assert checks==122628
+    print('Verified',len(prices),'extra shared-cell prices on',checks,'edges')
+
+
 def verify():
     TMP.mkdir(exist_ok=True)
     path = TMP/'phase_transitions.txt'
@@ -156,6 +199,7 @@ def verify():
     check(path)
     terminal22(path)
     dot_prices(path)
+    extra_dot_prices(path)
 
 
 if __name__=='__main__':

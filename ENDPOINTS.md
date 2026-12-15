@@ -1,0 +1,163 @@
+# Extending the version 10 arithmetic and checking both ends
+
+Keep the [two Model 2 grammars](README.md) and fix the Unicode text,
+every raw byte and the correction level within each comparison. The
+objective here is a lower bound across inputs whose optimized base
+version is 10. The method below strengthens the tests of individual
+cases. A complete exclusion at a particular price additionally
+requires every case at that price to pass the search.
+
+## ASCII and two missing headers
+
+The [pressure calculation](EXPANDED_PRICES.md) applies here through
+1,440 points of slack. One Numeric segment costs at least 702 points,
+one Alphanumeric segment at least 784 and a Byte ASCII character 234.
+If two neutral segments occur, both are Numeric and no other ASCII
+can occur. The driver enumerates each unordered length pair, paying
+the headers and rounding both data costs separately. Their order
+does not affect these arithmetic tests. It makes no endpoint deduction
+for two segments. No double survives at the three prices below.
+
+| Price to test | Slack | Largest s | Profiles | Retained patterns | GB tests |
+|---|---:|---:|---:|---:|---:|
+| 653 at L | 1,392 | 1,368 | 10,213 | 1,000 | 196 |
+| 541 at M | 1,440 | 1,416 | 12,926 | 1,308 | 231 |
+| 439 at Q | 1,412 | 1,388 | 11,223 | 1,493 | 89 |
+
+Here s is the score left after deducting the ASCII charges from
+the computed profile. When the implicit-copy argument no longer
+forces a declaration in a middle optimum, omit the rounded test.
+The [basic price](BRIDGE.md) and [width](WIDTHS.md) inequalities
+still apply. A single neutral segment can now coexist with a lost
+12-bit opening. Keep that branch even when a neutral segment
+separates two equal labels which collapse after removing ASCII.
+Each such neutral profile has s < 750 and none allowing a loss has
+J = 112, so the precise 100-bit endpoint check on an omission is
+unaffected. There is no room for a further omission.
+
+Every retained profile has s < 1,424. Losing 28 header bits would
+require at least one Hanzi opening among them. A loss that large
+cannot coexist with a neutral segment. Between nonempty parts of
+the retained interval, a non-ASCII Hanzi word cannot disappear by
+dropping ASCII rotations. Thus a lost Hanzi header also omits at
+least one native cell, bringing the cost to 1,400 + 24 = 1,424.
+The existing 12, 16 and 24 bit losses suffice. At 264 points per
+exterior join, five joins now permit up to six omitted singletons
+at the end of the GB search.
+
+## One 12-bit loss at retained price 104
+
+The new flag 6 keeps this case separate from losing 24. A forward
+interval starting in Byte on 26 or 28 and ending in a declared
+single-byte page C contains every native cell. Both ends can
+continue only in Byte. A wholly omitted native segment would have
+to be Kanji on 20 since Hanzi requires 16 header bits. At either
+end, placing a new segment on 20 also needs a declaration. A
+single 12-bit loss cannot pay for both. Neutral rotations within
+the interval cannot remove a native word. Separate starting pages
+in the cache and retain exact h in profile dominance.
+
+For example a 439-Q test of R=104, h=15, b=15, t=1, u=1 and d≤4
+admits a relaxed interval with four native cells and 14 Byte words.
+It starts in UTF-8 and ends on 22. The other eleven cells have
+nowhere to go. The refined traversal found no contact in 201,367
+forward visits and 49 reverse visits.
+
+## Omitted words from aligned ends
+
+Consider a full R=104 forward profile with no ASCII, no excess
+Byte bytes, initial page 29 and final single-byte page C. Let
+h and b be its exact counts of native and Byte words. Let n,m
+be their retained counts and v the number of greedy joins inside
+the interval. Then
+
+    (h−n) + (b−m) ≤ u−v + [h>n] + [b>m].
+
+The first segment is ordinary Hanzi since a Byte word on page
+29 would require positive t. All omitted words are from the
+initial Hanzi or final C. The initial omitted Hanzi must align
+scalar by scalar. The only positive base departure would leave
+82 ahead of another Hanzi word, an impossible first byte.
+A negative departure leaves A6, AE or B1. None can return to zero
+in Hanzi by [the inverse closure](hanzi_exit.py). The lead cannot
+skip zero because its magnitude changes by at most one per step.
+Thus before a first retained positive expanded lead there is no
+such departure. Every omitted final C word must also align since
+the expanded side can never gain on a singleton and the whole
+payload ends aligned.
+
+Each nonempty omitted piece can therefore be covered by one
+base run. Square brackets are one for a true comparison and zero otherwise. Concatenating these two covers and a minimum cover of
+the retained interval proves the bound. For example, the 541-M
+case with h=17, b=27 and u=3 admitted n=12, m=27, v=3 before
+this check. Five omitted words exceed the permitted one.
+A search with the weaker constant two gave 105 further contacts.
+All have m=27, d=6, no Kanji, and (n,v) among (13,1), (14,2),
+(15,3). In each, the left side exceeds the right by one.
+
+In the same case no omitted word can be eligible for Kanji. The
+aligned initial words are forced to 29 and C contributes only
+one-byte words. If h>n the first word is multibyte, so the implicit
+Latin-1 prefix credit is zero. Use these facts in the middle-price
+test from [H350.md](H350.md). An alternative base factorization
+is covered by its own traversal. Applying both changes excludes
+the 541-M pattern in 126,378,636 forward visits and no reverse
+visits. This count includes the initial and refined passes.
+
+## Additional label checks
+
+The [short-label enumeration](short_labels.py) now extends through
+120. Reverse order at 108 and 120 leaves no layout. A UTF-8 start
+costs 24 and the number of Hanzi openings is a positive multiple
+of three. Without any other mode, three Hanzi openings cost 84.
+The only possible extra 12 at 120 can pay for unmarked Latin-1
+at the end or a Byte mode on 29 next to ordinary Hanzi. Neither
+can close after the shared mark, by [the terminal checks](SHORT_LABELS.md).
+Forward at 108 the start must be Hanzi.
+
+With zero Byte excess, the [Hanzi layout test](hs_price.py)
+also excludes 100 and 124. Both need at least two Hanzi openings
+and hence four by the residue modulo 12. Four already cost 112.
+There is no way to use just 12 more because page 29 Byte requires
+positive excess, page 30 has no Byte mode and no other assignment
+has yet been declared.
+
+## A single d at 112
+
+With at most one d, a forward ending must be C by
+[the terminal check](TERMINAL_PRICE.md). The label enumeration
+leaves an initial Byte segment on 26, 28 or 29, then either BK or
+KB before or after S, then C. A direct S to C transition costs at
+least two d, ruling out the orders with B and K before S.
+Consequently the successive header totals must be 24, 52, 76, 88
+and 112, with the dot already seen by the switch to 20. At the L
+test with 13 to 17 native cells, up to 38 Byte scalars, two excess
+bytes, no ASCII and one d, varying the limits on (u,k) over (2,4),
+(1,11), (0,18) yields 231, 138 and 44 forward visits. All fail.
+
+## Four d at 116
+
+Use the zero-Byte-excess hypotheses in [HS_PRICE.md](HS_PRICE.md)
+with no ASCII, up to two joins, at most 24 native cells, fewer than
+87 Byte words and at most four d. Keep the labels H,S,K,B,C from
+that proof. The [Shift JIS theorem](SHIFT_EXIT.md) rules out a
+suffix entirely on 20 after S, even with changes of mode. The same
+layout enumeration then leaves the seven strings in HS_PRICE.
+
+In HSBKC, HSKBC and HSCKB, reaching the marked dot through the
+initial H and S needs at least three d by the verified prefix test.
+The terminal always spends one or more d. In HSCKB an ending in B
+can only shorten by using a changed halfwidth word, costing two d.
+This rules out HSCKB. In the first two layouts exactly three d have
+been spent at the dot and stay spent until C. The other four
+layouts end directly in C after S. They must reserve three d for
+C by [the synchronized pass bound](ROUND_PRICE.md). At most one
+d can be spent on their entire prefix through S. Apply these checks
+at each label change. For the L profile h≤21, h≥18, b≤33, u≤1,
+d≤4 and k≤6 the forward search takes 417,461 visits. Removing the
+join allowance and increasing k to 13 gives 44,523. Both exclude
+their intervals. The reverse direction lacks a start.
+
+Use `python3 short_labels.py` and `python3 hs_price.py` after the
+[earlier checks](README.md). The additional interval options in
+`expanded_prices.py` are `-DQR_SIX` and `-DQR_FOUR116`.

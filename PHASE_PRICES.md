@@ -155,3 +155,56 @@ Both use the [full and retained label classification](SHORT_LABELS.md).
 At M only three profiles reach 1,200, all with 84 non-neutral
 header bits. Losing 24 there leaves less than the required 76.
 The same replay commands above include these tests.
+
+## Up to three shared Hanzi cells
+
+In the same forward 76-bit UTF-8 case, allow up to three cells in
+S and require fewer than 87 Byte words and at most five remaining d.
+The last assignment C must spend at least three d on page 22 or
+at least four d on page 7, even with free S predecessors. Other
+pages are impossible by the [round test](ROUND_PRICE.md). Thus
+each remaining UTF-8 or S word costs at most two d for an ending
+on 22 or one d for an ending on 7.
+
+Use the preceding inequalities on extra_dot_prices.inc, with the
+same A and F notation and with h replaced by the fixed dot coefficient
+on a dot. For each other S word, check A(x) − A(y) ≤ h + dprice·d + kprice·k.
+The coefficient h is nonnegative and at least the dot coefficient.
+Exactly one required dot can therefore receive its own price and
+all other S cells, including further dots, can be charged h each.
+Allow one fixed dot plus h times the maximum number of extra cells.
+Summing to alignment proves the bound. The checker verifies four
+rows on 122,628 edges. For a forward pattern with two cells, 27
+Byte words, 15 excess bytes, zero joins, five d, two Kanji and no
+ASCII, 267,286 visits suffice.
+
+The same two checks apply with ASCII outside the interval. From
+a high queue every future UTF-8, S and C word appends only high
+bytes. An ASCII rotation would need a low leading byte and cannot
+be the first such rotation. The lead stays high by induction. This
+argument does not require all the UTF-8 excess to be spent yet.
+
+## Excluding 438 bits at Q
+
+The unrestricted minimum for base version 10-Q is now in
+**[439, 460] bits** under the two comparison grammars. At 438 the
+slack is 1,362 and the largest s is 1,338. The [fifth exterior
+join](REMAINDERS.md) covers these scores. None of the neutral
+profiles can omit a header and all specialized GB cases still
+permit at most five omitted C words. The arithmetic retains 9,711
+profiles. All 1,324 patterns passed in both directions along with
+two Byte prefix tests and 56 GB tests.
+
+The first 668 patterns passed without extending the reverse 88-bit
+rule. The next 511 used it, the next 137 also used the [reverse
+76-bit check](PREFIX76.md), and the final eight used the four
+new integer prices. For the last seven the ASCII extension was
+enabled as well. The original and extended tests agree on the
+exclusion. For the two-cell case with 27 Byte words, 14 excess bytes,
+four d, three Kanji and one ASCII, the extension gives 112,256
+forward visits, down from 36,177,173 on the same pattern. Run
+`python3 expanded_prices.py --case Q 438`
+to replay all patterns with all these reductions. The combined
+log is `out/replay-Q438.txt`. This sharpens the [earlier lower
+bound](EXTENDED_SLACK.md). The [460-bit upper bound](HANZI_SWAP.md)
+still comes from a single witness.

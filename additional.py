@@ -34,7 +34,7 @@ def check_utf8():
 
 
 def cases(level, start=None, stop=None, *, ordered=None, profiles=arithmetic,
-          exact_loss=False, suffix_count=False, prefix_price=False, few_d=False, force88=False):
+          exact_loss=False, suffix_count=False, prefix_price=False, few_d=False, force88=False, single104=False):
     if ordered is None:
         ordered = level=='L'
     x = capacity(9,level)+1
@@ -45,18 +45,20 @@ def cases(level, start=None, stop=None, *, ordered=None, profiles=arithmetic,
     for j,h,t,u,d,b,g,s,a,mode in chain.from_iterable(profiles(level,y) for y in prices):
         k = (g-x)//3+u+a
         if mode:
-            assert s<600 or j<88
+            assert s<750 and (s<600 or j!=112)
         # At J=88 a forced C leads to either a reverse unmarked
         # ending or a 76-bit retained interval. See TERMINAL_PRICE.md.
         if few_d and j==88 and d<=2 and b>2*t+2*(d//2)+2*u+2 and b-(t+2)//3<36:
             continue
         if s>=1200 and j>=100:
-            # Two lost openings cost at least 24 bits. With s below
-            # 1,400, any loss larger than 24 bits is already impossible.
+            # Two lost openings cost at least 24 bits. A loss of 28 also
+            # omits a Hanzi cell, costing at least 1,424 in total.
             groups[0].add((j-24,h,1,b,t,u,d,k,a))
         if s>=600 and j>=88:
             # Keep the full b,t counts for the optional endpoint check.
             key = (4,b,t) if exact_loss and j==112 else 0
+            if single104 and j==116:
+                key = 6
             groups[key].add((j-12,h,max(1,h-(s-600)//24),b,t,u,d,k,a))
         if s>=824 and j>=92 and h>1:
             groups[3].add((j-16,h-1,max(1,h-(s-800)//24),b,t,u,d,k,a))

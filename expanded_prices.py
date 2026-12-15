@@ -23,9 +23,9 @@ from prefix76 import verify as check_76
 from round_price import verify as check_round
 from shift_exit import verify as check_shift
 
-FLOORS = dict(additional.FLOORS,L=653,M=541,Q=438,H=350)
+FLOORS = dict(additional.FLOORS,L=653,M=541,Q=439,H=350)
 
-def ascii_parts(y,slack):
+def single_ascii(y,slack):
     for other in range(slack//234+1):
         yield 0,0,other,8*other,234*other
         for mode,header in [(1,14),(2,13)]:
@@ -34,6 +34,18 @@ def ascii_parts(y,slack):
                 charge=50*(header+data)-166*size+234*other
                 if charge<=slack:
                     yield mode,size,other,8*other+header+data,charge
+
+def ascii_parts(y,slack):
+    # Through slack 1,440 only two Numeric segments can coexist.
+    entries = list(single_ascii(y,slack))
+    yield from entries
+    if slack>=1404:
+        nums = [row for row in entries if row[0]==1 and not row[2] and row[4]+702<=slack]
+        for i,(_,n,_,paid,cost) in enumerate(nums):
+            for _,m,_,more,fee in nums[i:]:
+                if cost+fee<=slack:
+                    yield 3,n+m,0,paid+more,cost+fee
+
 
 def endpoint_checks():
     # A digit cannot be the first low byte in a positive interval.
@@ -52,7 +64,7 @@ def endpoint_checks():
 def arithmetic(level,y,*,endpoints=False):
     x,z=capacity(9,level)+1,capacity(10,level)
     slack=50*y-11*(8*((x+7)//8))-6*(4*x-3*z)-5642
-    assert slack<1404 and 4*y-8*((x+7)//8)<IMPLICIT and 8*y<5*x
+    assert slack<=1440 and 4*y-8*((x+7)//8)<IMPLICIT and 8*y<5*x
     counts=Counter()
     for mode,size,other,paid,charge in ascii_parts(y,slack):
         a=size+other
@@ -79,12 +91,13 @@ def arithmetic(level,y,*,endpoints=False):
                             p=8*total+15*eligible+5*a
                             if p<4*x-3*z:break
                             if width(r,eligible)>z-x:continue
-                            assert 8*total+12*(h+b+a)+eligible<x
-                            if a<=4 or (mode==1 and not other):
+                            explicit_required=8*total+12*(h+b+a)+eligible<x
+                            if explicit_required and (a<=4 or (mode==1 and not other)):
                                 if rounded(total,eligible,g,x)<4*x-3*z:continue
-                            assert s<(1400 if extended(level,y) else 1056)
+                            assert mode!=3
+                            assert s<(1424 if extended(level,y) else 1056)
                             if j in (80,92):
-                                assert s<1320
+                                assert s<1584
                             counts[("mixed" if mode and other else str(mode)),a>4]+=1
                             yield j,h,t,u,d,b,g,s,a,mode
     print(level,y,slack,counts,flush=True)
@@ -104,7 +117,8 @@ def cases(level,y):
     tests,patterns = additional.cases(level,y,y+1,ordered=True,
         profiles=partial(arithmetic,endpoints=endpoints),exact_loss=endpoints,
         suffix_count=(level=='Q' and (y==429 or y>=432)),
-        prefix_price=extended(level,y),few_d=low,force88=forced(level,y))
+        prefix_price=extended(level,y),few_d=low,force88=forced(level,y),
+        single104=y>={'L':653,'M':541,'Q':439}.get(level,10000))
     assert y<8*128
     # With t=0 and at most one d, a retained price below 128 is impossible.
     kept = [row for row in patterns if not (row[0]<128 and row[4]==0 and row[6]<=1)]
@@ -144,6 +158,8 @@ def search(level,y):
         flags.append("-DQR_HS")
     if y>={'L':653,'M':541,'Q':438}.get(level,10000):
         flags.extend(['-DQR_PREFIX76','-DQR_REVERSE88'])
+    if y>={'L':653,'M':541,'Q':439}.get(level,10000):
+        flags.extend(['-DQR_SIX','-DQR_FOUR116'])
     traverse(tests,patterns,'expanded-'+level+str(y),flags)
     print('Excluded',y,'for',level,flush=True)
 
@@ -151,6 +167,15 @@ def search(level,y):
 if __name__=='__main__':
     if not __debug__:
         raise RuntimeError('Enable assertions')
+    from argparse import ArgumentParser
+    parser=ArgumentParser(description=__doc__)
+    parser.add_argument('--case',nargs=2,metavar=('LEVEL','PRICE'),
+                        help='Replay one exclusion after the shared prerequisites')
+    args=parser.parse_args()
+    if args.case:
+        level,price=args.case
+        if level not in FLOORS or price not in map(str,range(additional.FLOORS[level],FLOORS[level])):
+            parser.error('Choose a verified case from the expanded price series')
     labels()
     closure()
     endpoint_checks()
@@ -170,4 +195,5 @@ if __name__=='__main__':
     additional.check_terminals()
     for level in FLOORS:
         for y in range(additional.FLOORS[level],FLOORS[level]):
-            search(level,y)
+            if not args.case or args.case==[level,str(y)]:
+                search(level,y)

@@ -73,22 +73,26 @@ def check(path, reverse):
             tail = shape.rsplit('S',1)[1]
             if not set(tail)<={'G','H'} and not shape.endswith(('SU','HU','GU')):
                 shapes[cost].add(shape)
-        if not here[0] or cost+12>96:
+        if not here[0] or cost+12>120:
             return
         for label in steps:
             if label!=here:
                 p,m = label
                 price = cost+(16 if m==13 else 12)+12*int(p!=here[0] and p!=0)
-                if price<=96:
+                if price<=120:
                     grow(labels+[label],price)
     for label in first:
         grow([label],28 if label[1]==13 else 24)
-    print('reverse' if reverse else 'forward',dict(sorted(shapes.items())))
+    print('reverse' if reverse else 'forward',{j:sorted(v) for j,v in sorted(shapes.items()) if j<=96 or j==108})
     assert not shapes[84] and not shapes[96]
     if reverse:
         assert not shapes[80] and not shapes[92]
+        assert not shapes[108] and not shapes[120]
         assert shapes[88]=={"FSKB","FSBU","FSKU","FSCU","FSTU","FSFU","FSBK"}
     else:
+        assert {a for a in shapes[112] if a.endswith('C')} == {
+            p+tail for p in 'FGT' for tail in ('SBKC','SKBC','BKSC','KBSC')}
+        assert all(a[0] in 'HS' for a in shapes[108])
         assert shapes[80]=={'HSB','HSC'}
         assert shapes[88]=={'FSKB','GSKB','TSKB'}
         assert shapes[92]=={'GHSB','GHSC','HGSB','HGSC','HSKB'}
