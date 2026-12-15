@@ -22,7 +22,7 @@ from short_labels import verify as check_labels
 from round_price import verify as check_round
 from shift_exit import verify as check_shift
 
-FLOORS = dict(additional.FLOORS,L=651,M=540,Q=438,H=350)
+FLOORS = dict(additional.FLOORS,L=652,M=540,Q=438,H=350)
 
 def ascii_parts(y,slack):
     for other in range(slack//234+1):

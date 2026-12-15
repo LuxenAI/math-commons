@@ -1,4 +1,4 @@
-# Remaining words and headers at version 10-M
+# Remaining words and headers at version 10-M and 10-L
 
 The [10-M lower bound](HS_PRICE.md) increases by one more bit to
 **540**. The 539-bit test has slack 1,340 and maximum retained s
@@ -8,6 +8,15 @@ both directions, the two Byte prefixes and 157 GB cases. The first
 75 patterns passed without the new tests. They are included in the
 full replay with the tests enabled. The [554-bit example](VER10.md)
 leaves a 14-bit gap.
+
+At L the same argument raises the lower bound to **652 bits**.
+The 651-bit test uses X ≥ 1,857 and Z ≤ 2,192. It gives slack
+1,292, maximum retained s of 1,268 and 5,930 profiles. The verifier
+matched all 523 retained patterns in both directions, both Byte
+prefix tests and 133 GB cases. Patterns 1–30 ran without the new
+tests, 31–32 used the no-ASCII phase test and the rest used the
+full test below. Replaying from source enables all three reductions.
+The [687-bit example](VER10.md) leaves 35 bits unresolved.
 
 ## Omitted Byte words
 
