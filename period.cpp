@@ -104,7 +104,9 @@ void equality(const vector<Rule>& all,const unordered_map<string,int>& dist,
     cout<<"calls "<<calls<<endl;
 }
 
-#ifdef QR_PERIOD_EARLY
+#ifdef QR_PERIOD_PHASE
+#include "phase_prefix.inc"
+#elif defined(QR_PERIOD_EARLY)
 #include "period_early.inc"
 #endif
 
@@ -115,7 +117,10 @@ void joinSearch(const vector<Rule>& all,bool rev,int cap){
     struct State{string q;int a,m,seen,t;};
     unordered_map<string,int> dist;
     vector<vector<State>> by(cap+1);
-#ifdef QR_PERIOD_EARLY
+#ifdef QR_PERIOD_PHASE
+    PhasePrefix early;
+    early.compute(all,rev);
+#elif defined(QR_PERIOD_EARLY)
     Early early;
     early.compute(all,rev);
 #endif
@@ -135,7 +140,9 @@ void joinSearch(const vector<Rule>& all,bool rev,int cap){
 #endif
         // The opening step cannot share the marked run.
         if(!seen && p+first+39+(e.a==30?0:head(13)+36)>cap)return;
-#ifdef QR_PERIOD_EARLY
+#ifdef QR_PERIOD_PHASE
+        if(!early.possible(q,e.a,cap-p,seen))return;
+#elif defined(QR_PERIOD_EARLY)
         if(!seen && !early.possible(q,e.a,cap-p))return;
 #endif
         string key=q+char(e.a)+char(e.m)+char(3*seen+t);
@@ -229,7 +236,7 @@ int main(int argc,char**argv) {
            ((argc==5 || argc==6) && string(argv[3])=="--tier"));
     excess=argc==3?0:argc==4?7:stoi(argv[4]);
     if(argc==6)only=stoi(argv[5]);
-    assert(excess>=0 && excess<=33 && only>=-1 && only<3);
+    assert(excess>=0 && excess<=35 && only>=-1 && only<3);
     band=stoi(argv[1]);
     assert(0<=band && band<3);
     assert(stoi(argv[2])==(band==0?530:band==1?608:614)+3*excess-(only==1?16:only==0?8:0));

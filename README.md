@@ -34,6 +34,7 @@ python3 period_gap.py
 python3 period_tier.py
 python3 period_joint.py
 python3 period_early.py
+python3 period_phase.py --rebuild
 python3 period_nine.py
 python3 period_step.py
 python3 period_strict.py

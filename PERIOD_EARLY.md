@@ -39,8 +39,9 @@ same continuations. This gives the following table sizes.
 
 The first declared label in the retained interval cannot share
 the first marked run. This is the initial AE or B1 check in
-[the original proof](PERIOD.md). Thus the prefix through that
+[the original proof](PERIOD.md). Thus the prefix with a Byte start through that
 mark owes at least a declared Byte opening, 72 or 96 points.
+For a native start at middle widths see the [six-point check](PERIOD_PHASE.md).
 The mark itself additionally requires the declared shared Hanzi
 opening of 84, 90 or 96 points.
 
