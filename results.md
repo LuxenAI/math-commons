@@ -1,5 +1,13 @@
 # Smaller QR symbols with fixed bytes
 
+**[A 168-bit difference in a direct ending](NOJOIN38.md).**
+A join lets two consecutive base words share a Byte assignment.
+From the middle dot onward, with no ASCII and at most three units
+of base excess, a direct single-byte ending needs at least 38, 37,
+16 or 15 words for zero, one, two or three available joins.
+All four bounds are attained on inputs verified by both readers.
+The drop from 37 to 16 saves 168 data bits in this segment.
+
 **[At least 35 words to the middle dot](MARK_REACH.md).** For
 a forward prefix confined to pages 29 and 30, with no base
 excess beyond strict native pairs and singletons, the first

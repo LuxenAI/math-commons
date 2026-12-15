@@ -182,7 +182,7 @@ def search(level,y,*,tight=False):
     if y>={'Q':444,'M':545,'L':657}.get(level,10000):
         flags.extend(['-DQR_SEVEN','-DQR_DIRECT17','-DQR_REACH100'])
     if y>={'Q':445,'M':545,'L':657}.get(level,10000):
-        flags.extend(['-DQR_GSC',f'-DQR_REVERSE82={y}','-DQR_MARK34','-DQR_OPENING120','-DQR_FIVE116'])
+        flags.extend(['-DQR_GSC',f'-DQR_REVERSE82={y}','-DQR_MARK34','-DQR_OPENING120','-DQR_FIVE116','-DQR_NOJOIN38'])
     if y>={'Q':445,'M':544,'L':657}.get(level,10000):
         flags.append('-DQR_CYCLIC_G')
     traverse(tests,patterns,'expanded-'+level+str(y),flags)
@@ -228,6 +228,8 @@ if __name__=='__main__':
         mark_reach.verify()
         import opening120
         opening120.verify()
+        import nojoin38
+        nojoin38.verify()
     check_labels()
     check_76()
     additional.check_utf8()

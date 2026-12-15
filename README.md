@@ -62,6 +62,7 @@ python3 reverse_gate.py
 python3 last_group.py
 python3 reverse_shrink.py
 python3 round_price.py
+python3 nojoin38.py
 python3 round_witness.py
 python3 direct_price.py
 python3 direct_witness.py

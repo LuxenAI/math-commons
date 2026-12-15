@@ -956,6 +956,14 @@ struct Tight {
             if (!reverse && lim.d-s.d<=3 && lim.words-s.count<87) {
                 if (lim.d-s.d<3 || lim.words-s.count<10 ||
                         lim.words-s.count+lim.ascii-s.ascii<15) return;
+#ifdef QR_NOJOIN38
+                // At three d the required C count depends on how many
+                // joins the suffix may spend, including the dot.
+                if (lim.ascii==s.ascii) {
+                    static constexpr int words[]={38,37,16,15};
+                    if (lim.words-s.count<words[min(3,lim.u-s.u)]) return;
+                }
+#endif
                 // A C exit needs all three d. A prefix in 26 must
                 // still be parseable up to the dot at zero d.
                 if (s.page==26 && !toDot(r,lim.t-s.t,0)) return;
