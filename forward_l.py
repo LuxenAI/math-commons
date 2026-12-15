@@ -8,7 +8,7 @@ from time import perf_counter
 from cuts import factors, proofs
 from forward_swap import export
 from larger import TMP, tables
-from mappings import HANZI, SHARED, units
+from mappings import CODECS, HANZI, SHARED, units
 from optimize import HEADER, capacity, certify, solve
 from pair_l import PAGES, catalogue
 from projection import floor
@@ -66,6 +66,10 @@ def inventory(table):
     with table.open() as rows:
         for row in rows:
             a, b, page, mode, mask, hit = row.split()
+            if int(page) in PAGES and int(mask) == 1 << 29:
+                word = bytes.fromhex(a)
+                c = bytes.fromhex(b).decode(CODECS[int(page)])
+                assert (HANZI.get(c) == word) == (161 <= word[0] <= 164 or 176 <= word[0] <= 250)
             if (page, mode) != ('29', '13'):
                 continue
             x, y = bytes.fromhex(a), bytes.fromhex(b)
@@ -135,7 +139,7 @@ def compile_checker(folder):
     head = head.replace('X=1057,Z=1232', f'X={X},Z={Z}')
     header = head + section('struct State{', '// The future includes') + 'constexpr int R=48;\n'
     header += section('struct PairPrices{', '// Validate contractions')
-    (folder/'forward_l.inc').write_text(header)
+    (folder/'forward_l_base.inc').write_text(header)
     binary = folder/'forward-l'
     run(['g++', '-std=c++20', '-O3', '-Wall', '-Wextra', '-D_GLIBCXX_ASSERTIONS',
          '-I', folder, 'forward_l.cpp', '-o', binary], check=True)
@@ -159,7 +163,8 @@ def verify(folder, extension):
                 lines = check_output(args, stdin=data, text=True).splitlines()
             assert lines and lines[-1].startswith('Counts ')
             if ceiling == 681:
-                assert lines[:-1] == ['Contact 28 23 23 76 172']
+                assert lines[:-1] == ['Controls 67121', 'Contact 28 23 23 76 172']
+                print('ECI 22 reverse controls 67121', flush=True)
             else:
                 assert len(lines) == 1
             for i, u in enumerate(lines[-1].split()[1:]):
@@ -170,7 +175,7 @@ def verify(folder, extension):
     print('Page cap g-min g-max parts states candidates relaxed C-states contacts seconds', flush=True)
     if extension:
         ceiling, lo, hi, parts = extension
-        assert 661 <= ceiling <= 680 and 15 <= lo <= hi <= 31 and parts >= 1
+        assert 669 <= ceiling <= 680 and 15 <= lo <= hi <= 31 and parts >= 1
         check(22, ceiling, lo, hi, parts)
         return
     check(22, 681, 28, 28, 1)
@@ -180,8 +185,8 @@ def verify(folder, extension):
         for lo, hi in ((15, 22), (23, 27), (28, 31)):
             check(page, 680, lo, hi, 4 if (page, lo) == (7, 23) else 1)
     for lo, hi in ((15, 22), (23, 27), (28, 31)):
-        check(22, 660, lo, hi, 1)
-    print('Direct order requires at least 661 bits and through 680 only ECI 22 survives.', flush=True)
+        check(22, 668, lo, hi, 1)
+    print('Direct order requires at least 669 bits and through 680 only ECI 22 survives.', flush=True)
 
 
 if __name__ == '__main__':

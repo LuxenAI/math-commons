@@ -1,5 +1,5 @@
 // See FORWARD_L.md. Reuse the word reader, discount updates and C checks.
-#include "forward_l.inc"
+#include "forward_l_base.inc"
 
 constexpr int L=34,M=44,D=260;
 int page,lo,hi,wordLimit;
@@ -243,6 +243,201 @@ struct Circle{
     }
 } circle;
 
+constexpr int weights[][129]={
+#include "forward_l.inc"
+};
+int reducedCost(const int*p,const Edge&e){
+    int z=p[128]-p[Byte(e.y[0])-128]-120*int(e.hanzi||kanji(e));
+    for(Byte c:e.x)z+=p[c-128];
+    assert(z>=0);
+    return z;
+}
+// First cover of the known queue, with arbitrary overhang at the last letter.
+struct Price{
+    int unit[256],finalUnit[256],pair[256][256],terminal;
+    void build(const int *p){
+        fill(begin(unit),std::end(unit),INF);
+        fill(begin(finalUnit),std::end(finalUnit),INF);
+        for(auto &r:pair)fill(begin(r),std::end(r),INF);
+        terminal=INF;
+        for(auto&row:C[22])for(auto&e:row){
+            int z=reducedCost(p,e);
+            int a=Byte(e.x[0]);finalUnit[a]=min(finalUnit[a],z);
+            if(e.x.size()==1)unit[a]=min(unit[a],z);
+            else if(e.x.size()==2){
+                int b=Byte(e.x[1]);pair[a][b]=min(pair[a][b],z);
+                if(e.y[0]==e.x[1])terminal=min(terminal,z);
+            }else assert(Byte(e.x[1])<161);
+        }
+    }
+    int charge(const string&q){
+        int e=q.size(),v=0,w=INF;
+        for(int j=e-1;j>=0;j--){
+            int a=Byte(q[j]);
+            int cost=j==e-1?finalUnit[a]:min(unit[a]+v,pair[a][Byte(q[j+1])]+w);
+            w=v;v=cost;
+        }
+        return v+(e>1?terminal:0);
+    }
+};
+Price costs[size(weights)];
+
+// Group the first-pass words by their use in the second pass.
+// Prefix entries allow either pass to overhang the known input at its end.
+struct LayerTwo {
+    static constexpr int count=10;
+    static_assert(count<=size(weights));
+    using Values=array<int,count>;
+    struct Node{
+        int child[94]{};
+        Values complete,partial;
+        Node(){complete.fill(INF);partial.fill(INF);}
+    };
+    vector<Node> trie{Node{}};
+    static void update(Values& dest,const Values& src){
+        for(int i=0;i<count;i++)dest[i]=min(dest[i],src[i]);
+    }
+    static Values add(const Values &a,const Values& b){
+        Values c;
+        for(int i=0;i<count;i++)c[i]=a[i]+b[i];
+        return c;
+    }
+    void collect(const string&left,const Edge&e,const Values&v,bool allowComplete){
+        int k=0;
+        for(Byte c:left){
+            int t=trie[k].child[c-161];
+            if(!t){trie[k].child[c-161]=t=trie.size();trie.emplace_back();}
+            k=t;
+        }
+        for(Byte c:e.x){
+            if(!high(c))return;
+            int t=trie[k].child[c-161];
+            if(!t){trie[k].child[c-161]=t=trie.size();trie.emplace_back();}
+            k=t;
+            update(trie[k].partial,v);
+        }
+        if(allowComplete)update(trie[k].complete,v);
+    }
+    void build(){
+        vector<pair<const Edge*,Values>> rev[256];
+        auto value=[](const Edge&e){
+            Values v;
+            for(int i=0;i<count;i++){
+                v[i]=reducedCost(weights[i],e);
+            }
+            return v;
+        };
+        for(auto& row:C[22])for(auto&e:row)rev[Byte(e.y[0])].push_back({&e,value(e)});
+        for(auto& row:C[22])for(auto&e:row){
+            auto descend=[&](auto&self,int j,const string&s,const Values&v)->void{
+                for(auto&[a,u]:rev[Byte(e.x[j])]){
+                    auto next=add(v,u);
+                    collect(s,*a,next,j+1==int(e.x.size()));
+                    if(j+1<int(e.x.size())&&all_of(a->x.begin(),a->x.end(),high))
+                        self(self,j+1,s+a->x,next);
+                }
+            };
+            descend(descend,0,"",value(e));
+        }
+
+    }
+    Values charge(const string&q){
+        int n=q.size();
+        assert(all_of(q.begin(),q.end(),high));
+        Values cost[L];
+        const auto *x=(const Byte*)q.data();
+        cost[n].fill(0);
+        for(int i=n-1;i>=0;i--){
+            cost[i].fill(INF);
+            int k=0;
+            for(int j=i;j<n;j++){
+                k=trie[k].child[x[j]-161];
+                if(!k)break;
+                if(j==n-1)update(cost[i],trie[k].partial);
+                else update(cost[i],add(trie[k].complete,cost[j+1]));
+            }
+        }
+        // The first covering step can have consumed zero, one or two
+        // new outputs. Charge up to two complete initial words alone.
+        // Each has at most two original letters. Update low indices first
+        // to read the preceding round from strictly greater positions.
+        for(int a=1;a<=2;a++)for(int i=0;i+a<n&&i<=2*(2-a);i++){
+            for(int j=0;j<count;j++){
+                int w=costs[j].unit[x[i]]+cost[i+1][j];
+                if(i+2<n)w=min(w,costs[j].pair[x[i]][x[i+1]]+cost[i+2][j]);
+                cost[i][j]=min(cost[i][j],w);
+            }
+        }
+        return cost[0];
+    }
+} second;
+
+void checkPrices(){
+    if(page!=22)return;
+    int i=0;
+    for(auto &v:weights){
+        for(int x:v)assert(abs(x)<=1000);
+        assert(v[128]>=0);
+        costs[i++].build(v);
+    }
+    second.build();
+}
+bool eligible(const string&q,int g,int d,int f,int m,int done){
+    if(page!=22)return true;
+    int initial[size(weights)],index=0;
+    for(auto &v:weights){
+        int score=m*v[128];
+        for(Byte c:q)score+=v[c-128];
+        initial[index++]=score;
+        if(score<0 || f<tail[g][min(L-1,score/120)][d])return false;
+    }
+    if(!done)for(unsigned i=0;i<size(weights);i++){
+        int score=initial[i]-costs[i].charge(q);
+        if(score<0 || f<tail[g][min(L-1,score/120)][d])return false;
+    }
+    if(!done&&q.size()>1){
+        auto charge=second.charge(q);
+        for(int i=0;i<LayerTwo::count;i++){
+            int score=initial[i]-charge[i];
+            if(score<0 || f<tail[g][min(L-1,score/120)][d])return false;
+        }
+    }
+    return true;
+}
+
+void controlsL(){
+    vector<pair<string,int>> reverse[256];
+    unordered_map<string,int> cur;
+    for(auto& row:C[22])for(auto&e:row){
+        reverse[Byte(e.y[0])].push_back({e.x,e.hanzi||kanji(e)});
+        if(e.x.size()==2&&e.x[1]==e.y[0])cur[e.x.substr(0,1)]=0;
+    }
+    long long hits=0;
+    for(int m=1;m<=10;m++){
+        unordered_map<string,int> next;
+        for(auto &[q,h]:cur){
+            if(all_of(q.begin(),q.end(),high)){
+                hits++;
+                auto test=second.charge(q);
+                for(int i=0;i<int(size(weights));i++){
+                    auto &p=weights[i];
+                    int v=m*p[128]-120*h;
+                    for(Byte c:q)v+=p[c-128];
+                    assert(costs[i].charge(q)<=v);
+                    if(i<LayerTwo::count&&q.size()>1)assert(test[i]<=v);
+                }
+            }
+            if(m<10)for(auto &[x,g]:reverse[Byte(q.back())]){
+                int &a=next[x+q.substr(0,q.size()-1)];
+                a=max(a,h+g);
+            }
+        }
+        cur.swap(next);
+    }
+    assert(hits==67121);
+    cout<<"Controls "<<hits<<endl;
+}
+
 long long states=0,candidates=0,relaxed=0,walk=0,contacts=0;
 void finish(const Layer& seeds,int g){
     auto keep=[&](const State &k,int f,int done){
@@ -252,6 +447,7 @@ void finish(const Layer& seeds,int g){
         if(need<0 || f<tail[g][need][d] || done+pairs.price(page,0,k.q)>last[g])return false;
         int demand=X-Z+d-f+8*((X+104-Y-3*(g+1)+d+23)/24);
         if(demand>0 && demand>credit(page,k.q))return false;
+        if(!eligible(k.q,g,d,f,last[g]-done,done))return false;
         if(!done){
             candidates++;
             int available=circle.maximum(k.q);
@@ -302,7 +498,8 @@ int main(int argc,char**argv){
     pairs.load(argv[7]);readpot(argv[8]);
     parsers[page].build(C[page]);
     lang.build();futureG.build();circle.build();
-    ceilings();prepare();
+    ceilings();prepare();checkPrices();
+    if(Y==681)controlsL();
     Layer cur;
     cur[{decode("a1a4"),1<<24,24,0,2}]=32;
     for(int g=1;!cur.empty() && g<=hi;g++){

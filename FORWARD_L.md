@@ -11,7 +11,7 @@ version 10. Consider expanded spellings with these four segments.
 | Ordinary Hanzi | 29 | Any g ≥ 1 cells |
 | Byte | C | Any m ≥ 1 non-ASCII words on one declared single-byte page |
 
-**The minimum narrow price in this family is between 661 and 681 data
+**The minimum narrow price in this family is between 669 and 681 data
 bits. Any candidate through 680 bits must use ECI 22.** The
 [681-bit example](681_L.md) uses that page. The lower bound leaves
 other starts, ASCII extensions and segment orders open. Historical
@@ -41,11 +41,11 @@ search after the eleven elementary exclusions below.
 | C pages | Ceiling | G states | Candidate C starts | Pass circular test | Exact C states | Contacts |
 |---|---:|---:|---:|---:|---:|---:|
 | 4, 7, 9, 15, 21, 23, 24 | 680 | 51,275,753 | 460,840 | 14 | 13 | 0 |
-| 22 | 660 | 924,399 | 217,971 | 3,150 | 0 | 0 |
+| 22 | 668 | 7,186,475 | 96,339 | 35,215 | 1 | 0 |
 | 22 control | 681 | 8,062,678 | 3 | 3 | 41 | 1 |
 
 For a further ECI 22 calculation the optional arguments
-`--extend 664 15 22 1` check a 664-bit ceiling for g from 15
+`--extend 672 15 22 1` check a 672-bit ceiling for g from 15
 through 22 in one part. A partial range cannot raise the family
 bound by itself. Splitting a range into more parts partitions by
 a deterministic function of the queue after 15 G cells. Every
@@ -193,6 +193,66 @@ stop freely. At least the final floor(e/2) future pairs must
 be productive if there are that many future pairs. If fewer,
 all future pairs must be productive. Hence a positive p requires
 p ≤ r−floor(e/2).
+
+## A two-pass price certificate for ECI 22
+
+The following bounds apply to any high queue entering the final
+page in this family. They bound the number of eligible native words
+without knowing the strings on the rest of the path.
+
+Each row of [integer certificates](forward_l.inc) gives a signed
+weight for each byte 80–FF and a nonnegative allowance a. Write
+P for the sum of the weights. Let u be one for a native-eligible
+word and zero otherwise. The checker verifies on every rule
+
+    δ(x,y) = P(x) − P(y) + a − 120u ≥ 0.
+
+Linear programming on sample queues suggested the weights. Only
+these local inequalities enter the proof. Over a closure from q
+using at most m words, the sum telescopes. If D lower-bounds the
+total δ, at most floor((P(q)+am−D)/120) native words can occur.
+Use D = 0 at any step. At entry we can charge more.
+
+**First pass.** Follow actual steps until all original letters
+of q have been consumed. The concatenated base words must start
+with q. On page 22 every three-byte base word has second letter
+below A1. Thus a base word contained entirely in the original
+letters has length one or two. Minimize δ over parses into such
+words and a final word allowed to overhang the right boundary.
+This is a suffix recurrence with two possible next indices and a
+free choice of outputs. When q has more than one letter the
+terminal comes strictly later. Indeed, it needs a one-byte queue.
+While any original letter remains, the queue contains either
+several original letters or one or more new outputs as well.
+Thus also add the least terminal δ in this test.
+
+**Second pass.** This separate bound uses the first ten rows.
+Suppose q has more than one letter. At the end of the first pass
+there is a nonempty sequence of its outputs, missing at most two
+initial outputs consumed in the overhang. This follows because
+the final base word covers at least one original letter and has
+length at most three. Charge those zero, one or two initial
+words separately. They are complete first-pass words.
+
+Group the remaining first-pass words by which second-pass rule
+consumes their outputs. For each second-pass rule, list the
+possible first-pass producers of every letter in its base word,
+in order. A group costs the sum of the producers' δ and that
+rule's δ. Store the minimum for each concatenated original
+input in a trie. For the final group alone, allow a nonempty
+prefix of the second-pass base word, and a nonempty prefix
+of the last producer's base word. This permits both overhangs.
+The suffix recurrence minimizes total cost over complete groups
+and one such final group. Then prepend up to two separately
+charged words as above. Every actual two-pass history is included
+and all omitted steps cost nonnegative δ. Use this bound and
+the first-pass bound separately to avoid double counting.
+
+The control reverses the exact page-22 transitions from every
+terminal through ten words. For each queue and length it keeps
+the largest native count, hence the smallest total δ for each
+price row. It checks the bounds at 67,121 high arrivals. The
+681-bit control also tests a 23-word closure.
 
 ## Checking the actual queue
 
