@@ -36,7 +36,7 @@ def arcs(c,wrap):
                 yield i,6
 
 
-def passes(rules,wrap,limit,budget,*,ascii_cost=0):
+def passes(rules,wrap,limit,budget,*,ascii_cost=0,edges_for=arcs,states=N):
     """Least C count up to limit for the specified queue language and d cap.
 
     budget=None ignores d. Matrices store endpoints, d and minimum cost.
@@ -85,23 +85,23 @@ def passes(rules,wrap,limit,budget,*,ascii_cost=0):
     # At height zero a whole letter is untouched, or rewritten exactly once.
     a=blank()
     for c in range(256):
-        for i,j in arcs(c,wrap):
+        for i,j in edges_for(c,wrap):
             store(a[c],i,j,0,fee(i,j,c))
             if j==accept:
-                store(a[c],i,N,0,fee(i,j,c))
+                store(a[c],i,states,0,fee(i,j,c))
     for x,y,d in moves:
-        edges=[(i,j,fee(i,j,x[0])) for i,j in arcs(x[0],wrap)]
+        edges=[(i,j,fee(i,j,x[0])) for i,j in edges_for(x[0],wrap)]
         for c in x[1:]:
-            edges=[(i,v,z+fee(u,v,c)) for i,j,z in edges for u,v in arcs(c,wrap) if u==j]
+            edges=[(i,v,z+fee(u,v,c)) for i,j,z in edges for u,v in edges_for(c,wrap) if u==j]
         for i,j,z in edges:
-            store(a[y],i+N,j+N,d,z+(1 if y else ascii_cost))
+            store(a[y],i+states,j+states,d,z+(1 if y else ascii_cost))
 
     best=inf
     for depth in range(limit):
         for r,initial in roots:
             for i,row in a[r].items():
                 for (j,d),k in row.items():
-                    if j==i+N and d+initial<=budget:
+                    if j==i+states and d+initial<=budget:
                         best=min(best,k+1)
         if depth+2>=min(limit+1,best):
             break

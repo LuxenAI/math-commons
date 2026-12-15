@@ -42,7 +42,14 @@ declarations. An optimal expanded plan with this property needs
 at least **287 bits** in total. [Both limits are attained](CLOSURE.md).
 The 287-bit example fits version 4-H by one bit.
 
-The [new exact suffix bound](ROUND_PRICE.md) raises one required
+**One bit decides the Q grid in a new family.** The
+[complete price proof](DIRECT_PRICE.md) gives an exact minimum
+of 881 bits for a direct single-byte ending with at most two units
+of non-native excess. Version 8-Q holds 880. The matching example
+shrinks from 15-Q to 9-Q with the same 94 characters and 99 bytes.
+At L the same input shrinks from version 11 to 6.
+
+The [exact suffix bound](ROUND_PRICE.md) raises one required
 ending from 36 to **87 non-ASCII bytes**. It applies after a shared
 Hanzi middle dot with a single final character set and at most two
 units of non-native excess. The matching example passed both readers.
