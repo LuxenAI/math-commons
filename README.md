@@ -1,5 +1,7 @@
 # Exact-payload QR lab
 
+The [shortest inputs at all four levels](GAP_LENGTHS.md) include
+[the price and length tradeoff at H](GAP_H_LENGTH.md).
 The [four minimum prices](GAP_LMQ.md) at these two-version
 thresholds range from 1,449 to 4,765 bits. The [shortest
 optimal H example](GAP_H_SHORT.md) uses 499 scalars.
@@ -100,6 +102,8 @@ python3 gap_two.py
 python3 gap_h.py
 python3 gap_h_short.py
 python3 gap_lmq.py
+python3 gap_lengths.py
+python3 gap_h_length.py
 python3 verify_gap.py
 python3 short_lead.py
 python3 short_prices.py

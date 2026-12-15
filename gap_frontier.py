@@ -5,16 +5,18 @@ from earliest_dp import START, END, INF, graph, copy
 from optimize import HEADER
 
 
-def near(band,scale,penalty,low,*,ceiling=None,first_step=None):
+def near(band,scale,penalty,low,*,ceiling=None,first_step=None,other=None):
     """Keep a shortest input per (gap, wide copy bits, narrower paired bits).
 
     low maps terminal gaps to minimum scores. At the 9-to-10 transition
     a zero-score cycle can increase both prices, so bound the paired price.
     """
     assert band in (0,1) and (band==1 or ceiling is not None)
+    if other is None:
+        other = band+1
     cap = max(low)
     _,edges,tail = graph(band,cap,'difference')
-    x,start = copy(((0,0,0),),'”',b'\xa1\xb1',band+1)
+    x,start = copy(((0,0,0),),'”',b'\xa1\xb1',other)
     y = 25+HEADER[13][band]
     root = 1,START,start
     back = defaultdict(list)
@@ -29,7 +31,7 @@ def near(band,scale,penalty,low,*,ceiling=None,first_step=None):
                 continue
             e,m = u[:2]
             dy = 12*(e!=a)+HEADER[m][band]*((e,m)!=(a,h))+(8*len(w) if m==4 else 13)
-            dx,r2 = copy(r,c,w,band+1)
+            dx,r2 = copy(r,c,w,other)
             target = k+z,u,r2
             if target not in forward:
                 forward[target] = []

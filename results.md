@@ -1,5 +1,16 @@
 # Smaller QR symbols with fixed bytes
 
+**[How short can the first two-version reductions be?](GAP_LENGTHS.md)**
+
+At the minimum gap between bytes and characters the shortest
+inputs have 58, 46, 53 and 489 Unicode scalars at L, M, Q and H
+respectively. The [53-scalar Q input](out/gap-lengths/Q-paired.png)
+also reaches the 1,931-bit minimum. At H, [spending three more
+bits](GAP_H_LENGTH.md) lowers the required length from 499 to 489.
+The 489-scalar pair goes from [28-H](out/gap-h-length/4768-previous.png)
+to [26-H](out/gap-h-length/4768-paired.png), filling all 4,768
+bits. Both readers passed on every image.
+
 **[All four minimum prices at the first two-version drops](GAP_LMQ.md)**
 
 At the smallest excess of bytes over scalars allowing each drop,
