@@ -85,7 +85,7 @@ def example(k):
 
 def segments(chain, band=0):
     """Test whole segments, independently of the per-word optimizer."""
-    headers = {4: (12, 20), 8: (12, 14), 13: (16, 18)}
+    headers = {4: (12, 20, 20), 8: (12, 14, 16), 13: (16, 18, 20)}
     assert all(a for a, _ in chain[0][1])
     costs = [{} for _ in range(len(chain)+1)]
     costs[0][0] = 0

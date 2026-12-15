@@ -18,6 +18,8 @@ This is a lower bound over that family of plans. For example, a
 different family in which the missing segment is Hanzi has
 [a different minimum](CUT_PRICE.md). Historical priority is unverified.
 
+See [the wider count widths](KANJI_WIDTHS.md) for versions 10–40.
+
 ## Why crossing costs 40 bits here
 
 The declaration for the omitted segment must survive. Equal adjacent

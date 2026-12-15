@@ -74,6 +74,10 @@ Prices invert(const vector<Rule>& data,bool rev) {
         for(int n=2;n<=4;n++){
             string z=r+r+r+r;
             z=z.substr(z.size()-n);
+            if(kanji && band) {
+                unsigned lead = (unsigned char)(rev?z.back():z.front());
+                if(!((n==2&&194<=lead&&lead<=223)||(n==3&&224<=lead&&lead<=239)||(n==4&&240<=lead&&lead<=244)))continue;
+            }
             visit({z,z,26,4,0});
         }
     }
@@ -81,7 +85,7 @@ Prices invert(const vector<Rule>& data,bool rev) {
     return answer;
 }
 void search(const vector<Rule>& data,bool rev,bool last,bool single=false) {
-    int limit=kanji ? (allowCross?201:241) : 238+4*(header(4)-12)+2*band;
+    int limit=kanji ? (allowCross?201:band?281+2*band:241) : 238+4*(header(4)-12)+2*band;
     Prices lower;
     if(last)lower=invert(data,rev);
     Index exact,part;
@@ -99,7 +103,9 @@ void search(const vector<Rule>& data,bool rev,bool last,bool single=false) {
         }
         if(!hit) {
             if(r.a==0) return;
-            need=max(need,13+(r.a==30?0:header(13)+12)+header(4)+(last && !kanji?36:rev && !last?16:28));
+            if(kanji && band)
+                need=max(need,13+(r.a==30?0:header(13)+12)+header(4)+20+12+min(header(4)+8,header(8)+13));
+            else need=max(need,13+(r.a==30?0:header(13)+12)+header(4)+(last && !kanji?36:rev && !last?16:28));
         }
         if(price+need>=best) return;
         if(last && price+cap>=limit) {
@@ -164,7 +170,8 @@ int main(int argc,char** argv) {
     if(argc==2){
         string arg=argv[1];
         allowCross=arg=="kanji-cross";
-        kanji=allowCross || arg=="kanji";
+        kanji=allowCross || arg=="kanji" || arg=="kanji-1" || arg=="kanji-2";
+        if(kanji && arg.size()==7)band=arg.back()-'0';
         if(!kanji)band=stoi(arg);
     }
     assert(0<=band && band<=2);
