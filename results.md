@@ -1,5 +1,13 @@
 # Smaller QR symbols with fixed bytes
 
+**[Exactly 554 bits for the forward Hanzi family at M](FORWARD_M.md).**
+With UTF-8 first, any number of alternating ordinary and shared
+Hanzi runs containing the middle dot, and one single-byte page
+last, no 10-M input can beat the 554-bit example. At a ceiling of
+553, even the closest remaining cases force the base to fit
+version 9 by at least one bit. The [reverse order](SWAP_M.md)
+needs at least 555.
+
 **[A 168-bit difference in a direct ending](NOJOIN38.md).**
 A join lets two consecutive base words share a Byte assignment.
 From the middle dot onward, with no ASCII and at most three units

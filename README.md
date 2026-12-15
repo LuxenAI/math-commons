@@ -87,6 +87,7 @@ python3 near_miss.py
 python3 reverse_hanzi.py
 python3 utf8_76.py
 python3 forward_76.py
+python3 forward_m.py
 python3 hanzi_swap.py
 python3 swap_price.py
 python3 dot_reach.py
