@@ -39,27 +39,36 @@ def download():
     return os.pathsep.join(paths)
 
 
-def check():
-    text,raw=example('Q')
+def grids(text):
     # Only the text is given to either public encoder. No private
     # text or bytes leave this machine.
     result=run(['java','--class-path',download(),'Compare.java'],
                input=text.encode('utf8'),capture_output=True,check=True)
     lines=iter(result.stdout.decode('ascii').splitlines())
-    for engine,grid,length,js in [('ZXing',37,49,False),('Nayuki',45,77,True)]:
+    for engine in ('ZXing','Nayuki'):
         n=int(next(lines))
-        assert n==grid
         width=n+2*BORDER
+        rows=[]
         modules=Image.new('L',(width,width),255)
         for y in range(n):
             row=next(lines)
             assert len(row)==n and set(row)<={'0','1'}
+            rows.append([c=="1" for c in row])
             for x,c in enumerate(row):
                 if c=='1':
                     modules.putpixel((x+BORDER,y+BORDER),0)
         symbol=modules.resize((width*BOX,)*2,Image.Resampling.NEAREST)
         z=zxingcpp.read_barcode(symbol,formats=zxingcpp.BarcodeFormat.QRCode,
                                 text_mode=zxingcpp.TextMode.Plain,is_pure=True)
+        yield engine,n,symbol,rows,z
+    assert next(lines,None) is None
+
+
+def check():
+    text,raw=example('Q')
+    controls=[('ZXing',37,49,False),('Nayuki',45,77,True)]
+    for (engine,grid,length,js),(name,n,symbol,_,z) in zip(controls,grids(text),strict=True):
+        assert engine==name and n==grid
         assert z and z.valid and (z.text,z.ec_level)==(text,'Q')
         assert len(z.bytes)==length and z.bytes!=raw
         out=BytesIO()
@@ -72,7 +81,6 @@ def check():
             assert js
         print(engine,'grid',n,'C++ text and Q passed, JS text and Q',js,
               'payload differs',length,'bytes',z.bytes.hex())
-    assert next(lines,None) is None
 
 
 if __name__=='__main__':

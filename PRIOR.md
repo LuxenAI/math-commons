@@ -94,3 +94,31 @@ input. The pinned readers inspect PNGs rendered from the returned
 grids. The checkpoint includes `out/replay-java-comparison.txt`.
 This source comparison supports a narrower description of the result.
 It cannot establish first discovery of the lower bound.
+
+## Testing the two shortest isolated cuts
+
+The [isolated-cut lower bounds](CUT_PRICE.md) constrain which
+words can remain when a single Hanzi header is removed. The
+public APIs sampled above optimize given text. To check whether
+they happen to emit either witness anyway, run
+`python3 compare_cut.py` with the same Java prerequisites as
+`compare_java.py`. Each tool gets the exact text and level Q.
+Neither gets the prescribed bytes. All encoding and decoding of
+the examples runs locally. The archive contains the
+[byte-for-byte log](out/replay-compare-cut.txt).
+
+| Example | Encoder | Grid | Raw bytes | Text in C++ | Text in JS |
+|---:|---|---:|---:|---|---|
+| 324 | Expanded | 33×33 | 26 | Matches | Matches |
+| 324 | ZXing Compact | 29×29 | 30 | Differs | FormatException |
+| 324 | Nayuki | 29×29 | 31 | Matches | Matches |
+| 348 | Expanded | 33×33 | 29 | Matches | Matches |
+| 348 | ZXing Compact | 33×33 | 34 | Differs | FormatException |
+| 348 | Nayuki | 33×33 | 39 | Matches | Matches |
+
+Nayuki saves a version on the first text if only reader text
+matters. Both of its payloads differ from the specified bytes.
+This distinction matters for choosing the objective. These tests
+compare two releases on two inputs. They give no evidence about
+the date of any mathematical discovery, and the ZXing outcomes
+apply only to the tested encoder and reader versions.
