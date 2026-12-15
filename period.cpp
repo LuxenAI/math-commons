@@ -236,7 +236,7 @@ int main(int argc,char**argv) {
            ((argc==5 || argc==6) && string(argv[3])=="--tier"));
     excess=argc==3?0:argc==4?7:stoi(argv[4]);
     if(argc==6)only=stoi(argv[5]);
-    assert(excess>=0 && excess<=35 && only>=-1 && only<3);
+    assert(excess>=0 && excess<=39 && only>=-1 && only<3);
     band=stoi(argv[1]);
     assert(0<=band && band<3);
     assert(stoi(argv[2])==(band==0?530:band==1?608:614)+3*excess-(only==1?16:only==0?8:0));

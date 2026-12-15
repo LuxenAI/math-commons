@@ -4,6 +4,13 @@
 Select a price to see its verified H symbols. The 16 examples
 cover every attainable cell across the three count widths.
 
+**[Two 374-bit examples at Q](PERIOD_Q15.md)**
+A 7-Q to 4-Q reduction with 15 extra Byte bytes needs at least
+374 bits. Both [BB C2](out/period-q15/15-expanded.png) and
+[A0 C2](out/period-q15/15b-expanded.png) endings attain it.
+At 16 extra bytes the minimum is 377. Higher counts are impossible
+in this family.
+
 **[All nine sharp prices for 7-H to 4-H](PERIOD_H.md)**
 The least expanded price ranges from 246 to 281 bits as the count
 of extra Byte bytes runs from zero through eight. No higher count
