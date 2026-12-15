@@ -104,6 +104,34 @@ is covered by its own traversal. Applying both changes excludes
 the 541-M pattern in 126,378,636 forward visits and no reverse
 visits. This count includes the initial and refined passes.
 
+### An extra Latin-1 prefix
+
+A related inequality works with **one lost 12-bit opening**, no
+ASCII, zero Byte excess, and the same 29 and C endpoints. Keep only
+
+    h − n ≤ u − v + [h>n].
+
+A missing Kanji segment would require a change to 20, impossible
+with the available opening. A missing Byte run in the same assignment
+on 29 would need a multibyte word, and an adjacent Byte run on C
+could be merged. Thus the only new possibility is an initial
+undeclared Latin-1 run. The [reverse endpoint check](short_labels.py)
+shows that a base lead in that run can first appear only via
+`C3 83` against `C3`. The remaining 83 cannot precede another
+Latin-1 word or a word on 29. Since one-byte expanded words cannot
+pull ahead, the prefix is aligned. The argument above still makes
+all omitted initial Hanzi a single base run. This bound needs only
+the exact native count h. Dominance in flag 6 preserves h and can
+increase u.
+
+At price 542 for M, the retained 104-bit pattern with h = 18,
+b ≤ 24, u ≤ 1, d ≤ 6 and k ≤ 3 admitted 30 terminal contacts in
+the relaxed traversal. All had n = 12 and v = 1, with either 18
+or 19 retained Byte words. The missing six native words alone would
+save at least five more openings. The refined pattern closes after
+18,836,785 forward visits and no reverse visits. The check uses
+the existing `-DQR_SIX` option.
+
 ## Additional label checks
 
 The [short-label enumeration](short_labels.py) now extends through

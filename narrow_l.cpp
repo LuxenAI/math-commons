@@ -1078,6 +1078,11 @@ struct Tight {
                     // cells outside these two Byte endpoints.
                     if (lim.full==6 && (initialPage==26 || initialPage==28)
                             && n!=lim.cells) return;
+                    // One lost opening also allows a Latin-1 prefix.
+                    // It cannot leave 83 before ordinary Hanzi. The
+                    // omitted initial Hanzi therefore still form one run.
+                    if (lim.full==6 && initialPage==29 && !lim.t && !lim.ascii &&
+                            lim.cells-n>lim.u-s.u-bool(common)+1) return;
                     // All omitted initial ordinary Hanzi and trailing
                     // singletons align and save all but two openings.
                     if (precise && lim.full==1 && lim.headers==104 &&
