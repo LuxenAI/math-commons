@@ -16,6 +16,11 @@ and correction level.
 | H | 301 | 598 | 6 | 39 → 35 | 9498 | 7888 |
 | M | 327 | 650 | 8 | 30 → 25 | 10716 | 8000 |
 | M | 373 | 742 | 10 | 32 → 27 | 12094 | 9024 |
+| L | 196 | 390 | 1 | [19](out/lead-three-exact/dual-previous.png) → [18](out/lead-three-exact/dual-paired.png) | 6360 | 5768 |
+
+The last pair fills **both** capacities exactly. With identical
+390 bytes the new encoding saves 592 bits and reduces the grid
+from 93×93 to 89×89, a saving of 728 modules.
 
 ## Construction
 
@@ -30,6 +35,12 @@ where Shift JIS 818E works. For Q use 818E at 1 and A24A at 9.
 For H use A24A at 1, 5 and 9. Leave all other bytes unchanged.
 The three longer examples take other rotations and exits given in
 [the checker](lead_three_exact.py).
+
+For the final L pair keep the same 196 scalars. Spell the middle
+dot at index 53 as A1A4 in place of B7, so the period begins at
+byte offset 146. After the period use GB2312 for ℃ at index 1,
+Shift JIS at 5, 21 and 29, and Big5 at 9, 13, 17 and 25. Use Big5
+for 宸 at 62 and UTF-8 for 楮 at 67. All indices start at zero.
 
 ## Proof and replay
 
@@ -52,7 +63,7 @@ with its own width's bound proves the stated minima.
 Run `PYTHONPATH=.deps:. python3 -B lead_three_exact.py` in the
 pinned environment. It also checks the three-character offset
 through each full period in the paired plans and decodes all
-fourteen PNGs with both readers. The files in `out/lead-three-exact`
+sixteen PNGs with both readers. The files in `out/lead-three-exact`
 include the inputs and segment traces. These are constructed cases.
 The shortest possible complete input, compatibility with other
 scanners and historical priority remain open.

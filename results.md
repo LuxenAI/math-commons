@@ -41,15 +41,18 @@ The [table](out/paired-bits.csv) gives 157 exact prices. Version
 10 remains open at L, M and Q. Every divergent price bound is at
 least 256 bits above a verified example in the same class.
 
-**[Seven exact fills in smaller grids](LEAD_THREE_EXACT.md)**
+**[Eight exact fills in smaller grids](LEAD_THREE_EXACT.md)**
 
 One 196-character text fills 18-L, 21-M, 25-Q and 30-H exactly.
 Each saves one version. The byte spellings vary across levels and
-are fixed within each pair. The other examples include
+are fixed within each pair. A further 390-byte input fills both
+[19-L](out/lead-three-exact/dual-previous.png) and
+[18-L](out/lead-three-exact/dual-paired.png) exactly, dropping
+from 6,360 to 5,768 bits. The other examples include
 [30-M](out/lead-three-exact/exact-327-M-previous.png) →
 [25-M](out/lead-three-exact/exact-327-M-paired.png) with all
 8,000 data bits used. The [replay](out/replay-lead-three-exact.txt)
-checks both readers on all fourteen images.
+checks both readers on all sixteen images.
 
 **[Three characters ahead in a complete QR](LEAD_THREE.md)**
 

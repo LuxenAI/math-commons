@@ -3,7 +3,7 @@
 For the opt-in optimizer with independent reader positions, start
 with [the 54.26% reduction](PULSE_EXIT.md), the [M, Q and H examples](TUNED.md), the
 [all-mode exact fit](ALL_MODES.md), the [three-character construction](LEAD_THREE.md),
-its [seven exact fills](LEAD_THREE_EXACT.md),
+its [eight exact fills](LEAD_THREE_EXACT.md),
 the [four-character construction](LEAD_FOUR.md),
 its [setup minima](LEAD_SETUP.md), sharp bounds for
 [even](LAG_EVEN.md) and [odd](LAG_ODD.md) leads and the

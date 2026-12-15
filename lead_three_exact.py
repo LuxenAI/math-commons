@@ -1,4 +1,4 @@
-"""Seven exact-capacity odd-lead symbols. See LEAD_THREE_EXACT.md."""
+"""Eight exact-capacity odd-lead symbols. See LEAD_THREE_EXACT.md."""
 from itertools import groupby
 import json
 from pathlib import Path
@@ -32,7 +32,8 @@ EXITS = {
 }
 
 
-def sample(n,level):
+def sample(n,level,dual=False):
+    assert not dual or (n,level)==(196,'L')
     a,k,count,mask,exit_text = EXITS[n]
     text,raw = join(HEAD,BODY)
     if n==196:
@@ -47,19 +48,24 @@ def sample(n,level):
     words = [b'\xa1\xa4' if c=='·' else c.encode('shift_jis' if mask>>i&1 else 'gb2312')
              for i,c in enumerate(exit_text)]
     if n==196:
-        variants = {'L':'U','M':'BSBBSBB','Q':'SGB','H':'BBB'}
+        variants = {'L':'GSBBBSBS' if dual else 'U','M':'BSBBSBB','Q':'SGB','H':'BBB'}
         codecs = {'U':'utf8','B':'big5','G':'gb2312','S':'shift_jis'}
         for j,key in enumerate(variants[level]):
             assert exit_text[1+4*j]=='℃'
             words[1+4*j] = '℃'.encode(codecs[key])
+        if dual:
+            assert text[53]=='·' and raw[104]==0xb7
+            raw = raw[:104]+bytes.fromhex('a1a4')+raw[105:]
+            assert exit_text[62]+exit_text[67]=='宸楮'
+            words[62],words[67] = '宸'.encode('big5'),'楮'.encode()
     text,raw = text+exit_text,raw+b''.join(words)
-    assert len(text)==n and len(raw)==2*n-4+(n==196 and level=='L')
+    assert len(text)==n and len(raw)==2*n-4+(n==196 and level=='L')+dual
     return text,raw
 
 
 def circuit(text,raw,plan):
     a,k,count,_,_ = EXITS[len(text)]
-    start = 2*a-3
+    start = 2*a-3+(len(raw)==390)
     prefix,labels = [],[]
     for e,m,x in plan.segments:
         if len(labels)<start:
@@ -79,8 +85,10 @@ def circuit(text,raw,plan):
         assert whole(e,raw[j:j+2])==text[a+i+3]
 
 
-def check(n,level,old,new,amount):
-    text,raw = sample(n,level)
+def check(n,level,old,new,amount,dual=False):
+    text,raw = sample(n,level,dual)
+    if dual:
+        assert text==sample(n,level)[0] and capacity(old,level)==amount
     assert js(text,raw)['implicit'] is None
     assert text[0]=='”' and (1,3) not in units(raw[:4])[text[0]]
     ends,largest = window((text,raw))
@@ -97,7 +105,7 @@ def check(n,level,old,new,amount):
         assert all(bounds[(i>=10)+(i>=27)]>capacity(i,level) for i in range(1,v))
         if name=='paired':
             circuit(text,raw,plan)
-        out = OUT/f'exact-{n}-{level}-{name}'
+        out = OUT/(f'dual-{name}' if dual else f'exact-{n}-{level}-{name}')
         out.with_suffix('.png').write_bytes(png)
         out.with_suffix('.txt').write_text(text+'\n'+raw.hex()+'\n'+''.join(
             f'{e} {m} {x.hex()}\n' for e,m,x in plan.segments))
@@ -111,6 +119,7 @@ def verify():
                 (196,'Q',26,25,5962),(196,'H',31,30,6254),
                 (301,'H',39,35,9498),(327,'M',30,25,10716),(373,'M',32,27,12094)):
         check(*row)
+    check(196,'L',19,18,6360,dual=True)
 
 
 if __name__=='__main__':
