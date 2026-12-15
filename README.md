@@ -66,6 +66,7 @@ python3 nojoin38.py
 python3 rotated38.py
 python3 entry_span.py
 python3 isolated16.py
+python3 span35.py
 python3 direct16.py
 python3 fourth_join.py
 python3 shortest_join.py

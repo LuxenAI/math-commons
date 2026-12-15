@@ -3,6 +3,9 @@
 #include <array>
 #include <bitset>
 #include <queue>
+#ifdef QR_SPAN35
+#include <sstream>
+#endif
 #include <cstdint>
 #include <fstream>
 #include <iostream>
@@ -286,7 +289,8 @@ struct PairBound {
     vector<int> pairDist;
     static int key(int i,int j,int wrap) {return i*512+j*2+wrap;}
 
-    void build(const Index& rules,int dWeight,int kWeight,int step=1,const int* cert=nullptr,bool beforeMulti=false) {
+    void build(const Index& rules,int dWeight,int kWeight,int step=1,const int* cert=nullptr,bool beforeMulti=false,
+               const PairBound* ending=nullptr) {
         unit=step;
         weighted=bool(cert);
         if (cert) {
@@ -313,6 +317,15 @@ struct PairBound {
             if(p<0) throw runtime_error("Invalid queue weight");
             return p;
         };
+#ifdef QR_SPAN35
+        // The next declaration can occur at any point. Seed the
+        // active page with the next page's complete terminal prices.
+        if (ending) {
+            one=ending->one;
+            for (int i=0;i<131072;i++) if (ending->pairDist[i]<inf)
+                push(i/512,(i/2)%256,i%2,ending->pairDist[i]);
+        }
+#endif
         if (beforeMulti) {
             // One final Byte group remains, on 20 or 29. Include the
             // full aligned inverse closures, charging one terminal word.
@@ -336,7 +349,7 @@ struct PairBound {
             unsigned char y=e.y[0],a=x[0],b=x.back();
             first[y].emplace_back(a,p);
             last[y].emplace_back(b,p);
-            if(!beforeMulti && x.size()>=2 && b==y) {
+            if(!ending && !beforeMulti && x.size()>=2 && b==y) {
                 one[a]=min(one[a],p);
                 if(x.size()==3) {
                     unsigned char q=x[1];
@@ -578,6 +591,41 @@ bool allows(const Table& costs,const string& q,int room) {
 }
 #endif
 
+#ifdef QR_SPAN35
+namespace span35 {
+struct Prices {
+    unordered_map<string,int> table[2][2];
+    string letters;
+    Prices() {
+        istringstream input(
+#include "span35.inc"
+        );
+        string key;
+        input>>key;
+        letters=unhex(key);
+        int d,marked,m;
+        while (input>>d>>marked>>key>>m)
+            table[d-4][marked].emplace(unhex(key),m);
+        if (!input.eof() || table[0][0].size()!=24984 || table[0][1].size()!=24232 ||
+                table[1][0].size()!=1819 || table[1][1].size()!=1508)
+            throw runtime_error("Invalid span35 data");
+    }
+};
+bool allows(const string& q,int d,int m,bool marked) {
+    if (m>35 || d<4 || d>5) return true;
+    static const Prices prices;
+    if (d==5) {
+        if (q.find_first_not_of(prices.letters)!=string::npos) return true;
+    } else {
+        for (unsigned char c:q) if (c<128) return true;
+    }
+    auto& t=prices.table[d-4][marked];
+    auto it=t.find(q);
+    return it!=t.end() && it->second<=m;
+}
+}
+#endif
+
 // Header totals that leave little freedom in multibyte Byte words.
 // The label is the pair (assignment, mode), with implicit Latin-1
 // available only at the reverse end.
@@ -762,7 +810,43 @@ struct Tight {
                lim.d<=2 && 4<=lim.cells && lim.cells<=31;
     }
 #endif
+#ifdef QR_SPAN35
+    vector<PairBound> mixed;
+    void buildMixed() {
+        Index rules[25];
+        for (int p=3;p<=24;p++) for (auto& [x,row]:fixed[p]) for (auto& t:row) {
+            auto e=t.e;
+            if (!e.byte || e.y.size()!=1 ||
+                    !all_of(x.begin(),x.end(),[](unsigned char c){return c>=128;})) continue;
+            rules[p].add(e);
+            // Also cover a strict terminal crossing at unchanged d.
+            if (e.x.size()==3 && e.x[1]==e.y[0]) {
+                e.x.resize(2);
+                rules[p].add(e);
+            }
+        }
+        for (int p=3;p<=24;p++) if (!rules[p].exact.empty() && p!=22) {
+            PairBound terminal;
+            terminal.build(rules[p],128,0);
+            mixed.emplace_back();
+            mixed.back().build(rules[22],128,0,1,nullptr,false,&terminal);
+        }
+    }
+#endif
     void follow(const string& r, State s) {
+#ifdef QR_SPAN35
+        if (!reverse && s.headers+24==lim.headers) {
+            if (!s.marked && s.page==30 && s.ascii==lim.ascii &&
+                    !span35::allows(r,lim.d-s.d,lim.words-s.count,false)) return;
+            if (s.page==22 && !lim.t && !lim.ascii &&
+                    all_of(r.begin(),r.end(),[](unsigned char c){return c>=128;})) {
+                if (mixed.empty()) buildMixed();
+                if (none_of(mixed.begin(),mixed.end(),[&](const auto& p) {
+                    return p.allows(r,lim.d-s.d,0,lim.words-s.count);
+                })) return;
+            }
+        }
+#endif
 #ifdef QR_SPAN37
         // Before the mark, with exactly the S and final declaration
         // left, all three d are reserved for the exit. See ENTRY_SPAN.md.
@@ -1400,6 +1484,10 @@ struct Tight {
 #endif
                 throw Candidate{};
             } else if (z.starts_with(e.x) && (reverse || d<lim.d)) {
+#ifdef QR_SPAN35
+                if (!reverse && e.dot && j+24==lim.headers && s.ascii==lim.ascii &&
+                        !span35::allows(z.substr(e.x.size()),lim.d-d,lim.words-m,true)) return;
+#endif
 #ifdef QR_SPAN37
                 if (!reverse && e.dot && j+24==lim.headers && s.ascii==lim.ascii &&
                         lim.d-d<=3 && lim.words-m<=37 &&

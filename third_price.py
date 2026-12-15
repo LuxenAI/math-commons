@@ -11,10 +11,10 @@ from prefix_join import exclude
 from round_price import arcs, charge, N, passes
 
 
-def entries(rules,wrap,limit,budget=3):
+def entries(rules,wrap,limit,budget=3,*,edges_for=arcs):
     """Recover all rotated words under the cap, including non-minimal parses."""
     trace={}
-    passes(rules,wrap,limit,budget,trace=trace)
+    passes(rules,wrap,limit,budget,trace=trace,edges_for=edges_for)
     if not trace:
         return {}
     history=trace['history']
@@ -38,7 +38,7 @@ def entries(rules,wrap,limit,budget=3):
                         continue
                     states={i-N}
                     for a in x:
-                        states={v for u,v in arcs(a,wrap) if u in states}
+                        states={v for u,v in edges_for(a,wrap) if u in states}
                     if j-N in states:
                         put(b'',x,charge(c))
         else:
