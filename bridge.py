@@ -26,8 +26,10 @@ def certificate():
 def lower(level):
     x = capacity(9,level)+1
     z = capacity(10,level)
+    # The Byte-only cover of the selected middle-width plan costs a multiple of 8.
+    g = 8*((x+7)//8)
     # Copyable, incompatible implicit, incompatible declared respectively.
-    prices = ((5*x+7)//8, (x+704+3)//4, (13*x-6*z+2494+21)//22)
+    prices = ((5*x+7)//8, (x+704+3)//4, (5*g+8*x-6*z+2494+21)//22)
     return min(prices)
 
 
@@ -39,7 +41,7 @@ def witnesses():
         y=solve(*case,0,True).bits
         assert (x,z,y)==(32*n-8,40*n-16,8*n+113)
         assert 22*y-13*x+6*z == 2494
-    assert [lower(level) for level in 'LMQH']==[613,504,402,321]
+    assert [lower(level) for level in 'LMQH']==[615,505,404,323]
     for level in 'LMQH':
         print('Base version 10',level,'requires at least',lower(level),'bits by this test.')
 

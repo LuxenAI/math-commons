@@ -6,7 +6,7 @@ with at least one declaration and a Hanzi character outside the strict
 base table. Use the exact text and concatenated bytes in README.md, with
 a base spelling available. Relax count limits for these numeric prices.
 
-**Then 22Y ≥ 13X − 6Z + 2,494.** This constant is sharp. For every
+**Then 22Y ≥ 8X + 40 ceil(X/8) − 6Z + 2,494.** This constant is sharp. For every
 n ≥ 32 the construction in STAIRCASE.md and LONG_PRICES.md has X = 32n−8,
 Z = 40n−16 and Y = 8n+113, attaining equality. This is a mathematical
 price statement. The capacities of actual QR versions still apply.
@@ -56,20 +56,28 @@ total excess uses the exact payload requirement. It holds even when
 the two plans assign different numbers of bytes to a character.
 
 Use the greedy base Byte cover of BOUND224.md on the chosen Z words.
+Write G for its price, eight times the byte length plus 24 per run.
+This is a feasible upper bound, so G ≥ 8 ceil(X/8).
 Let u be the number of saved openings relative to one per non-ASCII
 scalar. The same cover and the width calculation imply
 
-    S = 4Y − X ≥ 4J + 12h + 24t + 24u + 4P − 8a
+    S = 4Y − G ≥ 4J + 12h + 24t + 24u + 4P − 8a
     B = 4X − 3Z − Y ≤ 18h + 15t − 15d + 13a − P − J.
 
 Taking 5S−2B gives
 
-    22Y − 13X + 6Z ≥ 22J + 24h + 90t + 120u + 30d + 22P − 66a.
+    22Y − 5G − 8X + 6Z ≥ 22J + 24h + 90t + 120u + 30d + 22P − 66a.
 
 Every term is nonnegative once the last two are combined. In particular,
 d can be counted **on the base side** by charging each non-ASCII word
 its own length minus one, less one more if eligible. This is important
 where one side leads locally by several bytes.
+
+Since G is a multiple of eight we can round **just the G term**
+up from X in the final bound. The separate occurrence of X in B comes
+from native repricing and need not be divisible by eight. For example
+at L the capacity failure gives X ≥ 1,857 and G ≥ 1,864. The seven bits
+of rounding are worth 35 points in the calculation.
 
 ## Exhaustion
 
@@ -103,10 +111,10 @@ every plan. Wider expanded headers cannot decrease this price.
 
 | Level | Previous price floor | New calculation | Stronger of the two |
 |---|---:|---:|---:|
-| L | 585 | 613 | **613** |
-| M | 481 | 504 | **504** |
-| Q | 385 | 402 | **402** |
-| H | 326 | 321 | **326** |
+| L | 585 | 615 | **615** |
+| M | 481 | 505 | **505** |
+| Q | 385 | 404 | **404** |
+| H | 326 | 323 | **326** |
 
 Run `python3 v10_lower.py` and `python3 bridge.py` in the configured
 lab. The latter regenerates the transition catalogue and reverse checks,
