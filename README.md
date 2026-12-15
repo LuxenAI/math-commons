@@ -71,6 +71,8 @@ python3 cut_widths.py
 python3 span35.py
 python3 pre30.py
 python3 two_end.py
+python3 zero35.py
+python3 end_h.py
 python3 direct16.py
 python3 fourth_join.py
 python3 shortest_join.py

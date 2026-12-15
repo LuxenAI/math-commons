@@ -193,13 +193,7 @@ def search(level,y,*,tight=False,subset=None):
     if y>={'Q':445,'M':544,'L':657}.get(level,10000):
         flags.append('-DQR_CYCLIC_G')
     if y>={'Q':446,'M':546,'L':657}.get(level,10000):
-        flags.append('-DQR_ISOLATED16')
-    if y>={'Q':447,'M':547,'L':657}.get(level,10000):
-        flags.extend(['-DQR_SPAN35','-DQR_PRE30'])
-    if y>={'Q':446,'M':546,'L':658}.get(level,10000):
-        if '-DQR_SPAN35' not in flags:
-            flags.append('-DQR_SPAN35')
-        flags.append('-DQR_TWOEND')
+        flags.extend(['-DQR_ISOLATED16','-DQR_SPAN35','-DQR_PRE30','-DQR_TWOEND','-DQR_ZERO35','-DQR_END_H'])
     tag='expanded-'+level+str(y)
     if subset is not None:
         tag+=f'-rows-{start}-{stop}'

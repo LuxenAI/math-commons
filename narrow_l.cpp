@@ -855,6 +855,46 @@ struct Tight {
 #ifdef QR_SPAN35
 #ifdef QR_PRE30
     array<span35::Table,25> pre30;
+#ifdef QR_ZERO35
+    array<span35::Table,30> zero35;
+    // The suffix from just after the dot still needs four d,
+    // even when a changed base spelling was used for the dot.
+    void buildZero(int p) {
+        unordered_map<string,vector<const Edge*>> suffix,overlap;
+        size_t length=0;
+        for(auto& [x,group]:fixed[p]) {
+            if (!all_of(x.begin(),x.end(),[](unsigned char c){return c>=128;})) continue;
+            for(auto& t:group) if (t.mode==4 && !t.e.d) {
+                auto& y=t.e.y;
+                length=max(length,y.size());
+                suffix[y].push_back(&t.e);
+                if (x.size()==2 && y.size()>=2 && x.back()==y[0])
+                    overlap[y.substr(1)].push_back(&t.e);
+            }
+        }
+        using Key=pair<string,Mask>;
+        array<vector<Key>,36> layer;
+        for (auto& [q,m]:span35::data35().table[0][0])
+            layer[m].emplace_back(q,0);
+        set<Key> seen;
+        for(int m=1;m<=35;m++) {
+            for(auto& key:layer[m]) {
+                auto& [q,mask]=key;
+                zero35[p].emplace(q,m);
+                if (m==35 || !seen.insert(key).second) continue;
+                for(size_t i=1;i<=min(length,q.size());i++) {
+                    auto it=suffix.find(q.substr(q.size()-i));
+                    if (it!=suffix.end()) for(auto* e:it->second)
+                        if (!(e->mask&mask)) layer[m+1].emplace_back(e->x+q.substr(0,q.size()-i),e->mask);
+                }
+                auto it=overlap.find(q);
+                if (it!=overlap.end()) for(auto* e:it->second)
+                    if (!(e->mask&mask)) layer[m+1].emplace_back(e->x.substr(0,1),e->mask);
+            }
+            layer[m].clear();
+        }
+    }
+#endif
 #endif
 #ifdef QR_TWOEND
     vector<PairBound> singleEnd,twoEnd;
@@ -924,7 +964,31 @@ struct Tight {
         }
     }
 #endif
+#if defined(QR_END_H) && defined(QR_SPAN35)
+    // From a singleton page a remaining 28 bits can only open Hanzi
+    // on 29. The complete terminal leads are E4 at d=2 and D1 at d=3.
+    array<PairBound,25> toH;
+    bool reachesH(const string& q, State s){
+        int d=lim.d-s.d;
+        if(d<2 || lim.minimum-s.pairs>lim.u-s.u+(d==2?2:4))return false;
+        auto& p=toH[s.page];
+        if(p.pairDist.empty()){
+            PairBound terminal;
+            terminal.one.fill(PairBound::inf);
+            terminal.one[0xe4]=256;
+            terminal.one[0xd1]=384;
+            terminal.pairDist.assign(131072,PairBound::inf);
+            p.build(finalPage->last[s.page],128,0,1,nullptr,false,&terminal);
+        }
+        return p.allows(q,d,0,lim.words-s.count);
+    }
+#endif
     void follow(const string& r, State s) {
+#if defined(QR_END_H) && defined(QR_SPAN35)
+        if (!reverse && finalPage && lim.headers-s.headers==28 &&
+                s.ascii==lim.ascii && ((s.page>=3 && s.page<=18) ||
+                (s.page>=21 && s.page<=24)) && !reachesH(r,s)) return;
+#endif
 #ifdef QR_SPAN35
 #ifdef QR_PRE30
         if (!reverse && finalPage && !s.marked && s.headers+52==lim.headers &&
@@ -1236,6 +1300,24 @@ struct Tight {
             // page 20 singletons preserve A4. See PAIR_L.md.
             if (s.t==lim.t && (lim.d-s.d)*128+lim.words-s.count<2*128+36) return;
         }
+#if defined(QR_ZERO35) && defined(QR_PRE30) && defined(QR_SPAN35)
+        // The dot and its suffix need four d. No remaining zero-d
+        // singleton page except 4, 6 and 7 can introduce B7.
+        if (!reverse && !s.marked && s.headers+52==lim.headers &&
+                ((s.page>=3 && s.page<=18) || (s.page>=21 && s.page<=24)) &&
+                s.page!=4 && s.page!=6 && s.page!=7 &&
+                lim.d-s.d==4 && lim.ascii==s.ascii && lim.u-s.u<=1 &&
+                lim.words-s.count<=36 && r.find(char(0xb7))==string::npos &&
+                all_of(r.begin(),r.end(),[](unsigned char c){return c>=128;})) return;
+        if (!reverse && !s.marked && s.headers+52==lim.headers &&
+                (s.page==22 || s.page==26 || s.page==29) && s.mode==4 &&
+                lim.d-s.d==4 && lim.ascii==s.ascii && lim.u==s.u &&
+                lim.words-s.count<=35 &&
+                all_of(r.begin(),r.end(),[](unsigned char c){return c>=128;})) {
+            if (zero35[s.page].empty()) buildZero(s.page);
+            if (!span37::allows(zero35[s.page],r,lim.words-s.count)) return;
+        }
+#endif
         // When every later word belongs to a final singleton page,
         // the same two-mark distances apply. Ignore mixed ASCII queues.
 #ifdef QR_REVPAIR
