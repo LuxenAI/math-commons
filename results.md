@@ -4,6 +4,14 @@
 Select a price to see its verified H symbols. The 16 examples
 cover every attainable cell across the three count widths.
 
+**[The complete tradeoff between the two prices](PERIOD_TRADE.md)**
+At fixed count widths and extra-byte count t, only two price pairs
+survive after discarding pairs that cost more with no compensating
+saving. At t = 2 there are three. For versions 10–26 these are
+(strict, expanded) = (328,224), (280,243) and (256,251) bits. The
+[replay](out/replay-period-trade.txt) checks each example through
+t = 19 at all three widths.
+
 **[Exact minimum strict price for every positive t](PERIOD_STRICT.md)**
 Choose a minimum expanded spelling using an incompatible Hanzi cell.
 Here t counts extra Byte-mode bytes and P is the least expanded

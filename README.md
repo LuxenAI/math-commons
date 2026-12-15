@@ -38,6 +38,7 @@ python3 period_nine.py
 python3 period_step.py
 python3 period_strict.py
 python3 strict_limits.py
+python3 period_trade.py
 python3 dot_starter.py
 python3 bound224.py
 python3 frontier_l.py
