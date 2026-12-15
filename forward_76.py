@@ -7,7 +7,8 @@ from subprocess import check_output, run
 from tempfile import TemporaryDirectory
 
 from larger import TMP, tables
-from mappings import SHARED, units
+from guess import agrees
+from mappings import CODECS, SHARED, clean, units
 from optimize import HEADER, capacity
 from pair_l import DOT, catalogue, checked_distances, predecessors
 from round_price import LEADS, WORDS, passes
@@ -39,6 +40,72 @@ def profiles(level, cap):
                         continue
                     assert m <= MAX_WORDS
                     yield m, h, excess-reserve, d
+
+
+def exterior(level, cap):
+    """Add ASCII in the declared Byte groups and neutral runs at the ends.
+
+    For fixed non-ASCII counts, the remaining price q covers 8a Byte
+    bits plus all neutral headers and data. For a nonempty neutral part
+    apply the endpoint bound from FORWARD_76.md.
+    """
+    x, z = capacity(9, level)+1, capacity(10, level)
+    data = cap-76
+    assert 5*data < 2*x
+    # The unweighted pass bound checks at least nine active C words.
+    for m in range(9, data//8+1):
+        for h in range(1, (data-8*m)//13+1):
+            for b in range(2, (data-8*m-13*h)//8+1):
+                n = m+2*h+b
+                q = data-8*(m+b)-13*h
+                assert n < 128 and n+3*q//10 < 256
+                for s in range((b+3)//4, b//2+1):
+                    g = 8*n + 24*(m+h+s)
+                    if g+q < x:
+                        continue
+                    excess = h+b-s
+                    reserve = 3*max(0, b-3*s)
+                    v = 8*n+15*excess-4*x+3*z
+                    for a in range(1, q//8+1):
+                        if g+8*a < x:
+                            continue
+                        bound = v+13*a
+                        if a <= 4:
+                            bound = v+8*a-4*((g+8*a-x)%3)
+                        d = min(excess, bound//15)-reserve
+                        if d >= 2:
+                            assert m <= MAX_WORDS
+                            yield False, m, h, excess-reserve, d
+                    if q >= 18:
+                        k = (q-18)//8
+                        d = min(excess, (v+q+5*k)//15)-reserve
+                        if d >= 2:
+                            assert m <= MAX_WORDS
+                            yield True, m, h, excess-reserve, d
+
+
+def check_exterior():
+    # All assignments give identical single bytes to ASCII. A shifted
+    # Latin-1 prefix can contain only one high word before a declaration.
+    for c in map(chr, range(128)):
+        if clean(c):
+            assert set(units(c).values()) == {c.encode()}
+    starts = {chr(i).encode() for i in range(128, 256)
+              if clean(chr(i)) and chr(i).encode()[0] == i}
+    assert starts == {b'\xc3\x83'} and not clean(chr(0x83))
+    assert agrees(b'\xc3', -3)
+    assert all(agrees(b'A'*n+b'\xc3', -3) for n in range(256))
+
+    # Numeric and Alphanumeric middle headers dominate their narrow
+    # counterparts. The shortest neutral costs 18 bits. Every retained
+    # neutral contributes at most 13 per residual ASCII scalar.
+    for mode in (1, 2):
+        small, middle, _ = HEADER[mode]
+        for n in range(1, 256):
+            body = (10*n+2)//3 if mode == 1 else (11*n+1)//2
+            assert small+body >= 18 and 3*body >= 10*n
+            assert middle >= small
+            assert 4*small-3*middle+body <= 13*n
 
 
 def limits(rows, first, inner):
@@ -288,6 +355,11 @@ def pages_and_checks(table, words):
         if d < inf:
             allowed[p] = rules
     assert set(allowed) == {7, 21, 22, 23}
+    terminal = [(p, x, y) for p, rules in allowed.items() for x, y, _ in rules
+                if len(x) > 1 and x.endswith(y)]
+    assert len(terminal) == 70
+    for p, x, y in terminal:
+        assert {e for e, a in units(y.decode(CODECS[p])).items() if a == x} == {26}
     return allowed
 
 
@@ -313,22 +385,38 @@ def verify(folder):
     graph, prices_file, allowance_file = folder/'graph', folder/'prices', folder/'limits'
     binary = folder/'forward-76'
     controls()
-    run(['g++', '-std=c++20', '-O3', 'forward_76.cpp', '-o', binary], check=True)
+    check_exterior()
+    run(['g++', '-std=c++20', '-O2', 'forward_76.cpp', '-o', binary], check=True)
     pages = pages_and_checks(table, words)
     rows = []
+    extended = defaultdict(int)
+    counts = {'L': [3544, 1422], 'M': [8593, 3026],
+              'Q': [62126, 12921], 'H': [17872, 3816]}
     for level, version in zip('LMQH', (5, 5, 6, 6)):
         cap = CEILINGS[level]
         assert capacity(version-1, level) <= cap < capacity(version, level)
         group = list(profiles(level, cap))
-        print(level, 'through', cap, 'profiles', len(group), flush=True)
         rows.extend(group)
+        count = [0, 0]
+        for neutral, m, h, excess, d in exterior(level, cap):
+            count[neutral] += 1
+            key = m, h, excess
+            extended[key] = max(extended[key], d)
+        assert count == counts[level], (level, count)
+        print(level, 'through', cap, 'profiles', len(group),
+              'Byte ASCII', count[0], 'neutral', count[1], flush=True)
+    extras = [(*key, d) for key, d in extended.items()]
     for p, rules in sorted(pages.items()):
         for edges in (contained, overflow):
             first = passes(rules, False, MAX_WORDS, None, edges_for=edges, states=STATES)
             inner = edges == contained
             expected = {22: 9} if inner else {7: 13, 21: 40, 22: 9, 23: 40}
             assert first == expected.get(p, inf)
+            assert first >= 9
             prices, allowance = limits(rows, first, inner)
+            more_prices, more_allowance = limits(extras, first, inner)
+            assert all(w <= prices.get(k, 0) for k, w in more_prices.items())
+            assert all(w <= allowance.get(k, 0) for k, w in more_allowance.items())
             if not prices:
                 assert inner and p in (7, 21, 23)
                 continue

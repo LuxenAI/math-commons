@@ -33,7 +33,8 @@ two families. At H this second order cannot fit version 5.
 **[Three segments starting with UTF-8](FORWARD_76.md)** require at
 least **659, 555, 499 and 397 bits** at L, M, Q and H respectively,
 for a version 10 base, shared Hanzi containing the dot, one final
-single-byte page and no ASCII. At Q the 499-bit floor exceeds
+single-byte page and optional ASCII. Numeric and Alphanumeric
+segments may also appear at the two ends. At Q the 499-bit floor exceeds
 version 5 capacity by three bits. The proof tests 199,658 distinct
 pending strings contained in the shared cells, then separately
 rules out strings that reach back into UTF-8.
