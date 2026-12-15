@@ -76,6 +76,7 @@ python3 reverse_shrink.py
 python3 round_price.py
 python3 nojoin38.py
 python3 terminal83.py
+python3 one83.py
 python3 rotated38.py
 python3 entry_span.py
 python3 isolated16.py

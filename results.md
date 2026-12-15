@@ -4,6 +4,14 @@
 Select a price to see its verified H symbols. The 16 examples
 cover every attainable cell across the three count widths.
 
+**[Reverse exit with one possible join](ONE83.md)**
+For an 88-bit reverse interval with up to four excess units and
+one possible Byte join, the final single-byte page needs at least
+56 words, forcing at least 573 bits. With five units and no joins,
+the lower bound is 31 words and 373 bits. The
+[check](out/replay-one83.txt) excludes all 435,324 contacts
+in the first case and 10,649 in the second.
+
 **[The complete tradeoff between the two prices](PERIOD_TRADE.md)**
 At fixed count widths and extra-byte count t, only two price pairs
 survive after discarding pairs that cost more with no compensating

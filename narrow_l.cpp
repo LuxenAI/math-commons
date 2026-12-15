@@ -2190,6 +2190,14 @@ struct Tight {
         }
 #endif
 #ifdef QR_TERMINAL83
+        // One possible join, see ONE83.md. Count the unmarked
+        // terminal and at least one UTF-8 word in addition to C.
+        if (reverse && v.headers==88 &&
+                ((v.d<=4 && v.u<=1 && v.words<=57) ||
+                 (v.d<=5 && !v.u && v.words<=32))) {
+            cout<<"Headers 88 reverse 1 visits 0"<<endl;
+            return;
+        }
         // Reverse F S C and an unmarked Latin-1 word. With at most
         // four d and no joins, C alone needs at least 71 words.
         if (reverse && v.headers==88 && v.d<=4 && !v.u && v.words<=72) {

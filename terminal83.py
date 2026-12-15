@@ -45,22 +45,24 @@ def index(path):
     return rules
 
 
-def contacts(table, limit):
+def contacts(table, limit, joins=0, budget=4):
     # In physical order the base leads, starting with 83. The two
     # marked bytes must be produced in order A1 A4 somewhere in q.
     inv = [Word(x[::-1], y, mask, d) for row in table.values() for x, y, mask, d in row]
     possible = distances(inv, reverse=True)
-    seen = {START}
-    layer = [START]
+    seen = {(*START, 0)}
+    layer = list(seen)
     for n in range(1, limit+1):
         new = []
-        for q, mask, d in layer:
+        for q, mask, d, used in layer:
             for x, _, v, extra in table.get(q[:1], ()):
-                if mask & v or d+extra > 4:
+                common = mask & v
+                saved = used+bool(common)
+                if saved > joins or d+extra > budget:
                     continue
                 r = q[1:]+x
-                state = r, v, d+extra
-                if state in seen or not possible(r[::-1], 4-d-extra, limit-n):
+                state = r, common or v, d+extra, saved
+                if state in seen or not possible(r[::-1], budget-d-extra, limit-n):
                     continue
                 seen.add(state)
                 new.append(state)
@@ -72,10 +74,10 @@ def contacts(table, limit):
     print('C states including start', len(seen), flush=True)
 
 
-def finish(entries, rules):
+def finish(entries, rules, joins=0, budget=4):
     # Try every positive number of shared words, and any positive
     # number of Byte words. The state includes the assignment mask
-    # of the last base word, and whether the designated dot is past.
+    # of the open strict run, the joins used, and the dot phase.
     shared, utf = rules[30], rules[26]
     partial = defaultdict(list)
     for y, row in utf.items():
@@ -85,36 +87,42 @@ def finish(entries, rules):
     known = set()
     counts = [0]*3
 
-    def push(q, mask, d, phase):
-        state = q, mask, d, phase
+    def push(q, mask, d, phase, used):
+        state = q, mask, d, phase, used
         if state in known:
             return
         known.add(state)
         counts[phase] += 1
         work.append(state)
 
-    for q, mask, d in entries:
-        assert DOT in q and 3 <= d <= 4
-        push(q, mask, d, 0)
+    for q, mask, d, used in entries:
+        assert DOT in q and 1 <= d <= budget
+        push(q, mask, d, 0, used)
 
     while work:
-        q, mask, d, phase = work.pop()
+        q, mask, d, phase, used = work.pop()
         if phase == 1:
-            push(q, mask, d, 2)
+            push(q, mask, d, 2, used)
         if phase == 2:
             rows = [utf.get(q[:j], ()) for j in (2, 3) if len(q) >= j]
             rows.append(partial.get(q, ()))
             # A missing scalar must use an identical UTF-8 word.
-            # With at most one d left it has at most two bytes.
-            if d == 3 and not mask & UTF and len(q) >= 2 and decode1(q[:2], 'utf8'):
-                push(q[2:]+q[:2], UTF, 4, 2)
+            # Its lead byte cannot occur again inside the word,
+            # so a full copy must be present before this step.
+            saved = used+bool(mask & UTF)
+            if saved <= joins:
+                for size in range(2, min(4, len(q), budget-d+1)+1):
+                    if decode1(q[:size], 'utf8'):
+                        push(q[size:]+q[:size], UTF, d+size-1, 2, saved)
         elif len(q) == 1:
             rows = [row for y, row in shared.items() if y.startswith(q)]
         else:
             rows = [shared.get(q[:2], ())]
         for row in rows:
             for x, y, v, extra in row:
-                if v & mask or d+extra > 4:
+                common = v & mask
+                saved = used+bool(common)
+                if saved > joins or d+extra > budget:
                     continue
                 z = q+x
                 if len(z) <= len(y):
@@ -124,7 +132,7 @@ def finish(entries, rules):
                     r = z[len(y):]
                     after = phase or int(y == DOT)
                     if after or DOT in r:
-                        push(r, v, d+extra, after)
+                        push(r, common or v, d+extra, after, saved)
     return counts, None
 
 
@@ -135,7 +143,7 @@ def verify():
         rules = index(path)
     # This incoming queue permits S and five F words with no additional d.
     q = bytes.fromhex('a1a4e781b8e5')
-    _, contact = finish([(q, 0, 4)], rules)
+    _, contact = finish([(q, 0, 4, 0)], rules)
     assert contact
     print('Positive S and F control', q.hex(), contact, flush=True)
     for page in (7, 21, 22, 23):
