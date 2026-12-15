@@ -4,6 +4,16 @@
 Select a price to see its verified H symbols. The 16 examples
 cover every attainable cell across the three count widths.
 
+**[150 one-version drops with exact limits](PERIOD_STEP.md)**
+For each adjacent pair of versions and level we found the maximum
+extra-byte count t among marked optimal expanded spellings. The
+[table](out/period-step/steps.csv) covers all 156 cases. Six cannot
+fit even t = 1. Both readers passed all 150 other pairs, including
+[344 bits at 3-L](out/period-step/3-L-strict.png) down to
+[270 bits at 2-L](out/period-step/3-L-expanded.png), a 25.7% grid
+saving. The only exception to the general formula is 7-H to 6-H,
+where t = 27 works and 28 would make the strict grid too large.
+
 **[All twelve joint limits are exact](PERIOD_NINE.md)**
 At versions 1–9 the strict price is at least P + 27 when t ≥ 3.
 This rules out the next t by exactly one bit at each correction
