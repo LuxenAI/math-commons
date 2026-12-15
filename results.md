@@ -22,6 +22,13 @@ Exchanging the two Hanzi segments gives a [lower bound of 483
 bits](REVERSE_HANZI.md), a penalty of at least 23 bits across the
 two families. At H this second order cannot fit version 5.
 
+**[Three segments ending in UTF-8](UTF8_76.md)** cost at least
+687, 575, 505 and 441 bits at L, M, Q and H when the base needs
+version 10. This covers a declared single-byte page, shared Hanzi
+with the middle dot and UTF-8 in that order, without ASCII.
+At Q and H the result rules out version 5 for that order. The
+bounds have no matching examples yet.
+
 **[A sharp grid bound for the Shift JIS crossing](SHIFT_PREFIX.md).**
 Any complete symbol in the minimum-excess crossing family costs at
 least 881 bits at narrow widths. Version 8-Q holds only 880. A
