@@ -354,7 +354,7 @@ in any order between UTF-8 and the single-byte page still takes
 at least 686 bits. The [check](out/replay-forward-l-runs.txt)
 excludes all 12,656 final parses through 685 bits.
 For [the opposite order](SWAP_L.md), with the two Hanzi roles
-reversed and optional ASCII ends, at least 673 bits are necessary.
+reversed and optional ASCII ends, at least 675 bits are necessary.
 
 **[The complete price with three units and ASCII](ASCII_DIRECT.md).**
 A direct exit at zero joins costs at least 433 bits, or 425
