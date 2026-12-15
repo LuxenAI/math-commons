@@ -4,7 +4,16 @@
 Select a price to see its verified H symbols. The 16 examples
 cover every attainable cell across the three count widths.
 
-**[An 184-bit saving with single-byte Byte words](KANJI_SINGLE.md).**
+**[The first Hanzi choice outside the base table](UNIT_FLOOR.md)**
+With a strict spelling available and no restriction on segment
+order, the minimum price for an incompatible Hanzi spelling is
+182, 208 or 210 bits across the three count widths. If every
+Byte-mode scalar uses one byte and the spelling must be optimal
+for its input, the minima rise to **252, 267 and 271**.
+The [252-bit example](out/unit-floor/1-L-minimum.png) drops from
+3-L to 2-L. Its [base](out/unit-floor/1-L-base.png) costs 352 bits.
+
+**[A saving of 184 bits with single-byte Byte words](KANJI_SINGLE.md).**
 For `”±ĄĄˇ”·§ЎЄЇЁŠ¯īŊ｡漢漢漢漢`, the [base](out/kanji-single/4-Q-base.png)
 costs 556 bits and the [expanded plan](out/kanji-single/4-Q-expanded.png)
 takes 372. At Q this saves 592 modules, 41×41 to 33×33.

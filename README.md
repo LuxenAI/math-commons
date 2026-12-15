@@ -27,6 +27,7 @@ python3 search_labels.py
 python3 frontier.py
 python3 implicit_v2.py --wide
 python3 onset.py
+python3 unit_floor.py
 python3 dot_starter.py
 python3 bound224.py
 python3 frontier_l.py

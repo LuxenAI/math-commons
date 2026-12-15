@@ -1,4 +1,5 @@
-// Shortest retained interval adjacent to a single omitted header. See CUT_PRICE.md.
+// Shortest intervals with an isolated header or unrestricted endpoints.
+// See CUT_PRICE.md, KANJI_CUT.md and UNIT_FLOOR.md.
 #include <algorithm>
 #include <stdexcept>
 #include <cassert>
@@ -18,6 +19,7 @@ static string unhex(const string& h) {
 }
 using Index=unordered_map<string,vector<Rule>>;
 int band=0;
+bool unrestricted=false, relaxed=false;
 bool kanji=false, allowCross=false, unitBytes=false;
 int endpoint() {return kanji ? 20 : 29;}
 int header(int m) {
@@ -85,11 +87,14 @@ Prices invert(const vector<Rule>& data,bool rev) {
     return answer;
 }
 void search(const vector<Rule>& data,bool rev,bool last,bool single=false) {
-    int limit=kanji ? (allowCross?201:band?281+2*band:241) : 238+4*(header(4)-12)+2*band;
-    if(unitBytes)limit=band ? 338+4*band : 308;
+    int limit=238+4*(header(4)-12)+2*band;
+    if(unrestricted && !unitBytes)limit=band?206+2*band:182;
+    else if(unrestricted)limit=band?263+4*band:(relaxed?239:252);
+    else if(unitBytes)limit=band?338+4*band:308;
+    else if(kanji)limit=band?281+2*band:(allowCross?201:241);
     // Initial singleton Hanzi is cheaper as Byte at narrow widths.
     // Track the first step separately until the second word is seen.
-    auto pending=[](int price){return unitBytes && !band && price==41;};
+    auto pending=[](int price){return unitBytes && !relaxed && !band && price==41;};
     Prices lower;
     if(last)lower=invert(data,rev);
     Index exact,part;
@@ -132,18 +137,22 @@ void search(const vector<Rule>& data,bool rev,bool last,bool single=false) {
         if(!rev && r.a==0) continue;
         exact[x].push_back(r);
         for(size_t i=1;i<x.size();i++) part[x.substr(0,i)].push_back(r);
-        if(!last && (r.a!=29 || r.m!=4)) continue;
+        if(!unrestricted && !last && (r.a!=29 || r.m!=4)) continue;
         int cost=(r.m==4?8*y.size():13)+(header(r.m))+(r.a?12:0);
         if(y.size()>x.size() && y.starts_with(x)) put(y.substr(x.size()),r,false,cost);
         if(y.size()==x.size()+2 && y.substr(1,1)==x) put(y.substr(2),r,false,cost);
     }
     long visits=0;
     for(int price=1;price<best;price++) {
-        for(auto& [q,e,m,hit]:by[price]) {
+        // A zero-cost ASCII rotation can append to this same bucket.
+        for(size_t i=0;i<by[price].size();i++) {
+            auto [q,e,m,hit]=by[price][i];
             string key=q+char(e)+char(m)+char(hit);
             if(unitBytes)key+=char(pending(price));
             if(dist.at(key)!=price) continue;
             visits++;
+            if(unrestricted && (unsigned char)q[0]<128)
+                put(q.substr(1)+q[0],{"","",e,m,0},hit,price);
             auto visit=[&](const Rule& r) {
                 if(!e && r.a) return;
                 int cost=price+(r.m==4?8*r.y.size():13)+
@@ -177,12 +186,18 @@ int main(int argc,char** argv) {
     assert(argc==1 || argc==2);
     if(argc==2){
         string arg=argv[1];
-        unitBytes=arg=="single-0" || arg=="single-1" || arg=="single-2";
-        if(unitBytes)arg=arg=="single-0"?"kanji":"kanji-"+arg.substr(7);
+        relaxed=arg=="unit-relaxed";
         allowCross=arg=="kanji-cross";
-        kanji=allowCross || arg=="kanji" || arg=="kanji-1" || arg=="kanji-2";
-        if(kanji && arg.size()==7)band=arg.back()-'0';
-        if(!kanji)band=stoi(arg);
+        if(relaxed)arg="unit-0";
+        if(arg=="kanji" || allowCross)arg="kanji-0";
+        if(arg.size()==1)arg="hanzi-"+arg;
+        string prefix=arg.substr(0,arg.size()-1);
+        assert(prefix=="kanji-" || prefix=="hanzi-" || prefix=="single-" ||
+               prefix=="unit-" || prefix=="any-");
+        unrestricted=prefix=="unit-" || prefix=="any-";
+        unitBytes=prefix=="single-" || prefix=="unit-";
+        kanji=prefix=="kanji-" || prefix=="single-";
+        band=arg.back()-'0';
     }
     assert(0<=band && band<=2);
     if(band)cap=120;
@@ -199,7 +214,7 @@ int main(int argc,char** argv) {
     }
     for(bool rev:{false,true}) {
         if(!kanji)search(data,rev,false);
-        search(data,rev,true);
+        if(!unrestricted)search(data,rev,true);
     }
-    if(!kanji)search(data,false,true,true);
+    if(!kanji && !unrestricted)search(data,false,true,true);
 }
