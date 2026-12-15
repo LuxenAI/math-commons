@@ -56,6 +56,11 @@ def catalogue(path):
             h = len(x)==2 and native and bool(mask & (1<<29))
             k = len(x)==2 and bool(mask & (1<<20))
             d = len(x)-1-h-k
+            if p==29 and mode==4 and not d:
+                assert len(y)==2 and min(y)>=128 and len(x)<=2 and not int(dot)
+                if len(x)==1 and y.startswith(x):
+                    assert y[1:] in (b'\xa6',b'\xae',b'\xb1')
+                rules['G',x].add((y,1,0))
             if mode==4 and len(y)>1:
                 continue
             for i in range(len(y)-len(x)):
@@ -128,14 +133,22 @@ def last_hanzi(rules):
     print('SHSH terminal residuals', sorted(q.hex() for q in seen))
 
 
-def check(starts,rules,mixed):
+def check(starts,rules,mixed,one_g=False):
     # P and Q denote K before and after B. B is a single block of
     # unchanged halfwidth words. The initial H also relaxes a start in S.
     phases = {'H':'HPQ','P':'PS','Q':'QS','S':'S'} if mixed else {'H':'HS','S':'S'}
-    limit = 0 if mixed else 2
+    limit = 1 if one_g else 0 if mixed else 2
+    words = CELLS + int(one_g)
     moves = defaultdict(set)
-    for (kind,x),options in rules.items():
+    for (source,x),options in rules.items():
+        if source=='G' and not one_g:
+            continue
+        # In the one-G check, count the G words as ordinary Hanzi
+        # with a unit charge. All other words must have zero d.
+        kind='H' if source=='G' else source
         for y,d,hit in options:
+            if one_g and source!='G' and d:
+                continue
             if d>limit:
                 continue
             moves[kind,x].add((y,d,hit))
@@ -152,10 +165,10 @@ def check(starts,rules,mixed):
 
     frontier = {(q,'H'):0 for q in starts}
     best = frontier.copy()
-    for used in range(1,CELLS):
+    for used in range(1,words):
         nxt = {}
         for (q,phase),paid in frontier.items():
-            room = 2*(CELLS-used) + int(limit-paid>=2)
+            room = 2*(words-used) + int(limit-paid>=2)
             if mixed and phase in 'HP':
                 room += HALFWIDTH
             if len(q)>=room and 0xb7 not in q[:room]:
@@ -176,6 +189,10 @@ def check(starts,rules,mixed):
                             if cost<best.get((z,target),limit+1):
                                 best[z,target]=nxt[z,target]=cost
         frontier = nxt
+    if one_g:
+        assert len(best)==183394
+        print('H and up to one G before S',len(best),'keys, no dot')
+        return
     assert len(best)==(636904 if mixed else 122222)
     print('With K and B' if mixed else 'H to S', len(best), 'keys, no dot')
 
@@ -189,6 +206,7 @@ def verify():
     last_hanzi(rules)
     check(starts,rules,False)
     check(starts,rules,True)
+    check(starts,rules,False,one_g=True)
 
 
 if __name__=='__main__':

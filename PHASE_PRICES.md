@@ -208,3 +208,31 @@ to replay all patterns with all these reductions. The combined
 log is `out/replay-Q438.txt`. This sharpens the [earlier lower
 bound](EXTENDED_SLACK.md). The [460-bit upper bound](HANZI_SWAP.md)
 still comes from a single witness.
+
+## Additional price rows through eight d
+
+The same argument does not impose an upper bound on the number of
+shared cells. Apply it before seeing the dot, either during UTF-8
+or already in S, with 76 retained header bits and a high queue.
+In the latter case no UTF-8 words remain. Allow a single fixed dot
+charge and at most the remaining cell count minus one ordinary
+charges. The coefficient on the unspent Byte excess is nonnegative,
+so including all that excess is safe in either phase.
+
+Each row now has a d cap. Use a row only when at most that many
+d remain. With fewer than 87 Byte words the final assignment
+must spend at least three d on 22, four on 7 or seven on 21.
+Page 23 needs nine and is unavailable. Subtract the relevant
+minimum from the cap when checking a UTF-8 or S edge. The four
+five-unit rows and six eight-unit rows together pass 323,724
+integer inequalities.
+
+The forward known-prefix parser also permits five spare d instead
+of three. Use the same recurrence with two more columns of total
+allowance. The individual words beyond the short dictionary are
+still three- and four-byte UTF-8, charged two and three d. Only
+a three-byte word can also correspond to a shared Hanzi cell.
+In the forward test with seven shared cells, 22 Byte words,
+12 excess bytes, zero joins, eight d, seven Kanji and no ASCII,
+the six additional rows alone give 1,379,042 visits. Adding the
+extended parser and testing in S gives 539,383.

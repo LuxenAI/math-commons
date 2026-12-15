@@ -581,7 +581,7 @@ struct Tight {
 
 
     // Minimum t to consume a known prefix before the exceptional dot.
-    // Keep up to three spare d before or on the dot.
+    // Keep up to five spare d before or on the dot.
     struct Word {
         int t=127; bool s=false,dot=false;
     };
@@ -603,7 +603,7 @@ struct Tight {
     }
     bool toDot(const string& q,int remaining,int spare) const {
         int n=min((int)q.size(),31);
-        int native[4][32],bytes[4][32];
+        int native[6][32],bytes[6][32];
         for (int d=0;d<=spare;d++) bytes[d][n]=native[d][n]=0;
         for (int d=0;d<=spare;d++)
         for (int i=n-1;i>=0;i--) {
@@ -626,7 +626,7 @@ struct Tight {
 #ifdef QR_ONE
             // All longer base words are UTF-8. A three-byte base word
             // can also match an ordinary S cell. Relax that last test.
-            for (int len=3;len<=d+1;len++) {
+            for (int len=3;len<=min(4,d+1);len++) {
                 int j=min(n,i+len);
                 bool ok=true;
                 for (int k=i;k<j;k++) {
@@ -802,7 +802,7 @@ struct Tight {
                 int need=m>=87 ? 2 : m>=10 && m+a>=15 ? 3 : m>=10 ? 4 : 5;
                 int spare=lim.d-s.d-need;
                 if (spare<0) return;
-                if (s.page==26 && spare<=3 && !toDot(r,lim.t-s.t,spare)) return;
+                if (s.page==26 && spare<=5 && !toDot(r,lim.t-s.t,spare)) return;
             }
 #endif
             if (!reverse && lim.d-s.d<=3 && lim.words-s.count<87) {
@@ -905,18 +905,20 @@ struct Tight {
 #ifdef QR_DOT_PRICE
         // All y in this continuation are high. ASCII elsewhere
         // in the full profile cannot rotate a high first byte.
-        if (!reverse && lim.headers==76 && lim.cells<=3 && s.page==26 &&
-                s.headers==24 && !s.marked && lim.d-s.d<=5 && lim.words<87 &&
+        if (!reverse && lim.headers==76 && !s.marked && lim.d-s.d<=8 &&
+                ((s.page==26 && s.headers==24) || (s.page==30 && s.headers==52)) &&
+                lim.words<87 &&
                 all_of(r.begin(),r.end(),[](unsigned char c){return c>=128;})) {
-            struct Price { int page,m,d,k,dot,t,h,w[256]; };
+            struct Price { int cap,page,m,d,k,dot,t,h,w[256]; };
             static constexpr Price weights[]={
 #include "extra_dot_prices.inc"
             };
-            int pages=(lim.d-s.d>=3?1<<22:0) | (lim.d-s.d>=4 ? 1<<7:0);
+            int pages=(lim.d-s.d>=3 ? 1<<22:0) | (lim.d-s.d>=4 ? 1<<7:0)
+                     | (lim.d-s.d>=7 ? 1<<21:0);
             for (auto& w:weights) {
-                if (!(pages&(1<<w.page))) continue;
+                if (lim.d-s.d>w.cap || !(pages&(1<<w.page))) continue;
                 int bound=w.m*(lim.words-s.count)+w.d*(lim.d-s.d)+w.k*(lim.k-s.k)
-                         +w.dot+(lim.cells-1)*w.h+w.t*(lim.t-s.t);
+                         +w.dot+(lim.cells-s.pairs-1)*w.h+w.t*(lim.t-s.t);
                 for (unsigned char c:r) bound-=w.w[c-128];
                 if (bound<0) pages&=~(1<<w.page);
             }
@@ -1212,6 +1214,13 @@ struct Tight {
         visits=0;
         precise=false;
 #ifdef QR_HS
+        // With a single excess Byte and one d, a 116-bit prefix
+        // must follow ordinary Hanzi and at most one G before S.
+        if (!reverse && v.headers==116 && v.t<=1 && v.cells<=24 &&
+                v.words<87 && v.d<=1) {
+            cout<<"Headers 116 reverse 0 visits 0"<<endl;
+            return;
+        }
         // See HS_PRICE.md. At 112 the sole layout ends on 29.
         // At 116 a third d permits a direct singleton exit.
 #ifdef QR_SIX

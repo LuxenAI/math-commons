@@ -23,7 +23,7 @@ from prefix76 import verify as check_76
 from round_price import verify as check_round
 from shift_exit import verify as check_shift
 
-FLOORS = dict(additional.FLOORS,L=654,M=541,Q=440,H=350)
+FLOORS = dict(additional.FLOORS,L=654,M=542,Q=440,H=350)
 
 def single_ascii(y,slack):
     for other in range(slack//234+1):
@@ -36,13 +36,13 @@ def single_ascii(y,slack):
                     yield mode,size,other,8*other+header+data,charge
 
 def ascii_parts(y,slack):
-    # Through slack 1,440 only two Numeric segments can coexist.
+    # Allow pairs of neutral segments. Three or two plus Byte ASCII exceed 1,512.
     entries = list(single_ascii(y,slack))
     yield from entries
     if slack>=1404:
-        nums = [row for row in entries if row[0]==1 and not row[2] and row[4]+702<=slack]
-        for i,(_,n,_,paid,cost) in enumerate(nums):
-            for _,m,_,more,fee in nums[i:]:
+        neutral = [row for row in entries if row[0] and not row[2] and row[4]+702<=slack]
+        for i,(_,n,_,paid,cost) in enumerate(neutral):
+            for _,m,_,more,fee in neutral[i:]:
                 if cost+fee<=slack:
                     yield 3,n+m,0,paid+more,cost+fee
 
@@ -64,7 +64,7 @@ def endpoint_checks():
 def arithmetic(level,y,*,endpoints=False):
     x,z=capacity(9,level)+1,capacity(10,level)
     slack=50*y-11*(8*((x+7)//8))-6*(4*x-3*z)-5642
-    assert slack<=1440 and 4*y-8*((x+7)//8)<IMPLICIT and 8*y<5*x
+    assert slack<=1512 and 4*y-8*((x+7)//8)<IMPLICIT and 8*y<5*x
     counts=Counter()
     for mode,size,other,paid,charge in ascii_parts(y,slack):
         a=size+other
@@ -94,8 +94,8 @@ def arithmetic(level,y,*,endpoints=False):
                             explicit_required=8*total+12*(h+b+a)+eligible<x
                             if explicit_required and (a<=4 or (mode==1 and not other)):
                                 if rounded(total,eligible,g,x)<4*x-3*z:continue
-                            assert mode!=3
-                            assert s<(1424 if extended(level,y) else 1056)
+                            assert mode!=3 or s<600
+                            assert s<(1513 if extended(level,y) else 1056)
                             if j in (80,92):
                                 assert s<1584
                             counts[("mixed" if mode and other else str(mode)),a>4]+=1

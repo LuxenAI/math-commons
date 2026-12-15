@@ -7,7 +7,7 @@ def check(path, reverse):
     steps = defaultdict(set)
     first, last = defaultdict(set), defaultdict(set)
     for row in path.read_text().splitlines():
-        raw,new,page,mode,_,hit = row.split()
+        raw,new,page,mode,mask,hit = row.split()
         label = int(page), int(mode)
         p,m = label
         if not p and not reverse:
@@ -23,6 +23,14 @@ def check(path, reverse):
                 assert not int(hit)
         for i in range(1,len(x)-len(y)+1):
             if x[i:i+len(y)]==y:
+                if not reverse:
+                    eligible=len(x)==2 and (
+                        bool(int(mask)&(1<<20)) or (bool(int(mask)&(1<<29))
+                        and (0xa1<=x[0]<=0xa4 or 0xb0<=x[0]<=0xfa)))
+                    d=len(x)-1-eligible
+                    assert d>=1
+                    if d==1:
+                        assert (3<=p<=18 or 21<=p<=24) and m==4
                 last[label].add(x[:i])
                 assert not int(hit)
         if p==29:
@@ -92,6 +100,9 @@ def check(path, reverse):
         assert not shapes[108] and not shapes[120]
         assert shapes[88]=={"FSKB","FSBU","FSKU","FSCU","FSTU","FSFU","FSBK"}
     else:
+        short={z for z in shapes[116] if z.endswith('C') and not z.endswith('SC')
+               and sum(c in 'FGT' for c in z)<=1}
+        assert short == {'GHSBC','GHSCC','GHSKC','HGSBC','HGSCC','HGSKC','HSBKC','HSKBC'}
         # Remove direct suffixes B and C, then require K.
         via_k={a for a in shapes[100] if len(a.split("S")[-1])>=2 and "K" in a}
         assert via_k == {a+b for a in "FGT" for b in ("SKC","SKG","SBKB")}

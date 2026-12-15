@@ -105,3 +105,35 @@ The prefix check above rules it out in both directions. The other
 patterns passed the earlier search without using this shortcut.
 Run `python3 expanded_prices.py` after the earlier checks. The private
 checkpoint also includes `out/replay-M538.txt`.
+
+## At most one excess byte at 116
+
+In forward order suppose the retained interval has 116 header
+bits, at most 24 native cells, fewer than 87 Byte words, at most
+one excess Byte byte and at most one d. Every terminal consumes a
+d and must be on C, as checked in [short_labels.py](short_labels.py).
+The last two labels cannot be S C since that alone needs at least
+three d. Each F, G or T opening requires at least one excess Byte
+byte. Filtering the forward layouts by those conditions leaves
+
+    GHSBC  GHSCC  GHSKC  HGSBC  HGSCC  HGSKC  HSBKC  HSKBC.
+
+The entire prefix through the marked S is therefore on assignments
+29 and 30 and spends no d. On 29 it uses ordinary Hanzi and at
+most one G, a Byte word on that page. Its possible initial
+residuals A6, AE and B1 are the same for both modes. All emitted
+bytes are high, so an ASCII rotation cannot intervene.
+
+Repeat the H to S traversal with at most 25 total words, permitting
+one G anywhere before S. Charge one for G and zero for H and S,
+allowing an initial G to be charged zero. Keep the lowest charge
+at each residual and phase. Every base word now has length at
+most two, and the base dot can only be B7. The same distance
+test applies with two bytes per remaining word. The relaxed
+search checks 183,394 keys without reaching a dot.
+
+For the 654-L case h=18, at least 14 retained cells, b=37, t=1,
+u≤2, d≤1, k≤4 and no ASCII, the direct forward search needed
+233,072,189 visits. This test rules it out immediately. Reverse
+is checked separately in 15,336 visits. Run `python3 short_labels.py`
+and `python3 hs_price.py` after the [setup](README.md).

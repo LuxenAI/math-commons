@@ -232,3 +232,52 @@ replay command is `python3 expanded_prices.py --case L 653`.
 The two examples with 116 bits of headers above are patterns
 three and four in this run. The reverse suffix tests are
 described in [the last group proof](LAST_GROUP.md).
+
+## Excluding 541 bits at M
+
+The bound for the minimum over all version 10-M inputs is
+**542 to 554 bits**. The [four-segment example](v10_further.py)
+uses 554. The new exclusion covers all 12,926 profiles at 541,
+with 1,308 retained patterns in each direction and 231 GB tests.
+Five blocks of 110, 1, 245, 4 and 948 complete patterns were
+checked against the regenerated inputs as above. The second
+block is the 17-cell case with 105 apparent contacts described
+in the [aligned-end argument](#omitted-words-from-aligned-ends).
+The replay command is `python3 expanded_prices.py --case M 541`.
+
+The first search on one retained 76-bit pattern used 40,573,081
+visits forward. The [additional prices](PHASE_PRICES.md#additional-price-rows-through-eight-d)
+give 4,611,714 on a separate check. Both exclude this case with
+five shared cells, 36 Byte words, 14 excess bytes, zero joins,
+at most seven d and two Kanji, and no ASCII. The reverse direction
+is impossible without traversal.
+
+## Higher test prices
+
+These profile counts describe the next arithmetic tests. A lower
+bound also needs successful traversals on every retained case.
+
+| Price to test | Slack | Largest s | Profiles | Retained patterns | GB tests |
+|---|---:|---:|---:|---:|---:|
+| 654 at L | 1,442 | 1,418 | 12,049 | 1,110 | 265 |
+| 542 at M | 1,490 | 1,466 | 15,071 | 1,505 | 257 |
+| 440 at Q | 1,462 | 1,438 | 13,562 | 1,754 | 90 |
+
+Through 1,512 spare points a second neutral segment may occur.
+Three would require at least 2,106. Even the cheapest pair and
+one additional ASCII character in Byte mode would need 1,638. Enumerate unordered
+pairs of Numeric or Alphanumeric segments, rounding their costs
+separately. Use only the total count, data cost and score. No
+endpoint inference or digits-only test is applied to a pair.
+At the three prices in the table there are respectively 8, 7 and
+0 profiles with two neutral segments. One neutral segment plus
+an omitted 12-bit opening can now occur at J=112. In that case
+skip the specialized endpoint test at retained price 100.
+
+An omitted 28 header bits requires 12+16. The Hanzi opening
+requires a missing cell by [the same argument](#ascii-and-two-missing-headers).
+Allow that branch with h−1 native cells at most and at least
+max(1,h−⌊(s−1,400)/24⌋), requiring s≥1,424. The next possible
+loss of 32 bits costs at least 1,600. The earlier five-join cap
+also persists since six joins need 1,584. Failure of an endpoint
+shortcut only enlarges the traversal.
