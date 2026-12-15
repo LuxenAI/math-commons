@@ -98,6 +98,7 @@ python3 v10.py
 python3 v10_shorter.py
 python3 v10_further.py
 python3 v10_684.py
+python3 prefix_28.py
 python3 v10_qh.py
 python3 v10_big5.py
 python3 area.py

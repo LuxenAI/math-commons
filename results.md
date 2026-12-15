@@ -5,7 +5,7 @@ preserve all 54 characters and 83 bytes. The base would need 1,857
 bits at version 9, exactly one too many. At version 10 it costs
 2,189 bits. The expanded symbol uses version 5. This improves the
 [earlier example](v10_further.py) by three bits on a different input.
-Every continuation of this example’s first 29 characters and 58 bytes
+Every [continuation](PREFIX_28.md) of the first 28 characters and 56 bytes
 with a version 10-L base needs at least 684 bits.
 
 **[A one-bit near miss](NEAR_MISS.md)** with the same four segment

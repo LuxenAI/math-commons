@@ -84,7 +84,7 @@ def catalogue(page):
     return rules
 
 
-def maximum(rules, index):
+def maximum(rules, index, queue=Q):
     """Maximum H or K on a freely rotating queue. -1 means unreachable."""
     reductions = defaultdict(list)
     roots = set()
@@ -114,8 +114,8 @@ def maximum(rules, index):
                     work.append(b)
         return scores
 
-    best = max((inside(Q[i:] + Q[:i]).get(root, -1)
-                for i in range(len(Q)) for root in roots), default=-1)
+    best = max((inside(queue[i:] + queue[:i]).get(root, -1)
+                for i in range(len(queue)) for root in roots), default=-1)
     inside.cache_clear()
     return best
 
