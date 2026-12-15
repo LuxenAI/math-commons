@@ -1003,6 +1003,34 @@ struct Tight {
         return p.allows(q,d,0,lim.words-s.count);
     }
 #endif
+#ifdef QR_LATE4
+    // Reverse multibyte endings. All queues are in scan order.
+    // Through four d, the terminal catalogue and the optional
+    // unmarked Latin-1 continuation have only the following leads.
+    static bool lateLead(const string& r,int p,int left,int d) {
+        if ((p==0 || left==12) && d>=1 && r=="\x83") return true;
+        if (p==29 && d>=2 && r=="\x82") return true;
+        if (p!=20 || d<2) return false;
+        if (r=="\xaf" || r=="\xbd") return true;
+        if (left==12 && (r=="\x48" || r=="\x81" || r=="\xa8" || r=="\xf6")) return true;
+        if (d<4) return false;
+        if (r=="\xaf\xbd\xef" || r=="\xbd\xbd\xef") return true;
+        return left==12 && (r=="\xa8\xbd\xef" || r=="\xab\x89");
+    }
+    bool lateArrival(const string& r,State s) const {
+        int d=lim.d-s.d,left=lim.headers-s.headers;
+        if (d>4 || (s.page!=0 && s.page!=20 && s.page!=26 && s.page!=28 && s.page!=29))
+            return true;
+        if (left==0 || left==12) return lateLead(r,s.page,left,d);
+        if (left!=24 || s.page==0) return true;
+        // If D cannot consume the first byte of A4 A1, neither a
+        // final singleton nor another multibyte assignment can end.
+        int m=s.mode==4 ? lim.t-s.t : lim.cells-s.pairs;
+        int bytes=s.page==20 && s.mode==4 ? 3*m+2*d+lim.u-s.u+1 : 2*m+d;
+        auto i=r.rfind("\xa4\xa1");
+        return i==string::npos || int(i)<bytes+lim.ascii-s.ascii;
+    }
+#endif
     void follow(const string& r, State s) {
 #if defined(QR_END_H) && defined(QR_SPAN35)
         if (!reverse && finalPage && lim.headers-s.headers==28 &&
@@ -1364,6 +1392,9 @@ struct Tight {
                 if (!hit) return;
             }
         }
+#endif
+#ifdef QR_LATE4
+        if (reverse && !lateArrival(r,s)) return;
 #endif
         // When every later word belongs to a final singleton page,
         // the same two-mark distances apply. Ignore mixed ASCII queues.
