@@ -1033,6 +1033,18 @@ struct Tight {
             int j=s.headers+(change && e.page ? 12 : 0)
                   +(change || s.mode!=t.mode ? (t.mode==13 ? 16:12):0);
             bool marked=s.marked || e.dot;
+#if QR_REVERSE82 > 1
+            // In reverse, F S C now forces a final H. See REVERSE82.md.
+            if (reverse && lim.headers==104 && s.page==30 && s.headers==52 &&
+                    j==76 && ((e.page>=3 && e.page<=18) || (e.page>=21 && e.page<=24))) {
+                int d=lim.d-s.d, m=lim.words-s.count;
+                if (QR_REVERSE82<463 || d<6 || (d==6 && QR_REVERSE82<626)) return;
+                if (e.page==22) {
+                    if (m<(d==6 ? 54:26)) return;
+                } else if ((e.page!=21 && e.page!=23) || m<28 || d<(e.page==21 ? 8:9))
+                    return;
+            }
+#endif
 #ifdef QR_88
 #ifdef QR_REVERSE88
             if (reverse && lim.headers==88 && lim.d<=15 && change) {

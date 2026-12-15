@@ -103,6 +103,7 @@ def check(path, reverse):
         {'FSBKU','FSKBU'} if reverse else set())
     if reverse:
         assert not shapes[80] and not shapes[92]
+        assert {a for a in shapes[104] if a.startswith('FSC')} == {'FSCH'}
         assert {a.split('S')[1] for a in shapes[100] if a[1]!='S'} == {'K','B','C'}
         assert {a.split('S')[1] for a in shapes[112] if a[1]!='S'} == {
             'K','B','C','KB','BK','BU','KU','CU','FU','TU'}

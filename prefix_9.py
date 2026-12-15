@@ -175,7 +175,7 @@ def candidates():
     return kept
 
 
-def parser(rules, limit):
+def parser(rules, limit, *, target=None):
     """Height, steps minus height, and native saving on one final page."""
     unary, pairs, triples = defaultdict(set), defaultdict(set), defaultdict(set)
     roots = set()
@@ -191,6 +191,10 @@ def parser(rules, limit):
         else:
             assert len(x) == 3 and h == k == 0
             triples[x[0], x[1]].add((x[2], y[0]))
+    if target is not None:
+        # Stop at a specified residual instead of a C alignment. As
+        # usual the returned step count includes one terminal word.
+        roots = {target}
     leads = {a for a, _ in triples}
 
     @lru_cache(maxsize=150000)

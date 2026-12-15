@@ -1,5 +1,12 @@
 # Smaller QR symbols with fixed bytes
 
+**[A forced terminal byte](REVERSE82.md).** In reverse scan order,
+UTF-8 then shared Hanzi then a single-byte page then ordinary
+Hanzi costs at least 463 bits within the marked interval. Its last
+cell must consume the byte 82 in hex. Testing 6,595 reachable
+queues adds 61 bits to the bound obtained by pricing each side
+separately.
+
 **[649 bits for three declared segments](GSC_PRICE.md).** With ordinary
 Hanzi first, then shared Hanzi carrying a middle dot and finally
 one single-byte page, the least narrow price is 649 bits. The example
