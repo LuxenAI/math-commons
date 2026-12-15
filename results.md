@@ -42,6 +42,11 @@ declarations. An optimal expanded plan with this property needs
 at least **287 bits** in total. [Both limits are attained](CLOSURE.md).
 The 287-bit example fits version 4-H by one bit.
 
+**One bit left at 4-H.** With four units of excess on the final
+single-byte assignment, the [exact minimum](FOURTH_PRICE.md)
+is 287 bits. The example uses 480 bits in the base grammar. A
+different input saves two more bits at versions 27–40.
+
 **A 361-bit minimum** holds when the final single-byte assignment
 after shared Hanzi allows three units of non-native excess.
 The [proof](THIRD_PRICE.md) checks 91 possible endings. One matching

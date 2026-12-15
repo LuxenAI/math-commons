@@ -65,6 +65,8 @@ python3 direct_price.py
 python3 direct_witness.py
 python3 third_price.py
 python3 third_witness.py
+python3 fourth_price.py
+python3 fourth_witness.py
 python3 expanded_prices.py
 python3 interval_controls.py
 python3 v10.py

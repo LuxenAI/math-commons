@@ -11,10 +11,10 @@ from prefix_join import exclude
 from round_price import arcs, charge, N, passes
 
 
-def entries(rules,wrap,limit):
+def entries(rules,wrap,limit,budget=3):
     """Recover all rotated words under the cap, including non-minimal parses."""
     trace={}
-    passes(rules,wrap,limit,3,trace=trace)
+    passes(rules,wrap,limit,budget,trace=trace)
     history=trace['history']
     by=defaultdict(list)
     for x,y,d in trace['moves']:
@@ -76,13 +76,13 @@ def entries(rules,wrap,limit):
     for n,h in enumerate(history):
         for c,e in trace['roots']:
             for i in range(N):
-                # d=2 and below already require 87 non-ASCII words.
-                if h[c].get(i,{}).get((i+N,3-e),inf)>limit-8:
+                # The caller separately excludes every smaller d.
+                if h[c].get(i,{}).get((i+N,budget-e),inf)>limit-8:
                     continue
-                for (u,v),k in parse(n,c,i,i+N,3-e,limit-8).items():
+                for (u,v),k in parse(n,c,i,i+N,budget-e,limit-8).items():
                     if k+8<final.get(v+u,inf):
                         final[v+u]=k+8
-    print('Split' if wrap else 'Intact',len(final),'queues, minimum',min(final.values()),flush=True)
+    print('Split' if wrap else 'Intact',len(final),'queues, minimum',min(final.values(),default=inf),flush=True)
     parse.cache_clear()
     return final
 
