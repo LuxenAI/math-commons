@@ -5,6 +5,82 @@ string unhex(const string& h){ string z; for(size_t i=0;i<h.size();i+=2)z+=char(
 int band=0;
 int head(int m){return 3*(m==4?(band?20:12):(m==13?16:12)+band*2);}
 int body(const Rule& r){return r.m==4 ? 32-8*r.y.size() : 39;}
+bool utfShape(const string& x){
+    int n=x.size();
+    unsigned c=(unsigned char)x[0];
+    return ((n==2 && c>=194 && c<=223) || (n==3 && c>=224 && c<=239) ||
+            (n==4 && c>=240 && c<=244)) &&
+            all_of(x.begin()+1,x.end(),[](unsigned char v){return (v&192)==128;});
+}
+
+// List every shortest retained interval. The inverse search priced
+// the first label of each suffix as a fresh opening. Discount that
+// opening if the chosen prefix shares its mode or assignment.
+string hexes(const string& x) {
+    ostringstream out;
+    for(unsigned char c:x) out<<hex<<setw(2)<<setfill('0')<<int(c);
+    return out.str();
+}
+
+void equality(const vector<Rule>& all,const unordered_map<string,int>& dist,
+              const array<int,3>& best){
+    map<pair<int,int>,vector<Rule>> labels;
+    unordered_set<string> listed;
+    for(auto& r:all) if(r.a){
+        labels[{r.a,r.m}].push_back(r);
+        if(r.a==26 && r.x==r.y)listed.insert(r.x);
+    }
+    auto opening=[](int a,int m,int b,int n){
+        return (a!=b)*36+(a!=b || m!=n)*head(n);
+    };
+    auto describe=[](const Rule& r){
+        return " "+to_string(r.a)+"."+to_string(r.m)+"="+hexes(r.x)+"/"+hexes(r.y);
+    };
+    int calls=0;
+    auto walk=[&](auto&& self,const string& q,int a,int m,int p,int t,
+                  bool mark,const string& path)->void{
+        // Fail explicitly if any zero-price cycle becomes reachable.
+        if(++calls>1000)throw runtime_error("Recheck equality traversal");
+        for(const auto& [modes,words]:labels){
+            auto [b,n]=modes;
+            int fee=opening(a,m,b,n);
+            auto it=dist.find(q+char(b)+char(n)+char(t+mark*3));
+            if(it==dist.end() || it->second!=p-fee+opening(-1,-1,b,n))continue;
+            auto visit=[&](const Rule& r){
+                if(p<fee+body(r) || (r.hit && !mark))return;
+                string z=q+r.y;
+                int left=(t+3-(r.m==4?(int(r.y.size())-1)%3:0))%3;
+                if(z.size()<=r.x.size()){
+                    if(p==fee+body(r) && r.x.starts_with(z) && !left && !mark)
+                        cout<<"path "<<path<<describe(r)<<" "<<r.x.size()-z.size()<<endl;
+                }else if(z.starts_with(r.x)){
+                    auto next=[&](bool still){
+                        self(self,z.substr(r.x.size()),b,n,p-fee-body(r),left,still,path+describe(r));
+                    };
+                    next(mark);
+                    if(r.hit)next(false);
+                }
+            };
+            for(auto& r:words)visit(r);
+            if(b==26)for(int k=2;k<=min(int(q.size()),4);k++){
+                auto x=q.substr(0,k);
+                if(utfShape(x) && !listed.contains(x))visit({x,x,26,4,0});
+            }
+        }
+    };
+    for(auto& r:all) if(r.a && r.y.size()>r.x.size()){
+        for(size_t i=0;i+r.x.size()<r.y.size();i++) if(r.y.substr(i,r.x.size())==r.x){
+            assert(!r.hit);
+            for(int j:{1,2}){
+                int t=(j+3-(r.m==4?int(r.y.size())-1:0))%3;
+                walk(walk,r.y.substr(i+r.x.size()),r.a,r.m,
+                     best[j]-body(r)-opening(-1,-1,r.a,r.m),t,true,to_string(i)+describe(r));
+            }
+        }
+    }
+    cout<<"calls "<<calls<<endl;
+}
+
 // Inverse traversal from every possible right boundary. See PERIOD.md.
 void joinSearch(const vector<Rule>& all,bool rev,int cap){
     using Index=unordered_map<string,vector<Rule>>;
@@ -71,9 +147,7 @@ void joinSearch(const vector<Rule>& all,bool rev,int cap){
             for(int n=2;n<=min(int(q.size()),4);n++){
                 string x=q.substr(q.size()-n);
                 if(rev)reverse(x.begin(),x.end());
-                unsigned c=(unsigned char)x[0];
-                if(((n==2&&c>=194&&c<=223)||(n==3&&c>=224&&c<=239)||(n==4&&c>=240&&c<=244))
-                        && all_of(x.begin()+1,x.end(),[](unsigned char v){return (v&192)==128;})){
+                if(utfShape(x)){
                     if(rev)reverse(x.begin(),x.end());
                     visit({x,x,26,4,0});
                 }
@@ -81,6 +155,7 @@ void joinSearch(const vector<Rule>& all,bool rev,int cap){
         }
     }
     cout<<"result "<<rev<<" "<<cap<<" "<<visits[0]<<" "<<visits[1]<<" "<<ans[0]<<" "<<ans[1]<<" "<<ans[2]<<endl;
+    if(!rev)equality(all,dist,ans);
 }
 int main(int argc,char**argv) {
     assert(argc==3);

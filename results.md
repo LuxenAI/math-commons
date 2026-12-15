@@ -4,6 +4,15 @@
 Select a price to see its verified H symbols. The 16 examples
 cover every attainable cell across the three count widths.
 
+**[A strict price forced by equality](PERIOD_FIT.md)**
+For eight copies of 😀 then `ط··”¤§¤Гø`, [552 bits at 8-H](out/period-fit/double-H-base.png)
+fall to [454 bits at 6-H](out/period-fit/double-H-expanded.png).
+This saves 720 modules, 49×49 to 41×41. At equality in the
+periodic bound below, each input with t ≥ 2 requires at least
+74, 104 or 102 extra bits in the base grammar, according to width.
+The [capacity replay](out/replay-period-fit.txt) attains all twelve
+resulting limits for two fitting symbols.
+
 **[A sharp repeating lower bound](PERIOD.md)**
 For a spelling that needs an unavailable strict Hanzi cell, count t
 extra bytes beyond one per Byte-mode scalar. At t = 1 the minimum

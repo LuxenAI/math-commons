@@ -97,7 +97,15 @@ def declared(old):
             best = [limit+1]*3
             with rules.open() as source:
                 lines = check_output([exe, str(band), str(limit)], stdin=source, text=True).splitlines()
-            assert len(lines) == 2
+            expected = [
+                'path 0 26.4=d8/d8b7 '+lead+'30.13=a1/a1b1 22.4=a4/a4 22.4=a1b1/a7 '
+                '22.4=a4/a4 22.4=a7a4/c3 15.4=c3b8/b8 0'
+                for lead in ('30.13=b7/a1a4 ', '26.4=b7/c2b7 30.13=c2b7/a1a4 ')]
+            assert len(lines) == 5 and sorted(lines[1:3]) == sorted(expected)
+            assert lines[3] == 'calls 94'
+            for line in lines[1:4]:
+                print(line)
+            lines = [lines[0], lines[-1]]
             for rev, line in enumerate(lines):
                 tag, d, cap, before, after, *counts = line.split()
                 assert (tag, int(d), int(cap)) == ('result', rev, limit) and len(counts) == 3
