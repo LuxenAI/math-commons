@@ -119,7 +119,7 @@ boundary. Big5 E3 F2 for 蜚 and GB2312 E3 E3 for 沣 on the base side
 match GB2312 F2 E3 and E3 E3 with a pending E3 on the expanded side.
 This lets one continuous Hanzi segment replace alternating pages.
 The Q and H strings use a different run of Hanzi followed by Cyrillic
-and punctuation in Windows-1251. Run `python3 v10.py` to check each
+and punctuation in Windows-1251. See [the width proof](VER10.md). Run `python3 v10.py` to check each
 price with the independent bound and both images with both readers.
 
 ## Replay
