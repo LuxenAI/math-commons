@@ -2,8 +2,8 @@
 
 **The sharp maximum area saving is 79.06%** between our two encoder
 grammars at fixed error correction. The [proof and table](VERSIONS.md)
-give lower bounds for all 160 combinations and matching examples in
-156. At L a synthetic example reaches the limit, shrinking from 177×177
+give exact minimum versions for 158 of 160 combinations and exact
+minimum bit prices for 156. Version 10 reaches 5 at every level. At L a synthetic example reaches the limit, shrinking from 177×177
 to 81×81 modules. It uses **4,643 bits instead of 22,504**, preserving
 the same 563 characters and 565 raw payload bytes. The [wide price
 bound](LONG_PRICES.md) rules out even one fewer bit in that cell.

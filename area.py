@@ -5,6 +5,7 @@ from pathlib import Path
 
 import long_versions
 import small_versions
+import v10
 from optimize import capacity, certify
 from projection import floor
 
@@ -38,7 +39,14 @@ def records():
                 assert v == w == 1 and x == y == floor(t, raw, 0) == 18
             elif b == 10:
                 w, y = ten(level)
-                yield level, b, w, y, '', '', '', '', ''
+                t, raw = v10.example(level)
+                v, base, original = certify(t, raw, level, False)
+                aw, new, reduced = certify(t, raw, level, True)
+                assert v == b and w <= aw == 5
+                assert y <= new.bits == floor(t, raw, 0)
+                (short/f'{level}{b}-base.png').write_bytes(original)
+                (short/f'{level}{b}-expanded.png').write_bytes(reduced)
+                yield level, b, w, y, base.bits, aw, new.bits, t, raw.hex()
                 continue
             else:
                 x, y, w, original, reduced = small_versions.row(level, b)
@@ -71,7 +79,7 @@ def check():
         entries = []
         for level in 'LMQH':
             w,y,x,aw,ay,*_ = cells[level,b]
-            entries.append(('' if (w,y)==(aw,ay) else '≥')+f'{w} / {y}')
+            entries.append(('' if w==aw else '≥')+f'{w} / '+('' if y==ay else '≥')+str(y))
         print('|', b, '|', ' | '.join(entries), '|')
 
 

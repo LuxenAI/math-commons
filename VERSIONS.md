@@ -49,7 +49,7 @@ uses exact rational arithmetic. Every minimum in the summary is attained.
 
 ## Minimum expanded version / unpadded bits
 
-A ≥ applies to both numbers. Other cells have matching constructions.
+Only values marked ≥ are lower bounds without a matching construction.
 The price is the minimum over the cell, at the actual expanded width.
 The [separate decoder bound](PROJECTION.md) also checks each witness
 individually.
@@ -65,7 +65,7 @@ individually.
 | 7 | 3 / 393 | 3 / 342 | 4 / 278 | 4 / 246 |
 | 8 | 3 / 433 | 4 / 369 | 4 / 302 | 4 / 254 |
 | 9 | 4 / 505 | 4 / 425 | 4 / 342 | 5 / 294 |
-| 10 | ≥4 / 585 | ≥4 / 481 | ≥5 / 385 | ≥5 / 326 |
+| 10 | ≥4 / ≥585 | ≥4 / ≥481 | 5 / ≥385 | 5 / ≥326 |
 | 11 | 4 / 585 | 4 / 481 | 5 / 385 | 5 / 326 |
 | 12 | 5 / 641 | 5 / 529 | 5 / 409 | 5 / 350 |
 | 13 | 5 / 713 | 5 / 585 | 5 / 449 | 6 / 377 |
@@ -96,6 +96,31 @@ individually.
 | 38 | 16 / 4251 | 16 / 3331 | 16 / 2427 | 16 / 1899 |
 | 39 | 16 / 4467 | 16 / 3507 | 16 / 2547 | 16 / 1971 |
 | 40 | 16 / 4643 | 17 / 3691 | 17 / 2675 | 17 / 2099 |
+
+## The version 10 threshold
+
+There are two simultaneous conditions on the base optimizer. Its price
+at narrow widths must exceed version 9's capacity, and its price at
+middle widths must fit version 10. All four of the following examples
+pass both tests. The lower bound on the expanded price exceeds the
+version 4 capacity at Q (384) and H (288), so those minimum versions
+are now exact. The price gaps across inputs remain open.
+
+| Level | Base at narrow widths | Base at middle widths | Expanded | Best possible version |
+|---|---:|---:|---:|---:|
+| L | 1,872 > 1,856 | 2,153 ≤ 2,192 | 773 | 4–5 |
+| M | 1,472 > 1,456 | 1,698 ≤ 1,728 | 643 | 4–5 |
+| Q | 1,068 > 1,056 | 1,230 ≤ 1,232 | 494 | 5 |
+| H | 808 > 800 | 964 ≤ 976 | 363 | 5 |
+
+The L and M constructions use the repeated pair 蜚沣. Across the
+repetition the base byte boundary stays one byte behind the expanded
+boundary. Big5 E3 F2 for 蜚 and GB2312 E3 E3 for 沣 on the base side
+match GB2312 F2 E3 and E3 E3 with a pending E3 on the expanded side.
+This lets one continuous Hanzi segment replace alternating pages.
+The Q and H strings use a different run of Hanzi followed by Cyrillic
+and punctuation in Windows-1251. Run `python3 v10.py` to check each
+price with the independent bound and both images with both readers.
 
 ## Replay
 
