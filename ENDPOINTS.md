@@ -480,3 +480,44 @@ cells, 24 Byte words and zero excess bytes. The forward search
 reported 101,198,199 visits. See `out/replay-M543.txt` and run
 `python3 expanded_prices.py --case M 543` after the prerequisites
 in [README.md](README.md). Subsequent shortcuts can reduce visits.
+
+## Reserving enough for the last assignment at 112
+
+Use [the retained labels](SHORT_LABELS.md). The label replay
+now also checks the following restrictions with positive Byte
+excess. These apply to the retained interval, including the branches
+with missing exterior labels.
+
+Forward at R=112, every surviving label sequence starts on F, G
+or T, includes exactly one S and has no ordinary Hanzi. Suppose
+d < 20 and the second label is not S. An ending in S K B or
+S B is impossible by the [Shift JIS bound](SHIFT_EXIT.md).
+The only remaining shapes are
+
+    (F, G or T) (B K or K B) S C.
+
+Thus reaching 48 or 60 bits of headers before the dot requires
+assignment 20. Reserve two d for C and raise that to three when
+fewer than 87 Byte words are available, by the [ordered ending
+test](ROUND_PRICE.md). Each B and K word before S must respect
+that reserve.
+
+In reverse at R=100, an intervening assignment between F and S
+would leave only K, B or C after S. Each of these [direct
+exits](LAST_GROUP.md) needs five d. At R=112 an intervening
+assignment could additionally leave a mixture of K and B, or
+one assignment then unmarked Latin-1. The mixtures cannot end
+by the same last-group closure. For the unmarked cases the
+[reverse terminal test](SHORT_LABELS.md#full-and-retained-cases)
+requires at least three d. The only possible start is therefore
+F followed immediately by S if R=100 and d≤4, or R=112 and
+d≤2. Check the known UTF-8 queue through the dot with all d still
+available at that point.
+
+Run `python3 short_labels.py` and the [prerequisites](README.md).
+The replay flag is `-DQR_LAYOUT112`. For the 655-L pattern
+R=112, 15 to 19 native cells, at most 36 Byte words, one excess
+byte, two joins, three d, seven Kanji and no ASCII, the refined
+forward search reports **39,002 visits**. A sample of the earlier
+search already exceeded three million. With just one join and
+up to 14 Kanji the refined forward count is **7,787**.

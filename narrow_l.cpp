@@ -736,6 +736,17 @@ struct Tight {
 #ifdef QR_REVPAIR
         if (lim.headers==76 && s.page==26 && lim.full!=2 &&
                 prefix->price(r,lim.minimum)>lim.t-s.t) return;
+#ifdef QR_LAYOUT112
+        // Other prefixes would leave a single 24-bit exit or a
+        // 36-bit exit on 20 or through an unmarked terminal.
+        if (reverse && ((lim.headers==100 && lim.d<=4) ||
+                        (lim.headers==112 && lim.d<=2)) && !s.marked) {
+            if (s.headers!=24 && s.page!=30) return;
+#ifdef QR_ONE
+            if (s.headers==24 && !toDot(r,lim.t-s.t,lim.d-s.d)) return;
+#endif
+        }
+#endif
         if (reverse && lim.headers==100 && lim.d<=2) {
             if (!s.marked && s.page!=26 && s.page!=30) return;
             if (s.page==0 && (s.headers!=100 || r!="\x83")) return;
@@ -744,7 +755,7 @@ struct Tight {
                 if (s.headers==100 && (lim.d-s.d<2 ||
                         (s.page!=20 && s.page!=29))) return;
             }
-#ifdef QR_ONE
+#if defined(QR_ONE) && !defined(QR_LAYOUT112)
             if (s.page==26 && s.headers==24 &&
                     !toDot(r,lim.t-s.t,lim.d-s.d)) return;
 #endif
@@ -1044,6 +1055,16 @@ struct Tight {
                 if (j!=24 && j!=52 && j!=76 && j!=100) return;
             }
 #endif
+#ifdef QR_LAYOUT112
+            // Before S, the only viable detour at 112 is a complete
+            // B/K pair on 20, followed by a direct S to C exit.
+            if (!reverse && lim.headers==112 && lim.d<20 && !marked) {
+                if (t.mode==13 && e.page!=30) return;
+                if (j==48 || j==60) {
+                    if (e.page!=20 || lim.d-d<(lim.words<87 ? 3 : 2)) return;
+                }
+            }
+#endif
 #ifdef QR_FOUR116
             if (!reverse && lim.headers==112 && lim.d<=1 && !lim.ascii) {
                 // F, G or T; then S, both modes on 20 and one C.
@@ -1242,6 +1263,9 @@ struct Tight {
             auto& e=t.e;
             int cost=e.byte ? int(e.y.size())-1:0;
             if (cost>v.t || (v.headers==100 && !e.byte)) continue;
+#ifdef QR_LAYOUT112
+            if (v.headers==112 && !e.byte) continue;
+#endif
 #ifdef QR_SIX
             if (!reverse && v.headers==108 && e.byte) continue;
 #endif

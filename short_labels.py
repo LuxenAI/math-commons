@@ -97,6 +97,9 @@ def check(path, reverse):
                           {a+"S"+b for a in "FGT" for b in "BC"})
     if reverse:
         assert not shapes[80] and not shapes[92]
+        assert {a.split('S')[1] for a in shapes[100] if a[1]!='S'} == {'K','B','C'}
+        assert {a.split('S')[1] for a in shapes[112] if a[1]!='S'} == {
+            'K','B','C','KB','BK','BU','KU','CU','FU','TU'}
         assert not shapes[108] and not shapes[120]
         assert shapes[88]=={"FSKB","FSBU","FSKU","FSCU","FSTU","FSFU","FSBK"}
     else:
@@ -114,6 +117,10 @@ def check(path, reverse):
         assert {a for a in shapes[112] if a.endswith('C')} == {
             p+tail for p in 'FGT' for tail in ('SBKC','SKBC','BKSC','KBSC')}
         assert all(a[0] in 'HS' for a in shapes[108])
+        assert all(a[0] in 'FGT' and a.count('S')==1 and 'H' not in a
+                   for a in shapes[112])
+        assert {a[1:] for a in shapes[112] if a[1]!='S' and not a.endswith('SKB')} == {
+            'BKSC','KBSC','BKSB','KBSB'}
         assert shapes[80]=={'HSB','HSC'}
         assert shapes[88]=={'FSKB','GSKB','TSKB'}
         assert shapes[92]=={'GHSB','GHSC','HGSB','HGSC','HSKB'}
