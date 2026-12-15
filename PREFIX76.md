@@ -123,6 +123,9 @@ the exit, and restrict C to the four possible pages.
 
 ## At least fourteen words with the unmarked terminal
 
+With no joins and at most four d, the [longer search](TERMINAL83.md)
+raises this to 71 C words plus the terminal, at least 693 bits overall.
+
 In this reverse 88-bit layout, U ends by consuming expanded C3
 against base 83 C3 in scan order. The remaining 83 must have been
 supplied by C. No U word can have supplied it. There is no first

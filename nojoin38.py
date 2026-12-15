@@ -49,7 +49,7 @@ def inventory():
     return shared, rules
 
 
-def distances(rules):
+def distances(rules, *, reverse=False):
     # Forward costs to produce a pair, or a single descendant of both marks.
     first, last, merge, single = [defaultdict(list) for _ in range(4)]
     for x, y, _, d in rules:
@@ -70,9 +70,13 @@ def distances(rules):
             dist[key] = cost
             heappush(heap, (cost, key))
 
-    add(0xa1, 0xa4, 0, 0)
-    for a in (0xa1, 0xae, 0xb1):
-        add(a, 0xa4, 1, 0)
+    if reverse:
+        # Only the unwrapped pair survives the reverse shared run.
+        add(0xa4, 0xa1, 0, 0)
+    else:
+        add(0xa1, 0xa4, 0, 0)
+        for a in (0xa1, 0xae, 0xb1):
+            add(a, 0xa4, 1, 0)
     while heap:
         cost, key = heappop(heap)
         if cost != dist[key]:

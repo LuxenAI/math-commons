@@ -28,6 +28,10 @@ struct Edge {
     int k = 0, d = 0;
 };
 
+#ifdef QR_POSITION
+#include "position.inc"
+#endif
+
 struct Index {
     unordered_map<string,vector<Edge>> exact, longer;
 
@@ -736,6 +740,17 @@ struct Pattern {
 #endif
 };
 struct Tight {
+#ifdef QR_POSITION
+    PositionBound position;
+    bool fitsPosition(const string& r,int budget) {
+        if (position.P[2].empty()) {
+            vector<Edge> moves;
+            for (auto& [x,row]:fixed[22]) for (auto& t:row) moves.push_back(t.e);
+            position.build(moves);
+        }
+        return position.bound(r)<=budget;
+    }
+#endif
     struct Step {Edge e; int mode;};
     unordered_map<string,vector<Step>> exact, longer;
     array<unordered_map<string,vector<Step>>,31> fixed, partial;
@@ -1129,6 +1144,12 @@ struct Tight {
     }
 #endif
     void follow(const string& r, State s) {
+#ifdef QR_POSITION
+        if (!reverse && s.page==22 && s.headers==lim.headers &&
+                r.size()<=PositionBound::N &&
+                (s.ascii==lim.ascii || all_of(r.begin(),r.end(),[](unsigned char c){return c>=128;})) &&
+                !fitsPosition(r,lim.d-s.d+lim.words-s.count)) return;
+#endif
 #if defined(QR_END_H) && defined(QR_SPAN35)
         if (!reverse && finalPage && lim.headers-s.headers==28 &&
                 s.ascii==lim.ascii && ((s.page>=3 && s.page<=18) ||
@@ -2039,6 +2060,14 @@ struct Tight {
                 (!reverse && v.d<20 &&
                     (v.headers==88 || (v.headers==92 && !v.t)))) {
             cout<<"Headers "<<v.headers<<" reverse "<<reverse<<" visits 0"<<endl;
+            return;
+        }
+#endif
+#ifdef QR_TERMINAL83
+        // Reverse F S C and an unmarked Latin-1 word. With at most
+        // four d and no joins, C alone needs at least 71 words.
+        if (reverse && v.headers==88 && v.d<=4 && !v.u && v.words<=72) {
+            cout<<"Headers 88 reverse 1 visits 0"<<endl;
             return;
         }
 #endif
