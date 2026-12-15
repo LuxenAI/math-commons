@@ -1,0 +1,10 @@
+N 24 ORD 5
+order 2 pos/zero/neg [32500, 0, 0]
+order 3 pos/zero/neg [1495000, 0, 0]
+order 4 pos/zero/neg [37823500, 0, 0]
+order 5 pos/zero/neg [582481900, 0, 0]
+negatives []
+
+real	20m44.374s
+user	16m17.503s
+sys	0m6.817s

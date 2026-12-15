@@ -5,8 +5,8 @@ Headline: **tokens per verified result** (lower is better). all input (uncached,
 | Track | Runs | Verified | Refuted | Unverified | Tokens | Tokens per verified result | Solve rate | Cache-read share | CLI-reported USD |
 |---|---|---|---|---|---|---|---|---|---|
 | benchmark | 3 | 3 | 0 | 0 | 932,066 | **310,689** | 100% | 80% | $0.22 (1 step) |
-| open | 6 | 1 | 0 | 5 | 13,246,975 | **13,246,975** | 17% | 84% | $9.45 (19 steps) |
-| all | 9 | 4 | 0 | 5 | 14,179,041 | **3,544,760** | 44% | 84% | $9.67 (20 steps) |
+| open | 7 | 1 | 0 | 6 | 15,968,532 | **15,968,532** | 14% | 86% | $9.67 (20 steps) |
+| all | 10 | 4 | 0 | 6 | 16,900,598 | **4,225,150** | 40% | 85% | $9.88 (21 steps) |
 
 2 run(s) include a step with no reported usage (manual steps); their tokens are undercounted.
 
@@ -21,5 +21,6 @@ Headline: **tokens per verified result** (lower is better). all input (uncached,
 | brenti-monotone-2 | [20261215-070105-0a82](../runs/brenti-monotone-2/20261215-070105-0a82/RESULT.md) | open | verified | 1,418,152 |  |
 | brenti-monotone-3 | [20261215-071239-647a](../runs/brenti-monotone-3/20261215-071239-647a/RESULT.md) | open | unverified | 3,652,603 | Lean gate missing; a step ran over budget |
 | brenti-order5 | [20261215-073521-c4e1](../runs/brenti-order5/20261215-073521-c4e1/RESULT.md) | open | unverified | 1,795,026 | Lean gate missing; review fail |
+| brenti-order5 | [20261215-081123-41c0](../runs/brenti-order5/20261215-081123-41c0/RESULT.md) | open | unverified | 2,721,557 | parked at attack: attack did not finish (over-budget: claude stopped at 2537788 tokens, over the 2500000-token budget); no Lean gate receipt; review missing; a step ran over budget |
 | frobenius-6-9-20 | [20261130-042510-4340](../runs/frobenius-6-9-20/20261130-042510-4340/RESULT.md) | benchmark | verified | 294,471 |  |
 | frobenius-6-9-20 | [20261130-045646-6c56](../runs/frobenius-6-9-20/20261130-045646-6c56/RESULT.md) | benchmark | verified | 252,860 |  |

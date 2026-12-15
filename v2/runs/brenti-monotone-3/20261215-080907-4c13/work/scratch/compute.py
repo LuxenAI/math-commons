@@ -18,3 +18,10 @@ for n in range(0,N-1):
 print("bad",bad[:20])
 for n in range(0,8):
     print([S(n,c) for c in range(0,9)])
+print("ratios")
+from fractions import Fraction
+mins={}
+for n in range(0,55):
+    for c in range(0,n+1):
+        r=S(n+1,c)/S(n,c)
+        print(n,c,round(r,3)) if n in (5,10,20,40) else None

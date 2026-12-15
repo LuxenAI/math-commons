@@ -2,15 +2,15 @@
   "headline": "tokens per verified result",
   "definition": "all input (uncached, cache-write, cache-read) plus output tokens reported by the runtimes, over every counted run, divided by runs labelled verified",
   "overall": {
-    "runs": 9,
+    "runs": 10,
     "verified": 4,
     "refuted": 0,
-    "unverified": 5,
-    "tokens": 14179041,
-    "cacheReadTokens": 11940058,
-    "outputTokens": 325341,
-    "costUsd": 9.6682,
-    "costReported": 20,
+    "unverified": 6,
+    "tokens": 16900598,
+    "cacheReadTokens": 14444332,
+    "outputTokens": 339064,
+    "costUsd": 9.8825,
+    "costReported": 21,
     "usageMissingRuns": 2,
     "byRole": {
       "audit-statement": {
@@ -18,25 +18,25 @@
         "tokens": 409521
       },
       "attack": {
-        "steps": 12,
-        "tokens": 11239764
+        "steps": 13,
+        "tokens": 13777552
       },
       "review": {
         "steps": 5,
         "tokens": 430155
       },
       "screen": {
-        "steps": 6,
-        "tokens": 1854808
+        "steps": 7,
+        "tokens": 2038577
       },
       "cert-check": {
         "steps": 3,
         "tokens": 244793
       }
     },
-    "tokensPerVerified": 3544760,
-    "solveRate": 0.4444444444444444,
-    "cacheReadShare": 0.8420920709658714
+    "tokensPerVerified": 4225150,
+    "solveRate": 0.4,
+    "cacheReadShare": 0.8546639592279516
   },
   "tracks": {
     "benchmark": {
@@ -69,28 +69,28 @@
       "cacheReadShare": 0.8021148716936354
     },
     "open": {
-      "runs": 6,
+      "runs": 7,
       "verified": 1,
       "refuted": 0,
-      "unverified": 5,
-      "tokens": 13246975,
-      "cacheReadTokens": 11192434,
-      "outputTokens": 312978,
-      "costUsd": 9.4518,
-      "costReported": 19,
+      "unverified": 6,
+      "tokens": 15968532,
+      "cacheReadTokens": 13696708,
+      "outputTokens": 326701,
+      "costUsd": 9.666,
+      "costReported": 20,
       "usageMissingRuns": 0,
       "byRole": {
         "screen": {
-          "steps": 6,
-          "tokens": 1854808
+          "steps": 7,
+          "tokens": 2038577
         },
         "audit-statement": {
           "steps": 4,
           "tokens": 184172
         },
         "attack": {
-          "steps": 6,
-          "tokens": 10687784
+          "steps": 7,
+          "tokens": 13225572
         },
         "review": {
           "steps": 3,
@@ -101,9 +101,9 @@
           "tokens": 244793
         }
       },
-      "tokensPerVerified": 13246975,
-      "solveRate": 0.16666666666666666,
-      "cacheReadShare": 0.8449048933813191
+      "tokensPerVerified": 15968532,
+      "solveRate": 0.14285714285714285,
+      "cacheReadShare": 0.8577311928234856
     }
   },
   "excludedFixtureRuns": 0,
@@ -182,6 +182,19 @@
       "reasons": [
         "Lean gate missing",
         "review fail"
+      ]
+    },
+    {
+      "problem": "brenti-order5",
+      "runId": "20261215-081123-41c0",
+      "track": "open",
+      "label": "unverified",
+      "tokens": 2721557,
+      "reasons": [
+        "parked at attack: attack did not finish (over-budget: claude stopped at 2537788 tokens, over the 2500000-token budget)",
+        "no Lean gate receipt",
+        "review missing",
+        "a step ran over budget"
       ]
     },
     {

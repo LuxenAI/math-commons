@@ -40,6 +40,33 @@
       },
       "detail": null,
       "finishedAt": "2026-12-15T08:12:49.509Z"
+    },
+    {
+      "n": 2,
+      "stage": "attack",
+      "role": "attack",
+      "runtime": "claude",
+      "model": "claude-opus-5-5",
+      "budgetTokens": 2500000,
+      "packetTokensEstimate": 926,
+      "dir": "steps/02-attack",
+      "cwd": "work",
+      "startedAt": "2026-12-15T08:12:49.521Z",
+      "status": "over-budget",
+      "identity": "claude:claude-opus-5-5:b04d4a29-eb33-43fd-910e-1d1678e0cf64",
+      "usage": {
+        "inputTokens": 74,
+        "cacheWriteTokens": 114773,
+        "cacheReadTokens": 2422673,
+        "outputTokens": 268,
+        "totalTokens": 2537788,
+        "costUsd": null,
+        "model": "claude-opus-5-5",
+        "turns": 37,
+        "source": "stream"
+      },
+      "detail": "claude stopped at 2537788 tokens, over the 2500000-token budget",
+      "finishedAt": "2026-12-15T08:39:35.353Z"
     }
   ],
   "receipts": {
@@ -158,5 +185,10 @@
   "label": null,
   "reasons": [],
   "pending": null,
-  "fixture": false
+  "fixture": false,
+  "parkReason": null,
+  "parkedAt": null,
+  "tokens": 2721557,
+  "finishedAt": "2026-12-15T08:39:35.355Z",
+  "resumedAt": "2026-12-15T08:39:42.969Z"
 }
