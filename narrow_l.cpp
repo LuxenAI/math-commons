@@ -174,6 +174,9 @@ struct Cost {
     Mask mask=0;
     int u=0, d=0, k=0, t=0;
 
+#ifdef QR_ORDER
+    int firstNon=0, lastNon=0, omitted=-1;
+#endif
     Cost append(const Edge& e) const {
         auto common=mask&e.mask;
         return {common?common:e.mask, u+bool(common), d+e.d, k+e.k, t+e.byte};
@@ -258,13 +261,28 @@ struct Ring {
 // Necessary distances for following one marked byte or two adjacent
 // marked bytes of a singleton-page suffix. See PAIR_L.md.
 struct PairBound {
-    int dw=0,kw=0;
+    bool weighted=false;
+    int dw=0,kw=0,unit=1;
+    array<int,256> weight{};
+    int phi(const string& word) const {
+        int total=0;
+        for(unsigned char x:word) total+=weight[x];
+        return total;
+    }
     static constexpr int inf=100000000;
     array<int,256> one;
     vector<int> pairDist;
     static int key(int i,int j,int wrap) {return i*512+j*2+wrap;}
 
-    void build(const Index& rules,int dWeight,int kWeight) {
+    void build(const Index& rules,int dWeight,int kWeight,int step=1,const int* cert=nullptr) {
+        unit=step;
+        weighted=bool(cert);
+        if (cert) {
+            // No low byte can arise from a high queue. Include even
+            // the unreachable rules in the reduced-cost check.
+            weight.fill(-10000);
+            copy_n(cert,128,weight.begin()+128);
+        }
         dw=dWeight;kw=kWeight;
         array<vector<pair<int,int>>,256> first,last;
         one.fill(inf);
@@ -278,7 +296,11 @@ struct PairBound {
                 pq.emplace(cost,z);
             }
         };
-        auto price=[&](const Edge& e){return e.d*dw+e.k*kw+1;};
+        auto price=[&](const Edge& e) {
+            int p=e.d*dw+e.k*kw+unit+phi(e.y)-phi(e.x);
+            if(p<0) throw runtime_error("Invalid queue weight");
+            return p;
+        };
         for(auto& [x,row]:rules.exact) for(auto& e:row) {
             int p=price(e);
             unsigned char y=e.y[0],a=x[0],b=x.back();
@@ -319,7 +341,9 @@ struct PairBound {
         }
     }
     bool allows(const string& q,int d,int k,int left) const {
-        int cap=d*dw+k*kw+left;
+        int cap=d*dw+k*kw+unit*left;
+        if (weighted) cap-=phi(q);
+        if (cap<0) return false;
         if(q.size()==1) return one[(unsigned char)q[0]]<=cap;
         auto a=(unsigned char)q.front(),b=(unsigned char)q.back();
         if (pairDist[key(b,a,1)]>cap) return false;
@@ -332,6 +356,18 @@ struct PairBound {
 struct GBStart {
     array<array<PairBound,3>,25> bounds;
     array<Ring,25> rings;
+#ifdef QR_PRICE
+    static constexpr int certs[][131]={
+#include "queue_weights.inc"
+    };
+    array<PairBound,size(certs)> repriced;
+    void prices() {
+        for (size_t i=0;i<repriced.size();i++) {
+            const int* v=certs[i];
+            repriced[i].build(last[22],v[0],v[1],v[2],v+3);
+        }
+    }
+#endif
     Index front;
     array<Index,25> last;
     vector<Edge> first;
@@ -352,6 +388,10 @@ struct GBStart {
     bool suffix(const string& r, Cost c, int count, int page) {
         if(count>=lim.tail || c.d>=lim.d || int(r.size())>2*(lim.tail-count))return false;
         // Every real terminal on this page spends d>0.
+#ifdef QR_PRICE
+        if(page==22) for(auto& w:repriced)
+            if(!w.allows(r,lim.d-c.d,lim.k-c.k,lim.tail-count)) return false;
+#endif
         ++tails;
         int left=lim.tail-count;
         uint64_t key=hash<string>{}(r) ^ (uint64_t(c.mask) + (uint64_t(64*page+left)<<32))*11400714819323198485ull;
@@ -368,8 +408,12 @@ struct GBStart {
             string z=r+e.y;
             if (!fits(w) || !z.starts_with(e.x)) return;
             if (z.size()==e.x.size()) {
-                // At most three singletons may be omitted.
+                // One plus the maximum number of exterior joins.
+#ifdef QR_EXTEND
+                found=count+1>=lim.tail-4;
+#else
                 found=count+1>=lim.tail-3;
+#endif
                 return;
             }
             found=suffix(z.substr(e.x.size()),w,count+1,page);
@@ -378,8 +422,21 @@ struct GBStart {
     }
 
     bool prefix(const string& r, Cost c, int n, int page, bool hit) {
+#ifdef QR_ORDER
+        // The Byte block precedes or follows ordinary Hanzi. Its pair
+        // touching Hanzi must be non-strict or moving it saves three bits.
+        if (page==29 && lim.t) {
+            if (c.firstNon && n-c.firstNon>=lim.t &&
+                    (c.lastNon>lim.t || c.lastNon+lim.omitted<lim.t)) return false;
+            if (!c.firstNon && n>=lim.t && n+lim.t>=lim.cells) return false;
+        }
+        if (c.omitted>=0 && n+c.omitted>lim.cells) return false;
+        bool eligible=hit && (c.omitted<0 || n+c.omitted==lim.cells);
+#else
+        bool eligible=hit;
+#endif
         ++prefixes;
-        if (hit && n>=lim.cells-lim.omitted) {
+        if (eligible && n>=lim.cells-lim.omitted) {
             ++marked;
             Cost w=c;
             // Copy the omitted page-29 prefix for one opening.
@@ -397,6 +454,18 @@ struct GBStart {
             Cost w=c.append(e);
             string z=r+e.y;
             if (!fits(w) || z.size()<=e.x.size() || !z.starts_with(e.x)) return;
+#ifdef QR_ORDER
+            w.firstNon=c.firstNon ? c.firstNon : (e.byte ? n+1 : 0);
+            w.lastNon=e.byte ? n+1 : c.lastNon;
+            w.omitted=c.omitted;
+            if (page==29 && e.page==30 && lim.t) {
+                bool leading=c.lastNon && n>c.lastNon && c.lastNon<=lim.t &&
+                             lim.t-c.lastNon<=lim.omitted;
+                bool trailing=n>lim.t && c.firstNon==n-lim.t+1;
+                if (!leading && !trailing) return;
+                if (!trailing) w.omitted=lim.t-c.lastNon;
+            }
+#endif
             found=prefix(z.substr(e.x.size()),w,n+1,e.page,hit||e.dot);
         });
         return found;
@@ -427,6 +496,9 @@ struct GBStart {
         lim=v;
         for (auto& e:first) {
             auto c=Cost{}.append(e);
+#ifdef QR_ORDER
+            if (e.byte) c.firstNon=c.lastNon=1;
+#endif
             if (fits(c) && prefix(e.y.substr(e.x.size()),c,1,29,false))
                 throw runtime_error("Possible GB2312 case");
         }
@@ -508,18 +580,22 @@ struct Tight {
             // Full R=76 with a forced singleton exit. The pair bound
             // reserves d even when some of the initial Byte run is skipped.
             if (!s.marked && s.d+(reverse?5:2)>lim.d) return;
-            if (s.page==26 && prefix->price(r)>lim.t-s.t) return;
+            if (s.page==26 && prefix->price(r.substr(0,lim.cells))>lim.t-s.t) return;
         }
 #endif
         // The only header not divisible by twelve is Hanzi (16).
         int hanzi=(lim.headers-s.headers)%12/4;
         if (!s.marked && s.page!=30 && !hanzi) hanzi=3;
         if (s.pairs+hanzi>lim.cells) return;
-        if (!reverse && !s.marked && s.t==lim.t &&
-                s.headers+(s.page==30?0:28)+24==lim.headers) {
-            // Remaining bytes must all be singletons and K cannot
-            // terminate. Page 20 singletons preserve A4. See PAIR_L.md.
-            if ((lim.d-s.d)*128+lim.words-s.count<2*128+36) return;
+        if (!reverse && !s.marked && s.headers+(s.page==30?0:28)+24==lim.headers) {
+#ifdef QR_SINGLE
+            // With at most one d the terminal must be a singleton
+            // page C. From S to C the pair lemma requires at least two.
+            if (lim.d-s.d<2) return;
+#endif
+            // With no excess Byte bytes, K cannot terminate and
+            // page 20 singletons preserve A4. See PAIR_L.md.
+            if (s.t==lim.t && (lim.d-s.d)*128+lim.words-s.count<2*128+36) return;
         }
         // When every later word belongs to a final singleton page,
         // the same two-mark distances apply. Ignore mixed ASCII queues.
@@ -562,7 +638,7 @@ struct Tight {
 #ifdef QR_ROUND
                 // Even if a 12-bit header was omitted at R=100, a Kanji
                 // segment cannot adjoin these endpoint pages.
-                if (lim.headers==100 && n!=lim.cells &&
+                if (lim.full!=3 && lim.headers==100 && n!=lim.cells &&
                         (e.page<=18 || (e.page>=21 && e.page<=24))) return;
 #endif
                 if (precise && (e.page<=18 || (e.page>=21 && e.page<=24))) {
@@ -576,7 +652,14 @@ struct Tight {
                     if (e.x.size()>z.size() || n!=lim.cells) return;
 #endif
                     if (lim.words-m>lim.t-extra+lim.u-s.u-bool(common)+1) return;
+#ifdef QR_EXTEND
+                    if (initialPage==26) {
+                        if (lim.t-extra>lim.d-d) return;
+                        if (lim.words-m>lim.u-s.u-bool(common)+2) return;
+                    }
+#else
                     if (initialPage==26 && d==lim.d && extra!=lim.t) return;
+#endif
                 }
                 throw Candidate{};
             } else if (z.starts_with(e.x) && (reverse || d<lim.d)) {
@@ -601,8 +684,22 @@ struct Tight {
             if (s.page!=30) use(fixed[30],partial[30]);
         } else use(exact,longer);
         for (int n=2;n<=min(4,lim.t-s.t+1);n++) {
+#ifdef QR_EXTEND
+            // A UTF-8 scalar cannot overlap itself at a nonempty
+            // proper suffix. One end is a lead, the rest are trails.
+            if (int(r.size())<n) break;
+            string word=r.substr(0,n);
+            int a=(unsigned char)(reverse?word.back():word.front());
+            if (!((n==2 && a>=0xc2 && a<=0xdf) || (n==3 && a>=0xe0 && a<=0xef)
+                    || (n==4 && a>=0xf0 && a<=0xf4))) continue;
+            bool valid=true;
+            for(int i=1;i<n;i++)
+                if (((unsigned char)word[reverse?n-1-i:i]&0xc0)!=0x80) valid=false;
+            if (!valid) continue;
+#else
             string word;
             for (int i=0;i<n;i++) word+=r[i%r.size()];
+#endif
             extend({{word,word,1u<<26,26,true,false,0,n-1},4});
         }
     }
@@ -688,6 +785,9 @@ int main(int argc, char** argv) {
         gb.bounds[a][1].build(gb.last[a],0,128);
         gb.bounds[a][2].build(gb.last[a],128,128);
     }
+#ifdef QR_PRICE
+    gb.prices();
+#endif
     ft.finalPage=&gb;
 #ifdef QR_ROUND
     backward.rev=true;
@@ -702,8 +802,12 @@ int main(int argc, char** argv) {
         if (!(patterns>>p.full)) return 6;
         if (p.full==1 && p.headers!=100 && p.headers!=104) return 6;
 #ifdef QR_ROUND
-        if (p.full==2 && (p.headers!=76 || p.cells<4 || p.minimum!=p.cells)) return 6;
+        if (p.full==2 && (p.headers!=76 || p.cells<1 || p.minimum!=p.cells)) return 6;
+#ifdef QR_EXTEND
+        if (p.full<0 || p.full>3) return 6;
+#else
         if (p.full<0 || p.full>2) return 6;
+#endif
 #else
         if (p.full<0 || p.full>1) return 6;
 #endif

@@ -17,13 +17,15 @@ def candidates(level='L', ceiling=capacity(4,'L')):
     x,z=capacity(9,level)+1,capacity(10,level)
     for y in range(lower(level),ceiling+1):
         slack=50*y-11*(8*((x+7)//8))-6*(4*x-3*z)-5642
-        assert slack<650+min(600,234)
+        # Minimum neutral charge is 702 at three Numeric digits.
+        assert slack<702+234
         for mode,header in [(1,14),(2,13)]:
             if slack<50*header:
                 continue
             for a in range(1,y//3+1):
                 data=(10*a+2)//3 if mode==1 else (11*a+1)//2
                 extra=50*(header+data)-166*a
+                assert extra>=702
                 if extra>slack:
                     continue
                 room=y-header-data

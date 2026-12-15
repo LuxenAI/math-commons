@@ -8,22 +8,30 @@ cases. The four remaining bit counts start from version 10.
 **Version 10 shrinks to version 5 at every level.** The examples reduce
 the grid from 57×57 to 37×37 modules. Each row asks for the fewest
 unpadded bits across inputs whose base encoding needs version 10.
-The gaps between the lower bounds and the best examples are 45, 25,
-36 and 13 bits respectively.
+The gaps between the lower bounds and the best examples are 44, 24,
+34 and 11 bits respectively.
 
 | Level | Version 4 capacity | Lower bound | Smallest verified example | Earlier example |
 |---|---:|---:|---:|---:|
-| L | 640 | 642 | 687 | 726 |
-| M | 512 | 529 | 554 | 608 |
-| Q | 384 | 427 | 463 | 494 |
-| H | 288 | 341 | 354 | 363 |
+| L | 640 | 643 | 687 | 726 |
+| M | 512 | 530 | 554 | 608 |
+| Q | 384 | 429 | 463 | 494 |
+| H | 288 | 343 | 354 | 363 |
 
 The [verified examples](VER10.md) use different inputs from the
 earlier examples. Each is optimal for its own input and preserves the
 exact text, raw bytes and correction level. Both pinned readers return
 the text and level, and the C++ reader checks the bytes.
 
-**Two new bounds narrow the gaps.** The [first](WIDTHS.md)
+**A [new check](ADDITIONAL.md) raises the lower bounds** by one
+bit each at L and M and two each at Q and H. The [last-segment
+proof](QUEUE_PRICES.md) combines a price for every pending byte with
+one for its neighbors. For a five-byte sequence in the L example,
+the shortest possible ending costs 96 data bits. Reducing its
+non-native excess from five to four forces at least 496 data bits.
+This is an exact local tradeoff with the tail text free to vary.
+
+**Two earlier bounds narrow the gaps.** The [first](WIDTHS.md)
 predicts how much the price must rise when QR headers widen. For a
 24-character example it predicts at least 120 extra bits and the
 optimizer measures exactly 120, from 828 to 948. The [second](REPRICE.md)

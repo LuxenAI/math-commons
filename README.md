@@ -45,6 +45,8 @@ python3 narrow_l.py  # includes neutral_l.py and pair_l.py
 python3 narrow_more.py
 python3 widths.py
 python3 reprice.py
+python3 queue_prices.py
+python3 additional.py
 python3 interval_controls.py
 python3 v10.py
 python3 v10_shorter.py

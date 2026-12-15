@@ -112,6 +112,13 @@ def distances(rules, seeds):
     Steps touching neither mark are free in this relaxation.
     """
     costs = [(x, y[0], WEIGHT*d + 1) for x, y, d in rules]
+    _,pair = checked_distances(costs)
+    return tuple(pair.get(seed, inf) for seed in seeds)
+
+
+def checked_distances(costs):
+    """Distances and local inequalities for any nonnegative edge costs."""
+    assert all(cost >= 0 for _, _, cost in costs)
     single = [inf] * 256
     terminal_pairs = []
     by_first = defaultdict(list)
@@ -126,7 +133,7 @@ def distances(rules, seeds):
         by_first[y].append((x[0], cost))
         by_last[y].append((x[-1], cost))
 
-    # Positive edge costs. A shortest simple path uses at most 255 arcs.
+    # Nonnegative edge costs. A shortest simple path uses at most 255 arcs.
     for _ in range(256):
         prior = single.copy()
         for x, y, cost in costs:
@@ -188,7 +195,7 @@ def distances(rules, seeds):
         for a in range(256):
             assert dist(x[-1], a, False) <= cost + dist(y, a, True)
             assert dist(a, x[0], True) <= cost + dist(a, y, False)
-    return tuple(dist(*seed) for seed in seeds)
+    return single, pair
 
 
 def require_single_page():

@@ -60,7 +60,7 @@ def verify():
     tables(path)
     catalogue = set(path.read_text().splitlines())
     exe = TMP/'control-interval'
-    flags = ['-DQR_SHORT','-DQR_HIGH','-DQR_WIDTH','-DQR_ROUND','-DQR_EXTRA','-DQR_CONTROL']
+    flags = ['-DQR_SHORT','-DQR_HIGH','-DQR_WIDTH','-DQR_ROUND','-DQR_EXTRA','-DQR_EXTEND','-DQR_SINGLE','-DQR_CONTROL']
     run(['g++','-O3','-std=c++20','-Wall','-Wextra',*flags,'narrow_l.cpp','-o',str(exe)],check=True)
     for level in 'LMQH':
         output = check_output([str(exe)],input=fixture(level,catalogue),text=True)

@@ -44,8 +44,7 @@ def controls():
     print('Rounded inequalities',checked,'Five-letter correction',4*x-3*z-71)
 
 
-def rows(level):
-    y = PRICES[level]
+def rows(level,y):
     # Include all neutral candidates at this price. At most one
     # segment can occur, accounting for every ASCII scalar.
     for v,mode,a,j,h,t,u,d,p,b in candidates(level,y):
@@ -59,14 +58,14 @@ def rows(level):
             yield j,h,t,u,d,b,g,f-5642-234*a,a,0
 
 
-def arithmetic(level):
-    y = PRICES[level]
+def arithmetic(level,price=None):
+    y = PRICES[level] if price is None else price
     x,z = capacity(9,level)+1, capacity(10,level)
     # The implicit proof bounds 4Y minus the actual greedy price,
     # which is a multiple of eight. This rounding matters at 641.
-    assert 4*y-8*((x+7)//8)<704 and 8*y<5*x
+    assert 4*y-8*((x+7)//8)<(704 if price is None else 720) and 8*y<5*x
     counts = [Counter(),Counter()]
-    for j,h,t,u,d,b,g,s,a,mode in rows(level):
+    for j,h,t,u,d,b,g,s,a,mode in rows(level,y):
         c = counts[int(bool(mode))]
         c['total'] += 1
         r,n,eligible = h+b-u,2*h+b+t+a,h+t-d
@@ -79,13 +78,17 @@ def arithmetic(level):
         if rounded(n,eligible,g,x)<4*x-3*z:
             continue
         c['left'] += 1
-        assert 0<=s<792 and b>t
+        if price is None:
+            assert 0<=s<792 and b>t
+        else:
+            assert 0<=s<936
         yield j,h,t,u,d,b,g,s,a,mode
     expected = {
         'L':(1155,1112,998,314,71,2), 'M':(1246,1106,992,240,63,0),
         'Q':(1245,1113,971,118,22,0), 'H':(1144,766,763,55,3,0),
     }
-    assert tuple(c[k] for c in counts for k in ('total','width','left'))==expected[level]
+    if price is None:
+        assert tuple(c[k] for c in counts for k in ('total','width','left'))==expected[level]
     print(level,'Byte/native and neutral counts',*[dict(c) for c in counts],flush=True)
 
 
