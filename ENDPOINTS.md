@@ -376,3 +376,25 @@ C++ table entries including the unused page 14. In the 654-L case
 with h=22, at least 18 cells retained, b=32, t=1, u=2, d≤7, k≤4
 and no ASCII, the forward traversal fell from 48,645,834 visits to
 18,064,186. Reverse visits stayed at 85. This tests one pattern.
+
+## Excluding 441 bits at Q
+
+For a version 10-Q base the general minimum lies between **442
+and 460 bits**. The 441-bit test has 1,512 spare points, 16,589
+profiles with s at most 1,488, 2,179 retained patterns and 102
+GB cases. Four patterns needed exact Byte endpoint rechecks.
+The arithmetic includes 14 profiles with two neutral segments.
+We regenerated and compared the complete ordered case lists, both
+directions for each retained pattern, both prefix checks and every
+GB result. See `out/replay-Q441.txt`. Run
+`python3 expanded_prices.py --case Q 441` after the prerequisites
+in [README.md](README.md). Later pruning can reduce visit counts.
+
+The same arithmetic can be tested through 1,562 spare points,
+still below 1,584 for a sixth join, 1,600 for two omitted Hanzi
+openings and 1,638 for two neutral segments plus a Byte ASCII
+scalar. Keep the explicit assertion s < 800 for any profile with
+a neutral segment, since the elementary 702-point estimate no
+longer guarantees it. The actual maxima for such profiles at
+442-Q, 543-M and 655-L are 774, 752 and 704. Passing those checks
+alone does not exclude any of these three prices.
