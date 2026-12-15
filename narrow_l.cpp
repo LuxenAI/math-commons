@@ -1017,6 +1017,39 @@ struct Tight {
         if (r=="\xaf\xbd\xef" || r=="\xbd\xbd\xef") return true;
         return left==12 && (r=="\xa8\xbd\xef" || r=="\xab\x89");
     }
+#ifdef QR_K_TOUCH
+    // With no ASCII before the exit, K must consume the prefix
+    // through the A4 exactly. See K_TOUCH.md.
+    bool touchesInK(const string& r,State s,int stop,int d,int cells) const {
+        if (!stop || !cells) return false;
+        if (stop>32) return true;
+        array<array<int,5>,33> need;
+        for(int i=0;i<=stop;i++) need[i].fill(1000);
+        need[0][0]=0;
+        for(int i=0;i<stop-1;i++) for(int n=1;n<=3 && i+n<stop;n++) {
+            auto it=fixed[20].find(r.substr(i,n));
+            if (it==fixed[20].end()) continue;
+            for(auto& t:it->second) if (t.mode==8) {
+                for(int j=t.e.d;j<=d;j++)
+                    need[i+n][j]=min(need[i+n][j],1+need[i][j-t.e.d]);
+            }
+        }
+        auto it=fixed[20].find(r.substr(stop-1,2));
+        if (it==fixed[20].end()) return false;
+        int joins=lim.u-s.u,words=lim.words-s.count;
+        static constexpr int minimum[]={41,31,28,24,23};
+        for(auto& t:it->second) if(t.mode==8) for(int j=0;j+t.e.d<=d;j++) {
+            int used=need[stop-1][j]+1;
+            if (used<cells) return true;
+            if (used>cells) continue;
+            if (words<minimum[min(4,joins)]) continue;
+            if (d-j<=3 && !joins) continue;
+            if (words<=37 && (d-j<3 || (d-j==3 && r[stop-1]!=char(0xc9)))) continue;
+            return true;
+        }
+        return false;
+    }
+#endif
     bool lateArrival(const string& r,State s) const {
         int d=lim.d-s.d,left=lim.headers-s.headers;
         if (d>4 || (s.page!=0 && s.page!=20 && s.page!=26 && s.page!=28 && s.page!=29))
@@ -1028,7 +1061,13 @@ struct Tight {
         int m=s.mode==4 ? lim.t-s.t : lim.cells-s.pairs;
         int bytes=s.page==20 && s.mode==4 ? 3*m+2*d+lim.u-s.u+1 : 2*m+d;
         auto i=r.rfind("\xa4\xa1");
-        return i==string::npos || int(i)<bytes+lim.ascii-s.ascii;
+        if (i==string::npos) return true;
+        if (int(i)>=bytes+lim.ascii-s.ascii) return false;
+#ifdef QR_K_TOUCH
+        if (s.page==20 && s.mode==8 && s.ascii==lim.ascii)
+            return touchesInK(r,s,int(i),d,m);
+#endif
+        return true;
     }
 #endif
     void follow(const string& r, State s) {
