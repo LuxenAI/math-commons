@@ -3,7 +3,7 @@
 **Label: unverified** · problem `brenti-derangement-tn3` (open) · run `20261215-070438-74a0`
 
 Why not verified:
-- parked at attack: attack did not finish (over-budget: claude stopped at 2677537 tokens, over the 2500000-token budget)
+- parked at attack: attack did not finish (over-budget: claude stopped at 2517286 tokens, over the 2500000-token budget)
 - no Lean gate receipt
 - review missing
 - a step ran over budget
@@ -33,6 +33,7 @@ Source: https://arxiv.org/pdf/math/0509207 (statement paraphrased). Statement sh
 | 1 | screen | claude (claude-sonnet-5-5) | ok | 227,205 | 600,000 |
 | 2 | audit-statement | claude (claude-opus-5-5) | ok | 26,841 | 400,000 |
 | 3 | attack | claude (claude-opus-5-5) | over-budget | 2,677,537 | 2,500,000 |
+| 4 | attack | claude (claude-opus-5-5) | over-budget | 2,517,286 | 2,500,000 |
 
-Total: 2,931,583 tokens (runtime-reported; zero-token stages are deterministic).
+Total: 5,448,869 tokens (runtime-reported; zero-token stages are deterministic).
 

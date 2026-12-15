@@ -6,9 +6,9 @@
     "verified": 4,
     "refuted": 0,
     "unverified": 3,
-    "tokens": 9571178,
-    "cacheReadTokens": 8027456,
-    "outputTokens": 209085,
+    "tokens": 12088464,
+    "cacheReadTokens": 10409559,
+    "outputTokens": 209302,
     "costUsd": 6.2503,
     "costReported": 13,
     "usageMissingRuns": 2,
@@ -18,8 +18,8 @@
         "tokens": 327940
       },
       "attack": {
-        "steps": 10,
-        "tokens": 7454990
+        "steps": 11,
+        "tokens": 9972276
       },
       "review": {
         "steps": 4,
@@ -34,9 +34,9 @@
         "tokens": 107964
       }
     },
-    "tokensPerVerified": 2392795,
+    "tokensPerVerified": 3022116,
     "solveRate": 0.5714285714285714,
-    "cacheReadShare": 0.8387113895489144
+    "cacheReadShare": 0.8611151094134044
   },
   "tracks": {
     "benchmark": {
@@ -73,9 +73,9 @@
       "verified": 1,
       "refuted": 0,
       "unverified": 3,
-      "tokens": 8639112,
-      "cacheReadTokens": 7279832,
-      "outputTokens": 196722,
+      "tokens": 11156398,
+      "cacheReadTokens": 9661935,
+      "outputTokens": 196939,
       "costUsd": 6.0338,
       "costReported": 12,
       "usageMissingRuns": 0,
@@ -89,8 +89,8 @@
           "tokens": 102591
         },
         "attack": {
-          "steps": 4,
-          "tokens": 6903010
+          "steps": 5,
+          "tokens": 9420296
         },
         "review": {
           "steps": 2,
@@ -101,9 +101,9 @@
           "tokens": 107964
         }
       },
-      "tokensPerVerified": 8639112,
+      "tokensPerVerified": 11156398,
       "solveRate": 0.25,
-      "cacheReadShare": 0.8426597548451739
+      "cacheReadShare": 0.8660443092833368
     }
   },
   "excludedFixtureRuns": 0,
@@ -134,9 +134,9 @@
       "runId": "20261215-070438-74a0",
       "track": "open",
       "label": "unverified",
-      "tokens": 2931583,
+      "tokens": 5448869,
       "reasons": [
-        "parked at attack: attack did not finish (over-budget: claude stopped at 2677537 tokens, over the 2500000-token budget)",
+        "parked at attack: attack did not finish (over-budget: claude stopped at 2517286 tokens, over the 2500000-token budget)",
         "no Lean gate receipt",
         "review missing",
         "a step ran over budget"
