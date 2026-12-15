@@ -68,6 +68,7 @@ python3 entry_span.py
 python3 direct16.py
 python3 fourth_join.py
 python3 shortest_join.py
+python3 direct_join.py
 python3 round_witness.py
 python3 direct_price.py
 python3 direct_witness.py

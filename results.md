@@ -1,5 +1,12 @@
 # Smaller QR symbols with fixed bytes
 
+**[An all-length lower bound of 43 joins](DIRECT_JOIN.md).**
+With two units of excess on the last page, an arbitrarily long
+direct exit still needs 43 joins. The shortest exit has 87 words,
+but reaching 43 joins takes 88. The sharp complete price at this
+cap is 910 bits. Allowing 44 joins saves 21 bits, and a 45th
+saves eight. A finite induction certifies all longer endings.
+
 **[When the second join changes the grid](SHORTEST_JOIN.md).**
 Allow any excess on the last page of a forward direct exit.
 Through one join from the dot, the smallest complete price is
