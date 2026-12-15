@@ -14,7 +14,8 @@ import v10_684
 
 
 def prefix(text, raw, cut, base):
-    assert len(text) == 26 and len(raw) == 52
+    assert len(text) in (24, 25, 26) and len(raw) == 2*len(text)
+    offset = 13*(len(text)-26)
     for expanded in (False, True):
         for guess in ((0, 3, 26, 20) if expanded else (0, 3, 26)):
             ends = [0]
@@ -28,7 +29,7 @@ def prefix(text, raw, cut, base):
                 ends = new
             expected = [cut] if not guess else []
             if expanded and guess in (0, 26):
-                expected.append(52)
+                expected.append(len(raw))
             assert sorted(ends) == expected
         [(g, path)] = factors(text, raw[:cut], expanded)
         assert not g and path[0] == (b'\xd8', {(24, 4)})
@@ -38,25 +39,25 @@ def prefix(text, raw, cut, base):
     (g, dec), (u, imp) = factors(text, raw, True)
     assert g == 0 and u == 26
     assert dec[0][1] == {(26, 4)} and imp[-1][1] == {(0, 13)}
-    assert packing(imp, u, 0)['bits'] == 369
+    assert packing(imp, u, 0)['bits'] == 369+offset
     # Keep the active mode at the cut. Permit extending it for free.
     row = {(0, 0): 0}
     for x, labels in dec:
         row = {(p, m): min(v + 12*(p != e) + (16 if m == 13 else 12)*((p, m) != (e, n))
                            + (8*len(x) if m == 4 else 13) for (e, n), v in row.items())
                for p, m in labels if p}
-    assert row == {(29, 4): 436, (29, 13): 421}
-    print('Base', base, 'declared', row, 'implicit 369', flush=True)
+    assert row == {(29, 4): 436+offset, (29, 13): 421+offset}
+    print('Base', base, 'declared', row, 'implicit', 369+offset, flush=True)
 
 
-def native_alignment(start, ceiling, need):
+def native_alignment(start, ceiling, need, implicit=369):
     h = {(x, y, 0) for c, y in PLAIN.items() for x in units(c).values()}
     k = {(x, y, 0) for c, xs in alphabet()
          if len(y := units(c).get(20, b'')) == 2 for x in xs}
     assert all(len(y) == 2 and len(x) <= 3 for x, y, _ in h | k)
     assert {x[:-2] for x, y, _ in h if len(x) > 2 and x.endswith(y)} == {b'\xe4'}
     assert not any(len(x) > 2 and x.endswith(y) for x, y, _ in k)
-    assert 40*(ceiling-369-36) < 13*need
+    assert 40*(ceiling-implicit-36) < 13*need
 
     # Inverse of H* K* H+. Free rotations are included by backward().
     undo = backward(h), backward(k)
@@ -88,7 +89,7 @@ def shift_jis(start, ceiling, room, need):
                 assert p == 20
                 variants.update((len(x), x == y) for x in xs)
     assert variants == {(1, True): 63, (3, False): 63}
-    assert 40*(ceiling-421) < 13*need and 4*(room-24) < need
+    assert 40*(room+24) < 13*need and 8*((room-24)//2) < need
 
     values = []
     for h in range(room//13+1):
@@ -105,12 +106,13 @@ def shift_jis(start, ceiling, room, need):
                     joins = max(0, s-2*changed-w-1)
                     values.append(score-24*joins)
     assert max(values) < need
-    assert (len(values), max(values)) == {683:(33, 760), 680:(20, 680)}[ceiling]
+    assert (len(values), max(values)) == {(683, 238): (33, 760), (680, 235): (20, 680),
+                                         (680, 248): (39, 768), (680, 261): (60, 808)}[ceiling, room]
     print('Shift JIS profiles', len(values), 'maximum remaining charge', max(values))
 
 
 def entrances(start, room, need):
-    """Generate positive queues before C, allowing the one extra Byte word anywhere."""
+    """Generate positive queues before C, relaxing extra Byte positions."""
     by = defaultdict(set)
     for c, xs in alphabet():
         if c.isascii():
@@ -121,15 +123,15 @@ def entrances(start, room, need):
                 for x in xs:
                     assert 1 <= len(x) <= 3
                     by[x[0]].add((x, y, g))
-    # At most seven native cells or one Byte pair plus one native.
-    assert 4*room-need <= 84
-    assert 2*24 + 4*12 > 84
+    # Each native costs 12, each Byte pair 24 and the first Byte opening 48.
+    assert 4*room-need <= 97
+    assert 3*24 + 4*12 > 97
 
     def grow(q, h, g, data=b''):
         left = room-13*h-16*g-12*bool(g)
         if left < 8 or 40*(h+g)+4*left < need:
             return
-        assert g <= 1 and h+g <= 7 and len(q) >= 2
+        assert g <= 2 and h+g <= 8 and len(q) >= 2
         yield q, left, h, g, data
         for x, y, byte in sorted(by[q[0]]):
             if (q+y).startswith(x):
@@ -138,7 +140,7 @@ def entrances(start, room, need):
     return list(grow(start, 0, 0))
 
 
-def exact(queue, limit, rules):
+def exact(queue, limit, rules, budget=None):
     # The automaton accepts exactly the given ordered queue. State 2 accepts.
     states = [0, 1, *range(3, len(queue)+1), 2]
     assert len(states) == len(set(states)) == len(queue)+1
@@ -149,7 +151,7 @@ def exact(queue, limit, rules):
             if c == b:
                 yield states[i], states[i+1]
 
-    return passes(rules, False, limit, None, edges_for=arcs, states=len(states))
+    return passes(rules, False, limit, budget, edges_for=arcs, states=len(states))
 
 
 def finish(start, room, need, ceiling):

@@ -137,6 +137,9 @@ exactly 25, the length in the example.
 
 ## The 681-bit example
 
+A [stronger result](PREFIX_24.md) now needs just 24 scalars and
+48 bytes. This shorter argument uses 26.
+
 Take just the first 26 scalars and 52 bytes of [this input](681_L.md).
 The two expanded prices are again 421 and 436 with declarations,
 or 369 in implicit Hanzi. This time the base consumes 44 bytes for

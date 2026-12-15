@@ -5,8 +5,9 @@ the same 53 characters and 83 bytes fit in a 37×37 expanded symbol.
 The optimized base needs 57×57. Its width-specific prices are
 1,860 bits at version 9 and 2,188 at version 10. Replacing two
 singletons with one more native pair in the segment lengths saves
-three bits on a different input. The [26-character proof](PREFIX_26.md)
-also covers this example, and the general minimum lies between
+three bits on a different input. The [24-character proof](PREFIX_24.md)
+allows every completion of those characters and the first 48
+bytes with a version 10-L base. The general minimum lies between
 655 and 681 bits.
 
 **[554 bits for a version 10-M input](554_M.md).** Fixing 16
