@@ -13,9 +13,9 @@ version 10. Consider expanded spellings with these four segments.
 
 **The exact minimum narrow price in this family is 681 data bits.**
 The [681-bit example](681_L.md) attains it with ECI 22 and moves
-from 10-L to 5-L. The bound leaves
-other starts, ASCII extensions and segment orders open. Historical
-priority is unverified.
+from 10-L to 5-L. The [extension to ASCII and aligned UTF-8
+prefixes](FORWARD_L_ENDS.md) preserves this price. Other starts
+and segment orders remain open here. Historical priority is unverified.
 
 ## Replay
 

@@ -3,7 +3,8 @@
 
 constexpr int L=34,M=44,D=260;
 int page,lo,hi,wordLimit;
-bool exactPrice;
+bool exactPrice,asciiPrice;
+bool fastChart(){return exactPrice || (asciiPrice && page==22);}
 bool high(Byte c){return c>=161 && c<=254;}
 bool kanji(const Edge &e){return e.pages==SJ && e.x.size()==2;}
 
@@ -136,6 +137,17 @@ struct Future{
 
 int maxD(int g,int m){return 80+40*g+32*m-X;}
 int minF(int g,int m){return 96+48*g+40*m-Z;}
+// Extra narrow cost for an aligned extension. With a high UTF-8
+// prefix, count one virtual C word in m to pay its mandatory opening.
+struct Ends{
+    int lower,upper;
+    bool feasible()const{return lower<=upper;}
+};
+Ends offsets(int g,int m){
+    if(!asciiPrice)return {0,0};
+    int n=4+2*g+m;
+    return {max({8,24-maxD(g,m),4*X-3*Z-8*n-15*(g+1)}), Y-133-13*g-8*m};
+}
 int entry[L][L][D],suffix[L][L][L][D],prefix[L][L][L][D],tail[L][L][D],last[L];
 void prepare(){
     memset(entry,0x3f,sizeof(entry));
@@ -143,12 +155,19 @@ void prepare(){
     memset(tail,0x3f,sizeof(tail));
     for(int g=lo;g<=hi;g++)for(int m=1;133+13*g+8*m<=Y;m++){
         if(exactPrice && 133+13*g+8*m!=Y)continue;
-        int a=maxD(g,m);
+        auto end=offsets(g,m);
+        if(!end.feasible())continue;
+        int a=maxD(g,m)+end.upper;
         if(a<24)continue;
         assert(a<D && m<=M);
         last[g]=m;
         for(int d=24;d<=a;d++)for(int w=0;w<L;w++){
-            int v=minF(g,m)-5*w-32*((a-d)/24)-4*min(w,(a-d)%24/3);
+            // At C the largest available join count maximizes credit
+            // net of the least offset needed to support these savings.
+            int j=(a-d)/24,k=min(w,(a-d-24*j)/3);
+            int cost=max(end.lower,d+24*j+3*k-maxD(g,m));
+            assert(cost<=end.upper);
+            int v=minF(g,m)+cost-5*w-32*j-4*k;
             tail[g][w][d]=min(tail[g][w][d],v);
         }
         for(int i=1;i<=g;i++)for(int q=1;q<=i+2;q++){
@@ -161,7 +180,11 @@ void prepare(){
                     int k=min(u+lang.hasK*w,(a-d)/3-8*j);
                     int h=min({u-k+w,(r+m+j)/2,(r+j+1)/2+w,
                                u-(lang.hasK?0:k)+(m+j)/2});
-                    int v=minF(g,m)-32*j-9*k-5*h;
+                    // In G try each join count. Crediting one more
+                    // Kanji costs at most three offset bits.
+                    int cost=max(end.lower,d+24*j+3*k-maxD(g,m));
+                    assert(cost<=end.upper);
+                    int v=minF(g,m)+cost-32*j-9*k-5*h;
                     if(!r)entry[g][q][d]=min(entry[g][q][d],v);
                     suffix[i][q][t][d]=min(suffix[i][q][t][d],v);
                     if(p>0)prefix[i][q][p][d]=min(prefix[i][q][p][d],v);
@@ -484,7 +507,7 @@ bool eligible(const string&q,int g,int d,int f,int m,int done){
         for(int i=0;i<LayerTwo::count;i++){
             // From six initial high bytes the second pass also
             // leaves at least one step for the terminal.
-            int score=initial[i]-charge[i]-(exactPrice && q.size()>=6?costs[i].terminal:0);
+            int score=initial[i]-charge[i]-(fastChart() && q.size()>=6?costs[i].terminal:0);
             if(score<0 || f<tail[g][min(L-1,score/120)][d])return false;
         }
     }
@@ -541,7 +564,7 @@ void finish(const Layer& seeds,int g){
         if(!done){
             candidates++;
             int available;
-            if(exactPrice){
+            if(fastChart()){
                 // A terminal always accounts for one non-native byte.
                 int loss=0;
                 while(loss<q && f>=tail[g][q-1-loss][d])loss++;
@@ -571,10 +594,14 @@ void finish(const Layer& seeds,int g){
             int d=k.dx+closed(k.run,k.mask);
             for(int t=m;t<=last[g];t++){
                 if(exactPrice && 133+13*g+8*t!=Y)continue;
-                int j=max(0,t-m-1);
-                if(d+24*j<=maxD(g,t) && f+32*j>=minF(g,t)){
-                    contacts++;
-                    cout<<"Contact "<<g<<" "<<m<<" "<<t<<" "<<d<<" "<<f<<endl;
+                for(int prefixRun=0;prefixRun<=int(asciiPrice && t>m);prefixRun++){
+                    int j=max(0,t-m-1-prefixRun);
+                    auto end=offsets(g,t);
+                    int cost=max(end.lower,d+24*j-maxD(g,t));
+                    if(cost<=end.upper && f+32*j>=minF(g,t)+cost){
+                        contacts++;
+                        cout<<"Contact "<<g<<" "<<m<<" "<<t<<" "<<d<<" "<<f<<endl;
+                    }
                 }
             }
         }
@@ -584,21 +611,24 @@ void finish(const Layer& seeds,int g){
 }
 
 int main(int argc,char**argv){
-    assert(argc==9 || (argc==10 && string(argv[9])=="exact"));
-    exactPrice=argc==10;
+    assert(argc==9 || argc==10);
+    exactPrice=argc==10 && string(argv[9])=="exact";
+    asciiPrice=argc==10 && string(argv[9])=="ascii";
+    assert(argc==9 || exactPrice || asciiPrice);
     Y=stoi(argv[1]);page=stoi(argv[2]);lo=stoi(argv[3]);hi=stoi(argv[4]);
     int part=stoi(argv[5]),parts=stoi(argv[6]);
     assert(0<=part && part<parts && 15<=lo && lo<=hi && hi<=31);
     assert(0<Y && (Y<=680 || (Y==681 && page==22 && lo==28 && hi==28)));
-    wordLimit=(Y-133-13*lo)/8;
+    if(asciiPrice)assert(Y==680 && hi<=29);
+    wordLimit=(Y-133-13*lo-8*int(asciiPrice))/8;
     assert(wordLimit<=M);
     if(exactPrice)assert(page==22 && lo==hi && Y>=669 && 133+13*lo+8*wordLimit==Y);
     read();gIndex.index();
     pairs.load(argv[7]);readpot(argv[8]);
     parsers[page].build(C[page]);
     lang.build();futureG.build();
-    if(exactPrice || Y==681)schedule.build();
-    if(!exactPrice)circle.build();
+    if(fastChart() || Y==681)schedule.build();
+    if(!fastChart())circle.build();
     ceilings();prepare();checkPrices();
     if(exactPrice)assert(last[lo]==wordLimit && wordLimit>=18);
     if(Y==681)controlsL();
@@ -606,7 +636,7 @@ int main(int argc,char**argv){
     cur[{decode("a1a4"),1<<24,24,0,2}]=32;
     for(int g=1;!cur.empty() && g<=hi;g++){
         Layer next;
-        if(exactPrice){
+        if(fastChart()){
             // Reuse released storage when generating the next frontier.
             next.reserve(cur.size()*2);
             for(auto it=cur.begin();it!=cur.end();){

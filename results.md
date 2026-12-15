@@ -54,6 +54,9 @@ then a declared single-byte page with no ASCII. Exhausting this order
 through 680 bits leaves no solution. [The 681-bit encoding](681_L.md)
 ends on ECI 22 and takes the grid from 57×57 to 37×37. The same base
 text and bytes cost 2,188 bits at version 10-L.
+The [same minimum with ASCII ends](FORWARD_L_ENDS.md) also holds
+with an aligned UTF-8 prefix. Four 679-bit examples fill version 9-L
+exactly in the base spelling, one bit short of requiring version 10.
 For [the opposite order](SWAP_L.md), with the two Hanzi roles
 reversed and optional ASCII ends, at least 669 bits are necessary.
 
