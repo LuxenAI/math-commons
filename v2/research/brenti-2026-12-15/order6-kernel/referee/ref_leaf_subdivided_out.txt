@@ -1,0 +1,1 @@
+[OK] subdivided: 196 leaves, 35173502 minors, all >= 0 (positive 30549245, zero 4624257), counts = prod C(13,r_g)  wall 54.0 s

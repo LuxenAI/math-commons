@@ -1,0 +1,27 @@
+  top 91 [0, 0, 0, 1, 1, 1] as a single leaf: negative minor J=[10, 11, 12, 6, 7, 8] value -3085516800
+  top 455 [0, 0, 1, 1, 1, 1] as a single leaf: negative minor J=[8, 11, 5, 6, 7, 8] value -22649241600
+  top 1820 [0, 1, 1, 1, 1, 1] as a single leaf: negative minor J=[8, 0, 5, 6, 7, 8] value -57755566080
+  top 1821 [0, 1, 1, 1, 1, 2] as a single leaf: negative minor J=[11, 4, 5, 6, 7, 0] value -2560293273600
+  top 6188 [1, 1, 1, 1, 1, 1] as a single leaf: negative minor J=[0, 1, 2, 6, 7, 8] value -3085516800
+  top 6189 [1, 1, 1, 1, 1, 2] as a single leaf: negative minor J=[0, 4, 5, 6, 7, 0] value -15242054860800
+  top 6190 [1, 1, 1, 1, 1, 3] as a single leaf: negative minor J=[2, 4, 5, 6, 7, 0] value -3236113907712000
+  top 6191 [1, 1, 1, 1, 1, 4] as a single leaf: negative minor J=[3, 4, 5, 6, 7, 0] value -99364640953466880
+  top 6192 [1, 1, 1, 1, 1, 5] as a single leaf: negative minor J=[3, 4, 5, 6, 7, 0] value -32751822250967040
+  top 6193 [1, 1, 1, 1, 1, 6] as a single leaf: negative minor J=[5, 7, 8, 9, 10, 0] value -27768281310146991882240
+  top 6194 [1, 1, 1, 1, 1, 7] as a single leaf: negative minor J=[5, 7, 8, 9, 10, 0] value -23858904918146189230080
+  top 6195 [1, 1, 1, 1, 1, 8] as a single leaf: negative minor J=[5, 7, 8, 9, 10, 0] value -14253590729253436784640
+  top 6196 [1, 1, 1, 1, 1, 9] as a single leaf: negative minor J=[5, 7, 8, 9, 10, 0] value -1382435908219410186240
+  top 6197 [1, 1, 1, 1, 1, 10] as a single leaf: negative minor J=[5, 7, 8, 9, 10, 0] value -38024142573410058240
+  top 6198 [1, 1, 1, 1, 1, 11] as a single leaf: negative minor J=[5, 7, 8, 9, 10, 0] value -233574811535278080
+  top 6199 [1, 1, 1, 1, 1, 12] as a single leaf: negative minor J=[5, 7, 8, 9, 10, 0] value -55840802734080
+  top 6200 [1, 1, 1, 1, 2, 2] as a single leaf: negative minor J=[4, 7, 8, 9, 0, 1] value -53068586558423040
+  top 6201 [1, 1, 1, 1, 2, 3] as a single leaf: negative minor J=[5, 6, 7, 9, 0, 0] value -51031825241643417600
+  top 6202 [1, 1, 1, 1, 2, 4] as a single leaf: negative minor J=[5, 7, 8, 9, 0, 0] value -5902012029527253319680
+  top 6203 [1, 1, 1, 1, 2, 5] as a single leaf: negative minor J=[6, 7, 8, 9, 0, 0] value -19494666000936773222400
+  top 6266 [1, 1, 1, 2, 2, 2] as a single leaf: negative minor J=[5, 6, 7, 0, 1, 2] value -44936043356160000
+  top 6552 [1, 1, 2, 2, 2, 2] as a single leaf: negative minor J=[5, 6, 0, 1, 2, 3] value -47098767331123200
+  top 7553 [1, 2, 2, 2, 2, 2] as a single leaf: negative minor J=[5, 3, 4, 5, 6, 7] value -69830933092289740800
+  top 10556 [2, 2, 2, 2, 2, 2] as a single leaf: negative minor J=[0, 1, 4, 5, 6, 7] value -116118936759199334400
+  top 10557 [2, 2, 2, 2, 2, 3] as a single leaf: negative minor J=[4, 5, 6, 7, 8, 0] value -198223254483321288130560
+  top 13559 [3, 3, 3, 3, 3, 3] as a single leaf: negative minor J=[3, 4, 5, 6, 7, 8] value -1851669129079817013244723200
+[OK] negctl: all 26 subdivided tops fail the leaf test as single leaves  wall 1.3 s

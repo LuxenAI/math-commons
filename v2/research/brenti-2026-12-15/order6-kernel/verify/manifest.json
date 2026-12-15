@@ -1,0 +1,16 @@
+{
+  "claim": "K_{6,8}(s) = det[M_{8+i}(s_l)]_{0<=i,l<6} >= 0 for all real s_0 < ... < s_5; M_q = cardinal B-spline of order q, knots 0..q, M_1 = 1_[0,1)",
+  "certificate": {
+    "path": "cert_m6_a8.json",
+    "sha256": "8af0bc519faafbdd7e368386389293486bfd4c2bef7b05827c714607ed11748e"
+  },
+  "verifier": {
+    "path": "verify/verify.py",
+    "command": ["python3", "-I", "-B", "verify/verify.py"],
+    "cwd": ".",
+    "exact_checker": "verify/kcheck.c",
+    "checklist": "verify/VERIFIER.md",
+    "report": "verify/README.md",
+    "run_id": null
+  }
+}

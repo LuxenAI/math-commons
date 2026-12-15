@@ -51,13 +51,20 @@ The second factor is an integer-knot B-spline collocation determinant, which is 
 | piece | result | evidence |
 |---|---|---|
 | Kernel sign map | Exact negative values of K exist at (3,1..3), (4,1..4), (5,1..6), (6,1..7) and (7,1..10). My first float test had wrongly called several of these clean. The smallest viable a0 is 1, 4, 5, 7 for m = 2..5, at least 8 for m = 6 and at least 11 for m = 7. | `hunter/` (exact rational witnesses) |
-| Theorem A: K_{m,a0} >= 0 for (m,a0) = (2,1), (3,4), (4,5), (5,7) | Exact Bernstein-subdivision certificates. (5,7) has 3,068 leaves and 200,121,493 leaf minors, all >= 0. | `certifier/` (generator and checker); `checker/verify.py` (independent checker, VERIFIED); a third implementation by the referee in `referee/ref_cert.py` |
+| Theorem A: K_{m,a0} >= 0 for (m,a0) = (2,1), (3,4), (4,5), (5,7) | Exact Bernstein-subdivision certificates. (5,7) has 3,068 leaves and 200,121,493 leaf minors, all >= 0. | `certifier/` (generator and checker); `checker/verify.py` (independent Python checker, VERIFIED); `checker-c/` (independent C/GMP checker, PASS); referee implementations `referee/ref_cert.py` and `referee2/round1/my_kcheck.py` |
 | Strictness and finite range | K > 0 at half-integer staircases. D_m(n,k) > 0 exactly for n <= 60. | `certifier/strict_check.py` |
-| L4 (collocation factor) | Cited classical theorem. Bounded exact check for p <= 2000 (125,100 eliminations, 4,962,792 minors, 0 negatives). | `critic/l4_check.py` |
-| Reduction C3 | Re-derived twice. Correct as a sufficient condition (round 1 wrongly wrote "equivalent"). | run 073521-c4e1 `work/PROOF.md`; `referee/` |
-| Second route (gluing theorem G*: 1-D ECT and 2-D Hermite certificates) | Gives K_{5,7} >= 0 independently. Not fully reviewed and not load-bearing. | `theory/PROOF-DRAFT.md` |
+| L4 (collocation factor) | Cited classical theorem (Karlin 1968 Ch. 10; de Boor 1976), seen only in secondary sources. Bounded exact checks: Schoenberg–Whitney at the proof's points for p <= 700 and p in {1000, 1500, 2000} (125,100 eliminations), and generic minors for p <= 60 and p in {595, 600, 1000} (4,962,792 minors), 0 negatives. | `critic/l4_check.py` |
+| Reduction C3 | Re-derived twice. Correct as a sufficient condition (round 1 wrongly wrote "equivalent"). Same statement as Mao's Theorem 2.5 (arXiv:2608.29224). | run 073521-c4e1 `work/PROOF.md`; `referee/`; `literature/primary-quotes.md` |
+| Second route (gluing theorem G*: 1-D ECT and 2-D Hermite certificates) | Its author says it gives K_{5,7} >= 0 by a second method. It has not been fully reviewed and the proof does not use it. | `theory/PROOF-DRAFT.md` |
 
-A referee inside the workflow found no mathematical gap and returned "changes". The defects were packaging: no single manuscript, the L4 citation not pinned to a theorem number, and "equivalent" instead of "sufficient". A follow-up workflow is writing one hash-bound manuscript (`order-kernel/MANUSCRIPT.md`), pinning the citations, adding a second-language checker, and running a fresh referee.
+The whole argument is in one manuscript, [`order-kernel/MANUSCRIPT.md`](order-kernel/MANUSCRIPT.md).
+
+- The first referee found no mathematical gap. It asked for packaging fixes: one manuscript, pinned citations, and "sufficient" instead of "equivalent" ([report](order-kernel/referee/REPORT.md)).
+- A fresh referee then passed the manuscript at sha256 `1c039262…`, committed in 24d0e7c, with five minor defects ([report](order-kernel/referee2/REPORT.md)).
+- Brenti's and Mao's primary texts are now quoted in [`literature/primary-quotes.md`](order-kernel/literature/primary-quotes.md). The statement matches Brenti's Conjecture 2.12 exactly, with no index shift.
+- An errata pass is being refereed. It adds the primary quotations, attributions and a self-contained L4 appendix attempt.
+
+All reviewers so far ran under the same operator. The project's review by a different GitHub owner has not happened.
 
 Why this is not a submitted result: the harness only accepts Lean-gated proofs. Here the Claim is about integers, but the proof goes through real integrals and B-spline theory, which core Lean 4.24 without Mathlib cannot express. So the queue task stays released.
 

@@ -1,0 +1,75 @@
+== environment
+gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+Python 3.13.18
+numpy 2.5.3
+== build
+== kernel tests (exact comparison with Python integer determinants)
+(6,8) ((0, 15, 4), (0, 15, 4), (0, 15, 4), (1, 0, 4), (1, 0, 4), (1, 0, 4)): kernel (75712, 6084, 0) exact (75712, 6084, 0) OK  [mod-path minors 81796, maxR 5] 1.2s
+ALL KERNEL TESTS PASSED
+    wall 20.972127971 s
+== validation: regenerate the order-5 certificates' trees with the C generator
+STATS {"nodes": 3, "leaves": 3, "maxL": 0, "leaf_minors": 6, "zero_leaves": 1, "internal_nodes": 0, "maxR": 0, "leaf_nminors": 6, "leaf_npos_float": 3, "leaf_nneg_float": 0, "leaf_nzero_struct": 3, "leaf_nzero_mod": 0, "leaf_npos_mod": 0, "leaf_nneg_mod": 0, "leaf_nmodprimes": 0}
+   (m,a)=(2,1): tree identical to ../order5/order-kernel/certifier/cert_m2_a1.json
+OK m=2 a=1 part 0/1: leaves=3 minors=6 max_level=0  [float>0 3, struct0 3, mod0 0, mod>0 0, max primes 0]
+STATS {"nodes": 69, "leaves": 65, "maxL": 2, "leaf_minors": 7936, "zero_leaves": 8, "internal_nodes": 4, "maxR": 1, "leaf_nminors": 7936, "leaf_npos_float": 3634, "leaf_nneg_float": 0, "leaf_nzero_struct": 4164, "leaf_nzero_mod": 138, "leaf_npos_mod": 0, "leaf_nneg_mod": 0, "leaf_nmodprimes": 138}
+   (m,a)=(3,4): tree identical to ../order5/order-kernel/certifier/cert_m3_a4.json
+OK m=3 a=4 part 0/1: leaves=65 minors=7936 max_level=2  [float>0 3634, struct0 4164, mod0 138, mod>0 0, max primes 1]
+STATS {"nodes": 392, "leaves": 375, "maxL": 2, "leaf_minors": 686610, "zero_leaves": 55, "internal_nodes": 17, "maxR": 2, "leaf_nminors": 686610, "leaf_npos_float": 298968, "leaf_nneg_float": 0, "leaf_nzero_struct": 378216, "leaf_nzero_mod": 9426, "leaf_npos_mod": 0, "leaf_nneg_mod": 0, "leaf_nmodprimes": 10315}
+   (m,a)=(4,5): tree identical to ../order5/order-kernel/certifier/cert_m4_a5.json
+OK m=4 a=5 part 0/1: leaves=375 minors=686610 max_level=2  [float>0 298968, struct0 378216, mod0 9426, mod>0 0, max primes 2]
+STATS {"nodes": 3086, "leaves": 3068, "maxL": 1, "leaf_minors": 200121493, "zero_leaves": 455, "internal_nodes": 18, "maxR": 3, "leaf_nminors": 200121493, "leaf_npos_float": 86407939, "leaf_nneg_float": 0, "leaf_nzero_struct": 112156966, "leaf_nzero_mod": 1556382, "leaf_npos_mod": 206, "leaf_nneg_mod": 0, "leaf_nmodprimes": 3054386}
+   (m,a)=(5,7): tree identical to ../order5/order-kernel/certifier/cert_m5_a7.json
+OK m=5 a=7 part 0/1: leaves=3068 minors=200121493 max_level=1  [float>0 86407939, struct0 112156966, mod0 1556382, mod>0 206, max primes 3]
+== generate (6,8): 2 parts in parallel
+==> logs/gen_m6_a8_part0.txt <==
+STATS {"nodes": 9384, "leaves": 9365, "maxL": 2, "leaf_minors": 14795512290, "zero_leaves": 1531, "internal_nodes": 19, "maxR": 5, "leaf_nminors": 14795512290, "leaf_npos_float": 6261061170, "leaf_nne
+wall 150.2 s
+
+==> logs/gen_m6_a8_part1.txt <==
+STATS {"nodes": 9391, "leaves": 9369, "maxL": 2, "leaf_minors": 14819811240, "zero_leaves": 1529, "internal_nodes": 22, "maxR": 5, "leaf_nminors": 14819811240, "leaf_npos_float": 6267758329, "leaf_nne
+wall 157.4 s
+    wall 157.610839127 s
+merged cert_m6_a8.json {"nodes": 18775, "leaves": 18734, "maxL": 2, "leaf_minors": 29615323530, "zero_leaves": 3060, "internal_nodes": 41, "maxR": 5, "leaf_nminors": 29615323530, "leaf_npos_float": 12
+8af0bc519faafbdd7e368386389293486bfd4c2bef7b05827c714607ed11748e  cert_m6_a8.json
+cert_m6_a8.json: OK
+== independent check (6,8): 2 parts in parallel
+OK m=6 a=8 part 0/2: leaves=9365 minors=14795512290 max_level=2  [float>0 6261061170, struct0 8433674335, mod0 98929774, mod>0 1847011, max primes 5]
+OK m=6 a=8 part 1/2: leaves=9369 minors=14819811240 max_level=2  [float>0 6267758329, struct0 8450329644, mod0 99542062, mod>0 2181205, max primes 5]
+    wall 134.564580911 s
+== strictness S1, S2 (and sanity T1, T2)
+T1 ok: E(N,k) = (N+1)! M_{N+2}(k+1) for N <= 25
+S1 ok: K_{6,8}(1/2 + l, l=0..5) = 6051762385133417281704356956299479197/737359976432916945401117829876660625056202752000000000  (~ 8.207338e-18)
+S1 ok: K_{6,8}(3/2 + l, l=0..5) = 20952075299006035456209379919858747609294671/184339994108229236350279457469165156264050688000000000  (~ 1.136600e-10)
+S1 ok: K_{6,8}(5/2 + l, l=0..5) = 501222513101921383106995145227227274365418483/2793030213761049035610294810138866004000768000000000  (~ 1.794547e-07)
+S1 ok: K_{6,8}(7/2 + l, l=0..5) = 9505661394475762590008957560517286593859583/24182079772822935373249305715488017350656000000000  (~ 3.930870e-07)
+S1 ok: K_{6,8}(9/2 + l, l=0..5) = 202299250282130175838401941518291405738069/169274558409760547612745140008416121454592000000000  (~ 1.195095e-09)
+S1 ok: K_{6,8}(11/2 + l, l=0..5) = 3098800711179112273539444389834190559/2793030213761049035610294810138866004000768000000000  (~ 1.109476e-15)
+S1 ok: K_{6,8}(13/2 + l, l=0..5) = 33662052390706329351922409/16758181282566294213661768860833196024004608000000000  (~ 2.008694e-27)
+S1 ok: K_{6,8}(15/2 + l, l=0..5) = 1/737359976432916945401117829876660625056202752000000000  (~ 1.356190e-54)
+S1 ok: all half-integers sigma < 8
+S2 ok: D_6(n,k) > 0 for 0<=k<=n<=60 (needed: n <= 6)
+T2 ok: collocation det > 0 at the chosen points for p<=40 (1100 cases)
+ALL STRICT CHECKS PASSED (m=6, a0=8)
+    wall 4.134363631 s
+== controls
+N1: K_{6,7}(4/3,3/2,5/3,11/6,2,13/6) = -263466591261208422452131/1844425453172130743527810942933614915832145510400000000 (~-1.4284e-31) NEGATIVE
+    for comparison K_{6,8} at the same point = 2432185743357803178818691151/44174137157508785077950554308135511923373151545720832000000000 (~5.5059e-35)
+N2: generator (6,7) on top (1,1,1,1,2,2): rc=1: RuntimeError: depth exceeded at ((1, 511, 10), (1, 511, 10), (1, 511, 10), (1, 511, 10), (2, 6, 9), (2, 7, 9)) (negative minor J=[6, 9, 10, 11, 9, 11])
+N3: checker on all-leaf (6,7) certificate: rc=1: FAIL (rc=1) at pattern ((0, 0, 0), (0, 0, 0), (0, 0, 0), (0, 0, 0), (1, 0, 0), (1, 0, 0)), J=[8, 9, 10, 11, 6, 7]
+T: split->leaf at top [1]^6         rc=1: FAIL (rc=1) at pattern ((1, 0, 0), (1, 0, 0), (1, 0, 0), (1, 0, 0), (1, 0, 0), (1, 0, 0)), J=[0, 2, 4, 5, 7, 8]
+T: dropped top 100                  rc=1: AssertionError: tops incomplete
+T: a changed to 7                   rc=1: AssertionError: tops incomplete
+T: split code 0->1 at top [0,1^5]   rc=1: AssertionError: tree codes exhausted for top 1820
+    wall 8.967630668 s
+== sha256
+8af0bc519faafbdd7e368386389293486bfd4c2bef7b05827c714607ed11748e  cert_m6_a8.json
+71f80a85c1609a741a94b57ab82c72066fddebae1b7235737ab7cdaef0072075  bern.py
+64cebca9ff1d69c7355a13dfd46318fc7a4806c019ac79111f0cb1080fbed8a9  gen6.py
+d743b25111907453d6fac288d29306fc12605a99035f6d82aa40c170dc8c9549  merge6.py
+3e40b022c00a84bb813afc42744c0e34e9a0ddefc677039b74b7a6495aba4e2e  minors.c
+939af9d3d02df5c437562157947ae6d8a10fa0d339b64d95299eb6bd9bc99fd2  check6.py
+3a7254290cb1b5427655c0c8de033175acac59c1e58a959b0ae0b10ec197b177  check6.c
+f4ea90d0a5904f2c46b04faf3acb9c5d872d3f37526d1dc76fefca98face6940  strict_check6.py
+4956fc124f940660961749942d6774e324b53d780e13a186130fe5668a2f1a55  kexact.py
+312ccf26107781de6db83ecc202f2e9a6242b003736df7f2ec4fb6b02eeedd1d  controls6.py
+7f90e2fb6528541f336d860a1a8d2596f56ac9d2a896bcc51539b31e7a53e2dc  test_kernel.py

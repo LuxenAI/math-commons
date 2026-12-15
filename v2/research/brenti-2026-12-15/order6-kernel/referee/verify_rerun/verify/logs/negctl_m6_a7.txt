@@ -1,0 +1,10 @@
+CHECK C0   PASS : JSON parsed (334197 bytes, no duplicate keys); m=6 a=7 D=11 (expected m=6 a=7 D=a+m-2=11)
+CHECK C1   PASS : tops == all nondecreasing tuples in {0..11}^6 in lexicographic order: 12376 listed, C(17,6) = 12376 expected
+NEGATIVE MINOR: top 12 path [] intervals (0,0/2^0) (0,0/2^0) (0,0/2^0) (0,0/2^0) (1,0/2^0) (1,0/2^0) J=(8,9,10,11,6,7) minor=-24660
+CHECK C2   PASS : tree parsed: 12376 code lists, each consumed exactly; codes in {-1,0..5}; every split = midpoint halving of the whole equal-interval group with children k=r..0 (ok); leaves=12376 internal=0 max depth=0 max group=6
+TOTAL leaves=12376 internal=0 nodes=12376 minors_expected=11143364232
+CHECK C6   FAIL : part 0/1: 12376 tops, 13 leaves, minors 138138 = visited 1564 (pos 1447, zero 116, NEG 1) + pruned-zero 136560
+SWEEP part=0/1 tops=12376 leaves=13 minors=138138 visited=1564 pos=1447 zero=116 neg=1 pruned=136560 zero_leaves=0 mpz_leaves=0 maxbits=24 W: 2:4 3:9 intervals=12
+INFO negative Bernstein entries over all 12 intervals used: 0
+TIME 0s
+REJECTED (1 failed checks)

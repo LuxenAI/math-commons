@@ -1,0 +1,2 @@
+[OK] K_{6,7}(4/3,3/2,5/3,11/6,2,13/6) = -263466591261208422452131/1844425453172130743527810942933614915832145510400000000 (matches README section 1), K_{6,8} there = 5.506e-35
+[OK] K_{6,8} >= 0 exactly at 5461 random ordered rational points (uniform, clustered, mixed)  wall 5.4 s

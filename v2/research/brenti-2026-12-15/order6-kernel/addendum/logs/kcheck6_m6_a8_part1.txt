@@ -1,0 +1,23 @@
+Tue Dec 15 12:07:05 UTC 2026
+kcheck: ../../cert_m6_a8.json
+[PASS] selftest.support: piece of M_q on every cell c in [q,20] is 0 and deg <= q-1, q=1..16 (so K=0 if some s_l >= a+m-1; M_q=0 on x<0 by definition)
+[PASS] selftest.eulerian: (N+1)! M_{N+2}(k+1) = E(N,k) for 0<=k<=N+1, 0<=N<=12, from both adjacent pieces (208 exact comparisons; E by the descent recurrence, rows sum to (N+1)!)
+[PASS] selftest.truncpower: convolution pieces = truncated-power formula at 1080 rational points (q=2..16, cells -1..q+1)
+[PASS] selftest.unity: sum_{c<q} M_q(t+c) = 1 identically in t, q=1..16
+[PASS] selftest.k33witness: K_{3,3}(31/32, 33/32, 9/8) = -112868489/105553116266496 < 0 (exact)
+[PASS] selftest.wedge: 384-bit wedge determinant = GMP Bareiss determinant on 24000 integer matrices (m=1..6, entries up to 2^62-1 in absolute value, incl. extreme and singular cases)
+[PASS] C1.header: m=6 a=8 D=12=a+m-2; key 'stats' (if present) is ignored
+[PASS] C1.tops: 18564 = C(18,6) top patterns, exactly the nondecreasing tuples of {0..12}^6 in lexicographic order; cells cover [0,13) = [0,a+m-1)
+[PASS] C2.tree: 18564 code lists consumed exactly; nodes=18775, split nodes=41, children=211, leaves=18734, max dyadic level=2
+[PASS] C2.children: every split: children = r+1 valid patterns, child k has exactly the first k group points in the left half, k = r..0 each once, other positions unchanged
+[PASS] C2.gridcount: for every top, sum over its leaves of #(increasing grid tuples) equals the top's count, grid of G=48 points per unit cell
+[PASS] C3.bernstein: 27 distinct leaf intervals; Bernstein coefficients (Taylor composition) agree with direct evaluation at 6 rational t per row and with de Casteljau halving of the parent
+[PASS] C3.scaling: every integer vector V^I_j equals mult^I_j * b^I_j exactly with mult^I_j > 0 (so sign det[V_J] = sign det[b_J])
+[PASS] C4.bound: primitive integer vectors, max entry 45 bits (< 2^62); Hadamard bound for every minor <= 2^266 < 2^383, so arithmetic mod 2^384 is exact
+[PASS] C3.identity: K(s) = sum_J det[b_J] prod_g det[B^D_{j_k}(t_l)] exactly at 2 points of each of 19 leaves (every 499-th leaf of part 1/2; 65838006 terms; t = (3q+1)/(3r+1) and t = q/(r+1), the latter includes t=0)
+[PASS] C4.minors: all 14819811240 leaf minors >= 0 exactly (positive 6269939534, zero 8549871706; 1529 leaves with all minors zero); per-leaf count = prod_g C(D+1,r_g) at all 9369 leaves of part 1/2 (of 18734 leaves)
+[PASS] C4.crosscheck: 14864405 minors (every 997-th in sweep order) recomputed by GMP Bareiss elimination from the same integer vectors: all equal
+summary: m=6 a=8 part=1/2 leaves_in_part=9369 (of 18734) minors=14819811240 zero_minors=8549871706 splits=41 maxL=2 entry_bits=45 wall=994.2s (informational)
+VERIFIED
+exit=0
+Tue Dec 15 12:23:39 UTC 2026

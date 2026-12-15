@@ -1,0 +1,13 @@
+CHECK C0   PASS : JSON parsed (509575 bytes, no duplicate keys); m=6 a=8 D=12 (expected m=6 a=8 D=a+m-2=12)
+CHECK C1   PASS : tops == all nondecreasing tuples in {0..12}^6 in lexicographic order: 18564 listed, C(18,6) = 18564 expected
+[part 0/2] top 6568/18564  60s  visited=2261832547 pruned=3536192205 neg=0
+[part 0/2] top 9150/18564  120s  visited=4575806591 pruned=3678543084 neg=0
+[part 0/2] top 12492/18564  180s  visited=6972611284 pruned=3926512562 neg=0
+[part 0/2] top 16668/18564  240s  visited=9640245444 pruned=4308289559 neg=0
+CHECK C2   PASS : tree parsed: 18564 code lists, each consumed exactly; codes in {-1,0..5}; every split = midpoint halving of the whole equal-interval group with children k=r..0 (ok); leaves=18734 internal=41 max depth=4 max group=6
+TOTAL leaves=18734 internal=41 nodes=18775 minors_expected=29615323530
+CHECK C6   PASS : part 0/2: 9282 tops, 9365 leaves, minors 14795512290 = visited 10224075368 (pos 6262908181, zero 3961167187, NEG 0) + pruned-zero 4571436922
+SWEEP part=0/2 tops=9282 leaves=9365 minors=14795512290 visited=10224075368 pos=6262908181 zero=3961167187 neg=0 pruned=4571436922 zero_leaves=1531 mpz_leaves=0 maxbits=45 W: 2:42 3:9228 4:75 5:20 intervals=25
+INFO negative Bernstein entries over all 25 intervals used: 0
+TIME 251s
+ALL CHECKS PASSED

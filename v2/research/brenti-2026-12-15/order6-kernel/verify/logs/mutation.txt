@@ -1,0 +1,27 @@
+# Mutation tests: verify/kcheck.c compiled with -DMUT_<name> (see #ifdef MUT_ blocks); each mutant must FAIL a self-test.
+# SIGN: flip one cofactor sign at the last level; PIECE: add 1e-6 to one coefficient of M_11 on cell 4;
+# ARITH: drop the borrow in fixed-width submul; PRUNE: prune a prefix when only its last row-subset minor vanishes.
+== MUT_SIGN
+CHECK C8a  FAIL : fixed-width minors == GMP Laplace minors for all 16752125 minors (no pruning) of 12 random leaves; == Bareiss for 2400 random minors
+CHECK C8b  FAIL : K(s) by rational Gaussian elimination == sum_J minor_J * prod_g det[phi_J(t)]/gamma at 89 random rational points of random leaves (incl. subdivided leaves)
+REJECTED (2 failed checks)
+exit=1
+== MUT_PIECE
+CHECK C3b  FAIL : B-spline pieces (convolution recursion) == truncated-power formula at 2600 rational points, orders 2..14, x in [-3, q+3)
+CHECK C3c  FAIL : int M_q = 1, sum_c M_q(c+u) == 1, deg P_{q,c} <= q-1 and no piece outside cells 0..q-1, for q = 1..14
+CHECK C4   FAIL : integer Bernstein columns / gamma == M_{a+i} (truncated-power formula) at 1440 (interval, point, row) triples on random dyadic intervals (levels 0..3, incl. t=0,1)
+CHECK C8b  FAIL : K(s) by rational Gaussian elimination == sum_J minor_J * prod_g det[phi_J(t)]/gamma at 89 random rational points of random leaves (incl. subdivided leaves)
+REJECTED (4 failed checks)
+exit=1
+== MUT_ARITH
+CHECK C8a  FAIL : fixed-width minors == GMP Laplace minors for all 16752125 minors (no pruning) of 12 random leaves; == Bareiss for 2400 random minors
+CHECK C8b  FAIL : K(s) by rational Gaussian elimination == sum_J minor_J * prod_g det[phi_J(t)]/gamma at 89 random rational points of random leaves (incl. subdivided leaves)
+REJECTED (2 failed checks)
+exit=1
+== MUT_PRUNE
+CHECK C8b  FAIL : K(s) by rational Gaussian elimination == sum_J minor_J * prod_g det[phi_J(t)]/gamma at 89 random rational points of random leaves (incl. subdivided leaves)
+REJECTED (1 failed checks)
+exit=1
+# Note: an earlier PRUNE variant (prune when the first row-subset minor {0..k-1} vanishes) passed the self-tests;
+# on tops t%100==0 it pruned 26,220,192 more minors than the correct rule but found the identical positive count
+# (137,766,342), i.e. on this data that rule only skips zero minors, so it was not a detectable fault.

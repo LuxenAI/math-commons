@@ -1,0 +1,7 @@
+[OK] order 1, indices 0..12: 91 admissible > 0, 78 inadmissible = 0
+[OK] order 2, indices 0..12: 2366 admissible > 0, 3718 inadmissible = 0
+[OK] order 3, indices 0..12: 26026 admissible > 0, 55770 inadmissible = 0
+[OK] order 4, indices 0..12: 143143 admissible > 0, 368082 inadmissible = 0
+[OK] order 5, indices 0..12: 429429 admissible > 0, 1226940 inadmissible = 0
+[OK] order 6, indices 0..12: 736164 admissible > 0, 2208492 inadmissible = 0
+ALL 5200299 MINORS OF ORDER <= 6 OF (E(a,b))_{0<=a,b<=12}: > 0 IFF ADMISSIBLE  wall 9.4 s

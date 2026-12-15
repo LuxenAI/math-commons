@@ -1,0 +1,8 @@
+[OK] order 1, indices 0..13: 105 admissible minors > 0, 91 inadmissible minors = 0
+[OK] order 2, indices 0..13: 3185 admissible minors > 0, 5096 inadmissible minors = 0
+[OK] order 3, indices 0..13: 41405 admissible minors > 0, 91091 inadmissible minors = 0
+[OK] order 4, indices 0..13: 273273 admissible minors > 0, 728728 inadmissible minors = 0
+[OK] order 5, indices 0..13: 1002001 admissible minors > 0, 3006003 inadmissible minors = 0
+[OK] order 6, indices 0..13: 2147145 admissible minors > 0, 6870864 inadmissible minors = 0
+ALL 14168987 MINORS OF ORDER <= 6 OF THE TRUNCATION 0..13: > 0 IFF ADMISSIBLE  wall 95.4 s
+exit=0

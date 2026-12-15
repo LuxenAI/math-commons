@@ -1,0 +1,33 @@
+CHECK P0    PASS : sha256(cert_m6_a8.json) = 8af0bc519faafbdd7e368386389293486bfd4c2bef7b05827c714607ed11748e
+CHECK P1    PASS : JSON parsed without duplicate keys; m=6 a=8 D=12 (claim: m=6, a=8, D=a+m-2=12)
+CHECK P2    PASS : tops == all 18564 nondecreasing tuples in {0..12}^6 (combinations_with_replacement order)
+CHECK P3    PASS : Python tree parse (Fraction endpoints, midpoint halving of whole groups, children k=r..0, every list consumed exactly): leaves=18734 internal=41 minors=29615323530
+CHECK P4    PASS : E(N,k) = (N+1)! M_{N+2}(k+1), 0<=N<=12, -1<=k<=N+1 (Cox-de Boor; E by permutation count n<=8 and recurrence n<=13)
+CHECK P5    PASS : Python: all 30888 minors of the 18 one-group leaves (6 points in one interval) are >= 0 (pos 20586, zero 10302, neg 0)
+CHECK P6    PASS : Python: 2000 random minors (1500 from random leaves, 500 from subdivided leaves) are >= 0, Bernstein columns by exact interpolation
+CHECK B0    PASS : built verify/build/kcheck from verify/kcheck.c with gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, no warnings
+  C: CHECK C0   PASS : JSON parsed (509575 bytes, no duplicate keys); m=6 a=8 D=12 (expected m=6 a=8 D=a+m-2=12)
+  C: CHECK C1   PASS : tops == all nondecreasing tuples in {0..12}^6 in lexicographic order: 18564 listed, C(18,6) = 18564 expected
+  C: CHECK C2   PASS : tree parsed: 18564 code lists, each consumed exactly; codes in {-1,0..5}; every split = midpoint halving of the whole equal-interval group with children k=r..0 (ok); leaves=18734 internal=41 max depth=4 max group=6
+  C: CHECK C3a  PASS : E(N,k) = (N+1)! M_{N+2}(k+1) for 0<=N<=12, -1<=k<=N+1 (117 values; E by brute force n<=10 and recurrence n<=13)
+  C: CHECK C3b  PASS : B-spline pieces (convolution recursion) == truncated-power formula at 2600 rational points, orders 2..14, x in [-3, q+3)
+  C: CHECK C3c  PASS : int M_q = 1, sum_c M_q(c+u) == 1, deg P_{q,c} <= q-1 and no piece outside cells 0..q-1, for q = 1..14
+  C: CHECK C5a  PASS : M_{a+i}(x) = 0 for x<0 and x>=13 (2400 evaluations, both formulas): K=0 outside the cells 0..12
+  C: CHECK C4   PASS : integer Bernstein columns / gamma == M_{a+i} (truncated-power formula) at 1440 (interval, point, row) triples on random dyadic intervals (levels 0..3, incl. t=0,1)
+  C: CHECK C8a  PASS : fixed-width minors == GMP Laplace minors for all 16752125 minors (no pruning) of 12 random leaves; == Bareiss for 2400 random minors
+  C: CHECK C8b  PASS : K(s) by rational Gaussian elimination == sum_J minor_J * prod_g det[phi_J(t)]/gamma at 89 random rational points of random leaves (incl. subdivided leaves)
+CHECK C-ST  PASS : C checker format checks and self-tests C0-C5a, C4, C8a, C8b (log: verify/logs/selftest.txt)
+CHECK X1    PASS : C and Python agree: leaves=18734 internal=41 minors=29615323530
+  C: part 0: tops=9282 leaves=9365 minors=14795512290 visited=10224075368 pos=6262908181 zero=3961167187 neg=0 pruned=4571436922 zero_leaves=1531 mpz_leaves=0 maxbits=45 W-histogram: 2:42 3:9228 4:75 5:20
+  C: part 0 exit 0, 251 s
+  C: part 1: tops=9282 leaves=9369 minors=14819811240 visited=10266441274 pos=6269939534 zero=3996501740 neg=0 pruned=4553369966 zero_leaves=1529 mpz_leaves=0 maxbits=45 W-histogram: 1:1 2:41 3:9231 4:90 5:6
+  C: part 1 exit 0, 272 s
+CHECK C6    PASS : every leaf minor exactly >= 0: 29615323530 minors over 18734 leaves of 18564 tops; visited 20490516642 (pos 12532847715, zero 7957668927, neg 0) + zero-pruned 9124806888
+CHECK C7    PASS : counts: leaves 18734, internal nodes 41, nodes 18775, leaf minors 29615323530 (independently recomputed in Python and C)
+CHECK C5    PASS : K==0 region: columns vanish outside [0,13) (C5a); 3060 leaves have all minors exactly 0 (K identically 0 there) and pass
+CHECK N1    PASS : all-top-leaves (6,7) certificate (12376 tops) parses but is REJECTED (minor re-confirmed < 0 in Python): NEGATIVE MINOR: top 12 path [] intervals (0,0/2^0) (0,0/2^0) (0,0/2^0) (0,0/2^0) (1,0/2^0) (1,0/2^0) J=(8,9,10,11,6,7) minor=-24660
+CHECK N2    PASS : 41 of 41 copies with one split node turned into a leaf (subtree removed) are REJECTED by a negative leaf minor, each re-confirmed < 0 by the Python route (log: verify/logs/negctl_split_to_leaf.txt)
+CHECK N3    PASS : malformed copies REJECTED: leaf code with orphaned subtree (C and Python parsers), missing top, wrong a, duplicate 'tree' key
+elapsed 291 s
+VERIFIED
+exit=0 elapsed=292s
