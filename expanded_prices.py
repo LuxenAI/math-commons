@@ -75,7 +75,9 @@ def split_cap(g, x, u, a, other, paid, mode):
 def arithmetic(level,y,*,endpoints=False,tight=False):
     x,z=capacity(9,level)+1,capacity(10,level)
     slack=50*y-11*(8*((x+7)//8))-6*(4*x-3*z)-5642
-    assert slack<1848 and 4*y-8*((x+7)//8)<IMPLICIT and 8*y<5*x
+    # Q448 has slack 1862. Its per-row s is at most 1838,
+    # verified below before any use of the six-join bound.
+    assert slack<1872 and 4*y-8*((x+7)//8)<IMPLICIT and 8*y<5*x
     counts=Counter()
     for mode,size,other,paid,charge in ascii_parts(y,slack):
         a=size+other
@@ -200,6 +202,8 @@ def search(level,y,*,tight=False,subset=None):
         flags.extend(['-DQR_FULL104',f'-DQR_FULL76={y}'])
     if (level,y) in (('L',660),('M',548)):
         flags.extend(['-DQR_QUEUE_WORDS','-DQR_REVERSE104'])
+    if level=='Q' and y==448:
+        flags.extend(['-DQR_QUEUE_WORDS','-DQR_REVERSE104','-DQR_WORDS100','-DQR_WORDS104'])
     if level=='L' and y==660:
         flags.append('-DQR_WORDS104')
     if level=='M' and y==548:
@@ -228,7 +232,7 @@ if __name__=='__main__':
     args=parser.parse_args()
     if args.case:
         level,price=args.case
-        high={'Q':447,'L':660,'M':548,'H':349}
+        high={'Q':448,'L':660,'M':548,'H':349}
         if level not in high or price not in map(str,range(additional.FLOORS[level],high[level]+1)):
             parser.error('Choose a price in the checked arithmetic range')
     elif args.rows:

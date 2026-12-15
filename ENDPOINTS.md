@@ -977,3 +977,27 @@ part covers 2,182–4,116. The last 196 use the
 Reproduce with `python3 expanded_prices.py --case Q 447 --tight`
 after [setup](README.md). Using every current exclusion throughout
 may further reduce intermediate visit totals.
+
+## Checking Q at 448 bits
+
+The full slack is 1,862. The earlier [1,848 test](#arithmetic-below-1848-spare-points)
+bounds the spare score s of an individual surviving profile.
+The two numbers can be separated. The initial enumeration uses the
+full slack. Three neutral segments cost at least 2,106. Two neutral
+segments leave at most 458 and one leaves at most 1,160, so the same
+loss cases suffice. Eight ASCII words in Byte would cost 1,872.
+
+Apply the width and rounding tests to every profile before checking
+s. The largest s is **1,838**, enough for three missing 12-bit
+openings, below the cost of seven lost exterior joins. The largest
+s with neutral material is 1,074. This preserves the earlier
+per-profile thresholds without assuming the initial slack is
+smaller than 1,848.
+
+The [arithmetic replay](out/replay-1862.txt) gives 52,282 profiles.
+Of these, 413 have s ≥ 1,584, 527 allow a neutral collapse, 53
+permit 32 bits lost and five permit 36. There are 6,323 header
+patterns and 266 GB tests before tightening, 4,682 and 158 after.
+Run `python3 endpoint_checks.py` and
+`python3 expanded_prices.py --case Q 448 --tight` after
+[setup](README.md). The arithmetic alone leaves 448 open.

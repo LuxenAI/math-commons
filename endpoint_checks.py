@@ -1,4 +1,4 @@
-"""Reproduce the pressure counts in ENDPOINTS.md below 1,848 spare points."""
+"""Reproduce the pressure counts in ENDPOINTS.md through 1,862 total slack."""
 from collections import Counter
 
 from expanded_prices import arithmetic, ascii_parts, cases
@@ -24,6 +24,7 @@ CHECKS = (
     ('M', 548, 41765, 1766, 1002, 2094, 4214, 580),
     ('M', 549, 49762, 1816, 1052, 3244, 5025, 642),
     ('L', 661, 43169, 1768, 1004, 3289, 3929, 618),
+    ('Q', 448, 52282, 1838, 1074, 3863, 6323, 266),
     ('L', 662, 51807, 1818, 1054, 4968, 4723, 757),
 )
 
@@ -34,7 +35,8 @@ def verify():
              ('Q',445):(119,87,4), ('M',546):(102,66,8), ('L',658):(26,29,0),
              ('Q',446):(199,181,24), ('M',547):(206,132,15), ('L',659):(109,80,3),
              ('L',660):(156,134,8), ('Q',447):(310,346,28), ('M',548):(251,248,32),
-             ('M',549):(389,451,62), ('L',661):(258,260,30), ('L',662):(415,430,29)}
+             ('M',549):(389,451,62), ('L',661):(258,260,30), ('L',662):(415,430,29),
+             ('Q',448):(413,527,53)}
     for level, y, *expected in CHECKS:
         rows = list(arithmetic(level, y, endpoints=True))
         gb, patterns = cases(level, y)
@@ -47,7 +49,7 @@ def verify():
             lost32 += s>=1648 and j>=108 and h>2
             lost36 += s>=1800 and j>=112
             collapsed += bool(mode and s>=800 and j>=92)
-        assert lost36 == (4 if (level,y)==('L',662) else 0)
+        assert lost36 == {('L',662):4,('Q',448):5}.get((level,y),0)
         if (level,y) in wider:
             assert (sum(peaks.values()),collapsed,lost32) == wider[level,y], (level,y,lost32)
         else:
