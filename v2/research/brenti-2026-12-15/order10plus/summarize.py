@@ -10,7 +10,7 @@ and records whether every finite input of GLUING-AE Theorem 7.3 for (r, theta) i
 
 Usage: python3 -I -B summarize.py 7:11 8:13 ...
 """
-import sys, os, json, hashlib
+import sys, os, re, json, hashlib
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 
@@ -33,21 +33,52 @@ def last_line_has(p, s):
         return any(s in line for line in f)
 
 
+def replay_status(r, th, nitems):
+    """(ok, mode) of the gate replay: either one log for all items, or K part logs whose item sets partition
+    the items (cae_replay.py --part i/K)."""
+    one = f'logs/cae_replay_r{r}_t{th}.log'
+    if os.path.exists(os.path.join(HERE, one)):
+        logs = [one]
+    else:
+        logs = sorted(f'logs/{f}' for f in os.listdir(os.path.join(HERE, 'logs'))
+                      if re.fullmatch(rf'cae_replay_r{r}_t{th}_part\d+of\d+\.log', f))
+    if not logs:
+        return False, 'missing'
+    ok, covered, mode = True, [], set()
+    for p in logs:
+        with open(os.path.join(HERE, p)) as f:
+            final = [line for line in f if line.startswith('CAE REPLAY')]
+        if not final or 'ALL ITEMS REPLAYED' not in final[-1]:
+            return False, 'not replayed'
+        line = final[-1]
+        mode.add('flint' if 'det=flint' in line else 'bareiss')
+        if 'primary points only' in line:
+            mode.add('primary points only')
+        m = re.search(r'items \[([0-9, ]*)\]', line)
+        if len(logs) > 1:
+            covered += [int(x) for x in m.group(1).split(',')] if m else []
+        else:
+            m2 = re.search(r'(\d+) of (\d+) items', line)
+            covered += list(range(nitems)) if (m2 and m2.group(1) == m2.group(2) == str(nitems)) or not m2 else []
+    ok = sorted(covered) == list(range(nitems))
+    return ok, ', '.join(sorted(mode)) + (f'; {len(logs)} parts' if len(logs) > 1 else '')
+
+
 def chain(r, th):
     thr = load(f'certs/threshold_r{r}.json')
     ect = load(f'certs/ect_r{r}_t{th}.json')
     gate = load(f'certs/cae_r{r}_t{th}.json')
     s12 = load(f'certs/s1s2_r{r}_t{th}.json')
     ver = last_line_has(f'logs/verify_ect_r{r}_t{th}.log', 'ALL ECT ITEMS VERIFIED')
-    rep = last_line_has(f'logs/cae_replay_r{r}_t{th}.log', 'ALL ITEMS REPLAYED')
-    rep_det = 'flint' if last_line_has(f'logs/cae_replay_r{r}_t{th}.log', 'det=flint') else 'bareiss'
-    if last_line_has(f'logs/cae_replay_r{r}_t{th}.log', 'primary points only'):
-        rep_det += ', primary points only'
+    rep, rep_det = replay_status(r, th, len(gate['items']))
+    if 'digest_secondary' not in gate['items'][0]:
+        rep_det += '; gate run without secondary points'
     splits = sum(p.get('bernstein_code', '').count('1') for it in ect['items'] for w in it['wronskians']
                  for p in w['pieces'])
     fallbacks = sum(len(it['fallback_exceptions']) for it in gate['items'])
     negs = sum(it['negative_count'] for it in gate['items'])
-    sec = {k: sum(it['secondary'][k] for it in gate['items']) for k in ('pos', 'zero', 'neg')}
+    sec = ({k: sum(it['secondary'][k] for it in gate['items']) for k in ('pos', 'zero', 'neg')}
+           if all('secondary' in it for it in gate['items']) else 'not computed')
     A_ok = ect['pass'] and ver and [(it['mu'], it['b']) for it in ect['items']] == \
         [(mu, th + r - mu) for mu in range(2, r + 1)]
     C_ok = gate['pass'] and rep and negs == 0

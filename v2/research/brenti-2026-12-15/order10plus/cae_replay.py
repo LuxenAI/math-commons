@@ -18,7 +18,10 @@ and signs must agree.  Any H < 0 is reported loudly.
 With --primary-only the secondary (sanity) points are not replayed; the gate itself uses only the primary points
 (and recorded fallbacks), so this still re-decides every (C_ae) cell.
 
-Usage: python3 -I -B cae_replay.py certs/cae_r{r}_t{theta}.json [--det bareiss|flint] [--primary-only]
+With --part i/K only the items of part i of a deterministic K-way split (balanced by cell count) are replayed; the
+K part logs together cover every item.
+
+Usage: python3 -I -B cae_replay.py certs/cae_r{r}_t{theta}.json [--det bareiss|flint] [--primary-only] [--part i/K]
 """
 import sys, os, json, time, hashlib, random
 from fractions import Fraction
@@ -113,18 +116,36 @@ class Rep:
         return d, f'{d // g}/{s // g}'
 
 
-def main(fn, det='bareiss', primary_only=False):
-    return replay(json.load(open(fn)), det, primary_only)
+def part_items(want, part, nparts):
+    """Deterministic split of the items into nparts parts balanced by cell count (greedy, largest first);
+    returns the set of item indices of part `part`."""
+    load = [0] * nparts
+    mine = set()
+    sizes = [(comb(2 * (mu - n0) + n0 - 1, mu - n0) - comb(2 * (mu - n0) + n0 - 1, mu - n0 - 1), i)
+             for i, (mu, b, n0) in enumerate(want)]
+    for size, i in sorted(sizes, key=lambda x: (-x[0], x[1])):
+        p = min(range(nparts), key=lambda q: (load[q], q))
+        load[p] += size
+        if p == part:
+            mine.add(i)
+    return mine
 
 
-def replay(cert, det='bareiss', primary_only=False):
+def main(fn, det='bareiss', primary_only=False, part=0, nparts=1):
+    return replay(json.load(open(fn)), det, primary_only, part, nparts)
+
+
+def replay(cert, det='bareiss', primary_only=False, part=0, nparts=1):
     r, theta = cert['r'], cert['theta']
     want = item_list(r, theta)
     have = [(it['mu'], it['b'], it['n0']) for it in cert['items']]
     assert have == want and cert['item_list'] == [list(x) for x in want], 'item list differs from Corollary 5.1'
+    mine = part_items(want, part, nparts)
     allok = True
     tot = 0
-    for it in cert['items']:
+    for idx, it in enumerate(cert['items']):
+        if idx not in mine:
+            continue
         t0 = time.time()
         mu, b, n0 = it['mu'], it['b'], it['n0']
         R = Rep(mu, b, n0, det)
@@ -180,12 +201,15 @@ def replay(cert, det='bareiss', primary_only=False):
         if negs:
             print('*** NEGATIVE VALUE OF H: contradicts GLUING-AE Lemma 3.2 ***', flush=True)
     print(f'CAE REPLAY (r={r}, theta={theta}, det={det}'
-          f'{", primary points only (secondary sanity points not replayed)" if primary_only else ""}): '
-          f'{len(cert["items"])} items, {tot} cells: '
+          f'{", primary points only (secondary sanity points not replayed)" if primary_only else ""}'
+          f'{f", part {part}/{nparts}: items {sorted(mine)}" if nparts > 1 else ""}): '
+          f'{len(mine)} of {len(cert["items"])} items, {tot} cells: '
           f'{"ALL ITEMS REPLAYED" if allok else "NOT REPLAYED"}', flush=True)
     return allok
 
 
 if __name__ == '__main__':
     det = sys.argv[sys.argv.index('--det') + 1] if '--det' in sys.argv else 'bareiss'
-    sys.exit(0 if main(sys.argv[1], det, '--primary-only' in sys.argv) else 1)
+    part, nparts = (map(int, sys.argv[sys.argv.index('--part') + 1].split('/')) if '--part' in sys.argv
+                    else (0, 1))
+    sys.exit(0 if main(sys.argv[1], det, '--primary-only' in sys.argv, part, nparts) else 1)

@@ -2,9 +2,8 @@
 # Full reproduction of order10plus/ (sh run_all.sh, from any directory).
 # Shared machine: nice, 4 GB address-space limit, one process at a time (the runs recorded in logs/ used at
 # most two at a time).  Approximate single-core wall times on the machine used (see logs/ and README.md section 5):
-#   r = 7..10 together ~1.5 min; r = 11 ~3 min; r = 12 ~13 min; r = 13 ~45 min; r = 14 ~1.5 h (replay with the
-#   flint determinant; the Bareiss replay at r = 14 was estimated at > 2 h and not run); controls, cross-checks,
-#   summary ~1 min.
+#   r = 7..10 together ~2 min; r = 11 ~3 min; r = 12 ~13 min; r = 13 ~56 min; r = 14 ~1.75 h; controls,
+#   cross-checks, sanity, summary ~1 min.  Total ~3 h on one core.
 set -e
 cd "$(dirname "$0")"
 ulimit -v 4000000
@@ -25,12 +24,20 @@ for t in "7 11" "8 13" "9 15" "10 17" "11 19" "12 22" "13 24"; do
   set -- $t
   sh run_chain.sh $1 $2
 done
-# order 14: same pipeline; the gate replay uses flint fmpz_mat.det on its independently computed integer matrix
-sh run_chain.sh 14 26 flint
+# order 14: the gate without the secondary sanity points (--no-secondary); its replay (pure-Python Bareiss) in two
+# parts balanced by cell count (each part about 35 min)
+step threshold_r14                $P threshold.py 14
+step ect_r14_t26                  $P chain_ect.py 14 26
+step verify_ect_r14_t26           $P verify_ect.py certs/ect_r14_t26.json
+step cae_r14_t26                  $P cae.py 14 26 --no-secondary
+step cae_replay_r14_t26_part0of2  $P cae_replay.py certs/cae_r14_t26.json --det bareiss --part 0/2
+step cae_replay_r14_t26_part1of2  $P cae_replay.py certs/cae_r14_t26.json --det bareiss --part 1/2
+step s1s2_r14_t26                 $P s1s2.py 14 26
 
 # negative controls, cross-checks against order7plus and GLUING-AE, summary
 step controls   $P controls.py
 step crosscheck $P crosscheck.py
+step sanity_minors $P sanity_minors.py 14 300 60 40
 step summarize  $P summarize.py 7:11 8:13 9:15 10:17 11:19 12:22 13:24 14:26
 
 sha256sum $(ls *.py *.sh README.md certs/*.json logs/*.log | sort) > SHA256SUMS
