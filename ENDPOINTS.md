@@ -1135,3 +1135,22 @@ Run `python3 endpoint_2000.py` to check the [six arithmetic
 profiles](out/replay-endpoint-2000.txt). The driver checks every
 neutral threshold and the maximum ASCII count independently for
 each price.
+
+## Excluding 549 bits at M
+
+**The general 10-M interval is now 550 to 554 bits.** The
+[ordered traversal](out/replay-M549.txt) covers 3,833 header
+patterns and 396 GB2312 tests. It took 742,296,230 forward and
+1,943,421,267 reverse visits with seven exact Byte-count retries.
+Neither direction produced a surviving plan. The [554-bit input](v10_further.py)
+still attains the upper end. With its initial 11 characters
+and 22 bytes fixed, the [prefix proof](PREFIX_M11.md) excludes
+every lower price, regardless of the rest of the input.
+
+Run `python3 expanded_prices.py --case M 549 --tight` for a new
+traversal. The archived run used the earlier test through the
+first 393 patterns. The remaining 3,440 patterns used the
+[104-bit ASCII exclusion](ASCII104.md) and include the GB tests.
+Run `python3 replay_endpoints.py` to [check the combined
+lists](out/replay-endpoints-550.txt), and `python3 area.py` to
+recompute the [160 version and price floors](out/replay-area-550.txt).

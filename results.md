@@ -12,6 +12,11 @@ now fits a single 40-L symbol. This opt-in search uses a broader
 set of mode and ECI combinations than the two original grammars.
 Other readers and historical priority remain unverified.
 
+**[550–554 bits at 10-M under the original rules](ENDPOINTS.md#excluding-549-bits-at-m)**
+The full 549-bit exclusion passed in both directions.
+[Fixing 11 characters and 22 bytes](PREFIX_M11.md) of the
+554-bit input forces 554 for every extension first fitting 10-M.
+
 [Explore the complete direct-exit price table](out/direct-map.html) offline.
 Select a price to see its verified H symbols. The 16 examples
 cover every attainable cell across the three count widths.
@@ -160,8 +165,8 @@ excludes the whole set of contacts with the same relevant counts.
 
 **[Two improved version 10 lower bounds](ENDPOINTS.md#excluding-661-bits-at-l)**
 For an optimized base first fitting version 10, the expanded price
-is now bounded between **662 and 681 at L** and **549 and 554 at M**.
-The [L replay](out/replay-L661.txt) and [M replay](out/replay-M548.txt)
+is now bounded between **662 and 681 at L** and **550 and 554 at M**.
+The [L replay](out/replay-L661.txt) and [M replay](out/replay-M549.txt)
 exclude the previous lower endpoints across all segment orders.
 The remaining gaps are open.
 
@@ -603,7 +608,7 @@ bytes with a version 10-L base. The general minimum lies between
 the optimized base needs version 10-M. The attaining input keeps
 44 characters and 63 bytes. The base misses version 9 by three bits
 and fits version 10 by one. Both readers confirmed the 37×37 result.
-The [general floor](ENDPOINTS.md#excluding-548-bits-at-m) is 549.
+The [general floor](ENDPOINTS.md#excluding-549-bits-at-m) is 550.
 
 **[684 bits for a version 10-L input](684_L.md).** Both encoders
 preserve all 54 characters and 83 bytes. The base would need 1,857
@@ -720,7 +725,7 @@ L, M and Q are 20, 5 and 12 bits respectively.
 | Level | Version 4 capacity | Lower bound | Smallest verified example | Earlier example |
 |---|---:|---:|---:|---:|
 | L | 640 | 662 | 681 | 684 |
-| M | 512 | 549 | 554 | 608 |
+| M | 512 | 550 | 554 | 608 |
 | Q | 384 | 449 | 460 | 463 |
 | H | 288 | 350 | **350** | 354 |
 

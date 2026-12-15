@@ -70,6 +70,7 @@ python3 period_56.py
 python3 period_56_points.py
 python3 period_zero.py
 python3 prefix_23.py
+python3 prefix_m11.py
 python3 dot_starter.py
 python3 bound224.py
 python3 frontier_l.py
