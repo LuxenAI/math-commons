@@ -17,12 +17,12 @@ cases. The three remaining bit counts start from version 10 at L, M and Q.
 the grid from 57×57 to 37×37 modules. Each row asks for the fewest
 unpadded bits across inputs whose base encoding needs version 10.
 The [new proof at H](H350.md) makes 350 bits exact. The gaps at
-L, M and Q are 39, 18 and 28 bits respectively.
+L, M and Q are 39, 17 and 28 bits respectively.
 
 | Level | Version 4 capacity | Lower bound | Smallest verified example | Earlier example |
 |---|---:|---:|---:|---:|
 | L | 640 | 648 | 687 | 726 |
-| M | 512 | 536 | 554 | 608 |
+| M | 512 | 537 | 554 | 608 |
 | Q | 384 | 435 | 463 | 494 |
 | H | 288 | 350 | **350** | 354 |
 

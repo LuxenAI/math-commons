@@ -17,7 +17,7 @@ from reverse_shrink import verify as check_shrink
 from reprice import rounded,width
 import additional
 
-FLOORS = dict(additional.FLOORS,L=648,M=536,Q=435,H=350)
+FLOORS = dict(additional.FLOORS,L=648,M=537,Q=435,H=350)
 
 def ascii_parts(y,slack):
     for other in range(slack//234+1):

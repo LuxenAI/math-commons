@@ -4,7 +4,7 @@ Version 4-M holds **512 data bits**. Every input requiring base
 version 10-M under the [comparison rules](README.md) needs **at least
 513 expanded bits**. The [verified 554-bit example](VER10.md) fits
 version 5-M. This proves the exact minimum version. A [later refinement](WIDTHS.md) puts the bit minimum
-between 536 and 554 inclusive after [further exclusions](LAST_GROUP.md).
+between 537 and 554 inclusive after [further exclusions](LAST_GROUP.md).
 
 ## A sharp price bound
 
@@ -108,7 +108,7 @@ Those bounds also exclude 512. Greater count widths only raise prices.
 | Level | Floor from this calculation | Strongest combined floor | Version 4 capacity | Minimum version |
 |---|---:|---:|---:|---:|
 | L | 626 | 648 | 640 | **5** |
-| M | 513 | 536 | 512 | **5** |
+| M | 513 | 537 | 512 | **5** |
 | Q | 411 | 435 | 384 | **5** |
 | H | 324 | 350 | 288 | **5** |
 

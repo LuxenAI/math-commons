@@ -95,3 +95,15 @@ two Kanji. The reverse run finished in 9,460,275 visits. The
 whole exclusion used 3,786 profiles, 324 patterns in both
 directions and 70 GB tests. The minimum at M is now at least
 536 bits. The best verified example uses 554.
+
+## The next M exclusion
+
+At 536-M the arithmetic leaves 4,310 profiles with at most 1,190
+spare score. This remains below the 1,200 needed to omit 24 header
+bits. The same tests exclude 407 retained header patterns in each
+direction and 86 GB cases. One pattern with 104 header bits, at
+least 11 and at most 16 native cells, 28 Byte words with no excess,
+three possible saved openings and four d took 604,710,360 forward
+visits in the original replay. Thus the version 10-M minimum lies
+between **537 and 554 bits**. Run `python3 expanded_prices.py`
+and `python3 area.py` to check the exclusion and the example table.
