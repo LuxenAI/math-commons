@@ -1,0 +1,12 @@
+name = "recheck"
+version = "0.1.0"
+defaultTargets = ["Check"]
+
+[[lean_lib]]
+name = "Statement"
+
+[[lean_lib]]
+name = "Proof"
+
+[[lean_lib]]
+name = "Check"
