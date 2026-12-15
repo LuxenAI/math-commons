@@ -107,3 +107,37 @@ three possible saved openings and four d took 604,710,360 forward
 visits in the original replay. Thus the version 10-M minimum lies
 between **537 and 554 bits**. Run `python3 expanded_prices.py`
 and `python3 area.py` to check the exclusion and the example table.
+
+## Two-mark prices on an arbitrary reverse singleton ending
+
+After the last retained header, suppose the active assignment is C
+and the queue has only high bytes. Every remaining non-ASCII word
+appends one high byte. No first ASCII rotation is possible. Apply
+the [pair calculation](PAIR_L.md) to the reversed catalogue of C
+with charge 128d + 1 per non-ASCII word and original d costs. This
+test starts from every adjacent pair in the current queue, including
+the wrapped pair, or its single letter if it has length one.
+
+A strict crossing would use a three-byte reversed x with the second
+byte equal to y. Include x truncated to length two as an additional
+rule with the original d cost, as in last_group.py. This relaxation
+makes a crossing an alignment. The guard QR_REVPAIR therefore needs
+no hypothesis on preceding labels. For the reverse R=104 pattern
+with 5 to 9 native cells, 35 Byte words, 5 extra bytes, two joins,
+two d, seven Kanji and no ASCII, 792,142 visits suffice.
+
+With exactly 12 header bits left and a declared singleton page
+active, only unmarked Latin-1 can follow. As in
+[the terminal check](TERMINAL_PRICE.md), its only possible
+terminal is 83 C3 against C3 in reverse order. No previous
+unmarked non-ASCII word can leave 83, and a high queue cannot
+rotate ASCII. Add this single rule anywhere on C including as
+a terminal, keeping its cost of one d and one word. For the
+reverse R=88 pattern with one to three native cells, 27 Byte
+words, 12 extra bytes, zero joins, three d, seven Kanji and
+no ASCII, visits fall from 88,637,281 to 627,846.
+
+Run `python3 reverse_pairs.py` to regenerate both suffix tables
+from the catalogue. The Python distances agree with the C++ test
+on all 5,253,120 entries, including impossible states. The second
+table is a relaxation for a possible final unmarked label.

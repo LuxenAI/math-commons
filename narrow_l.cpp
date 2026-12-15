@@ -554,6 +554,31 @@ struct Tight {
     const ByteStart* prefix=nullptr;
 #endif
     const GBStart* finalPage=nullptr;
+#ifdef QR_REVPAIR
+    vector<PairBound> reverseBounds;
+    void buildReversePrices() {
+        reverseBounds.resize(50);
+        for (int p=3;p<=24;p++) {
+            if(p==19 || p==20) continue;
+            Index rules;
+            for (auto& [word,row]:fixed[p]) for (auto& t:row) {
+                Edge e=t.e;
+                if (e.y.size()!=1 || e.x.size()>3) throw runtime_error("Unexpected reverse terminal");
+                rules.add(e);
+                if (e.x.size()==3 && e.x[1]==e.y[0]) {
+                    e.x.resize(2);
+                    rules.add(e);
+                }
+            }
+            reverseBounds[p].build(rules,128,0);
+            // With one more data opening, only unmarked Latin-1 can
+            // follow a declared singleton. Allow its terminal anywhere.
+            rules.add({"\x83\xc3","\xc3",1u<<26,0,true,false,0,1});
+            reverseBounds[25+p].build(rules,128,0);
+        }
+    }
+#endif
+
 
     // Minimum t to consume a known prefix before the exceptional dot.
     // Keep up to three spare d before or on the dot.
@@ -672,7 +697,22 @@ struct Tight {
         v={r,s};
         return false;
     }
+#ifdef QR_REVPAIR
+    bool needsKanji() const {
+        return !reverse && lim.headers==100 && lim.full==1 && lim.t+lim.u<=11 &&
+               lim.ascii<=2 && lim.words>lim.t && lim.words<87 &&
+               lim.d<=2 && 4<=lim.cells && lim.cells<=31;
+    }
+#endif
     void follow(const string& r, State s) {
+#ifdef QR_REVPAIR
+        if (lim.headers==76 && s.page==26 && lim.full!=2 &&
+                prefix->price(r,lim.minimum)>lim.t-s.t) return;
+        if (needsKanji() && s.page==26) {
+            // Reserve one d for the terminal. All S cells come before K.
+            if (lim.d<=s.d || !toDot(r,lim.t-s.t,lim.d-s.d-1)) return;
+        }
+#endif
         if (!s.marked && s.pairs>=lim.cells) return;
 #ifdef QR_88
 #ifdef QR_REVERSE88
@@ -774,6 +814,14 @@ struct Tight {
         }
         // When every later word belongs to a final singleton page,
         // the same two-mark distances apply. Ignore mixed ASCII queues.
+#ifdef QR_REVPAIR
+        if (reverse && !reverseBounds.empty() &&
+                (s.headers==lim.headers || s.headers+12==lim.headers) &&
+                ((s.page>=3 && s.page<=18) || (s.page>=21 && s.page<=24)) &&
+                all_of(r.begin(),r.end(),[](unsigned char c){return c>=128;}) &&
+                !reverseBounds[s.page+(s.headers==lim.headers ? 0:25)].allows(
+                    r,lim.d-s.d,lim.k-s.k,lim.words-s.count)) return;
+#endif
         if (finalPage && s.headers==lim.headers &&
                 ((s.page>=3 && s.page<=18) || (s.page>=21 && s.page<=24)) &&
                 all_of(r.begin(),r.end(),[](unsigned char c){return c>=128;})) {
@@ -930,6 +978,14 @@ struct Tight {
             int d=s.d+e.d, k=s.k+e.k;
             int n=s.pairs+(!e.byte), m=s.count+e.byte;
             if (d>lim.d || k>lim.k || n>lim.cells || m>lim.words) return;
+#ifdef QR_REVPAIR
+            if (needsKanji()) {
+                if (j==52 && (e.page!=30 || n>3)) return;
+                if (j==76 && (t.mode!=8 || !s.marked)) return;
+                if (j==100 && (e.page>=25 || e.page==20 || n!=lim.cells)) return;
+                if (j!=24 && j!=52 && j!=76 && j!=100) return;
+            }
+#endif
 #ifdef QR_FOUR116
             if (!reverse && lim.headers==112 && lim.d<=1 && !lim.ascii) {
                 // F, G or T; then S, both modes on 20 and one C.
@@ -1167,9 +1223,11 @@ struct Tight {
 #ifdef QR_PREFIX76
         // A reverse F S C lead contained in S needs at least 39 C
         // words. An overflow also needs enough UTF-8 words to reach it.
+        // Each pair of S words costs at least one unit of growth.
+        int demand=v.minimum+v.minimum/2;
         if (reverse && v.headers==76 && v.words<40 &&
-                (v.t<v.minimum+1 || v.words<26+(v.minimum+2)/2) &&
-                (v.t<v.minimum+2 || v.words<17+(v.minimum+3)/2)) {
+                (v.t<demand+1 || v.words<26+(demand+2)/2) &&
+                (v.t<demand+2 || v.words<17+(demand+3)/2)) {
             cout<<"Headers "<<v.headers<<" reverse 1 visits 0"<<endl;
             return;
         }
@@ -1246,6 +1304,9 @@ int main(int argc, char** argv) {
     gb.prices();
 #endif
     ft.finalPage=&gb;
+#ifdef QR_REVPAIR
+    rt.buildReversePrices();
+#endif
 #ifdef QR_ROUND
     backward.rev=true;
     ft.prefix=&forward;
@@ -1296,6 +1357,7 @@ int main(int argc, char** argv) {
     }
     if (!tests.eof() || cases==0) return 4;
     cout<<"All GB2312 cases excluded"<<endl;
+    return 0;
 }
 
 #else

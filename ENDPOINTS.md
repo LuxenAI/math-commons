@@ -161,3 +161,59 @@ their intervals. The reverse direction lacks a start.
 Use `python3 short_labels.py` and `python3 hs_price.py` after the
 [earlier checks](README.md). The additional interval options in
 `expanded_prices.py` are `-DQR_SIX` and `-DQR_FOUR116`.
+
+## Excluding 439 bits at Q
+
+The 11,223 arithmetic profiles above reduce to 1,493 retained
+patterns and 89 GB tests. Both orientations of every pattern
+and all GB tests were excluded. The minimum over inputs with a
+version 10-Q base is therefore **440 to 460 bits**. The upper end
+is attained by the [four-segment example](HANZI_SWAP.md).
+This result leaves the minimum grid at version 5.
+
+When the retained headers cost 76 and the first label is UTF-8,
+the next label must be S. A final Kanji segment is impossible
+forward by the catalogue and in reverse by the [exit closure](LAST_GROUP.md).
+Thus every retained native cell is in S, even if headers were lost
+outside the interval. At every UTF-8 cut, the first h known bytes
+of the queue, where h is the minimum retained cell count, must
+parse into base words for UTF-8 followed by S, possibly ending
+within a word. At least h base bytes will be consumed by the S
+cells alone. The [prefix parser](EXPANDED_PRICES.md) can therefore
+use this depth in both orientations, truncating it to 31 bytes.
+For h=7, b=22, t=12, u=0, d≤8, k≤7 and no ASCII, the forward
+traversal took 460,188 visits. The reverse one took 1,569,067.
+The subsequent [pair charge](PREFIX76.md) excludes this reverse
+pattern before traversal.
+
+The same replay option also checks full 100-bit forward intervals
+when h is between 4 and 31, t+u≤11, ASCII count ≤2, b>t, b<87 and
+d≤2. The [shapes](short_labels.py) start in F, G or T. A direct
+exit from S with 24 header bits is impossible by the
+[last group](LAST_GROUP.md) and [round bounds](ROUND_PRICE.md).
+In every other shape the second label is S. The Byte prefix test
+permits all three starts, allows two ASCII rotations and charges
+only t and joins on that prefix. It reached at most three S cells
+through and after the mark. The catalogue rules out a final Kanji
+word. Every native cell is therefore retained, since the ending
+and starting labels are Byte and no label was lost. We need a K
+between them. This leaves just the endings S K C, S K G and
+S B K B. The second cannot supply a singleton, which b>t requires.
+The last ends entirely on 20, impossible below the
+[Shift JIS threshold](SHIFT_EXIT.md). Thus keep S K C and reserve
+one d for the terminal word. When the start is UTF-8 the remaining
+budget through the dot is at most one d. For the 541-M pattern
+h=5, b=37, t=10, u=0, d≤2, k≤2 and no ASCII, this reduces
+forward visits from 117,913,836 to 43,316,361.
+
+Run the [prerequisites](README.md), then
+`python3 expanded_prices.py --case Q 439` and `python3 area.py`.
+The replay includes `-DQR_REVPAIR` for both the prefix restrictions
+and [reverse suffix prices](LAST_GROUP.md). The recorded discovery
+log joins complete ordered blocks of 91, 22, 1, 1,305 and 74
+patterns. We checked the concatenated inputs against regenerated
+cases and required a forward and reverse result in order for each.
+A check without the extra restriction on omitted 12-bit openings
+at R=104 also covers the same case with that restriction.
+The single-command replay uses all the restrictions throughout.
+Traversal counts can therefore differ.

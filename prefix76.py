@@ -38,11 +38,28 @@ def verify():
     TMP.mkdir(exist_ok=True)
     path = TMP/'prefix76-words.txt'
     tables(path)
+    singles = set()
+    cheap_triples = set()
     with path.open() as table:
         for line in table:
             x,y,page,mode,_,_ = line.split()
             if page == '26':
-                assert len(bytes.fromhex(y)) - len(bytes.fromhex(x)) <= 2
+                raw, expanded = bytes.fromhex(x), bytes.fromhex(y)
+                assert len(expanded)-len(raw) <= 2
+                assert min(expanded)>=128 and len(expanded.decode('utf-8'))==1
+                if len(expanded)==3 and len(raw)==1:
+                    cheap_triples.add(expanded)
+                if len(expanded)==4:
+                    assert raw==expanded
+            if page == '30':
+                assert len(bytes.fromhex(y))==2
+                if len(x)==2:
+                    singles.add(int(x,16))
+    assert singles == {0x91,0x92,0x93,0x94,0xa1,0xa2,0xa8,0xb4,0xb5,0xb7,0xff}
+    assert all(0x80<=c<=0xbf or c==0xff for c in singles)
+    assert cheap_triples and not any(set(w[1:])<=singles for w in cheap_triples)
+    print(len(cheap_triples),'distinct three-byte UTF-8 spellings with singleton alternatives')
+    print('S singleton bytes',bytes(sorted(singles)).hex(), 'with FF forbidden in UTF-8')
     shared,pages = catalogue(path)
     seed = reverse_seed(shared)
     assert seed == (0xa4,0xa1,False) and LEADS == [0xa1,0xa3,0xf5]

@@ -85,11 +85,18 @@ def check(path, reverse):
         grow([label],28 if label[1]==13 else 24)
     print('reverse' if reverse else 'forward',{j:sorted(v) for j,v in sorted(shapes.items()) if j<=96 or j==108})
     assert not shapes[84] and not shapes[96]
+    assert shapes[76] == ({"FSB","FSK","FSC"} if reverse else
+                          {a+"S"+b for a in "FGT" for b in "BC"})
     if reverse:
         assert not shapes[80] and not shapes[92]
         assert not shapes[108] and not shapes[120]
         assert shapes[88]=={"FSKB","FSBU","FSKU","FSCU","FSTU","FSFU","FSBK"}
     else:
+        # Remove direct suffixes B and C, then require K.
+        via_k={a for a in shapes[100] if len(a.split("S")[-1])>=2 and "K" in a}
+        assert via_k == {a+b for a in "FGT" for b in ("SKC","SKG","SBKB")}
+        assert all(a[0] in "FGT" and a[1]=="S" for a in shapes[100]
+                   if len(a.split("S")[-1])>=2)
         assert {a for a in shapes[112] if a.endswith('C')} == {
             p+tail for p in 'FGT' for tail in ('SBKC','SKBC','BKSC','KBSC')}
         assert all(a[0] in 'HS' for a in shapes[108])

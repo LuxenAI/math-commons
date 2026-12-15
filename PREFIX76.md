@@ -7,8 +7,11 @@ by b an upper bound on its non-ASCII Byte words and by t an upper bound
 on their total excess above one byte each. One of these is necessary.
 
 * b ≥ 40.
-* t ≥ h+1 and b ≥ 26 + ⌈(h+1)/2⌉.
-* t ≥ h+2 and b ≥ 17 + ⌈(h+2)/2⌉.
+* t ≥ D+1 and b ≥ 26 + ⌈(D+1)/2⌉.
+* t ≥ D+2 and b ≥ 17 + ⌈(D+2)/2⌉.
+
+Here **D = h + ⌊h/2⌋**. Each disjoint pair of S words reduces
+the available growth by at least one in the overflow case.
 
 For example h=10, b=19, t=10 is impossible regardless of how many d
 or saved openings are available. The checks use the same text, raw
@@ -69,11 +72,47 @@ be shared. The two-copy pass recurrence gives these counts.
 | 22 | >50 | 17 |
 | 23 | 39 | 37 |
 
-Except on page 22 this requires 26 C words or more. Since e ≥ 2n+1,
-t ≥ n+1 and 2f ≥ n+1. Page 22 instead preserves an A0 from its
-terminal through all of C. That byte cannot occur in S or as the first
-physical UTF-8 byte. Thus e ≥ 2n+2, requiring t ≥ n+2 and 2f ≥ n+2.
-Adding the respective lower bounds on C and F proves all alternatives.
+## A pair of continuation bytes
+
+Suppose e > 2n. In physical order the base spelling of S starts
+e bytes after the start of expanded S. It lies entirely in expanded
+F. In fact, write X and Y for the base and expanded spellings of
+the retained S F. Then Y consists of the e pending bytes, X, and
+possibly a trailing fragment at a strict crossing inside the last F
+word. This follows by concatenating the queue identities backwards.
+
+Each singleton base spelling of an S word is one of the bytes
+91, 92, 93, 94, A1, A2, A8, B4, B5, B7 and FF in hexadecimal.
+FF cannot appear in F. All others are UTF-8 continuation bytes.
+Split the n base S words into disjoint adjacent pairs, dropping the
+last if needed. Each pair makes one of these contributions.
+
+* If either base word is multibyte, the S pair grows the queue by
+  at most one byte in place of two.
+* Two singletons lie inside a single expanded F word of length
+  three or four. No three-byte UTF-8 spelling with a one-byte
+  base alternative ends in two of the listed bytes. This is a
+  finite [table check](prefix76.py). A four-byte scalar has only
+  its identity under the grammar. In either case that F word
+  grows the queue by at most one byte, and by at least one less
+  than its expanded length minus one.
+
+Distinct pairs of singletons charge distinct F words since one word
+has at most three continuation bytes. The S and F charges concern
+different scalars. Hence even allowing strict crossings,
+
+    e ≤ n + min(t, 2f) − ⌊n/2⌋.
+
+Except on page 22 we need 26 C words or more. From e ≥ 2n+1,
+both t and 2f are at least D+1. Page 22 preserves an A0 from its
+terminal through all of C. That byte cannot occur in S or as the
+first physical UTF-8 byte. Thus e ≥ 2n+2, requiring t and 2f to be
+at least D+2. Adding the respective counts proves the alternatives.
+
+At h=7, b=22, t=12 the old count allowed 17 words on 22 and five
+UTF-8 words. The pair charge forces at least six UTF-8 words there.
+At h=10, b=25 and t=14 even page 22 requires t≥17. These examples
+are tests of the inequalities. No claim of sharpness is made.
 
 Run `python3 prefix76.py` after the checks in [README.md](README.md).
 The interval search uses `-DQR_PREFIX76`. It also applies the
