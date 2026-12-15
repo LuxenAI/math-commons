@@ -135,9 +135,10 @@ def reduce_cases():
     return undominated(tests,patterns)
 
 
-def undominated(tests,patterns):
+def undominated(tests,patterns,exact_100=False):
     patterns={r for r in patterns if not any(
-        r!=z and r[:2]==z[:2] and r[2]>=z[2] and all(a<=b for a,b in zip(r[3:],z[3:]))
+        r!=z and r[:2]==z[:2] and r[2]>=z[2]
+        and (not exact_100 or r[0]!=100 or r[3:5]==z[3:5]) and all(a<=b for a,b in zip(r[3:],z[3:]))
         for z in patterns)}
     # A case with the same lengths and weaker limits covers the other.
     def covers(x,z):

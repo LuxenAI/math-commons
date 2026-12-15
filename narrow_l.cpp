@@ -454,6 +454,9 @@ struct Tight {
     bool reverse;
     int64_t visits=0;
     Pattern lim;
+    struct Candidate {};
+    bool precise=false;
+    int initialPage=-1;
     const GBStart* finalPage=nullptr;
 
     explicit Tight(bool rev):reverse(rev) {}
@@ -480,6 +483,10 @@ struct Tight {
             (uint64_t(s.headers+128*(s.page+32*(s.pairs+32*s.mode)))<<32))*11400714819323198485ull;
         auto& v=cache[(key^(key>>32))&(cache.size()-1)];
         auto& a=v.s;
+        if (precise && (s.t!=a.t || s.count!=a.count)) {
+            v={r,s};
+            return false;
+        }
         if (a.page==s.page && a.mode==s.mode && a.mask==s.mask && a.headers==s.headers
                 && a.pairs==s.pairs && a.marked==s.marked && a.d<=s.d && a.u<=s.u
                 && a.ascii<=s.ascii && a.k<=s.k && a.t<=s.t && a.count<=s.count && v.r==r) return true;
@@ -488,6 +495,10 @@ struct Tight {
     }
     void follow(const string& r, State s) {
         if (!s.marked && s.pairs>=lim.cells) return;
+        // The only header not divisible by twelve is Hanzi (16).
+        int hanzi=(lim.headers-s.headers)%12/4;
+        if (!s.marked && s.page!=30 && !hanzi) hanzi=3;
+        if (s.pairs+hanzi>lim.cells) return;
         if (!reverse && !s.marked && s.t==lim.t &&
                 s.headers+(s.page==30?0:28)+24==lim.headers) {
             // Remaining bytes must all be singletons and K cannot
@@ -530,8 +541,16 @@ struct Tight {
             if (j==lim.headers && !reverse && (e.page==30 || e.page==26 || e.page==28 || t.mode==8)) return;
             auto z=r+e.y;
             if (e.x.size()>=z.size()) {
-                if (e.x.starts_with(z) && marked && n>=lim.minimum && (j==lim.headers || !e.page))
-                    throw runtime_error("Unresolved short interval");
+                if (!e.x.starts_with(z) || !marked || n<lim.minimum || (j!=lim.headers && e.page))
+                    return;
+                if (precise && (e.page<=18 || (e.page>=21 && e.page<=24))) {
+                    // Both endpoint groups are Byte. Only the first can
+                    // have omitted multibyte words. See NARROW_HIGH.md.
+                    if (e.x.size()>z.size() || n!=lim.cells) return;
+                    if (lim.words-m>lim.t-extra+lim.u-s.u-bool(common)+1) return;
+                    if (initialPage==26 && d==lim.d && extra!=lim.t) return;
+                }
+                throw Candidate{};
             } else if (z.starts_with(e.x) && (reverse || d<lim.d)) {
                 follow(z.substr(e.x.size()),{common?common:e.mask,e.page,t.mode,j,n,m,d,
                        s.u+bool(common),extra,k,marked,s.ascii});
@@ -560,18 +579,46 @@ struct Tight {
         }
     }
 
-    void run(Pattern v) {
-        lim=v;
-        cache.clear();cache.resize(1<<20);
-        visits=0;
+    void search(Pattern v) {
+        cache.clear();
+        cache.resize(1<<20);
+        initialPage=-1;
+        if (precise)
+            stable_sort(start.begin(),start.end(),[](const Step& a,const Step& b) {
+                return a.e.page<b.e.page;
+            });
         for (auto& t:start) {
             auto& e=t.e;
             int cost=e.byte ? int(e.y.size())-1:0;
             if (cost>v.t || (v.headers==100 && !e.byte)) continue;
+            if (precise && initialPage!=e.page) {
+                initialPage=e.page;
+                cache.clear();
+                cache.resize(1<<20);
+            }
             State init={e.mask,e.page,t.mode,t.mode==13?28:24,
                         int(!e.byte),int(e.byte),e.d,0,cost,e.k,e.dot};
             if (e.y.starts_with(e.x)) follow(e.y.substr(e.x.size()),init);
             if (e.y.size()==e.x.size()+2 && e.y.substr(1,1)==e.x) follow(e.y.substr(2),init);
+        }
+    }
+    void run(Pattern v) {
+        lim=v;
+        visits=0;
+        precise=false;
+        try {
+            search(v);
+        } catch (Candidate&) {
+#ifdef QR_HIGH
+            // Only this family has exact Byte word and excess counts.
+            if (v.headers==100) {
+                precise=true;
+                try {search(v);}
+                catch (Candidate&) {throw runtime_error("Unresolved refined interval");}
+                cout<<"Rechecked exact Byte counts "<<v.cells<<" "<<v.words<<" "<<v.t<<endl;
+            } else
+#endif
+            throw runtime_error("Unresolved short interval");
         }
         cout<<"Headers "<<v.headers<<" reverse "<<reverse<<" visits "<<visits<<endl;
         vector<Entry>().swap(cache);

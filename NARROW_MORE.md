@@ -13,6 +13,8 @@ level. The following bounds count unpadded data bits.
 Both minimum versions were already known to be 5. The bit intervals
 are narrower. See [the examples](VER10.md) for the upper bounds.
 
+For the H case see [the endpoint proof](NARROW_HIGH.md).
+
 ## Widths and available slack
 
 Use the notation of [NARROW_L.md](NARROW_L.md). At M we have X ≥ 1457

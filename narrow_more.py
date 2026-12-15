@@ -1,14 +1,15 @@
-"""Version-10 bit bounds below the 600-point header threshold. See NARROW_MORE.md."""
+"""Version-10 bit bounds below the 600-point header threshold. See NARROW_MORE.md and NARROW_HIGH.md."""
 from collections import Counter
 from bridge import lower
 from narrow_l import labels, profiles, traverse, undominated
 from optimize import capacity
 import pair_l
 
-FLOORS = {'M':525, 'Q':423}
+FLOORS = {'M':525, 'Q':423, 'H':336}
 EXPECTED = {
     'M': (3,26,32,51,91,113,142,240,256,355,528,571),
     'Q': (10,13,26,46,56,86,147,182,246,365,418,504),
+    'H': (2,11,31,39,57,123,129,171,238,357,468,563),
 }
 
 
@@ -28,11 +29,9 @@ def reduce_cases(level):
         needs_c = b > 2*t+d+u+(1 if j<=84 else (j-28)//12+4)
         if j in (84,96) or (j in (76,88,100) and not t):
             continue
-        if j==76 or (j==88 and needs_c):
-            # The initial Byte segment contains at least ceil(t/3)
-            # non-ASCII words when the only exit is page C.
-            if j==76 and needs_c and 128*d+b-(t+2)//3 < 292:
-                continue
+        if j==76 and needs_c and 128*d+b-(t+2)//3 < 292:
+            continue
+        if level!='H' and (j==76 or (j==88 and needs_c)):
             assert 4<=h<=31 and t+u<=11
             if t+u>9:
                 assert j==76 and needs_c and 128*d+b<648
@@ -46,7 +45,7 @@ def reduce_cases(level):
             patterns.add((j,h,max(1,h-omitted),b,t,u,d,(g-x)//3+u+a,a))
     assert tuple(count[y] for y in range(lower(level),bound)) == EXPECTED[level]
     print(level,'profiles',sum(count.values()),'maximum slack',slack,flush=True)
-    return undominated(tests,patterns)
+    return undominated(tests,patterns,exact_100=(level=='H'))
 
 
 def verify():
@@ -54,7 +53,8 @@ def verify():
     pair_l.verify()
     for level, floor in FLOORS.items():
         t, p = reduce_cases(level)
-        traverse(t,p,'narrow-'+level,('-DQR_SHORT',))
+        flags = ('-DQR_SHORT','-DQR_HIGH') if level=='H' else ('-DQR_SHORT',)
+        traverse(t,p,'narrow-'+level,flags)
         print('Version 10-'+level,'requires at least',floor,'expanded bits',flush=True)
 
 
