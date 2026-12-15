@@ -9,6 +9,11 @@ from optimize import HEADER
 from round_witness import cost
 
 
+ENTRIES=frozenset(map(bytes.fromhex,(
+    'b7d4b3d7e997e9a1a4','dcc4bb8be6b3f3a1a4','dcc4bb8bf5b9f3a1a4',
+    'dcc4bbc7f8b3f3a1a4','dcc4bbd4a2b9f3a1a4')))
+
+
 def rules():
     pages=defaultdict(set)
     roots=defaultdict(set)
@@ -90,9 +95,7 @@ def crossing(parents):
             assert len(known)==429609
     print('All entries at 20',sorted(q.hex() for q in found))
     assert len(known)==1055585
-    assert found==set(map(bytes.fromhex,(
-        'b7d4b3d7e997e9a1a4','dcc4bb8be6b3f3a1a4','dcc4bb8bf5b9f3a1a4',
-        'dcc4bbc7f8b3f3a1a4','dcc4bbd4a2b9f3a1a4')))
+    assert found==ENTRIES
     return known,found
 
 

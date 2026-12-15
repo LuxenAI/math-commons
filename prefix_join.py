@@ -59,7 +59,7 @@ def front(cap,band):
     return reached
 
 
-def backward(table,reached,bound,limits,band):
+def backward(table,reached,bound,limits,band,*,affordable=None):
     """limits[q] is the largest pre-dot price for which q must be excluded."""
     step=price_for_band(band)
     exact,overlap,initial=table
@@ -81,6 +81,8 @@ def backward(table,reached,bound,limits,band):
             if (q,e,m) in seen:
                 continue
             seen.add((q,e,m))
+            if affordable is not None and not affordable(q,e,m,left):
+                continue
             for (a,b),price in reached.get(q,{}).items():
                 discount=12*(e==a)+HEADER[m][band]*((a,b)==(e,m))
                 assert price-discount>left,(q.hex(),e,m,left,a,b,price)

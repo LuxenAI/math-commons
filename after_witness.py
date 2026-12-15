@@ -7,12 +7,12 @@ from projection import floor
 from shift_witness import example
 
 
-def verify():
-    folder=Path('out/recovery')
+def check(shorter, sizes, prices, base_rows, optimized_rows):
+    folder=Path('out/shorter' if shorter else 'out/recovery')
     folder.mkdir(exist_ok=True,parents=True)
-    text,raw,base,start,narrow,wide,stop=example(True)
+    text,raw,base,start,narrow,wide,stop=example(not shorter,shorter=shorter)
     print(text,raw.hex(),len(text),'scalars',len(raw),'bytes')
-    assert (len(text),len(raw))==(56,90)
+    assert (len(text),len(raw))==sizes
     for band,v in enumerate((9,10,27)):
         tail=narrow if band==0 else wide
         final=stop.copy()
@@ -23,20 +23,32 @@ def verify():
         local=len(stream(v,tail+final))
         assert recovery==(120,139,141)[band]
         assert local==(546,579,581)[band]
-        direct=start+tail+final
+        opening=start.copy()
+        if shorter and band:
+            assert opening[0]==(29,4,bytes.fromhex('a1a6'))
+            opening[0]=(29,13,opening[0][2])
+        direct=opening+tail+final
         for name,plan in [('matched-base',base),('direct',direct)]:
             (folder/f'v{v}-{name}.png').write_bytes(render(text,raw,'L',v,plan))
         price=solve(text,raw,band,True).bits
         print('At',v,'after crossing',recovery,'combined',local,'direct',len(stream(v,direct)),
               'optimized',price,'projection',floor(text,raw,band),'two readers passed',flush=True)
-        assert price==floor(text,raw,band)==len(stream(v,direct))==(1051,1158,1162)[band]
-    for level,base_case,new_case in zip('LMQH',[(9,1599),(11,1852),(13,1852),(16,1852)],
-                                        [(6,1051),(8,1051),(9,1051),(12,1158)],strict=True):
+        assert price==floor(text,raw,band)==len(stream(v,direct))==prices[band]
+    for level,base_case,new_case in zip('LMQH',base_rows,optimized_rows,strict=True):
         for flag,name in [(False,'base'),(True,'expanded')]:
             v,plan,png=certify(text,raw,level,flag)
             assert (v,plan.bits)==(new_case if flag else base_case)
             (folder/f'{level}-{name}.png').write_bytes(png)
             print(level,name,v,plan.bits,'two readers passed',flush=True)
+
+
+def verify():
+    check(False,(56,90),(1051,1158,1162),
+          [(9,1599),(11,1852),(13,1852),(16,1852)],
+          [(6,1051),(8,1051),(9,1051),(12,1158)])
+    check(True,(57,89),(1043,1145,1151),
+          [(9,1594),(11,1858),(13,1858),(16,1858)],
+          [(6,1043),(8,1043),(9,1043),(12,1145)])
 
 
 if __name__=='__main__':

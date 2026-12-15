@@ -1,5 +1,12 @@
 # Smaller QR symbols with fixed bytes
 
+**[A sharp grid bound for the Shift JIS crossing](SHIFT_PREFIX.md).**
+Any complete symbol in the minimum-excess crossing family costs at
+least 881 bits at narrow widths. Version 8-Q holds only 880. A
+1,043-bit example fits 9-Q and 6-L, proving both minimum versions.
+It saves another eight bits on a different input. The exact family
+minimum in bits is still open.
+
 **[Version 13-Q to 9-Q](AFTER_SHIFT.md).** The new example encodes
 the same 56 characters and 90 bytes in 1,051 bits, down from 1,852
 in the optimized base. The grid shrinks by 41.0%. The last 546 bits
