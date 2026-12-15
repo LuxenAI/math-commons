@@ -2195,6 +2195,11 @@ struct Tight {
 #endif
 #ifdef QR_FULL76
             // Full opening F S C with any outer ASCII, see SHORT_LABELS.md.
+#ifdef QR_RETAINED76
+            // RETAINED_FORWARD.md. Exterior groups can be missing.
+            if (!reverse && v.headers==76 && e.page==26 && v.d<20 && v.words+2*v.d<=42)
+                continue;
+#endif
             if (!reverse && complete76(v) && e.page==26 && v.d<20 &&
                     ((QR_NARROW==1457 && QR_FULL76<555) ||
                      (QR_NARROW==1057 && QR_FULL76<499) ||
@@ -2390,6 +2395,13 @@ struct Tight {
         // four d and no joins, C alone needs at least 71 words.
         if (reverse && v.headers==88 && v.d<=4 && !v.u && v.words<=72) {
             cout<<"Headers 88 reverse 1 visits 0"<<endl;
+            return;
+        }
+#endif
+#ifdef QR_RETAINED76
+        // RETAINED76.md. Includes an initial UTF-8 crossing.
+        if (reverse && v.headers==76 && v.words+2*v.d<=60) {
+            cout<<"Headers 76 reverse 1 visits 0"<<endl;
             return;
         }
 #endif

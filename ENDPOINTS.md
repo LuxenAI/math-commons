@@ -1343,3 +1343,44 @@ the search. Run `python3 replay_endpoints.py` for the
 [coverage audit](out/replay-endpoints-L664.txt), `python3 area.py`
 for the [160 inputs](out/replay-area-L664.txt), and
 `python3 paired_bits.py` for the [transfer](out/replay-paired-bits-L664.txt).
+
+## Excluding 451 bits at Q
+
+**Strict 10-Q now requires at least 452 expanded bits.** The
+[460-bit witness](HANZI_SWAP.md) leaves eight bits open. As at
+450, preserve the text, raw bytes and correction level. This
+bound transfers to the paired search by [the separation
+theorem](PAIRED_BITS.md).
+
+The [score analysis](#extending-the-score-range) gives 84,906
+profiles, 7,144 retained patterns and 178 GB cases. Two apparent
+contacts in the earlier traversal were false positives. The
+[three-row analysis](Q451.md) rules them out and handles a
+112-bit opening case. For the final 69 patterns the retained
+opening price is 76. Write b for the number of non-ASCII Byte
+scalars and d for the strict excess after native discounts.
+
+* In [reverse order](RETAINED76.md), b + 2d ≥ 61 even if some
+  exterior groups were omitted. The saved pass uses only 48.
+* For a [forward UTF-8 start](RETAINED_FORWARD.md) with d < 20,
+  the three retained groups force b + 2d ≥ 43. Other starting
+  pages still get a full search.
+
+The [saved traversal](out/replay-Q451.txt) takes rows 1 through
+7,075 from the original pass, replacing 245, 302, 711, 731 and
+3,537 with complete rechecks including the [112-bit
+test](TURN112.md). The two weight checks cover the remaining
+rows alongside the regular search. The two Byte prefix passes
+and all GB tests ran together with that final group. Across
+both directions the interval search made 1,069,418,352 forward
+visits, 238,096,209 reverse visits and 11 exact-count retries.
+Visits measure work and may decrease when using stronger pruning.
+
+After setup run `python3 retained76.py` and
+`python3 retained_forward.py` for the weight checks, then
+`python3 expanded_prices.py --case Q 451 --tight` to repeat
+the traversal. Run `python3 replay_endpoints.py` for the
+[archive audit](out/replay-endpoints-Q452.txt), which regenerates
+the input lists and checks the digests, line order and totals.
+See the [price table](out/replay-area-Q452.txt) and
+[paired transfer](out/replay-paired-bits-Q452.txt).

@@ -46,7 +46,7 @@ open questions about version 10 are common to the two grammars.
 |---|---:|---:|
 | 10-L | 664–681 | 972 |
 | 10-M | [551](551_M.md) | 872 |
-| 10-Q | 451–460 | 772 |
+| 10-Q | 452–460 | 772 |
 
 Run `PYTHONPATH=.deps:. python3 -B paired_bits.py` after the
 cost and [original price checks](VERSIONS.md). Historical priority

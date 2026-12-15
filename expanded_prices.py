@@ -24,7 +24,7 @@ from prefix76 import verify as check_76
 from round_price import verify as check_round
 from shift_exit import verify as check_shift
 
-FLOORS = dict(additional.FLOORS,L=664,M=551,Q=451,H=350)
+FLOORS = dict(additional.FLOORS,L=664,M=551,Q=452,H=350)
 
 def single_ascii(y,slack):
     for other in range(slack//234+1):
@@ -210,7 +210,7 @@ def flags_for(level,y):
     if y>={'Q':448,'M':549,'L':661}.get(level,10000):
         flags.append('-DQR_ASCII104')
     if (level,y) in (('Q',451),('L',664)):
-        flags.extend(['-DQR_DIRECT31',f'-DQR_TURN112={y}'])
+        flags.extend(['-DQR_DIRECT31',f'-DQR_TURN112={y}','-DQR_RETAINED76'])
     return flags
 
 
