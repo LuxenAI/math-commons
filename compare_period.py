@@ -6,6 +6,7 @@ from compare_java import grids
 from emit import READ_JS
 from optimize import certify
 from period_fit import second
+from period_q14 import example as exact_q
 from period_35 import witness as at35
 from period_nineteen import example as nineteen
 from period_tier import prices, witness
@@ -35,6 +36,16 @@ def verify():
             (25, 'Q', 35, 473, 37, [None,56])):
         controls = [(grid,n,True) if n else None for n in sizes]
         cases.append((at35(t,0,d),t,level,cost,grid,controls))
+    cases.extend(new_cases())
+    compare(cases)
+
+
+def new_cases():
+    return [(exact_q(t), t, 'Q', bits, 33, [None, (33,n,True)])
+            for t, bits, n in ((13,353,43),(14,369,46))]
+
+
+def compare(cases):
     for (text, raw), t, level, cost, grid, controls in cases:
         v, plan, _ = certify(text, raw, level)
         assert plan.bits == floor(text, raw, 0) == cost and grid == 17+4*v

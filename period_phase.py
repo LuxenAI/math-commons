@@ -88,7 +88,7 @@ def read(file,b,d):
         elif line.startswith('calls '):
             assert len(calls)+1 == len(results)
             calls.append(int(line.split()[1]))
-            assert len(paths[r]) < calls[-1] <= 500000
+            assert len(paths[r]) < calls[-1] <= 3500000
         else:
             assert line.startswith('path ') and len(calls)+1 == len(results)
             j,p = map(int,line.split()[1].split('+'))

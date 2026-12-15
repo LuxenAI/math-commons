@@ -208,3 +208,15 @@ See the [hex measurements](out/replay-compare-period.txt). These
 experiments do not settle priority. A public keyword lookup on
 OpenAlex also returned HTTP 403. No conclusion about the absence
 of related papers follows from this.
+
+## The two 43-bit excess examples at Q
+
+Run `python3 compare_period.py` to include the [13 and 14
+examples](PERIOD_Q14.md). Both public encoders receive the same text
+and level Q. The pinned ZXing compact writer reports WriterException
+in both cases. Nayuki produces a 33×33 grid for each, with both
+readers recovering the text and correction level. Its payloads
+use 43 and 46 bytes. The prescribed payloads use 32 and 34 bytes.
+The [comparison log](out/replay-q14-java.txt) gives all four byte
+strings. This tests the particular entry points used here and
+leaves the priority of the 239-bit bound open.

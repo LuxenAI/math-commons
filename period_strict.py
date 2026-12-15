@@ -42,7 +42,7 @@ def rule(token):
     label, pair = token.split('=')
     a, m = map(int, label.split('.'))
     x, y = map(bytes.fromhex, pair.split('/'))
-    codec = CODECS[a] if m == 4 else 'euc_kr' if a == 30 else 'gb2312'
+    codec = CODECS[a] if m in (4, 8) else 'euc_kr' if a == 30 else 'gb2312'
     c = decode1(y, codec)
     assert c and c != '\ufeff' and (a, m) in words(c, True, 0)[y]
     choices = words(c, False, 0)[x]
@@ -50,11 +50,11 @@ def rule(token):
     return a, m, x, y, choices
 
 
-def parse(line, b):
+def parse(line, b, *, big5=False):
     tag, score_tag, before, *labels, after = line.split()
     j, points = map(int, score_tag.split('+'))
     assert tag == 'path' and before == '0' and after in ('0', '1')
-    assert labels[0] == '26.4=d8/d8b7'
+    assert labels[0] == ('28.4=a1/a1a5' if big5 else '26.4=d8/d8b7')
     assert any(r.startswith('30.13=') and r.endswith('/a1a4') for r in labels)
     row, k, bits, last, queue = [], 0, 0, None, b''
     for i, label in enumerate(labels):
@@ -72,7 +72,8 @@ def parse(line, b):
         else:
             assert x.startswith(z) and len(x)-len(z) == int(after)
     assert k%3 == j and 3*(bits-price(k, b)) == points
-    assert row[0][1] == {(24, 4)}
+    if not big5:
+        assert row[0][1] == {(24, 4)}
     return row, k, bits, a, m, x[len(z):]
 
 

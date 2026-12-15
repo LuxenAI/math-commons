@@ -41,7 +41,7 @@ void equality(const vector<Rule>& all,const unordered_map<string,int>& dist,
     auto walk=[&](auto&& self,const string& q,int a,int m,int p,int t,
                   bool mark,const string& path)->void{
         // Fail explicitly if any zero-price cycle becomes reachable.
-        if(++calls>500000)throw runtime_error("Recheck equality traversal");
+        if(++calls>3500000)throw runtime_error("Recheck equality traversal");
         for(const auto& [modes,words]:labels){
             auto [b,n]=modes;
             if(!a && b)continue;
@@ -236,7 +236,7 @@ int main(int argc,char**argv) {
            ((argc==5 || argc==6) && string(argv[3])=="--tier"));
     excess=argc==3?0:argc==4?7:stoi(argv[4]);
     if(argc==6)only=stoi(argv[5]);
-    assert(excess>=0 && excess<=39 && only>=-1 && only<3);
+    assert(excess>=0 && excess<=43 && only>=-1 && only<3);
     band=stoi(argv[1]);
     assert(0<=band && band<3);
     assert(stoi(argv[2])==(band==0?530:band==1?608:614)+3*excess-(only==1?16:only==0?8:0));

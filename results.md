@@ -4,6 +4,15 @@
 Select a price to see its verified H symbols. The 16 examples
 cover every attainable cell across the three count widths.
 
+**[Two more exact 7-Q to 4-Q prices](PERIOD_Q14.md)**
+At 13 and 14 extra Byte-mode bytes the minima are **353 and 369
+bits**. Both examples save 260 bits with identical text, payload
+and correction in each comparison. Each costs exactly 43 bits
+above the periodic minimum. Through 42 bits of allowance the largest
+possible saving across all positive counts is 239 bits. The
+[353-bit symbol](out/period-q14/13-expanded.png) is eight bits
+below the preceding candidate and still uses 33×33 modules.
+
 **[An all-length lower bound using extra Byte bytes](EXCESS_SLOPE.md)**
 At narrow count widths let X be the strict bit minimum and t the
 total number of Byte-mode bytes beyond one per Byte-mode scalar
