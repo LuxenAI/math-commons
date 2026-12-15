@@ -15,6 +15,9 @@
 #include <vector>
 
 using namespace std;
+#if defined(QR_Q7) && !defined(QR_H7)
+#error QR_Q7 also requires a QR_H7 count ceiling
+#endif
 using Mask=uint32_t;
 struct Edge {
     string x,y;
@@ -32,6 +35,9 @@ struct State {
     int extra;       // Non-ASCII Byte bytes beyond the first per word.
     bool isolated;   // A t=0 start that leaves Hanzi immediately.
 #endif
+#ifdef QR_Q7
+    int run=0;       // 1 or 2 eligible Byte words on 29, 3 for a finished run.
+#endif
     bool operator==(const State&) const = default;
 };
 struct Hash {
@@ -39,6 +45,9 @@ struct Hash {
         uint64_t key=s.page+32*(s.mode+16*(s.first+16*(s.dot+2*s.crossed)));
 #ifdef QR_H7
         key+=uint64_t(s.extra+16*s.isolated)<<48;
+#endif
+#ifdef QR_Q7
+        key+=uint64_t(s.run)<<56;
 #endif
         return hash<string>{}(s.r) ^ ((key+(uint64_t(s.mask)<<16))*11400714819323198485ull);
     }
@@ -80,7 +89,13 @@ constexpr int scale=4, seamPrice=slope?1:369, native=12, hanzi=16, byteHeader=12
 #endif
 constexpr int runPrice=8*(scale-1), change=native+12;
 static int header(int m) {return m==13 ? hanzi : m==8 ? native : byteHeader;}
-static int body(const Edge& t) {return t.mode==4 ? 8*int(t.y.size()) : 13;}
+#ifdef QR_Q7
+// Remove the extra eight bits per additional Byte byte from both prices.
+static int length(const Edge& t) {return t.mode==4?1:2;}
+#else
+static int length(const Edge& t) {return int(t.y.size());}
+#endif
+static int body(const Edge& t) {return t.mode==4 ? 8*length(t) : 13;}
 static int unitScore(const Edge& t,int step,bool join) {
     if constexpr(bridge) {
         int data=t.mode==4?(pressure?174:90)*int(t.y.size()-1):24;
@@ -91,7 +106,7 @@ static int unitScore(const Edge& t,int step,bool join) {
         int saved=pressure?264:120;
         return scale*(step-body(t))+data+(join?saved:0)+(pressure?90:30)*excess;
     }
-    return scale*step-8*int(t.y.size())-(join?0:runPrice)
+    return scale*step-8*length(t)-(join?0:runPrice)
           -(t.mode==4?slope*int(t.y.size()-1):0);
 }
 static int price(const State& s,const Edge& t) {
@@ -258,7 +273,10 @@ struct Search {
             if(!v || k<v)v=k;
             if(pressure && dir>0) assert(k>=91);
         }
-        if(scoreOnly && t.page!=26 && (pressure || singlePage(t.page))) {
+#ifndef QR_Q7
+        if(scoreOnly && t.page!=26 && (pressure || singlePage(t.page)))
+#endif
+        {
             fixed[t.page][x].push_back(t);
             for(size_t i=1;i<x.size();++i) partial[t.page][x.substr(0,i)].push_back(t);
         }
@@ -277,6 +295,9 @@ struct Search {
         if(y.size()>x.size() && y.starts_with(x)) starts.emplace_back(t,y.substr(x.size()));
         if(y.size()==x.size()+2 && y.substr(1,1)==x) starts.emplace_back(t,y.substr(2));
     }
+#ifdef QR_Q7
+    #include "period_q.inc"
+#endif
     // Finish fixed-page suffixes locally. The caches may be cleared
     // independently of their work queues. A cache miss always expands
     // the entry, even if that requires revisiting some states.
@@ -297,8 +318,18 @@ struct Search {
         int need=8*((int(s.r.size())+1)/2);
         if(!s.dot) {
             if(s.page==0) return;
+#ifdef QR_Q7
+            if(!mayMark(s,p))return;
+#endif
             int open=13+(s.page==30?0:12+hanzi);
             need=max(need,open+(strong && dir<0?96:80));
+#ifdef QR_Q7
+            if(f+(s.page==30?204:316)>budget){
+                int room=cap-p-open-24;
+                if(dir<0 && room<124)return;
+                if(dir>0 && room<=112 && !directPossible(s,room))return;
+            }
+#endif
             int dotCost=bridge?scale*(open-13)+24:scale*open-(16+runPrice);
             if constexpr(pressure) {
                 int rem=budget-f-dotCost-scale*change-(dir>0?90:0);
@@ -312,6 +343,19 @@ struct Search {
         }
         if((!periodic && p+need>cap) ||
            (strong && s.dot && !possible(s,periodic?100000:cap-p,budget-f))) return;
+#ifdef QR_Q7
+        if(s.dot && f+96<=budget && f+192>budget && cap-p<=111){
+            int fuel=70;
+            bool alone=(finalPages(s.r)&(1u<<s.page))&&shortEnd(s.r,s.page,s.mode,cap-p,fuel);
+            fuel=60;
+            if(!alone&&!willChange(s,cap-p-24,budget-f-96,fuel))return;
+        }
+        if(s.dot && f+96>budget){
+            if(!(finalPages(s.r)&(1u<<s.page)))return;
+            int fuel=100;
+            if(cap-p>64 && cap-p<=120 && !shortEnd(s.r,s.page,s.mode,cap-p,fuel))return;
+        }
+#endif
         // ASCII transitions have zero relaxed price. Expand the entire
         // closure before visiting the row to keep row iteration stable.
         for(size_t i=0;i<s.r.size();++i) {
@@ -336,6 +380,15 @@ struct Search {
         if(extra>QR_H7) return;
         bool isolated=s.isolated || (!QR_H7 && p==41 && (t.mode!=s.mode || t.page!=s.page));
 #endif
+#ifdef QR_Q7
+        int run=0;
+        if(s.run==3) run=3;
+        else if(t.page==29 && t.mode==4) {
+            unsigned char lead=dir>0?t.y.front():t.y.back();
+            if((lead>=0xa1&&lead<=0xa4)||(lead>=0xb0&&lead<=0xfa))
+                run=(s.page==29 && s.mode==4)?(s.run?2:0):1;
+        } else if (s.run==2)run=3;
+#endif
         int step=price(s,t);
         int c=p+step;
         if(!periodic && c>cap) return;
@@ -348,7 +401,9 @@ struct Search {
         if(t.x.size()>=z.size()) {
             if(hit && t.x.starts_with(z))
                 terminals.insert({slope?0:c,scoreOnly?g:(scale-1)*c-g,s.first,t.mode,int(z==t.x),int(!s.crossed)
-#ifdef QR_H7
+#ifdef QR_Q7
+                                  ,extra,t.page+32*(run==3)
+#elif defined(QR_H7)
                                   ,extra,int(isolated)
 #endif
                                   });
@@ -358,11 +413,17 @@ struct Search {
 #ifdef QR_H7
                      ,extra,isolated
 #endif
+#ifdef QR_Q7
+                     ,run
+#endif
                      });
         }
     }
     void advance(const State& s,int p,int f) {
         bool ending=lastPage(s,f);
+#ifdef QR_Q7
+        ending=nextPages(s,p,f);
+#else
         auto& extended=ending?partial[s.page]:longer;
         auto& byWord=ending?fixed[s.page]:exact;
         if(auto it=extended.find(s.r);it!=extended.end())
@@ -371,9 +432,14 @@ struct Search {
             auto it=byWord.find(s.r.substr(0,i));
             if(it!=byWord.end()) for(auto& t:it->second) visit(s,p,f,t);
         }
+#endif
         // Permit a superset of UTF-8 identity rotations. Valid
         // non-ASCII UTF-8 units are exclusive to assignment 26.
+#ifdef QR_Q7
+        if(!ending && p+8<=cap) {
+#else
         if(!ending && (periodic || p+16<=cap)) {
+#endif
             string z;
             for(size_t i=0;i<4;++i) {
                 z+=s.r[i%s.r.size()];
@@ -438,7 +504,11 @@ struct Search {
 };
 
 int main(int argc,char** argv) {
+#ifdef QR_Q7
+    if(argc!=6 || string(argv[1])=="fold")return 2;
+#else
     if(argc!=3 && argc!=4) return 2;
+#endif
     bool periodic=string(argv[1])=="fold";
     if(scoreOnly && (!periodic || argc!=4)) return 2;
     int cap=periodic?Search::seam-1:stoi(argv[1]),budget=stoi(argv[2]);
@@ -452,8 +522,17 @@ int main(int argc,char** argv) {
     for(int dir:{1,-1}) {
         Search search(dir,cap,budget);
         search.periodic=periodic;
+#ifdef QR_Q7
+        if(budget>504 || cap>269 || cap+8*QR_H7>390 || scale!=4 || scoreOnly)return 2;
+        search.load(argv[3]);
+        search.readDirect(argv[4],argv[5]);
+#else
         if(argc==4) search.load(argv[3]);
+#endif
         for(auto& t:all) search.add(t);
+#ifdef QR_Q7
+        search.prepareClose();
+#endif
         if(pressure) search.init_potentials();
         search.run();
     }

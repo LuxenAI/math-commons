@@ -13,13 +13,13 @@ from onset import catalog
 from tail_prune import Tail,post_dot_floor
 
 
-def write_index(path):
+def write_index(path, *, normalize=False):
     """Reverse lower bounds, including both orientations of a sign crossing."""
     old=dict(alphabet())
     with path.open('w') as output:
         for rev in (1,-1):
             exact,_,_=catalog(old,rev)
-            cap=post_dot_floor(exact,rev)
+            cap=post_dot_floor(exact,rev,normalize=normalize)
             assert cap==(80 if rev==1 else 96)
             if rev<0:
                 # A reversed Latin-1 suffix cannot be the only group
@@ -36,8 +36,9 @@ def write_index(path):
                             if len(x)==3 and x[1:2]==y:
                                 ends.add(x[:1])
                 assert ends=={bytes([0x83])}
-            checker=Tail(old,exact,rev)
-            assert sum(map(len,checker.d.values()))==(74175 if rev==1 else 37090)
+            checker=Tail(old,exact,rev,normalize=normalize)
+            forward,reverse=(76905,39014) if normalize else (74175,37090)
+            assert sum(map(len,checker.d.values()))==(forward if rev==1 else reverse)
             for q,row in sorted(checker.d.items()):
                 for (a,b),p in sorted(row.items()):
                     print('P',rev,q.hex(),a,b,p,file=output)

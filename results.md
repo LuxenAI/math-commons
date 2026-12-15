@@ -4,6 +4,13 @@
 Select a price to see its verified H symbols. The 16 examples
 cover every attainable cell across the three count widths.
 
+**[Eleven exact 7-Q to 4-Q minima](PERIOD_Q.md)**
+For counts zero through ten the smallest expanded prices are
+308, 278, 278, 286, 294, 302, 305, 305, 321, 326 and 329 bits.
+The [326-bit example](out/period-q/9-expanded.png) saves 290
+bits with the text and raw bytes held fixed. Both readers checked
+all 22 symbols. The unconditioned minimum remains 278.
+
 **[Two more exact 7-Q to 4-Q prices](PERIOD_Q14.md)**
 At 13 and 14 extra Byte-mode bytes the minima are **353 and 369
 bits**. Both examples save 260 bits with identical text, payload

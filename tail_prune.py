@@ -30,12 +30,13 @@ def body(y, mode):
     return 8*len(y) if mode == 4 else 13
 
 
-def reverse_table(exact, rev, cap=64, from_dot=False):
+def reverse_table(exact, rev, cap=64, from_dot=False, *, normalize=False):
     """Return all P <= cap indexed by q and first label, plus end labels.
 
     With from_dot=True cap includes the opener after (30,13). By the
     triangle inequality on label changes this charged price still never
     decreases as the suffix grows backward.
+    With normalize=True each non-ASCII Byte word costs eight bits.
     """
     labels = set()
     by_word = defaultdict(list)
@@ -52,17 +53,17 @@ def reverse_table(exact, rev, cap=64, from_dot=False):
     for cells in exact.values():
         for x, y, a, b, _ in cells:
             assert len(y) <= 3
-            bp = body(y, b)
+            bp = 8 if normalize and b == 4 else body(y, b)
             by_word[y].append((x, a, b, bp))
             for i in range(1, min(len(y), len(x))):
                 if x.endswith(y[:i]):
                     overlap[y[i:]].append((x[:-i], a, b, bp))
             if len(x) > len(y) and x.endswith(y):
                 labels.add((a, b))
-                push(x[:-len(y)], a, b, body(y, b))
+                push(x[:-len(y)], a, b, bp)
             if len(x) == len(y)+2 and x[1:2] == y:
                 labels.add((a, b))
-                push(x[:1], a, b, body(y, b))
+                push(x[:1], a, b, bp)
 
     while heap:
         p, q, e, m = heappop(heap)
@@ -82,7 +83,7 @@ def reverse_table(exact, rev, cap=64, from_dot=False):
         # A UTF-8-only identity must be the corresponding suffix of q
         # repeated forever. This includes non-BMP characters.
         for n in range(2, 5):
-            k = p + 8*n + header(26, 4, e, m)
+            k = p + (8 if normalize else 8*n) + header(26, 4, e, m)
             if k <= cap:
                 z = (q*4)[-n:]
                 if decode1(z[::rev], 'utf8'):
@@ -150,7 +151,7 @@ def latin_terminal(exact):
     return emitters
 
 
-def post_dot_floor(exact, rev):
+def post_dot_floor(exact, rev, *, normalize=False):
     # Immediately after the dot, at least the entire dot cell remains
     # pending. A one-byte overlap is impossible in either orientation.
     from mappings import SHARED
@@ -158,7 +159,7 @@ def post_dot_floor(exact, rev):
     if rev == -1:
         latin_terminal(exact)
     cap = 80 if rev == 1 else 96
-    d, _ = reverse_table(exact, rev, cap, from_dot=True)
+    d, _ = reverse_table(exact, rev, cap, from_dot=True, normalize=normalize)
     hits = [(p+header(30, 13, a, b), q, a, b)
             for q, row in d.items() if q.endswith(dot)
             for (a, b), p in row.items()]
@@ -171,9 +172,9 @@ def post_dot_floor(exact, rev):
 
 
 class Tail:
-    def __init__(self, old, exact, rev, cap=64, maxlen=3):
+    def __init__(self, old, exact, rev, cap=64, maxlen=3, *, normalize=False):
         self.cap, self.maxlen, self.rev = cap, maxlen, rev
-        self.d, labels = reverse_table(exact, rev, cap)
+        self.d, labels = reverse_table(exact, rev, cap, normalize=normalize)
         self.same = {e:single_page(table, rev, maxlen) for e, table in pages(old).items()}
         self.same[0] = self.same[3]
         self.emitters = latin_terminal(exact) if rev == -1 else set()
