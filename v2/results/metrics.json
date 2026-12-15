@@ -6,11 +6,11 @@
     "verified": 4,
     "refuted": 0,
     "unverified": 3,
-    "tokens": 8786774,
-    "cacheReadTokens": 7421215,
-    "outputTokens": 146411,
-    "costUsd": 4.0672,
-    "costReported": 10,
+    "tokens": 9571178,
+    "cacheReadTokens": 8027456,
+    "outputTokens": 209085,
+    "costUsd": 6.2503,
+    "costReported": 13,
     "usageMissingRuns": 2,
     "byRole": {
       "audit-statement": {
@@ -18,21 +18,25 @@
         "tokens": 327940
       },
       "attack": {
-        "steps": 9,
-        "tokens": 6906729
+        "steps": 10,
+        "tokens": 7454990
       },
       "review": {
-        "steps": 3,
-        "tokens": 258916
+        "steps": 4,
+        "tokens": 387095
       },
       "screen": {
         "steps": 4,
         "tokens": 1293189
+      },
+      "cert-check": {
+        "steps": 1,
+        "tokens": 107964
       }
     },
-    "tokensPerVerified": 2196694,
+    "tokensPerVerified": 2392795,
     "solveRate": 0.5714285714285714,
-    "cacheReadShare": 0.8445892656394713
+    "cacheReadShare": 0.8387113895489144
   },
   "tracks": {
     "benchmark": {
@@ -69,11 +73,11 @@
       "verified": 1,
       "refuted": 0,
       "unverified": 3,
-      "tokens": 7854708,
-      "cacheReadTokens": 6673591,
-      "outputTokens": 134048,
-      "costUsd": 3.8507,
-      "costReported": 9,
+      "tokens": 8639112,
+      "cacheReadTokens": 7279832,
+      "outputTokens": 196722,
+      "costUsd": 6.0338,
+      "costReported": 12,
       "usageMissingRuns": 0,
       "byRole": {
         "screen": {
@@ -85,17 +89,21 @@
           "tokens": 102591
         },
         "attack": {
-          "steps": 3,
-          "tokens": 6354749
+          "steps": 4,
+          "tokens": 6903010
         },
         "review": {
+          "steps": 2,
+          "tokens": 232358
+        },
+        "cert-check": {
           "steps": 1,
-          "tokens": 104179
+          "tokens": 107964
         }
       },
-      "tokensPerVerified": 7854708,
+      "tokensPerVerified": 8639112,
       "solveRate": 0.25,
-      "cacheReadShare": 0.8496294197059904
+      "cacheReadShare": 0.8426597548451739
     }
   },
   "excludedFixtureRuns": 0,
@@ -147,11 +155,9 @@
       "runId": "20261215-071239-647a",
       "track": "open",
       "label": "unverified",
-      "tokens": 2868199,
+      "tokens": 3652603,
       "reasons": [
-        "parked at attack: attack did not finish (over-budget: claude stopped at 2632695 tokens, over the 2500000-token budget)",
-        "no Lean gate receipt",
-        "review missing",
+        "Lean gate missing",
         "a step ran over budget"
       ]
     },
