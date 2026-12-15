@@ -657,6 +657,7 @@ struct Tight {
     }
 };
 
+#ifndef QR_CONTROL
 int main(int argc, char** argv) {
     if (argc!=3) return 2;
     Tight ft(false),rt(true);
@@ -725,3 +726,35 @@ int main(int argc, char** argv) {
     if (!tests.eof() || cases==0) return 4;
     cout<<"All GB2312 cases excluded"<<endl;
 }
+
+#else
+// Feed the same interval checker a small alphabet known to admit
+// a 104-bit header plan. The Python driver checks the provenance
+// of every edge and the physical symbol separately.
+int main() {
+    Tight forward(false);
+    Pattern p;
+    if (!(cin>>p.headers>>p.cells>>p.minimum>>p.words>>p.t>>p.u>>p.d>>p.k>>p.ascii>>p.full))
+        return 2;
+    int page,mode,hit;
+    Mask mask;
+    string first,second;
+    while (cin>>first>>second>>page>>mode>>mask>>hit)
+        forward.add({unhex(first),unhex(second),mask,page,mode==4,bool(hit)},mode);
+    if (!cin.eof() || p.headers!=104 || !p.full || !p.d) return 3;
+    forward.precise=true;
+    forward.lim=p;
+    try {
+        forward.search(p);
+        return 4;
+    } catch (Tight::Candidate&) {
+        cout<<"Terminal at "<<p.cells<<" native cells in "<<forward.visits<<" visits"<<endl;
+    }
+    // A forward terminal in this alphabet must spend positive d.
+    p.d=0;
+    forward.lim=p;
+    try {forward.search(p);}
+    catch (Tight::Candidate&) {return 5;}
+    cout<<"No terminal with zero excess"<<endl;
+}
+#endif

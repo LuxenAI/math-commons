@@ -182,3 +182,16 @@ possible rounding residues, plus the five-letter example. The L, M, Q and H repl
 23, 14, 10 and 2 GB searches and 50, 64, 118 and 93 other patterns.
 The corresponding lower bounds are **642, 529, 427 and 341 bits**. The finite
 search is specific to the stated grammars. Historical priority is open.
+
+## Positive controls
+
+Run `python3 interval_controls.py` to check that the search can accept
+known solutions. The script verifies both actual symbols for each
+version-10 example, regenerates the transition catalogue, and checks
+the unique base factorization of the text and bytes. It feeds just
+the transitions found in that example into the forward interval
+checker. The checker can reuse those transitions freely. This checks
+the search separately from the fixed-input optimality certificates.
+All four tests reach a terminal with the measured counts and fail
+to reach one with d set to zero. Removing the positive terminal cost
+would contradict the forward catalogue.
