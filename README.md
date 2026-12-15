@@ -3,6 +3,7 @@
 For the opt-in optimizer with independent reader positions, start
 with [the 54.26% reduction](PULSE_EXIT.md), the
 [all-mode exact fit](ALL_MODES.md), the [three-character construction](LEAD_THREE.md),
+its [seven exact fills](LEAD_THREE_EXACT.md),
 the [four-character construction](LEAD_FOUR.md),
 its [setup minima](LEAD_SETUP.md), sharp bounds for
 [even](LAG_EVEN.md) and [odd](LAG_ODD.md) leads and the
@@ -39,6 +40,12 @@ python3 optimize.py ﾎﾃﾙ駅前馆 cec3d98977c7b0b9dd hotel.png --level Q
 python3 -m unittest test_emit test_paired -v
 python3 overlap_guard.py
 python3 offset_cost.py
+python3 block_floor.py
+python3 paired_versions.py
+python3 count_floor.py
+python3 queue_floor.py
+python3 lead_three.py
+python3 lead_three_exact.py
 python3 aggregate_bound.py
 python3 lead_setup.py
 python3 lead_four.py

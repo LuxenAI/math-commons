@@ -7,6 +7,16 @@ becomes [25-L](out/pulse-exit/exit-34-L-paired.png). The independent
 joint lower bound is 10,174 bits for versions 10–26. Both readers
 pass, with 34 data bits left.
 
+**[Seven exact fills in smaller grids](LEAD_THREE_EXACT.md)**
+
+One 196-character text fills 18-L, 21-M, 25-Q and 30-H exactly.
+Each saves one version. The byte spellings vary across levels and
+are fixed within each pair. The other examples include
+[30-M](out/lead-three-exact/exact-327-M-previous.png) →
+[25-M](out/lead-three-exact/exact-327-M-paired.png) with all
+8,000 data bits used. The [replay](out/replay-lead-three-exact.txt)
+checks both readers on all fourteen images.
+
 **[Three characters ahead in a complete QR](LEAD_THREE.md)**
 
 The [34-L](out/lead-three/three-17-L-previous.png) and
