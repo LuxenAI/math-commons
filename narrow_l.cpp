@@ -1155,6 +1155,17 @@ struct Tight {
                s.headers==52 && s.page==20 && s.mode==8 && !s.marked;
     }
 #endif
+#ifdef QR_FORWARD_M
+    // The refined pass tracks the first assignment separately.
+    // At a final C the remaining native count can no longer grow.
+    bool forwardM(int page,int j,int n,int joins) const {
+        static_assert(QR_NARROW==1457 && QR_MIDDLE==1728 && QR_FORWARD_M<554);
+        if (reverse || !precise || lim.full!=1 || lim.headers!=104 || j!=104 ||
+                !((page>=3 && page<=18) || (page>=21 && page<=24))) return false;
+        if (initialPage==26) return true; // U S G C or U G S C
+        return initialPage==29 && !lim.t && lim.cells-n>lim.u-joins+1;
+    }
+#endif
     void follow(const string& r, State s) {
 #ifdef QR_DOT_SOURCE
         if (!canSupplyDot(r,s)) return;
@@ -1730,6 +1741,9 @@ struct Tight {
             int d=s.d+e.d, k=s.k+e.k;
             int n=s.pairs+(!e.byte), m=s.count+e.byte;
             if (d>lim.d || k>lim.k || n>lim.cells || m>lim.words) return;
+#ifdef QR_FORWARD_M
+            if (forwardM(e.page,j,n,s.u+bool(common))) return;
+#endif
 #ifdef QR_REVPAIR
 #ifdef QR_SINGLE100
             if (lim.headers==100 && lim.d<=1) {

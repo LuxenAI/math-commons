@@ -121,6 +121,7 @@ python3 reverse_hanzi.py
 python3 utf8_76.py
 python3 forward_76.py
 python3 forward_m.py
+python3 forward_guard.py
 python3 forward_l.py
 python3 forward_l_ends.py
 python3 forward_l_repeat.py
