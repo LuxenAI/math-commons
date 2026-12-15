@@ -2,7 +2,7 @@
 
 Private reconstruction on a fresh workspace. The earlier private history
 was unavailable here. This checkout is standalone. Start with
-[the short results](results.md), [the sharp version 1 bound](V1.md)
+[the short results](results.md), [the sharp bounds through version 2-M](BOUND224.md)
 and [the broader fixed-input proof](PROJECTION.md).
 
 ## Reproduce
@@ -24,6 +24,10 @@ python3 explore.py --scan
 python3 dot.py
 python3 search_labels.py
 python3 frontier.py
+python3 implicit_v2.py --wide
+python3 onset.py
+python3 dot_starter.py
+python3 bound224.py
 python3 projection.py
 python3 projection.py --all
 ```
