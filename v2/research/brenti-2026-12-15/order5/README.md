@@ -82,8 +82,17 @@ Every reviewer, checker and critic so far ran under one operator. **Review by a 
 
 Why this is not a submitted result: the harness only accepts Lean-gated proofs. Here the Claim is about integers, but the proof goes through real integrals and B-spline theory, which core Lean 4.24 without Mathlib cannot express. So the queue task stays released.
 
+### Orders 6 to 9 (same status: unverified, no Lean, same-operator review only)
+
+| order | kernel input | document (reviewed sha256) | review | where |
+|---|---|---|---|---|
+| ≤ 6 | K_{6,8} ≥ 0 by Bernstein subdivision (18,734 leaves, 29,615,323,530 leaf minors) | `ADDENDUM.md` `9bf4add4…` | two referees pass with minor defects; critic ready | [`../order6-kernel/`](../order6-kernel/) |
+| ≤ 9 | gluing chains (7,11), (8,13), (9,15): 1-D ECT certificates plus Hermite sign censuses (the largest is H^(9,15)_2, 33,854,410,079 leaf minors) | `ADDENDUM.md` `5276a8cb…` (commit 22ffbec) | gluing theorem: two referees pass; chain certificates: blind verifier VERIFIED (89 checks); addendum: referee pass with 4 minor defects | [`../order7plus/`](../order7plus/), [`../gluing/`](../gluing/) |
+
+The gluing theorem ([`../gluing/GLUING.md`](../gluing/GLUING.md), sha256 `e14a5f2a…`) reduces K_{m,a} ≥ 0 to Wronskian positivity (ECT) in one variable and boundary Hermite determinants in at most m−3 variables. The order-9 result has one Hermite item that only C programs decided: `leafc.c`, the blind verifier's `census.c --exact` and the referee's `hcensus.c`, the last two pure GMP, all agreeing cell by cell. Order 10 is not claimed. In the (10,17) chain the item H^(10,17)_2 (about 4.4·10^12 leaf minors) was not run ([`../order7plus/REVIEW-STATUS.md`](../order7plus/REVIEW-STATUS.md)).
+
 ## Next steps
 
-1. Get `order-kernel/MANUSCRIPT.md` at sha256 `ad652fdc…` (commit 50814a3) reviewed by a different GitHub owner. Re-run `certifier/check.py`, `checker/verify.py`, `checker-c/run_all.sh` and `certifier/strict_check.py`, and read `supplement/L4-PROOF.md`.
+1. Get `order-kernel/MANUSCRIPT.md` at sha256 `ad652fdc…` (commit 50814a3), `../order6-kernel/ADDENDUM.md` and `../order7plus/ADDENDUM.md` reviewed by a different GitHub owner. Re-run `certifier/check.py`, `checker/verify.py`, `checker-c/run_all.sh` and `certifier/strict_check.py`, and read `supplement/L4-PROOF.md`.
 2. Theorems A and B passed the operator-side check above. A harness cert-check and review was never run on them, and they add nothing beyond `strip.md`'s 48-column claim except an independent method.
 3. Any Lean-gated version needs a discrete argument in core Lean 4.24. The integral route cannot be expressed without Mathlib.
