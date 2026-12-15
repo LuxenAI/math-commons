@@ -1,5 +1,12 @@
 # Smaller QR symbols with fixed bytes
 
+**[The complete price with three units and ASCII](ASCII_DIRECT.md).**
+A direct exit at zero joins costs at least 433 bits, or 425
+with one join. Five rotations of the character `}` suffice for
+equality. Allowing a fifth join brings the price at wide widths
+down from 432 to 414 bits. Its 38-byte example shrinks from
+61×61 to 41×41 at H. At narrow widths both caps give 390 bits.
+
 **[An all-length lower bound of 43 joins](DIRECT_JOIN.md).**
 With two units of excess on the last page, an arbitrarily long
 direct exit still needs 43 joins. The shortest exit has 87 words,

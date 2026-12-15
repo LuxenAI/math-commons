@@ -46,6 +46,55 @@ string unhex(const string& src) {
 size_t bucket(string_view s) {
     return hash<string_view>{}(s) & ((1U<<27)-1);
 }
+// A forward queue L and the later queue q obey L+Y=X+q.
+// Here Y starts with the bridge into the reverse table. If q
+// contains bytes of L, those bytes form a proper suffix of L.
+// Use the same one-sided membership test as for the bridge.
+vector<bool> suffix;
+bool supported(string_view q,int p,int room) {
+    int page=p/16;
+    // From the bridge on, no change into p's page can fit.
+    if(room>=12+header(p))return true;
+    unsigned bit=1U<<page;
+    while(room>=0) {
+        int n=q.size(),len=1;
+        if(n<=1)return true;
+        unsigned char b=q.back();
+        int cost=8;
+        if(page==28 || page==20) {
+            // Allow ambiguity between a low trail and ASCII, and
+            // between a Shift JIS singleton and a two-byte trail.
+            if(b<128 || (singletons[b]&bit))return true;
+            len=2;
+            cost=13;
+        }else if(b<128){
+            cost=3;
+        }else if(page==29 || page==30) {
+            len=2;
+            cost=13;
+        }else if(page==26) {
+            // Walk backward over UTF-8 tails, including words outside
+            // the catalogue. A partial leading word is free.
+            int j=n;
+            while(j>0 && (q[j-1]&192)==128 && n-j<4)--j;
+            if(!j)return true;
+            len=n-j+1;
+            int hi=(unsigned char)q[j-1];
+            if(len<2 || len>4 || (len==2 ? hi<194 || hi>223 :
+                 len==3 ? hi<224 || hi>239 : hi<240 || hi>244))return false;
+            cost=8*len;
+        }else if(!(singletons[b]&bit))return false;
+        if(n<=len)return true;
+        if(len==2 && page!=26 &&
+           !(endings[256*(unsigned char)q[n-2]+b]&bit))return false;
+        q.remove_suffix(len);
+        // This could be the bridge itself, whose data is already
+        // paid by the crossing step. Otherwise spend its data now.
+        if(suffix[bucket(q)])return true;
+        room-=cost;
+    }
+    return false;
+}
 template<class F>
 void neighbors(const Table& idx,const string& q,bool rev,F consume,const vector<bool>* possible=nullptr,int budget=100) {
     int n=q.size();
@@ -92,13 +141,7 @@ Rows search(const Table& index,const vector<Rule>& starts,int cap,bool rev,int b
         // A prefix starts with at least one declaration and data
         // header and pays at least twelve bits per unit of growth.
         if(rev && int(q.size())*12+24+c>bound)return;
-        // This state must still have the bridge word on its left.
-        // If no declaration change fits, that word must be on p's
-        // page, or be ASCII. UTF-8 can also end in a longer word.
-        if(rev && price_ascii && c+12+header(p)>cap && p/16!=26 &&
-           q.size()>=2 && (unsigned char)q.back()>=128 &&
-           !((singletons[(unsigned char)q.back()] | endings[last_pair(q)]) & (1U<<(p/16))))
-            return;
+        if(rev && price_ascii && !supported(q,p,cap-c))return;
         auto& row=best[q];
         for(auto& [a,b]:row)if(a==p) {
             if(b<=c)return;
@@ -132,8 +175,8 @@ int main(int argc,char**argv) {
         case 233:split=128;break;
         case 234:band=2;split=134;break;
         case 268:split=158;break;
-        case 310:band=1;split=171;break;
-        case 312:band=2;split=173;break;
+        case 302:band=1;split=161;break;
+        case 304:band=2;split=163;break;
         default:return 2;
     }
     price_ascii=bound>=268;
@@ -179,6 +222,11 @@ int main(int argc,char**argv) {
     // Join a prefix up to split, one additional scalar, then a tail
     // priced backward. Include the zero-additional-scalar case too.
     Rows left=search(f,starts,split,false,bound);
+    if(price_ascii){
+        suffix.resize(1U<<27);
+        for(auto& [q,row]:left)for(size_t j=1;j<q.size();j++)
+            suffix[bucket(string_view(q).substr(j))]=true;
+    }
     Rows right=search(r,targets,bound-split,true,bound);
     vector<bool> possible(1U<<27);
     for(auto& [q,row]:right)for(size_t i=1;i<=min(q.size(),size_t(4));i++)
