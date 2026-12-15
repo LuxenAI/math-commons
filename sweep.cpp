@@ -21,6 +21,9 @@ using namespace std;
 #if defined(QR_Q12) && !defined(QR_Q7)
 #error QR_Q12 also requires QR_Q7
 #endif
+#if defined(QR_FIVE) && (!defined(QR_H7) || defined(QR_Q7))
+#error QR_FIVE requires QR_H7 and ordinary prices
+#endif
 using Mask=uint32_t;
 struct Edge {
     string x,y;
@@ -164,7 +167,12 @@ struct Search {
     using Row=unordered_map<State,int,Hash>;
     vector<Row> rows;
     // Past this point the unbounded calculation tracks only p modulo 8.
+#ifdef QR_FIVE
+    // See PERIOD_FIVE.md. Preserve the finite equality prices.
+    static constexpr int seam=801;
+#else
     static constexpr int seam=seamPrice;
+#endif
     array<Row,8> reached;
     deque<tuple<State,int,int>> pending;
 #ifdef QR_H7
@@ -315,6 +323,12 @@ struct Search {
     }
     static int bucket(int p) {return scoreOnly?0:p%8;}
     void put(int p,int f,State s) {
+#ifdef QR_FIVE
+        // Every extra Byte byte still missing costs 24 score units.
+        int reserved=f+24*(5-s.extra);
+        if(reserved>budget)return;
+        if(!s.dot && reserved+(s.page==30?108:220)>budget)return;
+#endif
         if(f>budget || (!periodic && p>cap)) return;
         if(pressure && lastPage(s,f) && singlePage(s.page)) {
             auto& pot=potentials[s.page];
@@ -406,9 +420,17 @@ struct Search {
         int c=p+step;
         if(!periodic && c>cap) return;
         Mask common=s.mask&t.mask;
+#ifdef QR_FIVE
+        // The flagged opening costs 48. The next high word determines
+        // whether the initial strict pair is a separate greedy run.
+        if(p==48 && common)isolated=false;
+#endif
         int g=f+unitScore(t,step,common!=0);
         assert(g>=f);
         if(g>budget) return;
+#ifdef QR_FIVE
+        if(g+24*(5-extra)>budget)return;
+#endif
         string z=s.r+t.y;
         bool hit=s.dot||t.dot;
         if(t.x.size()>=z.size()) {
@@ -482,7 +504,11 @@ struct Search {
 #endif
             put(p,unitScore(t,p,false),{r,t.mask,t.page,t.mode,t.mode,false,cross
 #ifdef QR_H7
+#ifdef QR_FIVE
+                ,extra,t.x=="\xe9\xac" && t.page==26 && t.y=="\xe9\xac\xaf"
+#else
                 ,extra,false
+#endif
 #endif
                 });
         }
@@ -541,6 +567,10 @@ int main(int argc,char** argv) {
     while(cin>>x>>y>>e>>m>>mask>>flag)
         all.push_back({unhex(x),unhex(y),e,m,mask,bool(flag)});
     if(!cin.eof() || all.size()<100000) return 3;
+#ifdef QR_FIVE
+    static_assert(QR_H7==5 && scale==4 && !scoreOnly);
+    if(!periodic || budget!=534 || argc!=4)return 2;
+#endif
     for(int dir:{1,-1}) {
         Search search(dir,cap,budget);
         search.periodic=periodic;

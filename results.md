@@ -29,6 +29,15 @@ The [449-bit example](out/period-four/449-expanded.png) takes a
 gives sharp maxima 32n−80 for X and 24n−193 for X−Y,
 where n = floor((C−113)/8).
 
+**[Exactly sixteen prices reach the five-extra-byte bound](PERIOD_FIVE.md)**
+With t=5 and X ≥ 357 the sharp bound is **4Y−X ≥ 535**.
+Equality occurs at 577 through 697 in steps of eight. At every
+tie the strict Byte cover can save three bits by switching the
+initial 鬯 to Kanji. All 128 symbols passed both readers.
+The [577-bit plan](out/period-five/577-L-expanded.png) takes
+a [1,773-bit input](out/period-five/577-L-strict.png) from
+version 9-L to 4-L.
+
 **[A sharp extension bound at 10-M](PREFIX_23.md)**
 Fix a particular 23-scalar and 42-byte prefix. No choice of
 segmentation or continuation beats **575 bits** under the

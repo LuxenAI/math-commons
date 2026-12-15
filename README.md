@@ -56,6 +56,7 @@ python3 period_q_all.py
 python3 period_m.py
 python3 period_l.py
 python3 period_four.py
+python3 period_five.py
 python3 prefix_23.py
 python3 dot_starter.py
 python3 bound224.py
