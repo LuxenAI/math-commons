@@ -71,7 +71,7 @@ prefix before ط and ASCII at both ends. Four [679-bit examples](FORWARD_L_ENDS.
 fill version 9-L exactly in the base spelling, one bit short of
 requiring version 10.
 For [the opposite order](SWAP_L.md), with the two Hanzi roles
-reversed and optional ASCII ends, at least 669 bits are necessary.
+reversed and optional ASCII ends, at least 671 bits are necessary.
 
 **[The complete price with three units and ASCII](ASCII_DIRECT.md).**
 A direct exit at zero joins costs at least 433 bits, or 425

@@ -103,6 +103,15 @@ struct Hash{
 using Layer=unordered_map<State,int,Hash>;
 int closed(int run,int mask){return max(0,3*run-4*int(mask==GB));}
 bool allowed(const State &k,int z,int b,int s);
+#ifdef QR_SWAP_L
+// When a pure block becomes mixed, the Byte header is unavoidable.
+// Charge its full native opening before allowing any middle credit.
+int trim(const State &k) {
+    assert(k.run>0 && (k.mask==GB || k.mask==SJ));
+    int bonus=k.mask==GB?2:6;
+    return bonus+(asciiEnds?3*k.run:min(3*k.run,20-bonus));
+}
+#endif
 void put(Layer &out,State const &u,int paid,Edge const &e,int phase,bool terminal,int b=0,int s=0){
     const string z=u.q+e.y;
     if(!z.starts_with(e.x) || (z.size()==e.x.size())!=terminal)return;
@@ -111,9 +120,19 @@ void put(Layer &out,State const &u,int paid,Edge const &e,int phase,bool termina
     if(!both)dx+=closed(u.run,u.mask);
     int run=0;
     if(e.hanzi || (e.pages==SJ && e.x.size()==2)){
+#ifdef QR_SWAP_L
+        if(!both)dz+=e.hanzi?5:9;
+        else if(u.run>0 || !asciiEnds)dz+=3;
+        run=!both?1:u.run>0?u.run+1:-1;
+    }else if(e.pages==GB || e.pages==SJ){
+        if(both && u.run>0)dz-=trim(u);
+        run=-1;
+    }
+#else
         dz+=(both && u.run>0)?3:e.hanzi?5:9;
         run=!both?1:u.run>0?u.run+1:-1;
     }else if(e.pages==GB || e.pages==SJ)run=-1;
+#endif
     State v{z.substr(e.x.size()),both?both:e.pages,dx,run,phase};
     if(b && !allowed(v,dz,b,s))return;
     auto [it,inserted]=out.try_emplace(move(v),dz);
@@ -192,7 +211,7 @@ void prepare(int s){
 }
 // The open native block can stay pure or become mixed. A mixed
 // continuation spends another join and loses the initial bonus.
-// Before U is finished, allowed() retains the weaker original test.
+// At L, test the same alternatives inside U as well.
 bool possible(const State &k,int f,int n,bool final,int r){
     if(r<0)return false;
     assert(r<R);
@@ -201,7 +220,7 @@ bool possible(const State &k,int f,int n,bool final,int r){
     int pure=k.dx+closed(k.run,k.mask);
     if(pure<D && f>=row[pure])return true;
     if(k.run<=0 || k.dx+24>=D)return false;
-    return f+32-(k.mask==GB?2:6)>=row[k.dx+24];
+    return f+32-trim(k)>=row[k.dx+24];
 #else
     return k.dx<D && f>=row[k.dx];
 #endif
@@ -331,10 +350,21 @@ short pending[bmax+1][limit][residuals][D][limit];
 bool allowed(const State &k,int z,int b,int s){
     if(k.dx>=D)return false;
     assert(int(k.q.size())<=b-s && k.q.size()<residuals);
+#ifdef QR_SWAP_L
+    auto &entry=pending[b][s][k.q.size()];
+    if(z<entry[k.dx][0])return false;
+    int u=beforeDot(k.q);
+    if(u>=limit)return false;
+    int pure=k.dx+closed(k.run,k.mask);
+    if(pure<D && z>=entry[pure][u])return true;
+    return k.run>0 && k.dx+24<D && z+32-trim(k)>=entry[k.dx+24][u];
+#else
     auto &entry=pending[b][s][k.q.size()][k.dx];
     if(z<entry[0])return false;
     int u=beforeDot(k.q);
     return u<limit && z>=entry[u];
+#endif
+
 }
 void plan(int biggest){
     memset(pending,0x3f,sizeof(pending));
