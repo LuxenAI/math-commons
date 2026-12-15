@@ -143,6 +143,7 @@ python3 forward_l_any.py
 python3 forward_l_many.py
 python3 forward_l_prefix.py
 python3 forward_l_runs.py
+python3 forward_l_ugsc.py
 python3 hanzi_swap.py
 python3 swap_price.py
 python3 dot_reach.py

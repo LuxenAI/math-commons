@@ -16,6 +16,14 @@ bits or more. At H the [1,271-bit version 13](out/period-budget/68-H-strict.png)
 shrinks to [955 bits in version 10](out/period-budget/68-H-expanded.png).
 See [all twelve pairs and 223 construction checks](out/replay-period-budget.txt).
 
+**[A 681-bit minimum across both Hanzi orders at 10-L](FORWARD_L_UGSC.md)**
+Start with UTF-8, use both declared Hanzi assignments with a shared
+middle dot, then end on one single-byte page. The opposite order
+from the 681-bit example also needs at least 681 bits. The
+[complete replay](out/replay-forward-l-ugsc.txt) ruled out all 625,743
+final tests through 680. With three or more Hanzi runs the lower bound
+is 686. The [681-bit input](681_L.md) remains sharp over this family.
+
 **[Two 438-bit symbols with different intermediate assignments](WORDS100.md)**
 At Q a [920-bit strict QR](out/words100/20-Q-strict.png) falls from
 version 9 to [version 5](out/words100/20-Q-expanded.png). Both readers
