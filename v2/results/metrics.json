@@ -2,41 +2,41 @@
   "headline": "tokens per verified result",
   "definition": "all input (uncached, cache-write, cache-read) plus output tokens reported by the runtimes, over every counted run, divided by runs labelled verified",
   "overall": {
-    "runs": 7,
+    "runs": 9,
     "verified": 4,
     "refuted": 0,
-    "unverified": 3,
-    "tokens": 12088464,
-    "cacheReadTokens": 10409559,
-    "outputTokens": 209302,
-    "costUsd": 6.2503,
-    "costReported": 13,
+    "unverified": 5,
+    "tokens": 14179041,
+    "cacheReadTokens": 11940058,
+    "outputTokens": 325341,
+    "costUsd": 9.6682,
+    "costReported": 20,
     "usageMissingRuns": 2,
     "byRole": {
       "audit-statement": {
-        "steps": 5,
-        "tokens": 327940
+        "steps": 6,
+        "tokens": 409521
       },
       "attack": {
-        "steps": 11,
-        "tokens": 9972276
+        "steps": 12,
+        "tokens": 11239764
       },
       "review": {
-        "steps": 4,
-        "tokens": 387095
+        "steps": 5,
+        "tokens": 430155
       },
       "screen": {
-        "steps": 4,
-        "tokens": 1293189
+        "steps": 6,
+        "tokens": 1854808
       },
       "cert-check": {
-        "steps": 1,
-        "tokens": 107964
+        "steps": 3,
+        "tokens": 244793
       }
     },
-    "tokensPerVerified": 3022116,
-    "solveRate": 0.5714285714285714,
-    "cacheReadShare": 0.8611151094134044
+    "tokensPerVerified": 3544760,
+    "solveRate": 0.4444444444444444,
+    "cacheReadShare": 0.8420920709658714
   },
   "tracks": {
     "benchmark": {
@@ -69,41 +69,41 @@
       "cacheReadShare": 0.8021148716936354
     },
     "open": {
-      "runs": 4,
+      "runs": 6,
       "verified": 1,
       "refuted": 0,
-      "unverified": 3,
-      "tokens": 11156398,
-      "cacheReadTokens": 9661935,
-      "outputTokens": 196939,
-      "costUsd": 6.0338,
-      "costReported": 12,
+      "unverified": 5,
+      "tokens": 13246975,
+      "cacheReadTokens": 11192434,
+      "outputTokens": 312978,
+      "costUsd": 9.4518,
+      "costReported": 19,
       "usageMissingRuns": 0,
       "byRole": {
         "screen": {
-          "steps": 4,
-          "tokens": 1293189
+          "steps": 6,
+          "tokens": 1854808
         },
         "audit-statement": {
-          "steps": 3,
-          "tokens": 102591
+          "steps": 4,
+          "tokens": 184172
         },
         "attack": {
-          "steps": 5,
-          "tokens": 9420296
+          "steps": 6,
+          "tokens": 10687784
         },
         "review": {
-          "steps": 2,
-          "tokens": 232358
+          "steps": 3,
+          "tokens": 275418
         },
         "cert-check": {
-          "steps": 1,
-          "tokens": 107964
+          "steps": 3,
+          "tokens": 244793
         }
       },
-      "tokensPerVerified": 11156398,
-      "solveRate": 0.25,
-      "cacheReadShare": 0.8660443092833368
+      "tokensPerVerified": 13246975,
+      "solveRate": 0.16666666666666666,
+      "cacheReadShare": 0.8449048933813191
     }
   },
   "excludedFixtureRuns": 0,
@@ -143,6 +143,18 @@
       ]
     },
     {
+      "problem": "brenti-derangement-tn3",
+      "runId": "20261215-080800-f44a",
+      "track": "open",
+      "label": "unverified",
+      "tokens": 295551,
+      "reasons": [
+        "parked at screen: screen verdict uncertain: I found no source that proves or refutes total nonnegativity of order 3 for the derangement–excedance triangle d. The nearby literature has moved, though. A 2026 preprint, Jianxi Mao's \"Eulerian triangle is totally positive of order 3\" (arXiv 2608.29224, found only through search snippets), claims that every admissible minor of order at most 3 of the Eulerian triangle E is strictly positive. It credits GPT-5.6 Sol and Rethlas for computer assistance. If that holds, Brenti's order-3 conjectures for E, which the problem gives as its motivation, are already covered. That would remove most of the \"why it matters\" argument. It would not settle the d-statement, because E = P·d does not imply total nonnegativity of d. Mao's route to E is unknown to me, since I could not read the paper. It may go through d or a similar factorization, and it may prove d TN3 along the way. I could not fetch arXiv full texts (the proxy refused the connections), so I could not check whether Mao treats d, or whether E = P·d appears there. I found no entry for d in a tracker, MathOverflow, or Zenodo, and found no source calling d's order-3 conjecture open or resolved. The problem is well posed and nontrivial. The recurrence matches OEIS A046739 and the stated rows. As a check I computed all 132,496 3×3 minors for rows and columns 0..13 using the stated recurrence. None was negative, so there is no small counterexample. Treat this as uncertain, leaning eligible. First read Mao's paper to see whether it proves TN3 for d. If it does, the status is known. Order 2 for d is known (Gu–Wang).",
+        "no Lean gate receipt",
+        "review missing"
+      ]
+    },
+    {
       "problem": "brenti-monotone-2",
       "runId": "20261215-070105-0a82",
       "track": "open",
@@ -159,6 +171,17 @@
       "reasons": [
         "Lean gate missing",
         "a step ran over budget"
+      ]
+    },
+    {
+      "problem": "brenti-order5",
+      "runId": "20261215-073521-c4e1",
+      "track": "open",
+      "label": "unverified",
+      "tokens": 1795026,
+      "reasons": [
+        "Lean gate missing",
+        "review fail"
       ]
     },
     {
