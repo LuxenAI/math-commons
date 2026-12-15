@@ -48,12 +48,17 @@ def M_exact(q, x):
 
 def M_exact_cdb(q, x):
     """Independent evaluator: Cox-de Boor recursion (q-1)M_q(x) = x M_{q-1}(x) + (q-x) M_{q-1}(x-1)."""
-    x = Fraction(x)
+    return _cdb(q, Fraction(x))
+
+
+@lru_cache(maxsize=None)
+def _cdb(q, x):
+    # memoised recursion (the plain recursion makes ~2^q calls)
     if q == 1:
         return Fraction(1) if 0 <= x < 1 else Fraction(0)
     if x < 0 or x >= q:
         return Fraction(0)
-    return (x * M_exact_cdb(q - 1, x) + (q - x) * M_exact_cdb(q - 1, x - 1)) / (q - 1)
+    return (x * _cdb(q - 1, x) + (q - x) * _cdb(q - 1, x - 1)) / (q - 1)
 
 
 def poly_eval(p, t):

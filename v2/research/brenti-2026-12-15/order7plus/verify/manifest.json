@@ -1,0 +1,21 @@
+{
+  "claim": "The hypotheses (A_mu) and (C_mu) of GLUING.md Corollary 5.1 hold along the chains for (m,a0) = (7,11), (8,13), (9,15)",
+  "certificates": [
+    "../certs/chain_m7_a11.json",
+    "../certs/chain_m8_a13.json",
+    "../certs/chain_m9_a15_leafc.json",
+    "../certs/leafc_m7_a11_P.json",
+    "../certs/leafc_m7_a11_F.json",
+    "../certs/leafc_m8_a13_P.json",
+    "../certs/leafc_m8_a13_F.json",
+    "../certs/leafc_m9_a15_F.json"
+  ],
+  "statement": "../../gluing/GLUING.md (sections 1, 4.0 statement, 5.1 statement)",
+  "verifier": {
+    "path": "verify.py",
+    "command": ["python3", "-I", "-B", "verify.py"],
+    "helper": "census.c (compiled at run time with gcc and GMP)",
+    "run_id": null,
+    "note": "No manifest existed in ../; this file was created by the verifier step. run_id was not supplied to this step."
+  }
+}

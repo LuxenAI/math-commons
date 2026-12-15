@@ -29,7 +29,7 @@ Reduction used by the certifier (all exact):
      Then H > 0 at every point of the leaf region that lies in D: a point of D in the leaf region has, for
      each group, either t_1 > 0, or t_1 = 0 at a non-integer left end; the minors allowed in (ii) all
      appear (with a positive weight) in the expansion at that point, and all other terms are >= 0.
-The certificate lists, for every top cell, the preorder split tree; `check_hermite.py` re-checks it by an
+The certificate lists, for every top cell, the preorder split tree; `check_chain.py` (check_hermite) re-checks it by an
 independent route (no projection; full (mu-1)x(mu-1) determinants; Fraction Bernstein coefficients).
 """
 from fractions import Fraction

@@ -9,7 +9,7 @@ Every item is evaluated (the run does not stop at the first failure), so a faili
 hypotheses.  Output: certs/chain_m{m}_a{a0}.json (deterministic: sorted keys, no timings) and a log line per
 item on stdout.
 
-Usage:  python3 -I -B chain.py m a0 [--maxlevel L] [--samples S]
+Usage:  python3 -I -B chain.py m a0 [--maxlevel L] [--samples S] [--engine python|leafc] [--skip mu,n0 ...]
 """
 import sys, os, json, random, time
 from fractions import Fraction
@@ -33,7 +33,7 @@ def sample_points(item, n, seed):
     return pts
 
 
-def run_chain(m, a0, maxlevel=hermite.MAXLEVEL, samples=40, log=print):
+def run_chain(m, a0, maxlevel=hermite.MAXLEVEL, samples=40, log=print, engine='python', skip=()):
     out = {'target': [m, a0], 'stages': [], 'items': [], 'convention':
            'GLUING.md Corollary 5.1: stage (mu, b) with b = a0 + m - mu; (A) ECT(mu,b) for mu>=2; '
            '(C) H^{(mu,b)}_{n0-1} > 0 on D^{(mu,b)}_{n0} for 3 <= n0 <= mu-1'}
@@ -57,8 +57,26 @@ def run_chain(m, a0, maxlevel=hermite.MAXLEVEL, samples=40, log=print):
         b = a0 + m - mu
         for n0 in range(3, mu):
             t = time.time()
+            if (mu, n0) in skip:
+                out['items'].append({'item': 'C', 'mu': mu, 'b': b, 'n0': n0, 'N': mu - n0, 'pass': False,
+                                     'not_attempted': True})
+                allpass = False
+                log(f'(C) H^({mu},{b})_{n0 - 1}, N={mu - n0}: NOT ATTEMPTED (skipped by request)')
+                continue
             it = hermite.HermiteItem(mu, b, n0)
-            r = hermite.certify_item(it, maxlevel=maxlevel)
+            if engine == 'python':
+                r = hermite.certify_item(it, maxlevel=maxlevel)
+            else:
+                # leafc.c census of the same projected leaf minors (route P of run_leafc.py), top cells only
+                import run_leafc
+                rc = run_leafc.run_item(mu, b, n0, 'P')
+                r = {'item': 'C', 'mu': mu, 'b': b, 'n0': n0, 'N': it.N, 'd': it.d, 'G': it.G,
+                     'pivot_rows': it.P, 'kappa_sign': it.kappa_sign, 'F': it.F, 'tops': rc['tops'],
+                     'trees': rc['trees'], 'pass': rc['pass'], 'engine': 'leafc route P',
+                     'stats': {'leaves': rc['stats']['leaves'], 'minors': rc['stats']['minors'],
+                               'zero_minors': rc['stats']['zero_minors'], 'split_nodes': 0, 'maxlevel': 0,
+                               'fallback': rc['stats']['fallback'], 'pruned_zero': rc['stats']['pruned_zero']},
+                     'failures': [x for x in rc['leaf_results'] if not x['pass']]}
             # exact sampling cross-check (not part of the proof)
             pts = sample_points(it, samples, seed=1000 * mu + 10 * b + n0)
             neg = []
@@ -73,11 +91,14 @@ def run_chain(m, a0, maxlevel=hermite.MAXLEVEL, samples=40, log=print):
                 f'tops={len(r["tops"])} stats={r["stats"]} samples<=0: {len(neg)}/{len(pts)} '
                 f'fail={r["failures"][:1]} [{time.time() - t:.1f}s]')
     out['pass'] = bool(allpass)
+    out['hermite_engine'] = engine
     out['summary'] = [
         ({'item': 'ECT', 'mu': r['mu'], 'b': r['b'], 'pass': r['pass'], 'leaves': r['leaves']}
          if r['item'] == 'ECT' else
-         {'item': 'C', 'mu': r['mu'], 'b': r['b'], 'n0': r['n0'], 'N': r['N'], 'pass': r['pass'],
-          'tops': len(r['tops']), **r['stats']})
+         ({'item': 'C', 'mu': r['mu'], 'b': r['b'], 'n0': r['n0'], 'N': r['N'], 'pass': False,
+           'not_attempted': True} if r.get('not_attempted') else
+          {'item': 'C', 'mu': r['mu'], 'b': r['b'], 'n0': r['n0'], 'N': r['N'], 'pass': r['pass'],
+           'tops': len(r['tops']), **r['stats']}))
         for r in out['items']]
     return out
 
@@ -87,12 +108,15 @@ if __name__ == '__main__':
     m, a0 = int(args[0]), int(args[1])
     maxlevel = int(args[args.index('--maxlevel') + 1]) if '--maxlevel' in args else hermite.MAXLEVEL
     samples = int(args[args.index('--samples') + 1]) if '--samples' in args else 40
+    engine = args[args.index('--engine') + 1] if '--engine' in args else 'python'
+    skip = {tuple(map(int, args[i + 1].split(','))) for i, a in enumerate(args) if a == '--skip'}
     t0 = time.time()
-    res = run_chain(m, a0, maxlevel=maxlevel, samples=samples, log=lambda s: print(s, flush=True))
+    res = run_chain(m, a0, maxlevel=maxlevel, samples=samples, log=lambda s: print(s, flush=True), engine=engine, skip=skip)
     here = os.path.dirname(os.path.abspath(__file__))
-    fn = os.path.join(here, 'certs', f'chain_m{m}_a{a0}.json')
+    tag = '' if engine == 'python' else '_leafc'
+    fn = os.path.join(here, 'certs', f'chain_m{m}_a{a0}{tag}.json')
     with open(fn, 'w') as f:
         json.dump(res, f, sort_keys=True, separators=(',', ':'))
         f.write('\n')
     print(f'CHAIN ({m},{a0}): {"ALL HYPOTHESES CERTIFIED" if res["pass"] else "NOT CERTIFIED"} '
-          f'-> certs/chain_m{m}_a{a0}.json [{time.time() - t0:.0f}s]', flush=True)
+          f'-> certs/chain_m{m}_a{a0}{tag}.json [{time.time() - t0:.0f}s]', flush=True)
