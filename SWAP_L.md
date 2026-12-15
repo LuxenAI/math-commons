@@ -1,6 +1,6 @@
 # A lower bound on the C G S U order at 10-L
 
-**At least 671 bits are needed** in the [C G S U
+**At least 673 bits are needed** in the [C G S U
 family](SWAP_PRICE.md) if the optimized base first fits version
 10-L. The four nonempty segments in physical order use a declared
 single-byte page, ordinary Hanzi, shared Hanzi containing a middle
@@ -12,7 +12,7 @@ Attainment and historical priority are open.
 ## Capacities and coverage
 
 Take x = 1,857 and z = 2,192. A counterexample needs narrow base
-price X ≥ x, middle base price Z ≤ z and expanded price Y ≤ 670.
+price X ≥ x, middle base price Z ≤ z and expanded price Y ≤ 672.
 Use m C words, n total Hanzi cells, and b bytes in s UTF-8 scalars,
 counting only the non-ASCII words. Put N = m+2n+b and T = m+n+s.
 The [alignment proof](SWAP_PRICE.md#2-alignment-can-occur-only-on-the-outside)
@@ -30,13 +30,13 @@ replacing them with additional C words. If reserving a leading
 implicit Latin-1 word, decrease Y, x and z by 8, 20 and 28 before
 testing the rest. This subtracts a singleton, leaves excess
 unchanged and preserves the modulo-three calculation on the active
-part. The two runs retain 763 and 541 count profiles respectively.
+part. The two runs retain 913 and 658 count profiles respectively.
 
-With ASCII allow q = 670−104−8(m+b)−13n bits for all remaining
-data and headers. Require q ≥ 8 and g+q ≥ x. This leaves 3,608
-count profiles with at least 22 C words and at most 28 UTF-8 bytes.
+With ASCII allow q = 672−104−8(m+b)−13n bits for all remaining
+data and headers. Require q ≥ 8 and g+q ≥ x. This leaves 3,968
+count profiles with at least 19 C words and at most 28 UTF-8 bytes.
 The smaller of the [two implicit copy bounds](SWAP_PRICE.md#with-ascii)
-is at most 1,511 bits. The [ASCII width test](SWAP_PRICE.md#5-aligned-ends-with-arbitrary-ascii)
+is at most 1,531 bits. The [ASCII width test](SWAP_PRICE.md#5-aligned-ends-with-arbitrary-ascii)
 therefore applies. The driver checks the table sizes against all
 counts. The allowance W for the two ASCII ends can be reduced to q.
 
@@ -138,9 +138,9 @@ control with discounts 98 and 186.
 
 | Case | UTF-8 byte cap | Nonempty layers | C visits | Terminal contacts |
 |---|---:|---:|---:|---:|
-| Ordinary | 26 | 53 | 155,701 | 0 |
-| Latin-1 reserved | 22 | 40 | 68,380 | 0 |
-| With ASCII | 28 | 47 | 7,571 | 0 |
+| Ordinary | 26 | 55 | 555,340 | 0 |
+| Latin-1 reserved | 24 | 47 | 113,097 | 0 |
+| With ASCII | 28 | 53 | 57,113 | 0 |
 
 The [replay](out/replay-swap-l.txt) counts raw contacts before any
 final filtering. Every case finishes with zero.

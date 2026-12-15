@@ -196,7 +196,7 @@ def search(level,y,*,tight=False,subset=None):
         flags.extend(['-DQR_ISOLATED16','-DQR_SPAN35','-DQR_PRE30','-DQR_TWOEND','-DQR_ZERO35','-DQR_END_H','-DQR_FIND35','-DQR_LATE4','-DQR_K_TOUCH','-DQR_GBMARK','-DQR_TERMINAL83','-DQR_POSITION','-DQR_HKS32','-DQR_DOT_SOURCE'])
     if level == 'M' and 547 <= y < 554:
         flags.append(f'-DQR_FORWARD_M={y}')
-    if level in 'LMQ' and {'Q':447,'M':546,'L':659}[level] <= y < {'Q':460,'M':555,'L':671}[level]:
+    if level in 'LMQ' and {'Q':447,'M':546,'L':659}[level] <= y < {'Q':460,'M':555,'L':673}[level]:
         flags.extend(['-DQR_FULL104',f'-DQR_FULL76={y}'])
     tag='expanded-'+level+str(y)
     if subset is not None:

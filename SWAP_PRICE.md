@@ -22,7 +22,7 @@ is assumed. Other orders or additional non-ASCII segments are outside
 this theorem. The lower bound over *all* 10-Q inputs remains lower.
 
 At [level M](SWAP_M.md), this same order costs at least 555 bits.
-At [level L](SWAP_L.md) it costs at least 671.
+At [level L](SWAP_L.md) it costs at least 673.
 
 ## 1. A limit on the UTF-8 tail
 

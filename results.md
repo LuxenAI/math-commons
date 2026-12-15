@@ -122,7 +122,7 @@ begins with a single dot. The [replay](out/replay-forward-l-any.txt)
 rejects all 74,264 final parses from longer leads and verifies
 another 679-bit input exactly one base bit short.
 For [the opposite order](SWAP_L.md), with the two Hanzi roles
-reversed and optional ASCII ends, at least 671 bits are necessary.
+reversed and optional ASCII ends, at least 673 bits are necessary.
 
 **[The complete price with three units and ASCII](ASCII_DIRECT.md).**
 A direct exit at zero joins costs at least 433 bits, or 425

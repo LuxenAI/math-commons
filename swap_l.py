@@ -8,11 +8,11 @@ from larger import TMP
 from optimize import capacity
 import swap_price
 
-CEILING = 670
+CEILING = 672
 # Count the nonempty suffix layers and all final-page visits.
-CHECKS = (('regular', 26, 53, 155701),
-          ('latin', 22, 40, 68380),
-          ('ascii', 28, 47, 7571))
+CHECKS = (('regular', 26, 55, 555340),
+          ('latin', 24, 47, 113097),
+          ('ascii', 28, 53, 57113))
 
 
 def arithmetic():
@@ -21,7 +21,7 @@ def arithmetic():
     for name, bmax, _, _ in CHECKS[:2]:
         implicit = int(name == 'latin')
         rows = list(dot_reach.profiles(x-20*implicit, z-28*implicit, CEILING-8*implicit))
-        assert len(rows) == (541 if implicit else 763)
+        assert len(rows) == (658 if implicit else 913)
         assert max(r[2] for r in rows) == bmax
         print(name, 'profiles', len(rows), 'UTF-8 bytes through', bmax)
     counts = []
@@ -40,7 +40,7 @@ def arithmetic():
                     runs = 8*N+24*min(T, 2*(N-T)+1)+q
                     counts.append((m, b, min(direct, runs)))
     summary = len(counts), min(t[0] for t in counts), max(t[1] for t in counts), max(t[2] for t in counts)
-    assert summary == (3608, 22, CHECKS[2][1], 1511) and summary[-1] < x
+    assert summary == (3968, 19, CHECKS[2][1], 1531) and summary[-1] < x
     print('ASCII profiles, minimum C words, maximum U bytes, implicit cap', *summary, flush=True)
 
 
