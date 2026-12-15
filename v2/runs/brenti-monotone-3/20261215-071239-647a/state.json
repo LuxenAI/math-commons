@@ -3,7 +3,7 @@
   "track": "open",
   "runId": "20261215-071239-647a",
   "createdAt": "2026-12-15T07:12:39.626Z",
-  "stage": "screen",
+  "stage": "attack",
   "status": "running",
   "routing": {
     "author": "claude",
@@ -40,6 +40,33 @@
       },
       "detail": null,
       "finishedAt": "2026-12-15T07:13:42.817Z"
+    },
+    {
+      "n": 2,
+      "stage": "screen",
+      "role": "audit-statement",
+      "runtime": "claude",
+      "model": "claude-opus-5-5",
+      "budgetTokens": 400000,
+      "packetTokensEstimate": 1037,
+      "dir": "steps/02-audit-statement",
+      "cwd": "audit",
+      "startedAt": "2026-12-15T07:13:42.823Z",
+      "status": "ok",
+      "identity": "claude:claude-opus-5-5:e28fad2e-4931-46c8-80ca-286efec4497c",
+      "usage": {
+        "inputTokens": 6,
+        "cacheWriteTokens": 5290,
+        "cacheReadTokens": 31030,
+        "outputTokens": 1626,
+        "totalTokens": 37952,
+        "costUsd": 0.08106999999999999,
+        "model": "claude-opus-5-5",
+        "turns": 4,
+        "source": "result.modelUsage"
+      },
+      "detail": null,
+      "finishedAt": "2026-12-15T07:13:58.825Z"
     }
   ],
   "receipts": {
@@ -52,6 +79,112 @@
       },
       "pinnedAt": "2026-12-15T07:12:39.648Z",
       "tokens": 0
+    },
+    "screen": {
+      "verdict": "eligible",
+      "summary": "I found no resolution of the size-3 case. Brenti's Conjecture 2.13 appears as an open problem in the OPAC proceedings (Hopkins site) and in \"Some open problems on Coxeter groups and unimodality\" (arXiv 2410.09897). The latter reports only numerical checks, up to index about 44. The nearest result I found is Mao's \"Eulerian triangle is totally positive of order 3\" (arXiv 2608.29224). It proves that all minors of order at most 3 are nonnegative, with strict positivity for admissible ones. That does not imply S(n,c) ≤ S(n+1,c). Nonnegativity of each minor is a different statement from comparing two adjacent minors, which is a polynomial inequality of degree 3 in Eulerian numbers. I also ran a local check with exact integers. For all 0 ≤ n,c < 70 the inequality holds, with no counterexample. Equality occurs only where both minors are 0, for example S(0,c)=S(1,c)=0 for c ≥ 2, because the entries vanish for k>n. One caveat: arxiv.org, OpenAlex and Zenodo were blocked in this environment. Everything I know about arXiv contents comes from search-engine summaries rather than the PDFs. The statement is well-posed and the numerics support it, so I rate it eligible. Because I could not read the Mao paper, a full-text check for a size-3 monotonicity corollary is still worth doing.",
+      "queries": [
+        {
+          "query": "Brenti conjecture Eulerian numbers determinant minors monotonicity total positivity Eulerian triangle",
+          "where": "WebSearch (general web, Scholar-like results)",
+          "finding": "Found arXiv 2410.09897 (open problems on Coxeter groups and unimodality), which lists the monotonicity conjecture as Conjecture 2.13 and says it was checked up to about index 44. Also found Mao's arXiv 2608.29224 (TP of order 3), Gilmore's RISC slides, and arXiv 2507.18959 and 2512.08369 on total positivity of Eulerian-type triangles. No proof of monotonicity."
+        },
+        {
+          "query": "arXiv Eulerian triangle solid minors monotone Brenti Conjecture 2.13 Hankel determinants",
+          "where": "WebSearch (arXiv-targeted)",
+          "finding": "No paper using the term 'solid minors' or proving Conjecture 2.13. Mao's TP3 preprint is the closest, and its summary says it gives nonnegativity of minors of order at most 3, not row-index monotonicity. Brenti's total-positivity conjecture (his Conjecture 6.10) is still described as open."
+        },
+        {
+          "query": "\"Eulerian triangle is totally positive of order 3\"",
+          "where": "WebSearch (exact title)",
+          "finding": "Confirmed the existence of Mao's preprint 2608.29224: the method is a reduction criterion for admissible minors of lower triangular matrices plus real-rootedness of Eulerian polynomials. It cites Zhang's strict positivity of initial minors. It does not address monotonicity. The full text was not readable because arxiv.org is blocked here."
+        },
+        {
+          "query": "mathoverflow Eulerian numbers 3x3 minors determinant nonnegative Brenti total positivity Eulerian triangle",
+          "where": "WebSearch targeting MathOverflow / Math StackExchange",
+          "finding": "No MathOverflow or MSE thread on this monotonicity conjecture. Only arXiv papers on total positivity were returned."
+        },
+        {
+          "query": "Brenti conjecture Eulerian triangle total positivity proof 2026 minors monotone in row index",
+          "where": "WebSearch extended mode (recent results)",
+          "finding": "No claimed proof of monotonicity, from AI or otherwise. The Deb PhD thesis, Chen–Deb–Dyachenko–Gilmore–Sokal and the FPSAC 2021 abstract treat total positivity of the Eulerian triangle as open."
+        },
+        {
+          "query": "GitHub code search for Brenti Eulerian in google-deepmind/formal-conjectures",
+          "where": "GitHub API",
+          "finding": "0 results, so the problem is not in formal-conjectures. teorth/erdosproblems and solved-conjectures are not relevant to this non-Erdős problem. I did not search them in depth."
+        },
+        {
+          "query": "OpenAlex and Zenodo searches for Brenti Eulerian triangle minors",
+          "where": "api.openalex.org, zenodo.org",
+          "finding": "Both hosts are blocked by the session proxy (HTTP 403). These searches were not performed, so machine-assisted claims on Zenodo or Palomar are unchecked."
+        },
+        {
+          "query": "Exact-integer computation of S(n,c) and S(n+1,c) for 0≤n,c<70",
+          "where": "Local Python script",
+          "finding": "0 violations of S(n,c) ≤ S(n+1,c). Sample values: S(n,0) = 1, 23, 235, 1835, 12691, 82523 and S(n,1) = 0, 1, 620, 66900, 3744370, 150052847. Equality only in degenerate zero cases."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.samuelfhopkins.com/OPAC/files/proceedings/brenti.pdf",
+          "title": "Brenti, OPAC open-problems proceedings (source of the conjecture)",
+          "relevance": "Original statement of the problem. I could not fetch it directly because of the proxy."
+        },
+        {
+          "url": "https://arxiv.org/pdf/2410.09897",
+          "title": "Some open problems on Coxeter groups and unimodality",
+          "relevance": "Lists the monotonicity conjecture as Conjecture 2.13, checked only up to about index 44. Known only through search summaries."
+        },
+        {
+          "url": "https://arxiv.org/pdf/2608.29224",
+          "title": "Eulerian triangle is totally positive of order 3 (Mao)",
+          "relevance": "Closest result: TP3 of the Eulerian triangle. It gives nonnegativity of minors, not monotonicity in the row index."
+        },
+        {
+          "url": "https://www.risc.jku.at/conferences/aec2022/slides/gilmore.pdf",
+          "title": "Gilmore et al. slides on coefficientwise total positivity",
+          "relevance": "Shows the Eulerian triangle total-positivity conjecture is open and gives tools such as production matrices."
+        },
+        {
+          "url": "https://arxiv.org/pdf/2507.18959",
+          "title": "Higher-order Stirling cycle and subset triangles: total positivity, continued fractions, real-rootedness",
+          "relevance": "Treats Brenti's conjecture as open in the relevant case. Related methods."
+        },
+        {
+          "url": "https://arxiv.org/pdf/2512.08369",
+          "title": "A unified planar network approach to total positivity of combinatorial matrices",
+          "relevance": "Planar-network technique that might apply to the minors."
+        }
+      ],
+      "priorArt": [
+        "Brenti (1995/96): row polynomials of the Eulerian triangle are real-rooted. He conjectured total positivity (Conjecture 6.10).",
+        "Zhang: strict positivity of a family of initial minors of the Eulerian triangle.",
+        "Chen–Deb–Dyachenko–Gilmore–Sokal (2020–21): coefficientwise total positivity of matrices defined by linear recurrences, including the Eulerian triangle as a special case.",
+        "Mao (arXiv 2608.29224): TP of order 3 for the Eulerian triangle, with a computer-assisted indication of TP4.",
+        "Conjecture 2.13 in arXiv 2410.09897 and the OPAC proceedings: monotonicity of solid minors in the starting row, verified numerically only. Nothing found proving the size-3 case."
+      ],
+      "significance": "The conjecture strengthens total positivity of the Eulerian triangle, a flagship open problem in total positivity and real-rootedness. It is also said to imply a weaker log-concavity-type statement. The size-3 case is a concrete polynomial inequality in Eulerian numbers. Resolving it would be a genuine new theorem and would give evidence and technique for the general conjecture.",
+      "fullOrPartial": "Full resolution of the size-3 statement is realistic, because it is a finite-degree inequality governed by the recurrence. This is the only case asked. The general-size conjecture is out of reach. The boundary cases (c close to n, where entries vanish) need separate handling.",
+      "attacks": [
+        "Recurrence-difference approach. Expand rows n+3 and n+2 of S(n+1,c) with E(n,k)=(k+1)E(n-1,k)+(n-k+1)E(n-1,k-1), so that S(n+1,c)-S(n,c) becomes a sum over minors of E in rows n..n+2 with explicit nonnegative coefficients that are polynomial in n and c. Then prove each term is nonnegative by combining TP2 and TP3 (Mao's result and Brenti's results) with Cauchy–Binet. The recurrence is a product of bidiagonal matrices, so Cauchy–Binet gives a sum of products of nonnegative minors. Make this a Lean proof by induction on n, with c as a free parameter.",
+        "Production-matrix and planar-network route. Write the Eulerian triangle as a product of totally positive bidiagonal factors, as in the Chen–Deb–Dyachenko–Gilmore–Sokal and planar-network (arXiv 2512.08369) frameworks. Then S(n+1,c)-S(n,c) is a difference of path-family counts. Look for an injection from the families counted by S(n,c) into those counted by S(n+1,c), or a Lindström–Gessel–Viennot sign-reversing argument. Equality should occur only in degenerate zero cases.",
+        "Computer-algebra and Lean-friendly route. Eliminate E down to a few free base entries using Desnanot–Jacobi (Dodgson condensation) on the 3×3 solid minor. This reduces the difference to inequalities among 2×2 minors, which have a known positive recurrence. Prove that 2×2 solid minors are monotone in n (the size-2 analogue), then bootstrap to size 3 with a 2-variable polynomial inequality, using nlinarith or Positivstellensatz-style certificates found by SOS search. Check the boundary strip (c ≥ n) separately by a direct vanishing argument."
+      ],
+      "identity": "claude:claude-sonnet-5-5:3b841ec6-e734-44b9-bd76-70c6f90b4586",
+      "at": "2026-12-15T07:13:42.818Z"
+    },
+    "leanPin": {
+      "fingerprint": "sha256:c75d5ad925083a42790dadbef7a2d347450ceebba235397ba6853a25cb925f4a"
+    },
+    "audit": {
+      "verdict": "pass",
+      "fingerprint": "sha256:c75d5ad925083a42790dadbef7a2d347450ceebba235397ba6853a25cb925f4a",
+      "identity": "claude:claude-opus-5-5:e28fad2e-4931-46c8-80ca-286efec4497c",
+      "defects": [],
+      "summary": "MC.Claim matches the informal statement exactly. E follows the descent recurrence. The k=0 case reduces to E(n-1,0) because the E(n-1,-1) term is 0. The coefficient n+1-k is the reindexed (n-k+1). Natural-number subtraction only truncates when k > n+1, and then E n k is 0, so it changes nothing. Running #eval gives the rows (1), (1,1), (1,4,1), (1,11,11,1), (1,26,66,26,1), (1,57,302,302,57,1), (1,120,1191,2416,1191,120,1), with E(n,k)=0 for k>n. det3 is the correct cofactor expansion along the first row, computed over Int. solid3 n c uses rows n..n+2 and columns c..c+2 (for example, solid3 0 0 = 1). Claim quantifies over all n, c ≥ 0 and uses the non-strict inequality solid3 n c ≤ solid3 (n+1) c, as stated. It is not vacuous: it is a real inequality between integer determinants. An #eval check found it holds for n<10, c<12, which fits the conjecture but does not make it trivial. The file has no sorry, axiom, native_decide, opaque, theorems or attributes, and its sha256 matches 24a4bf6da739.",
+      "run": "brenti-monotone-3/20261215-071239-647a",
+      "at": "2026-12-15T07:13:58.828Z"
     }
   },
   "label": null,

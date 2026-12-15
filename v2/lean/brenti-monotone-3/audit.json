@@ -1,0 +1,9 @@
+{
+  "verdict": "pass",
+  "fingerprint": "sha256:c75d5ad925083a42790dadbef7a2d347450ceebba235397ba6853a25cb925f4a",
+  "identity": "claude:claude-opus-5-5:e28fad2e-4931-46c8-80ca-286efec4497c",
+  "defects": [],
+  "summary": "MC.Claim matches the informal statement exactly. E follows the descent recurrence. The k=0 case reduces to E(n-1,0) because the E(n-1,-1) term is 0. The coefficient n+1-k is the reindexed (n-k+1). Natural-number subtraction only truncates when k > n+1, and then E n k is 0, so it changes nothing. Running #eval gives the rows (1), (1,1), (1,4,1), (1,11,11,1), (1,26,66,26,1), (1,57,302,302,57,1), (1,120,1191,2416,1191,120,1), with E(n,k)=0 for k>n. det3 is the correct cofactor expansion along the first row, computed over Int. solid3 n c uses rows n..n+2 and columns c..c+2 (for example, solid3 0 0 = 1). Claim quantifies over all n, c ≥ 0 and uses the non-strict inequality solid3 n c ≤ solid3 (n+1) c, as stated. It is not vacuous: it is a real inequality between integer determinants. An #eval check found it holds for n<10, c<12, which fits the conjecture but does not make it trivial. The file has no sorry, axiom, native_decide, opaque, theorems or attributes, and its sha256 matches 24a4bf6da739.",
+  "run": "brenti-monotone-3/20261215-071239-647a",
+  "at": "2026-12-15T07:13:58.828Z"
+}
