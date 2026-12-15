@@ -44,7 +44,7 @@ open questions about version 10 are common to the two grammars.
 
 | Base | Current price interval | Minimum for divergent plans from this inequality |
 |---|---:|---:|
-| 10-L | 663–681 | 972 |
+| 10-L | 664–681 | 972 |
 | 10-M | [551](551_M.md) | 872 |
 | 10-Q | 451–460 | 772 |
 

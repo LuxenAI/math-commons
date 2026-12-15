@@ -426,10 +426,10 @@ The [strict symbol](out/ascii104/base.png) needs 1,247 bits at middle
 count widths, 15 over version 10-Q capacity. The new lower bound
 excludes the whole set of contacts with the same relevant counts.
 
-**[Two improved version 10 lower bounds](ENDPOINTS.md#excluding-662-bits-at-l)**
+**[Two improved version 10 lower bounds](ENDPOINTS.md#excluding-663-bits-at-l)**
 For an optimized base first fitting version 10, the expanded price
-lies between **663 and 681 at L** and equals [551 at M](551_M.md).
-The [L replay](out/replay-L662.txt) and [M replay](out/replay-M550.txt)
+lies between **664 and 681 at L** and equals [551 at M](551_M.md).
+The [L replay](out/replay-L663.txt) and [M replay](out/replay-M550.txt)
 exclude the previous lower endpoints across all segment orders.
 The L gap remains open.
 
@@ -864,7 +864,7 @@ singletons with one more native pair in the segment lengths saves
 three bits on a different input. The [24-character proof](PREFIX_24.md)
 allows every completion of those characters and the first 48
 bytes with a version 10-L base. The general minimum lies between
-[663](ENDPOINTS.md#excluding-662-bits-at-l) and 681 bits.
+[664](ENDPOINTS.md#excluding-663-bits-at-l) and 681 bits.
 
 **[554 bits for a version 10-M input](554_M.md).** Fixing just
 [nine characters and 18 bytes](PREFIX_9.md) forces the full 554-bit price if
@@ -987,7 +987,7 @@ settles 551 bits. The gaps at L and Q are 18 and 9 bits respectively.
 
 | Level | Version 4 capacity | Lower bound | Smallest verified example | Earlier example |
 |---|---:|---:|---:|---:|
-| L | 640 | 663 | 681 | 684 |
+| L | 640 | 664 | 681 | 684 |
 | M | 512 | 551 | **551** | 554 |
 | Q | 384 | 451 | 460 | 463 |
 | H | 288 | 350 | **350** | 354 |

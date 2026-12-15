@@ -1308,3 +1308,38 @@ neutral segments leave s below 600 in both tests.
 Run `python3 endpoint_2000.py` for all eight inputs. See
 [three Q451 rows](Q451.md) for an application and the
 [sharp reverse ending](DIRECT31.md) for the new search rule.
+
+## Excluding 663 bits at L
+
+**The minimum expanded price for a strict 10-L input lies
+between 664 and 681 unpadded bits.** The [681-bit example](681_L.md)
+attains version 5-L. The lower bound holds across segment orders
+with the same raw bytes, text, pinned readers and level L. It
+also applies to the declared paired optimizer by [the divergence
+bound](PAIRED_BITS.md).
+
+The [score enumeration](#arithmetic-below-2000-points) leaves
+3,698 header patterns and 512 GB2312 tests. At 663 bits there
+are 40 profiles that can afford seven omitted joins. Use the
+eight-singleton allowance and the [endpoint checks from
+662 bits](#excluding-662-bits-at-l). The only unresolved pattern
+in the first 301 was row 301. Its one missing 12-bit opening
+forces an initial alignment that the [candidate with 13 retained
+cells](ASCII6.md#one-missing-opening-at-663-bits-for-l) cannot
+satisfy. Rechecking the whole row with this condition excluded
+both directions.
+
+The [saved traversal](out/replay-L663.txt) combines rows 1–300,
+the separate test of row 301, then rows 302–3,698 followed by
+the complete GB list. It accounts for 4,709,454,446 forward
+and 447,806,976 reverse visits without exact Byte-count retries.
+The coverage check regenerates both ordered input lists, checks
+the saved digest, then inspects each row and total. The visit
+counts measure the search work. Establishing the exclusion
+itself requires the traversal.
+
+Use `python3 expanded_prices.py --case L 663 --tight` to repeat
+the search. Run `python3 replay_endpoints.py` for the
+[coverage audit](out/replay-endpoints-L664.txt), `python3 area.py`
+for the [160 inputs](out/replay-area-L664.txt), and
+`python3 paired_bits.py` for the [transfer](out/replay-paired-bits-L664.txt).
