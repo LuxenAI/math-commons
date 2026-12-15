@@ -1,6 +1,6 @@
 # The version 10 width change
 
-The four synthetic pairs in `v10.py` reduce a base version 10 symbol
+The original four synthetic pairs in `v10.py` reduce a base version 10 symbol
 to version 5 at the same correction level with identical Unicode text
 and complete payload bytes. Their sides change from 57 to 37 modules.
 This saves 1,880 modules, or 57.86% of the grid excluding the quiet zone.
@@ -21,6 +21,16 @@ price of 325 or below would allow a base price at most 800 by the
 [short table](BOUND352.md). These lower bounds both exceed version 4
 capacity. See [the version table](VERSIONS.md) for the cross-input
 results. This witness check alone does not settle every price minimum.
+
+## Shorter inputs reaching the same versions
+
+The [version table](VERSIONS.md) uses two newer synthetic inputs at L
+and M. They keep the repeated shift and change the end of the sequence.
+The L case uses 726 expanded bits with base prices of 1,861 at narrow
+widths and 2,185 at middle widths. M uses 608 with base prices 1,464
+and 1,721. Run `python3 v10_shorter.py` to verify these pairs. The older
+and newer examples have different payloads. For each pair, the full
+text and bytes are held fixed between base and expanded.
 
 ## Why both width tests matter
 

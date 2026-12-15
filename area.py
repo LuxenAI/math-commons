@@ -7,6 +7,7 @@ import bridge
 import long_versions
 import small_versions
 import v10
+import v10_shorter
 from optimize import capacity, certify
 from projection import floor
 
@@ -41,7 +42,7 @@ def records():
                 assert v == w == 1 and x == y == floor(t, raw, 0) == 18
             elif b == 10:
                 w, y = ten(level)
-                t, raw = v10.example(level)
+                t, raw = (v10_shorter if level in "LM" else v10).example(level)
                 v, base, original = certify(t, raw, level, False)
                 aw, new, reduced = certify(t, raw, level, True)
                 assert v == b and w <= aw == 5

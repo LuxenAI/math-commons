@@ -2,9 +2,9 @@
 
 Version 4-M holds **512 data bits**. Every input requiring base
 version 10-M under the [comparison rules](README.md) needs **at least
-513 expanded bits**. The [verified 643-bit example](VER10.md) fits
+513 expanded bits**. The [verified 608-bit example](VER10.md) fits
 version 5-M. This proves the exact minimum version. The bit minimum
-lies between 513 and 643 inclusive.
+lies between 513 and 608 inclusive.
 
 ## A sharp price bound
 
@@ -18,8 +18,8 @@ in [the earlier two-width bound](BRIDGE.md).
 **50Y ≥ 24X + 88 ceil(X/8) − 18Z + 5,642.**
 
 The constant is sharp. For every n ≥ 32, substituting X = 32n−8,
-Z = 40n−16 and Y = 8n+113 from [the cycle proof](LONG_PRICES.md)
-gives equality. The price model permits arbitrarily long words.
+Z ≤ 40n−16 and Y = 8n+113 from [the cycle proof](LONG_PRICES.md)
+forces Z ≥ 40n−16 by this inequality, so equality follows. The price model permits arbitrarily long words.
 Physical examples must fit the stated version capacities.
 
 Use the notation and two elementary estimates of BRIDGE.md. Choose
@@ -114,5 +114,5 @@ Those bounds also exclude 512. Greater count widths only raise prices.
 
 The independent short-input table remains stronger at H. The upper
 end of every version range is backed by the two-reader decodes in
-`v10.py`. These conclusions apply to the specified pair of encoder
+`v10.py` and `v10_shorter.py`. These conclusions apply to the specified pair of encoder
 grammars. Historical priority has not been established.
