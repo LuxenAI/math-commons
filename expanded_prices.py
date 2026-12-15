@@ -24,7 +24,7 @@ from prefix76 import verify as check_76
 from round_price import verify as check_round
 from shift_exit import verify as check_shift
 
-FLOORS = dict(additional.FLOORS,L=660,M=547,Q=447,H=350)
+FLOORS = dict(additional.FLOORS,L=660,M=548,Q=447,H=350)
 
 def single_ascii(y,slack):
     for other in range(slack//234+1):
@@ -222,7 +222,7 @@ if __name__=='__main__':
     args=parser.parse_args()
     if args.case:
         level,price=args.case
-        high={'Q':447,'L':660,'M':547,'H':349}
+        high={'Q':447,'L':660,'M':548,'H':349}
         if level not in high or price not in map(str,range(additional.FLOORS[level],high[level]+1)):
             parser.error('Choose a price in the checked arithmetic range')
     elif args.rows:

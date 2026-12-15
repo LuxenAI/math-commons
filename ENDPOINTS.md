@@ -938,3 +938,21 @@ The replay verifies each ordered input range and both directions.
 Run `python3 expanded_prices.py --case L 659 --tight` after
 [setup](README.md). Enabling all newer guards together can
 reduce the intermediate visit totals.
+
+## Excluding 547 bits at M
+
+**The general minimum at 10-M lies between 548 and 554 bits.**
+This holds at the same text, raw payload and level M within each
+comparison. The [554-bit control](554_M.md) gives the upper end.
+
+The 547-bit case has 1,740 spare points. The tight arithmetic
+retains 27,262 profiles, 2,925 patterns and 340 GB2312 tests.
+The [ordered replay](out/replay-M547.txt) checks both directions
+with 685,393,055 forward and 257,923,685 reverse visits, 18 exact
+Byte-count rechecks, both Byte prefixes and the full GB list.
+Each original row was compared with the regenerated input list.
+The parts cover 1–303, 304–320, 321–325, 326–2,907 and 2,908–2,925.
+The last part uses the [full opening test](SHORT_LABELS.md#forward-full-76-bit-prefixes)
+on UTF-8 starts, including rows with ASCII. Reproduce with
+`python3 expanded_prices.py --case M 547 --tight` after [setup](README.md).
+The latest rules can further reduce visits on the earlier parts.

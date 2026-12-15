@@ -174,3 +174,26 @@ so the three-segment proof applies in reverse. For 546-M row
 2,300 has c = 6 and b = 35. Divisibility forces h = 6, and even
 J = 92 allows only 1,456 bits against x = 1,457. This excludes
 the omitted-header alternative by one bit.
+
+## Forward full 76-bit prefixes
+
+A flag-2 profile has all 76 opening bits present, including its
+non-ASCII endpoints. See `additional.cases` and the full-header
+argument above. [The label check](short_labels.py) permits a
+forward interval starting on page 26 to use only F S B or F S C.
+At d < 20 the [Shift JIS exit bound](SHIFT_EXIT.md) excludes F S B.
+For F S C, the [three-segment proof](FORWARD_76.md) covers all
+initial UTF-8 Byte content, a nonempty shared segment containing
+the dot, and the final declared singleton page. ASCII can occur
+in the two Byte segments. A separate Byte opening would cost
+another header, outside the full 76 bits. Neutral segments are
+priced independently and can lie only outside the positive lead
+because it contains entirely high bytes. These are precisely
+the allowed ASCII extensions in that proof.
+
+Accordingly the flag-2 forward traversal can skip all UTF-8 starts
+below 659 at L, 555 at M and 499 at Q. The first Byte assignment
+can still be 28 or 29. Those branches must be checked. At 547-M
+this leaves 632,136 forward and zero reverse visits for the row
+`76 3 3 38 16 0 7 2 0 2`. At the following row with one ASCII
+character the corresponding counts are 273,743 and zero.

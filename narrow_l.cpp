@@ -2036,6 +2036,14 @@ struct Tight {
             auto& e=t.e;
             int cost=e.byte ? int(e.y.size())-1:0;
             if (cost>v.t || (v.headers==100 && !e.byte)) continue;
+#ifdef QR_FULL76
+            // Full opening F S C with any outer ASCII, see SHORT_LABELS.md.
+            if (!reverse && v.headers==76 && v.full==2 && e.page==26 && v.d<20 &&
+                    ((QR_NARROW==1457 && QR_FULL76<555) ||
+                     (QR_NARROW==1057 && QR_FULL76<499) ||
+                     (QR_NARROW==1857 && QR_FULL76<659)))
+                continue;
+#endif
 #ifdef QR_OPENING120
             if (!reverse && v.headers==120 && e.page!=29 && e.page!=30) continue;
 #endif
