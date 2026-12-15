@@ -9,14 +9,15 @@ cases. The four remaining bit counts start from version 10.
 [price floor](NARROW_L.md) is 641 bits. Version 4-L holds 640. The
 proof combines a [bound from two adjacent bytes](PAIR_L.md) with the
 [digit calculation](NEUTRAL_L.md) and checks 4,203 arithmetic profiles.
-At M the [two-width inequality](PRESSURE.md) also clears version 4
-by a single bit.
+At M the [two-width inequality](PRESSURE.md) first excluded version 4
+by one bit. A [further check](NARROW_MORE.md) raised the M and Q
+lower bounds by 12 bits each.
 
 | Level | Version 4 capacity | Lower bound | Smallest verified example | Earlier example |
 |---|---:|---:|---:|---:|
 | L | 640 | 641 | 687 | 726 |
-| M | 512 | 513 | 554 | 608 |
-| Q | 384 | 411 | 463 | 494 |
+| M | 512 | 525 | 554 | 608 |
+| Q | 384 | 423 | 463 | 494 |
 | H | 288 | 326 | 354 | 363 |
 
 The [new examples](VER10.md) have different payloads from the earlier

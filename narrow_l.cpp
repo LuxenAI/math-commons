@@ -49,8 +49,13 @@ struct ByteStart {
     int peak=0;
 
     bool rev=false;
+#ifdef QR_SHORT
+    static constexpr int lookahead=4, minS=4, reverseCap=9;
+#else
+    static constexpr int lookahead=7, minS=10, reverseCap=10;
+#endif
     // The current queue must start a concatenation of future base words.
-    // Look ahead at most seven bytes. At least ten S cells remain.
+    // Look ahead no farther than the compulsory number of S cells.
     // Charge only excess Byte bytes. Incomplete final words count.
     struct Choice {
         uint8_t byte=255;
@@ -69,7 +74,7 @@ struct ByteStart {
         }
     }
     int price(const string& r) const {
-        int n=min(7,int(r.size()));
+        int n=min(lookahead,int(r.size()));
         int b[9],g[9];
         b[n]=g[n]=0;
         for (int i=n-1;i>=0;i--) {
@@ -116,7 +121,7 @@ struct ByteStart {
         if (hit) {
             ++marked;
             peak=max(peak,h);
-            if (h>=10) throw runtime_error("G segment might be long enough");
+            if (h>=minS) throw runtime_error("G segment might be long enough");
         }
         if (h>=31) return;
         auto apply=[&](const Edge& e) {
@@ -153,7 +158,7 @@ struct ByteStart {
 
     void run() {
         for (auto& e:first) {
-            int left=(rev?10:11)-(int(e.y.size())-1);
+            int left=(rev?reverseCap:11)-(int(e.y.size())-1);
             if (e.y.starts_with(e.x))
                 check(e.y.substr(e.x.size()),e.mask,left,e.page,0,false,2);
             if (e.y.size()==e.x.size()+2 && e.y.substr(1,1)==e.x)

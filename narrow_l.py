@@ -12,12 +12,12 @@ from optimize import capacity
 FLOOR = 641
 
 
-def profiles():
+def profiles(level='L',stop=FLOOR):
     # h native cells, b non-ASCII Byte words, n total bytes in Byte
     # mode, t extra bytes, u saved base openings, d non-native excess.
-    x = capacity(9, 'L')+1
-    z = capacity(10, 'L')
-    for y in range(lower('L'),FLOOR):
+    x = capacity(9,level)+1
+    z = capacity(10,level)
+    for y in range(lower(level),stop):
         # At most this much score remains after the retained interval.
         slack = 50*y-11*(8*((x+7)//8))-6*(4*x-3*z)-5642
         assert slack < min(4*234,3*264,16*50)
@@ -131,6 +131,11 @@ def reduce_cases():
                    634:220,635:327,636:368,637:459,638:667,639:726,640:879}
     assert missing=={76:10,80:7,84:8,88:3,92:3,96:2}
     print('Possible omitted 12-bit headers',dict(missing))
+    print('Surviving arithmetic profiles',dict(count))
+    return undominated(tests,patterns)
+
+
+def undominated(tests,patterns):
     patterns={r for r in patterns if not any(
         r!=z and r[:2]==z[:2] and r[2]>=z[2] and all(a<=b for a,b in zip(r[3:],z[3:]))
         for z in patterns)}
@@ -139,25 +144,19 @@ def reduce_cases():
         return x!=z and x[0]==z[0] and x[-1]==z[-1] and all(
             a>=b for a,b in zip(x[1:-1],z[1:-1]))
     tests={z for z in tests if not any(covers(x,z) for x in tests)}
-    print('Surviving arithmetic profiles',dict(count))
     return sorted(tests),sorted(patterns)
 
 
-def verify():
-    import neutral_l, pair_l
-    neutral_l.verify()
-    pair_l.verify()
-    labels()
-    tests,patterns=reduce_cases()
+def traverse(tests,patterns,tag='narrow',flags=()):
     print(len(tests),'GB tests and',len(patterns),'header patterns',flush=True)
     TMP.mkdir(exist_ok=True)
-    path=TMP/'narrow-transitions.txt'
+    path=TMP/(tag+'-transitions.txt')
     tables(path)
-    binary=TMP/'narrow-l'
-    run(['g++','-Wall','-Wextra','-std=c++20','-O3','narrow_l.cpp','-o',str(binary)],check=True)
-    cases=TMP/'narrow-cases.txt'
+    binary=TMP/(tag+'-search')
+    run(['g++','-Wall','-Wextra','-std=c++20','-O3',*flags,'narrow_l.cpp','-o',str(binary)],check=True)
+    cases=TMP/(tag+'-cases.txt')
     cases.write_text(''.join(' '.join(map(str,row))+'\n' for row in tests))
-    extra=TMP/'narrow-patterns.txt'
+    extra=TMP/(tag+'-patterns.txt')
     extra.write_text(''.join(' '.join(map(str,row))+'\n' for row in patterns))
     with path.open() as data:
         result=check_output([str(binary),str(cases),str(extra)],stdin=data,text=True)
@@ -167,6 +166,15 @@ def verify():
     assert sum(row.startswith('Byte prefix ') for row in lines)==2
     assert lines[-1]=='All GB2312 cases excluded'
     print(result,end='')
+
+
+def verify():
+    import neutral_l, pair_l
+    neutral_l.verify()
+    pair_l.verify()
+    labels()
+    tests,patterns=reduce_cases()
+    traverse(tests,patterns)
     print('Version 10-L needs at least',FLOOR,'expanded bits')
 
 

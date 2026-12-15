@@ -6,6 +6,7 @@ from pathlib import Path
 import bridge
 import long_versions
 import narrow_l
+import narrow_more
 import small_versions
 import v10_qh
 import v10_further
@@ -29,6 +30,8 @@ def ten(level):
     y = max(y, bridge.lower(level))
     if level == "L":
         y = max(y, narrow_l.FLOOR)
+    else:
+        y = max(y, narrow_more.FLOORS.get(level, 0))
     return long_versions.least_level_version(y, level), y
 
 
