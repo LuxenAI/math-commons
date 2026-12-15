@@ -18,6 +18,7 @@ from reprice import rounded,width
 import additional
 import phase_prices
 import hs_price
+import cyclic_g
 from short_labels import verify as check_labels
 from prefix76 import verify as check_76
 from round_price import verify as check_round
@@ -180,6 +181,8 @@ def search(level,y,*,tight=False):
         flags.extend(['-DQR_SIX','-DQR_FOUR116','-DQR_REVPAIR','-DQR_LAYOUT112','-DQR_SINGLE100','-DQR_FREE_G','-DQR_ASCII_BK'])
     if y>={'Q':444,'M':545,'L':657}.get(level,10000):
         flags.append('-DQR_SEVEN')
+    if y>={'Q':445,'M':544,'L':657}.get(level,10000):
+        flags.append('-DQR_CYCLIC_G')
     traverse(tests,patterns,'expanded-'+level+str(y),flags)
     print('Excluded',y,'for',level,flush=True)
 
@@ -211,6 +214,7 @@ if __name__=='__main__':
     check_shift()
     phase_prices.verify()
     hs_price.verify()
+    cyclic_g.verify()
     check_labels()
     check_76()
     additional.check_utf8()

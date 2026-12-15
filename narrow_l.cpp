@@ -1330,6 +1330,18 @@ struct Tight {
             return;
         }
 #endif
+#ifdef QR_CYCLIC_G
+        // With at most four d and fewer than 87 words, the final
+        // singleton page needs three d. See CYCLIC_G.md.
+        if (!reverse && (v.headers==80 || v.headers==92) &&
+                v.d<=4 && v.words<87) {
+            int n=v.cells+(v.headers==92 ? v.t:0);
+            if ((!v.u && n<=21) || (v.u<=1 && n<=18)) {
+                cout<<"Headers "<<v.headers<<" reverse 0 visits 0"<<endl;
+                return;
+            }
+        }
+#endif
 #ifdef QR_FREE_G
         // A 92-bit forward exit must be G H S C or H G S C.
         // All three d go to C, leaving none to reach the dot.
