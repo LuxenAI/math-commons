@@ -7,11 +7,12 @@ from onset import catalog
 from narrow_l import labels, traverse
 from hanzi_closure import closure
 from hanzi_exit import check_exit
+from prefix_price import verify as check_prefix
 from optimize import capacity
 from reprice import rounded,width
 import additional
 
-FLOORS = dict(additional.FLOORS,L=644,M=531,Q=430,H=350)
+FLOORS = dict(additional.FLOORS,L=644,M=532,Q=431,H=350)
 
 def ascii_parts(y,slack):
     for other in range(slack//234+1):
@@ -77,14 +78,15 @@ def arithmetic(level,y,*,endpoints=False):
 
 
 def extended(level,y):
-    return level=='H' and y>=347
+    return y>={'H':347,'L':644,'M':531,'Q':430}[level]
 
 
 def cases(level,y):
-    endpoints = level=='H' and y>=346
+    endpoints = extended(level,y) or (level=='H' and y>=346)
     tests,patterns = additional.cases(level,y,y+1,ordered=True,
         profiles=partial(arithmetic,endpoints=endpoints),exact_loss=endpoints,
-        suffix_count=(level=='Q' and y>=429))
+        suffix_count=(level=='Q' and y==429),
+        prefix_price=extended(level,y))
     assert y<8*128
     # With t=0 and at most one d, a retained price below 128 is impossible.
     kept = [row for row in patterns if not (row[0]<128 and row[4]==0 and row[6]<=1)]
@@ -103,12 +105,12 @@ def search(level,y):
     tests,patterns = cases(level,y)
     flags = ['-DQR_SHORT','-DQR_HIGH','-DQR_WIDTH','-DQR_ROUND','-DQR_EXTRA',
              '-DQR_HANZI','-DQR_DEEP','-DQR_EXTEND','-DQR_SINGLE','-DQR_ORDER','-DQR_PRICE']
-    if level=='H' and y>=346:
+    if extended(level,y) or (level=='H' and y>=346):
         flags.append('-DQR_LAST')
     if extended(level,y):
         flags.extend([f'-DQR_MIDDLE={capacity(10,level)}',
                       f'-DQR_NARROW={capacity(9,level)+1}'])
-        if y>=348:
+        if level!='H' or y>=348:
             flags.append('-DQR_EXIT')
     traverse(tests,patterns,'expanded-'+level+str(y),flags)
     print('Excluded',y,'for',level,flush=True)
@@ -121,6 +123,7 @@ if __name__=='__main__':
     closure()
     endpoint_checks()
     check_exit()
+    check_prefix()
     additional.check_utf8()
     additional.check_terminals()
     for level in FLOORS:

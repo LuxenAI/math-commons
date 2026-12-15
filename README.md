@@ -53,6 +53,7 @@ python3 singleton_price.py
 python3 edge_prices.py
 python3 native_prices.py
 python3 hanzi_exit.py
+python3 prefix_price.py
 python3 expanded_prices.py
 python3 interval_controls.py
 python3 v10.py

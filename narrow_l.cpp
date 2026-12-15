@@ -553,11 +553,67 @@ struct Tight {
 #endif
     const GBStart* finalPage=nullptr;
 
-    explicit Tight(bool rev):reverse(rev) {}
+    // Minimum t to consume a known prefix before the exceptional dot.
+    // Keep up to one spare d before or on the dot.
+    struct Word {
+        int t=127; bool s=false,dot=false;
+    };
+    using Choices=array<Word,2>;
+    vector<Choices> one=vector<Choices>(256),two=vector<Choices>(65536),last=vector<Choices>(256);
+    void indexWord(const Edge& e) {
+        if (e.d>1 || (e.page!=26 && e.page!=30)) return;
+        unsigned char c=e.x.front();
+        auto update=[&](Choices& choices) {
+            auto& w=choices[e.d];
+            if (e.page==26) w.t=min(w.t,(int)e.y.size()-1);
+            else if (e.dot) w.dot=true;
+            else w.s=true;
+        };
+        if (e.x.size()==1) update(one[c]);
+        else if (e.x.size()==2) update(two[(c<<8)+(unsigned char)e.x.back()]);
+        else throw runtime_error("Long low-d word");
+        update(last[c]);
+    }
+    bool toDot(const string& q,int remaining,int spare) const {
+        int n=min((int)q.size(),31);
+        int native[2][32],bytes[2][32];
+        for (int d=0;d<=spare;d++) bytes[d][n]=native[d][n]=0;
+        for (int d=0;d<=spare;d++)
+        for (int i=n-1;i>=0;i--) {
+            unsigned char c=q[i];
+            int h=(c<128 ? native[d][i+1]:127);
+            int b=(c<128 ? bytes[d][i+1]:127);
+            auto step=[&](const Choices& choices,int j) {
+                for (int delta=0;delta<=d;delta++) {
+                    auto& w=choices[delta];
+                    if (w.dot) h=0;
+                    if (w.s) h=min(h,1+native[d-delta][j]);
+                    b=min(b,w.t+bytes[d-delta][j]);
+                }
+            };
+            if (i+1==n) step(last[c],n);
+            else {
+                step(one[c],i+1);
+                step(two[(c<<8)+(unsigned char)q[i+1]],i+2);
+            }
+            native[d][i]=h;
+            bytes[d][i]=h<lim.cells ? 0:b;
+        }
+        return bytes[spare][0]<=remaining;
+    }
+    explicit Tight(bool rev):reverse(rev) {
+        // Include all possible omitted UTF-8 identities with d<=1.
+        for (int a=0xc2;a<=0xdf;a++) for (int b=0x80;b<=0xbf;b++) {
+            int i=rev?b:a, j=rev?a:b;
+            two[i*256+j][1].t=1;
+            last[i][1].t=1;
+        }
+    }
     void add(Edge e, int mode) {
         bool h=e.x.size()==2 && (e.mask&(1u<<29)) && nativeRow(e.x,reverse);
         e.k=e.x.size()==2 && (e.mask&(1u<<20));
         e.d=int(e.x.size())-1-h-e.k;
+        indexWord(e);
         if (e.page && e.y.size()>e.x.size()) start.push_back({e,mode});
         fixed[e.page][e.x].push_back({e,mode});
         for (size_t i=1;i<e.x.size();i++) partial[e.page][e.x.substr(0,i)].push_back({e,mode});
@@ -601,9 +657,12 @@ struct Tight {
         if (lim.full==2) {
             // Full R=76 with a forced singleton exit. The pair bound
             // reserves d even when some of the initial Byte run is skipped.
-            if (!s.marked && s.d+(reverse?5:2)>lim.d) return;
+            if (!s.marked && 128*(lim.d-s.d)+lim.words-s.count<(reverse?648:292)) return;
 #ifdef QR_DEEP
             if (s.page==26 && prefix->price(r,lim.cells)>lim.t-s.t) return;
+            int cost=(reverse?648:292)-lim.words+s.count;
+            int spare=lim.d-s.d-(cost+127)/128;
+            if (s.page==26 && spare>=0 && spare<=1 && !toDot(r,lim.t-s.t,spare)) return;
 #else
             if (s.page==26 && prefix->price(r,min(4,lim.cells))>lim.t-s.t) return;
 #endif

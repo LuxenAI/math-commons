@@ -33,7 +33,8 @@ def check_utf8():
     print('UTF-8 dominates each catalogued alternative in byte length')
 
 
-def cases(level, start=None, stop=None, *, ordered=None, profiles=arithmetic, exact_loss=False, suffix_count=False):
+def cases(level, start=None, stop=None, *, ordered=None, profiles=arithmetic,
+          exact_loss=False, suffix_count=False, prefix_price=False):
     if ordered is None:
         ordered = level=='L'
     x = capacity(9,level)+1
@@ -65,6 +66,9 @@ def cases(level, start=None, stop=None, *, ordered=None, profiles=arithmetic, ex
             continue
         # Changed halfwidth kana cost exactly two d units apiece.
         extra = 0 if j==76 else 1 if j==80 else (j-28)//12+4+(s>=792)+(s>=1056)
+        if j==76 and prefix_price:
+            # The initial label and S spend at least two units of t+u.
+            extra=-1
         needs_c = b>2*t+2*(d//2)+u+extra
         if j==76 and needs_c:
             # A four-byte UTF-8 identity alone would use three d.

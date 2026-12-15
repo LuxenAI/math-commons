@@ -9,13 +9,13 @@ cases. The three remaining bit counts start from version 10 at L, M and Q.
 the grid from 57×57 to 37×37 modules. Each row asks for the fewest
 unpadded bits across inputs whose base encoding needs version 10.
 The [new proof at H](H350.md) makes 350 bits exact. The gaps at
-L, M and Q are 43, 23 and 33 bits respectively.
+L, M and Q are 43, 22 and 32 bits respectively.
 
 | Level | Version 4 capacity | Lower bound | Smallest verified example | Earlier example |
 |---|---:|---:|---:|---:|
 | L | 640 | 644 | 687 | 726 |
-| M | 512 | 531 | 554 | 608 |
-| Q | 384 | 430 | 463 | 494 |
+| M | 512 | 532 | 554 | 608 |
+| Q | 384 | 431 | 463 | 494 |
 | H | 288 | 350 | **350** | 354 |
 
 The [350-bit H example](VER10.md) uses two shared Hanzi cells
@@ -42,7 +42,11 @@ declarations. An optimal expanded plan with this property needs
 at least **287 bits** in total. [Both limits are attained](CLOSURE.md).
 The 287-bit example fits version 4-H by one bit.
 
-The [new version 10 checks](EXPANDED_PRICES.md) raise the earlier
+The [new prefix bound](PREFIX_PRICE.md) raises M and Q by one
+bit apiece. It also cuts a forward search at M from 104,518,444
+visits to 1,316,899. Both runs rule out the same case.
+
+The [earlier version 10 checks](EXPANDED_PRICES.md) raise the earlier
 [price floors](ADDITIONAL.md) by one at L, M and Q and four at H.
 A 346-bit candidate puts nine digits at an endpoint. Reusing Numeric
 mode there cuts the base price to 780 bits and places it in version
