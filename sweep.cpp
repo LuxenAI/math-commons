@@ -60,6 +60,14 @@ constexpr bool bridge=true;
 #else
 constexpr bool bridge=false;
 #endif
+#ifdef QR_SLOPE
+// See EXCESS_SLOPE.md. Fold every price into one score-only bucket.
+constexpr int slope=QR_SLOPE;
+static_assert(slope>0 && slope<24 && !bridge);
+#else
+constexpr int slope=0;
+#endif
+constexpr bool scoreOnly=bridge || slope>0;
 #if defined(QR_BRIDGE) || defined(QR_PRESSURE)
 // See BRIDGE.md and PRESSURE.md. In this run only the minimum score matters.
 constexpr int scale=pressure?50:22, seamPrice=1, native=12, hanzi=16, byteHeader=12;
@@ -68,7 +76,7 @@ constexpr int scale=5, seamPrice=369, native=12, hanzi=16, byteHeader=12;
 #elif defined(QR_MIDDLE)
 constexpr int scale=5, seamPrice=395, native=14, hanzi=18, byteHeader=20;
 #else
-constexpr int scale=4, seamPrice=369, native=12, hanzi=16, byteHeader=12;
+constexpr int scale=4, seamPrice=slope?1:369, native=12, hanzi=16, byteHeader=12;
 #endif
 constexpr int runPrice=8*(scale-1), change=native+12;
 static int header(int m) {return m==13 ? hanzi : m==8 ? native : byteHeader;}
@@ -83,7 +91,8 @@ static int unitScore(const Edge& t,int step,bool join) {
         int saved=pressure?264:120;
         return scale*(step-body(t))+data+(join?saved:0)+(pressure?90:30)*excess;
     }
-    return scale*step-8*int(t.y.size())-(join?0:runPrice);
+    return scale*step-8*int(t.y.size())-(join?0:runPrice)
+          -(t.mode==4?slope*int(t.y.size()-1):0);
 }
 static int price(const State& s,const Edge& t) {
     return body(t)+(s.page==t.page && s.mode==t.mode?0:header(t.mode))
@@ -249,7 +258,7 @@ struct Search {
             if(!v || k<v)v=k;
             if(pressure && dir>0) assert(k>=91);
         }
-        if(bridge && t.page!=26 && (pressure || singlePage(t.page))) {
+        if(scoreOnly && t.page!=26 && (pressure || singlePage(t.page))) {
             fixed[t.page][x].push_back(t);
             for(size_t i=1;i<x.size();++i) partial[t.page][x.substr(0,i)].push_back(t);
         }
@@ -274,10 +283,10 @@ struct Search {
     Row suffix;
     deque<pair<State,int>> local;
     bool lastPage(const State& s,int f) const {
-        return bridge && s.dot && budget-f < scale*(dir>0?24:12)
+        return scoreOnly && s.dot && budget-f < scale*(dir>0?24:12)
                && s.page!=26 && (pressure || singlePage(s.page));
     }
-    static int bucket(int p) {return bridge?0:p%8;}
+    static int bucket(int p) {return scoreOnly?0:p%8;}
     void put(int p,int f,State s) {
         if(f>budget || (!periodic && p>cap)) return;
         if(pressure && lastPage(s,f) && singlePage(s.page)) {
@@ -315,7 +324,7 @@ struct Search {
                 at->second=f;
             }
             if(ending) local.emplace_back(s,f);
-            else if(folded) pending.emplace_back(s,bridge?seam:seam+(p-seam)%8,f);
+            else if(folded) pending.emplace_back(s,scoreOnly?seam:seam+(p-seam)%8,f);
             if((unsigned char)s.r.front()>=128) break;
             rotate(s.r.begin(),s.r.begin()+1,s.r.end());
         }
@@ -338,7 +347,7 @@ struct Search {
         bool hit=s.dot||t.dot;
         if(t.x.size()>=z.size()) {
             if(hit && t.x.starts_with(z))
-                terminals.insert({c,bridge?g:(scale-1)*c-g,s.first,t.mode,int(z==t.x),int(!s.crossed)
+                terminals.insert({slope?0:c,scoreOnly?g:(scale-1)*c-g,s.first,t.mode,int(z==t.x),int(!s.crossed)
 #ifdef QR_H7
                                   ,extra,int(isolated)
 #endif
@@ -399,18 +408,20 @@ struct Search {
             Row().swap(rows[p]);
         }
         while(!pending.empty()) {
-            auto [s,p,f]=move(pending.front());
-            pending.pop_front();
+            // Score-only slope trials use a stack and may revisit evicted
+            // states. Every insertion still schedules its own expansion.
+            auto [s,p,f]=move(slope ? pending.back():pending.front());
+            if(slope) pending.pop_back(); else pending.pop_front();
             auto& epoch=reached[bucket(p)];
             if(auto it=epoch.find(s);it!=epoch.end() && it->second<f)continue;
-            if(pressure && epoch.size()>1800000)epoch.clear();
+            if((pressure && epoch.size()>1800000) || (slope && epoch.size()>1700000))epoch.clear();
             ++visited;
             advance(s,p,f);
             while(!local.empty()) {
                 auto [z,v]=move(local.front());
                 local.pop_front();
                 if(auto it=suffix.find(z);it!=suffix.end() && it->second<v) continue;
-                if(pressure && suffix.size()>1000000) suffix.clear();
+                if((pressure && suffix.size()>1000000) || (slope && suffix.size()>500000)) suffix.clear();
                 ++visited;
                 advance(z,seam,v);
             }
@@ -429,7 +440,7 @@ struct Search {
 int main(int argc,char** argv) {
     if(argc!=3 && argc!=4) return 2;
     bool periodic=string(argv[1])=="fold";
-    if(bridge && (!periodic || argc!=4)) return 2;
+    if(scoreOnly && (!periodic || argc!=4)) return 2;
     int cap=periodic?Search::seam-1:stoi(argv[1]),budget=stoi(argv[2]);
     vector<Edge> all;
     string x,y;

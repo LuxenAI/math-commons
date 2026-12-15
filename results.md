@@ -4,6 +4,16 @@
 Select a price to see its verified H symbols. The 16 examples
 cover every attainable cell across the three count widths.
 
+**[An all-length lower bound using extra Byte bytes](EXCESS_SLOPE.md)**
+At narrow count widths let X be the strict bit minimum and t the
+total number of Byte-mode bytes beyond one per Byte-mode scalar
+in the expanded plan. For X ≥ 267 every such plan costs at least
+**2 ceil(X/8) + 112 + 3t bits**. The same result applies at every
+X for an incompatible Hanzi spelling. The cycle family proves
+equality for t=1. For instance [1,848 strict bits](out/excess-slope/58-strict.png)
+give exactly [577 expanded bits](out/excess-slope/58-expanded.png).
+The best coefficient of t and historical priority are open.
+
 **[Two improved version 10 lower bounds](ENDPOINTS.md#excluding-660-bits-at-l)**
 For an optimized base first fitting version 10, the expanded price
 is now bounded between **661 and 681 at L** and **549 and 554 at M**.

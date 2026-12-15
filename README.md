@@ -61,6 +61,8 @@ python3 long_prices.py
 python3 long_versions.py
 python3 v10_lower.py
 python3 implicit_prices.py
+python3 excess_slope.py --slope 8
+python3 excess_slope.py
 python3 bridge.py
 python3 narrow_l.py  # includes neutral_l.py and pair_l.py
 python3 narrow_more.py
