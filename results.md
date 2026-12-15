@@ -4,6 +4,18 @@
 Select a price to see its verified H symbols. The 16 examples
 cover every attainable cell across the three count widths.
 
+**[Eight sharp capacity limits](PERIOD_JOINT.md)**
+For an input-optimal incompatible Hanzi spelling with t ≥ 1,
+the first sixteen prices starting at the periodic minimum P
+allow only **P, P + 8 and P + 11**. The proof determines the
+largest t compatible with both symbols fitting at every level
+of versions 26 and 40. At 40-M the [base](out/period-joint/40-M-base.png)
+uses all 18,672 bits and the [expanded symbol](out/period-joint/40-M-expanded.png)
+saves three. A shorter H example drops from
+[437 bits](out/period-joint/large_gap-8-H-base.png) to
+[273](out/period-joint/large_gap-8-H-expanded.png), from 41×41
+to 33×33. See the [replay](out/replay-period-joint.txt).
+
 **[A sharp local bound for the middle dot](DOT_SOURCE.md)**
 When the required B7 byte is missing from a high-byte queue, the
 three remaining groups in the proof need at least 20 units of
