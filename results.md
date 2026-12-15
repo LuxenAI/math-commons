@@ -35,7 +35,7 @@ least 881 bits at narrow widths. Version 8-Q holds only 880. A
 1,043-bit example fits 9-Q and 6-L, proving both minimum versions.
 It saves another eight bits on a different input. The exact family
 minimum in bits is still open. A [stronger prefix proof](SHIFT_CHANNELS.md)
-now narrows the price range to **933–1,011 bits**. The two
+now narrows the price range to **944–1,011 bits**. The two
 shorter examples also attain both grid minima.
 
 **[Version 13-Q to 9-Q](AFTER_SHIFT.md).** The new example encodes

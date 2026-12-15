@@ -80,6 +80,8 @@ def check(band,cap,controls_only=False):
     print('Band',band,'minimum at least',total,flush=True)
     if band==0 and cap==345:
         assert total==933
+    if band==0 and cap==356:
+        assert total==944
 
 
 if __name__=='__main__':
@@ -90,5 +92,5 @@ if __name__=='__main__':
     parser.add_argument('--cap',type=int)
     parser.add_argument('--controls-only',action='store_true')
     args=parser.parse_args()
-    check(args.band,args.cap if args.cap is not None else (345,354)[args.band],
+    check(args.band,args.cap if args.cap is not None else (356,354)[args.band],
           args.controls_only)

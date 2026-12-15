@@ -1,26 +1,26 @@
-# The Shift JIS crossing needs at least 933 narrow bits
+# The Shift JIS crossing needs at least 944 narrow bits
 
 Use the same family and hypotheses as [the prefix bound](SHIFT_PREFIX.md).
 The full text, raw payload and correction level agree within every paired
 comparison. Measure the prefix up to the marked dot, excluding the dot
 and discounting any opening shared with it. The achievable total price
-at narrow widths now lies in **[933, 1,011]**. Each of the five entry
+at narrow widths now lies in **[944, 1,011]**. Each of the five entry
 queues has a different continuation problem.
 
 | Queue before assignment 20 | Narrow cost on 20 | Middle | Wide | Narrow prefix excluded through |
 |---|---:|---:|---:|---:|
-| B7 D4 B3 D7 E9 97 E9 A1 A4 | 464 | 472 | 472 | 307 |
-| DC C4 BB 8B E6 B3 F3 A1 A4 | 426 | 440 | 440 | 345 |
-| DC C4 BB 8B F5 B9 F3 A1 A4 | 465 | 483 | 485 | 306 |
-| DC C4 BB C7 F8 B3 F3 A1 A4 | 426 | 440 | 440 | 345 |
-| DC C4 BB D4 A2 B9 F3 A1 A4 | 465 | 483 | 485 | 306 |
+| B7 D4 B3 D7 E9 97 E9 A1 A4 | 464 | 472 | 472 | 318 |
+| DC C4 BB 8B E6 B3 F3 A1 A4 | 426 | 440 | 440 | 356 |
+| DC C4 BB 8B F5 B9 F3 A1 A4 | 465 | 483 | 485 | 317 |
+| DC C4 BB C7 F8 B3 F3 A1 A4 | 426 | 440 | 440 | 356 |
+| DC C4 BB D4 A2 B9 F3 A1 A4 | 465 | 483 | 485 | 317 |
 
 Run the [minimum-excess shortest path](SHIFT_EXIT.md) on each entry
 separately. For all three possible base spellings of the dot, exclude
 the prefix price in the last column. Every row now needs at least
-346 + 41 + 426 + 120 = 933 bits including the dot, the crossing
+357 + 41 + 426 + 120 = 944 bits including the dot, the crossing
 and [restoration of alignment](AFTER_SHIFT.md). For example, the
-first row needs at least 308 + 41 + 464 + 120 = 933.
+first row needs at least 319 + 41 + 464 + 120 = 944.
 
 ## Charging for a byte before the first visible word
 
@@ -94,9 +94,13 @@ prefixes are positive controls. Each must pass the supplier tests, the
 opening test and a merge with the exact forward table. To run only
 those controls at middle widths, use
 `python3 shift_channels.py --band 1 --controls-only`.
-The 15 narrow tests made 20,157,901 calls after the preliminary cuts,
-of which 5,683,080 passed the cache and supplier filters. The earlier
-visit counts in SHIFT_DEPTH.md describe the original traversal.
+The 15 narrow tests made 67,132,316 calls after the preliminary cuts,
+of which 18,796,910 passed the cache and supplier filters. The price of the verified example is unchanged.
+The interval still spans 67 bits. Run `python3 shift_channels.py --cap 345`
+to reproduce the earlier 933-bit exclusion. The new run increases
+the tested price while keeping the earlier supplier inequalities.
+The forward table, targets, word prices and five control paths were
+regenerated and matched byte for byte before accepting the result.
 
 The [paired example checker](after_witness.py) verifies a 465-bit
 prefix through the dot. Its 57 scalars and 91 raw bytes give prices
