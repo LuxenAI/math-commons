@@ -5,6 +5,7 @@
 #include <iostream>
 #include <map>
 #include <string>
+#include <string_view>
 #include <unordered_map>
 #include <utility>
 #include <vector>
@@ -17,8 +18,21 @@ struct Table {Index exact, overlap;};
 // A label is 16 times the active ECI plus the mode indicator.
 using Path=pair<int,int>;
 using Rows=unordered_map<string,vector<Path>>;
+int band=0;
+bool price_ascii=false;
+// Bit of each page that can end in that singleton or pair.
+unsigned endings[65536],singletons[256];
+int last_pair(const string& q) {
+    return 256*(unsigned char)q[q.size()-2]+(unsigned char)q.back();
+}
+int header(int b) {
+    int mode=b%16;
+    if(mode==4)return band?20:12;
+    assert(mode==8 || mode==13);
+    return (mode==8?12:16)+2*band;
+}
 int activation(int a,int b) {
-    return a==b ? 0 : (b%16==13 ? 16:12)+12*(a/16!=b/16);
+    return a==b ? 0 : header(b)+12*(a/16!=b/16);
 }
 string unhex(const string& src) {
     string q;
@@ -26,16 +40,32 @@ string unhex(const string& src) {
         q+=char(stoi(src.substr(i,2),nullptr,16));
     return q;
 }
+// At a bridge q+y=x+z with a whole x at the front of q, the
+// remainder must be z without its final y. A hash collision can
+// only add an exact lookup. Partial overlaps are tested separately.
+size_t bucket(string_view s) {
+    return hash<string_view>{}(s) & ((1U<<27)-1);
+}
 template<class F>
-void neighbors(const Table& idx,const string& q,bool rev,F consume) {
+void neighbors(const Table& idx,const string& q,bool rev,F consume,const vector<bool>* possible=nullptr,int budget=100) {
     int n=q.size();
-    // Dropping ASCII headers allows an arbitrary free low-byte rotation.
-    if ((unsigned char)(rev?q.back():q.front()) <128)
-        consume(rev?q.substr(n-1)+q.substr(0,n-1):q.substr(1)+q.substr(0,1),0,0);
+    // In the ASCII extension, omit the labels of ASCII groups but pay
+    // their minimum data rates. Older replays use free rotations.
+    unsigned char low=rev?q.back():q.front();
+    int fee=0;
+    if(price_ascii && low<128){
+        if(low>='0' && low<='9')fee=3;
+        else if((low>='A' && low<='Z') || string_view(" $%*+-./:").find(low)!=string_view::npos)fee=5;
+        else fee=8;
+    }
+    if(low<128)
+        consume(rev?q.substr(n-1)+q.substr(0,n-1):q.substr(1)+q.substr(0,1),0,fee);
+    if(budget<8)return;
     for(int i=1;i<=min(n,3);i++) {
         auto it=idx.exact.find(rev?q.substr(n-i):q.substr(0,i));
         if(it==idx.exact.end())continue;
         string rem=rev?q.substr(0,n-i):q.substr(i);
+        if(possible && !(*possible)[bucket(rem)])continue;
         for(auto& w:it->second)
             consume(rev?w.out+rem:rem+w.out,w.page,w.fee);
     }
@@ -62,6 +92,13 @@ Rows search(const Table& index,const vector<Rule>& starts,int cap,bool rev,int b
         // A prefix starts with at least one declaration and data
         // header and pays at least twelve bits per unit of growth.
         if(rev && int(q.size())*12+24+c>bound)return;
+        // This state must still have the bridge word on its left.
+        // If no declaration change fits, that word must be on p's
+        // page, or be ASCII. UTF-8 can also end in a longer word.
+        if(rev && price_ascii && c+12+header(p)>cap && p/16!=26 &&
+           q.size()>=2 && (unsigned char)q.back()>=128 &&
+           !((singletons[(unsigned char)q.back()] | endings[last_pair(q)]) & (1U<<(p/16))))
+            return;
         auto& row=best[q];
         for(auto& [a,b]:row)if(a==p) {
             if(b<=c)return;
@@ -81,7 +118,7 @@ Rows search(const Table& index,const vector<Rule>& starts,int cap,bool rev,int b
             ++visits;
             neighbors(index,q,rev,[&](const string& z,int g,int d){
                 add(z,g?g:p,c+d+(g?(rev?activation(g,p):activation(p,g)):0));
-            });
+            },nullptr,cap-c);
         }
     }
     cout<<(rev?"Reverse ":"Forward ")<<best.size()<<" queues, "<<visits<<" states"<<endl;
@@ -89,8 +126,17 @@ Rows search(const Table& index,const vector<Rule>& starts,int cap,bool rev,int b
 }
 int main(int argc,char**argv) {
     if(argc!=4)return 2;
-    int bound=stoi(argv[2]),split=bound==196 ? 112:128;
-    if(bound!=196 && bound!=233)return 2;
+    int bound=stoi(argv[2]),split;
+    switch(bound){
+        case 196:split=112;break;
+        case 233:split=128;break;
+        case 234:band=2;split=134;break;
+        case 268:split=158;break;
+        case 310:band=1;split=171;break;
+        case 312:band=2;split=173;break;
+        default:return 2;
+    }
+    price_ascii=bound>=268;
     int lines=0;
     string a,b;
     int p,m,v,h;
@@ -103,6 +149,9 @@ int main(int argc,char**argv) {
         int g=p*16+m,c=m==4?8*y.size():13;
         assert(!x.empty()&&!y.empty()&&max(x.size(),y.size())<=3);
         assert(c>=12*(int(y.size())-int(x.size())));
+        if(y.size()==1)singletons[(unsigned char)y.back()] |= 1U<<p;
+        else if(y.size()==2)endings[last_pair(y)] |= 1U<<p;
+        else assert(p==26);
         // First step from alignment or a strict crossing.
         for(int j=0;j+int(x.size())<int(y.size());j++)
             if(y.substr(j,x.size())==x)starts.push_back({y.substr(j+x.size()),g,c+activation(0,g)});
@@ -131,6 +180,9 @@ int main(int argc,char**argv) {
     // priced backward. Include the zero-additional-scalar case too.
     Rows left=search(f,starts,split,false,bound);
     Rows right=search(r,targets,bound-split,true,bound);
+    vector<bool> possible(1U<<27);
+    for(auto& [q,row]:right)for(size_t i=1;i<=min(q.size(),size_t(4));i++)
+        possible[bucket(string_view(q).substr(0,q.size()-i))]=true;
     int result=100000;
     for(auto& [q,row]:left) {
         if(target.count(q))
@@ -142,7 +194,7 @@ int main(int argc,char**argv) {
                 int cost=c+d+b+(g?activation(p,g)+activation(g,a):activation(p,a));
                 result=min(result,cost);
             }
-        });
+        },&possible);
     }
     cout<<"Minimum price through the S opening, including penalty "<<result<<endl;
     return result!=bound;

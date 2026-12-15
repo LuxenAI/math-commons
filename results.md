@@ -1,5 +1,13 @@
 # Smaller QR symbols with fixed bytes
 
+**[When the second join changes the grid](SHORTEST_JOIN.md).**
+Allow any excess on the last page of a forward direct exit.
+Through one join from the dot, the smallest complete price is
+292 bits. Two joins bring it to 283. This changes the smallest
+H version in the family from 5 to 4. At wide count widths, the
+minima are 321 through one join, 319 at two, and 317 at three
+or more. Each actual comparison fixes the text and bytes.
+
 **[A five-bit gap at four units of excess](FOURTH_JOIN.md).**
 With four units allowed on the final single-byte assignment and
 up to two joins from the shared dot, complete expanded prices
