@@ -49,11 +49,12 @@ def inventory():
     return shared, rules
 
 
-def distances(rules, *, reverse=False):
+def distances(rules, *, reverse=False, per_word=1):
     # Forward costs to produce a pair, or a single descendant of both marks.
+    assert per_word in (0, 1)
     first, last, merge, single = [defaultdict(list) for _ in range(4)]
     for x, y, _, d in rules:
-        edge = y[0], 128*d+1
+        edge = y[0], 128*d+per_word
         first[x[0]].append(edge)
         last[x[-1]].append(edge)
         for a in x:

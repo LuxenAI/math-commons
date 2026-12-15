@@ -1283,3 +1283,28 @@ The [coverage audit](out/replay-endpoints-Q451.txt) from
 `python3 replay_endpoints.py` regenerates both ordered inputs and
 checks the saved coverage. Run `python3 area.py` for the
 [160-cell table](out/replay-area-Q451.txt).
+
+## Extending the score range
+
+The [score table](out/replay-endpoint-2012.txt) extends the
+[earlier calculation](#arithmetic-below-2000-points). These are
+input lists for testing candidate prices.
+
+| Test | Slack | Profiles | Peak s | With neutral | With two neutral | s ≥ 1,848 | Tight patterns | GB cases |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| L 664 | 1,942 | 72,118 | 1,918 | 1,154 | 514 | 82 | 4,487 | 506 |
+| Q 451 | 2,012 | 84,906 | 1,988 | 1,224 | 526 | 216 | 7,144 | 178 |
+
+The initial slack at Q passes 2,000, but every retained arithmetic
+score s stays below it. Three neutral segments would cost at
+least 2,106. The Byte-only ASCII maximum remains seven.
+Exactly twenty Q profiles with a neutral segment have s ≥ 1,200.
+Their opening costs J are 76, 84, 88 and 96 with multiplicities
+8, 6, 4 and 2. Each has J − 24 < 76, so none can lose two openings.
+The existing alternatives for a single loss still include the
+case of equal Hanzi labels separated by a neutral segment. Two
+neutral segments leave s below 600 in both tests.
+
+Run `python3 endpoint_2000.py` for all eight inputs. See
+[three Q451 rows](Q451.md) for an application and the
+[sharp reverse ending](DIRECT31.md) for the new search rule.

@@ -920,6 +920,16 @@ struct Tight {
     };
     struct Entry { string r; State s; };
     vector<Entry> cache;
+    // Q451.md. Only two lost 12-bit openings, no neutral separator.
+    bool lost24Q() const {
+#if QR_REVERSE82 == 451 && QR_NARROW == 1057
+        return !reverse && !lim.full && !lim.ascii && lim.headers==104 &&
+               lim.cells==15 && lim.minimum==1 && lim.words==15 && lim.t==1 &&
+               lim.u==1 && lim.d==4 && lim.k==3;
+#else
+        return false;
+#endif
+    }
     // M551.md. Match profiles by all original count bounds.
     bool special551(int which) const {
 #if QR_FORWARD_M == 551
@@ -1454,7 +1464,13 @@ struct Tight {
         }
 #endif
         if (reverse && ((lim.headers==100 && lim.d<=4) ||
-                        (lim.headers==112 && lim.d<=2)) && !s.marked) {
+                        (lim.headers==112 && lim.d<=2)
+#ifdef QR_DIRECT31
+                        // DIRECT31.md. An indirect start needs C, U and F.
+                        || (lim.headers==112 && lim.d==3 && !lim.u &&
+                            lim.words<(lim.ascii<4 ? 33:18))
+#endif
+                        ) && !s.marked) {
             if (s.headers!=24 && s.page!=30) return;
 #ifdef QR_ONE
             if (s.headers==24 && !toDot(r,lim.t-s.t,lim.d-s.d)) return;
@@ -2087,6 +2103,15 @@ struct Tight {
                     if (8*N+32*R-5*U-4*K-credit>QR_MIDDLE) return;
                 }
 #endif
+#if QR_REVERSE82 == 451 && QR_NARROW == 1057
+                if (!reverse && j==104 && initialPage==26 &&
+                        ((3<=e.page && e.page<=18) || (21<=e.page && e.page<=24))) {
+                    // The full order has the known 463-bit minimum. For
+                    // the lost openings use aligned contacts only (Q451.md).
+                    if (precise && lim.headers==104 && lim.full==1 && !lim.ascii) return;
+                    if (lost24Q() && n<=12 && e.x.size()==z.size()) return;
+                }
+#endif
                 throw Candidate{};
             } else if (z.starts_with(e.x) && (reverse || d<lim.d)) {
 #ifdef QR_SPAN35
@@ -2143,7 +2168,7 @@ struct Tight {
         cache.clear();
         cache.resize(1<<20);
         initialPage=-1;
-        bool separate=precise || special551(82);
+        bool separate=precise || special551(82) || lost24Q();
 #ifdef QR_HANZI
         separate=separate || v.full==3 || v.full==6;
 #endif

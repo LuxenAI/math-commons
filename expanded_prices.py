@@ -76,7 +76,7 @@ def arithmetic(level,y,*,endpoints=False,tight=False):
     x,z=capacity(9,level)+1,capacity(10,level)
     slack=50*y-11*(8*((x+7)//8))-6*(4*x-3*z)-5642
     # Seven exterior joins cost 1848. Check neutral losses separately.
-    assert slack<2000 and 4*y-8*((x+7)//8)<IMPLICIT and 8*y<5*x
+    assert slack<=2012 and 4*y-8*((x+7)//8)<IMPLICIT and 8*y<5*x
     counts=Counter()
     for mode,size,other,paid,charge in ascii_parts(y,slack):
         a=size+other
@@ -110,7 +110,7 @@ def arithmetic(level,y,*,endpoints=False,tight=False):
                             assert s<(2000 if extended(level,y) else 1056)
                             # Two omitted Hanzi openings also omit two cells
                             # unless a neutral segment separates equal labels.
-                            assert not mode or s<1200
+                            assert not mode or s<1200 or j<100
                             if tight:
                                 if explicit_required and rounded(total,eligible,g,x,a//5)<4*x-3*z:
                                     continue
@@ -209,6 +209,8 @@ def flags_for(level,y):
             flags.append('-DQR_EIGHT')
     if y>={'Q':448,'M':549,'L':661}.get(level,10000):
         flags.append('-DQR_ASCII104')
+    if (level,y) in (('Q',451),('L',664)):
+        flags.append('-DQR_DIRECT31')
     return flags
 
 
@@ -246,7 +248,7 @@ if __name__=='__main__':
     args=parser.parse_args()
     if args.case:
         level,price=args.case
-        high={'Q':450,'L':663,'M':551,'H':349}
+        high={'Q':451,'L':664,'M':551,'H':349}
         if level not in high or price not in map(str,range(additional.FLOORS[level],high[level]+1)):
             parser.error('Choose a price in the checked arithmetic range')
     elif args.rows:
@@ -282,6 +284,9 @@ if __name__=='__main__':
         rotated38.verify()
         import entry_span
         entry_span.verify()
+    if args.case and tuple(args.case) in (('Q','451'),('L','664')):
+        import direct31
+        direct31.verify()
     check_labels()
     check_76()
     additional.check_utf8()
