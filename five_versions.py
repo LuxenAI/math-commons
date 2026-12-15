@@ -45,10 +45,11 @@ def routes(case, table, last):
                 assert len(stream(v,plan)) == price(table,n,shifted)[band]
 
 
-def audit(name,case,table,n,level,x,y,folder=OUT):
+def audit(name,case,table,n,level,x,y,folder=OUT,packing=True):
     t,r = sample(case,n)
     p,q = (price(table,n,k) for k in (0,1))
-    assert p == tuple(z['bits'] for z in proofs(t,r))
+    if packing:
+        assert p == tuple(z['bits'] for z in proofs(t,r))
     assert p == tuple(solve(t,r,b).bits for b in range(3))
     assert q == tuple(declared(t,r,b).bits for b in range(3))
     prefix = f'{name}-{n}-{level}'

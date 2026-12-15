@@ -104,7 +104,7 @@ def connects(u,v,i):
     return c==int(i==0 and l==13 and t==29 and (q,m)!=(t,l))
 
 
-def transitions(types,i,j,X,Y):
+def transitions(types,i,j,X,Y,body_price=price):
     labels = list(states(types,i))
     z = Y*PAIR[i]-26*X
     assert z>0
@@ -115,9 +115,9 @@ def transitions(types,i,j,X,Y):
                 continue
             p,m,_,k,w,_,q,b = u
             e,r,g,t,s,_,y,_ = v
-            x = price(r,g)+12*(q!=y)+HEADER[r][i]*((q,m)!=(y,r))
+            x = body_price(r,g)+12*(q!=y)+HEADER[r][i]*((q,m)!=(y,r))
             x -= int(b and (q,m)!=(y,r))
-            fresh = price(r,g)+12*(p!=e)+HEADER[r][j]*((p,m)!=(e,r))
+            fresh = body_price(r,g)+12*(p!=e)+HEADER[r][j]*((p,m)!=(e,r))
             correction = z*(s*(k=='D')+w*(t=='D'))
             links.append((a,d,2*(X*fresh-Y*x)-correction))
     return labels,links

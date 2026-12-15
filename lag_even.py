@@ -8,6 +8,7 @@ from joint_floor import whole
 from lag_period import DOT, RING, score, uniqueness
 from mappings import PLAIN
 from mixed_ratio import A, B, cells, classes, height, transitions
+from native_ratio import price
 from optimize import HEADER, offers, solve
 
 X0 = (1,-5,-3)
@@ -55,9 +56,9 @@ def check_paths(size,links,h,l,charge):
     assert distances(h)[l]+distances(l)[h]>=charge
 
 
-def verify_bound(types,neutral,i,j):
-    s,at_two = transitions(types,i,j,*costs(2,i,j))
-    t,slope = transitions(types,i,j,A[i],B[j])
+def verify_bound(types,neutral,i,j,body_price=price):
+    s,at_two = transitions(types,i,j,*costs(2,i,j),body_price=body_price)
+    t,slope = transitions(types,i,j,A[i],B[j],body_price=body_price)
     assert s==t
     h = s.index((28,13,2,'O',5,3,29,int(i==0)))
     l = s.index((30,13,2,'O',-1,3,29,int(i==0)))

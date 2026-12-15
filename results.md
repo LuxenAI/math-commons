@@ -7,6 +7,22 @@ becomes [25-L](out/pulse-exit/exit-34-L-paired.png). The independent
 joint lower bound is 10,174 bits for versions 10–26. Both readers
 pass, with 34 data bits left.
 
+**[An exact fit with all five QR modes](ALL_MODES.md)**
+
+A separate example goes from 40-L to 26-L. The [smaller grid](out/exact-fill/full-36-L-paired.png)
+uses exactly 10,960 bits. A whole-input search proves that no
+shorter stream works at these widths under the two-reader contract.
+Both readers returned all 578 characters and C++ returned all
+1,109 bytes.
+
+**[Sharp bounds for odd leads](LAG_ODD.md)**
+
+At q = 2r + 1 ≥ 3 the sharp wide-width rate in the mixed cyclic
+model is (199r + 99)/(543r + 75). At q = 3 two comparisons across
+different widths have separate equality examples. The [proof for
+lead one](NATIVE_RATIO.md) completes the odd cases. Priority remains
+unverified.
+
 **[Exact bounds for every positive even lead](LAG_EVEN.md)**
 
 When C++ stays 2r characters ahead, the sharp wide-width ratio

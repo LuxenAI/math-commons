@@ -131,7 +131,7 @@ already has nonnegative adjusted cost. Consequently
 This proves the result. The same lower bound applies when q = 2r + 1
 and r ≥ 2. Indeed the pattern of dot-to-non-dot transitions has period
 q, so any q consecutive positions contain at most floor(q/2) such
-transitions. Sharpness for odd leads is a separate question.
+transitions. See the separate [odd-lead calculation](LAG_ODD.md).
 
 ## Reproduce
 

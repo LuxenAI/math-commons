@@ -70,17 +70,22 @@ def js(r,rows):
     """All QR modes within each possible complete C++ block."""
     queries=set()
     largest=0
+    # For a fixed start u and assignment, candidate segment ends from
+    # overlapping declared blocks form a nested set of prefixes.
+    limit={}
     for i,row in enumerate(rows):
         for edges in row.values():
             for j,e,_ in edges:
                 largest=max(largest,j-i)
                 assert j-i<=255, 'Check segment counts on longer blocks'
                 for u in range(i,j):
-                    for v in range(u+1,j+1):
-                        queries.add((4,e,r[u:v]))
-                        if (v-u)%2==0:
-                            for m in (8,13):
-                                queries.add((m,0,r[u:v]))
+                    limit[u,e]=max(limit.get((u,e),0),j)
+    for (u,e),j in limit.items():
+        for v in range(u+1,j+1):
+            queries.add((4,e,r[u:v]))
+            if (v-u)%2==0:
+                for m in (8,13):
+                    queries.add((m,0,r[u:v]))
     req=sorted(queries)
     arg=json.dumps([(m,e,data.hex()) for m,e,data in req]).encode()
     driver=Path(joint.__file__).with_suffix('.js')
@@ -129,14 +134,19 @@ def window(piece,state=(0,0),body=None):
                     for pos,price in dp[u-i].items():
                         if matches(t,pos,out,open_end):
                             relax(dp[v-i],pos+len(out),add(price,bits))
-        return dp[-1]
+        return dp
 
     dp=[{} for _ in rows]
     dp[0][state]=ZERO
     for i,row in enumerate(dp):
         for (x,y),cost in row.items():
+            # Reuse prefix prices. A segmentation ending at j only
+            # visits offsets <= j, even if the DP continues beyond j.
+            ends={}
             for j,e,p in rows[i][x]:
-                for q,bits in inside(i,j,e,y).items():
+                ends[e]=max(ends.get(e,0),j)
+            for j,e,p in rows[i][x]:
+                for q,bits in inside(i,ends[e],e,y)[j-i].items():
                     relax(dp[j],(p,q),add(cost,bits))
     result={(x-len(own),y-len(own)):v for (x,y),v in dp[-1].items()}
     if open_end:

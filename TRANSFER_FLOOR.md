@@ -93,6 +93,14 @@ Future choices depend only on those offsets at the next declaration.
 The longest matched C++ block has eight bytes for A and twelve for B,
 well below all count limits.
 
+Within a fixed declaration, segment decoding is independent of
+where the block will end. At fixed raw start, assignment and JS
+position, compute the minimum at every prefix through the furthest
+accepted C++ end. Segment lengths are positive, so an extension
+cannot improve an earlier prefix. Read out only the prices at
+accepted ends, retaining the C++ output offset specific to each.
+This also lets overlapping blocks share JS segment queries.
+
 The complete start and transition tables have just two states. Their
 costs, one per width band, are
 
