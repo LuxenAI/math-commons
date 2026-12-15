@@ -4,6 +4,13 @@
 Select a price to see its verified H symbols. The 16 examples
 cover every attainable cell across the three count widths.
 
+**[Two improved version 10 lower bounds](ENDPOINTS.md#excluding-660-bits-at-l)**
+For an optimized base first fitting version 10, the expanded price
+is now bounded between **661 and 681 at L** and **549 and 554 at M**.
+The [L replay](out/replay-L660.txt) and [M replay](out/replay-M548.txt)
+exclude the previous lower endpoints across all segment orders.
+The remaining gaps are open.
+
 **[Two 374-bit examples at Q](PERIOD_Q15.md)**
 A 7-Q to 4-Q reduction with 15 extra Byte bytes needs at least
 374 bits. Both [BB C2](out/period-q15/15-expanded.png) and
@@ -35,7 +42,7 @@ For the direct forward S C H ending the weighted price 128d + m
 is at least 423. On row 582 of the 548-bit M search, this and the
 other opening checks reduced forward visits from 74,340,579 to 5,525.
 The [nine-row replay](out/replay-M548-582-590.txt) excludes both
-orientations. The full M search continues.
+orientations. The [full M replay](out/replay-M548.txt) also passed.
 
 **[Twelve exact grid reductions within 27 bits of the minimum](PERIOD_BUDGET.md)**
 For expanded optima with an incompatible Hanzi cell and t ≥ 1 extra
@@ -435,14 +442,14 @@ singletons with one more native pair in the segment lengths saves
 three bits on a different input. The [24-character proof](PREFIX_24.md)
 allows every completion of those characters and the first 48
 bytes with a version 10-L base. The general minimum lies between
-[660](ENDPOINTS.md#excluding-659-bits-at-l) and 681 bits.
+[661](ENDPOINTS.md#excluding-660-bits-at-l) and 681 bits.
 
 **[554 bits for a version 10-M input](554_M.md).** Fixing just
 [nine characters and 18 bytes](PREFIX_9.md) forces the full 554-bit price if
 the optimized base needs version 10-M. The attaining input keeps
 44 characters and 63 bytes. The base misses version 9 by three bits
 and fits version 10 by one. Both readers confirmed the 37×37 result.
-The [general floor](ENDPOINTS.md#excluding-547-bits-at-m) is 548.
+The [general floor](ENDPOINTS.md#excluding-548-bits-at-m) is 549.
 
 **[684 bits for a version 10-L input](684_L.md).** Both encoders
 preserve all 54 characters and 83 bytes. The base would need 1,857
@@ -554,12 +561,12 @@ cases. The three remaining bit counts start from version 10 at L, M and Q.
 the grid from 57×57 to 37×37 modules. Each row asks for the fewest
 unpadded bits across inputs whose base encoding needs version 10.
 The [new proof at H](H350.md) makes 350 bits exact. The gaps at
-L, M and Q are 24, 9 and 15 bits respectively.
+L, M and Q are 20, 5 and 12 bits respectively.
 
 | Level | Version 4 capacity | Lower bound | Smallest verified example | Earlier example |
 |---|---:|---:|---:|---:|
-| L | 640 | 660 | 681 | 684 |
-| M | 512 | 548 | 554 | 608 |
+| L | 640 | 661 | 681 | 684 |
+| M | 512 | 549 | 554 | 608 |
 | Q | 384 | 448 | 460 | 463 |
 | H | 288 | 350 | **350** | 354 |
 

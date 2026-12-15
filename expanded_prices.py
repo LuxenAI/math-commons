@@ -24,7 +24,7 @@ from prefix76 import verify as check_76
 from round_price import verify as check_round
 from shift_exit import verify as check_shift
 
-FLOORS = dict(additional.FLOORS,L=660,M=548,Q=448,H=350)
+FLOORS = dict(additional.FLOORS,L=661,M=549,Q=448,H=350)
 
 def single_ascii(y,slack):
     for other in range(slack//234+1):
@@ -200,12 +200,16 @@ def search(level,y,*,tight=False,subset=None):
         flags.append(f'-DQR_FORWARD_M={y}')
     if level in 'LMQ' and {'Q':447,'M':546,'L':659}[level] <= y < {'Q':460,'M':555,'L':673}[level]:
         flags.extend(['-DQR_FULL104',f'-DQR_FULL76={y}'])
-    if (level,y) in (('L',660),('M',548)):
+    if (level,y) in (('L',660),('M',548),('L',661),('M',549)):
         flags.extend(['-DQR_QUEUE_WORDS','-DQR_REVERSE104'])
+    if (level,y) in (('L',661),('M',549)):
+        flags.extend(['-DQR_WORDS100','-DQR_WORDS104'])
     if level=='Q' and y==448:
         flags.extend(['-DQR_QUEUE_WORDS','-DQR_REVERSE104','-DQR_WORDS100','-DQR_WORDS104'])
     if level=='L' and y==660:
         flags.append('-DQR_WORDS104')
+    if level=='M' and y==549:
+        flags.append('-DQR_LATE_F')
     if level=='M' and y==548:
         flags.extend(['-DQR_WORDS100','-DQR_LATE_F'])
     tag='expanded-'+level+str(y)
@@ -232,7 +236,7 @@ if __name__=='__main__':
     args=parser.parse_args()
     if args.case:
         level,price=args.case
-        high={'Q':448,'L':660,'M':548,'H':349}
+        high={'Q':448,'L':661,'M':549,'H':349}
         if level not in high or price not in map(str,range(additional.FLOORS[level],high[level]+1)):
             parser.error('Choose a price in the checked arithmetic range')
     elif args.rows:

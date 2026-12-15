@@ -1001,3 +1001,52 @@ patterns and 266 GB tests before tightening, 4,682 and 158 after.
 Run `python3 endpoint_checks.py` and
 `python3 expanded_prices.py --case Q 448 --tight` after
 [setup](README.md). The arithmetic alone leaves 448 open.
+
+## Excluding 660 bits at L
+
+**Every input requiring version 10-L in the strict grammar needs
+at least 661 bits in the expanded grammar.** The
+[681-bit example](681_L.md) gives an upper bound. The exact price
+within the remaining 20 bits is open. Text, raw payload and
+correction level are fixed in each comparison.
+
+At 660 bits, the total slack of 1,742 permits 36,122 arithmetic
+profiles. The tight checks leave 24,613 profiles. The
+[ordered replay](out/replay-L660.txt) covers 2,322 header
+patterns both ways, with six exact Byte-count rechecks,
+1,014,828,636 forward visits and 18,266,360 reverse visits.
+It also checks both Byte prefixes and all 387 GB2312 cases.
+The consecutive blocks cover rows 1–178, 179–181, 182–191,
+192–197 and 198–2,322. All original rows matched regeneration.
+
+Run `python3 expanded_prices.py --case L 660 --tight` after
+[setup](README.md). The replay used earlier filters on some
+blocks. The [40-bit continuation rule](WORDS104.md) now further
+reduces some counts. These are traversal sizes, independent of
+the bit prices.
+
+## Excluding 548 bits at M
+
+**The corresponding 10-M minimum lies between 549 and 554 bits.**
+See the [554-bit example](554_M.md). Slack 1,790 permits 41,765
+profiles. The tight checks leave 30,585. The
+[ordered replay](out/replay-M548.txt) covers 3,142 header patterns
+both ways with 12 exact Byte-count rechecks, 504,427,138 forward
+visits and 144,064,222 reverse visits. Both Byte prefixes and
+396 GB2312 cases passed. The original rows matched the regenerated
+lists across blocks 1–319, 320–326, 327–581, 582–590 and 591–3,142.
+
+Run `python3 expanded_prices.py --case M 548 --tight`. The last two
+blocks use the [late UTF-8 bounds](LATE_F.md). Earlier rows
+may take fewer visits with the current build. The new global
+floors follow from both exclusions and the previous 659-L and
+547-M proofs.
+
+In the checkpoint archive, `python3 replay_endpoints.py` performs a
+shorter [coverage audit](out/replay-endpoints-661.txt) on these two
+ordered replays. It regenerates and hashes all four input lists,
+checks both directions, matches retries to their counts, and verifies
+the two stored log digests. The full search commands above rerun the
+exclusions themselves from source. The [160-cell check](out/replay-area-661.txt)
+confirms minimum versions at every level and exact bit prices in 157
+cells. The open cells are 10-L, 10-M and 10-Q.
