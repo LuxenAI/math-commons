@@ -118,3 +118,25 @@ no-ASCII hypothesis. At L651 row 33 with a=1 the extension gave
 Run `python3 expanded_prices.py` after the checks in [README.md](README.md).
 The new conditions are enabled by `-DQR_REMAINDER`. This is a
 bound for the two stated encoder grammars. Historical priority is open.
+
+## Extending the unspent excess test to exterior ASCII
+
+The forward full-profile test with t>0 and no used excess applies
+also when ASCII is allowed. ASCII contributes zero to t in every
+mode. A full retained pattern pays for all the non-ASCII openings
+in the profile. An omitted non-ASCII word at either end therefore
+has to continue its endpoint label. Neutral words may be omitted
+without contributing to t. If a neutral segment separates identical
+labels whose headers are merged upon retention, that is a loss
+case. The full-profile test cannot discard its separate loss branch.
+
+Consequently the same proof as in [the no-ASCII
+case](#further-forward-tests) applies, including the exception for
+Byte on 20. In particular the dot still requires the [direct-exit
+bound](SHIFT_EXIT.md) when only 24 header bits remain after S.
+Keep the cache distinction between zero and positive used t.
+
+For the 654-L pattern with 104 header bits, 22 native cells of
+which at least 19 are retained, b=31, t=1, u≤1, d≤7, k≤4 and one
+ASCII, this gives 15,877,675 visits forward and 74 in reverse.
+Both searches exclude the pattern.

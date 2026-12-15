@@ -948,7 +948,7 @@ struct Tight {
                  s.page!=20 || s.mode!=8)) return;
         if (!reverse && s.headers==lim.headers && s.page==29 &&
                 r!="\xe4" && r!="\xd1") return;
-        if (!reverse && lim.full==1 && lim.t && !s.t && !lim.ascii && lim.d<20) {
+        if (!reverse && lim.full==1 && lim.t && !s.t && lim.d<20) {
             bool singleton=(s.page>=3 && s.page<=18)||(s.page>=21 && s.page<=24);
             if (singleton && s.headers==lim.headers) return;
             if (!s.marked && s.headers+(s.page==30 ? 0:28)+24==lim.headers &&
@@ -1225,7 +1225,8 @@ struct Tight {
         // At 116 a third d permits a direct singleton exit.
 #ifdef QR_SIX
         if ((reverse && (v.headers==108 || v.headers==120)) ||
-                (!v.t && (v.headers==100 || v.headers==124))) {
+                (!v.t && (v.headers==100 || v.headers==124 ||
+                 (v.headers==120 && v.d<=4 && v.cells<=24)))) {
             cout<<"Headers "<<v.headers<<" reverse "<<reverse<<" visits 0"<<endl;
             return;
         }

@@ -100,6 +100,9 @@ def check(path, reverse):
         assert not shapes[108] and not shapes[120]
         assert shapes[88]=={"FSKB","FSBU","FSKU","FSCU","FSTU","FSFU","FSBK"}
     else:
+        zero={z for z in shapes[120] if not set(z)&set('FGT')}
+        assert zero=={'HSBKH','HSKBH','HSHKB','SHSKB'}
+        print('Forward 120 with zero excess Byte bytes',sorted(zero))
         short={z for z in shapes[116] if z.endswith('C') and not z.endswith('SC')
                and sum(c in 'FGT' for c in z)<=1}
         assert short == {'GHSBC','GHSCC','GHSKC','HGSBC','HGSCC','HGSKC','HSBKC','HSKBC'}

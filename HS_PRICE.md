@@ -137,3 +137,35 @@ u≤2, d≤1, k≤4 and no ASCII, the direct forward search needed
 233,072,189 visits. This test rules it out immediately. Reverse
 is checked separately in 15,336 visits. Run `python3 short_labels.py`
 and `python3 hs_price.py` after the [setup](README.md).
+
+## Four layouts at 120
+
+At retained header cost **120**, zero excess Byte bytes and at
+most 24 native cells, every surviving interval requires **at least
+five d**. Reverse would have to start with a multibyte UTF-8 word.
+Forward, the [label enumeration](short_labels.py) gives exactly
+
+    HSBKH  HSKBH  HSHKB  SHSKB.
+
+Here a suffix confined to 29 has already been ruled out whenever
+it follows S directly. The marker occurs in the first or only S
+except in SHSKB. There it must be in the second S since an opening
+S cannot continue within S. In each layout the prefix through the
+mark is covered by the earlier H to S search. In SHSKB it begins
+with the single opening S word whose residual AE or B1 was already
+included in that search. No low byte is available to rotate.
+
+Neither possible terminal, B or H, is a declared single-byte page.
+The forward catalogue checks that a terminal always costs at least
+one d, and that a terminal costing one must be on such a page.
+Thus at least two d are needed at the end, including at a crossing.
+If the whole interval used at most four, the prefix could spend
+at most two. The 122,222-key search excludes this.
+
+At the 542-M test, forward cases with 14 native cells, no excess
+Byte bytes, 28 Byte words and two d, then 29 Byte words and two d,
+used 1,202,763 and 23,181,172 visits with the earlier traversal.
+The new rule excludes both immediately. The first has two ASCII
+characters and no joins, the second has one join and one ASCII.
+Run `python3 short_labels.py` and `python3 hs_price.py` to check
+the layout and prefix parts separately.
