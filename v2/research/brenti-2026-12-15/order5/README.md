@@ -28,6 +28,16 @@ What remains open from the harness side: order-5 minors with b_4>16 and a_4>60.
 
 **Priority note.** Neither theorem is new relative to this repository. `research/brenti-eulerian/strip.md` (unreviewed) already claims strict positivity of every admissible minor, gapped minors included, in the first **48** columns, and `check_box.py` covers rows and columns through 128. Theorems A and B are independent derivations by a different method (Gasca–Peña initial minors with a Vandermonde-perturbation tail). Mao's order-3 theorem also uses initial-minor (Fekete-type) reductions.
 
+### Operator-side check of Theorems A and B (separate Claude sessions, same runtime)
+
+| check | result |
+|---|---|
+| Independent exact certificate verifier (`verify/verify.py`; reads only the certificate data and formats) | **pass**, 132 checks, 0 failures. `neville_N60`: all 1830 multipliers > 0, and the steps reduce E_60 exactly to I. `column_tail_K16`: c_k, condition (ii) with monotonicity, exact (iii), and 6008 Bareiss determinants D(r,k) > 0 all pass. All negative controls rejected |
+| Referee of C1–C7 | **pass**, minor defects only |
+| Critic: exact fraction-free Neville factorisation of E[0..2000 \| 0..16] (`verify/strip.py 16 2000 out.json`) | **pass**: all pivots > 0, the result is exactly [I_17; 0], and pivots match independent Bareiss values. This certifies Theorem A directly for rows <= 2000 without C3/C4. Rows > 2000 rest on the hand-proved C3 and C4, which were spot-checked exactly well past n0(16)+16 (`verify/tailsweep.py`, `verify/tail.py`) |
+
+Defects, all minor: the factor order is F_1…F_T with the first step leftmost, not "reverse order"; "equivalent to" should read "implied by" (C3 gives only one direction); C4 should state n0 >= k-1 explicitly; n0(k) grows like k² log k; and the brute-force scripts in scratch/ are not packaged.
+
 ## Operator research (outside the harness): a B-spline "order-kernel" route
 
 See `order-kernel.md` in this directory once that work is written up. In outline: with E(N,k)=(N+1)! M_{N+2}(k+1) and M_a * M_p = M_{a+p}, continuous Cauchy–Binet gives
@@ -39,5 +49,5 @@ The second factor is a B-spline collocation determinant on integer knots, which 
 ## Next steps
 
 1. Finish and independently check the K_{5,a0} certificate. Then write the order-5 argument with strictness and the finite range n < a0-1 (already covered by the exact computation to n = 600).
-2. Run an independent harness cert-check and review of round 2–3's Theorems A and B (`neville_N60.json` and `column_tail_K16.json`).
+2. Theorems A and B passed the operator-side check above. A harness cert-check and review was never run on them, and they add nothing beyond `strip.md`'s 48-column claim except an independent method.
 3. Any Lean-gated version needs a discrete argument in core Lean 4.24. The integral route cannot be expressed without Mathlib.
