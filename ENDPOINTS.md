@@ -664,3 +664,27 @@ inputs matched separate regeneration in order.
 See `out/replay-M544.txt`. Run
 `python3 expanded_prices.py --case M 544` after the
 [prerequisites](README.md) to use the current tests throughout.
+
+## Excluding 444 bits at Q
+
+The general version 10-Q minimum is **at least 445 bits**. This
+leaves 15 bits up to the [460-bit example](HANZI_SWAP.md). The
+comparison fixes text, payload, level and reader contract for
+each input and tests all layouts.
+
+The [1,662-point arithmetic](#arithmetic-through-1662-spare-points)
+produces 27,322 profiles. Regeneration confirmed the 3,509 retained
+patterns in order. Both directions passed on every pattern,
+with 1,211,041,476 forward visits and 537,560,021 reverse visits.
+The two Byte checks and all 166 GB cases passed as well.
+
+The first 672 patterns used the original traversal. For number
+673 the original forward run completed in 465,104,306 visits.
+The reverse run uses [the seven-unit bound](DIRECT17.md) and
+completes in 18,039,788 visits. Patterns 674–676 use the
+[forward reach test](DIRECT17.md#a-forward-test-before-the-mark).
+The remaining 2,833 patterns used the original traversal.
+See `out/replay-Q444.txt`. Use
+`python3 expanded_prices.py --case Q 444` after the
+[earlier checks](README.md) for a replay applying all these
+reductions throughout.

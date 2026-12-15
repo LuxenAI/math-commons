@@ -104,3 +104,32 @@ In pattern 673 at 444-Q (eight native cells, 21 Byte words, nine
 extra bytes, zero joins and five d), the 17-word test alone left
 26,707,929 reverse visits. Using the combined charge with the
 prefix test leaves 18,039,788.
+
+## A forward test before the mark
+
+With 100 retained header bits, suppose the scan has spent 48
+before S or 76 on reaching S but has not seen the dot. There is
+only room to continue the current label, use S if necessary and
+open a final assignment. With fewer than 87 Byte words available
+and at most five d, the [single-page tests](LAST_GROUP.md) and
+[Shift JIS bound](SHIFT_EXIT.md) force a direct C exit with
+at least three d.
+
+Let a count remaining ASCII rotations. By [ordered passes](ROUND_PRICE.md)
+reserve at least max(10,15−a), 10 or 9 non-ASCII C words at three,
+four or five remaining d respectively. Let b be the remaining Byte
+word allowance after this reservation, or zero if the current
+label is native. On 26, 28 and 29 cap this b by the remaining
+excess Byte bytes as each word has at least two bytes.
+
+If h is the remaining native count limit and e the remaining d,
+at most 2(h+b)+a+⌊(e−3)/2⌋ base bytes can be consumed through
+the dot. Three-byte words require two d each. A four-byte identity
+would require three d and is impossible before the reserved exit.
+Every spelling of the dot contains B7 or 50. If neither occurs
+in a pending queue at least as long as this consumption limit,
+the interval cannot finish in budget.
+
+Use `-DQR_REACH100`. On the 673rd pattern at Q 444 the forward
+count fell from 465,104,306 visits to 231,591,594. The original
+exclusion remains valid independently of this test.

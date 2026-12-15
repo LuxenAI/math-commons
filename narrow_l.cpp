@@ -788,6 +788,22 @@ struct Tight {
         }
 #endif
         if (!s.marked && s.pairs>=lim.cells) return;
+#ifdef QR_REACH100
+        // Reserve a single-page exit, then bound consumption through
+        // the dot using the remaining excess. See DIRECT17.md.
+        if (!reverse && lim.headers==100 && !s.marked && lim.d<=5 && lim.words<87 &&
+                (s.headers==48 || (s.headers==76 && s.page==30))) {
+            int left=lim.d-s.d, a=lim.ascii-s.ascii, remain=lim.words-s.count;
+            int single=left==3 ? max(10,15-a) : left==4 ? 10 : 9;
+            if (left<3 || remain<single) return;
+            int allowance=s.mode==4 ? remain-single:0;
+            if (s.mode==4 && s.page>=26) allowance=min(allowance,lim.t-s.t);
+            int bytes=2*(lim.cells-s.pairs+allowance)+a+(left-3)/2;
+            if (int(r.size())>=bytes &&
+                    r.find(char(0xb7))==string::npos && r.find(char(0x50))==string::npos)
+                return;
+        }
+#endif
 #ifdef QR_88
 #ifdef QR_REVERSE88
         // At most 15 d still forces UTF-8, shared Hanzi, C and unmarked Latin-1.
