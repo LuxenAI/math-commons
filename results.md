@@ -7,6 +7,15 @@ becomes [25-L](out/pulse-exit/exit-34-L-paired.png). The independent
 joint lower bound is 10,174 bits for versions 10–26. Both readers
 pass, with 34 data bits left.
 
+**[First savings with a one-character lead](EARLIEST.md)**
+
+With a declared aligned copy for every JS word and at most one
+completed C++ character ahead, savings first occur at 1,329 bits
+at narrow widths and 1,457 at middle widths. A 42-character test
+saves 20 bits at both widths. The smallest destinations are 8-L,
+9-M, 12-Q and 14-H. The [9-L](out/earliest/49-L-previous.png) →
+[8-L](out/earliest/49-L-paired.png) pair fills 8-L exactly.
+
 **[A sharp 1,094-bit threshold](QUEUE_MEET.md)**
 
 Changing character boundaries between these readers needs at least
@@ -81,7 +90,9 @@ When each JS word has a declared aligned copy and the expanded
 price X uses wide widths, the paired plan needs at least
 299X/1003 bits plus its declarations and segment margins.
 For the 505-character case above, these counts require at least
-8,880 bits. The separate fixed-input proof gives the exact 10,174.
+8,880 bits. The [stronger count proof](ACTIVE_FLOOR.md) raises this
+to 9,003 and improves the wide coefficient to 39/127. The separate
+fixed-input proof gives the exact 10,174.
 
 **[Four characters ahead in a complete QR](LEAD_FOUR.md)**
 

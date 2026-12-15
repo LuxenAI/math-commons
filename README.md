@@ -20,7 +20,10 @@ expanded optimizer for words admitting declared copies. The
 [queue analysis](QUEUE_FLOOR.md) proves at least 14 essential declarations.
 The [two-sided cost proof](QUEUE_MEET.md) gives the sharp 1,094-bit
 threshold for differing boundaries and transfers the [price extrema](PAIRED_BITS.md)
-to all starting versions.
+to all starting versions. The [one-character onset](EARLIEST.md)
+separates the first strict improvement from the first change of
+boundaries. The [active character bound](ACTIVE_FLOOR.md) improves
+the whole-symbol comparison with the expanded optimizer.
 
 Private reconstruction on a fresh workspace. The earlier private history
 was unavailable here. This checkout is standalone. Start with
@@ -51,6 +54,9 @@ python3 queue_audit.py
 python3 queue_meet.py
 python3 boundary_example.py
 python3 paired_bits.py
+python3 earliest_dp.py
+python3 earliest.py
+python3 active_floor.py
 python3 lead_three.py
 python3 lead_three_exact.py
 python3 aggregate_bound.py
