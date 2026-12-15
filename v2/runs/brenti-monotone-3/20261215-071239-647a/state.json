@@ -13,7 +13,35 @@
     "problem": 6000000
   },
   "statementSha": "69d4ac9c32feff6f6eed2f348b83329c899a83930adde6ec3890e30accb16403",
-  "steps": [],
+  "steps": [
+    {
+      "n": 1,
+      "stage": "screen",
+      "role": "screen",
+      "runtime": "claude",
+      "model": "claude-sonnet-5-5",
+      "budgetTokens": 600000,
+      "packetTokensEstimate": 634,
+      "dir": "steps/01-screen",
+      "cwd": "screen",
+      "startedAt": "2026-12-15T07:12:39.649Z",
+      "status": "ok",
+      "identity": "claude:claude-sonnet-5-5:3b841ec6-e734-44b9-bd76-70c6f90b4586",
+      "usage": {
+        "inputTokens": 73877,
+        "cacheWriteTokens": 14691,
+        "cacheReadTokens": 98311,
+        "outputTokens": 10673,
+        "totalTokens": 197552,
+        "costUsd": 0.1937039,
+        "model": "claude-sonnet-5-5",
+        "turns": 14,
+        "source": "result.modelUsage"
+      },
+      "detail": null,
+      "finishedAt": "2026-12-15T07:13:42.817Z"
+    }
+  ],
   "receipts": {
     "scout": {
       "statementSha": "69d4ac9c32feff6f6eed2f348b83329c899a83930adde6ec3890e30accb16403",
