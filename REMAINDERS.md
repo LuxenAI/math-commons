@@ -18,6 +18,29 @@ tests, 31–32 used the no-ASCII phase test and the rest used the
 full test below. Replaying from source enables all three reductions.
 The [687-bit example](VER10.md) leaves 35 bits unresolved.
 
+## A fifth exterior join
+
+The next test excludes **540 bits at M**, raising the lower bound
+to 541 and leaving 13 bits to the example. The price allowance is
+1,390. With s as in [the ASCII enumeration](EXPANDED_PRICES.md),
+the largest surviving s is 1,366. There are 10,433 arithmetic
+profiles, 1,024 patterns checked in both directions, two Byte
+prefix checks and 170 GB tests. See `out/replay-M540.txt`.
+
+The [one neutral segment argument](EXTENDED_SLACK.md) still applies
+below 1,404. A surviving neutral profile with s ≥ 600 now occurs
+once, at J = 80 and s = 602. Any omitted opening would leave fewer
+than 76 header bits, so the earlier exclusion of a neutral segment
+and an omitted opening still holds here. All profiles satisfy
+s < 1,400, excluding any loss over 24 bits.
+
+Each exterior greedy join costs 264 points. When s ≥ 1,320, allow
+one more unchanged singleton at the implicit endpoint in the test
+that forces a single-byte page. The cases with J = 80 or 92 that
+can reach the specialized GB search still have s < 1,320, checked
+by assertion. That search therefore keeps its limit of five
+omitted singletons. The full search has no such limit.
+
 ## Omitted Byte words
 
 Use these endpoint tests only on a refined profile with exact full b,t.

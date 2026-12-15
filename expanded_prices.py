@@ -22,7 +22,7 @@ from short_labels import verify as check_labels
 from round_price import verify as check_round
 from shift_exit import verify as check_shift
 
-FLOORS = dict(additional.FLOORS,L=652,M=540,Q=438,H=350)
+FLOORS = dict(additional.FLOORS,L=652,M=541,Q=438,H=350)
 
 def ascii_parts(y,slack):
     for other in range(slack//234+1):
@@ -81,7 +81,9 @@ def arithmetic(level,y,*,endpoints=False):
                             assert 8*total+12*(h+b+a)+eligible<x
                             if a<=4 or (mode==1 and not other):
                                 if rounded(total,eligible,g,x)<4*x-3*z:continue
-                            assert s<(1320 if extended(level,y) else 1056)
+                            assert s<(1400 if extended(level,y) else 1056)
+                            if j in (80,92):
+                                assert s<1320
                             counts[("mixed" if mode and other else str(mode)),a>4]+=1
                             yield j,h,t,u,d,b,g,s,a,mode
     print(level,y,slack,counts,flush=True)

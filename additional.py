@@ -45,14 +45,14 @@ def cases(level, start=None, stop=None, *, ordered=None, profiles=arithmetic,
     for j,h,t,u,d,b,g,s,a,mode in chain.from_iterable(profiles(level,y) for y in prices):
         k = (g-x)//3+u+a
         if mode:
-            assert s<600
+            assert s<600 or j<88
         # At J=88 a forced C leads to either a reverse unmarked
         # ending or a 76-bit retained interval. See TERMINAL_PRICE.md.
         if few_d and j==88 and d<=2 and b>2*t+2*(d//2)+2*u+2 and b-(t+2)//3<36:
             continue
         if s>=1200 and j>=100:
             # Two lost openings cost at least 24 bits. With s below
-            # 1,320, any loss larger than 24 bits is already impossible.
+            # 1,400, any loss larger than 24 bits is already impossible.
             groups[0].add((j-24,h,1,b,t,u,d,k,a))
         if s>=600 and j>=88:
             # Keep the full b,t counts for the optional endpoint check.
@@ -76,7 +76,7 @@ def cases(level, start=None, stop=None, *, ordered=None, profiles=arithmetic,
         if few_d and j==88 and d<=2 and b>2*t+2*(d//2)+2*u+2:
             continue
         # Changed halfwidth kana cost exactly two d units apiece.
-        extra = 0 if j==76 else 1 if j==80 else (j-28)//12+4+(s>=792)+(s>=1056)
+        extra = 0 if j==76 else 1 if j==80 else (j-28)//12+4+(s>=792)+(s>=1056)+(s>=1320)
         if j==76 and prefix_price:
             # The initial label and S spend at least two units of t+u.
             extra=-1
