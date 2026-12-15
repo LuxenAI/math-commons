@@ -33,7 +33,7 @@ def check_utf8():
     print('UTF-8 dominates each catalogued alternative in byte length')
 
 
-def cases(level, start=None, stop=None, *, ordered=None, profiles=arithmetic):
+def cases(level, start=None, stop=None, *, ordered=None, profiles=arithmetic, exact_loss=False, suffix_count=False):
     if ordered is None:
         ordered = level=='L'
     x = capacity(9,level)+1
@@ -46,7 +46,9 @@ def cases(level, start=None, stop=None, *, ordered=None, profiles=arithmetic):
         if mode:
             assert s<600
         if s>=600 and j>=88:
-            groups[0].add((j-12,h,max(1,h-(s-600)//24),b,t,u,d,k,a))
+            # Keep the full b,t counts for the optional endpoint check.
+            key = (4,b,t) if exact_loss and j==112 else 0
+            groups[key].add((j-12,h,max(1,h-(s-600)//24),b,t,u,d,k,a))
         if s>=824 and j>=92 and h>1:
             groups[3].add((j-16,h-1,max(1,h-(s-800)//24),b,t,u,d,k,a))
         if j in (76,84,96) and b<=t:
@@ -71,7 +73,11 @@ def cases(level, start=None, stop=None, *, ordered=None, profiles=arithmetic):
             if j==76:
                 # A Shift JIS exit with at least one extra byte leaves
                 # at most ten for the prefix if the total is eleven.
-                key = 2 if needs_c or (t+u<=11 and b>t+d+u+1) else 0
+                # If the final page is 20, at least this many excess
+                # bytes must occur there. See EXPANDED_PRICES.md.
+                required = b-t-2*(d//2)-u-1
+                short = suffix_count and t+u-required<=10
+                key = 2 if needs_c or short or (t+u<=11 and b>t+d+u+1) else 0
                 groups[key].add((j,h,h,b,t,u,d,k,a))
                 continue
         if j==76 and needs_c and t+u>=11:
@@ -92,7 +98,7 @@ def cases(level, start=None, stop=None, *, ordered=None, profiles=arithmetic):
     patterns = []
     for key,rows in groups.items():
         _,small = undominated(set(),rows)
-        flag = 1 if isinstance(key,tuple) else key
+        flag = (4 if key[0]==4 else 1) if isinstance(key,tuple) else key
         patterns.extend((*row,flag) for row in small)
     return tests,sorted(patterns,reverse=True)
 

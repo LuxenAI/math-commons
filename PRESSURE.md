@@ -109,8 +109,8 @@ Those bounds also exclude 512. Greater count widths only raise prices.
 |---|---:|---:|---:|---:|
 | L | 626 | 644 | 640 | **5** |
 | M | 513 | 531 | 512 | **5** |
-| Q | 411 | 429 | 384 | **5** |
-| H | 324 | 346 | 288 | **5** |
+| Q | 411 | 430 | 384 | **5** |
+| H | 324 | 347 | 288 | **5** |
 
 A later
 [refinement](NARROW_L.md) raises the L floor to 641. [The same approach](NARROW_MORE.md)

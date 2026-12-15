@@ -9,14 +9,14 @@ cases. The four remaining bit counts start from version 10.
 the grid from 57×57 to 37×37 modules. Each row asks for the fewest
 unpadded bits across inputs whose base encoding needs version 10.
 The gaps between the lower bounds and the best examples are 43, 23,
-34 and 4 bits respectively.
+33 and 3 bits respectively.
 
 | Level | Version 4 capacity | Lower bound | Smallest verified example | Earlier example |
 |---|---:|---:|---:|---:|
 | L | 640 | 644 | 687 | 726 |
 | M | 512 | 531 | 554 | 608 |
-| Q | 384 | 429 | 463 | 494 |
-| H | 288 | 346 | **350** | 354 |
+| Q | 384 | 430 | 463 | 494 |
+| H | 288 | 347 | **350** | 354 |
 
 The new [350-bit H example](VER10.md) uses two shared Hanzi cells
 and a three-character Big5 segment. Its base needs 805 bits at
@@ -37,7 +37,11 @@ at least **287 bits** in total. [Both limits are attained](CLOSURE.md).
 The 287-bit example fits version 4-H by one bit.
 
 The [new version 10 checks](EXPANDED_PRICES.md) raise the earlier
-[price floors](ADDITIONAL.md) by one at L and M and three at H.
+[price floors](ADDITIONAL.md) by one at L, M and Q and four at H.
+A 346-bit candidate puts nine digits at an endpoint. Reusing Numeric
+mode there cuts the base price to 780 bits and places it in version
+9-H. A second 347-bit example starts in version 11-H. Both passed
+the reader checks and serve as controls.
 The [last-segment proof](QUEUE_PRICES.md) combines a price for every pending byte with
 one for its neighbors. For a five-byte sequence in the L example,
 the shortest possible ending costs 96 data bits. Reducing its

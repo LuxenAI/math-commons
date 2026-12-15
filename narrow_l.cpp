@@ -62,6 +62,8 @@ struct ByteStart {
     struct Choice {
         uint8_t byte=255;
         bool g=false;
+        uint8_t complete=255;
+        bool native=false;
     };
     vector<Choice> word=vector<Choice>(1<<24);
     vector<Choice> pair=vector<Choice>(1<<16), one=vector<Choice>(256);
@@ -71,6 +73,10 @@ struct ByteStart {
         for (size_t i=0;i<e.x.size();i++) {
             z=z*256+(unsigned char)e.x[i];
             auto& w=i==0?one[z]:i==1?pair[z]:word[z];
+            if (i+1==e.x.size()) {
+                if (e.page==30) w.native=true;
+                else w.complete=min(int(w.complete),int(e.y.size())-1);
+            }
             if (e.page==30) w.g=true;
             else w.byte=min(int(w.byte),int(e.y.size())-1);
         }
@@ -90,11 +96,17 @@ struct ByteStart {
             for(int j=i;j<min(n,i+3);j++) {
                 z=z*256+(unsigned char)r[j];
                 auto& w=j==i?one[z]:(j==i+1?pair[z]:word[z]);
-                if (w.g) g[i]=min(g[i],g[j+1]);
-                b[i]=min(b[i],w.byte+b[j+1]);
+                if (j+1==n ? w.g : w.native) g[i]=min(g[i],g[j+1]);
+                b[i]=min(b[i],(j+1==n ? w.byte : w.complete)+b[j+1]);
             }
             for (int l=2;l<=4;l++) {
                 int j=min(n,i+l);
+                bool valid=true;
+                for (int k=i;k<j;k++) {
+                    bool first=rev ? k==i+l-1 : k==i;
+                    if (!first && ((unsigned char)r[k]&0xc0)!=0x80) valid=false;
+                }
+                if (!valid) continue;
                 int a=rev?(unsigned char)r[j-1]:c;
                 if ((rev && j-i<l) || (l==2 && a>=0xc2 && a<=0xdf)
                          || (l==3 && a>=0xe0 && a<=0xef) || (l==4 && a>=0xf0 && a<=0xf4))
@@ -606,6 +618,13 @@ struct Tight {
         if (finalPage && s.headers==lim.headers &&
                 ((s.page>=3 && s.page<=18) || (s.page>=21 && s.page<=24)) &&
                 all_of(r.begin(),r.end(),[](unsigned char c){return c>=128;})) {
+#ifdef QR_LAST
+            if (precise && (lim.headers==100 || initialPage==26 || initialPage==28)
+                    && s.pairs!=lim.cells) return;
+            if (precise && initialPage==26 && lim.t-s.t>lim.d-s.d) return;
+            if (s.page==22) for (auto& w:finalPage->repriced)
+                if (!w.allows(r,lim.d-s.d,lim.k-s.k,lim.words-s.count)) return;
+#endif
             for (auto& w:finalPage->bounds[s.page])
                 if (!w.allows(r,lim.d-s.d,lim.k-s.k,lim.words-s.count)) return;
         }
@@ -661,11 +680,16 @@ struct Tight {
 #else
                     if (e.x.size()>z.size() || n!=lim.cells) return;
 #endif
-                    if (lim.words-m>lim.t-extra+lim.u-s.u-bool(common)+1) return;
+                    int omitted=0;
+#ifdef QR_WIDTH
+                    // Flag 4 permits an additional unmarked Latin-1 run.
+                    omitted=lim.full==4;
+#endif
+                    if (lim.words-m>lim.t-extra+lim.u-s.u-bool(common)+1+omitted) return;
 #ifdef QR_EXTEND
                     if (initialPage==26) {
                         if (lim.t-extra>lim.d-d) return;
-                        if (lim.words-m>lim.u-s.u-bool(common)+2) return;
+                        if (lim.words-m>lim.u-s.u-bool(common)+2+omitted) return;
                     }
 #else
                     if (initialPage==26 && d==lim.d && extra!=lim.t) return;
@@ -751,7 +775,7 @@ struct Tight {
 #ifdef QR_HIGH
             // Only the flagged families have exact Byte and excess counts.
 #ifdef QR_WIDTH
-            if (v.full==1) {
+            if (v.full==1 || v.full==4) {
 #else
             if (v.headers==100) {
 #endif
@@ -818,7 +842,7 @@ int main(int argc, char** argv) {
 #ifdef QR_ROUND
         if (p.full==2 && (p.headers!=76 || p.cells<1 || p.minimum!=p.cells)) return 6;
 #ifdef QR_EXTEND
-        if (p.full<0 || p.full>3) return 6;
+        if (p.full<0 || p.full>4 || (p.full==4 && p.headers!=100)) return 6;
 #else
         if (p.full<0 || p.full>2) return 6;
 #endif

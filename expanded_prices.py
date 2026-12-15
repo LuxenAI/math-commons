@@ -1,12 +1,16 @@
 """Check a wider range of ASCII and neutral profiles near version 10."""
 from collections import Counter
+from functools import partial
+
+from mappings import alphabet, HANZI, SHARED
+from onset import catalog
 from narrow_l import labels, traverse
 from hanzi_closure import closure
 from optimize import capacity
 from reprice import rounded,width
 import additional
 
-FLOORS = dict(additional.FLOORS,L=644,M=531,H=346)
+FLOORS = dict(additional.FLOORS,L=644,M=531,Q=430,H=347)
 
 def ascii_parts(y,slack):
     for other in range(slack//234+1):
@@ -18,7 +22,21 @@ def ascii_parts(y,slack):
                 if charge<=slack:
                     yield mode,size,other,8*other+header+data,charge
 
-def arithmetic(level,y):
+def endpoint_checks():
+    # A digit cannot be the first low byte in a positive interval.
+    old=dict(alphabet())
+    assert min(min(w) for c,xs in old.items() if not c.isascii() for w in xs)==64
+    assert all(min(x)>=64 for table in (HANZI,SHARED) for x in table.values())
+    # With d=0, a reverse terminal can only use a declared C page.
+    exact,_,_=catalog(old,-1)
+    endings={(page,mode) for entries in exact.values() for x,y,page,mode,_ in entries
+             if len(x)==2 and x.endswith(y) and len(y)==1}
+    assert all(mode==4 and (0<=page<=18 or 21<=page<=24) for page,mode in endings)
+    assert (0,4) in endings
+    print('Digit barrier and reverse endpoints checked')
+
+
+def arithmetic(level,y,*,endpoints=False):
     x,z=capacity(9,level)+1,capacity(10,level)
     slack=50*y-11*(8*((x+7)//8))-6*(4*x-3*z)-5642
     assert slack<1302 and 4*y-8*((x+7)//8)<720 and 8*y<5*x
@@ -39,6 +57,7 @@ def arithmetic(level,y):
                         r=h+b-u
                         g=8*total+24*r
                         if g<x:break
+                        if endpoints and mode==1 and not other and g-(8*a-paid)<x:break
                         for d in range(min((cap-264*u)//90,h+t)+1):
                             s=50*j+24*h+174*t+264*u+90*d-5642
                             if s<0:continue
@@ -57,18 +76,28 @@ def arithmetic(level,y):
 
 
 def cases(level,y):
-    tests,patterns = additional.cases(level,y,y+1,ordered=True,profiles=arithmetic)
+    endpoints = level=='H' and y>=346
+    tests,patterns = additional.cases(level,y,y+1,ordered=True,
+        profiles=partial(arithmetic,endpoints=endpoints),exact_loss=endpoints,
+        suffix_count=(level=='Q' and y>=429))
     assert y<8*128
     # With t=0 and at most one d, a retained price below 128 is impossible.
     kept = [row for row in patterns if not (row[0]<128 and row[4]==0 and row[6]<=1)]
     print('Header patterns removed by closure',len(patterns)-len(kept),flush=True)
-    return tests,kept
+    # Skip the expensive long Byte prefixes when even the shortest
+    # terminal must violate a d limit. Check both possible header totals.
+    def blocked(row):
+        j,h,_,_,t,_,d,_,a,_=row
+        return j in (76,88) and h==1 and not (a or d) and t>=11
+    return tests,[row for row in kept if not blocked(row)]
 
 
 def search(level,y):
     tests,patterns = cases(level,y)
     flags = ['-DQR_SHORT','-DQR_HIGH','-DQR_WIDTH','-DQR_ROUND','-DQR_EXTRA',
              '-DQR_HANZI','-DQR_DEEP','-DQR_EXTEND','-DQR_SINGLE','-DQR_ORDER','-DQR_PRICE']
+    if level=='H' and y>=346:
+        flags.append('-DQR_LAST')
     traverse(tests,patterns,'expanded-'+level+str(y),flags)
     print('Excluded',y,'for',level,flush=True)
 
@@ -78,6 +107,7 @@ if __name__=='__main__':
         raise RuntimeError('Enable assertions')
     labels()
     closure()
+    endpoint_checks()
     additional.check_utf8()
     additional.check_terminals()
     for level in FLOORS:
