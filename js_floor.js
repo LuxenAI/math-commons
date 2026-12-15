@@ -70,6 +70,6 @@ for (let i=0; i<n; ++i) {
 }
 process.stdout.write(JSON.stringify({
   assignments,rejected,
-  native:native.map(row=>row.map(Boolean)),
+  native,
   implicit:dp[n].get(text.length) || null
 }));

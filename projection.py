@@ -69,6 +69,11 @@ def floor(text,raw,band):
                 for m in ((last,) if half else legal):
                     same=m==last
                     phase0=r if same else 0
+                    # Two consecutive native pairs must emit consecutive
+                    # JS text, even across a same-mode segment boundary.
+                    if same and not phase0 and m in (8,13):
+                        tab=native[int(m==13)]
+                        if tab[i-2]+tab[i] not in text:continue
                     prices=PRICE[m]
                     v=cost+prices[phase0]+(0 if same else HEADER[m][band])
                     key=(m,(phase0+1)%len(prices))

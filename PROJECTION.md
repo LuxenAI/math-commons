@@ -81,10 +81,20 @@ same-mode pieces at one assignment can be joined in the relaxation.
 Count limits are waived and packed rounding is subadditive. No ECI price
 or header is charged twice.
 
-There are only two JavaScript constraints on this second pass.
+The second pass also enforces these JavaScript constraints.
 
 * A native pair must be capable of producing a substring of T, using the
   same tables as the no-ECI case. Position and multiplicity are ignored.
+* Two adjacent pairs in the same native mode must produce adjacent
+  JavaScript text. Once the first pair has closed, the second starts
+  at a known byte index i. Look up both decoded strings at i−2 and i,
+  and require their concatenation somewhere in T. The pair decoding
+  rule above works within a single segment. A break
+  between same-mode segments adds no text and each decodes its whole
+  pair, so the requirement also holds across that break. No additional
+  state is necessary since the previous pair comes from two fixed
+  bytes of the payload. A change of assignment restarts the mode and
+  may skip this test, which can only weaken the bound.
 * A Byte segment cannot use a label that throws in the pinned Node
   TextDecoder. The checker verifies the rejected labels at runtime.
   Where the label is supported, even a Byte segment that decodes to the
@@ -111,3 +121,26 @@ legal because the terminator may be shortened to zero bits.
 full finite families. `python3 replay.py` is the separate upper-bound
 and PNG check. No conclusion here depends on the proposed cross-input
 envelope or a claim of historical priority.
+
+## An adjacency example
+
+Run `python3 after_witness.py`. The final example in
+[shift_witness.py](shift_witness.py) uses 57 Unicode scalars and
+91 bytes. Its first 22 scalars include a marked dot and cost 465
+narrow bits. The [crossing and recovery](AFTER_SHIFT.md) cost 546.
+The complete narrow price is **1,011 bits**. This is a different input
+from the 1,014-bit example and uses the same 31-scalar crossing.
+The new proof is for the fixed input.
+
+| Widths | Before adjacency check | After | Decoded construction |
+|---|---:|---:|---:|
+| 1–9 | 1,009 | 1,011 | 1,011 |
+| 10–26 | 1,094 | 1,102 | 1,102 |
+| 27–40 | 1,100 | 1,106 | 1,106 |
+
+At Q this takes the same 91 bytes and text from version 13 to
+version 9, reducing the side from 69 to 53 modules. At H it goes
+from 15 to 11. At L and M the version pairs are 8 to 6 and 10 to 8.
+The two readers verify both generated symbols at each level. Only
+the C++ reader checks the raw bytes. This does not change the
+smallest known grid for the crossing.

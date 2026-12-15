@@ -1,5 +1,11 @@
 # Smaller QR symbols with fixed bytes
 
+**[1,011 bits for a Shift JIS crossing](PROJECTION.md#an-adjacency-example).**
+Requiring the two JavaScript characters from neighboring native
+pairs to appear together proves the new example optimal at all three
+widths. It uses three fewer narrow bits than the 1,014-bit example
+on a different input. Its Q grid shrinks from 69×69 to 53×53.
+
 **[Version 16-H to 11-H](SHIFT_DEPTH.md).** The new 89-byte example
 keeps all 55 characters and reduces the grid area by 43.3%. Its
 expanded encoding costs 1,107 bits at H. The 977-bit lower bound
