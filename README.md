@@ -1,5 +1,12 @@
 # Exact-payload QR lab
 
+For the exact minimum over inputs with specified character and
+byte counts, see [joint lengths](JOINT_LENGTHS.md). It applies to
+the declared plans with differing reader boundaries. The
+[capacity table](LENGTH_PAIRS.md) covers every Model 2 version and
+level. For a fixed-input comparison, one [91-character example](PULSE_COMPACT.md)
+saves 380 bits at all four correction levels.
+
 For the opt-in optimizer with independent reader positions, start
 with [the 54.26% reduction](PULSE_EXIT.md), the [M, Q and H examples](TUNED.md), the
 [all-mode exact fit](ALL_MODES.md), the [three-character construction](LEAD_THREE.md),

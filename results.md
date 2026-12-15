@@ -1,5 +1,15 @@
 # Smaller QR symbols with fixed bytes
 
+**[Exact price with both lengths fixed](JOINT_LENGTHS.md)**
+
+The paired optimizer now uses a constant-time lower bound before
+starting the second search. With 37 scalars, 69 and 71 bytes fit
+10-Q but 70 bytes need four bits beyond its capacity. The
+[complete length table](LENGTH_PAIRS.md) finds eight such gaps
+at fixed scalar counts. Both readers passed 74 neighboring symbols.
+The shortcut skipped 1,430 of 1,560 search decisions on the replay
+set, retaining every cheaper fitting candidate.
+
 **[One 91-character input reaches all four pulse maxima](PULSE_COMPACT.md)**
 
 At the shortest possible pulse length, the largest saving at

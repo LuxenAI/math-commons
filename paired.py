@@ -8,6 +8,7 @@ from pathlib import Path
 from subprocess import CalledProcessError
 
 import emit
+from length_bound import floor_bits
 from mappings import PLAIN, clean, units
 from optimize import AN, HEADER, Plan, capacity, pack, solve
 from projection import units as cpp_units
@@ -111,12 +112,34 @@ def declared(text,raw,band):
     return Plan(bits,tuple(reversed(segments)))
 
 
+def divergent_possible(text,raw,band,ceiling):
+    """Necessary conditions for a declared plan with differing boundaries.
+
+    Call after input validation. The caller already considers aligned plans.
+    See JOINT_LENGTHS.md for the length bound and the U+FEFF exception.
+    """
+    if '\ufffd' in text:
+        return False  # Outside declared()'s alphabet.
+    if '\ufeff' in text:
+        return True
+    if floor_bits(len(text),len(raw),band)>ceiling:
+        return False
+    first = text.find('”±')
+    if first<0 or max(text.rfind('豈比亥'),text.rfind('姣比亥'))<first+30:
+        return False
+    start = raw.find(b'\xa1\xb1')
+    return start>=0 and raw.rfind(b'\xe6\xaf\x94\xe4\xba\xa5')>=start+57
+
+
 def first(text,raw,level):
     """Check the old optimizer and the declared search in ascending bands."""
     rejected = None
     for band,(lo,hi) in enumerate(((1,9),(10,26),(27,40))):
         base = solve(text,raw,band)
-        fresh = declared(text,raw,band) if '\ufffd' not in text else None
+        ceiling = capacity(hi,level)
+        if base is not None:
+            ceiling = min(ceiling,base.bits-1)
+        fresh = declared(text,raw,band) if divergent_possible(text,raw,band,ceiling) else None
         choices = [p for p in (base,fresh) if p]
         for plan in sorted(choices,key=lambda p:p.bits):
             if plan.bits>capacity(hi,level):

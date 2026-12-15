@@ -55,11 +55,9 @@ def deficit():
     raise AssertionError('No path to alignment')
 
 
-def one(j):
-    """Explore all one-lead costs with 3Y-32K in the competitive range."""
-    low = 3*BASE[j]-32*30
-    cap = low+3*HEADER[4][j]+16
-    initial = 3*(12+HEADER[13][j])+7
+def frontier(j,low,cap,scale,per_gap,per_scalar):
+    """Minimize the adjusted charge by both lengths through a fixed ceiling."""
+    initial = scale*(12+HEADER[13][j]+13)-per_gap-per_scalar
     least = {START:initial}
     edges,back = defaultdict(list),defaultdict(list)
     todo = [(initial,START)]
@@ -72,8 +70,8 @@ def one(j):
             u = e,m,r,t
             step = len(x)-1
             price = 12*(a!=e)+HEADER[m][j]*((e,m)!=(a,h))+(8*len(x) if m==4 else 13)
-            fee = 3*price-32*step
-            assert fee>=7 and m in (4,8,13)
+            fee = scale*price-per_gap*step-per_scalar
+            assert fee>=1 and m in (4,8,13)
             if cost+fee>cap:
                 continue
             edges[v].append((u,fee,step))
@@ -110,11 +108,19 @@ def one(j):
             if value<best.get((u,k+step,t+1),INF):
                 best[u,k+step,t+1] = value
                 heappush(todo,(value,u,k+step,t+1))
+    return ends,len(least),len(best)
+
+
+def one(j):
+    """Explore all one-lead costs with 3Y-32K in the competitive range."""
+    low = 3*BASE[j]-32*30
+    cap = low+3*HEADER[4][j]+16
+    ends,states,labels = frontier(j,low,cap,3,32,0)
     expected = {(30+i,33+i):16*i for i in range(4+int(j!=0))}
     expected[32,34] = 3*HEADER[4][j]+8
     expected[34,35] = 3*HEADER[4][j]+16
     assert ends==expected
-    print('One lead',j,'states',len(least),len(best),'end costs above minimum',ends,flush=True)
+    print('One lead',j,'states',states,labels,'end costs above minimum',ends,flush=True)
     for (k,n),price in ends.items():
         assert low+price>=3*bits(k,j)-32*k
         if n==33+(k-28)//3:
