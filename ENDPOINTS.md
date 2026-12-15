@@ -571,3 +571,24 @@ See `out/replay-L655.txt`. Use
 `python3 expanded_prices.py --case L 655` after the
 [prerequisites](README.md) for a single replay using the latest
 restrictions throughout.
+
+## Excluding 443 bits at Q
+
+Every expanded encoding with a version 10-Q base needs **at least
+444 unpadded bits**. The [460-bit example](HANZI_SWAP.md) leaves a
+16-bit gap. The full comparison keeps the scalar string, payload
+bytes, Q level and reader contract fixed within each pair. The
+minimum ranges over every input in the two grammars.
+
+At 443, the [1,612-point arithmetic](#arithmetic-through-1612-spare-points)
+gives 23,067 profiles. The 2,915 patterns passed in both directions,
+including two checks with exact Byte counts. The three consecutive
+blocks of 666, 372 and 1,877 patterns used progressively stronger
+restrictions. We verified all their inputs against a single ordered
+regeneration. The header searches recorded 410,192,822 forward and
+489,402,424 reverse visits. Both prefix checks passed, as did all
+127 GB tests.
+
+See `out/replay-Q443.txt`. After the [prerequisites](README.md),
+run `python3 expanded_prices.py --case Q 443` for one replay with
+the latest restrictions. Later pruning can reduce the visit counts.
