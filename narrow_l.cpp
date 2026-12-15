@@ -1143,7 +1143,19 @@ struct Tight {
         return true;
     }
 #endif
+#ifdef QR_HKS32
+    // H (or a one-cell S), K, the marked S, then one assignment.
+    // HKS32.md uses only upper limits on the retained counts.
+    bool excludesHKS32(const State& s) const {
+        return !reverse && lim.headers==104 && !lim.t && !lim.ascii &&
+               lim.cells<=23 && lim.words<=32 && lim.d<=7 &&
+               s.headers==52 && s.page==20 && s.mode==8 && !s.marked;
+    }
+#endif
     void follow(const string& r, State s) {
+#ifdef QR_HKS32
+        if (excludesHKS32(s)) return;
+#endif
 #ifdef QR_POSITION
         if (!reverse && s.page==22 && s.headers==lim.headers &&
                 r.size()<=PositionBound::N &&

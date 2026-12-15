@@ -98,3 +98,10 @@ Taking the first extracted alignment minimizes the requested
 lexicographic cost. Replaying the chosen strict words also checks
 that their concatenation equals the incoming queue followed by
 the emitted bytes. The C++ traversal flag is `-DQR_POSITION`.
+
+In the tight L659 traversal, applying the position bound on
+[rows 148–151](out/replay-position-L659.txt) leaves respectively
+379,915,925, 70,619,597, 1,416,954 and 27,314 forward visits.
+All reverse runs close immediately. Row 148 previously needed
+1,835,469,126 visits. Each run rechecked the exact Byte counts
+on that row. These visit totals predate the [H K S C test](HKS32.md).
