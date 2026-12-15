@@ -2038,7 +2038,7 @@ struct Tight {
             if (cost>v.t || (v.headers==100 && !e.byte)) continue;
 #ifdef QR_FULL76
             // Full opening F S C with any outer ASCII, see SHORT_LABELS.md.
-            if (!reverse && v.headers==76 && v.full==2 && e.page==26 && v.d<20 &&
+            if (!reverse && complete76(v) && e.page==26 && v.d<20 &&
                     ((QR_NARROW==1457 && QR_FULL76<555) ||
                      (QR_NARROW==1057 && QR_FULL76<499) ||
                      (QR_NARROW==1857 && QR_FULL76<659)))
@@ -2064,6 +2064,14 @@ struct Tight {
             if (e.y.size()==e.x.size()+2 && e.y.substr(1,1)==e.x) follow(e.y.substr(2),init);
         }
     }
+#ifdef QR_FULL76
+    static bool complete76(Pattern v) {
+        // A flag-zero profile with at least two required native cells
+        // cannot absorb the loss of 24 bits. See SHORT_LABELS.md.
+        return v.headers==76 && (v.full==2 ||
+            (!v.full && !v.ascii && v.minimum>1 && (QR_FULL76-13*v.cells-76)%8==0));
+    }
+#endif
     void run(Pattern v) {
         lim=v;
         visits=0;
@@ -2173,8 +2181,8 @@ struct Tight {
             // Flag 0 can also come from omitted openings. To lose
             // any costs at least 12 bits. Check every possible original
             // cell count and the all-Byte upper bound before ruling it out.
-            bool lost=v.full!=2;
-            if (!v.ascii && !v.full) {
+            bool lost=!complete76(v);
+            if (lost && !v.ascii && !v.full) {
                 lost=false;
                 for(int h=v.cells;h<=v.cells+2;h++)
                     for(int j=88;j<=112;j+=4) {

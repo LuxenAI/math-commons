@@ -956,3 +956,24 @@ The last part uses the [full opening test](SHORT_LABELS.md#forward-full-76-bit-p
 on UTF-8 starts, including rows with ASCII. Reproduce with
 `python3 expanded_prices.py --case M 547 --tight` after [setup](README.md).
 The latest rules can further reduce visits on the earlier parts.
+
+## Excluding 447 bits at Q
+
+**A version 10-Q base requires at least 448 expanded bits.**
+The [460-bit example](SWAP_PRICE.md) gives the upper bound.
+Each comparison fixes Unicode text, complete bytes and level Q.
+
+At 447 bits the slack is 1,812. The tight arithmetic retains
+33,554 profiles. The [ordered replay](out/replay-Q447.txt)
+checks all 4,312 header patterns in both orientations, with
+962,906,984 forward visits and 321,766,246 reverse visits,
+seven exact Byte-count rechecks, both Byte prefix tests and
+151 GB2312 cases. Regeneration matches every input range.
+
+The first three parts cover rows 1–586, 587–589 and 590–2,175.
+The [one-join bound](ONE83.md) resolves 2,176–2,181. The next
+part covers 2,182–4,116. The last 196 use the
+[full opening congruence](SHORT_LABELS.md#a-divisibility-test-for-full-76-bit-profiles).
+Reproduce with `python3 expanded_prices.py --case Q 447 --tight`
+after [setup](README.md). Using every current exclusion throughout
+may further reduce intermediate visit totals.

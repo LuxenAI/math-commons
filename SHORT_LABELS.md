@@ -197,3 +197,36 @@ can still be 28 or 29. Those branches must be checked. At 547-M
 this leaves 632,136 forward and zero reverse visits for the row
 `76 3 3 38 16 0 7 2 0 2`. At the following row with one ASCII
 character the corresponding counts are 273,743 and zero.
+
+## A divisibility test for full 76-bit profiles
+
+Within the [checked arithmetic range](ENDPOINTS.md), take a
+76-bit flag-zero row with no ASCII, at least two required
+retained native cells, and native cell field c. Suppose
+
+    Y − 13c − 76 ≡ 0 (mod 8).
+
+Then this row can only cover full openings. To verify this, write
+l for the opening loss and h for the original native count.
+Divisibility of the original Byte body requires
+l + 13(h−c) ≡ 0 modulo eight. Consider the flags before dominance.
+
+* Losses of 12 and 36 leave h = c and fail the congruence.
+* A 16-bit loss uses flag 3, except when a neutral segment can
+  disappear. That requires ASCII.
+* A 24-bit loss gives a minimum retained count of one.
+* A 28-bit loss subtracts one cell, giving 41 modulo eight before
+  reduction. A 32-bit loss subtracts two, giving 58. Neither works.
+
+These cases exhaust [the branch generation](additional.py).
+The dominance test keeps the same flag, opening cost and cell
+field. It cannot increase the required minimum or decrease the
+allowed ASCII count when covering another row. This proves the
+claim. Apply both full-order tests above. In the forward traversal
+starts on 28 and 29 still need their own checks.
+
+For example row 4,117 of the tight 447-Q list has c = 7, requires
+all seven cells, permits 22 Byte words, and has no ASCII. The
+simple all-Byte inequality alone permits a 24-bit loss. The
+minimum-count condition rules it out. This leaves 571,765 forward
+visits and zero reverse visits.
