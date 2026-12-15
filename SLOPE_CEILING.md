@@ -11,8 +11,8 @@ Fix X ≥ 267 and consider all bounds of the form
 **The largest integer c is 3.** For real c the best coefficient
 lies in **[3, 85/23]**. The upper endpoint holds for every copyable
 plan and every undeclared plan. For declared incompatible plans it
-holds at t ≤ 6 and t ≥ 15. The remaining range for this coefficient
-is 7 through 14. These results concern this particular family of
+holds at t ≤ 8 and t ≥ 15. The remaining range for this coefficient
+is 9 through 14. These results concern this particular family of
 inequalities. Historical priority is unverified.
 
 The [earlier theorem](EXCESS_SLOPE.md) gives the lower endpoint and
@@ -80,16 +80,26 @@ Retain a positive interval in either direction as in
 [the slope proof](EXCESS_SLOPE.md). Write k for its extra Byte
 count. In the score 4Y−G, each omitted extra byte adds at least 24,
 more than λ. It suffices to prove the claim with k for this interval.
-At k ≤ 6 use the same search with score f reduced by 8k and keep k
-in the state. Prune immediately above six. A counterexample satisfies
+At k ≤ 8 use the same search with score f reduced by 8k and keep k
+in the state. Prune immediately above eight. A counterexample satisfies
 
     23(f + 8k − 460) < 340(k−1).
 
 Since f is a multiple of four, the greatest possible failing score
-over these seven k is 484. At this ceiling the forward search
-visits 1,470,785 states. Its only terminal pairs (k,f) are (1,452),
-(1,464), (1,476), (2,468) and (2,480). None fails. The reverse search
-visits 6,207,720 states without a terminal.
+over these nine k is 496. At this ceiling the forward search
+visits 31,266,043 states. It reports nine terminal scores.
+The reverse search visits 67,377,127 states without a terminal.
+
+| k | Reported f | Largest failing f |
+|---:|---|---:|
+| 1 | 452, 464, 476, 488 | 448 |
+| 2 | 468, 480, 492 | 456 |
+| 3 | 496 | 464 |
+| 5 | 492 | 476 |
+
+The earlier 484-point replay through six has the same results
+up to its ceiling. The larger run includes the first possible
+retained interval with k=5 under this test.
 
 For t ≥ 15 use the [three required groups](SHORT_LABELS.md).
 The declared groups before, at and after the marked Hanzi require

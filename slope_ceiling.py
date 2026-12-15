@@ -69,19 +69,23 @@ def implicit(exe):
 
 
 def declared(folder):
-    # Three retained openings and one native cell. Even if k>6,
+    # Three retained openings and one native cell. Even if k>8,
     # this suffices for the proposed coefficient from t=15 onward.
     assert 23*(4*(24+28+24)+12+24*15-460) >= 340*(15-1)
     assert 23*24 > 340
-    cap = max(4*((23*115+85*(t-1)-1)//23)-8*t for t in range(7))
-    assert cap==484
+    cap = max(4*((23*115+85*(t-1)-1)//23)-8*t for t in range(9))
+    assert cap==496
     table, index, exe = (folder/n for n in ('rules','index','sweep'))
     tables(table)
     write_index(index)
-    run(['g++','-std=c++20','-O3','-DQR_H7=6','-DQR_SLOPE=8','-D_GLIBCXX_ASSERTIONS',
+    run(['g++','-std=c++20','-O3','-DQR_H7=8','-DQR_SLOPE=8','-D_GLIBCXX_ASSERTIONS',
          'sweep.cpp','-o',exe],check=True)
     with table.open() as source:
         result = check_output([exe,'fold',str(cap),index],text=True,stdin=source)
+    check_declared(result)
+
+
+def check_declared(result):
     rows = iter(result.splitlines())
     contacts = set()
     for d in (1,-1):
@@ -91,11 +95,12 @@ def declared(folder):
             tag,side,price,f,a,b,left,right,k,flag = next(rows).split()
             assert tag=='end' and int(side)==d and int(price)==0
             k,f = int(k),int(f)
-            assert 0<=k<=6 and 23*(f+8*k-460)>=340*(k-1)
+            assert 0<=k<=8 and 23*(f+8*k-460)>=340*(k-1)
             contacts.add((d,k,f))
         print('Direction',d,'visits',visits,'ends',n,flush=True)
     assert not list(rows)
-    assert contacts == {(1,1,452),(1,1,464),(1,1,476),(1,2,468),(1,2,480)}
+    assert contacts == {(1,1,452),(1,1,464),(1,1,476),(1,1,488),
+                        (1,2,468),(1,2,480),(1,2,492),(1,3,496),(1,5,492)}
     print('Retained (direction,extra,score)',sorted(contacts))
 
 
