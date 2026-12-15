@@ -9,9 +9,12 @@ from projection import floor
 from round_witness import PAYLOAD, cost, finish, pack
 
 
-def example():
+def example(d=2):
     prefix='”±ˇĄ·‘”'
     tail=PAYLOAD[:2]+bytes([0xae])+PAYLOAD[3:]
+    assert d in (2,3)
+    if d==3:
+        tail=bytes.fromhex('a4a1a1a7a4a1a1c3a1a1d3a1a1e3a1b0a1c0b1c1d19f')
     text=prefix+tail.decode('cp1251')
     segments=[(29,13,HANZI['”']+HANZI['±']),
               (4,4,units('ˇ')[4]+units('Ą')[4]),
@@ -26,9 +29,9 @@ def example():
         q=(q+y)[len(x):]
         assert q
     assert q==bytes.fromhex('a4a1aea1b1')
-    words.extend(finish(q,tail,2))
+    words.extend(finish(q,tail,d))
     assert b''.join(words)==raw
-    assert (len(text),len(raw))==(94,99)
+    assert (len(text),len(raw))==((94,99) if d==2 else (29,34))
     base=pack((min(e for e,w in units(c).items() if w==x),4,x)
               for c,x in zip(text,words,strict=True))
     return text,raw,segments,base

@@ -25,7 +25,7 @@ def arcs(c,wrap):
         if c==0xa4:
             yield 1,2
         rest=2
-    if c==0:
+    if c<128:
         yield rest,rest
     for i,b in enumerate(LEADS,3):
         if c==b:
@@ -36,7 +36,12 @@ def arcs(c,wrap):
                 yield i,6
 
 
-def passes(rules,wrap,limit,budget,*,ascii_cost=0,edges_for=arcs,states=N):
+def charge(c):
+    """Lower bits per C scalar, allowing a free Alphanumeric header."""
+    return 5 if 65<=c<=90 else 8
+
+
+def passes(rules,wrap,limit,budget,*,ascii_cost=0,edges_for=arcs,states=N,trace=None):
     """Least C count up to limit for the specified queue language and d cap.
 
     budget=None ignores d. Matrices store endpoints, d and minimum cost.
@@ -44,6 +49,14 @@ def passes(rules,wrap,limit,budget,*,ascii_cost=0,edges_for=arcs,states=N):
     The right copy reads their replacements. One zero-cost jump from
     accept to start separates the two parts at a letter boundary.
     """
+    # In trace mode, work in bits, preserving every possible low byte.
+    # Retain all heights for reconstruction of non-minimal paths as well.
+    weighted=trace is not None
+    if weighted:
+        assert not ascii_cost
+    def weight(c):
+        return charge(c) if weighted else (1 if c>=128 else ascii_cost)
+    terminal=weight(128)
     accept=6 if wrap else 2
     choices=set()
     roots=set()
@@ -55,16 +68,20 @@ def passes(rules,wrap,limit,budget,*,ascii_cost=0,edges_for=arcs,states=N):
         if len(x)>1 and x.endswith(bytes([y])):
             assert len(x)==2
             roots.add((x[0],d))
-        choices.add((bytes(b if b>=128 else 0 for b in x),y,d))
-    choices.add((b'\0',0,0))
+        assert min(x)>=64
+        choices.add((x if weighted else bytes(b if b>=128 else 0 for b in x),y,d))
+    for c in (range(64,128) if weighted else (0,)):
+        choices.add((bytes([c]),c,0))
     if budget is None:
         budget=0
     if not roots or min(d for _,d in roots)>budget:
         return inf
     cap=budget-min(d for _,d in roots)
     moves=[(x,y,d) for x,y,d in choices if d<=cap]
+    if weighted:
+        trace.update(moves=moves,roots=roots,history=[])
     def store(m,i,j,d,k):
-        if d<=cap and k<limit and k<m[i].get((j,d),limit):
+        if d<=cap and k+terminal<=limit and k<m[i].get((j,d),limit):
             m[i][j,d]=k
 
     def product(a,b):
@@ -94,16 +111,18 @@ def passes(rules,wrap,limit,budget,*,ascii_cost=0,edges_for=arcs,states=N):
         for c in x[1:]:
             edges=[(i,v,z+fee(u,v,c)) for i,j,z in edges for u,v in edges_for(c,wrap) if u==j]
         for i,j,z in edges:
-            store(a[y],i+states,j+states,d,z+(1 if y else ascii_cost))
+            store(a[y],i+states,j+states,d,z+weight(y))
 
     best=inf
-    for depth in range(limit):
+    for depth in range(limit//terminal):
+        if weighted:
+            trace['history'].append(a)
         for r,initial in roots:
             for i,row in a[r].items():
                 for (j,d),k in row.items():
                     if j==i+states and d+initial<=budget:
-                        best=min(best,k+1)
-        if depth+2>=min(limit+1,best):
+                        best=min(best,k+terminal)
+        if depth+2>limit//terminal or (not weighted and depth+2>=best):
             break
         b=blank()
         for x,y,price in moves:
@@ -112,7 +131,7 @@ def passes(rules,wrap,limit,budget,*,ascii_cost=0,edges_for=arcs,states=N):
                 m=product(m,a[c])
             for i,row in m.items():
                 for (j,d),k in row.items():
-                    store(b[y],i,j,price+d,k+(1 if y else ascii_cost))
+                    store(b[y],i,j,price+d,k+weight(y))
         a=b
     return best
 

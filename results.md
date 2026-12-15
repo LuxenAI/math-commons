@@ -42,6 +42,13 @@ declarations. An optimal expanded plan with this property needs
 at least **287 bits** in total. [Both limits are attained](CLOSURE.md).
 The 287-bit example fits version 4-H by one bit.
 
+**A 361-bit minimum** holds when the final single-byte assignment
+after shared Hanzi allows three units of non-native excess.
+The [proof](THIRD_PRICE.md) checks 91 possible endings. One matching
+example shrinks from 8-Q to 4-Q and from 5-L to 3-L. The cheapest
+complete example uses 22 words at the end even though a 15-word
+ending is possible in isolation.
+
 **One bit decides the Q grid in a new family.** The
 [complete price proof](DIRECT_PRICE.md) gives an exact minimum
 of 881 bits for a direct single-byte ending with at most two units
