@@ -99,6 +99,7 @@ python3 v10_shorter.py
 python3 v10_further.py
 python3 v10_684.py
 python3 v10_681.py
+python3 v10_554.py
 python3 prefix_28.py
 python3 prefix_26.py
 python3 v10_qh.py

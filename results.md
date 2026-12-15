@@ -9,6 +9,12 @@ three bits on a different input. The [26-character proof](PREFIX_26.md)
 also covers this example, and the general minimum lies between
 655 and 681 bits.
 
+**[554 bits for a version 10-M input](554_M.md).** Fixing 16
+characters and 32 bytes already forces the full 554-bit price if
+the optimized base needs version 10-M. The attaining input keeps
+44 characters and 63 bytes. The base misses version 9 by three bits
+and fits version 10 by one. Both readers confirmed the 37×37 result.
+
 **[684 bits for a version 10-L input](684_L.md).** Both encoders
 preserve all 54 characters and 83 bytes. The base would need 1,857
 bits at version 9, exactly one too many. At version 10 it costs
