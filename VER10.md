@@ -12,8 +12,10 @@ This saves 1,880 modules, or 57.86% of the grid excluding the quiet zone.
 | Q | 1,056 | 1,068 | 1,232 | 1,230 | 384 | 494 | 496 |
 | H | 800 | 808 | 976 | 964 | 288 | 363 | 368 |
 
-All entries are unpadded bits. At M, Q and H version 5 is also the
+All entries are unpadded bits. At all four levels version 5 is also the
 smallest possible expanded version across all base-version-10 inputs.
+The [header and interval proof](NARROW_L.md) requires at least 641
+bits at L, one more than version 4-L holds.
 The [two-width proof](PRESSURE.md) requires at least 513 bits at M.
 A Q input has narrow base price at least 1,057, so the narrow
 [staircase](STAIRCASE.md) forces at least 385 expanded bits. At H a

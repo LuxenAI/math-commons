@@ -35,22 +35,22 @@ There are 80 profiles, all Numeric at exactly 640 bits. They represent
 
 ## A tighter bound on digits
 
-The unique ASCII run consists entirely of consecutive digits. In a
-minimum middle-width base plan every Alphanumeric segment within it
-can be replaced by Numeric. The latter is strictly cheaper even for
-one digit. Two separated Numeric pieces could be combined, including
-any intervening all-digit Byte data. This saves a header, and any
-needed declaration can move to its first non-ASCII use. Thus there is
-at most one Numeric segment. The other digits, if any, cost at most
-eight apiece in the calculation of 4X−3Z.
+The unique ASCII run consists entirely of consecutive digits. If even
+one digit is in Byte mode in the middle-width base plan, its contribution
+to the estimate of 4X−3Z is at most eight. This reduces p by five.
+No changes to guessed byte segments are needed.
 
-For a Numeric segment of length k the contribution to 4X−3Z is at
-most ceil(10k/3)+8, since 4×14−3×16 = 8. This is at most 8k+4 for
-every positive k. Hence the entire contribution is at most 8a+4.
-We only use the tighter price on the final comparison and leave the
-pressure calculation unchanged.
+Otherwise all digits are in neutral mode. At middle widths a Numeric
+segment is strictly cheaper than an Alphanumeric segment of digits,
+even for one digit. Adjacent Numeric pieces can always merge. Thus
+the minimizing base plan uses one Numeric segment for all a digits.
 
-The largest value of p−13a+(8a+4) among the 80 profiles is **851**.
+It contributes at most ceil(10a/3)+8, since 4×14−3×16 = 8. This is at
+most 8a+4 for every positive a. In both cases the price estimate drops
+by at least min(5,5a−4). We use this improvement only on the final
+comparison and leave the pressure calculation unchanged.
+
+The largest value of p−min(5,5a−4) among the 80 profiles is **851**.
 The capacities require at least 852. A single digit comes closest,
 with p = 852 before the correction. Run `python3 neutral_l.py` to
 check all the cases.

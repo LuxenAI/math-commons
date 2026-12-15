@@ -9,7 +9,7 @@ from onset import catalog
 from optimize import capacity
 
 
-FLOOR = 636
+FLOOR = 641
 
 
 def profiles():
@@ -20,7 +20,7 @@ def profiles():
     for y in range(lower('L'),FLOOR):
         # At most this much score remains after the retained interval.
         slack = 50*y-11*(8*((x+7)//8))-6*(4*x-3*z)-5642
-        assert slack < min(3*234,2*264,12*50)
+        assert slack < min(4*234,3*264,16*50)
         for j in range(76,y,4):
             for h in range(1,(y-j)//13+1):
                 n,rem = divmod(y-j-13*h,8)
@@ -77,6 +77,10 @@ def labels():
                     assert a not in (26,28,30) and b!=8
                 if a==0:
                     assert len(y)==1 and y!=b'\x83'
+                    if len(x)>1 and x.endswith(y):
+                        assert x==bytes.fromhex('83c3')
+                if direction==1 and a in (26,28,29,30):
+                    assert y[0]!=0x83
                 if a in (26,28,29):
                     assert len(y)>1
                 if a in (29,30) or 3<=a<=18 or 21<=a<=24:
@@ -88,36 +92,45 @@ def reduce_cases():
     count=Counter()
     tests=set()
     patterns=set()
+    missing=Counter()
     for y,j,h,t,u,d,b,g,f,a in profiles():
         count[y]+=1
         # A declared single-byte page C is indispensable.
-        assert b > 2*t+d+u+(1 if j==76 else (j-28)//12+3)
-        if j in (76,88):
-            assert a<=1 and t+u<=10 and 9<=h<=30
-        elif j in (80,92):
-            # One GB2312 page, G and C. The two-mode case needs t>0.
-            if (j==80)!=(t==0):
+        assert b > 2*t+d+u+(1 if j<=84 else (j-28)//12+4)
+        spare=f-5642-234*a
+        # Test both the full price and any admissible retained price.
+        for paid in (j,j-12):
+            if paid<76:
                 continue
-            if d==0:  # A forward terminal must spend at least one d.
+            if paid!=j:
+                if spare<600:
+                    continue
+                assert not a and spare<600+min(174,264) and paid<=96
+                missing[paid]+=1
+            if paid in (76,88):
+                if j==76 and d<2:
+                    continue  # pair_l.py, both orientations
+                assert a<=2 and 10<=h<=31 and t+u<=11
+                assert t+u<=10 or j==76 and d<5  # cannot be reverse
+            elif paid in (80,92):
+                if (paid==80)!=(t==0) or d==0:
+                    continue
+                assert spare<792
+                omitted=min(spare//24,1+u+(g-1857)//24)
+                tests.add((h+t,t,u,d,(g-1857)//3,omitted,b-t))
+            elif paid in (84,96):
                 continue
-            spare=f-5642-234*a
-            assert spare<528
-            # The omitted prefix can use one declared Byte segment
-            # under 29 even if the original base spells it differently.
-            omitted=min(spare//24,1+u+(g-1857)//24)
-            tests.add((h+t,t,u,d,(g-1857)//3,omitted,b-t))
-        elif j in (84,96):
-            continue  # impossible header sum
-        elif j==100 and t==0:
-            continue
-        else:
-            assert j in (100,104,108) and a<=1 and t<=2
-            # Each lost Kanji saving needs a join or adjacent ASCII.
-            k=(g-1857)//3+u+a
-            # Outside native words occur in at most two aligned runs.
-            omitted=min((f-5642-234*a)//24,2+u+(g-1857)//24)
-            patterns.add((j,h,h-omitted,b,t,u,d,k,a))
-    assert count=={626:4,627:10,628:19,629:44,630:66,631:86,632:152,633:176,634:220,635:327}
+            elif paid==100 and t==0:
+                continue
+            else:
+                assert j==paid and j in (100,104,108,112) and a<=2 and t<=4
+                k=(g-1857)//3+u+a
+                omitted=min(spare//24,2+u+(g-1857)//24)
+                patterns.add((j,h,h-omitted,b,t,u,d,k,a))
+    assert count=={626:4,627:10,628:19,629:44,630:66,631:86,632:152,633:176,
+                   634:220,635:327,636:368,637:459,638:667,639:726,640:879}
+    assert missing=={76:10,80:7,84:8,88:3,92:3,96:2}
+    print('Possible omitted 12-bit headers',dict(missing))
     patterns={r for r in patterns if not any(
         r!=z and r[:2]==z[:2] and r[2]>=z[2] and all(a<=b for a,b in zip(r[3:],z[3:]))
         for z in patterns)}
@@ -131,8 +144,12 @@ def reduce_cases():
 
 
 def verify():
+    import neutral_l, pair_l
+    neutral_l.verify()
+    pair_l.verify()
     labels()
     tests,patterns=reduce_cases()
+    print(len(tests),'GB tests and',len(patterns),'header patterns',flush=True)
     TMP.mkdir(exist_ok=True)
     path=TMP/'narrow-transitions.txt'
     tables(path)

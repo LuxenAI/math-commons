@@ -44,7 +44,8 @@ uses exact rational arithmetic. Every minimum in the summary is attained.
   proof](BRIDGE.md) raises the L, M and Q price floors by using the
   version 10 capacity simultaneously. The [stronger inequality](PRESSURE.md)
   excludes version 4-M by one bit. The [header analysis](NARROW_L.md)
-  excludes ten further prices at L.
+  rules out 626 through 640 bits at L. This excludes version 4-L
+  by one bit and settles every minimum version in the table.
 * [Versions 11–40](LONG_PRICES.md) use both the version 9 failure and
   the preceding version failure. Count overflow cannot conceal a fit.
   The cheapest overflow at widths 1–9, 10–26 and 27–40 costs 2,060,
@@ -68,7 +69,7 @@ individually.
 | 7 | 3 / 393 | 3 / 342 | 4 / 278 | 4 / 246 |
 | 8 | 3 / 433 | 4 / 369 | 4 / 302 | 4 / 254 |
 | 9 | 4 / 505 | 4 / 425 | 4 / 342 | 5 / 294 |
-| 10 | ≥4 / ≥636 | 5 / ≥513 | 5 / ≥411 | 5 / ≥326 |
+| 10 | 5 / ≥641 | 5 / ≥513 | 5 / ≥411 | 5 / ≥326 |
 | 11 | 4 / 585 | 4 / 481 | 5 / 385 | 5 / 326 |
 | 12 | 5 / 641 | 5 / 529 | 5 / 409 | 5 / 350 |
 | 13 | 5 / 713 | 5 / 585 | 5 / 449 | 6 / 377 |
@@ -105,23 +106,23 @@ individually.
 There are two simultaneous conditions on the base optimizer. Its price
 at narrow widths must exceed version 9's capacity, and its price at
 middle widths must fit version 10. All four of the following examples
-pass both tests. The lower bound on the expanded price exceeds the
-version 4 capacity at M (512), Q (384) and H (288), so those three
-minimum versions are exact. The price gaps across inputs remain open.
+pass both tests. The lower bounds exceed the version 4 capacities
+at L (640), M (512), Q (384) and H (288). Thus version 5 is the exact
+minimum for all four. The price gaps across inputs remain open.
 
 | Level | Base at narrow widths | Base at middle widths | Expanded | Best possible version |
 |---|---:|---:|---:|---:|
-| L | 1,859 > 1,856 | 2,187 ≤ 2,192 | 687 | 4–5 |
+| L | 1,859 > 1,856 | 2,187 ≤ 2,192 | 687 | 5 |
 | M | 1,459 > 1,456 | 1,727 ≤ 1,728 | 554 | 5 |
-| Q | 1,068 > 1,056 | 1,230 ≤ 1,232 | 494 | 5 |
-| H | 808 > 800 | 964 ≤ 976 | 363 | 5 |
+| Q | 1,058 > 1,056 | 1,231 ≤ 1,232 | 463 | 5 |
+| H | 806 > 800 | 956 ≤ 976 | 354 | 5 |
 
 These examples all put a single ordinary Hanzi segment immediately
 after the shared middle dot. The expanded spelling finishes in
-Windows-1251. The L and M inputs have 26 and 17 ordinary Hanzi
-respectively. Each has seven unmatched expanded bytes just before the
-final segment. See [the width proof](VER10.md) and run
-`python3 v10_further.py` for L and M and `python3 v10.py` for Q and H.
+Windows-1251. The L, M, Q and H inputs have 26, 17, 18 and 9 ordinary
+Hanzi respectively. The first two have seven unmatched bytes before
+the final segment and the other two have four. See [the width proof](VER10.md) and run
+`python3 v10_further.py` for L and M and `python3 v10_qh.py` for Q and H.
 
 ## Replay
 

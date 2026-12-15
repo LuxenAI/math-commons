@@ -41,9 +41,7 @@ python3 long_prices.py
 python3 long_versions.py
 python3 v10_lower.py
 python3 bridge.py
-python3 narrow_l.py
-python3 neutral_l.py
-python3 pair_l.py
+python3 narrow_l.py  # includes neutral_l.py and pair_l.py
 python3 v10.py
 python3 v10_shorter.py
 python3 v10_further.py

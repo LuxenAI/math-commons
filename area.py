@@ -7,7 +7,7 @@ import bridge
 import long_versions
 import narrow_l
 import small_versions
-import v10
+import v10_qh
 import v10_further
 from optimize import capacity, certify
 from projection import floor
@@ -45,7 +45,7 @@ def records():
                 assert v == w == 1 and x == y == floor(t, raw, 0) == 18
             elif b == 10:
                 w, y = ten(level)
-                t, raw = (v10_further if level in "LM" else v10).example(level)
+                t, raw = (v10_further if level in "LM" else v10_qh).example(level)
                 v, base, original = certify(t, raw, level, False)
                 aw, new, reduced = certify(t, raw, level, True)
                 assert v == b and w <= aw == 5
@@ -67,6 +67,16 @@ def records():
 def check():
     cells = {(l,b): rest for l,b,*rest in records()}
     assert len(cells) == 160
+    gaps = set()
+    for (level, b), (w, price, x, aw, actual, text, raw) in cells.items():
+        assert text and bytes.fromhex(raw)
+        assert x <= capacity(b, level)
+        assert w == aw == long_versions.least_level_version(price, level)
+        assert price <= actual <= capacity(w, level)
+        if price < actual:
+            gaps.add((level, b))
+    assert gaps == {(level, 10) for level in 'LMQH'}
+    print('All 160 version bounds attained, 156 of 160 bit bounds attained')
     with Path('out/versions.csv').open('w', newline='') as stream:
         table = csv.writer(stream)
         table.writerow(['level','base_version','version_floor','price_floor',

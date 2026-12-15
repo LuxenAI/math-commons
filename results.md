@@ -1,26 +1,36 @@
 # Smaller QR symbols with fixed bytes
 
-**The sharp maximum area saving is 79.06%** between our two encoder
-grammars at fixed error correction. The [proof and table](VERSIONS.md)
-give exact minimum versions for 159 of 160 combinations and exact
-minimum bit prices for 156. Version 10 reaches 5 at every level.
-At L a synthetic example reaches the limit, shrinking from 177×177
-to 81×81 modules. It uses **4,643 bits instead of 22,504**, preserving
-the same 563 characters and 565 raw payload bytes. The [wide price
-bound](LONG_PRICES.md) rules out even one fewer bit in that cell.
+**All 160 minimum grid sizes are determined** for the two encoder
+grammars, across 40 starting versions and four correction levels.
+The [table](VERSIONS.md) also gives exact unpadded bit minima in 156
+cases. The four remaining bit counts start from version 10.
 
-**One bit rules out version 4-M.** A [sharp inequality](PRESSURE.md)
-uses two base prices for the same input, X at versions 1–9 and Z at
-10–26. An expanded spelling with a declared non-strict Hanzi cell
-satisfies **50Y ≥ 24X + 88 ceil(X/8) − 18Z + 5,642**.
-Combining this with the other cases gives a floor of 513 bits for
-version 10-M inputs. Version 4-M holds 512 bits. The minimum expanded
-version is therefore 5. At L the [current floor](NARROW_L.md) is 636.
-Version 4 holds 640. The [digit bound](NEUTRAL_L.md) excludes Numeric
-and Alphanumeric modes throughout the remaining five prices. The smallest
-verified [version 10 examples](VER10.md) use 687 bits at L and 554
-bits at M. Both fit version 5. The improvements from 726 and 608 bits
-use new inputs, with text and bytes fixed within each pair.
+**Version 10-L cannot shrink below version 5.** Its expanded
+[price floor](NARROW_L.md) is 641 bits. Version 4-L holds 640. The
+proof combines a [bound from two adjacent bytes](PAIR_L.md) with the
+[digit calculation](NEUTRAL_L.md) and checks 4,203 arithmetic profiles.
+At M the [two-width inequality](PRESSURE.md) also clears version 4
+by a single bit.
+
+| Level | Version 4 capacity | Lower bound | Smallest verified example | Earlier example |
+|---|---:|---:|---:|---:|
+| L | 640 | 641 | 687 | 726 |
+| M | 512 | 513 | 554 | 608 |
+| Q | 384 | 411 | 463 | 494 |
+| H | 288 | 326 | 354 | 363 |
+
+The [new examples](VER10.md) have different payloads from the earlier
+ones. Each comparison preserves the full text, the concatenated raw
+bytes and the correction level. Both pinned readers return the text
+and level. The C++ reader also checks the raw bytes. Each example goes
+from 57×57 to 37×37 modules. Its own optimized price is certified.
+Historical priority for the bounds remains unverified.
+
+**The sharp maximum area saving is 79.06%.** At L a synthetic example
+reaches this limit, shrinking from 177×177 to 81×81 modules. It uses
+**4,643 bits instead of 22,504**, preserving 563 characters and 565 raw
+payload bytes. The [wide price bound](LONG_PRICES.md) rules out even
+one fewer bit in that cell.
 
 **A 1,848-bit input fits in 577 bits at correction level L.**
 It moves from version 9 to version 4. That cuts the grid from 53×53 to

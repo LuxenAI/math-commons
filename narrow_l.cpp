@@ -2,6 +2,7 @@
 #include <algorithm>
 #include <array>
 #include <bitset>
+#include <queue>
 #include <cstdint>
 #include <fstream>
 #include <iostream>
@@ -47,27 +48,77 @@ struct ByteStart {
     int64_t visited=0, marked=0;
     int peak=0;
 
+    bool rev=false;
+    // The current queue must start a concatenation of future base words.
+    // Look ahead at most seven bytes. At least ten S cells remain.
+    // Charge only excess Byte bytes. Incomplete final words count.
+    struct Choice {
+        uint8_t byte=255;
+        bool g=false;
+    };
+    vector<Choice> word=vector<Choice>(1<<24);
+    vector<Choice> pair=vector<Choice>(1<<16), one=vector<Choice>(256);
+    void remember(const Edge& e) {
+        if (e.page!=30 && e.page!=26) return;
+        int z=0;
+        for (size_t i=0;i<e.x.size();i++) {
+            z=z*256+(unsigned char)e.x[i];
+            auto& w=i==0?one[z]:i==1?pair[z]:word[z];
+            if (e.page==30) w.g=true;
+            else w.byte=min(int(w.byte),int(e.y.size())-1);
+        }
+    }
+    int price(const string& r) const {
+        int n=min(7,int(r.size()));
+        int b[9],g[9];
+        b[n]=g[n]=0;
+        for (int i=n-1;i>=0;i--) {
+            int c=(unsigned char)r[i];
+            b[i]=g[i]=99;
+            if (c<128) {
+                b[i]=b[i+1];
+                g[i]=g[i+1];
+            }
+            int z=0;
+            for(int j=i;j<min(n,i+3);j++) {
+                z=z*256+(unsigned char)r[j];
+                auto& w=j==i?one[z]:(j==i+1?pair[z]:word[z]);
+                if (w.g) g[i]=min(g[i],g[j+1]);
+                b[i]=min(b[i],w.byte+b[j+1]);
+            }
+            for (int l=2;l<=4;l++) {
+                int j=min(n,i+l);
+                int a=rev?(unsigned char)r[j-1]:c;
+                if ((rev && j-i<l) || (l==2 && a>=0xc2 && a<=0xdf)
+                         || (l==3 && a>=0xe0 && a<=0xef) || (l==4 && a>=0xf0 && a<=0xf4))
+                    b[i]=min(b[i],l-1+b[j]);
+            }
+            b[i]=min(b[i],g[i]);
+        }
+        return b[0];
+    }
     struct Entry {
         string q;
         Mask mask=0;
         int left=0, page=0, h=0;
-        bool hit=false, ascii=false;
+        bool hit=false; int ascii=0;
     };
     vector<Entry> cache=vector<Entry>(1<<20);
-    void check(const string& r, Mask mask, int left, int page, int h, bool hit, bool ascii) {
+    void check(const string& r, Mask mask, int left, int page, int h, bool hit, int ascii) {
+        if (page==26 && price(r)>left) return;
         uint64_t key=hash<string>{}(r) ^ (uint64_t(mask) + (uint64_t(64*page+h)<<32))*11400714819323198485ull;
         auto& v=cache[(key^(key>>32))&(cache.size()-1)];
         if (v.page==page && v.mask==mask && v.h==h && v.hit==hit && v.left>=left && v.ascii>=ascii && v.q==r) return;
         v={r,mask,left,page,h,hit,ascii};
-        if (ascii && (unsigned char)r.front()<128) check(r.substr(1)+r[0],mask,left,page,h,hit,false);
+        if (ascii && (unsigned char)r.front()<128) check(r.substr(1)+r[0],mask,left,page,h,hit,ascii-1);
 
         ++visited;
         if (hit) {
             ++marked;
             peak=max(peak,h);
-            if (h>=9) throw runtime_error("G segment might be long enough");
+            if (h>=10) throw runtime_error("G segment might be long enough");
         }
-        if (h>=30) return;
+        if (h>=31) return;
         auto apply=[&](const Edge& e) {
             auto common=mask & e.mask;
             int bill=bool(common)+(e.page==30 ? 0 : int(e.y.size())-1);
@@ -84,7 +135,10 @@ struct ByteStart {
             for (int n=2; n<=min(4,left+1); n++) {
                 string word;
                 for (int i=0; i<n; i++) word+=r[i%r.size()];
-                apply({word,word,1u<<26,26,true,false});
+                int a=(unsigned char)(rev ? word.back():word.front());
+                if ((n==2 && a>=0xc2 && a<=0xdf) || (n==3 && a>=0xe0 && a<=0xef)
+                    || (n==4 && a>=0xf0 && a<=0xf4))
+                    apply({word,word,1u<<26,26,true,false});
             }
         }
     }
@@ -92,17 +146,18 @@ struct ByteStart {
     void add(const Edge& e) {
         if (e.page!=30 && !e.byte) return;
         if (e.page!=30 && e.page!=26 && e.page!=28 && e.page!=29) return;
+        remember(e);
         by[e.page].add(e);
         if (e.y.size()>e.x.size() && e.page!=30) first.push_back(e);
     }
 
     void run() {
         for (auto& e:first) {
-            int left=10-(int(e.y.size())-1);
+            int left=(rev?10:11)-(int(e.y.size())-1);
             if (e.y.starts_with(e.x))
-                check(e.y.substr(e.x.size()),e.mask,left,e.page,0,false,true);
+                check(e.y.substr(e.x.size()),e.mask,left,e.page,0,false,2);
             if (e.y.size()==e.x.size()+2 && e.y.substr(1,1)==e.x)
-                check(e.y.substr(2),e.mask,left,e.page,0,false,true);
+                check(e.y.substr(2),e.mask,left,e.page,0,false,2);
         }
         cout<<"Byte prefix visits "<<visited<<" marked "<<marked<<" peak "<<peak<<endl;
     }
@@ -193,7 +248,82 @@ struct Ring {
 
 // Ordinary Hanzi and optional GB2312 Byte, then G, then one single-byte
 // page. The order of Byte and Hanzi on page 29 is relaxed.
+// Necessary distances for following one marked byte or two adjacent
+// marked bytes of a singleton-page suffix. See PAIR_L.md.
+struct PairBound {
+    int dw=0,kw=0;
+    static constexpr int inf=100000000;
+    array<int,256> one;
+    vector<int> pairDist;
+    static int key(int i,int j,int wrap) {return i*512+j*2+wrap;}
+
+    void build(const Index& rules,int dWeight,int kWeight) {
+        dw=dWeight;kw=kWeight;
+        array<vector<pair<int,int>>,256> first,last;
+        one.fill(inf);
+        pairDist.assign(131072,inf);
+        using Item=pair<int,int>;
+        priority_queue<Item,vector<Item>,greater<Item>> pq;
+        auto push=[&](int i,int j,int wrap,int cost) {
+            int z=key(i,j,wrap);
+            if (pairDist[z]>cost) {
+                pairDist[z]=cost;
+                pq.emplace(cost,z);
+            }
+        };
+        auto price=[&](const Edge& e){return e.d*dw+e.k*kw+1;};
+        for(auto& [x,row]:rules.exact) for(auto& e:row) {
+            int p=price(e);
+            unsigned char y=e.y[0],a=x[0],b=x.back();
+            first[y].emplace_back(a,p);
+            last[y].emplace_back(b,p);
+            if(x.size()>=2 && b==y) {
+                one[a]=min(one[a],p);
+                if(x.size()==3) {
+                    unsigned char q=x[1];
+                    one[q]=min(one[q],p);
+                    push(a,q,0,p);
+                    push(q,a,1,p);
+                }
+            }
+        }
+        for(bool changed=true;changed;) {
+            changed=false;
+            for(auto& [x,row]:rules.exact) for(auto& e:row) {
+                int cost=price(e)+one[(unsigned char)e.y[0]];
+                for(unsigned char c:x) if(cost<one[c]){
+                    one[c]=cost;
+                    changed=true;
+                }
+            }
+        }
+        for(auto& [x,row]:rules.exact) if(x.size()>=2) for(auto& e:row) {
+            int z=price(e)+one[(unsigned char)e.y[0]];
+            for(size_t i=1;i<x.size();i++) push((unsigned char)x[i-1],(unsigned char)x[i],0,z);
+            push((unsigned char)x.back(),(unsigned char)x.front(),1,z);
+        }
+        while(!pq.empty()){
+            auto [cost,z]=pq.top();
+            pq.pop();
+            if (pairDist[z]!=cost) continue;
+            unsigned char i=z/512,j=(z/2)%256;
+            if(z%2) for(auto [v,c]:last[i]) push(v,j,0,cost+c);
+            else for(auto [v,c]:first[j]) push(i,v,1,cost+c);
+        }
+    }
+    bool allows(const string& q,int d,int k,int left) const {
+        int cap=d*dw+k*kw+left;
+        if(q.size()==1) return one[(unsigned char)q[0]]<=cap;
+        auto a=(unsigned char)q.front(),b=(unsigned char)q.back();
+        if (pairDist[key(b,a,1)]>cap) return false;
+        for(size_t i=1;i<q.size();i++)
+            if(pairDist[key((unsigned char)q[i-1],(unsigned char)q[i],0)]>cap) return false;
+        return true;
+    }
+};
+
 struct GBStart {
+    array<array<PairBound,3>,25> bounds;
     array<Ring,25> rings;
     Index front;
     array<Index,25> last;
@@ -222,6 +352,7 @@ struct GBStart {
         int d=lim.d-c.d,k=lim.k-c.k,u=lim.u-c.u;
         if(v.page==page && v.left==left && v.mask==c.mask && v.d>=d && v.k>=k && v.u>=u && v.q==r)return false;
         v={r,c.mask,page,left,d,k,u};
+        for (auto& w:bounds[page]) if (!w.allows(r,d,k,left)) return false;
 
         bool found=false;
         last[page].next(r,[&](const Edge& e) {
@@ -230,8 +361,8 @@ struct GBStart {
             string z=r+e.y;
             if (!fits(w) || !z.starts_with(e.x)) return;
             if (z.size()==e.x.size()) {
-                // At most two omitted singletons can remain after alignment.
-                found=count+1>=lim.tail-2;
+                // At most three singletons may be omitted.
+                found=count+1>=lim.tail-3;
                 return;
             }
             found=suffix(z.substr(e.x.size()),w,count+1,page);
@@ -243,8 +374,13 @@ struct GBStart {
         ++prefixes;
         if (hit && n>=lim.cells-lim.omitted) {
             ++marked;
-            for (int a=3; a<=24; a++)
-                if (rings[a].allows(r) && suffix(r,c,0,a)) return true;
+            Cost w=c;
+            // Copy the omitted page-29 prefix for one opening.
+            w.u+=max(0,lim.cells-n-1-lim.k/8);
+            if (fits(w) && w.d<lim.d) for (int a=3;a<=24;a++) {
+                if (bounds[a][0].allows(r,lim.d-w.d,lim.k-w.k,lim.tail) &&
+                    rings[a].allows(r) && suffix(r,w,0,a)) return true;
+            }
         }
         // A forward terminal still has to spend at least one unit of d.
         if (n>=lim.cells || c.d==lim.d) return false;
@@ -313,6 +449,7 @@ struct Tight {
     bool reverse;
     int64_t visits=0;
     Pattern lim;
+    const GBStart* finalPage=nullptr;
 
     explicit Tight(bool rev):reverse(rev) {}
     void add(Edge e, int mode) {
@@ -346,6 +483,20 @@ struct Tight {
     }
     void follow(const string& r, State s) {
         if (!s.marked && s.pairs>=lim.cells) return;
+        if (!reverse && !s.marked && s.t==lim.t &&
+                s.headers+(s.page==30?0:28)+24==lim.headers) {
+            // Remaining bytes must all be singletons and K cannot
+            // terminate. Page 20 singletons preserve A4. See PAIR_L.md.
+            if ((lim.d-s.d)*128+lim.words-s.count<2*128+36) return;
+        }
+        // When every later word belongs to a final singleton page,
+        // the same two-mark distances apply. Ignore mixed ASCII queues.
+        if (finalPage && s.headers==lim.headers &&
+                ((s.page>=3 && s.page<=18) || (s.page>=21 && s.page<=24)) &&
+                all_of(r.begin(),r.end(),[](unsigned char c){return c>=128;})) {
+            for (auto& w:finalPage->bounds[s.page])
+                if (!w.allows(r,lim.d-s.d,lim.k-s.k,lim.words-s.count)) return;
+        }
         if (seen(r,s)) return;
         if (s.ascii<lim.ascii && (unsigned char)r.front()<128) {
             State moved=s;
@@ -364,6 +515,8 @@ struct Tight {
                   +(change || s.mode!=t.mode ? (t.mode==13 ? 16:12):0);
             bool marked=s.marked || e.dot;
             if (j>lim.headers || (!marked && j+(e.page==30 ? 0:28)+24>lim.headers)) return;
+            int room=lim.headers-j;
+            if (room==4 || room==8 || room==20) return;
             int d=s.d+e.d, k=s.k+e.k;
             int n=s.pairs+(!e.byte), m=s.count+e.byte;
             if (d>lim.d || k>lim.k || n>lim.cells || m>lim.words) return;
@@ -431,6 +584,9 @@ int main(int argc, char** argv) {
     size_t count=0;
     while (cin>>x>>y>>a>>b>>m>>k) {
         Edge e{unhex(x),unhex(y),m,a,b==4,bool(k)};
+        if (a==20 && b==4 && e.y.size()==1 && e.x.find(char(0xa4))!=string::npos
+            && (e.y[0]!=char(0xa4) || e.x.find(char(0xa4))!=e.x.size()-1))
+            throw runtime_error("Unexpected Shift JIS singleton");
         if (a) ft.add(e,b);
         forward.add(e);
         gb.add(e);
@@ -441,6 +597,13 @@ int main(int argc, char** argv) {
         ++count;
     }
     if (!cin.eof() || count!=182170) return 3;
+    for (int a=3;a<=24;a++){
+        gb.rings[a].build(gb.last[a]);
+        gb.bounds[a][0].build(gb.last[a],128,0);
+        gb.bounds[a][1].build(gb.last[a],0,128);
+        gb.bounds[a][2].build(gb.last[a],128,128);
+    }
+    ft.finalPage=&gb;
     ifstream patterns(argv[2]);
     Pattern p;
     int total=0;
@@ -450,9 +613,9 @@ int main(int argc, char** argv) {
         ++total;
     }
     if (!patterns.eof() || !total) return 5;
+    backward.rev=true;
     forward.run();
     backward.run();
-    for (int a=3;a<=24;a++) gb.rings[a].build(gb.last[a]);
     ifstream tests(argv[1]);
     int cases=0;
     Limits v;

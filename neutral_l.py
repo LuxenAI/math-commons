@@ -55,8 +55,9 @@ def verify():
     for y,mode,a,j,h,t,u,d,p in candidates():
         seen[y,mode,a]+=1
         assert mode==1
-        # At most one Numeric segment plus Byte on these digits.
-        largest=max(largest,p-13*a+(8*a+4))
+        # One Byte digit loses five. Otherwise all digits are
+        # consecutive neutral data, worth at most 8a+4 altogether.
+        largest=max(largest,p-min(5,5*a-4))
         assert largest<bound
     assert all(y==640 for y,mode,a in seen)
     assert (sum(seen.values()),len(seen),largest)==(80,16,851)
