@@ -133,7 +133,7 @@ def last_hanzi(rules):
     print('SHSH terminal residuals', sorted(q.hex() for q in seen))
 
 
-def check(starts,rules,mixed,one_g=False,free_g=False):
+def check(starts,rules,mixed,one_g=False,free_g=False,ascii_rotations=False):
     # P and Q denote K before and after B. B is a single block of
     # unchanged halfwidth words. The initial H also relaxes a start in S.
     phases = {'H':'HPQ','P':'PS','Q':'QS','S':'S'} if mixed else {'H':'HS','S':'S'}
@@ -169,6 +169,18 @@ def check(starts,rules,mixed,one_g=False,free_g=False):
         if len(q)<3:
             yield from moves.get((kind,q,'borrow'),())
 
+    low = bytes(range(128))
+    assert not ascii_rotations or (mixed and not one_g and not free_g)
+
+    def rotations(q):
+        yield q
+        if ascii_rotations:
+            for _ in range(len(q)):
+                if q[0]>=128:
+                    break
+                q=q[1:]+q[:1]
+                yield q
+
     frontier = {(q,'H'):0 for q in starts}
     best = frontier.copy()
     for used in range(1,words):
@@ -177,7 +189,10 @@ def check(starts,rules,mixed,one_g=False,free_g=False):
             room = 2*(words-used) + int(limit-paid>=2)
             if mixed and phase in 'HP':
                 room += HALFWIDTH
-            if len(q)>=room and 0xb7 not in q[:room]:
+            # ASCII may rotate any number of low bytes before the next
+            # word. High bytes still have to be consumed in FIFO order.
+            high = q.translate(None,low) if ascii_rotations else q
+            if len(high)>=room and 0xb7 not in high[:room]:
                 continue
             for target in phases[phase]:
                 rotate = phase+target in ('HQ','PS')
@@ -185,15 +200,22 @@ def check(starts,rules,mixed,one_g=False,free_g=False):
                 r = q
                 for _ in range(HALFWIDTH if rotate else 1):
                     if rotate:
+                        if ascii_rotations and r[0]<128:
+                            # To take the next halfwidth word we must pass
+                            # all leading low bytes and no high ones.
+                            r=next((z for z in rotations(r) if z[0]>=128),None)
+                            if r is None:
+                                break
                         if not 0xa1<=r[0]<=0xdf:
                             break
                         r = r[1:]+r[:1]
-                    for z,d,hit in successors(r,kind):
-                        cost = paid+d
-                        if cost<=limit:
-                            assert not hit
-                            if cost<best.get((z,target),limit+1):
-                                best[z,target]=nxt[z,target]=cost
+                    for rotated in rotations(r):
+                        for z,d,hit in successors(rotated,kind):
+                            cost = paid+d
+                            if cost<=limit:
+                                assert not hit
+                                if cost<best.get((z,target),limit+1):
+                                    best[z,target]=nxt[z,target]=cost
         frontier = nxt
     if free_g:
         assert len(best)==179200
@@ -202,6 +224,10 @@ def check(starts,rules,mixed,one_g=False,free_g=False):
     if one_g:
         assert len(best)==183394
         print('H and up to one G before S',len(best),'keys, no dot')
+        return
+    if ascii_rotations:
+        assert len(best)==1542459
+        print('With K, B and arbitrary ASCII',len(best),'keys, no dot')
         return
     assert len(best)==(636904 if mixed else 122222)
     print('With K and B' if mixed else 'H to S', len(best), 'keys, no dot')
@@ -216,6 +242,7 @@ def verify():
     last_hanzi(rules)
     check(starts,rules,False)
     check(starts,rules,True)
+    check(starts,rules,True,ascii_rotations=True)
     check(starts,rules,False,one_g=True)
     check(starts,rules,False,free_g=True)
 

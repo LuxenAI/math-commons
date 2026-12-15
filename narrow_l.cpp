@@ -1319,6 +1319,15 @@ struct Tight {
             return;
         }
 #endif
+#ifdef QR_ASCII_BK
+        // ASCII rotations preserve high-byte order. The H/S, B/K, S
+        // prefix still cannot reach the dot with zero d.
+        if (!v.t && v.headers==116 && v.cells<=24 && v.words<87 &&
+                v.d==3 && v.u<=2) {
+            cout<<"Headers 116 reverse "<<reverse<<" visits 0"<<endl;
+            return;
+        }
+#endif
 #ifdef QR_FREE_G
         // A 92-bit forward exit must be G H S C or H G S C.
         // All three d go to C, leaving none to reach the dot.

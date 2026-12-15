@@ -203,3 +203,40 @@ Each G word adds one excess Byte byte, so h+t bounds all words
 through the dot. The 443-Q case with at most three native cells,
 27 Byte words, twelve excess bytes and no joins is excluded this
 way. The replay flag is `-DQR_FREE_G`.
+
+## Allowing every ASCII rotation at 116
+
+The three-d result above also holds **with arbitrary ASCII**. Keep
+the hypotheses t = 0, at most 24 native cells, fewer than 87
+non-ASCII Byte words and at most two saved openings. The only new
+issue is the prefix ending in B K or K B before the marked S.
+Three d are still needed after that S. At zero d each B word is
+an unchanged halfwidth character. ASCII can join that Byte run.
+Hence all B words in the block still give at least their count
+minus one saved opening in the base copy, so there are at most
+three of them.
+
+An ASCII step moves the first pending byte to the back and
+requires that byte to be below 128. Before a native word, try
+every rotation of this form. A complete turn repeats the queue.
+Before a B word only the first high byte can be consumed, so
+there is at most one usable rotation. This also handles rotations
+between consecutive B words. Deleting all low bytes from the
+queue leaves the same high bytes in the same order after every
+ASCII step.
+
+At zero d the base spelling of the dot is B7. With w remaining
+native words and at most b remaining B words, the prefix through
+the dot can consume at most 2w+b high bytes. If the queue already
+contains that many high bytes, B7 must occur among the first
+2w+b of them. Use b = 3 while the B block is still available
+and zero otherwise. This test applies even to a queue with many
+low bytes. Bounding the *total* queue length in this test would
+impose an unwarranted restriction on the rotations.
+
+Run `python3 hs_price.py` for the extended search. It checks
+1,542,459 queue and phase pairs and reaches no dot. With
+`-DQR_ASCII_BK` the 11th pattern at 656-L, with 17 to 20 native
+cells, 34 Byte words, one join, three d, seven Kanji and one
+ASCII scalar, is excluded before any search. Previously it needed
+120,629,316 forward visits. See `out/replay-ascii-bk.txt`.
