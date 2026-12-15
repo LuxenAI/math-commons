@@ -11,6 +11,7 @@ a Hanzi cell outside the strict base table, the following hold.
 | 1–9 | 27–40 | **5Y − X ≥ 625** | `python3 -B implicit_global.py --mixed` |
 | 10–26 | 27–40 | **5Y − X ≥ 751** | `python3 -B implicit_global.py --wide` |
 
+The [bidirectional proof](V10_LOWER.md) strengthens the first row to 720.
 There is no cutoff on Y. All three proofs allow extra guesses and work with
 relaxed count limits. The last paragraph also handles Byte count splits.
 

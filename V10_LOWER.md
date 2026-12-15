@@ -7,7 +7,16 @@ Let Y be the price of **any expanded spelling with no ECI declaration
 and at least one Hanzi cell outside the strict base table**, at the same
 widths. Then
 
-    4Y − X ≥ 704.
+    4Y − X ≥ 720.
+
+In fact, if G is the greedy base Byte cover price defined below,
+
+    4Y − G ≥ 720.
+
+The second result strengthens the earlier 704 threshold by 16.
+Since G is a multiple of eight and G ≥ X, this gives
+Y ≥ 2 ceil(X/8) + 180. At each version boundary here this contributes
+one more bit than directly rounding (X + 720)/4.
 
 The estimate applies at all lengths in this price model. For a physical
 base version 10, X exceeds version 9 capacity. A price fitting version 9
@@ -16,10 +25,10 @@ the following consequences for this branch alone.
 
 | Level | Version 9 capacity | Required expanded bits | Version 4 capacity |
 |---|---:|---:|---:|
-| L | 1,856 | 641 | 640 |
-| M | 1,456 | 541 | 512 |
-| Q | 1,056 | 441 | 384 |
-| H | 800 | 377 | 288 |
+| L | 1,856 | 646 | 640 |
+| M | 1,456 | 546 | 512 |
+| Q | 1,056 | 446 | 384 |
+| H | 800 | 382 | 288 |
 
 At H this branch also misses version 5, which holds 368 bits. Expanded
 plans with declarations or only strict cells need separate bounds. No
@@ -69,10 +78,10 @@ since concatenating their individual covers is feasible.
 
 ## The threshold test
 
-A counterexample would leave at most 639 units after the first header.
+A counterexample would leave at most 655 units after the first header.
 Given a forward cap L, stop at the first step crossing L. If there is
 no crossing, the forward search must see a marked return to alignment.
-Otherwise the remaining suffix has score at most 638−L. Run it backward,
+Otherwise the remaining suffix has score at most 654−L. Run it backward,
 swapping x and y and reversing both words for matching. Keep the original
 unit charges. Charge a mode change by the width of the mode entered in
 the forward direction. Reversal preserves the minimum run count. Dropping
@@ -96,8 +105,8 @@ tables locally. Neither orientation admits a marked join.
 
 | Guess | Forward cap | Reverse cap | Reverse signatures | Bridge tests |
 |---|---:|---:|---:|---:|
-| Shift JIS | 310 | 328 | 70,986 | 23,022,217 |
-| Latin-1 | 290 | 348 | 43,308,996 | 162,876,437 |
+| Shift JIS | 318 | 336 | 76,817 | 41,317,912 |
+| Latin-1 | 306 | 348 | 43,308,996 | 517,313,635 |
 
 The counts describe the local replay. Cache collisions and traversal
 order may change the work done on another implementation.

@@ -11,7 +11,7 @@ from implicit_global import NARROW, transitions, utf8
 from mappings import CODECS, HANZI, alphabet, masks, units
 from optimize import capacity
 
-FLOOR = 704
+FLOOR = 720
 
 
 def prove(executable, records, left, power):
@@ -47,14 +47,16 @@ def verify():
         source = Path(__file__).with_suffix('.cpp')
         run(['g++', '-std=c++20', '-O3', '-Wall', '-Wextra', str(source), '-o', str(exe)],
             check=True)
-        for codec, name, left, power in ((20, 'Shift JIS', 310, 19), (3, 'Latin-1', 290, 26)):
+        for codec, name, left, power in ((20, 'Shift JIS', 318, 20), (3, 'Latin-1', 306, 26)):
             print(name, flush=True)
             records = transitions(old, labels, codec, NARROW)
             prove(exe, records, left, power)
-    print(f'Incompatible implicit plans require 4Y-X >= {FLOOR}')
+    print(f'Incompatible implicit plans require 4Y-G >= {FLOOR}')
     for level in 'LMQH':
         first_x = capacity(9, level) + 1
-        bound = (first_x + FLOOR + 3) // 4
+        greedy = 8*((first_x+7)//8)
+        bound = (greedy + FLOOR + 3) // 4
+        assert bound == dict(L=646,M=546,Q=446,H=382)[level]
         assert bound > capacity(4, level)
         print(f'{level} requires at least {bound} expanded bits in this branch')
 
