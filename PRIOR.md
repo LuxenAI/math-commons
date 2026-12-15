@@ -49,3 +49,48 @@ PY
 For `東京･大阪`, text input returned the intended text and `938c8b9ea591e58de3`. Raw input returned the prescribed bytes and different text. Supplying Kanji, Hanzi, Byte, Hanzi, Kanji preserved both. The unpadded cost is 25 + 29 + 20 + 29 + 25 = 128 bits. See [the fixed-input projection](PROJECTION.md) for how this lab independently rules out a cheaper encoding within its assumptions.
 
 The research question here fixes Unicode, the complete raw byte concatenation and correction level jointly. It asks for both an independent lower bound and a sharp maximum saving over two specified grammars. The [version-one results](V1.md) use the lab's optimized base as comparator. The sampled library paths showed no matching proof. This package comparison cannot establish priority or settle what other implementations, papers or patents contain. Reader acceptance on clean symbols also leaves general scanner interoperability open.
+
+## Two Java optimizers on the 460-bit example
+
+[ZXing core 3.5.3](https://repo.maven.apache.org/maven2/com/google/zxing/core/3.5.3/core-3.5.3-sources.jar)
+already optimizes ECI switches. In `qrcode/encoder/MinimalEncoder.java`,
+lines 48–54 discuss the benefit of changing assignments, 211–249
+add edges, and 413–450 account for declarations, headers and data.
+The state tracks the position in the input string, chosen encoder and
+mode. The function accepts a string and charset preference. It has
+no argument for an independent raw byte sequence.
+
+[Project Nayuki Java 1.8.0](https://repo.maven.apache.org/maven2/io/nayuki/qrcodegen/1.8.0/qrcodegen-1.8.0-sources.jar)
+also performs exact mode optimization for its stated model.
+`QrSegmentAdvanced.java` lines 63–128 use a four-mode dynamic program
+with costs in sixths of a bit. Line 207 uses UTF-8 for Byte. The
+sixth-bit unit itself is established practice. The integer weights
+in the [crossing proof](SHIFT_PREFIX.md) instead price the mismatch
+between the two encoders' pending byte strings.
+
+As a control, give both optimizers the 32 characters in the
+[460-bit input](HANZI_SWAP.md), level Q and no other hints except
+ZXing compact mode. Disable error-correction boosting in Nayuki.
+Both optimizers receive text only. They cannot be scored as solutions
+to the prescribed 49-byte task unless those exact bytes match.
+
+| Encoder | Grid | C++ text and Q | JS text and Q | C++ raw payload |
+|---|---:|---|---|---|
+| ZXing Java compact | 37×37 | Pass | FormatException | 49 bytes, different |
+| Nayuki Java advanced | 45×45 | Pass | Pass | 77 bytes, different |
+| Paired expanded plan | 37×37 | Pass | Pass | All 49 bytes match |
+
+This directly shows that an existing implementation can reach the
+same grid on the text. The difference in the first row begins at
+byte 16. The reasons for the JS failure were not isolated. The two
+tested entry points do not establish what hand-selected segments
+or other versions could do.
+
+Run `python3 compare_java.py` with a JDK supporting source execution
+(tested on 21), then `python3 hanzi_swap.py`. The former downloads
+two digest-pinned binary jars from Maven Central and invokes them
+locally. The [small driver](Compare.java) supplies text over standard
+input. The pinned readers inspect PNGs rendered from the returned
+grids. The checkpoint includes `out/replay-java-comparison.txt`.
+This source comparison supports a narrower description of the result.
+It cannot establish first discovery of the lower bound.
