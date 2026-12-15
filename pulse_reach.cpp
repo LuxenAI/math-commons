@@ -23,7 +23,7 @@ using L=uint64_t;
 struct Edge { W p,r,c,s,t; B e,m,cost,pad; };
 static_assert(sizeof(Edge)==14);
 
-int scale,threshold;
+int scale,threshold,slack;
 bool collect;
 using State=vector<W>;
 set<State> rights,lefts,retained;
@@ -83,7 +83,7 @@ struct Search {
   if(other){
    U id=other->slots[other->slot(p,n,q)];
    if(id!=nil && d+other->data[id+2]<=threshold){
-    assert(collect && previous!=nil && d+other->data[id+2]==threshold);
+    assert(collect && previous!=nil && d+other->data[id+2]>=threshold-slack);
     lefts.insert(state(previous));
     rights.insert(other->state(id));
     if(adj>limit)++extra;else ++matches;
@@ -115,7 +115,7 @@ struct Search {
   U i=slots[slot(s[0],s.size()-1,s.data()+1)];
   return i==nil?threshold+1:int(data[i+2]);
  }
- // Trace all paths of minimum length from each endpoint to a contact.
+ // A path with up to slack extra units has at most that much slack on every edge.
  void recover(set<State> seeds,const Search& inverse)const{
   deque<State> todo(seeds.begin(),seeds.end());
   while(!todo.empty()){
@@ -125,7 +125,7 @@ struct Search {
    assert(d<=threshold);
    W p=s[0];int n=s.size()-1;
    auto add=[&](State a,int w){
-    if(distance(a)+w==d && seeds.insert(a).second)todo.push_back(a);
+    if(distance(a)+w<=d+slack && seeds.insert(a).second)todo.push_back(a);
    };
    if(!p && n>1){
     State a=s;
@@ -227,8 +227,10 @@ struct Search {
  }
 };
 int main(int argc,char**argv){
- assert(argc==7 || argc==8);
- collect=argc==8;
+ assert(argc==7 || argc==8 || argc==9);
+ collect=argc>=8;
+ slack=argc==9?stoi(argv[8]):0;
+ assert(slack==0 || slack==1);
  scale=stoi(argv[1]);
  threshold=stoi(argv[2]);
  int f=stoi(argv[3]),b=scale*threshold-1-f;

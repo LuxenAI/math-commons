@@ -49,7 +49,7 @@ def entries():
     return edges,goal
 
 
-def exits(path):
+def exits(path,extra=0):
     """Restore all labels on the retained shortest exit keys."""
     allowed = set()
     for line in path.read_text().splitlines():
@@ -64,7 +64,9 @@ def exits(path):
                 rows[v].add((u,w))
     labels = words(rows)
     size = len(allowed),max(len(q) for p,q in allowed),sum(map(len,rows.values()))
-    assert size==(227,3,564) and sum(map(len,labels.values()))==1007
+    assert extra in (0,1)
+    expected,n = (((227,3,564),1007),((229,3,572),1018))[extra]
+    assert size==expected and sum(map(len,labels.values()))==n
     assert labels[0,TARGET]=={((0,'←”¤'),'·',15,13,b'\xa1\xa4')}
     assert all(m in (4,8,13) for row in labels.values() for _,_,_,m,_ in row)
     print('Retained peak',size[1],'moves',size[2],'labels',sum(map(len,labels.values())))
@@ -88,8 +90,8 @@ def step(state,c,e,m,w):
     return (z,e,m),dx,charge(a,h,e,m,w,1)
 
 
-def shortest(edges,start,goal,depth,initial):
-    """All efficient price pairs among shortest routes, with a witness per pair."""
+def frontiers(edges,start,goal,depth,initial,extra):
+    """Price pairs by scalar excess and byte count, with a witness per pair."""
     reverse = defaultdict(set)
     for v,row in edges.items():
         for u,*_ in row:
@@ -104,32 +106,37 @@ def shortest(edges,start,goal,depth,initial):
                 todo.append(v)
     assert d[start]==depth
     current = {(start,initial,0):{0:(0,'',b'')}}
-    for i in range(depth,0,-1):
+    final = defaultdict(dict)
+    for length in range(depth+extra+1):
         nxt = defaultdict(dict)
         for (v,k,n),vals in current.items():
-            for u,c,e,m,w in edges[v]:
-                if d.get(u)!=i-1:
+            if v==goal:
+                x0 = y0 = 0
+                z = k
+                if initial==START:
+                    for i,c in enumerate(ROTATED[0]):
+                        w = ROTATED[1][2*i:2*i+2]
+                        z,dx,dy = step(z,c,28 if c=='℃' else 30,13,w)
+                        x0+=dx
+                        y0+=dy
+                    assert z==JOIN
+                out = final[length-depth,n]
+                for y,(x,t,r) in vals.items():
+                    out[y+y0] = max(out.get(y+y0,(-1,)),(x+x0,t,r))
+            for u,c,e,m,w in edges.get(v,()):
+                if length+1+d.get(u,10**9)>depth+extra:
                     continue
                 key,dx,dy = step(k,c,e,m,w)
                 bag = nxt[u,key,n+len(w)]
                 for y,(x,t,r) in vals.items():
                     bag[y+dy] = max(bag.get(y+dy,(-1,)),(x+dx,t+c,r+w))
         current = {k:trim(v) for k,v in nxt.items()}
-    final = defaultdict(dict)
-    for (v,k,n),vals in current.items():
-        assert v==goal
-        x0 = y0 = 0
-        if initial==START:
-            for i,c in enumerate(ROTATED[0]):
-                w = ROTATED[1][2*i:2*i+2]
-                k,dx,dy = step(k,c,28 if c=='℃' else 30,13,w)
-                x0+=dx
-                y0+=dy
-            assert k==JOIN
-        out = final[n]
-        for y,(x,t,r) in vals.items():
-            out[y+y0] = max(out.get(y+y0,(-1,)),(x+x0,t,r))
-    return {n: trim(v) for n,v in final.items()}
+    return {k:trim(v) for k,v in final.items()}
+
+
+def shortest(edges,start,goal,depth,initial):
+    rows = frontiers(edges,start,goal,depth,initial,0)
+    return {n:row for (i,n),row in rows.items() if i==0}
 
 
 def merge(fronts,depth):

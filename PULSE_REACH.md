@@ -6,8 +6,9 @@ scalars and 172 raw bytes**. At exactly 172 bytes the largest
 middle-width bit saving is **26 bits**. No such plan can reduce the
 grid there. The shortest grid reduction is **91 scalars and 173
 bytes**, attained by one input at L, M and Q. At H the
-91-scalar minimum is attained at 178 bytes. The H byte minimum
-remains between 173 and 178 inclusive.
+[91-scalar minimum](PULSE_COMPACT.md) needs at least 178 bytes.
+A [92-scalar example](PULSE_HIGH.md) achieves the sharp H byte
+minimum of 174.
 
 The count bounds allow **any completed lead**, interrupted C++
 characters, all five data modes, and all 7,117 JS Hanzi cells at
