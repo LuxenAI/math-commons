@@ -24,15 +24,15 @@ string hexes(const string& x) {
 }
 
 void equality(const vector<Rule>& all,const unordered_map<string,int>& dist,
-              const array<int,3>& best){
+              const array<int,3>& best,bool back=false){
     map<pair<int,int>,vector<Rule>> labels;
     unordered_set<string> listed;
-    for(auto& r:all) if(r.a){
+    for(auto& r:all) if(r.a || back){
         labels[{r.a,r.m}].push_back(r);
         if(r.a==26 && r.x==r.y)listed.insert(r.x);
     }
     auto opening=[](int a,int m,int b,int n){
-        return (a!=b)*36+(a!=b || m!=n)*head(n);
+        return (a!=b && b!=0)*36+(a!=b || m!=n)*head(n);
     };
     auto describe=[](const Rule& r){
         return " "+to_string(r.a)+"."+to_string(r.m)+"="+hexes(r.x)+"/"+hexes(r.y);
@@ -44,11 +44,17 @@ void equality(const vector<Rule>& all,const unordered_map<string,int>& dist,
         if(++calls>500000)throw runtime_error("Recheck equality traversal");
         for(const auto& [modes,words]:labels){
             auto [b,n]=modes;
+            if(!a && b)continue;
             int fee=opening(a,m,b,n);
             auto it=dist.find(q+char(b)+char(n)+char(t+mark*3));
             if(it==dist.end())continue;
             int remaining=p-fee+opening(-1,-1,b,n);
             if(it->second>remaining || (!excess && it->second!=remaining))continue;
+            // Check the first possible ASCII rotation, even if no
+            // non-rotating completion is known. Inverse distances already
+            // permit free rotations on the way to the chosen next label.
+            if((unsigned char)q.front()<128 && it->second+24<=remaining)
+                throw runtime_error("A low queue can afford an ASCII rotation");
             auto visit=[&](const Rule& r){
                 if(p<fee+body(r) || (r.hit && !mark))return;
                 string z=q+r.y;
@@ -67,7 +73,7 @@ void equality(const vector<Rule>& all,const unordered_map<string,int>& dist,
             for(auto& r:words)visit(r);
             if(b==26)for(int k=2;k<=min(int(q.size()),4);k++){
                 auto x=q.substr(0,k);
-                if(utfShape(x) && !listed.contains(x))visit({x,x,26,4,0});
+                if(utfShape(back?string(x.rbegin(),x.rend()):x) && !listed.contains(x))visit({x,x,26,4,0});
             }
         }
     };
@@ -86,6 +92,10 @@ void equality(const vector<Rule>& all,const unordered_map<string,int>& dist,
     cout<<"calls "<<calls<<endl;
 }
 
+#ifdef QR_PERIOD_EARLY
+#include "period_early.inc"
+#endif
+
 // Inverse traversal from every possible right boundary. See PERIOD.md.
 void joinSearch(const vector<Rule>& all,bool rev,int cap){
     using Index=unordered_map<string,vector<Rule>>;
@@ -93,12 +103,19 @@ void joinSearch(const vector<Rule>& all,bool rev,int cap){
     struct State{string q;int a,m,seen,t;};
     unordered_map<string,int> dist;
     vector<vector<State>> by(cap+1);
+#ifdef QR_PERIOD_EARLY
+    Early early;
+    early.compute(all,rev);
+#endif
     int first=8+head(4)+36;
     array<int,3> ans{cap+1,cap+1,cap+1};
     auto put=[&](string q,const Rule& e,int p,int seen,int t) {
         if(p>cap)return;
         // The opening step cannot share the marked run.
         if(!seen && p+first+39+(e.a==30?0:head(13)+36)>cap)return;
+#ifdef QR_PERIOD_EARLY
+        if(!seen && !early.possible(q,e.a,cap-p))return;
+#endif
         string key=q+char(e.a)+char(e.m)+char(3*seen+t);
         auto [it,fresh]=dist.emplace(key,p);
         if(!fresh && it->second<=p)return;
@@ -160,6 +177,18 @@ void joinSearch(const vector<Rule>& all,bool rev,int cap){
         }
     }
     cout<<"result "<<rev<<" "<<cap<<" "<<visits[0]<<" "<<visits[1]<<" "<<ans[0]<<" "<<ans[1]<<" "<<ans[2]<<endl;
+#ifdef QR_PERIOD_BOTH
+    if(rev){
+        auto flipped=all;
+        for(auto& r:flipped){
+            reverse(r.x.begin(),r.x.end());
+            reverse(r.y.begin(),r.y.end());
+        }
+        assert(excess && only==-1);
+        int top=cap-3*excess;
+        equality(flipped,dist,{top-8,top-16,top},true);
+    }
+#endif
     if(!rev){
         // The cap includes the score of each extra bit.
         // Residues 0 and 1 are lower by 8 and 16 points.

@@ -71,9 +71,9 @@ The inverse check includes these. To list actual contacts without
 them, use the [suffix test](PERIOD_GAP.md) with every score
 increment up to 45 in steps of three. A real rotation would cost
 at least eight bits in Byte, so its retained interval costs at
-most T[i]+21. The only paths in this range contain exclusively
-high bytes. An identical ASCII byte cannot rotate at any of their
-nonempty queues. Thus the enumeration without rotations suffices.
+most T[i]+21. The [first-rotation test](PERIOD_EARLY.md#the-first-ascii-rotation)
+also checks paths that would require a rotation to complete. No
+low byte can occur with that allowance. Thus the enumeration without rotations suffices.
 A new Numeric or Alphanumeric segment requires at least 18 bits.
 
 | Widths | Score ceiling | Calls | Aligned at +11 | Crossings at +11 |
@@ -167,9 +167,8 @@ positive strict difference. Any high suffix must pay at least
 its data price. At most two ASCII characters are cheaper to
 retain as Byte than to isolate under either neutral header at
 middle widths. An extra data header alone costs at least 20
-in Byte, and a native exterior cannot fit. A rotation would
-require an earlier path through +8 with a low pending byte.
-None exists. Hence X > Y at the last slot, excluding t = 427.
+in Byte, and a native exterior cannot fit. The same first-rotation check passes with the
+48-point allowance at residue 1. Hence X > Y at the last slot, excluding t = 427.
 
 ## Constructions and version changes
 

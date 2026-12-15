@@ -35,9 +35,9 @@ The [same residue argument](PERIOD_GAP.md) now leaves 24 spare
 points. No additional header, declaration or native cell can
 occur. A singleton Byte body costs all 24. If a free ASCII rotation
 really occurred, the relaxed retained path would have to be an
-equality path. Every nonempty queue along either such path has
-only high bytes, so no scalar with identical single ASCII bytes
-can rotate there. An ASCII byte outside the interval remains
+equality path. The [first-rotation test](PERIOD_EARLY.md#the-first-ascii-rotation)
+checks for a low byte even on partial paths that would require a
+rotation to finish. None can afford it. An ASCII byte outside the interval remains
 possible. The contribution in excess of the required residue
 charge from omitted Byte bodies is a multiple of 24. Thus the
 retained excess is 0 or 24 points.
