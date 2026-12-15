@@ -82,6 +82,7 @@ python3 shift_channels.py --band 1
 python3 near_miss.py
 python3 reverse_hanzi.py
 python3 utf8_76.py
+python3 forward_76.py
 python3 hanzi_swap.py
 python3 swap_price.py
 python3 phase_prices.py

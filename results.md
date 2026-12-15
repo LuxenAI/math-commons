@@ -30,6 +30,14 @@ Exchanging the two Hanzi segments gives a [lower bound of 483
 bits](REVERSE_HANZI.md), a penalty of at least 23 bits across the
 two families. At H this second order cannot fit version 5.
 
+**[Three segments starting with UTF-8](FORWARD_76.md)** require at
+least **659, 555, 499 and 397 bits** at L, M, Q and H respectively,
+for a version 10 base, shared Hanzi containing the dot, one final
+single-byte page and no ASCII. At Q the 499-bit floor exceeds
+version 5 capacity by three bits. The proof tests 199,658 distinct
+pending strings contained in the shared cells, then separately
+rules out strings that reach back into UTF-8.
+
 **[Three segments ending in UTF-8](UTF8_76.md)** cost at least
 687, 575, 505 and 441 bits at L, M, Q and H when the base needs
 version 10. This covers a declared single-byte page, shared Hanzi
