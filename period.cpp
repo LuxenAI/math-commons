@@ -3,7 +3,7 @@ using namespace std;
 struct Rule { string x,y; int a,m,hit; };
 string unhex(const string& h){ string z; for(size_t i=0;i<h.size();i+=2)z+=char(stoi(h.substr(i,2),nullptr,16));return z;}
 int band=0;
-bool gap=false;
+int excess=0;
 int head(int m){return 3*(m==4?(band?20:12):(m==13?16:12)+band*2);}
 int body(const Rule& r){return r.m==4 ? 32-8*r.y.size() : 39;}
 bool utfShape(const string& x){
@@ -48,7 +48,7 @@ void equality(const vector<Rule>& all,const unordered_map<string,int>& dist,
             auto it=dist.find(q+char(b)+char(n)+char(t+mark*3));
             if(it==dist.end())continue;
             int remaining=p-fee+opening(-1,-1,b,n);
-            if(it->second>remaining || (!gap && it->second!=remaining))continue;
+            if(it->second>remaining || (!excess && it->second!=remaining))continue;
             auto visit=[&](const Rule& r){
                 if(p<fee+body(r) || (r.hit && !mark))return;
                 string z=q+r.y;
@@ -74,9 +74,9 @@ void equality(const vector<Rule>& all,const unordered_map<string,int>& dist,
     for(auto& r:all) if(r.a && r.y.size()>r.x.size()){
         for(size_t i=0;i+r.x.size()<r.y.size();i++) if(r.y.substr(i,r.x.size())==r.x){
             assert(!r.hit);
-            for(int j=gap?0:1;j<3;j++)for(int delta=0;delta<=(gap?21:0);delta+=3){
+            for(int j=excess?0:1;j<3;j++)for(int delta=0;delta<=3*excess;delta+=3){
                 int t=(j+3-(r.m==4?int(r.y.size())-1:0))%3;
-                string tag=gap?to_string(j)+"+"+to_string(delta)+" ":"";
+                string tag=excess?to_string(j)+"+"+to_string(delta)+" ":"";
                 walk(walk,r.y.substr(i+r.x.size()),r.a,r.m,
                      best[j]+delta-body(r)-opening(-1,-1,r.a,r.m),t,true,tag+to_string(i)+describe(r));
             }
@@ -160,16 +160,21 @@ void joinSearch(const vector<Rule>& all,bool rev,int cap){
     }
     cout<<"result "<<rev<<" "<<cap<<" "<<visits[0]<<" "<<visits[1]<<" "<<ans[0]<<" "<<ans[1]<<" "<<ans[2]<<endl;
     if(!rev){
-        // The cap for the gap check is the largest periodic score
-        // plus 3*7. Residues 0 and 1 are lower by 8 and 16 points.
-        if(gap)equality(all,dist,{cap-29,cap-37,cap-21});
+        // The cap includes the score of each extra bit.
+        // Residues 0 and 1 are lower by 8 and 16 points.
+        int top=cap-3*excess;
+        if(excess)equality(all,dist,{top-8,top-16,top});
         else equality(all,dist,ans);
     }
 }
 int main(int argc,char**argv) {
-    assert(argc==3 || (argc==4 && string(argv[3])=="--gap"));
-    gap=argc==4;
+    assert(argc==3 || (argc==4 && string(argv[3])=="--gap") ||
+           (argc==5 && string(argv[3])=="--tier"));
+    excess=argc==3?0:argc==4?7:stoi(argv[4]);
+    assert(excess>=0 && excess<=15);
     band=stoi(argv[1]);
+    assert(0<=band && band<3);
+    assert(stoi(argv[2])==(band==0?530:band==1?608:614)+3*excess);
     vector<Rule> data;
     string x,y;int a,m,v,h;
     while(cin>>x>>y>>a>>m>>v>>h)data.push_back({unhex(x),unhex(y),a,m,h});

@@ -27,7 +27,10 @@ def check_search(band, lines):
             assert actual == [cap+1]*3
         print('Band', band, line)
     assert lines[-2] == ('calls 1801' if not band else 'calls 936')
-    paths = lines[1:-2]
+    check_paths(band, lines[1:-2], lines[-2])
+
+
+def check_paths(band, paths, calls):
     crossing = []
     aligned = []
     for line in paths:
@@ -50,7 +53,7 @@ def check_search(band, lines):
         expected.append('path 0+9 0 26.4=d8/d8b7 30.13=b7/a1a4 29.4=a1/a7a7 '
                         '29.4=a4a7/a4a7 7.4=a7a4/b3 22.4=a7b3/d1 22.4=d19f/9f 0')
     assert sorted(aligned) == sorted(expected)
-    print('Rejected crossings', len(crossing), 'aligned', len(aligned), lines[-2])
+    print('Rejected crossings', len(crossing), 'aligned', len(aligned), calls)
     print(*aligned, sep='\n', flush=True)
 
 

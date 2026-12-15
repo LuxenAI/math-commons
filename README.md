@@ -31,6 +31,7 @@ python3 unit_floor.py
 python3 period.py
 python3 period_fit.py
 python3 period_gap.py
+python3 period_tier.py
 python3 dot_starter.py
 python3 bound224.py
 python3 frontier_l.py

@@ -4,6 +4,15 @@
 Select a price to see its verified H symbols. The 16 examples
 cover every attainable cell across the three count widths.
 
+**[Exactly two or three strict prices](PERIOD_TIER.md)**
+At one byte above the periodic minimum the strict price has only
+two or three possible values. At Q the [392-bit base](out/period-tier/Q-15-base.png)
+falls to [270](out/period-tier/Q-15-expanded.png). At H the
+[304-bit base](out/period-tier/H-15-base.png) falls to
+[206](out/period-tier/H-15-expanded.png). Both grids shrink
+from 37×37 to 29×29, saving **38.6%**. The [checks](out/replay-period-tier.txt)
+include two readers and an independent bound for each shorter price.
+
 **[An eight-bit gap above the periodic minimum](PERIOD_GAP.md)**
 For t ≥ 1 an input-optimal spelling that needs an incompatible
 Hanzi cell has price P or at least P + 8. Both are sharp. This

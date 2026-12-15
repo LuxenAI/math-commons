@@ -146,3 +146,21 @@ a symbol here. At Q, both meet the smaller version 2 capacity
 for their own bytes. These tests concern two specific versions
 of the text interfaces. They do not establish priority for the
 periodic theorem.
+
+## The four examples one byte above the minimum
+
+The [same Java test](compare_period.py) covers the four
+[second-price examples](PERIOD_TIER.md). At H, ZXing compact
+produces 29×29 symbols whose JavaScript text matches. The C++
+text and bytes both differ. At Q it returns a writer error.
+Nayuki produces 29×29 symbols at both levels and both readers
+return the intended text. Its H payloads use 21 bytes, its Q
+payloads 29. The required lengths are 14 and 22. See the
+[measurements](out/replay-compare-period.txt). The comparison
+supplies only Unicode and level to the Java programs.
+
+These tests identify prior software capabilities. They cannot
+establish the priority of a lower bound. Searches for public
+bibliographic records on QR encoding and optimal segmentation
+through Semantic Scholar, DBLP and arXiv returned HTTP 403 in
+this environment. No negative literature conclusion follows.
