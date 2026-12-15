@@ -24,6 +24,15 @@ leads. The smallest destinations for a version improvement are 8-L,
 9-M, 12-Q and 14-H. The [9-L](out/earliest/49-L-previous.png) →
 [8-L](out/earliest/49-L-paired.png) pair fills 8-L exactly.
 
+**[Shortest inputs that save space](SHORTEST.md)**
+
+The shortest bit saving needs 42 Unicode scalars and 80 bytes.
+The shortest version reduction needs 43 scalars and 82 bytes,
+attained by [15-H](out/short-input/43-H-previous.png) →
+[14-H](out/short-input/43-H-paired.png). At M, a 43-scalar
+winner takes at least 87 bytes. With one more scalar an 83-byte
+input works. Both M examples reduce version 10 to version 9.
+
 **[First prices that save a whole version](FIRST_VERSION.md)**
 
 At L, M, Q and H the sharp paired minima for an actual grid reduction
@@ -39,6 +48,19 @@ savings over expanded are 27.07% at L and M, 23.27% at Q and
 26.36% at H. The proof excludes 2,644 better version pairs.
 The [31-H](out/one-area/H-expanded.png) → [26-H](out/one-area/H-paired.png)
 example uses every bit at 26-H.
+
+**[Exactly six first winners](SIX_FIRST.md)**
+
+A single 33-character input attains the cheapest change in reader
+boundaries. Inserting nine repeated characters in six possible ways
+gives the entire set of first savings. All six work in all three
+width bands. The narrow savings range from 18 to 20 bits.
+
+**[Sharp opening costs](OPENING_FLOOR.md)**
+
+Any change of reader boundaries requires at least 28 data segments.
+Including declarations, the minimum overhead alone is 680, 754
+or 804 bits by count width. The same input attains all three.
 
 **[A sharp 1,094-bit threshold](QUEUE_MEET.md)**
 

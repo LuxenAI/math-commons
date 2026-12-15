@@ -72,20 +72,21 @@ def audit():
     print('Prefixes',len(pages),counts,flush=True)
 
 
-def dominance(j):
+def dominance(j,fee=12):
+    headers = {m:1 if j is None else h[j] for m,h in HEADER.items()}
     labels = list(product(SET,(2,4,8,13)))
     def assign(u,v):
-        return 12*int(u[0]!=v[0])
+        return fee*int(u[0]!=v[0])
     def actual(u,v):
-        return assign(u,v)+HEADER[v[1]][j]*int(u!=v and not u[1]==v[1]==4)
+        return assign(u,v)+headers[v[1]]*int(u!=v and not u[1]==v[1]==4)
     def copy(u):
-        return 0 if u[1]==4 else min(HEADER[2][j],HEADER[4][j])
+        return 0 if u[1]==4 else min(headers[2],headers[4])
     for u,v in product(labels,repeat=2):
-        credit = assign(u,v)+HEADER[v[1]][j]*int(u!=v)
+        credit = assign(u,v)+headers[v[1]]*int(u!=v)
         assert copy(u)+assign(u,v)<=credit+copy(v)
         for w in labels:
             assert actual(u,w)<=credit+actual(v,w)
-    print('Width',j,'dominance checks',len(labels)**3,flush=True)
+    print('Width' if j is not None else 'Declaration weight',j if j is not None else fee,'dominance checks',len(labels)**3,flush=True)
 
 
 def verify():

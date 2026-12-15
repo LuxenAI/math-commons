@@ -1,5 +1,5 @@
 // Search both directions with the completed-lead flag.
-// See MULTI_LEAD.md and the optional weighted search in FIRST_VERSION.md.
+// See MULTI_LEAD.md, FIRST_VERSION.md for potentials and SHORTEST.md for lengths.
 #include <algorithm>
 #include <bit>
 #include <array>
@@ -33,6 +33,12 @@ struct Label{ U next; W d; B e,m; };
 struct Event{ U id,record; };
 static constexpr U NIL=~U(0);
 static int potential[65536]{};
+static bool openings=false,overhead=false;
+// The body values 3, 5 and 8 permit a one-byte spelling.
+// Otherwise charge two bytes, even for longer Byte words.
+enum Metric { Price, Scalars, Bytes };
+static Metric metric=Price;
+B lengthUnit(int body){return 1+(metric==Bytes && body>8);}
 static string folder=".tmp";
 struct Search {
  const Search* bridge=nullptr;
@@ -46,25 +52,34 @@ struct Search {
  vector<deque<Event>> buckets;
  B copy[65536];
  bool rev;
- int limit,band,headers[16]{};
+ int limit,band,headers[16]{},fee;
  U visits=0;
  Search(bool reverse,int cap,int j):hashTable(1<<18,NIL),buckets(cap+1),rev(reverse),limit(cap),band(j){
   headers[4]=band?20:12;
   headers[2]=13+2*band;
   headers[13]=16+2*band;
   headers[8]=12+2*band;
+  fee=openings?band:12;
+  if(openings) fill_n(headers,16,1);
   ifstream file(folder+"/lead-actions.bin",ios::binary);
   ifstream cost(folder+"/lead-copy.bin",ios::binary);
   cost.read((char*)copy,sizeof(copy));assert(cost);
   // Include synthetic copies. The potential change of a rotation is zero.
   peak=12+max(headers[2]+1+6,headers[4]+32);
   for(B value:copy)assert(value<=16);
+  if(openings||overhead)fill_n(copy,65536,B(0));
+  if(metric!=Price){
+   fee=0;
+   fill_n(headers,16,0);
+   for(B& value:copy)value=lengthUnit(value);
+  }
   Edge a;U count=0;
   while(file.read((char*)&a,sizeof a)){
    int change=potential[a.s]+potential[a.t]-potential[a.c];
    int price=int(a.cost)+change;
    assert(price>=0 && price<=255);
-   a.cost=B(price);
+   a.cost=(openings||overhead)?B(0):B(price);
+   if(metric!=Price)a.cost=lengthUnit(a.cost);
    // Numeric has one additional header bit. A packed payload adds at
    // most six bits per character, a Byte spelling at most four bytes.
    int body=(a.m==2?6:a.m==4?32:13);
@@ -112,7 +127,7 @@ struct Search {
  inline bool beats(Label u,int d,int e,int m,bool multi)const{
   if(multi && !(u.m&128))return false;
   int mode=u.m&127;
-  return u.d+12*(u.e!=e)+headers[m]*(u.e!=e||mode!=m)<=d;
+  return u.d+fee*(u.e!=e)+headers[m]*(u.e!=e||mode!=m)<=d;
  }
  void push(int d,int e,int m,W p,int n,const W *q,bool multi){
   assert(d>=0);
@@ -144,10 +159,16 @@ struct Search {
  }
  void run(){
   W q[128]{},t[128]{};
-  if(rev) {
-   q[0]=u'豈';push(79+4*band-potential[q[0]],26,8,0,1,q,false);
-   q[0]=u'姣';push(95+6*band-potential[q[0]],26,13,0,1,q,false);
-  }else{q[0]=u'±';push(41+2*band+potential[q[0]],15,13,0,1,q,false);}
+  if(metric!=Price){
+   int amount=lengthUnit(13);
+   if(rev){
+    q[0]=u'豈';push(3*amount,26,8,0,1,q,false);
+    q[0]=u'姣';push(3*amount,26,13,0,1,q,false);
+   }else{q[0]=u'±';push(amount,15,13,0,1,q,false);}
+  }else if(rev) {
+   q[0]=u'豈';push((openings||overhead)?fee+headers[8]+headers[13]:79+4*band-potential[q[0]],26,8,0,1,q,false);
+   q[0]=u'姣';push((openings||overhead)?fee+headers[8]+2*headers[13]:95+6*band-potential[q[0]],26,13,0,1,q,false);
+  }else{q[0]=u'±';push((openings||overhead)?fee+headers[13]:41+2*band+potential[q[0]],15,13,0,1,q,false);}
   for(int d=0;d<=limit;++d){
    auto& todo=buckets[d];
    while(!todo.empty()){
@@ -170,18 +191,18 @@ struct Search {
     // the preceding retained edge carries across all such moves.
     if(!p&&n>=2){
      int k=rev?n-1:0;
-     int fee=m==4?0:min(headers[2],headers[4]);
-     if(bridge||d+fee+copy[q[k]]<=limit){
+     int header=m==4?0:min(headers[2],headers[4]);
+     if(bridge||d+header+copy[q[k]]<=limit){
       if(rev){memcpy(t+1,q,2*(n-1));t[0]=q[k];}
       else{memcpy(t,q+1,2*(n-1));t[n-1]=q[0];}
-      push(d+fee+copy[q[k]],e,4,0,n,t,multi);
+      push(d+header+copy[q[k]],e,4,0,n,t,multi);
      }
     }
     auto step=[&](L k,int r){
      auto it=edges.find(k);if(it==edges.end())return;
      for(const auto& a:it->second){
       if(rev && !a.c && n!=r)continue;
-      int inc=a.cost+12*(e!=a.e)+headers[a.m]*((e!=a.e||m!=a.m)&&!(m==4&&a.m==4));
+      int inc=a.cost+fee*(e!=a.e)+headers[a.m]*((e!=a.e||m!=a.m)&&!(m==4&&a.m==4));
       if(!bridge&&d+inc>limit)continue;
       if(rev){
        int count=n-r;
@@ -209,7 +230,15 @@ struct Search {
  }
 };
 int main(int argc,char** argv){
- assert(argc==4||argc==6);
+ assert(argc==4||argc==5||argc==6);
+ openings=argc==5 && string(argv[4])=="openings";
+ overhead=argc==5 && string(argv[4])=="overhead";
+ if(argc==5 && !openings && !overhead){
+  string unit=argv[3];
+  assert(unit=="scalars" || unit=="bytes");
+  metric=unit=="scalars" ? Scalars : Bytes;
+  folder=argv[4];
+ }
  bool weighted=argc==6;
  if(weighted){
   ifstream in(argv[4]);
@@ -223,7 +252,7 @@ int main(int argc,char** argv){
   assert(in.eof() && count==1728);
   folder=argv[5];
  }
- int b=stoi(argv[3]);
+ int b=metric==Price ? stoi(argv[3]) : 0;
  assert(0<=b&&b<=2);
  Search r(true,stoi(argv[2]),b);
  r.run();
