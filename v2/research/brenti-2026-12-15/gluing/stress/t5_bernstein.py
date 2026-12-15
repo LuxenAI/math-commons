@@ -2,13 +2,17 @@ r"""Item 5 cross-check: the 1-D hypotheses of the positive controls (5,7) and (6
 second exact method (Bernstein coefficients with subdivision, no Sturm), plus exact knot values
 recomputed by direct derivative evaluation.  Items: ECT(m',a') for every chain level, and the
 N = 1 Hermite determinants H_{m'-2} on each unit piece of (a', a'+m'-1).
-Usage: python3 t5_bernstein.py m,a [m,a ...]"""
+Usage: python3 t5_bernstein.py [--out=FILE] m,a [m,a ...]   (default FILE logs/t5_bernstein.json)"""
 import sys, json
 from fractions import Fraction as F
 import flint
 from bsp import wronsk_piece, wronsk_val, piece, Mval, polydet, hermite, bernstein_positive_open01, Qp, fq
 out = []
-for arg in sys.argv[1:]:
+OUT = 'logs/t5_bernstein.json'
+args = [x for x in sys.argv[1:] if not x.startswith('--out=')]
+for x in sys.argv[1:]:
+    if x.startswith('--out='): OUT = x[6:]
+for arg in args:
     m, a = map(int, arg.split(','))
     allok = True
     for t in range(m - 1):
@@ -39,4 +43,4 @@ for arg in sys.argv[1:]:
     print(arg, 'ALL 1-D ITEMS POSITIVE BY BERNSTEIN:', allok, flush=True)
     for o in out:
         if o['chain'] == [m, a]: print('   ', o)
-json.dump(out, open('logs/t5_bernstein.json', 'w'), indent=1)
+json.dump(out, open(OUT, 'w'), indent=1)
