@@ -1,22 +1,26 @@
 # Smaller QR symbols with fixed bytes
 
-**A synthetic payload goes from 392 bits to 222 at level M.** That
-takes the grid from 33×33 to 25×25, **42.61% less area**. The final
-nonbreaking space is part of the text. Both readers reproduce every
-scalar, and zxing-cpp returns the prescribed bytes.
+**A synthetic payload drops from 584 bits to 270 at level L.**
+That takes the grid from 33×33 to 25×25, **42.61% less area**. Both
+readers reproduce every scalar and zxing-cpp returns all 22 original bytes.
+At level H the same payload goes from 49×49 to 33×33, **54.64% less area**.
 
 ```python
-text = 'ط·”Ī§Ļ§ĶввТТ\xa0'
-raw = bytes.fromhex('d8b7a1a4a1b1cfa7a6a7d3d2d2c2c2a0')
+text = 'ط·”Ī§Ю§о§ю§ўББССџяя'
+raw = bytes.fromhex('d8b7a1a4a1b1cea7dea7eea7fea7a2c1c1d1d19fffff')
 ```
 
-The new [lower bound](BOUND224.md) covers all **207 bit ceilings from
-18 to 224** in the two specified grammars. If a pair fits version 2-M
-in the expanded grammar, its optimal price is at least its base price
-minus **170 bits**. A base price over 392 makes that fit impossible.
-The example above hits both limits. A [separate proof](PROJECTION.md)
-rules out any cheaper encoding of those same bytes and text under the
-broader paired-reader model.
+The [new lower bound](BOUND272.md) now covers **255 integer bit ceilings
+from 18 to 272** in the two specified grammars. At version 2-L, the
+optimal expanded price is at least the optimal base price minus **314
+bits**. A base price over 584 makes that fit impossible. Both limits
+are tight on the example above. At [version 2-M](BOUND224.md) the
+corresponding limits are **170 bits saved and 392 base bits**.
+
+A [separate fixed-input proof](PROJECTION.md) excludes any cheaper
+encoding of the example under the broader paired-reader model.
+These figures compare under fixed text and bytes. They do not estimate
+savings for arbitrary URLs or ordinary QR applications.
 
 **Short labels also shrink.** These four use halfwidth punctuation
 and deliberately mixed encodings. All move from 25×25 to 21×21, a
@@ -29,8 +33,7 @@ and deliberately mixed encodings. All move from 25×25 to 21×21, a
 | M | 東京･大阪 | 186 | 128 | 58 |
 | L | 東京｢山｣篇 | 221 | 152 | 69 |
 
-The base and expanded encodings differ
-in how they allow implicit Shift JIS and Hanzi. The saving comes from
+The base and expanded encodings differ in how they allow implicit Shift JIS and Hanzi. The saving comes from
 avoiding repeated charset declarations. The exact [bound and proof](V1.md)
 use these rules. A separate [two-reader calculation](PROJECTION.md)
 certifies the final prices even when the two decoders split bytes at
@@ -48,6 +51,6 @@ untested. See [reproduction instructions](README.md).
 
 The [six-package review](PRIOR.md) found existing encoders that can
 produce some identical symbols. The proof is independently derived.
-Historical priority is unverified. The broader proposed envelope for long inputs remains
-conditional. This private checkpoint was rebuilt after the earlier
+Historical priority is unverified. The broader proposed envelope for long
+inputs remains conditional. This private checkpoint was rebuilt after the earlier
 cloud workspace became unavailable.

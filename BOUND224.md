@@ -140,7 +140,7 @@ There are at most 42 extra bits s = Y−p outside these retained charges.
 Every omitted Byte word of length b costs at least 8b and receives
 at most 24+8b. Each omitted native segment must pay its own header,
 since neither end is native. It has one or two cells and costs at
-least 12+13 per cell with the 12 paid once. A neutral segment pays
+least 12+13n bits for n cells. A neutral segment pays
 its full price and receives eight per character. ASCII rotations
 erased inside a run can be charged as Byte or by their actual neutral
 segment. The finite checks in `finish` give at most 32 floor(s/8)
@@ -164,5 +164,5 @@ python3 bound224.py
 The last command regenerates all six image pairs under `out/224`.
 The six minima are checked independently with `cuts.proofs` and the
 expanded ones with `projection.floor`. The broadest price claim in
-this note is conditional on the two explicit encoding grammars.
+this note is conditional on the two grammars in README.md, including the implicit cases.
 No literature-priority claim is made.

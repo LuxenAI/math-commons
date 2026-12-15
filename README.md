@@ -2,12 +2,12 @@
 
 Private reconstruction on a fresh workspace. The earlier private history
 was unavailable here. This checkout is standalone. Start with
-[the short results](results.md), [the sharp bounds through version 2-M](BOUND224.md)
+[the short results](results.md), [the sharp bounds through version 2-L](BOUND272.md)
 and [the broader fixed-input proof](PROJECTION.md).
 
 ## Reproduce
 
-Tested on Linux, CPython 3.12.14, Node 24.22.3, npm, cc. Use normal Python
+Tested on Linux, CPython 3.12.14, Node 24.22.3, npm, cc and g++ (C++20). Use normal Python
 with assertions enabled. The first projection run downloads a SHA-256
 pinned zxing-cpp 2.3.0 source archive from PyPI for its converter. The
 compiled copy is cached under .tmp. No payload is sent to external services.
@@ -28,6 +28,8 @@ python3 implicit_v2.py --wide
 python3 onset.py
 python3 dot_starter.py
 python3 bound224.py
+python3 frontier_l.py
+python3 larger.py
 python3 projection.py
 python3 projection.py --all
 ```
