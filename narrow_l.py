@@ -9,7 +9,7 @@ from onset import catalog
 from optimize import capacity
 
 
-FLOOR = 632
+FLOOR = 636
 
 
 def profiles():
@@ -20,7 +20,7 @@ def profiles():
     for y in range(lower('L'),FLOOR):
         # At most this much score remains after the retained interval.
         slack = 50*y-11*(8*((x+7)//8))-6*(4*x-3*z)-5642
-        assert slack < min(2*234,2*264,12*50)
+        assert slack < min(3*234,2*264,12*50)
         for j in range(76,y,4):
             for h in range(1,(y-j)//13+1):
                 n,rem = divmod(y-j-13*h,8)
@@ -72,6 +72,9 @@ def labels():
                                              for x,y,a,b,d in longer[r]|exact[r])
         for entries in exact.values():
             for x,y,a,b,d in entries:
+                if direction==1 and len(x)>len(y) and (
+                        x.endswith(y) or len(x)==len(y)+2 and x[1:2]==y):
+                    assert a not in (26,28,30) and b!=8
                 if a==0:
                     assert len(y)==1 and y!=b'\x83'
                 if a in (26,28,29):
@@ -84,12 +87,13 @@ def labels():
 def reduce_cases():
     count=Counter()
     tests=set()
+    patterns=set()
     for y,j,h,t,u,d,b,g,f,a in profiles():
         count[y]+=1
         # A declared single-byte page C is indispensable.
-        assert b > 2*t+d+u+(j-28)//12+3
+        assert b > 2*t+d+u+(1 if j==76 else (j-28)//12+3)
         if j in (76,88):
-            assert not a and t+u<=9 and 10<=h<=29
+            assert a<=1 and t+u<=10 and 9<=h<=30
         elif j in (80,92):
             # One GB2312 page, G and C. The two-mode case needs t>0.
             if (j==80)!=(t==0):
@@ -97,31 +101,38 @@ def reduce_cases():
             if d==0:  # A forward terminal must spend at least one d.
                 continue
             spare=f-5642-234*a
-            assert spare<264
-            tests.add((h+t,t,u,d,(g-1857)//3+a,spare//24,b-t))
+            assert spare<528
+            # The omitted prefix can use one declared Byte segment
+            # under 29 even if the original base spells it differently.
+            omitted=min(spare//24,1+u+(g-1857)//24)
+            tests.add((h+t,t,u,d,(g-1857)//3,omitted,b-t))
         elif j in (84,96):
             continue  # impossible header sum
-        elif j==100:
-            if t==0:
-                continue
-            assert (h,t,u,d,b,a)==(18,1,0,1,36,0)
-            assert h-(f-5642)//24>=16
+        elif j==100 and t==0:
+            continue
         else:
-            assert (j,h,t,u,b,a)==(104,19,0,0,35,0) and d<=1
-            assert h-(f-5642)//24>=15
-    assert count=={626:4,627:10,628:19,629:44,630:66,631:86}
+            assert j in (100,104,108) and a<=1 and t<=2
+            # Each lost Kanji saving needs a join or adjacent ASCII.
+            k=(g-1857)//3+u+a
+            # Outside native words occur in at most two aligned runs.
+            omitted=min((f-5642-234*a)//24,2+u+(g-1857)//24)
+            patterns.add((j,h,h-omitted,b,t,u,d,k,a))
+    assert count=={626:4,627:10,628:19,629:44,630:66,631:86,632:152,633:176,634:220,635:327}
+    patterns={r for r in patterns if not any(
+        r!=z and r[:2]==z[:2] and r[2]>=z[2] and all(a<=b for a,b in zip(r[3:],z[3:]))
+        for z in patterns)}
     # A case with the same lengths and weaker limits covers the other.
     def covers(x,z):
         return x!=z and x[0]==z[0] and x[-1]==z[-1] and all(
             a>=b for a,b in zip(x[1:-1],z[1:-1]))
     tests={z for z in tests if not any(covers(x,z) for x in tests)}
     print('Surviving arithmetic profiles',dict(count))
-    return sorted(tests)
+    return sorted(tests),sorted(patterns)
 
 
 def verify():
     labels()
-    tests=reduce_cases()
+    tests,patterns=reduce_cases()
     TMP.mkdir(exist_ok=True)
     path=TMP/'narrow-transitions.txt'
     tables(path)
@@ -129,11 +140,17 @@ def verify():
     run(['g++','-Wall','-Wextra','-std=c++20','-O3','narrow_l.cpp','-o',str(binary)],check=True)
     cases=TMP/'narrow-cases.txt'
     cases.write_text(''.join(' '.join(map(str,row))+'\n' for row in tests))
+    extra=TMP/'narrow-patterns.txt'
+    extra.write_text(''.join(' '.join(map(str,row))+'\n' for row in patterns))
     with path.open() as data:
-        result=check_output([str(binary),str(cases)],stdin=data,text=True)
-    assert result.splitlines()[-1]=='All GB2312 cases excluded'
+        result=check_output([str(binary),str(cases),str(extra)],stdin=data,text=True)
+    lines=result.splitlines()
+    assert sum(row.startswith('Cells ') for row in lines)==len(tests)
+    assert sum(row.startswith('Headers ') for row in lines)==2*len(patterns)
+    assert sum(row.startswith('Byte prefix ') for row in lines)==2
+    assert lines[-1]=='All GB2312 cases excluded'
     print(result,end='')
-    print('Version 10-L needs at least 632 expanded bits')
+    print('Version 10-L needs at least',FLOOR,'expanded bits')
 
 
 if __name__=='__main__':

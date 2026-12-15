@@ -15,8 +15,9 @@ uses two base prices for the same input, X at versions 1–9 and Z at
 satisfies **50Y ≥ 24X + 88 ceil(X/8) − 18Z + 5,642**.
 Combining this with the other cases gives a floor of 513 bits for
 version 10-M inputs. Version 4-M holds 512 bits. The minimum expanded
-version is therefore 5. At L the [current floor](NARROW_L.md) is 632.
-Version 4 holds 640, leaving one open version question. The smallest
+version is therefore 5. At L the [current floor](NARROW_L.md) is 636.
+Version 4 holds 640. The [digit bound](NEUTRAL_L.md) excludes Numeric
+and Alphanumeric modes throughout the remaining five prices. The smallest
 verified [version 10 examples](VER10.md) use 687 bits at L and 554
 bits at M. Both fit version 5. The improvements from 726 and 608 bits
 use new inputs, with text and bytes fixed within each pair.
