@@ -833,3 +833,25 @@ Run `python3 endpoint_checks.py` to reproduce the counts in
 `out/replay-1848.txt`. The numbers precede the optional tight
 reductions. The most recent L ceiling has 3,418 tight patterns
 and 488 GB cases.
+
+## Excluding 657 bits at L
+
+**The minimum for a version 10-L base lies between 658 and 681
+bits.** The upper end is [attained](681_L.md). The lower bound
+applies to all inputs with the same Unicode text, raw bytes and L
+within a comparison.
+
+At 657 bits the slack is 1,592. The 21,132 profiles yield 1,389
+header patterns and 284 GB tests with the tight reductions. Both
+orientations completed, with 3,533,400,128 forward and 78,074,851
+reverse visits. Three exact Byte-count rechecks passed. Pattern
+130 alone needed 1,753,570,203 forward visits. Both Byte prefix
+tests and all GB cases passed.
+
+The recorded traversal in `out/replay-L657.txt` combines the first
+129 patterns with a run from 130 including the [37-word
+test](ENTRY_SPAN.md) and a separate GB pass. The ordered inputs
+match the regenerated lists. The [isolated Hanzi
+test](ISOLATED16.md) now also applies. Repeat with
+`python3 expanded_prices.py --case L 657 --tight` after
+[setup](README.md). Intermediate visit counts can differ.

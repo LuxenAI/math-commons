@@ -24,7 +24,7 @@ from prefix76 import verify as check_76
 from round_price import verify as check_round
 from shift_exit import verify as check_shift
 
-FLOORS = dict(additional.FLOORS,L=657,M=546,Q=446,H=350)
+FLOORS = dict(additional.FLOORS,L=658,M=546,Q=446,H=350)
 
 def single_ascii(y,slack):
     for other in range(slack//234+1):
