@@ -920,6 +920,24 @@ struct Tight {
     };
     struct Entry { string r; State s; };
     vector<Entry> cache;
+    // M551.md. Match profiles by all original count bounds.
+    bool special551(int which) const {
+#if QR_FORWARD_M == 551
+        if (reverse || lim.full || lim.ascii) return false;
+        if (which==82)
+            return lim.headers==116 && lim.cells==15 && lim.minimum==11 &&
+                   lim.words==28 && lim.t==2 && lim.u==2 && lim.d==5 && lim.k==4;
+        if (lim.headers!=128) return false;
+        if (which==7)
+            return lim.cells==15 && lim.minimum==1 && lim.words==27 &&
+                   !lim.t && !lim.u && lim.d==2 && lim.k==2;
+        return lim.cells==11 && lim.minimum==8 && lim.words==32 &&
+               lim.t==3 && lim.u==1 && lim.d==1 && lim.k==3;
+#else
+        (void)which;
+        return false;
+#endif
+    }
     // FULL128.md. No missing openings. All Byte excess lies in the stated bounds.
     bool full128() const {
 #if QR_FORWARD_M == 550 && defined(QR_REMAINDER)
@@ -943,7 +961,7 @@ struct Tight {
         }
 #endif
 #ifdef QR_REMAINDER
-        if (!reverse && (lim.full==1 || full128()) && bool(s.t)!=bool(a.t)) {
+        if (!reverse && (lim.full==1 || full128() || special551(11)) && bool(s.t)!=bool(a.t)) {
             v={r,s};
             return false;
         }
@@ -1875,6 +1893,14 @@ struct Tight {
             if (d>lim.d || k>lim.k || n>lim.cells || m>lim.words) return;
 #ifdef QR_FORWARD_M
             if (forwardM(e.page,j,n,s.u+bool(common))) return;
+#if QR_FORWARD_M == 551
+            if (!reverse && j==lim.headers && (e.page<=18 || (e.page>=21 && e.page<=24))) {
+                if (special551(7) && lim.cells-n>1) return;
+                if (special551(11) && (!extra || lim.cells-n>lim.u-s.u-bool(common)+1)) return;
+                if (special551(82) && (initialPage==26 || initialPage==28)
+                        && lim.cells!=n) return;
+            }
+#endif
 #if QR_FORWARD_M == 550
             if (!reverse && lim.full==6 && j==104 && !lim.t && lim.ascii==1 &&
                     lim.cells==18 && lim.words==24 && lim.u==1 &&
@@ -2115,7 +2141,7 @@ struct Tight {
         cache.clear();
         cache.resize(1<<20);
         initialPage=-1;
-        bool separate=precise;
+        bool separate=precise || special551(82);
 #ifdef QR_HANZI
         separate=separate || v.full==3 || v.full==6;
 #endif

@@ -1253,3 +1253,11 @@ using exact Byte counts. All GB cases are excluded. Run
 traversal. Run `python3 replay_endpoints.py` to regenerate the
 two [ordered lists and audit the transcript](out/replay-endpoints-551.txt).
 Run `python3 area.py` to check the [160 price floors](out/replay-area-551.txt).
+
+### Three M551 profiles
+
+The next price has 4,938 header profiles. The [three new
+endpoint checks](M551.md) use the original opening price to
+restrict the missing native cells. They rule out three apparent
+contacts at retained prices 128, 128 and 116. The entire price
+is still open.

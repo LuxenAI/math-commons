@@ -155,15 +155,7 @@ def cases(level,y,*,tight=False):
     return tests,[row for row in kept if not blocked(row)]
 
 
-def search(level,y,*,tight=False,subset=None):
-    tests,patterns = cases(level,y,tight=tight)
-    if subset is not None:
-        start,stop=subset
-        if not 1<=start<=stop<=len(patterns):
-            raise ValueError(f'Choose a header interval within 1 to {len(patterns)}')
-        patterns=patterns[start-1:stop]
-        # Keep a single GB control so the executable checks its input.
-        tests=tests[:1]
+def flags_for(level,y):
     flags = ['-DQR_SHORT','-DQR_HIGH','-DQR_WIDTH','-DQR_ROUND','-DQR_EXTRA',
              '-DQR_HANZI','-DQR_DEEP','-DQR_EXTEND','-DQR_SINGLE','-DQR_ORDER','-DQR_PRICE']
     if extended(level,y) or (level=='H' and y>=346):
@@ -217,6 +209,19 @@ def search(level,y,*,tight=False,subset=None):
             flags.append('-DQR_EIGHT')
     if y>={'Q':448,'M':549,'L':661}.get(level,10000):
         flags.append('-DQR_ASCII104')
+    return flags
+
+
+def search(level,y,*,tight=False,subset=None):
+    tests,patterns = cases(level,y,tight=tight)
+    if subset is not None:
+        start,stop=subset
+        if not 1<=start<=stop<=len(patterns):
+            raise ValueError(f'Choose a header interval within 1 to {len(patterns)}')
+        patterns=patterns[start-1:stop]
+        # Keep a single GB control so the executable checks its input.
+        tests=tests[:1]
+    flags = flags_for(level,y)
     tag='expanded-'+level+str(y)
     if subset is not None:
         tag+=f'-rows-{start}-{stop}'
