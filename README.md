@@ -25,7 +25,9 @@ separates the first strict improvement from the first change of
 boundaries for [all reader leads](MULTI_LEAD.md). The
 [first version prices](FIRST_VERSION.md) settle the minimum costs of
 actual grid reductions. The [shortest inputs](SHORTEST.md) give
-exact length thresholds in Unicode scalars and raw bytes. The [one-character area theorem](ONE_AREA.md)
+exact length thresholds in Unicode scalars and raw bytes. When the
+lead reaches two, the [sharp thresholds](SHORT_LEAD.md) and
+[108-byte prices](SHORT_PRICES.md) change. The [one-character area theorem](ONE_AREA.md)
 settles the sharp ceiling when C++ leads by at most one completed scalar.
 The [opening theorem](OPENING_FLOOR.md) isolates the least possible
 header cost from the payload cost. The [sharp payload line](PAYLOAD_FLOOR.md)
@@ -70,10 +72,14 @@ python3 earliest_dp.py
 python3 earliest.py
 python3 first_version.py
 python3 short_input.py
+python3 short_lead.py
+python3 short_prices.py
 python3 six_first.py
 python3 opening_floor.py
+python3 payload_floor.py
 python3 one_area.py
 python3 active_floor.py
+python3 flank_floor.py
 python3 lead_three.py
 python3 lead_three_exact.py
 python3 aggregate_bound.py

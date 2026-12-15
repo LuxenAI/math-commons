@@ -28,7 +28,7 @@ static_assert(sizeof(Edge)==14);
 using Table=unordered_map<L,vector<Edge>>;
 inline L code(W p,W s,W t=0){return ((L(p)<<16)|s)<<16|t;}
 struct Node{ U begin,chain; W n,p; };
-// The high bit of m records a queue of length at least two on this side.
+// The high bit of m records reaching flagLead on this side.
 struct Label{ U next; W d; B e,m; };
 struct Event{ U id,record; };
 static constexpr U NIL=~U(0);
@@ -45,6 +45,10 @@ B lengthUnit(int body){
  if(metric==Native)return body==13;
  return 1+(metric==Bytes && body>8);
 }
+// Optional shortest-lead certificate. Either export bounded state
+// distances, or reweight input lengths to exclude a fourth lead.
+static int capLead=0,flagLead=2,scale=1;
+static int weight[65536+1131]{};
 static string folder=".tmp";
 struct Search {
  const Search* bridge=nullptr;
@@ -77,7 +81,7 @@ struct Search {
   if(metric!=Price){
    fee=0;
    fill_n(headers,16,0);
-   for(B& value:copy)value=lengthUnit(value);
+   for(B& value:copy)value=B(scale*lengthUnit(value));
   }
   Edge a;U count=0;
   while(file.read((char*)&a,sizeof a)){
@@ -86,6 +90,13 @@ struct Search {
    assert(price>=0 && price<=255);
    a.cost=(openings||overhead)?B(0):B(price);
    if(metric!=Price)a.cost=lengthUnit(a.cost);
+   if(flagLead==4){
+    assert(a.p<=1130 && a.r<=1130);
+    int d=scale*a.cost+weight[a.s]+weight[a.t]-weight[a.c]+weight[65536+a.r]-weight[65536+a.p];
+    assert(d>=1 && d<=255);
+    a.cost=B(d);
+    peak=max(peak,d);
+   }
    // Numeric has one additional header bit. A packed payload adds at
    // most six bits per character, a Byte spelling at most four bytes.
    int body=(a.m==2?6:a.m==4?32:13);
@@ -138,7 +149,8 @@ struct Search {
  void push(int d,int e,int m,W p,int n,const W *q,bool multi){
   assert(d>=0);
   if(!n&&!p)return;
-  multi|=n>=2;
+  if(capLead && n>capLead)return;
+  multi|=n>=flagLead;
   if(d>limit){
    // One extra successor at every forward node covers the entire
    // crossing word, even when its adjusted charge equals the peak.
@@ -166,11 +178,11 @@ struct Search {
  void run(){
   W q[128]{},t[128]{};
   if(metric!=Price){
-   int amount=lengthUnit(13);
+   int amount=scale*lengthUnit(13);
    if(rev){
-    q[0]=u'豈';push(3*amount,26,8,0,1,q,false);
-    q[0]=u'姣';push(3*amount,26,13,0,1,q,false);
-   }else{q[0]=u'±';push(amount,15,13,0,1,q,false);}
+    q[0]=u'豈';push(3*amount-weight[q[0]],26,8,0,1,q,false);
+    q[0]=u'姣';push(3*amount-weight[q[0]],26,13,0,1,q,false);
+   }else{q[0]=u'±';push(amount+weight[q[0]],15,13,0,1,q,false);}
   }else if(rev) {
    q[0]=u'豈';push((openings||overhead)?fee+headers[8]+headers[13]:79+4*band-potential[q[0]],26,8,0,1,q,false);
    q[0]=u'姣';push((openings||overhead)?fee+headers[8]+2*headers[13]:95+6*band-potential[q[0]],26,13,0,1,q,false);
@@ -233,10 +245,53 @@ struct Search {
   }
   cout<<(rev?"Reverse":"Forward")<<" budget "<<limit<<" keys "<<nodes.size()<<" labels "<<labels.size()<<" visits "<<visits<<endl;
   edges.clear();
+  if(capLead){
+   // Prefix, minimum distance with either flag, minimum with flag
+   // set, then the exact queue padded with zeroes.
+   ofstream out(folder+(rev?"/reverse.bin":"/forward.bin"),ios::binary);
+   assert(out && limit<999);
+   for(auto z:nodes){
+    W data[6]{z.p,999,999};
+    for(U i=z.chain;i!=NIL;i=labels[i].next){
+     data[1]=min(data[1],labels[i].d);
+     if(labels[i].m&128)data[2]=min(data[2],labels[i].d);
+    }
+    assert(z.n<=capLead && data[1]<=limit);
+    for(int k=0;k<z.n;k++)data[3+k]=chars[z.begin+k];
+    out.write((const char*)data,2*(3+capLead));
+   }
+   out.close();
+   assert(out);
+  }
  }
 };
 int main(int argc,char** argv){
- assert(argc==4||argc==5||argc==6);
+ assert(argc==4||argc==5||argc==6||argc==7);
+ if(argc==7){
+  string unit=argv[3];
+  assert(unit=="lead" || unit=="lead-bytes");
+  metric=unit=="lead" ? Scalars : Bytes;
+  folder=argv[4];
+  if(string(argv[5])=="cap"){
+   capLead=stoi(argv[6]);
+   assert(capLead==2||capLead==3);
+  }else{
+   assert(string(argv[5])=="exclude");
+   flagLead=4;
+   scale=metric==Scalars ? 24 : 16;
+   ifstream in(argv[6]);assert(in);
+   int i,d,count=0;
+   while(in>>i>>d){
+    assert(0<i && i<65536+1131 && i!=65536 && !weight[i] && d && abs(d)<=44);
+    weight[i]=d;
+    ++count;
+   }
+   assert(in.eof() && count==(metric==Scalars ? 3845 : 3822));
+   int seed=scale*lengthUnit(13);
+   assert(seed+weight[u'±']>=1 && seed+weight[u'±']<=stoi(argv[1]));
+   assert(3*seed-weight[u'姣']<=stoi(argv[2]) && 3*seed-weight[u'豈']<=stoi(argv[2]));
+  }
+ }
  openings=argc==5 && string(argv[4])=="openings";
  overhead=argc==5 && string(argv[4])=="overhead";
  if(argc==5 && !openings && !overhead){
@@ -266,7 +321,7 @@ int main(int argc,char** argv){
  Search r(true,stoi(argv[2]),b);
  r.run();
  Search f(false,stoi(argv[1]),b);
- if(weighted){
+ if(weighted||flagLead==4){
   assert(r.peak==f.peak);
   f.bridge=&r;
   cout<<"Upper charge for an isolated word "<<f.peak<<endl;
@@ -299,6 +354,7 @@ int main(int argc,char** argv){
   }else ++single;
  }
  cout<<"Common keys, single "<<single<<" multiple "<<multi<<endl;
- if(weighted)cout<<"Multiple-lead contacts across an extra edge "<<f.extra<<endl;
+ if(capLead)return 0;
+ if(weighted||flagLead==4)cout<<"Multiple-lead contacts across an extra edge "<<f.extra<<endl;
  return multi!=0||f.extra!=0;
 }

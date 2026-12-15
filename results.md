@@ -42,6 +42,15 @@ attained by [15-H](out/short-input/43-H-previous.png) →
 winner takes at least 87 bytes. With one more scalar an 83-byte
 input works. Both M examples reduce version 10 to version 9.
 
+**[Shortest reductions when one reader gets at least two scalars ahead](SHORT_LEAD.md)**
+
+A [15-Q](out/short-lead/3-Q-previous.png) → [14-Q](out/short-lead/3-Q-paired.png)
+pair attains the minimum of 60 scalars. The shortest byte length
+is [108](SHORT_PRICES.md), attained on a different 62-scalar input.
+At that length the only possible version reduction is
+[13-M](out/short-lead/2314-M-previous.png) → [12-M](out/short-lead/2314-M-paired.png)
+at 2,314 or 2,319 bits. Both cases pass both readers.
+
 **[First prices that save a whole version](FIRST_VERSION.md)**
 
 At L, M, Q and H the sharp paired minima for an actual grid reduction
