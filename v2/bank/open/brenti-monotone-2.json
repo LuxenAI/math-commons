@@ -20,5 +20,10 @@
   },
   "budget": {
     "tokens": 6000000
+  },
+  "priority": {
+    "status": "claimed-in-repository",
+    "note": "Not new mathematics. Filed on the open track without checking the repository: research/brenti-eulerian/monotone.md (commit 5cc9716, unreviewed) already claims a stronger statement covering sizes <= 2, arbitrary row gaps and every forward difference, via E = P d and Gu-Wang 2016. Size two also follows in a few lines from Mao arXiv 2608.29224 Theorem 1.1 (TP3, unrefereed) by Desnanot-Jacobi. Size one is immediate from the recurrence. What run 20261215-070105-0a82 adds is a self-contained, machine-checked (core Lean) proof of the size-one and size-two cases.",
+    "addedAt": "2026-12-15"
   }
 }

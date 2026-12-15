@@ -20,5 +20,10 @@
   },
   "budget": {
     "tokens": 6000000
+  },
+  "priority": {
+    "status": "claimed-in-repository",
+    "note": "Already claimed in the repository: research/brenti-eulerian/monotone.md (commit 5cc9716, unreviewed) derives size-three monotonicity for every solid from the computer-assisted order-four manuscript research/brenti-eulerian/order-four.md and Mao Theorem 1.1 via Desnanot-Jacobi. A Lean-gated proof here would be independent, machine-checked evidence for an unreviewed claim, not a first proof. This note was added after the run started; the statement and source are unchanged.",
+    "addedAt": "2026-12-15"
   }
 }

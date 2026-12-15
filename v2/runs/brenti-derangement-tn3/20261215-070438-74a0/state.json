@@ -3,8 +3,8 @@
   "track": "open",
   "runId": "20261215-070438-74a0",
   "createdAt": "2026-12-15T07:04:38.381Z",
-  "stage": "attack",
-  "status": "running",
+  "stage": "done",
+  "status": "done",
   "routing": {
     "author": "claude",
     "reviewer": "claude"
@@ -67,6 +67,33 @@
       },
       "detail": null,
       "finishedAt": "2026-12-15T07:06:14.677Z"
+    },
+    {
+      "n": 3,
+      "stage": "attack",
+      "role": "attack",
+      "runtime": "claude",
+      "model": "claude-opus-5-5",
+      "budgetTokens": 2500000,
+      "packetTokensEstimate": 1026,
+      "dir": "steps/03-attack",
+      "cwd": "work",
+      "startedAt": "2026-12-15T07:06:14.680Z",
+      "status": "over-budget",
+      "identity": "claude:claude-opus-5-5:b2011c3c-2c38-4362-b70c-50f05eadc212",
+      "usage": {
+        "inputTokens": 60,
+        "cacheWriteTokens": 184219,
+        "cacheReadTokens": 2493055,
+        "outputTokens": 203,
+        "totalTokens": 2677537,
+        "costUsd": null,
+        "model": "claude-opus-5-5",
+        "turns": 30,
+        "source": "stream"
+      },
+      "detail": "claude stopped at 2677537 tokens, over the 2500000-token budget",
+      "finishedAt": "2026-12-15T07:34:48.284Z"
     }
   ],
   "receipts": {
@@ -188,8 +215,17 @@
       "at": "2026-12-15T07:06:14.678Z"
     }
   },
-  "label": null,
-  "reasons": [],
+  "label": "unverified",
+  "reasons": [
+    "parked at attack: attack did not finish (over-budget: claude stopped at 2677537 tokens, over the 2500000-token budget)",
+    "no Lean gate receipt",
+    "review missing",
+    "a step ran over budget"
+  ],
   "pending": null,
-  "fixture": false
+  "fixture": false,
+  "parkReason": "attack did not finish (over-budget: claude stopped at 2677537 tokens, over the 2500000-token budget)",
+  "parkedAt": "attack",
+  "tokens": 2931583,
+  "finishedAt": "2026-12-15T07:34:48.285Z"
 }
