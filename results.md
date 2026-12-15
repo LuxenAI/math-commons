@@ -1,6 +1,15 @@
 # Smaller QR symbols with fixed bytes
 
-**A synthetic payload drops from 584 bits to 270 at level L.**
+**A 928-bit synthetic input fits in 350 bits at correction level M.**
+That shrinks the symbol from 45×45 to 29×29, saving **58.47%** of grid area.
+
+The [new lower bound](BOUND352.md) gives a simple rule. If the base
+price X is between 267 and 940 bits, the expanded encoding needs at
+least **ceil((X + 472) / 4)** bits under the specified rules. For X=928
+this gives exactly 350. The sharper table now covers 335 integer bit
+ceilings from 18 through 352.
+
+**Another synthetic payload drops from 584 bits to 270 at level L.**
 That takes the grid from 33×33 to 25×25, **42.61% less area**. Both
 readers reproduce every scalar and zxing-cpp returns all 22 original bytes.
 At level H the same payload goes from 49×49 to 33×33, **54.64% less area**.
@@ -10,8 +19,7 @@ text = 'ط·”Ī§Ю§о§ю§ўББССџяя'
 raw = bytes.fromhex('d8b7a1a4a1b1cea7dea7eea7fea7a2c1c1d1d19fffff')
 ```
 
-The [new lower bound](BOUND272.md) now covers **255 integer bit ceilings
-from 18 to 272** in the two specified grammars. At version 2-L, the
+At [version 2-L](BOUND272.md), the
 optimal expanded price is at least the optimal base price minus **314
 bits**. A base price over 584 makes that fit impossible. Both limits
 are tight on the example above. At [version 2-M](BOUND224.md) the

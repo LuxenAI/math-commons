@@ -29,10 +29,13 @@ def tables(path):
                 print(x[::-1].hex(),y[::-1].hex(),a,b,mask(x,y,a,-1),int(hit),file=out)
 
 
-def solve(cap,budget):
+def solve(cap,budget,reverse_index=None):
     path=TMP/'transitions.txt'
     with path.open('r') as data:
-        lines=check_output([str(TMP/'sweep'),str(cap),str(budget)],stdin=data,text=True).splitlines()
+        cmd=[str(TMP/'sweep'),str(cap),str(budget)]
+        if reverse_index is not None:
+            cmd.append(str(reverse_index))
+        lines=check_output(cmd,stdin=data,text=True).splitlines()
     ends=set()
     for line in lines:
         if line.startswith('states'):
@@ -46,15 +49,15 @@ def solve(cap,budget):
 BASE={222:392,230:424,238:480,246:512,254:544,262:576,270:584}
 
 
-def extras():
+def extras(room=90):
     # (lower price, upper contribution to the reconstructed base spelling).
     # The ASCII Byte charge is separate from chargeable non-ASCII runs.
     blocks=[(8,8),(8,32),(16,40),(24,48),(32,56)]
-    for i in range(1,24):
+    for i in range(1,1+room//3):
         blocks.extend([(12+13*i,40*i),(14+(10*i+2)//3,8*i),
                        (13+(11*i+1)//2,8*i)])
-    assert 14+(10*24+2)//3>90
-    best=[{} for _ in range(91)]
+    assert 14+(10*(room//3+1)+2)//3>room
+    best=[{} for _ in range(room+1)]
     best[0][0]=0
     for i,states in enumerate(best):
         for n,u in states.items():

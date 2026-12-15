@@ -5,6 +5,7 @@
 #include <cassert>
 #include <cstdint>
 #include <iostream>
+#include <fstream>
 #include <map>
 #include <set>
 #include <string>
@@ -48,6 +49,45 @@ static int price(const State& s,const Edge& t) {
 
 struct Search {
     int dir,cap,budget;
+    bool strong=false;
+    // Lower cost of a possible suffix, indexed by pending word.
+    struct Option {int page,mode,price;};
+    unordered_map<string,vector<Option>> bounded;
+    array<unordered_map<string,int>,31> same;
+    void load(const string& path) {
+        ifstream f(path);
+        string kind,q;
+        int d,a,b,v;
+        while(f>>kind>>d>>q>>a>>b>>v) {
+            if(d!=dir) continue;
+            auto word=unhex(q);
+            if(kind=="P") bounded[word].push_back({a,b,v});
+            else if(kind=="S") same.at(a)[word]=v;
+            else throw invalid_argument(kind);
+        }
+        if(!f.eof() || bounded.empty()) throw invalid_argument(path);
+        strong=true;
+    }
+    bool possible(const State& s,int room,int left) const {
+        if(room<=64) {
+            auto it=bounded.find(s.r);
+            if(it==bounded.end()) return false;
+            for(auto t:it->second) {
+                if(!s.page && t.page) continue;
+                int open=(s.page!=t.page && t.page ? 12 : 0)
+                     + (s.page!=t.page || s.mode!=t.mode ? header(t.mode) : 0);
+                if(t.price+open<=room && 4*open<=left) return true;
+            }
+            return false;
+        }
+        if(s.r.size()<=3 && (s.page==0 || left<(dir>0?96:48)) &&
+           (s.page==0 || (s.page>=3 && s.page<=18) || (s.page>=21 && s.page<=24))) {
+            const auto& tab=same[s.page];
+            auto it=tab.find(s.r);
+            return it!=tab.end() && it->second<=room;
+        }
+        return true;
+    }
     unordered_map<string,vector<Edge>> exact,longer;
     vector<pair<Edge,string>> starts;
     using Row=unordered_map<State,int,Hash>;
@@ -79,14 +119,14 @@ struct Search {
         if(!s.dot) {
             if(s.page==0) return;
             int open=13+(s.page==30?0:28);
-            need=max(need,open+80);
-            if (f+4*open-40+(dir>0?96:48)>budget) return;
+            need=max(need,open+(strong && dir<0?96:80));
+            if (f+4*open-40+((strong || dir>0)?96:48)>budget) return;
         } else if(!can_end.contains(s.page)) {
             int extra=dir>0?24:12;
             if(f+4*extra>budget) return;
             need+=extra;
         }
-        if(p+need>cap) return;
+        if(p+need>cap || (strong && s.dot && !possible(s,cap-p,budget-f))) return;
         // ASCII transitions have zero relaxed price. Expand the entire
         // closure before visiting the row to keep row iteration stable.
         for(size_t i=0;i<s.r.size();++i) {
@@ -161,7 +201,7 @@ struct Search {
 };
 
 int main(int argc,char** argv) {
-    if(argc!=3) return 2;
+    if(argc!=3 && argc!=4) return 2;
     int cap=stoi(argv[1]),budget=stoi(argv[2]);
     vector<Edge> all;
     string x,y;
@@ -172,6 +212,7 @@ int main(int argc,char** argv) {
     if(!cin.eof() || all.size()<100000) return 3;
     for(int dir:{1,-1}) {
         Search search(dir,cap,budget);
+        if(argc==4) search.load(argv[3]);
         for(auto& t:all) search.add(t);
         search.run();
     }
