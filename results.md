@@ -52,6 +52,12 @@ Exchanging the two Hanzi segments gives a [lower bound of 483
 bits](REVERSE_HANZI.md), a penalty of at least 23 bits across the
 two families. At H this second order cannot fit version 5.
 
+**[A bound from the position of the middle dot](DOT_REACH.md)**
+cuts the UTF-8 ending from 26 possible bytes to at most 24 at M
+through 554 bits. It applies to four segments in the order of
+the 460-bit Q example, without ASCII. The test rules out 14 of 776
+M profiles without enumerating any suffix text.
+
 **[Three segments starting with UTF-8](FORWARD_76.md)** require at
 least **659, 555, 499 and 397 bits** at L, M, Q and H respectively,
 for a version 10 base, shared Hanzi containing the dot, one final

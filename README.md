@@ -86,6 +86,7 @@ python3 utf8_76.py
 python3 forward_76.py
 python3 hanzi_swap.py
 python3 swap_price.py
+python3 dot_reach.py
 python3 phase_prices.py
 python3 hs_price.py
 python3 short_labels.py
