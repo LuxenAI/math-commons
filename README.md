@@ -13,6 +13,8 @@ settles the maximum against the base at every level. The
 [five-block proof](PAIRED_VERSIONS.md) settles all 160 minimum
 destination versions. The [aggregate area proof](AGGREGATE.md)
 allows intermediate positions to differ anywhere in the symbol.
+The [whole-symbol count bound](COUNT_FLOOR.md) compares against the
+expanded optimizer for words admitting declared copies.
 
 Private reconstruction on a fresh workspace. The earlier private history
 was unavailable here. This checkout is standalone. Start with

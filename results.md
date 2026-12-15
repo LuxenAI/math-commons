@@ -32,6 +32,14 @@ For [40-L](out/aggregate/40-L.png) the [16-L example](out/aggregate/16-L.png)
 attains the minimum version. The remaining gap is across input
 versions and correction levels.
 
+**[A bit bound for arbitrary changes of reader position](COUNT_FLOOR.md)**
+
+When each JS word has a declared aligned copy and the expanded
+price X uses wide widths, the paired plan needs at least
+299X/1003 bits plus its declarations and segment margins.
+For the 505-character case above, these counts require at least
+8,880 bits. The separate fixed-input proof gives the exact 10,174.
+
 **[Four characters ahead in a complete QR](LEAD_FOUR.md)**
 
 A [40-L](out/lead-four/four-14-L-previous.png) symbol becomes
