@@ -4,6 +4,14 @@
 Select a price to see its verified H symbols. The 16 examples
 cover every attainable cell across the three count widths.
 
+**[Three bits cross the version 5-H threshold](PERIOD_43.md)**
+Moving one quotation mark into an adjacent Hanzi segment preserves
+all 34 bytes. The [369-bit plan](out/period-43/6H.png) becomes a
+[366-bit plan](out/period-43/5H.png) and saves **18.56%** of the
+grid. Under the narrow P(t)+43 hypothesis, X−Y is at most **287**
+for arbitrary plans and **263** for minimizing plans. Examples
+attain both limits. Historical priority is unverified.
+
 **[Eleven exact 7-Q to 4-Q minima](PERIOD_Q.md)**
 For counts zero through ten the smallest expanded prices are
 308, 278, 278, 286, 294, 302, 305, 305, 321, 326 and 329 bits.
