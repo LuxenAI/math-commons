@@ -9,7 +9,9 @@ its [setup minima](LEAD_SETUP.md), sharp bounds for
 preserves the same full text, bytes and error correction in the
 two pinned readers. It goes beyond the reversible tables used
 in the original comparisons below. The [paired area theorem](OFFSET_COST.md)
-settles the maximum against the base at every level. The [aggregate area proof](AGGREGATE.md)
+settles the maximum against the base at every level. The
+[five-block proof](PAIRED_VERSIONS.md) settles all 160 minimum
+destination versions. The [aggregate area proof](AGGREGATE.md)
 allows intermediate positions to differ anywhere in the symbol.
 
 Private reconstruction on a fresh workspace. The earlier private history

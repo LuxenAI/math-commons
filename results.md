@@ -7,6 +7,13 @@ becomes [25-L](out/pulse-exit/exit-34-L-paired.png). The independent
 joint lower bound is 10,174 bits for versions 10–26. Both readers
 pass, with 34 data bits left.
 
+**[Every minimum destination version is exact](PAIRED_VERSIONS.md)**
+
+Changing scalar boundaries between the readers needs at least five
+[essential declarations](BLOCK_FLOOR.md). Charging these rules out
+1,211 smaller destinations. All 160 version and correction-level
+combinations match the [original examples](VERSIONS.md).
+
 **[The optimal area saving is settled for the paired optimizer](OFFSET_COST.md)**
 
 Relative to the original base, the largest possible saving at L

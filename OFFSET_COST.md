@@ -78,7 +78,7 @@ already uses its own UTF-8. Testing every native cell leaves
 | 鬯 | Kanji | 26 | E9 AC | E9 AC AF |
 
 Apply the same test backwards at the last scalar whose starting
-offsets differ, where the ends agree. No one-byte suffix works.
+offsets differ, where the ends agree. No one-byte suffix works. The [boundary check](block_floor.py) also rules out a final one-byte JS unit completing a shifted Shift JIS pair.
 The **only** longer spelling is 亥 on 26. C++ uses E4 BA A5 and
 JS uses BA A5. The previous JS word must end in E4. It cannot
 be packed or a complete UTF-8 Byte word. Its first byte must
