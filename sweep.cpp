@@ -28,11 +28,18 @@ struct State {
     Mask mask;
     int page,mode,first;
     bool dot,crossed;
+#ifdef QR_H7
+    int extra;       // Non-ASCII Byte bytes beyond the first per word.
+    bool isolated;   // A t=0 start that leaves Hanzi immediately.
+#endif
     bool operator==(const State&) const = default;
 };
 struct Hash {
     size_t operator()(const State& s) const noexcept {
         uint64_t key=s.page+32*(s.mode+16*(s.first+16*(s.dot+2*s.crossed)));
+#ifdef QR_H7
+        key+=uint64_t(s.extra+16*s.isolated)<<48;
+#endif
         return hash<string>{}(s.r) ^ ((key+(uint64_t(s.mask)<<16))*11400714819323198485ull);
     }
 };
@@ -133,7 +140,11 @@ struct Search {
     static constexpr int seam=seamPrice;
     array<Row,8> reached;
     deque<tuple<State,int,int>> pending;
+#ifdef QR_H7
+    using Terminal=array<int,8>;
+#else
     using Terminal=array<int,6>;
+#endif
     set<Terminal> terminals;
     set<int> can_end;
     uint64_t visited=0;
@@ -311,6 +322,11 @@ struct Search {
     }
     void visit(const State& s,int p,int f,const Edge& t) {
         if(!s.page && t.page) return;
+#ifdef QR_H7
+        int extra=s.extra+(t.mode==4?int(t.y.size())-1:0);
+        if(extra>QR_H7) return;
+        bool isolated=s.isolated || (!QR_H7 && p==41 && (t.mode!=s.mode || t.page!=s.page));
+#endif
         int step=price(s,t);
         int c=p+step;
         if(!periodic && c>cap) return;
@@ -322,10 +338,18 @@ struct Search {
         bool hit=s.dot||t.dot;
         if(t.x.size()>=z.size()) {
             if(hit && t.x.starts_with(z))
-                terminals.insert({c,bridge?g:(scale-1)*c-g,s.first,t.mode,int(z==t.x),int(!s.crossed)});
+                terminals.insert({c,bridge?g:(scale-1)*c-g,s.first,t.mode,int(z==t.x),int(!s.crossed)
+#ifdef QR_H7
+                                  ,extra,int(isolated)
+#endif
+                                  });
         } else if(z.starts_with(t.x)) {
             put(c,g,{z.substr(t.x.size()),common?common:t.mask,t.page,t.mode,
-                     s.first,hit,s.crossed});
+                     s.first,hit,s.crossed
+#ifdef QR_H7
+                     ,extra,isolated
+#endif
+                     });
         }
     }
     void advance(const State& s,int p,int f) {
@@ -357,7 +381,15 @@ struct Search {
             int p=body(t)+header(t.mode)+(t.page?12:0);
             assert(!t.dot && !r.empty());
             bool cross=t.y.size()-t.x.size()!=r.size();
-            put(p,unitScore(t,p,false),{r,t.mask,t.page,t.mode,t.mode,false,cross});
+#ifdef QR_H7
+            int extra=t.mode==4?int(t.y.size())-1:0;
+            if(extra>QR_H7) continue;
+#endif
+            put(p,unitScore(t,p,false),{r,t.mask,t.page,t.mode,t.mode,false,cross
+#ifdef QR_H7
+                ,extra,false
+#endif
+                });
         }
         for(int p=0;p<=cap;++p) {
             visited+=rows[p].size();

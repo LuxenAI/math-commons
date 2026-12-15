@@ -44,6 +44,7 @@ python3 period_nineteen.py
 python3 period_budget.py --rebuild
 python3 period_phase.py --rebuild
 python3 period_35.py
+python3 period_h.py
 python3 dot_starter.py
 python3 bound224.py
 python3 frontier_l.py

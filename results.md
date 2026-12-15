@@ -4,6 +4,14 @@
 Select a price to see its verified H symbols. The 16 examples
 cover every attainable cell across the three count widths.
 
+**[All nine sharp prices for 7-H to 4-H](PERIOD_H.md)**
+The least expanded price ranges from 246 to 281 bits as the count
+of extra Byte bytes runs from zero through eight. No higher count
+fits this version pair. Among positive counts the 270-bit lower
+bound holds through 47 extra bits above the periodic floor. At 48,
+the [501-bit strict QR](out/period-h/4-strict.png) becomes a
+[262-bit expanded QR](out/period-h/4-expanded.png).
+
 **[The first 7-Q to 4-Q reduction within the periodic budget](PERIOD_35.md)**
 For an incompatible expanded optimum with positive Byte excess t,
 this reduction requires at least **35 bits above P(t)**. At that
