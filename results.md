@@ -1,5 +1,12 @@
 # Smaller QR symbols with fixed bytes
 
+**[Version 13-Q to 9-Q](AFTER_SHIFT.md).** The new example encodes
+the same 56 characters and 90 bytes in 1,051 bits, down from 1,852
+in the optimized base. The grid shrinks by 41.0%. The last 546 bits
+meet a new lower bound for a Shift JIS crossing followed by a return
+to alignment. Both readers passed. Its full price is optimal for
+this fixed input.
+
 **The [shortest forward exit](ONE_ASSIGNMENT.md) on one final
 declared assignment takes 283 bits.** This covers multibyte pages
 and optional mode changes. The example keeps all 15 characters and 21 bytes.

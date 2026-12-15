@@ -8,17 +8,21 @@ from projection import floor
 from round_witness import cost, pack
 
 
-def example():
+def example(compact=False):
     prefix='ظｸпЅø§áĽÃļˇмĻĒјГķ·'
     tail='ﾜﾄｻ区ｳ蟆廿ﾄｻ区ｳ尓鬮ｻ区ｳ尓髻区ｳ尓韋泛戊蟠戊崕蛻列胥ｽ'
     suffix='НЭ葸ľ'
-    text=prefix+tail+suffix
     pages=(26,26,29,7,26,29,29,21,6,6,6,7,26,15,7,7,6,30)
-    words=list(map(bytes.fromhex,(
-        'd8 b8 ef bd b8 a7 e1 a5 c3 b8 a1 ec a8 a2 bc c3 b6 b7 '
+    first='d8 b8 ef bd b8 a7 e1 a5 c3 b8 a1 ec a8 a2 bc c3 b6 b7 '
+    if compact:
+        prefix='ظøÃøΓε该х该§ηžÃˇмĻЧјГѓ·'
+        pages=(26,)*4+(9,)*2+(29,)*5+(12,26,6,7,26)+(7,)*4+(30,)
+        first='d8 b8 c3 b8 c3 83c3 b8c3 e5 b8c3 a7 e7 b8 c3 a1 ec a6 c7 bc c3 83 b7 '
+    words=list(map(bytes.fromhex,(first+
         'dc c4 bb c7f8 b3 f3a1 a4dc c4 bb 8be6 b3 e5b093 f9c4 bb 8be6 b3 '
         '9b95 e9abbb 8be6 b3 9b95 e99f8b e6b39b 95e8 e89fa0 95e8 e5b495 '
         'e89bbb e58897 f1e3 efbdbd cd dd dfc4 be').split()))
+    text=prefix+tail+suffix
     labels=pages+(20,)*len(tail)+(7,7,29,26)
     q=b''
     expanded=[]
@@ -32,7 +36,7 @@ def example():
         if len(prefix)<=i<=last:
             spent+=cost(c,x)
         if i<last:
-            assert (q+y).startswith(x)
+            assert (q+y).startswith(x),(i,c,e,q.hex(),y.hex(),x.hex())
             q=(q+y)[len(x):]
         elif i==last:
             assert (q,y,x)==(b'\xef',b'\xbd',b'\xef\xbd\xbd')
