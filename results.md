@@ -4,6 +4,27 @@
 Select a price to see its verified H symbols. The 16 examples
 cover every attainable cell across the three count widths.
 
+**[All twelve joint limits are exact](PERIOD_NINE.md)**
+At versions 1–9 the strict price is at least P + 27 when t ≥ 3.
+This rules out the next t by exactly one bit at each correction
+level. The four new maxima together with the eight below are
+
+| Version | L | M | Q | H |
+|---|---:|---:|---:|---:|
+| 9 | 154 | 117 | 79 | 55 |
+| 26 | 1,007 | 776 | 545 | 426 |
+| 40 | 2,196 | 1,730 | 1,229 | 936 |
+
+Here t counts extra Byte-mode bytes in an optimal expanded
+spelling with an incompatible Hanzi cell. Both grammars must
+fit the given version and level on identical text and bytes.
+P is the [periodic lower bound](PERIOD.md). The
+[short-input replay](out/replay-period-nine.txt) includes
+37 version drops from two-bit savings, including
+[274 bits](out/period-joint/edge-2-L-1-B-base.png) down to
+[272](out/period-joint/edge-2-L-1-B-expanded.png) at level L,
+29×29 to 25×25.
+
 **[Eight sharp capacity limits](PERIOD_JOINT.md)**
 For an input-optimal incompatible Hanzi spelling with t ≥ 1,
 the first sixteen prices starting at the periodic minimum P
