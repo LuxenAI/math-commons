@@ -92,8 +92,8 @@ only 764 bits with [matching boundaries](out/boundary/aligned-L.png).
 
 The minimum prices for the expanded and paired optimizers coincide
 when minimized over all inputs in each starting-version class.
-The [table](out/paired-bits.csv) gives 157 exact prices. Version
-10 remains open at L, M and Q. Every divergent price bound is at
+The [table](out/paired-bits.csv) gives 158 exact prices. Version
+10 remains open at L and Q. Every divergent price bound is at
 least 256 bits above a verified example in the same class.
 
 **[Eight exact fills in smaller grids](LEAD_THREE_EXACT.md)**
@@ -243,8 +243,11 @@ now fits a single 40-L symbol. This opt-in search uses a broader
 set of mode and ECI combinations than the two original grammars.
 Other readers and historical priority remain unverified.
 
-**[551–554 bits at 10-M under the original rules](ENDPOINTS.md#excluding-550-bits-at-m)**
-The full 550-bit exclusion passed in both directions.
+**[Exactly 551 bits at 10-M](551_M.md)**
+
+On the same 44 scalars and 63 bytes, the [strict version 10](out/551-M/strict.png)
+uses 1,726 bits and the [expanded version 5](out/551-M/expanded.png)
+uses 551. The full 550-bit exclusion passed in both directions.
 [Fixing 11 characters and 22 bytes](PREFIX_M11.md) of the
 554-bit input forces 554 for every extension first fitting 10-M.
 
@@ -306,8 +309,8 @@ Fix a particular 23-scalar and 42-byte prefix. No choice of
 segmentation or continuation beats **575 bits** under the
 requirement that the strict plan first fit 10-M. The
 [551-bit attempt](out/prefix-23/over-expanded.png) misses
-the strict 10-M ceiling by three bits. The 554-bit general
-candidate uses different prefixes.
+the strict 10-M ceiling by three bits. The [551-bit winner](551_M.md)
+uses a different prefix.
 
 **[A sharp lower bound for 7-M to 3-M](PERIOD_M.md)**
 Only t=1, 2 or 3 can occur. At the first two counts, at least
@@ -396,10 +399,10 @@ excludes the whole set of contacts with the same relevant counts.
 
 **[Two improved version 10 lower bounds](ENDPOINTS.md#excluding-662-bits-at-l)**
 For an optimized base first fitting version 10, the expanded price
-is now bounded between **663 and 681 at L** and **551 and 554 at M**.
+lies between **663 and 681 at L** and equals [551 at M](551_M.md).
 The [L replay](out/replay-L662.txt) and [M replay](out/replay-M550.txt)
 exclude the previous lower endpoints across all segment orders.
-The remaining gaps are open.
+The L gap remains open.
 
 **[Two 374-bit examples at Q](PERIOD_Q15.md)**
 A 7-Q to 4-Q reduction with 15 extra Byte bytes needs at least
@@ -839,7 +842,7 @@ bytes with a version 10-L base. The general minimum lies between
 the optimized base needs version 10-M. The attaining input keeps
 44 characters and 63 bytes. The base misses version 9 by three bits
 and fits version 10 by one. Both readers confirmed the 37×37 result.
-The [general floor](ENDPOINTS.md#excluding-550-bits-at-m) is 551.
+The [general minimum](551_M.md) is 551.
 
 **[684 bits for a version 10-L input](684_L.md).** Both encoders
 preserve all 54 characters and 83 bytes. The base would need 1,857
@@ -944,19 +947,19 @@ with 1,075 expanded bits for the same 84 bytes.
 
 **All 160 minimum grid sizes are determined** for the two encoder
 grammars, across 40 starting versions and four correction levels.
-The [table](VERSIONS.md) also gives exact unpadded bit minima in 157
-cases. The three remaining bit counts start from version 10 at L, M and Q.
+The [table](VERSIONS.md) also gives exact unpadded bit minima in 158
+cases. The two remaining bit counts start from version 10 at L and Q.
 
 **Version 10 shrinks to version 5 at every level.** The examples reduce
 the grid from 57×57 to 37×37 modules. Each row asks for the fewest
 unpadded bits across inputs whose base encoding needs version 10.
-The [new proof at H](H350.md) makes 350 bits exact. The gaps at
-L, M and Q are 18, 3 and 9 bits respectively.
+The [new proof at H](H350.md) makes 350 bits exact. The [M example](551_M.md)
+settles 551 bits. The gaps at L and Q are 18 and 9 bits respectively.
 
 | Level | Version 4 capacity | Lower bound | Smallest verified example | Earlier example |
 |---|---:|---:|---:|---:|
 | L | 640 | 663 | 681 | 684 |
-| M | 512 | 551 | 554 | 608 |
+| M | 512 | 551 | **551** | 554 |
 | Q | 384 | 451 | 460 | 463 |
 | H | 288 | 350 | **350** | 354 |
 
@@ -968,7 +971,7 @@ version 9 widths and 973 at version 10 widths. The base misses version
 The final H calculation checked 11,111 arithmetic profiles at 347,
 348 and 349 bits. The [native mode bound](NATIVE_PRICES.md)
 limits how much each mode can save when the count widths change.
-It predicts the measured increase exactly for all four examples.
+It predicts the measured increase on the four original examples.
 Four other test inputs miss version 10 by exactly one bit each.
 
 The [verified examples](VER10.md) use different inputs from the

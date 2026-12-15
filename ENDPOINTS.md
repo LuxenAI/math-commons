@@ -1215,8 +1215,8 @@ and the [160-case summary](out/replay-area-663.txt) from
 
 ## Excluding 550 bits at M
 
-**The general minimum for a strict 10-M input is between 551 and
-554 bits.** The [554-bit witness](554_M.md) uses 44 characters
+**The general minimum for a strict 10-M input is 551 bits.**
+The [matching witness](551_M.md) uses 44 characters
 and 63 bytes. Keep the same raw bytes, Unicode text and level M
 when changing grammars. This result transfers to the declared
 paired comparison by the [divergence bound](PAIRED_BITS.md).
@@ -1259,8 +1259,8 @@ Run `python3 area.py` to check the [160 price floors](out/replay-area-551.txt).
 The next price has 4,938 header profiles. The [three new
 endpoint checks](M551.md) use the original opening price to
 restrict the missing native cells. They rule out three apparent
-contacts at retained prices 128, 128 and 116. The entire price
-is still open.
+contacts at retained prices 128, 128 and 116. Row 525 gives a
+[realizable 551-bit solution](551_M.md) after adding one initial cell.
 
 ## Excluding 450 bits at Q
 

@@ -76,7 +76,7 @@ individually.
 | 7 | 3 / 393 | 3 / 342 | 4 / 278 | 4 / 246 |
 | 8 | 3 / 433 | 4 / 369 | 4 / 302 | 4 / 254 |
 | 9 | 4 / 505 | 4 / 425 | 4 / 342 | 5 / 294 |
-| 10 | 5 / ≥663 | 5 / ≥551 | 5 / ≥451 | 5 / 350 |
+| 10 | 5 / ≥663 | 5 / 551 | 5 / ≥451 | 5 / 350 |
 | 11 | 4 / 585 | 4 / 481 | 5 / 385 | 5 / 326 |
 | 12 | 5 / 641 | 5 / 529 | 5 / 409 | 5 / 350 |
 | 13 | 5 / 713 | 5 / 585 | 5 / 449 | 6 / 377 |
@@ -115,12 +115,12 @@ at narrow widths must exceed version 9's capacity, and its price at
 middle widths must fit version 10. All four of the following examples
 pass both tests. The lower bounds exceed the version 4 capacities
 at L (640), M (512), Q (384) and H (288). Thus version 5 is the exact
-minimum for all four. The price is also exact at H. The gaps at L, M and Q remain open.
+minimum for all four. The price is exact at [M](551_M.md) and [H](H350.md). The gaps at L and Q remain open.
 
 | Level | Base at narrow widths | Base at middle widths | Expanded | Best possible version |
 |---|---:|---:|---:|---:|
 | L | 1,860 > 1,856 | 2,188 ≤ 2,192 | 681 | 5 |
-| M | 1,459 > 1,456 | 1,727 ≤ 1,728 | 554 | 5 |
+| M | 1,462 > 1,456 | 1,726 ≤ 1,728 | 551 | 5 |
 | Q | 1,062 > 1,056 | 1,230 ≤ 1,232 | 460 | 5 |
 | H | 805 > 800 | 973 ≤ 976 | 350 | 5 |
 
@@ -130,9 +130,10 @@ when a shared dot is present on 30. The general L floor is 663.
 
 The [new Q example](HANZI_SWAP.md) starts with assignment 15 and
 places eleven ordinary Hanzi cells before the shared middle dot.
-The [L](681_L.md) and M examples use 28 and 17 ordinary Hanzi after the dot.
+The [L example](681_L.md) uses 28 ordinary Hanzi after the dot.
+The [M example](551_M.md) uses 16 ordinary Hanzi before its first Byte run.
 The H example uses two shared cells followed by three Big5 scalars.
-See [the width proof](VER10.md). Run `python3 v10_681.py` for L, `python3 v10_further.py` for M,
+See [the width proof](VER10.md). Run `python3 v10_681.py` for L, `python3 v10_551.py` for M,
 `python3 hanzi_swap.py` for Q and
 `python3 v10_big5.py` for the 350-bit H result.
 

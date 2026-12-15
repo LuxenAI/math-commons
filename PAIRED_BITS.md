@@ -31,7 +31,7 @@ Put s = 4 for b ≤ 10, otherwise 5. The two searches in
 
 The [comparison script](paired_bits.py) checks this against the
 price of a **realized** expanded example in every cell, including
-the three unsettled prices. The divergent floor exceeds the example
+the two unsettled prices. The divergent floor exceeds the example
 in every case. No divergent plan can therefore attain or improve
 the extremum. This remains true if a better expanded example is
 found later. The least separation from the examples is 256 bits
@@ -39,13 +39,13 @@ at 26-H, where the divergent bound is 1,267 and the attained
 price is 1,011.
 
 The [full table](out/paired-bits.csv) and [replay](out/replay-paired-bits.txt)
-transfer 157 attained prices and three intervals. In particular, the
+transfer 158 attained prices and two intervals. In particular, the
 open questions about version 10 are common to the two grammars.
 
 | Base | Current price interval | Minimum for divergent plans from this inequality |
 |---|---:|---:|
 | 10-L | 663–681 | 972 |
-| 10-M | 551–554 | 872 |
+| 10-M | [551](551_M.md) | 872 |
 | 10-Q | 451–460 | 772 |
 
 Run `PYTHONPATH=.deps:. python3 -B paired_bits.py` after the

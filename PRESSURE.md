@@ -2,9 +2,9 @@
 
 Version 4-M holds **512 data bits**. Every input requiring base
 version 10-M under the [comparison rules](README.md) needs **at least
-513 expanded bits**. The [verified 554-bit example](VER10.md) fits
-version 5-M. This proves the exact minimum version. A [later refinement](WIDTHS.md) puts the bit minimum
-between 551 and 554 inclusive after [further exclusions](ENDPOINTS.md#excluding-550-bits-at-m).
+513 expanded bits**. The [551-bit example](551_M.md) fits
+version 5-M. The [further exclusions](ENDPOINTS.md#excluding-550-bits-at-m)
+make 551 the exact bit minimum.
 
 ## A sharp price bound
 

@@ -33,9 +33,10 @@ def verify():
             if price==bits:
                 exact[level]+=1
             else:
-                assert b==10 and level in 'LMQ'
+                assert b==10 and level in 'LQ'
                 print('Remaining interval',b,level,price,bits,'divergence costs at least',divergent)
     assert seen==set(product('LMQH',range(1,41)))
+    assert sum(exact.values())==158 and exact['M']==40
     print('Smallest separation',min(gaps))
     print('Price extrema transferred',len(gaps),'exact',sum(exact.values()),dict(exact))
 

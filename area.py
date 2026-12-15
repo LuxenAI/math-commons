@@ -9,7 +9,7 @@ import expanded_prices
 import small_versions
 import v10_big5
 import hanzi_swap
-import v10_further
+import v10_551
 import v10_681
 from optimize import capacity, certify
 from projection import floor
@@ -46,7 +46,7 @@ def records():
                 assert v == w == 1 and x == y == floor(t, raw, 0) == 18
             elif b == 10:
                 w, y = ten(level)
-                source = {"L":v10_681,"M":v10_further,"Q":hanzi_swap,"H":v10_big5}[level]
+                source = {"L":v10_681,"M":v10_551,"Q":hanzi_swap,"H":v10_big5}[level]
                 t, raw = source.example(level)
                 v, base, original = certify(t, raw, level, False)
                 aw, new, reduced = certify(t, raw, level, True)
@@ -77,7 +77,7 @@ def check():
         assert price <= actual <= capacity(w, level)
         if price < actual:
             gaps.add((level, b))
-    assert gaps == {(level, 10) for level in 'LMQ'}
+    assert gaps == {(level, 10) for level in "LQ"}
     print(f'All 160 version bounds attained, {len(cells)-len(gaps)} of 160 bit bounds attained')
     with Path('out/versions.csv').open('w', newline='') as stream:
         table = csv.writer(stream)
