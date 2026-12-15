@@ -474,7 +474,53 @@ struct GBStart {
         return found;
     }
 
+#ifdef QR_GBMARK
+    // Code 1 or 2 is the position of B7 plus one, zero means absent.
+    array<unsigned char,65536> b7{};
+    void offer(const Edge& e) {
+        int k=e.y.find(char(0xb7));
+        if (k<0) return;
+        int i=256*(unsigned char)e.x[0];
+        auto mark=[&](int j) {
+            auto& v=b7[i+j];
+            if(!v || k+1<v) v=k+1;
+        };
+        mark(0);
+        if(e.x.size()==1) for(int j=128;j<256;j++) mark(j);
+        else mark((unsigned char)e.x[1]);
+    }
+    bool needsDot(const string& r,int cells,int spare) const {
+        if (!cells) return false;
+        // Every extra byte over 2/cell costs two d except that
+        // C2 B7 can spend a single d to move B7 one place.
+        int maxPos=2*(cells-1)+min(cells,(spare+1)/2);
+        if (r.find(char(0xb7))<=size_t(maxPos)) return true;
+        int last=maxPos-int(r.size());
+        if(last<0) return false;
+        // A B7 produced after i previous words is at offset 2i+k
+        // in the appended data. Its base rule starts no later than
+        // 2i+min(i,spare/2). Ignore the remaining bytes of x.
+        int steps=last/2, bound=2*steps+min(steps,spare/2);
+        if (bound>=int(r.size())) return true;
+        for (int a=0; a<=bound; a++) {
+            int first=max((a+2)/3,(a-spare/2+1)/2);
+            int v=b7[256*(unsigned char)r[a]+(unsigned char)r[a+1]];
+            if(v && 2*first+v-1<=last) return true;
+        }
+        return false;
+    }
+#endif
     bool prefix(const string& r, Cost c, int n, int page, bool hit) {
+#ifdef QR_GBMARK
+        if (lim.tail<87) {
+            int spare=lim.d-c.d-3;
+            if (spare<0) return false;
+            if (!hit) {
+                if (!spare && lim.u-c.u<2 && lim.tail<(lim.u==c.u?38:37)) return false;
+                if (!needsDot(r,lim.cells-n,spare)) return false;
+            }
+        }
+#endif
 #ifdef QR_ORDER
         // The Byte block precedes or follows ordinary Hanzi. Its pair
         // touching Hanzi must be non-strict or moving it saves three bits.
@@ -542,11 +588,23 @@ struct GBStart {
         if (e.page==29 && e.byte && nativeRow(e.y)) return;
         if (e.page==29 && e.y.starts_with(e.x) && e.y.size()>e.x.size())
             first.push_back(e);
+#ifdef QR_GBMARK
+        offer(e);
+#endif
         front.add(e);
     }
 
     void run(Limits v) {
         lim=v;
+#ifdef QR_GSC
+        // The only H S C lead through 664 bits needs 21 prefix
+        // cells, 37 C words and eleven d on C. See GSC_PRICE.md.
+        if (!v.t && 13*v.cells+8*v.tail<=584 &&
+                (v.cells<21 || v.tail<37 || v.d<11)) {
+            cout<<"Cells "<<v.cells<<" prefixes 0 marked 0 suffix visits 0"<<endl;
+            return;
+        }
+#endif
         for (auto& e:first) {
             auto c=Cost{}.append(e);
 #ifdef QR_ORDER
