@@ -11,10 +11,13 @@
                 if(it!=direct[a].end() && it->second<=cap-p-89)return true;
             }
         } else if(dir<0 && p+32+65+124<=cap)return true;
-        // Project the known prefix onto F and S.
-        const string& q=s.r;
+        return projectMark(s.r,QR_H7-s.extra);
+    }
+    // Project the known prefix onto F then S. Zero room forces S.
+    bool projectMark(const string& q,int room) const{
+        if(q.size()>40)return true;
         int a[42]={},b[42]={};
-        int n=q.size(),room=QR_H7-s.extra;
+        int n=q.size();
         for(int i=n-1;i>=0;i--){
             int v=(unsigned char)q[i];
             b[i]=v<128?b[i+1]:100;
@@ -47,7 +50,7 @@
         for(size_t i=1;i<q.size() && bits;i++)bits &= paired[0][(unsigned char)q[i-1]][(unsigned char)q[i]];
         return bits|multi;
     }
-    void readDirect(const string& paths,const string& pairs){
+    void readPairs(const string& pairs){
         ifstream fm(pairs);
         int d,i,j,k,b;
         while(fm>>d>>i>>j>>k>>b) if(d==dir){
@@ -55,6 +58,9 @@
             else paired[k][i][j]=b;
         }
         assert(fm.eof());
+    }
+    void readDirect(const string& paths,const string& pairs){
+        readPairs(pairs);
         if(dir<0) return;
         ifstream fi(paths);
         int a,c; string q;

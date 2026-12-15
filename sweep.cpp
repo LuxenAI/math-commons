@@ -24,6 +24,9 @@ using namespace std;
 #if defined(QR_FIVE) && (!defined(QR_H7) || defined(QR_Q7))
 #error QR_FIVE requires QR_H7 and ordinary prices
 #endif
+#if defined(QR_CAP56) && (!defined(QR_H7) || defined(QR_Q7) || defined(QR_FIVE))
+#error QR_CAP56 requires QR_H7 only
+#endif
 using Mask=uint32_t;
 struct Edge {
     string x,y;
@@ -290,7 +293,7 @@ struct Search {
             if(!v || k<v)v=k;
             if(pressure && dir>0) assert(k>=91);
         }
-#ifndef QR_Q7
+#if !defined(QR_Q7) && !defined(QR_CAP56)
         if(scoreOnly && t.page!=26 && (pressure || singlePage(t.page)))
 #endif
         {
@@ -312,7 +315,7 @@ struct Search {
         if(y.size()>x.size() && y.starts_with(x)) starts.emplace_back(t,y.substr(x.size()));
         if(y.size()==x.size()+2 && y.substr(1,1)==x) starts.emplace_back(t,y.substr(2));
     }
-#ifdef QR_Q7
+#if defined(QR_Q7) || defined(QR_CAP56)
     #include "period_q.inc"
 #endif
     // Finish fixed-page suffixes locally. The caches may be cleared
@@ -326,6 +329,17 @@ struct Search {
     }
     static int bucket(int p) {return scoreOnly?0:p%8;}
     void put(int p,int f,State s) {
+#ifdef QR_CAP56
+        // Reserve enough extra Byte bytes to reach at least five.
+        int reserve=max(0,5-s.extra);
+        int budget=this->budget-24*reserve;
+        if(f>budget || p+8*reserve>cap)return;
+        if(!s.dot && f+316>budget && (s.page==26 || s.page==30)){
+            // At most the current page and S can precede the dot.
+            if(!projectMark(s.r,s.page==30?0:QR_H7-s.extra))return;
+        }
+        if(s.dot && f+96>budget && !(finalPages(s.r)&(1u<<s.page)))return;
+#endif
 #ifdef QR_FIVE
         // Every extra Byte byte still missing costs 24 score units.
         int reserved=f+24*(5-s.extra);
@@ -401,6 +415,12 @@ struct Search {
     }
     void visit(const State& s,int p,int f,const Edge& t) {
         if(!s.page && t.page) return;
+#ifdef QR_CAP56
+        if(t.page!=s.page && t.page && (s.dot || t.page!=30)){
+            int reserve=24*max(0,5-s.extra);
+            if(f+reserve+(s.dot?96:316)>budget)return;
+        }
+#endif
 #ifdef QR_H7
         int extra=s.extra+(t.mode==4?int(t.y.size())-1:0);
         if(extra>QR_H7) return;
@@ -438,6 +458,10 @@ struct Search {
         int g=f+unitScore(t,step,common!=0);
         assert(g>=f);
         if(g>budget) return;
+#ifdef QR_CAP56
+        int reserve=max(0,5-extra);
+        if(g+24*reserve>budget || c+8*reserve>cap)return;
+#endif
 #ifdef QR_FIVE
         if(g+24*(5-extra)>budget)return;
 #endif
@@ -560,7 +584,9 @@ struct Search {
 };
 
 int main(int argc,char** argv) {
-#ifdef QR_Q12
+#ifdef QR_CAP56
+    if(argc!=5 || string(argv[1])=="fold")return 2;
+#elif defined(QR_Q12)
     if(argc!=7 || string(argv[1])=="fold")return 2;
 #elif defined(QR_Q7)
     if(argc!=6 || string(argv[1])=="fold")return 2;
@@ -588,7 +614,12 @@ int main(int argc,char** argv) {
     for(int dir:{1,-1}) {
         Search search(dir,cap,budget);
         search.periodic=periodic;
-#ifdef QR_Q7
+#ifdef QR_CAP56
+        static_assert(QR_H7==6 && scale==4 && !scoreOnly);
+        if(periodic || budget!=568 || cap!=461)return 2;
+        search.load(argv[3]);
+        search.readPairs(argv[4]);
+#elif defined(QR_Q7)
         if(budget>504 || cap>269 || cap+8*QR_H7>390 || scale!=4 || scoreOnly)return 2;
         search.load(argv[3]);
         search.readDirect(argv[4],argv[5]);

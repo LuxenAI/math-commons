@@ -37,6 +37,13 @@ for t=0. Its [1,264-bit strict symbol](out/period-zero/456-L-strict.png)
 and [456-bit expanded symbol](out/period-zero/456-L-expanded.png)
 pass both readers.
 
+**[457 bits for either five or six extras at 8-L](PERIOD_56.md)**
+For t=5 or t=6, X above 1,248 forces Y ≥ 457. Both the
+[five-extra](out/period-56/5-expanded.png) and
+[six-extra](out/period-56/6-expanded.png) examples reach
+X=1,272 and Y=457, going from 8-L to 4-L. Taking off one
+final character and byte in each gives X=1,240 and Y=449.
+
 **[Exactly sixteen prices reach the five-extra-byte bound](PERIOD_FIVE.md)**
 With t=5 and X ≥ 357 the sharp bound is **4Y−X ≥ 535**.
 Equality occurs at 577 through 697 in steps of eight. At every

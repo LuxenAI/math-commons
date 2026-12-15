@@ -57,6 +57,8 @@ python3 period_m.py
 python3 period_l.py
 python3 period_four.py
 python3 period_five.py
+python3 period_56.py
+python3 period_56_points.py
 python3 period_zero.py
 python3 prefix_23.py
 python3 dot_starter.py
