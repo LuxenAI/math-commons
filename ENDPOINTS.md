@@ -328,3 +328,51 @@ above. The first of those 28 patterns has four S cells, 25 Byte
 words, 14 excess bytes, zero joins, at most seven d and five Kanji
 and no ASCII. The forward search required 2,763,117 visits. The
 reverse branch was excluded before traversal.
+
+## Five incoming queues for a final multibyte page
+
+Consider the forward search with every non-ASCII opening retained
+(flag 1, R = 100 or 104). A strict crossing on page 20 would finish
+the positive interval with an extra BD on the base side. No other
+assignment can follow without a new opening. The [recovery
+check](after_shift.py) finds only BD and EF BD BD as subsequent
+base leads with the same assignment. Neither can rotate ASCII or
+recover. The full payload must align, so no such crossing is possible.
+
+Allow every word on the final assignment, including changes between
+Byte and the native mode. Starting at alignment, enumerate all
+one-step endings with q+y=x. Undo earlier steps by matching y to
+the end of x+r, leaving a nonempty q. Include low-byte rotations.
+Dijkstra on these inverse arcs gives the complete list below. The
+numbers are the least remaining d.
+
+| Final assignment | Positive queues with their costs |
+|---|---|
+| 20 | EF BD (2), BD EF (2), EF BD BD EF (4) |
+| 29 | E4 (2), D1 (3) |
+
+Now suppose a single-byte page C is active, exactly 24 header bits
+remain, t is positive and none of t has been spent. A first retained
+Byte word growing the queue would already have spent t. Thus the
+start is native and cannot conceal omitted excess Byte words there.
+Another C would leave nowhere to spend t. The last group must use
+Byte on 20 or 29 because F and T cannot end the interval and a
+24-bit Kanji group has no Byte word. The transition costs all 24
+bits. At least one Byte word is required on the final page.
+
+Apply the [two-mark inequalities](PAIR_L.md) while still on C and
+the queue is high. No ASCII step is possible and a C word cannot
+align before the required final page. Charge 128d+1 for each C
+word. In place of the usual C terminal, seed every single byte,
+internal ordered pair and wrapping ordered pair of each queue in
+the table with 128 times its cost plus one. This charges the final
+page for only one Byte word. Every mark has a descendant in a seed
+at the transition. Each computed distance must be at most 128 times
+the remaining d allowance plus the remaining Byte count.
+
+Run `python3 before_multi.py`. The independent Python replay derives
+the five queues, checks local inequalities and compares all 2,626,560
+C++ table entries including the unused page 14. In the 654-L case
+with h=22, at least 18 cells retained, b=32, t=1, u=2, d≤7, k≤4
+and no ASCII, the forward traversal fell from 48,645,834 visits to
+18,064,186. Reverse visits stayed at 85. This tests one pattern.

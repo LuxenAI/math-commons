@@ -286,7 +286,7 @@ struct PairBound {
     vector<int> pairDist;
     static int key(int i,int j,int wrap) {return i*512+j*2+wrap;}
 
-    void build(const Index& rules,int dWeight,int kWeight,int step=1,const int* cert=nullptr) {
+    void build(const Index& rules,int dWeight,int kWeight,int step=1,const int* cert=nullptr,bool beforeMulti=false) {
         unit=step;
         weighted=bool(cert);
         if (cert) {
@@ -313,12 +313,30 @@ struct PairBound {
             if(p<0) throw runtime_error("Invalid queue weight");
             return p;
         };
+        if (beforeMulti) {
+            // One final Byte group remains, on 20 or 29. Include the
+            // full aligned inverse closures, charging one terminal word.
+            auto seed=[&](const string& q,int d){
+                int fee=dw*d+unit;
+                for(unsigned char c:q) one[c]=min(one[c],fee);
+                if(q.size()>1) {
+                    for(size_t i=1;i<q.size();i++)
+                        push((unsigned char)q[i-1],(unsigned char)q[i],0,fee);
+                    push((unsigned char)q.back(),(unsigned char)q.front(),1,fee);
+                }
+            };
+            seed("\xef\xbd",2);
+            seed("\xbd\xef",2);
+            seed("\xef\xbd\xbd\xef",4);
+            seed("\xe4",2);
+            seed("\xd1",3);
+        }
         for(auto& [x,row]:rules.exact) for(auto& e:row) {
             int p=price(e);
             unsigned char y=e.y[0],a=x[0],b=x.back();
             first[y].emplace_back(a,p);
             last[y].emplace_back(b,p);
-            if(x.size()>=2 && b==y) {
+            if(!beforeMulti && x.size()>=2 && b==y) {
                 one[a]=min(one[a],p);
                 if(x.size()==3) {
                     unsigned char q=x[1];
@@ -555,6 +573,12 @@ struct Tight {
 #endif
     const GBStart* finalPage=nullptr;
 #ifdef QR_REVPAIR
+    vector<PairBound> multiBounds;
+    void buildMultiPrices(const GBStart& gb) {
+        multiBounds.resize(25);
+        for(int p=3;p<=24;p++) if (p!=19 && p!=20)
+            multiBounds[p].build(gb.last[p],128,0,1,nullptr,true);
+    }
     vector<PairBound> reverseBounds;
     void buildReversePrices() {
         reverseBounds.resize(50);
@@ -832,6 +856,14 @@ struct Tight {
         // When every later word belongs to a final singleton page,
         // the same two-mark distances apply. Ignore mixed ASCII queues.
 #ifdef QR_REVPAIR
+        // A full interval cannot leave a strict crossing on page 20.
+        if (!reverse && lim.full==1 && s.headers==lim.headers && s.page==20 &&
+                r!="\xef\xbd" && r!="\xbd\xef" && r!="\xef\xbd\xbd\xef") return;
+        if (!reverse && lim.full==1 && lim.t && !s.t &&
+                s.headers+24==lim.headers && !multiBounds.empty() &&
+                ((s.page>=3 && s.page<=18) || (s.page>=21 && s.page<=24)) &&
+                all_of(r.begin(),r.end(),[](unsigned char c){return c>=128;}) &&
+                !multiBounds[s.page].allows(r,lim.d-s.d,0,lim.words-s.count)) return;
         if (reverse && !reverseBounds.empty() &&
                 (s.headers==lim.headers || s.headers+12==lim.headers) &&
                 ((s.page>=3 && s.page<=18) || (s.page>=21 && s.page<=24)) &&
@@ -1056,6 +1088,9 @@ struct Tight {
             if (e.x.size()>=z.size()) {
                 if (!e.x.starts_with(z) || !marked || n<lim.minimum || (j!=lim.headers && e.page))
                     return;
+#ifdef QR_REVPAIR
+                if (!reverse && lim.full==1 && e.page==20 && e.x.size()>z.size()) return;
+#endif
 #ifdef QR_HANZI
                 // Losing a 16-bit header alone leaves the associated
                 // declaration at an endpoint of the retained interval.
@@ -1338,6 +1373,7 @@ int main(int argc, char** argv) {
     ft.finalPage=&gb;
 #ifdef QR_REVPAIR
     rt.buildReversePrices();
+    ft.buildMultiPrices(gb);
 #endif
 #ifdef QR_ROUND
     backward.rev=true;

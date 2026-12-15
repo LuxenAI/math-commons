@@ -116,15 +116,20 @@ def distances(rules, seeds):
     return tuple(pair.get(seed, inf) for seed in seeds)
 
 
-def checked_distances(costs):
+def checked_distances(costs, targets=None):
     """Distances and local inequalities for any nonnegative edge costs."""
     assert all(cost >= 0 for _, _, cost in costs)
     single = [inf] * 256
     terminal_pairs = []
+    if targets is not None:
+        for q, cost in targets.items():
+            assert q and cost >= 0
+            for a in q:
+                single[a] = min(single[a], cost)
     by_first = defaultdict(list)
     by_last = defaultdict(list)
     for x, y, cost in costs:
-        if len(x) > 1 and x[-1] == y:
+        if targets is None and len(x) > 1 and x[-1] == y:
             # Alignment is x = q + y. The positive queue has length 1 or 2.
             for a in x[:-1]:
                 single[a] = min(single[a], cost)
@@ -152,6 +157,12 @@ def checked_distances(costs):
             pair[key] = value
             heappush(queue, (value, key))
 
+    if targets is not None:
+        for q, cost in targets.items():
+            for i, j in zip(q, q[1:]):
+                offer(i, j, False, cost)
+            if len(q) > 1:
+                offer(q[-1], q[0], True, cost)
     for i, j, cost in terminal_pairs:
         offer(i, j, False, cost)
         offer(j, i, True, cost)
@@ -182,7 +193,7 @@ def checked_distances(costs):
         return pair.get((i, j, wrap), inf)
 
     for x, y, cost in costs:
-        if len(x) > 1 and x[-1] == y:
+        if targets is None and len(x) > 1 and x[-1] == y:
             assert all(single[a] <= cost for a in x[:-1])
             if len(x) == 3:
                 assert dist(x[0], x[1], False) <= cost
@@ -195,6 +206,11 @@ def checked_distances(costs):
         for a in range(256):
             assert dist(x[-1], a, False) <= cost + dist(y, a, True)
             assert dist(a, x[0], True) <= cost + dist(a, y, False)
+    if targets is not None:
+        for q, cost in targets.items():
+            assert all(single[b] <= cost for b in q)
+            assert all(dist(i, j, False) <= cost for i, j in zip(q, q[1:]))
+            assert len(q) == 1 or dist(q[-1], q[0], True) <= cost
     return single, pair
 
 

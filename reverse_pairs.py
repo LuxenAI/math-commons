@@ -41,12 +41,12 @@ int main() {
 '''
 
 
-def distances(path):
+def distances(path, probe=PROBE):
     with TemporaryDirectory(dir=TMP) as work:
         exe = Path(work)/'pairs'
         run(['g++', '-std=c++20', '-O1', '-DQR_SHORT', '-DQR_HIGH',
              '-DQR_WIDTH', '-DQR_ROUND', '-DQR_REVPAIR', '-x', 'c++',
-             '-', '-I.', '-o', str(exe)], input=PROBE.encode(), check=True)
+             '-', '-I.', '-o', str(exe)], input=probe.encode(), check=True)
         with path.open('rb') as source:
             return array('i',check_output([str(exe)],stdin=source))
 
