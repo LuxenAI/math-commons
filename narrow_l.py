@@ -9,7 +9,7 @@ from onset import catalog
 from optimize import capacity
 
 
-FLOOR = 630
+FLOOR = 632
 
 
 def profiles():
@@ -20,7 +20,7 @@ def profiles():
     for y in range(lower('L'),FLOOR):
         # At most this much score remains after the retained interval.
         slack = 50*y-11*(8*((x+7)//8))-6*(4*x-3*z)-5642
-        assert slack < min(234,264,12*50)
+        assert slack < min(2*234,2*264,12*50)
         for j in range(76,y,4):
             for h in range(1,(y-j)//13+1):
                 n,rem = divmod(y-j-13*h,8)
@@ -32,16 +32,17 @@ def profiles():
                     if 50*j+24*h+174*t > slack+5642:
                         break
                     for u in range((slack+5642-50*j-24*h-174*t)//264+1):
-                        g = 32*n+40*h-24*(t+u)
-                        if g < x:
-                            continue
-                        for d in range(h+t+1):
-                            p = 8*(2*h+n)+15*(h+t-d)
-                            f = 50*y-11*g-6*p
-                            if p < 4*x-3*z or f < 5642:
+                        for a in range(min(slack//234,n-t)+1):
+                            g = 32*n+40*h-24*(t+u+a)
+                            if g < x:
                                 continue
-                            assert f==50*j+24*h+174*t+264*u+90*d
-                            yield y,j,h,t,u,d,n-t,g,f
+                            for d in range(h+t+1):
+                                p = 8*(2*h+n)+15*(h+t-d)+5*a
+                                f = 50*y-11*g-6*p
+                                if p < 4*x-3*z or f < 5642+234*a:
+                                    continue
+                                assert f==50*j+24*h+174*t+264*u+90*d+234*a
+                                yield y,j,h,t,u,d,n-t-a,g,f,a
 
 
 def labels():
@@ -75,31 +76,45 @@ def labels():
                     assert len(y)==1 and y!=b'\x83'
                 if a in (26,28,29):
                     assert len(y)>1
+                if a in (29,30) or 3<=a<=18 or 21<=a<=24:
+                    assert all(v>=128 for v in y)
     print('First pages, native row eligibility and halfwidth alternatives checked')
 
 
 def reduce_cases():
     count=Counter()
     tests=set()
-    for y,j,h,t,u,d,b,g,f in profiles():
+    for y,j,h,t,u,d,b,g,f,a in profiles():
         count[y]+=1
         # A declared single-byte page C is indispensable.
-        assert b > 2*t+d+u+(j-28)//12+2
+        assert b > 2*t+d+u+(j-28)//12+3
         if j in (76,88):
-            assert t+u<=8 and 13<=h<=29
+            assert not a and t+u<=9 and 10<=h<=29
         elif j in (80,92):
             # One GB2312 page, G and C. The two-mode case needs t>0.
             if (j==80)!=(t==0):
                 continue
             if d==0:  # A forward terminal must spend at least one d.
                 continue
-            tests.add((h+t,t,u,d,(g-1857)//3,(f-5642)//24,b-t))
+            spare=f-5642-234*a
+            assert spare<264
+            tests.add((h+t,t,u,d,(g-1857)//3+a,spare//24,b-t))
         elif j in (84,96):
             continue  # impossible header sum
+        elif j==100:
+            if t==0:
+                continue
+            assert (h,t,u,d,b,a)==(18,1,0,1,36,0)
+            assert h-(f-5642)//24>=16
         else:
-            assert j==100 and t==0
-    assert count=={626:4,627:10,628:19,629:44}
-    assert len(tests)==5
+            assert (j,h,t,u,b,a)==(104,19,0,0,35,0) and d<=1
+            assert h-(f-5642)//24>=15
+    assert count=={626:4,627:10,628:19,629:44,630:66,631:86}
+    # A case with the same lengths and weaker limits covers the other.
+    def covers(x,z):
+        return x!=z and x[0]==z[0] and x[-1]==z[-1] and all(
+            a>=b for a,b in zip(x[1:-1],z[1:-1]))
+    tests={z for z in tests if not any(covers(x,z) for x in tests)}
     print('Surviving arithmetic profiles',dict(count))
     return sorted(tests)
 
@@ -116,9 +131,9 @@ def verify():
     cases.write_text(''.join(' '.join(map(str,row))+'\n' for row in tests))
     with path.open() as data:
         result=check_output([str(binary),str(cases)],stdin=data,text=True)
-    assert result.splitlines()[-1]=='All five GB2312 cases excluded'
+    assert result.splitlines()[-1]=='All GB2312 cases excluded'
     print(result,end='')
-    print('Version 10-L needs at least 630 expanded bits')
+    print('Version 10-L needs at least 632 expanded bits')
 
 
 if __name__=='__main__':

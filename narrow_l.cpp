@@ -1,3 +1,5 @@
+#include <map>
+#include <tuple>
 // Small exact header patterns at the version 10-L boundary. See NARROW_L.md.
 #include <algorithm>
 #include <array>
@@ -51,7 +53,7 @@ struct ByteStart {
         if (hit) {
             ++marked;
             peak=max(peak,h);
-            if (h>=13) throw runtime_error("G segment might be long enough");
+            if (h>=10) throw runtime_error("G segment might be long enough");
         }
         if (h>=29) return;
         auto apply=[&](const Edge& e) {
@@ -84,7 +86,7 @@ struct ByteStart {
 
     void run() {
         for (auto& e:first) {
-            int left=8-(int(e.y.size())-1);
+            int left=9-(int(e.y.size())-1);
             if (e.y.starts_with(e.x))
                 check(e.y.substr(e.x.size()),e.mask,left,e.page,0,false);
             if (e.y.size()==e.x.size()+2 && e.y.substr(1,1)==e.x)
@@ -108,8 +110,8 @@ struct Limits {
     int cells, t, u, d, k, omitted, tail;
 };
 
-static bool nativeRow(const string& word) {
-    unsigned char v=word.at(0);
+static bool nativeRow(const string& word, bool reversed=false) {
+    unsigned char v=reversed ? word.back() : word.front();
     return (v>=0xa1 && v<=0xa4) || (v>=0xb0 && v<=0xfa);
 }
 
@@ -126,9 +128,24 @@ struct GBStart {
         return c.u<=lim.u && c.k<=lim.k && c.d<=lim.d && c.t<=lim.t;
     }
 
+    struct Entry {
+        string q;
+        Mask mask=0;
+        int page=0, left=0, d=0, k=0, u=0;
+    };
+    vector<Entry> cache=vector<Entry>(1<<20);
+
     bool suffix(const string& r, Cost c, int count, int page) {
+        if(count>=lim.tail || c.d>=lim.d || int(r.size())>2*(lim.tail-count))return false;
+        // Every real terminal on this page spends d>0.
         ++tails;
-        if (count>=lim.tail) return false;
+        int left=lim.tail-count;
+        uint64_t key=hash<string>{}(r) ^ (uint64_t(c.mask) + (uint64_t(64*page+left)<<32))*11400714819323198485ull;
+        auto& v=cache[(key^(key>>32))&(cache.size()-1)];
+        int d=lim.d-c.d,k=lim.k-c.k,u=lim.u-c.u;
+        if(v.page==page && v.left==left && v.mask==c.mask && v.d>=d && v.k>=k && v.u>=u && v.q==r)return false;
+        v={r,c.mask,page,left,d,k,u};
+
         bool found=false;
         last[page].next(r,[&](const Edge& e) {
             if (found) return;
@@ -205,8 +222,90 @@ static string unhex(const string& h) {
     return t;
 }
 
+// Two additional header patterns have no saved openings and just one
+// possible non-native base excess byte. Enumerate their whole interval.
+struct Tight {
+    struct Step {Edge e; int mode;};
+    unordered_map<string,vector<Step>> exact, longer;
+    vector<Step> start;
+    int headerCap, cells, minimum, singles;
+    int64_t visits=0;
+
+    void add(Edge e, int mode) {
+        bool h=e.x.size()==2 && (e.mask&(1u<<29)) && nativeRow(e.x,reverse);
+        e.k=e.x.size()==2 && (e.mask&(1u<<20));
+        e.d=int(e.x.size())-1-h-e.k;
+        if (e.page && e.y.size()>e.x.size()) start.push_back({e,mode});
+        if (e.byte && e.y.size()!=1) return;
+        if (e.page==0 && !reverse) return;
+        exact[e.x].push_back({e,mode});
+        for (size_t i=1;i<e.x.size();i++) longer[e.x.substr(0,i)].push_back({e,mode});
+    }
+
+    bool reverse;
+    explicit Tight(bool reversed):reverse(reversed) {}
+
+    struct State {
+        Mask mask;
+        int page, mode, headers, pairs, count, d;
+        bool marked;
+    };
+
+    map<tuple<string,Mask,int,int,int,int,int,bool>,int> memory;
+    void follow(const string& r, State s) {
+        auto key=make_tuple(r,s.mask,s.page,s.mode,s.headers,s.pairs,s.d,s.marked);
+        auto [position,inserted]=memory.emplace(key,s.count);
+        if(!inserted&&position->second<=s.count)return;
+        position->second=s.count;
+        ++visits;
+        auto extend=[&](const Step& t) {
+            const auto& e=t.e;
+            if ((s.mask&e.mask) || (!s.page && e.page)) return;
+            bool change=s.page!=e.page;
+            int j=s.headers+(change && e.page ? 12 : 0)
+                  +(change || s.mode!=t.mode ? (t.mode==13 ? 16:12):0);
+            bool marked=s.marked || e.dot;
+            if (j>headerCap || (!marked && j+(e.page==30 ? 0:28)+24>headerCap)) return;
+            int d=s.d+e.d;
+            int n=s.pairs+(!e.byte), m=s.count+e.byte;
+            if (d>1 || n>cells || m>singles) return;
+            if (n<minimum && e.byte && j+12>headerCap) return;
+            if (n<minimum && e.byte && e.page!=20 && e.page!=29 && j+24>headerCap) return;
+            auto z=r+e.y;
+            if (e.x.size()>=z.size()) {
+                if (e.x.starts_with(z) && marked && n>=minimum && j==headerCap)
+                    throw runtime_error("Unresolved short interval");
+            } else if (z.starts_with(e.x) && (reverse || d==0)) {
+                follow(z.substr(e.x.size()),{e.mask,e.page,t.mode,j,n,m,d,marked});
+            }
+        };
+        for (size_t i=1;i<=min(size_t(3),r.size());i++) {
+            auto it=exact.find(r.substr(0,i));
+            if (it!=exact.end()) for (auto& t:it->second) extend(t);
+        }
+        auto it=longer.find(r);
+        if (it!=longer.end()) for (auto& t:it->second) extend(t);
+    }
+
+    void run(int j) {
+        memory.clear(); headerCap=j;
+        cells=j==100 ? 18 : 19;
+        minimum=j==100 ? 16 : 15;
+        singles=j==100 ? 36 : 35;
+        visits=0;
+        for (auto& t:start) {
+            auto& e=t.e;
+            if ((e.byte && j!=100) || (!e.byte && j!=104)) continue;
+            if (e.y.size()!=2 || !e.y.starts_with(e.x)) continue;
+            follow(e.y.substr(e.x.size()),{e.mask,e.page,t.mode,t.mode==13?28:24,
+                   int(!e.byte),int(e.byte),e.d,e.dot});
+        }
+        cout<<"Headers "<<j<<" reverse "<<reverse<<" visits "<<visits<<endl;
+    }
+};
 int main(int argc, char** argv) {
     if (argc!=2) return 2;
+    Tight ft(false),rt(true);
     GBStart gb;
     ByteStart forward,backward;
     string x,y;
@@ -215,14 +314,17 @@ int main(int argc, char** argv) {
     size_t count=0;
     while (cin>>x>>y>>a>>b>>m>>k) {
         Edge e{unhex(x),unhex(y),m,a,b==4,bool(k)};
+        if (a) ft.add(e,b);
         forward.add(e);
         gb.add(e);
         reverse(e.x.begin(),e.x.end());
         reverse(e.y.begin(),e.y.end());
+        rt.add(e,b);
         backward.add(e);
         ++count;
     }
     if (!cin.eof() || count!=182170) return 3;
+    for (int j:{100,104}) {ft.run(j); rt.run(j);}
     forward.run();
     backward.run();
     ifstream tests(argv[1]);
@@ -232,6 +334,6 @@ int main(int argc, char** argv) {
         gb.run(v);
         ++cases;
     }
-    if (!tests.eof() || cases!=5) return 4;
-    cout<<"All five GB2312 cases excluded"<<endl;
+    if (!tests.eof() || cases<5) return 4;
+    cout<<"All GB2312 cases excluded"<<endl;
 }

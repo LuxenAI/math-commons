@@ -107,13 +107,13 @@ Those bounds also exclude 512. Greater count widths only raise prices.
 
 | Level | Floor from this calculation | Strongest combined floor | Version 4 capacity | Minimum version |
 |---|---:|---:|---:|---:|
-| L | 626 | 630 | 640 | 4–5 |
+| L | 626 | 632 | 640 | 4–5 |
 | M | 513 | 513 | 512 | **5** |
 | Q | 411 | 411 | 384 | **5** |
 | H | 324 | 326 | 288 | **5** |
 
 The independent short-input table remains stronger at H. A later
-[refinement](NARROW_L.md) raises the L floor to 630. The upper
+[refinement](NARROW_L.md) raises the L floor to 632. The upper
 end of every version range is backed by the two-reader decodes in
 `v10.py` and `v10_shorter.py`. These conclusions apply to the specified pair of encoder
 grammars. Historical priority has not been established.
