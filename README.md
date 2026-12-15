@@ -2,7 +2,7 @@
 
 Private reconstruction on a fresh workspace. The earlier private history
 was unavailable here. This checkout is standalone. Start with
-[the short results](results.md), [the exact price bound](STAIRCASE.md)
+[the short results](results.md), [the area theorem](VERSIONS.md), [the price bound](STAIRCASE.md)
 and [the broader fixed-input proof](PROJECTION.md).
 
 ## Reproduce
@@ -35,6 +35,11 @@ python3 bound352.py
 python3 implicit_global.py
 python3 midpoints.py
 python3 staircase.py
+python3 implicit_global.py --mixed
+python3 implicit_global.py --wide
+python3 long_prices.py
+python3 long_versions.py
+python3 area.py
 python3 projection.py
 python3 projection.py --all
 ```
@@ -42,7 +47,7 @@ python3 projection.py --all
 Use `--base` with the optimizer to get the comparison spelling. Remove
 `-a` from replay.py for the quick run. Two further experiments,
 `python3 envelope.py` and `python3 five.py`, check parts of a proposed
-long-input envelope. See ENVELOPE.md for its unresolved hypotheses.
+long-input envelope. See LONG_PRICES.md for the proof that supersedes this approach.
 They are independent of the completed results.
 
 ## Contract and domains

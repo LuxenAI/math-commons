@@ -1,5 +1,13 @@
 # Smaller QR symbols with fixed bytes
 
+**The sharp maximum area saving is 79.06%** between our two encoder
+grammars at fixed error correction. The [proof and table](VERSIONS.md)
+give lower bounds for all 160 combinations and matching examples in
+156. At L a synthetic example reaches the limit, shrinking from 177×177
+to 81×81 modules. It uses **4,643 bits instead of 22,504**, preserving
+the same 563 characters and 565 raw payload bytes. The [wide price
+bound](LONG_PRICES.md) rules out even one fewer bit in that cell.
+
 **A 1,848-bit input fits in 577 bits at correction level L.**
 It moves from version 9 to version 4. That cuts the grid from 53×53 to
 33×33, saving **61.23%** of the area. This is a synthetic stress test.
@@ -55,11 +63,6 @@ use these rules. A separate [two-reader calculation](PROJECTION.md)
 certifies the final prices even when the two decoders split bytes at
 different character boundaries.
 
-On a constructed stress test at L, the base uses **22,504 bits** in
-version 40. The expanded encoding uses **4,643 bits** in version 16,
-reducing grid area by **79.06%**. The construction changes how the same
-bytes are divided between Unicode characters. It is deliberately unusual.
-
 Replays cover all 160 version/level pairs, 14,028 fixed-width prices and
 7,014 wider reader lower bounds. The PNG checks use clean module centers
 for JavaScript and pure-symbol decoding for C++. Camera behavior is
@@ -67,6 +70,5 @@ untested. See [reproduction instructions](README.md).
 
 The [six-package review](PRIOR.md) found existing encoders that can
 produce some identical symbols. The proof is independently derived.
-Historical priority is unverified. The broader proposed envelope for long
-inputs remains conditional. This private checkpoint was rebuilt after the earlier
+Historical priority is unverified. This private checkpoint was rebuilt after the earlier
 cloud workspace became unavailable.

@@ -1,0 +1,81 @@
+"""Assemble the fixed-level matrix from the price proofs and verify area ratios."""
+import csv
+from fractions import Fraction
+from pathlib import Path
+
+import long_versions
+import small_versions
+from optimize import capacity, certify
+from projection import floor
+
+
+def ratio(base, expanded):
+    return Fraction((17+4*expanded)**2, (17+4*base)**2)
+
+
+def ten(level):
+    # A base symbol requiring v10 must fail at v9. The price at that
+    # width is a valid lower bound for every wider expanded width too.
+    cap = capacity(9, level)
+    if cap >= 968:
+        y = 8*((cap+40)//32)+113
+    else:
+        assert cap == 800
+        y = next(p for p, x in enumerate(small_versions.bounds()) if x > cap)
+    return long_versions.least_level_version(y, level), y
+
+
+def records():
+    short = Path('out/short-versions')
+    short.mkdir(parents=True, exist_ok=True)
+    for level in 'LMQH':
+        for b in range(1, 11):
+            if b == 1:
+                t, raw = '0', b'0'
+                v, base, original = certify(t, raw, level, False)
+                w, new, reduced = certify(t, raw, level, True)
+                x, y = base.bits, new.bits
+                assert v == w == 1 and x == y == floor(t, raw, 0) == 18
+            elif b == 10:
+                w, y = ten(level)
+                yield level, b, w, y, '', '', '', '', ''
+                continue
+            else:
+                x, y, w, original, reduced = small_versions.row(level, b)
+                t, raw = small_versions.example(y)
+            (short/f'{level}{b}-base.png').write_bytes(original)
+            (short/f'{level}{b}-expanded.png').write_bytes(reduced)
+            yield level, b, w, y, x, w, y, t, raw.hex()
+    for level, b, x, w, y, t, h in long_versions.rows():
+        yield level, b, w, y, x, w, y, t, h
+
+
+def check():
+    cells = {(l,b): rest for l,b,*rest in records()}
+    assert len(cells) == 160
+    with Path('out/versions.csv').open('w', newline='') as stream:
+        table = csv.writer(stream)
+        table.writerow(['level','base_version','version_floor','price_floor',
+                        'example_base_bits','example_version','example_bits','text','hex'])
+        for l in 'LMQH':
+            for b in range(1, 41):
+                table.writerow([l,b,*cells[l,b]])
+    for l in 'LMQH':
+        best = min(ratio(b, cells[l,b][0]) for b in range(1,41))
+        hits = [(b, cells[l,b][0]) for b in range(1,41) if ratio(b,cells[l,b][0]) == best]
+        assert all(cells[l,b][3] == w for b,w in hits)
+        print(l, hits, best, f'{100*float(1-best):.6f}%')
+        assert (best >= Fraction(729,3481) and
+                (l != 'L' or hits == [(40,16)] and best == Fraction(729,3481)))
+    for b in range(1,41):
+        entries = []
+        for level in 'LMQH':
+            w,y,x,aw,ay,*_ = cells[level,b]
+            entries.append(('' if (w,y)==(aw,ay) else '≥')+f'{w} / {y}')
+        print('|', b, '|', ' | '.join(entries), '|')
+
+
+if __name__ == '__main__':
+    if not __debug__:
+        raise RuntimeError('Enable assertions')
+    check()
