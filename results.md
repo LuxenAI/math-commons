@@ -8,6 +8,12 @@ to 81×81 modules. It uses **4,643 bits instead of 22,504**, preserving
 the same 563 characters and 565 raw payload bytes. The [wide price
 bound](LONG_PRICES.md) rules out even one fewer bit in that cell.
 
+A [new inequality](BRIDGE.md) uses two base prices for the same input,
+X at versions 1–9 and Z at 10–26. Any expanded spelling with a declared
+non-strict Hanzi cell needs **Y ≥ ceil((13X − 6Z + 2,494) / 22)** bits.
+The constant is attained. Combining this with the other cases raises
+the version 10 floors to 613, 504 and 402 bits at L, M and Q.
+
 **A 1,848-bit input fits in 577 bits at correction level L.**
 It moves from version 9 to version 4. That cuts the grid from 53×53 to
 33×33, saving **61.23%** of the area. This is a synthetic stress test.

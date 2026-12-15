@@ -3,6 +3,7 @@ import csv
 from fractions import Fraction
 from pathlib import Path
 
+import bridge
 import long_versions
 import small_versions
 import v10
@@ -23,6 +24,7 @@ def ten(level):
     else:
         assert cap == 800
         y = next(p for p, x in enumerate(small_versions.bounds()) if x > cap)
+    y = max(y, bridge.lower(level))
     return long_versions.least_level_version(y, level), y
 
 

@@ -39,6 +39,8 @@ python3 implicit_global.py --mixed
 python3 implicit_global.py --wide
 python3 long_prices.py
 python3 long_versions.py
+python3 v10_lower.py
+python3 bridge.py
 python3 v10.py
 python3 area.py
 python3 projection.py
