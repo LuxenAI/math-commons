@@ -2166,6 +2166,13 @@ struct Tight {
     }
 #ifdef QR_FULL76
     static bool complete76(Pattern v) {
+#if QR_FULL76 == 550 && QR_NARROW == 1457
+        // ENDPOINTS.md. Only two original native cells are possible
+        // by residue mod 4. Even a 12-bit loss would give X <= 1452.
+        if (v.headers==76 && !v.full && !v.ascii && v.cells==2 &&
+                v.minimum==1 && v.words==39 && v.t==17 && !v.u && v.d==7 && v.k==2)
+            return true;
+#endif
         // A flag-zero profile with at least two required native cells
         // cannot absorb the loss of 24 bits. See SHORT_LABELS.md.
         return v.headers==76 && (v.full==2 ||

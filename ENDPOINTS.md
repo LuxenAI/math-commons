@@ -1212,3 +1212,44 @@ the full exclusion. The archive includes a [shorter coverage
 check](out/replay-endpoints-663.txt) from `python3 replay_endpoints.py`
 and the [160-case summary](out/replay-area-663.txt) from
 `python3 area.py`.
+
+## Excluding 550 bits at M
+
+**The general minimum for a strict 10-M input is between 551 and
+554 bits.** The [554-bit witness](554_M.md) uses 44 characters
+and 63 bytes. Keep the same raw bytes, Unicode text and level M
+when changing grammars. This result transfers to the declared
+paired comparison by the [divergence bound](PAIRED_BITS.md).
+
+The 550-bit arithmetic above gives 4,568 retained header patterns
+and 458 GB tests. The [full-opening tests](FULL128.md) resolve
+rows 5, 8 and 12. The [single missing opening](ASCII6.md)
+resolves row 419. All four were checked afresh in both directions.
+
+For row 4,560 the retained opening cost is 76. There is no ASCII
+and there are at most 39 non-ASCII Byte words. Its native count
+is two before allowing for hidden Hanzi cells. There can be at
+most two such extra cells by the [omission calculation](additional.py).
+For the original opening sum J and native count h we have
+
+    550 = J + 13h + 8(b + t).
+
+Since J is a multiple of four, h is 2 modulo 4. In the range 2
+through 4 this forces h = 2. If any opening were missing, J ≥ 88.
+The strict narrow all-Byte cover would then cost at most
+
+    16 × 2 + (550 − 26 − 88) + 24 × (2 + 39) = 1,452.
+
+This is below the required 1,457. Thus all openings are present
+despite the low retained minimum. Use the same three-segment tests
+as for [complete 76-bit profiles](SHORT_LABELS.md). The checker
+uses this refinement only for this exact profile and price. The
+final nine rows and GB tests were run in a separate batch.
+
+The [saved search](out/replay-M550.txt) accounts for 1,125,624,833
+forward and 1,956,830,521 reverse visits, including nine retries
+using exact Byte counts. All GB cases are excluded. Run
+`python3 expanded_prices.py --case M 550 --tight` for a fresh
+traversal. Run `python3 replay_endpoints.py` to regenerate the
+two [ordered lists and audit the transcript](out/replay-endpoints-551.txt).
+Run `python3 area.py` to check the [160 price floors](out/replay-area-551.txt).

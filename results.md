@@ -204,8 +204,8 @@ now fits a single 40-L symbol. This opt-in search uses a broader
 set of mode and ECI combinations than the two original grammars.
 Other readers and historical priority remain unverified.
 
-**[550–554 bits at 10-M under the original rules](ENDPOINTS.md#excluding-549-bits-at-m)**
-The full 549-bit exclusion passed in both directions.
+**[551–554 bits at 10-M under the original rules](ENDPOINTS.md#excluding-550-bits-at-m)**
+The full 550-bit exclusion passed in both directions.
 [Fixing 11 characters and 22 bytes](PREFIX_M11.md) of the
 554-bit input forces 554 for every extension first fitting 10-M.
 
@@ -357,8 +357,8 @@ excludes the whole set of contacts with the same relevant counts.
 
 **[Two improved version 10 lower bounds](ENDPOINTS.md#excluding-662-bits-at-l)**
 For an optimized base first fitting version 10, the expanded price
-is now bounded between **663 and 681 at L** and **550 and 554 at M**.
-The [L replay](out/replay-L662.txt) and [M replay](out/replay-M549.txt)
+is now bounded between **663 and 681 at L** and **551 and 554 at M**.
+The [L replay](out/replay-L662.txt) and [M replay](out/replay-M550.txt)
 exclude the previous lower endpoints across all segment orders.
 The remaining gaps are open.
 
@@ -800,7 +800,7 @@ bytes with a version 10-L base. The general minimum lies between
 the optimized base needs version 10-M. The attaining input keeps
 44 characters and 63 bytes. The base misses version 9 by three bits
 and fits version 10 by one. Both readers confirmed the 37×37 result.
-The [general floor](ENDPOINTS.md#excluding-549-bits-at-m) is 550.
+The [general floor](ENDPOINTS.md#excluding-550-bits-at-m) is 551.
 
 **[684 bits for a version 10-L input](684_L.md).** Both encoders
 preserve all 54 characters and 83 bytes. The base would need 1,857
@@ -912,12 +912,12 @@ cases. The three remaining bit counts start from version 10 at L, M and Q.
 the grid from 57×57 to 37×37 modules. Each row asks for the fewest
 unpadded bits across inputs whose base encoding needs version 10.
 The [new proof at H](H350.md) makes 350 bits exact. The gaps at
-L, M and Q are 20, 5 and 12 bits respectively.
+L, M and Q are 18, 3 and 10 bits respectively.
 
 | Level | Version 4 capacity | Lower bound | Smallest verified example | Earlier example |
 |---|---:|---:|---:|---:|
 | L | 640 | 663 | 681 | 684 |
-| M | 512 | 550 | 554 | 608 |
+| M | 512 | 551 | 554 | 608 |
 | Q | 384 | 450 | 460 | 463 |
 | H | 288 | 350 | **350** | 354 |
 

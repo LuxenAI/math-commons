@@ -45,7 +45,7 @@ open questions about version 10 are common to the two grammars.
 | Base | Current price interval | Minimum for divergent plans from this inequality |
 |---|---:|---:|
 | 10-L | 663–681 | 972 |
-| 10-M | 550–554 | 872 |
+| 10-M | 551–554 | 872 |
 | 10-Q | 450–460 | 772 |
 
 Run `PYTHONPATH=.deps:. python3 -B paired_bits.py` after the

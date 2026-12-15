@@ -1,10 +1,14 @@
-"""Audit saved 660–662 L, 548–549 M and 448–449 Q coverage. Use expanded_prices.py to rerun traversal."""
+"""Audit saved 660–662 L, 548–550 M and 448–449 Q coverage. Use expanded_prices.py to rerun traversal."""
 from hashlib import sha256
 from pathlib import Path
 
 from expanded_prices import cases
 
 CHECKS = (
+    ('M', 550, 4568, 458, 9, (1125624833, 1956830521),
+     'eb31f40225541ff0fc35cff4f30812278b064117655d878d349e5f86288df6ed',
+     '27115d6c631b05c41b72b0dc0fd7a4f98bcf1cd5596501b8f4de462d670982f9',
+     '3165400807022286f425334092440ebb1f1ed95b96d1a77771b8ea4a98bbad1e'),
     ('L', 662, 3418, 488, 0, (2019982564, 2522381006),
      'ae50135833be9a7b2f01d085e72553fbb7c875d8e7b4c9b36d1222aab9ef8f12',
      'a12a68c00c97368674aef7f9e83bd5528d9308d74bc707473f1024b5f931f4c3',
