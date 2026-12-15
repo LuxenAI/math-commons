@@ -1,5 +1,14 @@
 # Smaller QR symbols with fixed bytes
 
+**[361 bits with an unrestricted opening](DIRECT16.md).**
+With a direct single-byte exit after shared Hanzi, no ASCII in the
+suffix and three units of base excess from the middle dot onward,
+361 bits is the least complete price. The attaining example
+preserves all 29 characters and 34 payload bytes. Its optimized
+base takes 776 bits at Q. The expanded price also equals the
+independent fixed-input projection. At Q the side drops from
+49 to 33 modules.
+
 **[Seven exact prices by entry length](ENTRY_SPAN.md).** With
 three units of base excess and no ASCII from the dot through a
 direct ending, a lead of four to ten bytes requires 15, 19, 24,
