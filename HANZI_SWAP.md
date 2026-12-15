@@ -57,6 +57,7 @@ This certifies the fixed-input prices and an upper bound on the
 minimum across inputs with a version 10-Q base.
 
 The [four-segment proof](SWAP_PRICE.md) now excludes every price
-below 460 for this order at Q, even with initial or final alignment.
+below 460 for this order at Q, even with initial or final alignment,
+ASCII in the Byte segments and extra ASCII-only segments at both ends.
 The [Java comparison](PRIOR.md) checks the difference between
 preserving the text alone and preserving every payload byte.

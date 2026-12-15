@@ -9,6 +9,7 @@ using namespace std;
 constexpr int INF=1<<25,GB=1<<29,SJ=1<<20;
 int X=1057,Z=1232;
 int Y,B;
+bool asciiEnds=false;
 using Byte=unsigned char;
 struct Edge{string x,y;int pages;bool hanzi,dot;};
 using Group=array<vector<Edge>,256>;
@@ -120,10 +121,26 @@ void put(Layer &out,State const &u,int paid,Edge const &e,int phase,bool termina
 }
 // Lower bound on the middle saving already required from a processed suffix.
 struct Budget {
-    int s,h,m,dx0,dz0;
+    int s,h,m,dx0,dz0,extra=0;
     Budget(int u,int n,int count):s(u),h(n),m(count),
-        dx0(40*n+32*count+8*B+24*u-X),dz0(48*n+40*count+8*B+32*u-Z){}
+        dx0(40*n+32*count+8*B+24*u-X),dz0(48*n+40*count+8*B+32*u-Z){
+        if(asciiEnds){
+            int q=Y-104-13*n-8*(count+B);
+            assert(q>=8);
+            // One extra Byte header can attach ASCII to a pure native
+            // U edge. A two-byte UTF-8 terminal shortens to a singleton.
+            extra=q+12*(B>2*u);
+        }
+    }
     int need(int dx,int excess)const{
+        if(asciiEnds){
+            // Combine a narrow copy bound and a lower bound on Z-X.
+            // Give future joins j and pure Kanji cells k the largest
+            // possible 8j+k subject to 24j+3k <= L and k <= excess.
+            int a=dx0-dx,L=a+extra;
+            if(L<0)return INF;
+            return dz0-5*excess-a-min(L/3,8*(L/24)+excess);
+        }
         if(dx>dx0)return INF;
         int a=dx0-dx;
         int joins=a/24;
@@ -138,16 +155,17 @@ void prepare(int s){
     for(auto &table:need)for(auto &row:table)fill(begin(row),end(row),INF);
     for(auto &table:tail)for(auto &row:table)fill(begin(row),end(row),INF);
     fill(begin(last),end(last),0);
-    for(int n=2;13*n+104+8*B+8<=Y;n++){
+    int limit=Y-8*asciiEnds;
+    for(int n=2;13*n+104+8*B+8<=limit;n++){
         assert(n<H);
-        for(int m=1;13*n+104+8*B+8*m<=Y;m++){
+        for(int m=1;13*n+104+8*B+8*m<=limit;m++){
             Budget b(s,n,m);
-            if(b.dx0<0)continue;
-            assert(b.dx0<D);
+            if(b.dx0+b.extra<0)continue;
+            assert(b.dx0+b.extra<D);
             last[n]=m;
             for(int i=0;i<=n;i++)for(int q=0;q<=B-s+i;q++){
                 assert(q<R);
-                for(int x=0;x<=b.dx0;x++){
+                for(int x=0;x<=b.dx0+b.extra;x++){
                     int v=b.need(x,q+n-i);
                     need[i][q][x]=min(need[i][q][x],v);
                     if(i==n)tail[n][q][x]=min(tail[n][q][x],v);
@@ -197,7 +215,10 @@ void finish(const Layer &seeds,int s,int n,int page){
         Budget b(s,n,m);
         for(auto &[k,z]:done){
             contacts++;
-            if(k.dx+closed(k.run,k.mask)<=b.dx0 && z>=b.dz0){
+            // This test only identifies control paths. For every exclusion
+            // the Python verifier requires zero raw contacts above.
+            int suffix=asciiEnds?8:0;
+            if(k.dx+closed(k.run,k.mask)<=b.dx0+suffix && z>=b.dz0+suffix){
                 cout<<"Survivor "<<s<<" "<<n<<" "<<page<<" "<<m<<" "<<k.dx+closed(k.run,k.mask)<<" "<<z<<endl;
                 if(Y<460)exit(3);
             }
@@ -257,11 +278,14 @@ void plan(int biggest){
     }
 }
 int main(int argc,char**argv){
-    assert(argc==6);
+    assert(argc==6 || (argc==7 && string(argv[6])=="ascii"));
+    asciiEnds=argc==7;
     pairs.load(argv[5]);
     Y=stoi(argv[1]);
     // Reserve an aligned, undeclared Latin-1 initial word.
     if(Y==451){X-=20;Z-=28;}
+    // Positive control appends one lowercase z to the U segment.
+    if(asciiEnds && Y==468){X=1070;Z=1238;}
     int biggest=stoi(argv[2]);
     assert(biggest<=bmax);
     read();
