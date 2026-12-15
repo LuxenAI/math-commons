@@ -194,6 +194,8 @@ def search(level,y,*,tight=False,subset=None):
         flags.append('-DQR_CYCLIC_G')
     if y>={'Q':446,'M':546,'L':657}.get(level,10000):
         flags.append('-DQR_ISOLATED16')
+    if y>={'Q':447,'M':547,'L':658}.get(level,10000):
+        flags.extend(['-DQR_SPAN35','-DQR_PRE30'])
     tag='expanded-'+level+str(y)
     if subset is not None:
         tag+=f'-rows-{start}-{stop}'

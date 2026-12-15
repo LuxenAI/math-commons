@@ -5,6 +5,10 @@
 #include <queue>
 #ifdef QR_SPAN35
 #include <sstream>
+#ifdef QR_PRE30
+#include <set>
+#include <tuple>
+#endif
 #endif
 #include <cstdint>
 #include <fstream>
@@ -611,9 +615,13 @@ struct Prices {
             throw runtime_error("Invalid span35 data");
     }
 };
+const Prices& data35() {
+    static const Prices prices;
+    return prices;
+}
 bool allows(const string& q,int d,int m,bool marked) {
     if (m>35 || d<4 || d>5) return true;
-    static const Prices prices;
+    auto& prices=data35();
     if (d==5) {
         if (q.find_first_not_of(prices.letters)!=string::npos) return true;
     } else {
@@ -623,6 +631,40 @@ bool allows(const string& q,int d,int m,bool marked) {
     auto it=t.find(q);
     return it!=t.end() && it->second<=m;
 }
+#ifdef QR_PRE30
+using Table=unordered_map<string,int>;
+Table earlier(const Index& rules) {
+    // Four remaining d and no joins. A preceding Byte phase may
+    // spend one d only when the S and final C tail spend three.
+    array<vector<const Edge*>,256> incoming;
+    for (auto& [x,group]:rules.exact)
+        if (all_of(x.begin(),x.end(),[](unsigned char c){return c>=128;}))
+            for (auto& e:group) if (e.d<=1)
+                incoming[(unsigned char)e.y[0]].push_back(&e);
+    using State=tuple<string,Mask,int>;
+    array<vector<State>,31> layer;
+    for (auto& [q,m]:span37::before)
+        if (m<=30 && all_of(q.begin(),q.end(),[](unsigned char c){return c>=128;}))
+            layer[m].emplace_back(q,0,3);
+    for (auto& [q,m]:data35().table[0][0]) if (m<=30)
+        layer[m].emplace_back(q,0,4);
+    set<State> seen;
+    Table result;
+    for (int m=1;m<=30;m++) {
+        for (auto& s:layer[m]) {
+            auto& [q,mask,d]=s;
+            result.emplace(q,m);
+            if (m==30 || !seen.insert(s).second) continue;
+            for (auto* e:incoming[(unsigned char)q.back()]) {
+                if (d+e->d<=4 && !(mask&e->mask))
+                    layer[m+1].emplace_back(e->x+q.substr(0,q.size()-1),e->mask,d+e->d);
+            }
+        }
+        layer[m].clear();
+    }
+    return result;
+}
+#endif
 }
 #endif
 
@@ -811,6 +853,9 @@ struct Tight {
     }
 #endif
 #ifdef QR_SPAN35
+#ifdef QR_PRE30
+    array<span35::Table,25> pre30;
+#endif
     vector<PairBound> mixed;
     void buildMixed() {
         Index rules[25];
@@ -835,6 +880,17 @@ struct Tight {
 #endif
     void follow(const string& r, State s) {
 #ifdef QR_SPAN35
+#ifdef QR_PRE30
+        if (!reverse && finalPage && !s.marked && s.headers+52==lim.headers &&
+                (s.page==4 || s.page==6 || s.page==7 || s.page==22) &&
+                lim.d-s.d==4 && lim.ascii==s.ascii && lim.u==s.u &&
+                lim.words-s.count<=30 &&
+                all_of(r.begin(),r.end(),[](unsigned char c){return c>=128;})) {
+            auto& tab=pre30[s.page];
+            if (tab.empty()) tab=span35::earlier(finalPage->last[s.page]);
+            if (!span37::allows(tab,r,lim.words-s.count)) return;
+        }
+#endif
         if (!reverse && s.headers+24==lim.headers) {
             if (!s.marked && s.page==30 && s.ascii==lim.ascii &&
                     !span35::allows(r,lim.d-s.d,lim.words-s.count,false)) return;
