@@ -1,4 +1,4 @@
-"""Thirteen essential declarations for a scalar offset. See QUEUE_FLOOR.md."""
+"""Fourteen essential declarations for a scalar offset. See QUEUE_FLOOR.md."""
 from collections import defaultdict
 from functools import cache
 from itertools import product
@@ -11,7 +11,7 @@ from optimize import HEADER
 
 
 SINGLE = SET-{20,25,26,28,29,30}
-SURVIVE = (1,10,36,130,480,1914,8368,38567,168563)
+SURVIVE = (1,10,36,130,480,1914,8368,38567,172683)
 
 
 @cache
@@ -32,7 +32,8 @@ def audit(words):
         assert 0<ord(c)<128
         assert all(whole(e,c.encode())==c for e in SET-{25})
     for e in SINGLE:
-        assert not starters({whole(e,bytes([a])) for a in range(256)})
+        page = {whole(e,bytes([a])) for a in range(256)}
+        assert not starters(page) and not page&set('蠕寰宠')
     labels = 0
     for c,_ in alphabet():
         for e,x in units(c).items():
@@ -154,6 +155,21 @@ def canon(q):
     return min(q[i:]+q[:i] for i in range(len(q)))
 
 
+def reverse26(words,targets):
+    # Read the final complete native words backwards from an aligned end.
+    pairs = defaultdict(set)
+    for c,m,x in words:
+        pairs[x].add(c)
+    tails = {(c,d) for c in targets for d in pairs[c.encode()[-2:]]}
+    assert tails=={('漯','集'),('蓿','徳')}
+    middle = {(c,d,f) for c,d in tails
+              for f in pairs[d.encode()[-1:]+c.encode()[:-2]]}
+    assert middle=={('蓿','徳','宠')}
+    assert pairs['徳'.encode()[:-1]]==set('蠕寰')
+    assert all(not pairs[c.encode()[-2:]] for c in '蠕寰宠')
+    return {canon('蠕宠'),canon('寰宠')}
+
+
 def symbolic_tail():
     # One exceptional growing queue after eight blocks.
     assert transitions('·',15,b'')-{('·',b'')}=={('”¤',b'')}
@@ -161,7 +177,7 @@ def symbolic_tail():
     for c in chars:
         assert transitions(c,15,b'')-{(c,b'')}==({('”±',b'')} if c=='”' else set())
     assert not starters(chars)
-    for e in (20,25,28,29,30):
+    for e in SET-{26}:
         seen = set(chars)
         todo = list(seen)
         while todo:
@@ -191,10 +207,10 @@ def advance(queues,n):
             for e,d,p in starts(c):
                 if n==8 and e==15 and q=='·×':
                     continue  # separate unbounded case
-                if n==9 and e in SINGLE and not starters(q):
+                if n==9 and e in SINGLE and len(q)>=4 and not starters(q):
                     continue  # cannot reach a target in the remaining blocks
-                if n==10 and e!=26:
-                    continue  # other assignments already tested backwards
+                if n==10 and (e in SINGLE or (e!=26 and len(q)>4)):
+                    continue  # cannot get down to a target of length at most two
                 banks[e].add((q[i+1:]+q[:i]+d,p))
     for e,seen in banks.items():
         todo = list(seen)
@@ -203,6 +219,8 @@ def advance(queues,n):
             if not p:
                 assert q
                 result.add(canon(q))
+            if n==9 and e in SINGLE and len(q)>=4 and not starters(q):
+                continue  # all future changes in this block exceed four
             for d,t in transitions(q[:1],e,p):
                 state = (q[1:]+d,t)
                 if state not in seen:
@@ -215,13 +233,13 @@ def prices():
     for i,j in product(range(3),repeat=2):
         _,m = charges(i,j)
         assert min(m[1],m[2])>=m[8] and m[13]>m[8]
-        # At least 13 declarations, 3 H segments and another 11
+        # At least 14 declarations, 3 H segments and another 12
         # essential data segments including the final Kanji.
-        extra = 13*12*B[i]+3*m[13]+11*m[8]
+        extra = 14*12*B[i]+3*m[13]+12*m[8]
         h = HEADER[13][j]
         k = HEADER[8][j]
         cheapest = min(k+13,HEADER[1][j]+7,HEADER[2][j]+11)
-        floor = 13*12+2*(h+13)+10*cheapest+h+k+39
+        floor = 14*12+2*(h+13)+11*cheapest+h+k+39
         print('Widths',i,j,'Y at least',floor,'and',B[i],'Y >=',A,'X +',extra)
 
 
@@ -233,6 +251,8 @@ def verify():
     assert two==set('豈姣粂崖漯蓿')
     assert three==two|set('考蕉邯驼')
     print('Singleton targets',sorted(two),sorted(three))
+    three.update(reverse26(words,two))
+    print('Additional targets',sorted(q for q in three if len(q)==2))
     symbolic_tail()
     queues = {'±'}
     for n,expected in enumerate(SURVIVE,1):
@@ -241,8 +261,8 @@ def verify():
         assert not queues&three and len(queues)==expected
         print('Blocks',n,'queues',len(queues),'maximum length',max(map(len,queues)))
     extra = advance(queues,10)
-    assert not extra&two
-    print('Tenth block on 26',len(extra),'queues with no two-block finish')
+    assert not extra&three and len(extra)==314788
+    print('Tenth block',len(extra),'queues with no three-block finish')
     prices()
 
 

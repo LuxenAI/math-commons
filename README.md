@@ -16,7 +16,7 @@ destination versions. The [aggregate area proof](AGGREGATE.md)
 allows intermediate positions to differ anywhere in the symbol.
 The [whole-symbol count bound](COUNT_FLOOR.md) compares against the
 expanded optimizer for words admitting declared copies. The
-[queue analysis](QUEUE_FLOOR.md) proves at least 13 essential declarations.
+[queue analysis](QUEUE_FLOOR.md) proves at least 14 essential declarations.
 
 Private reconstruction on a fresh workspace. The earlier private history
 was unavailable here. This checkout is standalone. Start with
