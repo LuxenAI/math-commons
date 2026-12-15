@@ -7,6 +7,16 @@ becomes [25-L](out/pulse-exit/exit-34-L-paired.png). The independent
 joint lower bound is 10,174 bits for versions 10–26. Both readers
 pass, with 34 data bits left.
 
+**[Four characters ahead in a complete QR](LEAD_FOUR.md)**
+
+A [40-L](out/lead-four/four-14-L-previous.png) symbol becomes
+[30-L](out/lead-four/four-14-L-paired.png) on the same 589 characters
+and 1,174 bytes. The whole-input minimum is 13,869 bits at wide
+widths. The [setup theorem](LEAD_SETUP.md) gives 2,502 bits after
+the euro marker for the prescribed four-character lead with
+nondecreasing lead. The example attains it. Even allowing 842
+additional decoder labels does not lower that price.
+
 **[An exact fit with all five QR modes](ALL_MODES.md)**
 
 A separate example goes from 40-L to 26-L. The [smaller grid](out/exact-fill/full-36-L-paired.png)
