@@ -18,13 +18,15 @@ static string unhex(const string& h) {
 }
 using Index=unordered_map<string,vector<Rule>>;
 int band=0;
+bool kanji=false, allowCross=false;
+int endpoint() {return kanji ? 20 : 29;}
 int header(int m) {
     if(m==4) return band ? 20 : 12;
     return (m==13?16:12)+2*band;
 }
 struct Node { string q; int a,m,hit; };
 int cap=104;
-// Before a terminal on page 29 the positive lead is determined.
+// Enumerate all terminal leads for the specified final Byte assignment.
 // Charge the suffix without its very first opening.
 using Prices=unordered_map<string,int>;
 Prices invert(const vector<Rule>& data,bool rev) {
@@ -47,10 +49,12 @@ Prices invert(const vector<Rule>& data,bool rev) {
         if(rev) { reverse(x.begin(),x.end());reverse(y.begin(),y.end()); }
         whole[y].push_back(r);
         for(size_t i=1;i<y.size();i++) partial[y.substr(i)].push_back(r);
-        if(r.a==29 && r.m==4 && x.size()>y.size() && x.ends_with(y))
-            put(x.substr(0,x.size()-y.size()),r,16);
+        if(r.a==endpoint() && r.m==4)
+            for(size_t i=1;i+y.size()<=x.size();i++)
+                if((allowCross || i+y.size()==x.size()) && x.substr(i,y.size())==y)
+                    put(x.substr(0,i),r,8*y.size());
     }
-    for(int p=16;p<=cap;p++) for(auto& s:by[p]) {
+    for(int p=8;p<=cap;p++) for(auto& s:by[p]) {
         auto& r=s.q;
         if(dist.at(r+char(s.a)+char(s.m))!=p)continue;
         answer.emplace(r,p);
@@ -77,7 +81,7 @@ Prices invert(const vector<Rule>& data,bool rev) {
     return answer;
 }
 void search(const vector<Rule>& data,bool rev,bool last,bool single=false) {
-    int limit=238+4*(header(4)-12)+2*band;
+    int limit=kanji ? (allowCross?201:241) : 238+4*(header(4)-12)+2*band;
     Prices lower;
     if(last)lower=invert(data,rev);
     Index exact,part;
@@ -91,11 +95,11 @@ void search(const vector<Rule>& data,bool rev,bool last,bool single=false) {
         int need=8*((int(q.size())+1)/2);
         if(last) {
             if(r.a==0) return;
-            need=max(need,16+(r.a==29 && r.m==4?0:header(4)+12*(r.a!=29)));
+            need=max(need,(kanji?8:16)+(r.a==endpoint() && r.m==4?0:header(4)+12*(r.a!=endpoint())));
         }
         if(!hit) {
             if(r.a==0) return;
-            need=max(need,13+(r.a==30?0:header(13)+12)+header(4)+(last?36:rev?16:28));
+            need=max(need,13+(r.a==30?0:header(13)+12)+header(4)+(last && !kanji?36:rev && !last?16:28));
         }
         if(price+need>=best) return;
         if(last && price+cap>=limit) {
@@ -134,7 +138,8 @@ void search(const vector<Rule>& data,bool rev,bool last,bool single=false) {
                 if(cost>=best) return;
                 string z=q+r.y;
                 if(z.size()<=r.x.size()) {
-                    if(!(hit || r.hit) || !r.x.starts_with(z) || (last && (r.a!=29 || r.m!=4))) return;
+                    if(!(hit || r.hit) || !r.x.starts_with(z)) return;
+                    if(last && (r.a!=endpoint() || r.m!=4 || (!allowCross && z!=r.x)))return;
                     best=cost;
                 } else if(z.starts_with(r.x))
                     put(z.substr(r.x.size()),r,hit||r.hit,cost);
@@ -156,7 +161,12 @@ void search(const vector<Rule>& data,bool rev,bool last,bool single=false) {
 }
 int main(int argc,char** argv) {
     assert(argc==1 || argc==2);
-    if(argc==2) band=stoi(argv[1]);
+    if(argc==2){
+        string arg=argv[1];
+        allowCross=arg=="kanji-cross";
+        kanji=allowCross || arg=="kanji";
+        if(!kanji)band=stoi(arg);
+    }
     assert(0<=band && band<=2);
     if(band)cap=120;
     vector<Rule> data;
@@ -166,8 +176,8 @@ int main(int argc,char** argv) {
         data.push_back({unhex(u),unhex(v),a,m,hit});
     assert(data.size()==182170);
     for(bool rev:{false,true}) {
-        search(data,rev,false);
+        if(!kanji)search(data,rev,false);
         search(data,rev,true);
     }
-    search(data,false,true,true);
+    if(!kanji)search(data,false,true,true);
 }

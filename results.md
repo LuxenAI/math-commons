@@ -4,6 +4,17 @@
 Select a price to see its verified H symbols. The 16 examples
 cover every attainable cell across the three count widths.
 
+**[An exact Kanji price at 120 lengths](KANJI_CUT.md).**
+When the cut around the exceptional dot removes only a Kanji opening
+in a minimum declared plan with no ASCII, the sharp price at versions
+1–9 is **253 + 13k bits** for 4 through 123 omitted Kanji cells k.
+A tempting 201-bit partial path leaves one byte unmatched. Enforcing
+complete alignment adds 40 bits to the retained minimum.
+The examples give [21 version drops](out/replay-kanji-cut.txt).
+With seven copies of 漢 after `ط·ĄĪĄЯҐпЅ｡`, both readers
+confirm [355 bits](out/kanji-cut/7-M-base.png) down to
+[344](out/kanji-cut/7-M-expanded.png) at M, from 33×33 to 29×29.
+
 **[Two exact prices for an isolated Hanzi header](CUT_PRICE.md).**
 In the no-ASCII declared case, if cropping around the dot removes
 only a 16-bit Hanzi header, the minimum complete spelling costs

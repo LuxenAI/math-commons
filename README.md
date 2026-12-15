@@ -68,6 +68,7 @@ python3 entry_span.py
 python3 isolated16.py
 python3 cut_price.py
 python3 cut_widths.py
+python3 kanji_cut.py
 python3 span35.py
 python3 pre30.py
 python3 two_end.py
