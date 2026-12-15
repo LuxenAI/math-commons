@@ -1,0 +1,7 @@
+X1 PASS : admissible pairs of m-subsets of {0..12}, m=2..6: 1337128
+H0   PASS : sha256 8af0bc519faa..., m=6 a=8 D=12
+H1   PASS : tops == all 18564 nondecreasing 6-tuples of {0..12}, in order
+H2   PASS : every code list consumed exactly; 18734 leaves, 41 internal nodes, 26 subdivided tops, 29615323530 leaf minors
+H3   PASS : Bernstein form == direct M_{8+i} at 180 (interval, point) pairs, levels 0..3
+X2 PASS : subdivided top #6188 (1, 1, 1, 1, 1, 1) (1716 minors as a single leaf): first negative minor ((0, 1, 2, 6, 7, 8), -188325) after 86 minors
+exit=0

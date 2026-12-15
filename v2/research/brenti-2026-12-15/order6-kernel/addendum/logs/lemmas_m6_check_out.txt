@@ -1,0 +1,13 @@
+script sha256 ebfc78bba876e57dc23ccf9048613c716901125e50da04a074c1d99013f0ab06
+command: nice python3 -I -B addendum/lemmas_m6_check.py (from order6-kernel/), 2026-12-15 14:50:41 UTC
+[OK] TN: m=6: 3000 determinants det[M_p(y_l-j_r)], p=1..12, all >= 0 (392 positive)
+[OK] R64: m=6: 1187 values G_{p,k}(s), p=1..12: equal to the reoriented L4-TN determinant and >= 0 (387 positive)
+[OK] L31: m=6, p=1: 2000 values G_{1,k}(s) are in {0,1}, and = 1 exactly in the 1000 identity cases
+[OK] E31: m=6: h = k+1/2-sigma is an integer for all 7<=n<=67, 0<=k<=n, sigma in Sigma_8; matrix = [mu_{h+j-l}] entrywise in the 2800 cases with p <= 20
+[OK] L32: theta=8, m=6, 7<=n<=67: case (i) 488 staircases upper triangular with G = mu_0^6 > 0; case (ii) 488 lower triangular with G = mu_{p-1}^6 > 0; every sigma in Sigma_8
+[OK] LTa: V_q(h) = 2^(q-1)(q-1)! M_q(h+1/2) obeys the recurrence of Lemma T(a) and is a positive integer exactly for 0<=h<=q-1, q<=40 (e.g. V_4 = [1, 23, 23, 1])
+[OK] LT: 6560 determinants det[V_p(h+j-l)]_{l,j<m} (a positive multiple of det[mu_{h+j-l}]) are > 0 for m=1..8, p<=40, 0<=h<=p-1
+[OK] LV: D=12, r=1..6: 4000 Bernstein minors det[B^12_{i_k}(t_q)] equal the factorised generalised Vandermonde, all >= 0, and > 0 whenever t_1 > 0 (1011 cases with t_1 = 0)
+[OK] Z: (6,8): 18564 top tuples, 3060 with a zero block (c_l >= 8+l for some l); 3060 expected
+ALL LEMMA CHECKS AT m = 6 PASSED  wall 4.9 s
+exit=0

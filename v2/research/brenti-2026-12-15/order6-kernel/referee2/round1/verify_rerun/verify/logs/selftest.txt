@@ -1,0 +1,13 @@
+CHECK C0   PASS : JSON parsed (509575 bytes, no duplicate keys); m=6 a=8 D=12 (expected m=6 a=8 D=a+m-2=12)
+CHECK C1   PASS : tops == all nondecreasing tuples in {0..12}^6 in lexicographic order: 18564 listed, C(18,6) = 18564 expected
+CHECK C2   PASS : tree parsed: 18564 code lists, each consumed exactly; codes in {-1,0..5}; every split = midpoint halving of the whole equal-interval group with children k=r..0 (ok); leaves=18734 internal=41 max depth=4 max group=6
+TOTAL leaves=18734 internal=41 nodes=18775 minors_expected=29615323530
+CHECK C3a  PASS : E(N,k) = (N+1)! M_{N+2}(k+1) for 0<=N<=12, -1<=k<=N+1 (117 values; E by brute force n<=10 and recurrence n<=13)
+CHECK C3b  PASS : B-spline pieces (convolution recursion) == truncated-power formula at 2600 rational points, orders 2..14, x in [-3, q+3)
+CHECK C3c  PASS : int M_q = 1, sum_c M_q(c+u) == 1, deg P_{q,c} <= q-1 and no piece outside cells 0..q-1, for q = 1..14
+CHECK C5a  PASS : M_{a+i}(x) = 0 for x<0 and x>=13 (2400 evaluations, both formulas): K=0 outside the cells 0..12
+CHECK C4   PASS : integer Bernstein columns / gamma == M_{a+i} (truncated-power formula) at 1440 (interval, point, row) triples on random dyadic intervals (levels 0..3, incl. t=0,1)
+CHECK C8a  PASS : fixed-width minors == GMP Laplace minors for all 16752125 minors (no pruning) of 12 random leaves; == Bareiss for 2400 random minors
+CHECK C8b  PASS : K(s) by rational Gaussian elimination == sum_J minor_J * prod_g det[phi_J(t)]/gamma at 89 random rational points of random leaves (incl. subdivided leaves)
+TIME 12s
+ALL CHECKS PASSED

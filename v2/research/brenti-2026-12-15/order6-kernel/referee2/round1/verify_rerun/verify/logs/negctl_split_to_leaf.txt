@@ -1,0 +1,41 @@
+top 91 span 4:9 -> REJECTED | NEGATIVE MINOR: top 91 path [0:0] intervals (0,1/2^1) (0,1/2^1) (0,1/2^1) (1,0/2^0) (1,0/2^0) (1,0/2^0) J=(9,11,12,6,7,8) minor=-597780
+top 91 span 0:9 -> REJECTED | NEGATIVE MINOR: top 91 path [] intervals (0,0/2^0) (0,0/2^0) (0,0/2^0) (1,0/2^0) (1,0/2^0) (1,0/2^0) J=(10,11,12,6,7,8) minor=-188325
+top 455 span 2:8 -> REJECTED | NEGATIVE MINOR: top 455 path [0:1] intervals (0,0/2^1) (0,1/2^1) (1,0/2^0) (1,0/2^0) (1,0/2^0) (1,0/2^0) J=(12,12,5,6,7,8) minor=-18508500
+top 455 span 8:14 -> REJECTED | NEGATIVE MINOR: top 455 path [0:0] intervals (0,1/2^1) (0,1/2^1) (1,0/2^0) (1,0/2^0) (1,0/2^0) (1,0/2^0) J=(0,12,5,6,7,8) minor=-18508500
+top 455 span 0:14 -> REJECTED | NEGATIVE MINOR: top 455 path [] intervals (0,0/2^0) (0,0/2^0) (1,0/2^0) (1,0/2^0) (1,0/2^0) (1,0/2^0) J=(8,11,5,6,7,8) minor=-14400
+top 1820 span 1:8 -> REJECTED | NEGATIVE MINOR: top 1820 path [0:1] intervals (0,0/2^1) (1,0/2^0) (1,0/2^0) (1,0/2^0) (1,0/2^0) (1,0/2^0) J=(9,4,5,6,7,8) minor=-145440
+top 1820 span 11:18 -> REJECTED | NEGATIVE MINOR: top 1820 path [0:0 1:5 0:0] intervals (0,3/2^2) (1,0/2^1) (1,0/2^1) (1,0/2^1) (1,0/2^1) (1,0/2^1) J=(12,4,5,6,7,8) minor=-526279680
+top 1820 span 9:18 -> REJECTED | NEGATIVE MINOR: top 1820 path [0:0 1:5] intervals (0,1/2^1) (1,0/2^1) (1,0/2^1) (1,0/2^1) (1,0/2^1) (1,0/2^1) J=(12,4,5,6,7,8) minor=-526279680
+top 1820 span 8:23 -> REJECTED | NEGATIVE MINOR: top 1820 path [0:0] intervals (0,1/2^1) (1,0/2^0) (1,0/2^0) (1,0/2^0) (1,0/2^0) (1,0/2^0) J=(0,0,5,6,7,8) minor=-18508500
+top 1820 span 0:23 -> REJECTED | NEGATIVE MINOR: top 1820 path [] intervals (0,0/2^0) (1,0/2^0) (1,0/2^0) (1,0/2^0) (1,0/2^0) (1,0/2^0) J=(8,0,5,6,7,8) minor=-36720
+top 1821 span 2:8 -> REJECTED | NEGATIVE MINOR: top 1821 path [0:0] intervals (0,1/2^1) (1,0/2^0) (1,0/2^0) (1,0/2^0) (1,0/2^0) (2,0/2^0) J=(10,4,5,6,7,0) minor=-460350
+top 1821 span 0:8 -> REJECTED | NEGATIVE MINOR: top 1821 path [] intervals (0,0/2^0) (1,0/2^0) (1,0/2^0) (1,0/2^0) (1,0/2^0) (2,0/2^0) J=(11,4,5,6,7,0) minor=-13022325
+top 6188 span 1:9 -> REJECTED | NEGATIVE MINOR: top 6188 path [0:6] intervals (1,0/2^1) (1,0/2^1) (1,0/2^1) (1,0/2^1) (1,0/2^1) (1,0/2^1) J=(0,4,5,6,7,8) minor=-526279680
+top 6188 span 14:22 -> REJECTED | NEGATIVE MINOR: top 6188 path [0:0] intervals (1,1/2^1) (1,1/2^1) (1,1/2^1) (1,1/2^1) (1,1/2^1) (1,1/2^1) J=(2,6,7,8,9,10) minor=-48744886270681497600
+top 6188 span 0:22 -> REJECTED | NEGATIVE MINOR: top 6188 path [] intervals (1,0/2^0) (1,0/2^0) (1,0/2^0) (1,0/2^0) (1,0/2^0) (1,0/2^0) J=(0,1,2,6,7,8) minor=-188325
+top 6189 span 7:14 -> REJECTED | NEGATIVE MINOR: top 6189 path [0:0 5:1] intervals (1,1/2^1) (1,1/2^1) (1,1/2^1) (1,1/2^1) (1,1/2^1) (2,0/2^1) J=(3,6,7,8,9,0) minor=-43411242731687976960
+top 6189 span 6:15 -> REJECTED | NEGATIVE MINOR: top 6189 path [0:0] intervals (1,1/2^1) (1,1/2^1) (1,1/2^1) (1,1/2^1) (1,1/2^1) (2,0/2^0) J=(3,6,7,8,9,0) minor=-43411242731687976960
+top 6189 span 0:15 -> REJECTED | NEGATIVE MINOR: top 6189 path [] intervals (1,0/2^0) (1,0/2^0) (1,0/2^0) (1,0/2^0) (1,0/2^0) (2,0/2^0) J=(0,4,5,6,7,0) minor=-77525100
+top 6190 span 0:7 -> REJECTED | NEGATIVE MINOR: top 6190 path [] intervals (1,0/2^0) (1,0/2^0) (1,0/2^0) (1,0/2^0) (1,0/2^0) (3,0/2^0) J=(2,4,5,6,7,0) minor=-24689589750
+top 6191 span 0:7 -> REJECTED | NEGATIVE MINOR: top 6191 path [] intervals (1,0/2^0) (1,0/2^0) (1,0/2^0) (1,0/2^0) (1,0/2^0) (4,0/2^0) J=(3,4,5,6,7,0) minor=-252697349430
+top 6192 span 0:7 -> REJECTED | NEGATIVE MINOR: top 6192 path [] intervals (1,0/2^0) (1,0/2^0) (1,0/2^0) (1,0/2^0) (1,0/2^0) (5,0/2^0) J=(3,4,5,6,7,0) minor=-83292191190
+top 6193 span 0:7 -> REJECTED | NEGATIVE MINOR: top 6193 path [] intervals (1,0/2^0) (1,0/2^0) (1,0/2^0) (1,0/2^0) (1,0/2^0) (6,0/2^0) J=(5,7,8,9,10,0) minor=-564947129519592120
+top 6194 span 0:7 -> REJECTED | NEGATIVE MINOR: top 6194 path [] intervals (1,0/2^0) (1,0/2^0) (1,0/2^0) (1,0/2^0) (1,0/2^0) (7,0/2^0) J=(5,7,8,9,10,0) minor=-485410663210982040
+top 6195 span 0:7 -> REJECTED | NEGATIVE MINOR: top 6195 path [] intervals (1,0/2^0) (1,0/2^0) (1,0/2^0) (1,0/2^0) (1,0/2^0) (8,0/2^0) J=(5,7,8,9,10,0) minor=-144995022880589160
+top 6196 span 0:7 -> REJECTED | NEGATIVE MINOR: top 6196 path [] intervals (1,0/2^0) (1,0/2^0) (1,0/2^0) (1,0/2^0) (1,0/2^0) (9,0/2^0) J=(5,7,8,9,10,0) minor=-28125730554594120
+top 6197 span 0:7 -> REJECTED | NEGATIVE MINOR: top 6197 path [] intervals (1,0/2^0) (1,0/2^0) (1,0/2^0) (1,0/2^0) (1,0/2^0) (10,0/2^0) J=(5,7,8,9,10,0) minor=-2320809483240360
+top 6198 span 0:7 -> REJECTED | NEGATIVE MINOR: top 6198 path [] intervals (1,0/2^0) (1,0/2^0) (1,0/2^0) (1,0/2^0) (1,0/2^0) (11,0/2^0) J=(5,7,8,9,10,0) minor=-4752091706040
+top 6199 span 0:7 -> REJECTED | NEGATIVE MINOR: top 6199 path [] intervals (1,0/2^0) (1,0/2^0) (1,0/2^0) (1,0/2^0) (1,0/2^0) (12,0/2^0) J=(5,7,8,9,10,0) minor=-3408252120
+top 6200 span 0:6 -> REJECTED | NEGATIVE MINOR: top 6200 path [] intervals (1,0/2^0) (1,0/2^0) (1,0/2^0) (1,0/2^0) (2,0/2^0) (2,0/2^0) J=(4,7,8,9,0,1) minor=-1079683157520
+top 6201 span 0:6 -> REJECTED | NEGATIVE MINOR: top 6201 path [] intervals (1,0/2^0) (1,0/2^0) (1,0/2^0) (1,0/2^0) (2,0/2^0) (3,0/2^0) J=(5,6,7,9,0,0) minor=-519122571224400
+top 6202 span 0:6 -> REJECTED | NEGATIVE MINOR: top 6202 path [] intervals (1,0/2^0) (1,0/2^0) (1,0/2^0) (1,0/2^0) (2,0/2^0) (4,0/2^0) J=(5,7,8,9,0,0) minor=-80051161424794560
+top 6203 span 0:6 -> REJECTED | NEGATIVE MINOR: top 6203 path [] intervals (1,0/2^0) (1,0/2^0) (1,0/2^0) (1,0/2^0) (2,0/2^0) (5,0/2^0) J=(6,7,8,9,0,0) minor=-66103332522707700
+top 6266 span 0:5 -> REJECTED | NEGATIVE MINOR: top 6266 path [] intervals (1,0/2^0) (1,0/2^0) (1,0/2^0) (2,0/2^0) (2,0/2^0) (2,0/2^0) J=(5,6,7,0,1,2) minor=-457113071250
+top 6552 span 3:9 -> REJECTED | NEGATIVE MINOR: top 6552 path [0:0] intervals (1,1/2^1) (1,1/2^1) (2,0/2^0) (2,0/2^0) (2,0/2^0) (2,0/2^0) J=(7,11,4,5,6,7) minor=-62765345149725600
+top 6552 span 0:9 -> REJECTED | NEGATIVE MINOR: top 6552 path [] intervals (1,0/2^0) (1,0/2^0) (2,0/2^0) (2,0/2^0) (2,0/2^0) (2,0/2^0) J=(5,6,0,1,2,3) minor=-3832907497650
+top 7553 span 1:8 -> REJECTED | NEGATIVE MINOR: top 7553 path [0:1] intervals (1,0/2^1) (2,0/2^0) (2,0/2^0) (2,0/2^0) (2,0/2^0) (2,0/2^0) J=(10,3,4,5,6,7) minor=-250138083747736800
+top 7553 span 8:15 -> REJECTED | NEGATIVE MINOR: top 7553 path [0:0] intervals (1,1/2^1) (2,0/2^0) (2,0/2^0) (2,0/2^0) (2,0/2^0) (2,0/2^0) J=(0,3,4,5,6,7) minor=-1074991226099368320
+top 7553 span 0:15 -> REJECTED | NEGATIVE MINOR: top 7553 path [] intervals (1,0/2^0) (2,0/2^0) (2,0/2^0) (2,0/2^0) (2,0/2^0) (2,0/2^0) J=(5,3,4,5,6,7) minor=-66595967380800
+top 10556 span 0:8 -> REJECTED | NEGATIVE MINOR: top 10556 path [] intervals (2,0/2^0) (2,0/2^0) (2,0/2^0) (2,0/2^0) (2,0/2^0) (2,0/2^0) J=(0,1,4,5,6,7) minor=-590611454056800
+top 10557 span 0:7 -> REJECTED | NEGATIVE MINOR: top 10557 path [] intervals (2,0/2^0) (2,0/2^0) (2,0/2^0) (2,0/2^0) (2,0/2^0) (3,0/2^0) J=(4,5,6,7,8,0) minor=-756161706860814240
+top 13559 span 0:8 -> REJECTED | NEGATIVE MINOR: top 13559 path [] intervals (3,0/2^0) (3,0/2^0) (3,0/2^0) (3,0/2^0) (3,0/2^0) (3,0/2^0) J=(3,4,5,6,7,8) minor=-196209921209527864800
