@@ -38,11 +38,12 @@ static bool openings=false,overhead=false;
 // Otherwise charge two bytes, even for longer Byte words.
 // For the native and weighted counts a native body is exactly 13.
 // Synthetic copies are packed or Byte. See PAYLOAD_FLOOR.md.
-enum Metric { Price, Scalars, Bytes, Native, Weighted };
+enum Metric { Price, Scalars, Bytes, Native, Nonpacked, Weighted };
 static Metric metric=Price;
 B lengthUnit(int body){
  if(metric==Weighted)return body==13?1:body>=8?5:0;
  if(metric==Native)return body==13;
+ if(metric==Nonpacked)return body>=8;
  return 1+(metric==Bytes && body>8);
 }
 // Optional shortest-lead certificate. Either export bounded state
@@ -300,6 +301,7 @@ int main(int argc,char** argv){
   else if(unit=="bytes")metric=Bytes;
   else if(unit=="native-byte"||unit=="weighted-cut")metric=Weighted;
   else if(unit=="native")metric=Native;
+  else if(unit=="nonpacked")metric=Nonpacked;
   else assert(false);
   folder=argv[4];
  }

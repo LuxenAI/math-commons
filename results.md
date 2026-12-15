@@ -23,6 +23,15 @@ example above, even allowing any reader lead, the new bound
 requires at least 7,562 bits. The exact input-specific minimum
 is 10,174.
 
+**[Exact prices by length with differing character boundaries](LENGTH_PRICE.md)**
+
+At narrow widths, [64 bytes](out/length-price/plus-1.png) require
+1,112 bits while [65 bytes](out/length-price/duplicate.png) can
+fit in 1,110. Separate formulas give the minimum for any feasible
+byte or scalar count. Of 160 capacities, 127 admit this mechanism.
+Both readers verified the [maximum lengths](out/length-price.csv)
+at all 127, reaching 6,786 bytes at [40-L](out/length-price/40-L.png).
+
 **[Sharp first savings at all three widths](EARLIEST.md)**
 
 In the declared paired model, the least price that can beat the

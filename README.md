@@ -32,7 +32,10 @@ settles the sharp ceiling when C++ leads by at most one completed scalar.
 The [opening theorem](OPENING_FLOOR.md) isolates the least possible
 header cost from the payload cost. The [sharp payload line](PAYLOAD_FLOOR.md)
 connects the 63-byte and 77-byte constructions. The
-[exact payload table](PAYLOAD_EXACT.md) covers all lengths through 99. The [complete attaining set](SIX_FIRST.md)
+[exact payload table](PAYLOAD_EXACT.md) covers all lengths through 99. The
+[complete price by length](LENGTH_PRICE.md) also includes packed
+characters and headers and gives the maximum at each of the
+160 capacities. Its replay checks the [zero-block fix](ZERO_BLOCKS.md). The [complete attaining set](SIX_FIRST.md)
 has six first winners. The [active character bound](ACTIVE_FLOOR.md) improves
 the whole-symbol comparison with the expanded optimizer. The
 [two-neighbor bound](FLANK_FLOOR.md) improves it further using the
@@ -80,6 +83,7 @@ python3 six_first.py
 python3 opening_floor.py
 python3 payload_floor.py
 python3 payload_exact.py
+python3 length_price.py
 python3 one_area.py
 python3 active_floor.py
 python3 flank_floor.py
