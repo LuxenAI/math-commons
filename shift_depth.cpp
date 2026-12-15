@@ -42,6 +42,14 @@ struct Edge{string x,y;int l,c;Group g;};
 struct Choices{
     vector<Edge> inverse;
     map<int,int> supplier;
+    // Full visible words impose both a marginal and an absolute charge.
+    struct Floor { int l,d,m; };
+    vector<Floor> floors;
+    void require(int l,int d,int m) {
+        for(auto f:floors) if(f.l==l && f.d<=d && f.m<=m) return;
+        erase_if(floors,[&](Floor f){return f.l==l && f.d>=d && f.m>=m;});
+        floors.push_back({l,d,m});
+    }
     void push(Edge e) {
         if (cp(e.l)) for(auto& a:inverse)if(cp(a.l)&&a.x==e.x&&a.y==e.y){
            a.g|=e.g;return;
@@ -152,6 +160,7 @@ struct Solver:Book {
                     int source=0;
                     for(size_t j=0;j<need;j++)source=max(source,distance[Byte(e.x[j])][l]);
                     int m=source+delta;
+                    if(k==0)v.require(l,delta,m);
                     if(k>=e.x.size() && y.starts_with(e.x))
                         m=min(m,6*e.c-price(y.substr(e.x.size())));
                     if(k==2 && e.x.size()==1 && y[1]==e.x[0])
@@ -185,9 +194,9 @@ struct Solver:Book {
             if(!plain && !size && it==table.end())continue;
             Row prev=supply(q.substr(0,q.size()-n));
             if(plain)for(int j=0;j<width;j++)
-                v[j]=min(v[j],first?max(prev[j],distance[Byte(w[0])][j]):prev[j]);
-            auto add=[&](int l,int delta){
-                int cost=prev[l]+delta;
+                v[j]=min(v[j],max(prev[j],distance[Byte(w[0])][j]));
+            auto add=[&](int l,int delta,int floor=0){
+                int cost=max(prev[l]+delta,floor);
                 v[l]=min(v[l],cost);
                 int paid=cost+6*header[l];
                 common=min(common,paid+72);
@@ -198,10 +207,13 @@ struct Solver:Book {
             };
             if(size){
                 int fee=0;
-                if(first)for(Byte b:w)fee=max(fee,distance[b][26]);
-                add(26,48*size+fee);
+                for(Byte b:w)fee=max(fee,distance[b][26]);
+                add(26,48*size,48*size+fee);
             }
-            if(it!=table.end())for(auto [l,d]:it->second.supplier)add(l,d);
+            if(it!=table.end()){
+                if(first)for(auto [l,d]:it->second.supplier)add(l,d);
+                else for(auto [l,d,m]:it->second.floors)add(l,d,m);
+            }
         }
         for(int &value:v)value=min(value,common);
         slot.q=q;slot.v=v;

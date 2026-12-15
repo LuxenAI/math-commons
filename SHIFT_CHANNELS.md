@@ -1,26 +1,26 @@
-# The Shift JIS crossing needs at least 944 narrow bits
+# The Shift JIS crossing needs at least 952 narrow bits
 
 Use the same family and hypotheses as [the prefix bound](SHIFT_PREFIX.md).
 The full text, raw payload and correction level agree within every paired
 comparison. Measure the prefix up to the marked dot, excluding the dot
 and discounting any opening shared with it. The achievable total price
-at narrow widths now lies in **[944, 1,011]**. Each of the five entry
+at narrow widths now lies in **[952, 1,011]**. Each of the five entry
 queues has a different continuation problem.
 
 | Queue before assignment 20 | Narrow cost on 20 | Middle | Wide | Narrow prefix excluded through |
 |---|---:|---:|---:|---:|
-| B7 D4 B3 D7 E9 97 E9 A1 A4 | 464 | 472 | 472 | 318 |
-| DC C4 BB 8B E6 B3 F3 A1 A4 | 426 | 440 | 440 | 356 |
-| DC C4 BB 8B F5 B9 F3 A1 A4 | 465 | 483 | 485 | 317 |
-| DC C4 BB C7 F8 B3 F3 A1 A4 | 426 | 440 | 440 | 356 |
-| DC C4 BB D4 A2 B9 F3 A1 A4 | 465 | 483 | 485 | 317 |
+| B7 D4 B3 D7 E9 97 E9 A1 A4 | 464 | 472 | 472 | 326 |
+| DC C4 BB 8B E6 B3 F3 A1 A4 | 426 | 440 | 440 | 364 |
+| DC C4 BB 8B F5 B9 F3 A1 A4 | 465 | 483 | 485 | 325 |
+| DC C4 BB C7 F8 B3 F3 A1 A4 | 426 | 440 | 440 | 364 |
+| DC C4 BB D4 A2 B9 F3 A1 A4 | 465 | 483 | 485 | 325 |
 
 Run the [minimum-excess shortest path](SHIFT_EXIT.md) on each entry
 separately. For all three possible base spellings of the dot, exclude
 the prefix price in the last column. Every row now needs at least
-357 + 41 + 426 + 120 = 944 bits including the dot, the crossing
+365 + 41 + 426 + 120 = 952 bits including the dot, the crossing
 and [restoration of alignment](AFTER_SHIFT.md). For example, the
-first row needs at least 319 + 41 + 464 + 120 = 944.
+first row needs at least 327 + 41 + 464 + 120 = 952.
 
 ## Charging for a byte before the first visible word
 
@@ -67,6 +67,40 @@ queue one can add P(x) to the existing lower bound for just the tail.
 The full potential still counts every byte once. The tail recurrence
 merely ignores more earlier surplus.
 
+## Charging each complete supplier
+
+Take a particular visible suffix of a pending queue. Only the first
+visible word can be partial. Every later visible word y is complete,
+so the equation q+y=x+r at the time it was appended must have consumed
+x entirely from the preceding queue q. Otherwise an initial part of y
+would already be missing from the visible suffix. In particular each
+byte of x had to be present in that preceding queue.
+
+For such a step on label l, define
+
+    M(x,l) = max A(b,l) over bytes b of x.
+
+Let V(l) be the lower bound on the surplus through the preceding
+visible words, including the transition to l. The contribution through
+this step, with the current opening still unpaid, is bounded below by
+
+    max(V(l), M(x,l)) + δ.
+
+Both arguments to the maximum concern the same prior surplus. Adding
+them could double count it. When x varies, keep all nondominated pairs
+(δ,M+δ) for a given y,l. Minimizing δ alone would lose the dependence
+on the source. The recurrence is increasing in V, so taking minima at
+each earlier stage preserves the inequality. For a free ASCII rotation
+use the same test with δ=0, since that byte must already have been
+present. A UTF-8 identity requires every visible byte of the word.
+
+This applies also when only a suffix of an earlier queue is being
+priced. That is the test used before adding x back at a reverse split.
+The independent checks below cover these splits in five complete
+examples. At the earlier ceiling 345, using the same forward table
+and target offsets, this rule reduces calls from 20,157,901 to
+13,465,332 and expanded states from 5,683,080 to 3,929,323.
+
 ## Grouping identical byte transitions
 
 For declared single-byte assignments 3–13, 15–18 and 21–24, combine
@@ -94,11 +128,11 @@ prefixes are positive controls. Each must pass the supplier tests, the
 opening test and a merge with the exact forward table. To run only
 those controls at middle widths, use
 `python3 shift_channels.py --band 1 --controls-only`.
-The 15 narrow tests made 67,132,316 calls after the preliminary cuts,
-of which 18,796,910 passed the cache and supplier filters. The price of the verified example is unchanged.
-The interval still spans 67 bits. Run `python3 shift_channels.py --cap 345`
-to reproduce the earlier 933-bit exclusion. The new run increases
-the tested price while keeping the earlier supplier inequalities.
+The 15 narrow tests made 105,322,111 calls after the preliminary cuts,
+of which 31,205,713 passed the cache and supplier filters. The price of the verified example is unchanged.
+The interval still spans 59 bits. Run `python3 shift_channels.py --cap 345`
+to reproduce the earlier 933-bit exclusion. The new run tests a higher
+price and strengthens the supplier inequalities.
 The forward table, targets, word prices and five control paths were
 regenerated and matched byte for byte before accepting the result.
 
@@ -145,9 +179,11 @@ second and fourth cases the full price is at least
     383 + 43 + 440 + 139 = 1,005.
 
 The other three use a larger crossing cost by the same amount
-that the prefix exclusion decreases. The 15 tests made 71,592,612
+that the prefix exclusion decreases. Before the complete-supplier refinement,
+the 15 tests made 71,592,612
 calls passing the length test, and 21,457,053 passed the cache
-and supplier filters. The input regenerated to the same 126,874
+and supplier filters. The stronger replay can visit fewer states.
+The input regenerated to the same 126,874
 queues and 156,766 forward labels. We matched the complete table
 and the control paths byte for byte, and verified all 5,173,278
 supplier inequalities and all five complete prefixes.

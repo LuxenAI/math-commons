@@ -50,7 +50,7 @@ def check(band,cap,controls_only=False):
     binary=TMP/'shift-channels'
     data=TMP/f'channels-{band}.txt'
     tests=TMP/'channels-controls.txt'
-    write(data,(131,141)[band],band)
+    write(data,(131,141,141)[band],band)
     controls(tests)
     run(['g++','-D_GLIBCXX_ASSERTIONS','-O3','-std=c++20','-Wall','-Wextra',
          'shift_depth.cpp','-o',binary],check=True)
@@ -76,12 +76,14 @@ def check(band,cap,controls_only=False):
     for target,line,extra in zip(targets,lines,offsets,strict=True):
         assert line.startswith(f'Excluded {cap-extra} calls ')
         print(target.hex(),line)
-    total=cap+1+(41,43)[band]+minimum+(120,139)[band]
+    total=cap+1+(41,43,45)[band]+minimum+(120,139,141)[band]
     print('Band',band,'minimum at least',total,flush=True)
     if band==0 and cap==345:
         assert total==933
     if band==0 and cap==356:
         assert total==944
+    if band==0 and cap==364:
+        assert total==952
     if band==1 and cap==382:
         assert total==1005
 
@@ -90,9 +92,9 @@ if __name__=='__main__':
     if not __debug__:
         raise RuntimeError('Enable assertions')
     parser=ArgumentParser(description=__doc__)
-    parser.add_argument('--band',type=int,default=0,choices=(0,1))
+    parser.add_argument('--band',type=int,default=0,choices=(0,1,2))
     parser.add_argument('--cap',type=int)
     parser.add_argument('--controls-only',action='store_true')
     args=parser.parse_args()
-    check(args.band,args.cap if args.cap is not None else (356,382)[args.band],
+    check(args.band,args.cap if args.cap is not None else (364,382,390)[args.band],
           args.controls_only)
