@@ -177,16 +177,25 @@ def alignment(table):
     return pages, direct_exit(shared, pages)
 
 
-def native_ceilings(rules, wrap, combined, cap=25):
+def native_ceilings(rules, wrap, combined, cap=25, *, mixed=False):
     """Maximum eligible C words over the direct-exit queue language.
 
     Use the two synchronized copies of the automaton from round_price.
     On an arc i -> j, keep the largest score for each exact C count.
-    All active expanded and base words contain only high bytes.
+    By default all active words contain only high bytes. The mixed
+    extension in NATIVE_ROOM.md permits low bytes and free ASCII moves.
     """
-    roots = {x[0] for x, y, loss in rules if len(x) == 2 and x.endswith(y)}
+    roots = set()
+    for x, y, loss in rules:
+        if len(x) > 1 and x.endswith(y):
+            assert len(x) == 2 and x[0] >= 128 and loss == 1
+            roots.add(x[0])
     moves = [(x, y[0], int(len(x) == 2 and not loss) + (len(x)-1 if combined else 0))
-             for x, y, loss in rules if min(x) >= 128]
+             for x, y, loss in rules if mixed or min(x) >= 128]
+    if mixed:
+        assert all(y >= 128 and max(x) >= 128 for x, y, _ in moves)
+        moves = [(bytes(c if c >= 128 else 0 for c in x), y, v) for x, y, v in moves]
+        moves.append((b'\0', 0, 0))
     accept = 6 if wrap else 2
 
     def blank():
@@ -207,7 +216,7 @@ def native_ceilings(rules, wrap, combined, cap=25):
     # Untouched leaves on the first copy, the unique jump between
     # copies, and a single inverse step per rewritten leaf on the second.
     a = blank()
-    for c in range(128, 256):
+    for c in range(0 if mixed else 128, 256):
         for i, j in arcs(c, wrap):
             store(a[c], i, j, 0, 0)
             if j == accept:
@@ -217,7 +226,7 @@ def native_ceilings(rules, wrap, combined, cap=25):
         for c in x[1:]:
             edges = [(i, v) for i, u in edges for j, v in arcs(c, wrap) if u == j]
         for i, j in edges:
-            store(a[y], i+N, j+N, 1, score)
+            store(a[y], i+N, j+N, int(y >= 128), score)
 
     # The terminal itself costs one word and has no native credit.
     best = [-1]*(cap+1)
@@ -234,7 +243,7 @@ def native_ceilings(rules, wrap, combined, cap=25):
                 matrix = product(matrix, a[c])
             for i, row in matrix.items():
                 for (j, count), v in row.items():
-                    store(b[y], i, j, count+1, score+v)
+                    store(b[y], i, j, count+int(y >= 128), score+v)
         a = b
     return best
 

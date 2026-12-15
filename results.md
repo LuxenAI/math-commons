@@ -25,6 +25,13 @@ P is the [periodic lower bound](PERIOD.md). The
 [272](out/period-joint/edge-2-L-1-B-expanded.png) at level L,
 29×29 to 25×25.
 
+**[How many native words fit](NATIVE_ROOM.md)**
+At most four out of 14 final singleton words can use native mode
+in the corresponding strict text. A queue of entirely high bytes
+lowers this to two. Both caps are attained locally. Applying the
+test at 10-Q reduced visits from 801,545,335 to 379,497,822 across
+29 selected search rows, counting both directions.
+
 **[Eight sharp capacity limits](PERIOD_JOINT.md)**
 For an input-optimal incompatible Hanzi spelling with t ≥ 1,
 the first sixteen prices starting at the periodic minimum P

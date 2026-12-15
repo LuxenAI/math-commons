@@ -890,6 +890,10 @@ struct Tight {
             dotSources[e.page==28].set(pairCode(e.x,0));
         }
 #endif
+#ifdef QR_NATIVE_ROOM
+        if (!reverse && e.page<25 && e.page!=20 && mode==4 && !e.d && e.x.size()==2)
+            eligibleD[pairIndex(e.x,0)]|=1u<<e.page;
+#endif
         indexWord(e);
         if (e.page && e.y.size()>e.x.size()) start.push_back({e,mode});
         fixed[e.page][e.x].push_back({e,mode});
@@ -1166,7 +1170,57 @@ struct Tight {
         return initialPage==29 && !lim.t && lim.cells-n>lim.u-joins+1;
     }
 #endif
+#ifdef QR_NATIVE_ROOM
+    // See NATIVE_ROOM.md. A second declaration before S leaves
+    // only one assignment after it, with an aligned singleton exit.
+    vector<Mask> eligibleD=vector<Mask>(65536);
+    static int pairIndex(const string& q,int i) {
+        return 256*(unsigned char)q[i]+(unsigned char)q[i+1];
+    }
+    bool directRoom(const string& r,const State& s) const {
+        int d=lim.d-s.d, m=lim.words-s.count, n=int(r.size());
+        if (d>6 || m>25) return true;
+        if (d<3 || m<9) return false;
+        int required=n+int(!s.marked)-d;
+        if (required>m-9) return false;
+        bool initial=s.headers==24;
+        bool high=s.page!=28 && (s.page!=20 || (s.mode==4 && lim.t==s.t)) &&
+                  all_of(r.begin(),r.end(),[](unsigned char c){return c>=128;});
+        static constexpr int mixed[]={0,1,2,2,3,4,4,4,5,5,6,6,6,7,7,8,8};
+        static constexpr int onlyHigh[]={0,1,2,2,2,2,3,3,3,3,4,4,5,5,5,6,6};
+        int cap=(high && !initial ? onlyHigh:mixed)[m-9];
+        if (required<=cap) return true;
+        if (!initial && (s.page>=25 || s.page==20)) return false;
+        if (!high) return true;
+        // First try fitting all eligible words of D inside r. If D
+        // spills, some of the Byte words cannot earn native credit.
+        Mask possible=initial ? ~Mask(0):1u<<s.page;
+        int pairs=0;
+        for (int i=0;i+1<n;i++)
+            if (possible&eligibleD[pairIndex(r,i)]) {
+                pairs++;
+                i++;
+            }
+        int waste=max(0,n+2-2*pairs-d);
+        if (initial) waste=(waste+1)/2;
+        return required<=max(cap+pairs,m-9-waste);
+    }
+#endif
     void follow(const string& r, State s) {
+#ifdef QR_NATIVE_ROOM
+        bool avoidD=false;
+        if (!reverse && lim.headers==100) {
+            if ((s.headers==48 || (s.headers==76 && s.page==30)) && !directRoom(r,s)) return;
+            if (s.headers==24 && s.page==26 && !directRoom(r,s)) {
+                avoidD=true;
+#ifdef QR_ONE
+                // S must now follow UTF-8 directly. Reserve one d
+                // for the terminal and use the known-byte parser.
+                if (lim.d<=s.d || !toDot(r,lim.t-s.t,lim.d-s.d-1)) return;
+#endif
+            }
+        }
+#endif
 #ifdef QR_DOT_SOURCE
         if (!canSupplyDot(r,s)) return;
 #endif
@@ -1703,6 +1757,9 @@ struct Tight {
             bool change=s.page!=e.page;
             int j=s.headers+(change && e.page ? 12 : 0)
                   +(change || s.mode!=t.mode ? (t.mode==13 ? 16:12):0);
+#ifdef QR_NATIVE_ROOM
+            if (avoidD && j==48) return;
+#endif
             bool marked=s.marked || e.dot;
 #if QR_REVERSE82 > 1
             // In reverse, F S C now forces a final H. See REVERSE82.md.
@@ -2310,5 +2367,6 @@ int main() {
     try {forward.search(p);}
     catch (Tight::Candidate&) {return 5;}
     cout<<"No terminal with zero excess"<<endl;
+    return 0;
 }
 #endif

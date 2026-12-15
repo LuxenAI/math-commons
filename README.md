@@ -91,6 +91,7 @@ python3 gb_mark.py
 python3 position.py
 python3 hks32.py
 python3 dot_source.py
+python3 native_room.py
 python3 end_h.py
 python3 direct16.py
 python3 fourth_join.py
