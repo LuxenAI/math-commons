@@ -230,7 +230,7 @@ def prices(found):
         print('Band', b, 'sharp at 43, 44, 45 joins', row, flush=True)
 
 
-def witness(cap):
+def instance(cap):
     if cap == 45:
         text, raw, parts, _ = example()
         m = 87
@@ -245,6 +245,11 @@ def witness(cap):
                  (22, 4, BODY)]
         raw = b''.join(y for _, _, y in parts)
         m = 88
+    return text, raw, parts, m
+
+
+def witness(cap):
+    text, raw, parts, m = instance(cap)
     suffix = [DOT, SHARED['‘'], SHARED['”']]+[bytes([b]) for b in raw[-m:]]
     patterns = {tuple(word(c, x, y) for c, (x, _), y in
                       zip(text[-m-3:], line[-m-3:], suffix, strict=True))

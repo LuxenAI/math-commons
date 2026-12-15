@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Minimum QR prices · Forward direct exits</title>
+<style>
+*{box-sizing:border-box}
+:root{color:#122d32;background:#f6f5f0;font:16px/1.45 system-ui,sans-serif;--dark:#103339;--teal:#00725e;--muted:#50656a;--line:#d6deda}
+body{margin:0 auto;max-width:1170px;padding:3.5rem 2rem}
+h1,h2,p{margin:0}h1{font:normal clamp(2.5rem,5vw,4rem)/1.05 Georgia,serif;letter-spacing:-.04em;margin:.6rem 0 1rem}
+h2{font-size:1.12rem}header p{max-width:740px;color:var(--muted)}
+.eyebrow{font-size:.73rem;text-transform:uppercase;letter-spacing:.14em;font-weight:750;color:var(--teal)}
+main{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:1.5rem;margin:2rem 0 1.2rem}
+section{min-width:0;border:1px solid var(--line);border-radius:14px;padding:1.25rem;background:white}
+small,.sub{color:var(--muted);font-size:.84rem;line-height:1.5}
+header{border-top:4px solid var(--dark);padding-top:1.5rem}
+nav,.panel,.imgs{display:flex;align-items:center;justify-content:space-between;gap:.7rem}
+nav{margin:.85rem 0 1rem;gap:4px;background:#eef2f0;border-radius:9px;padding:4px}
+button{border:0;cursor:pointer;background:transparent;color:inherit;font:inherit;font-weight:600;border-radius:6px;padding:.5rem 0;flex:1}
+button:hover{background:#d9efe8}button:focus-visible{outline:3px solid #df742e;outline-offset:-2px}
+nav button[aria-pressed=true]{background:white;box-shadow:0 1px 3px #17333927}
+table{width:100%;table-layout:fixed;border-collapse:collapse;font-size:.94rem;font-variant-numeric:tabular-nums}
+td,th{border-bottom:1px solid #e6ece9;text-align:center;padding:3px 1px}
+td button{padding:.41rem 0;width:100%;background:#f2f6f4}
+td button[aria-pressed=true]{background:var(--teal);color:white}
+td span{color:#91a3a1}th{color:var(--muted);font-size:.8rem;font-weight:600}
+th:first-child{text-align:left;width:17%}
+thead th{padding:.45rem 0}tfoot tr{color:var(--muted)}.note{margin-top:.8rem}
+.panel{margin:.6rem 0 1rem;align-items:end}.big{font:normal 3rem/1 Georgia,serif;color:var(--teal)}
+#label{font-size:.89rem;color:var(--muted);text-align:right}
+.imgs{align-items:end;justify-content:space-around;text-align:center;margin:.8rem 0 1rem;background:#f1f4f2;padding:.7rem;border-radius:10px}
+figure{margin:0;min-width:0;width:48%}figcaption{font-size:.81rem;font-weight:600;padding-top:6px}
+img{width:100%;height:auto;max-width:181px;display:block;margin:auto;image-rendering:pixelated}
+code{font: .82rem/1.5 ui-monospace,monospace;overflow-wrap:anywhere;display:block;color:#243d41;letter-spacing:.012em;padding:.28rem 0 .5rem}
+#text{overflow-wrap:anywhere;margin:.25rem 0 .55rem}
+#saving{color:var(--teal);font-size:1.2rem;line-height:1.25;margin-bottom:.35rem}
+#scope{margin:.75rem 0 1rem;border-top:1px solid var(--line);padding-top:.8rem}
+footer{max-width:910px;color:var(--muted);font-size:.9rem}footer p{margin:.6rem 0}
+@media(max-width:840px){body{padding:1.2rem .75rem}main{grid-template-columns:1fr}section{padding:.85rem}table{font-size:.9rem}main{gap:.9rem}.big{font-size:2.5rem}}
+</style>
+<header>
+<div class="eyebrow">QR Model 2 &nbsp; / &nbsp; Private research</div>
+<h1>How small can a direct exit get?</h1>
+<p>Each price is the least number of unpadded bits for a complete encoding under the two limits below. Select a price to inspect a verified example.</p>
+</header>
+<main>
+<section>
+<h2>Minimum bits by version range</h2>
+<nav aria-label="QR version range"><button>1–9</button><button>10–26</button><button>27–40</button></nav>
+<table aria-label="Rows give the join allowance. Columns give the excess allowance.">
+<thead><tr><th>Joins</th><th colspan="5">Excess allowed on the final page</th></tr>
+<tr><th>allowed</th><th>0–1</th><th>2</th><th>3</th><th>4</th><th>5+</th></tr></thead>
+<tbody id="grid"></tbody>
+</table>
+<p class="note sub">A dash means no encoding is possible. The 5+ and 45+ groups include unlimited allowances. Version changes affect the bit width of the segment counts.</p>
+</section>
+<section aria-live="polite">
+<div class="eyebrow">An attaining input</div>
+<div class="panel"><div class="big" id="price"></div><div id="label"></div></div>
+<h2 id="saving"></h2>
+<p class="sub">Both symbols use level H and their smallest fitting versions. The table above prices the selected count width separately.</p>
+<div class="imgs">
+<figure><img id="bi" alt="Verified base QR"><figcaption id="bc"></figcaption></figure>
+<figure><img id="ei" alt="Verified expanded QR"><figcaption id="ec"></figcaption></figure>
+</div>
+<div class="sub" id="scope"></div>
+<small id="chars"></small><p id="text" dir="auto"></p>
+<small id="bytes"></small><code id="hex"></code>
+</section>
+</main>
+<footer>
+<p><b>Scope.</b> In the expanded encoding, shared Hanzi at a middle dot is followed by optional shared cells and one final single-byte assignment until the byte positions align. ASCII is allowed. Each displayed pair preserves Unicode text, payload bytes and correction level. Different cells can use different inputs.</p>
+<p><b>Joins</b> count successful extensions of a run on a common base Byte assignment from the dot through alignment, skipping ASCII. <b>Excess</b> counts base bytes beyond one per scalar on the last page, with one deducted for each eligible native pair.</p>
+<p>The accompanying archive includes the proofs and replay scripts for the two pinned readers. Historical priority remains open.</p>
+</footer>
+<script>
+const qr = /* QR_DATA */null;
+const rows = ['0','1','2','3–4','5','6','7–42','43','44','45+'];
+const cols = ['0–1','2','3','4','5+'];
+const byId = id => document.getElementById(id);
+const show = (id,value) => { byId(id).textContent = value; };
+const tabs = Array.from(document.querySelectorAll('nav button'));
+let band = 0, row = 4, col = 2;
+function display(){
+  tabs.forEach((b,i) => b.setAttribute('aria-pressed', i===band));
+  const layer=qr.grid[band];
+  const item=qr.data[layer[col][row]];
+  const table=byId('grid');
+  table.replaceChildren();
+  rows.forEach((r,i)=>{
+    const tr=document.createElement('tr');
+    const h=document.createElement('th');
+    h.scope='row';h.textContent=r;tr.append(h);
+    layer.forEach((column,j)=>{
+      const cell=document.createElement('td');
+      const v=qr.data[column[i]];
+      const child=document.createElement(v?'button':'span');
+      child.textContent=v?v.bits[band]:'—';
+      if(v){
+        child.setAttribute('aria-label',r+' joins, '+cols[j]+' excess, '+child.textContent+' bits');
+        child.setAttribute('aria-pressed', i===row && j===col);
+        child.onclick=()=>{row=i;col=j;display();byId('grid').querySelector('[aria-pressed=true]').focus({preventScroll:true})};
+      }
+      cell.append(child);tr.append(cell);
+    });
+    table.append(tr);
+  });
+  const a=item.base, b=item.expanded, side=v=>17+4*v;
+  show('price',item.bits[band]+' bits');
+  show('label','Versions '+tabs[band].textContent+' · '+item.joins+' joins · '+item.d+' excess');
+  const area=100*(1-(side(b.v)/side(a.v))**2);
+  show('saving',side(a.v)+'×'+side(a.v)+' to '+side(b.v)+'×'+side(b.v)+' · '+area.toFixed(1)+'% fewer modules');
+  byId('bi').src=a.image;byId('ei').src=b.image;
+  show('bc','Base v'+a.v+' · '+a.bits+' bits'); show('ec','Expanded v'+b.v+' · '+b.bits+' bits');
+  show('scope','This input costs '+item.bits.join(' / ')+' bits across the three ranges. Both readers verified the symbols. Area excludes the quiet zone.');
+  show('chars',item.count+' Unicode characters');show('text',item.text);
+  show('bytes',item.hex.length/2+' payload bytes in hexadecimal');show('hex',item.hex.toUpperCase().match(/../g).join(' '));
+}
+tabs.forEach((b,i)=>{b.onclick=()=>{band=i;display()}});
+display();
+</script>
+</html>

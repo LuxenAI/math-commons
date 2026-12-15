@@ -1,5 +1,9 @@
 # Smaller QR symbols with fixed bytes
 
+[Explore the complete direct-exit price table](out/direct-map.html) offline.
+Select a price to see its verified H symbols. The 16 examples
+cover every attainable cell across the three count widths.
+
 **[A necessary final assignment at version 10-L](FORWARD_L.md).**
 In the four-segment order UTF-8 ط, shared Hanzi ·, ordinary
 Hanzi, then one single-byte assignment with no ASCII, at least

@@ -70,6 +70,8 @@ python3 fourth_join.py
 python3 shortest_join.py
 python3 direct_join.py
 python3 ascii_direct.py
+python3 direct_map.py
+node direct_map_test.js
 python3 round_witness.py
 python3 direct_price.py
 python3 direct_witness.py
