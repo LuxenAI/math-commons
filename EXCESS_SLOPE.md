@@ -23,7 +23,8 @@ segment order or how far Y lies above the periodic minimum.
 The coefficient of t gives extra information beyond the
 [earlier affine bound](STAIRCASE.md) for t ≥ 2. The intercept at
 this coefficient is sharp. Holding the value at t=1 fixed, three is the [largest whole-number
-coefficient](SLOPE_CEILING.md). Historical priority is unverified.
+coefficient](SLOPE_CEILING.md). The [sharp real coefficient](SLOPE_LARGE.md)
+is 85/23. Historical priority is unverified.
 
 For example, a strict version 7-Q symbol must have X ≥ 609,
 so at t=15 this bound forces Y ≥ 311. For this particular

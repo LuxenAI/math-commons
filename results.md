@@ -4,6 +4,14 @@
 Select a price to see its verified H symbols. The 16 examples
 cover every attainable cell across the three count widths.
 
+**[A sharp real coefficient at all lengths](SLOPE_LARGE.md)**
+At narrow count widths, X is the strict minimum and Y any expanded
+price. Sum the bytes beyond one per Byte-mode scalar to get t.
+For X ≥ 267, **Y ≥ 2 ceil(X/8) + 115 + (85/23)(t−1)**.
+The coefficient cannot be increased with these other terms fixed.
+At t=24, eight copies of U+1F600 give 268 bits in both grammars,
+16 above the earlier integer bound. Historical priority is unverified.
+
 **[Exactly two prices for 8-L to 3-L](PERIOD_L.md)**
 Every qualifying expanded plan costs **433 or 438 bits** and has
 one extra Byte byte. The [438-bit example](out/period-l/438-1-expanded.png)
@@ -83,8 +91,8 @@ X for an incompatible Hanzi spelling. The cycle family proves
 equality for t=1. For instance [1,848 strict bits](out/excess-slope/58-strict.png)
 give exactly [577 expanded bits](out/excess-slope/58-expanded.png).
 Holding the bound fixed at t=1, [three is the best integer
-coefficient](SLOPE_CEILING.md). For real coefficients the upper
-limit is **85/23**. It works for every copyable or implicit plan.
+coefficient](SLOPE_CEILING.md). The [best real coefficient](SLOPE_LARGE.md)
+is **85/23** for the full comparison.
 Historical priority is unverified.
 
 **[681 bits is exact for a larger family at 10-L](FORWARD_L_USC.md)**

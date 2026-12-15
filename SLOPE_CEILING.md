@@ -8,12 +8,12 @@ Fix X ≥ 267 and consider all bounds of the form
 
     Y ≥ 2 ceil(X/8) + 115 + c(t−1).
 
-**The largest integer c is 3.** For real c the best coefficient
-lies in **[3, 85/23]**. The upper endpoint holds for every copyable
-plan and every undeclared plan. For declared incompatible plans it
-holds at t ≤ 8 and t ≥ 15. The remaining range for this coefficient
-is 9 through 14. These results concern this particular family of
-inequalities. Historical priority is unverified.
+**The largest integer c is 3 and the largest real c is 85/23.**
+This page proves the upper limit and covers all copyable and
+implicit plans plus declared incompatible plans with retained
+count at most eight or total count at least fifteen. The
+[remaining counts](SLOPE_LARGE.md) complete the lower bound.
+Historical priority is unverified.
 
 The [earlier theorem](EXCESS_SLOPE.md) gives the lower endpoint and
 fixes 115 sharply at t=1. For the upper endpoint, encode eight copies
