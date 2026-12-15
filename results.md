@@ -1,5 +1,13 @@
 # Smaller QR symbols with fixed bytes
 
+**[A 13-bit saving crosses the version 4-Q boundary](BSC_PRICE.md).**
+On either of two 27-character inputs, keeping the first pair in Byte
+with its neighbors saves 16 bits of header and costs three bits of
+data. That takes the symbol from 387 bits at 5-Q to 374 at 4-Q. The
+base costs 856 at 8-Q. All three retain the full 38-byte payload.
+The 374 and 387 prices are both sharp under the respective mode
+restrictions for this order of segments.
+
 **[A forced terminal byte](REVERSE82.md).** In reverse scan order,
 UTF-8 then shared Hanzi then a single-byte page then ordinary
 Hanzi costs at least 463 bits within the marked interval. Its last
