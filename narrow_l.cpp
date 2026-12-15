@@ -959,10 +959,18 @@ struct Tight {
 #ifdef QR_NOJOIN38
                 // At three d the required C count depends on how many
                 // joins the suffix may spend, including the dot.
-                if (lim.ascii==s.ascii) {
-                    static constexpr int words[]={38,37,16,15};
-                    if (lim.words-s.count<words[min(3,lim.u-s.u)]) return;
-                }
+                int joins=lim.u-s.u, letters=lim.words-s.count;
+                static constexpr int words[]={38,37,16,15};
+#ifdef QR_ROTATED38
+                // Four rotations preserve every bound. Independently,
+                // refusing all native Kanji in C can raise the price.
+                if (lim.ascii-s.ascii<=4) {
+                    if (letters<words[min(3,joins)]) return;
+                } else if (joins==0 && letters<11) return;
+                if (lim.k==s.k && letters<(joins<=4 ? 87 : joins==5 ? 23:22)) return;
+#else
+                if (lim.ascii==s.ascii && letters<words[min(3,joins)]) return;
+#endif
 #endif
                 // A C exit needs all three d. A prefix in 26 must
                 // still be parseable up to the dot at zero d.

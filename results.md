@@ -1,5 +1,12 @@
 # Smaller QR symbols with fixed bytes
 
+**[The fifth ASCII rotation](ROTATED38.md).** With zero joins and
+three units of base excess, a direct exit needs 38 non-ASCII C
+words through four rotations. A fifth allows eleven. A different
+example with four units and no ASCII drops from 560 to 292 bits at
+M, preserving the text and all bytes. That takes a 37×37 symbol
+to 29×29.
+
 **[Exactly 554 bits for the forward Hanzi family at M](FORWARD_M.md).**
 With UTF-8 first, any number of alternating ordinary and shared
 Hanzi runs containing the middle dot, and one single-byte page
