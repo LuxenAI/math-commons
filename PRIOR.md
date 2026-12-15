@@ -164,3 +164,27 @@ establish the priority of a lower bound. Searches for public
 bibliographic records on QR encoding and optimal segmentation
 through Semantic Scholar, DBLP and arXiv returned HTTP 403 in
 this environment. No negative literature conclusion follows.
+
+## Four constructed payloads at 19 and 27 extra bits
+
+The [Java replay](compare_period.py) also tests the
+[19-bit witnesses](PERIOD_NINETEEN.md) at t=8 H and t=5 Q,
+then each with a trailing Cyrillic В on page 22. This increases
+the expanded price by eight bits. The pinned readers check
+every grid locally. The Java encoders receive the text and
+correction level alone.
+
+| t | Level | Excess | Required bytes | ZXing compact | Nayuki advanced |
+|---:|---|---:|---:|---|---|
+| 8 | H | 19 | 23 | Writer error | 31 bytes, 33×33 |
+| 8 | H | 27 | 24 | Writer error | 33 bytes, 33×33 |
+| 5 | Q | 19 | 19 | 26 bytes, 29×29 | 27 bytes, 29×29 |
+| 5 | Q | 27 | 20 | 28 bytes, 29×29 | 29 bytes, 29×29 |
+
+All six returned Java symbols have different payload bytes.
+Both readers recover the text in all four Nayuki examples.
+The C++ reader recovers the text in both ZXing Q examples,
+while the JavaScript reader raises a format exception. See
+the [raw-byte comparison](out/replay-compare-period.txt).
+Grid size alone cannot resolve the fixed-payload question.
+These tests leave priority of the mathematical results open.

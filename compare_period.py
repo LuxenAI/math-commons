@@ -6,6 +6,7 @@ from compare_java import grids
 from emit import READ_JS
 from optimize import certify
 from period_fit import second
+from period_nineteen import example as nineteen
 from period_tier import prices, witness
 from projection import floor
 
@@ -19,6 +20,13 @@ def verify():
                       [(29, 13 if page == 15 else 14, False), (29, 21, True)]))
         cases.append((witness(8, max(prices(8)), page), 8, 'Q', 270, 29,
                       [None, (29, 29, True)]))
+    for extra in (0, 1):
+        for t, level, cost, grid, controls in (
+                (8, 'H', 281, 33+4*extra, [None, (33, 31+2*extra, True)]),
+                (5, 'Q', 249, 29, [(29, 26+2*extra, True), (29, 27+2*extra, True)])):
+            s, z = nineteen(t, 0)
+            pair = (s+'В'*extra, z+b'\xc2'*extra)
+            cases.append((pair, t, level, cost+8*extra, grid, controls))
     for (text, raw), t, level, cost, grid, controls in cases:
         v, plan, _ = certify(text, raw, level)
         assert plan.bits == floor(text, raw, 0) == cost and grid == 17+4*v
@@ -30,11 +38,17 @@ def verify():
                 continue
             assert result.valid and result.ec_level == level and result.bytes != raw
             js = run(['node', str(READ_JS)], input=json.dumps(matrix).encode(),
-                     capture_output=True, timeout=20, check=True)
-            assert json.loads(js.stdout) == [text, level]
+                     capture_output=True, timeout=20)
+            rejected = name == 'ZXing' and t == 5 and level == 'Q'
+            if rejected:
+                assert js.returncode == 1 and b'FormatException' in js.stderr
+            else:
+                js.check_returncode()
+                assert json.loads(js.stdout) == [text, level]
             actual = n, len(result.bytes), result.text == text
             assert actual == expected
-            print(name, 'width', n, 'JS text matches, C++ matches', actual[2],
+            js_status = 'JS FormatException' if rejected else 'JS text matches'
+            print(name, 'width', n, js_status+', C++ matches', actual[2],
                   'other bytes', actual[1], result.bytes.hex())
 
 

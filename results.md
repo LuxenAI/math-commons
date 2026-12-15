@@ -4,6 +4,18 @@
 Select a price to see its verified H symbols. The 16 examples
 cover every attainable cell across the three count widths.
 
+**[Twelve exact grid reductions within 27 bits of the minimum](PERIOD_BUDGET.md)**
+For expanded optima with an incompatible Hanzi cell and t ≥ 1 extra
+Byte bytes, restrict the price to at most P(t)+27. The largest grid
+reduction in this class is **46.22%**. It takes at least 273 expanded
+bits to attain. The [485-bit H symbol](out/period-budget/7-H-strict.png)
+and [273-bit QR](out/period-budget/7-H-expanded.png) meet that bound.
+The same calculation gives a sharp lower bound for each requested
+saving. Saving over 212 narrow or 284 wider bits requires 27 extra
+bits or more. At H the [1,271-bit version 13](out/period-budget/68-H-strict.png)
+shrinks to [955 bits in version 10](out/period-budget/68-H-expanded.png).
+See [all twelve pairs and 223 construction checks](out/replay-period-budget.txt).
+
 **[The first larger jump is exactly 19 bits above P](PERIOD_NINETEEN.md)**
 With eight extra Byte bytes, the [493-bit H symbol](out/period-nineteen/8-H-strict.png)
 drops to [281 bits](out/period-nineteen/8-H-expanded.png). The grid
