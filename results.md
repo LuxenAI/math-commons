@@ -4,6 +4,17 @@
 Select a price to see its verified H symbols. The 16 examples
 cover every attainable cell across the three count widths.
 
+**[The first 7-Q to 4-Q reduction within the periodic budget](PERIOD_35.md)**
+For an incompatible expanded optimum with positive Byte excess t,
+this reduction requires at least **35 bits above P(t)**. At that
+allowance the least possible expanded price is **377 bits**.
+The [strict QR](out/period-35/16-Q-strict.png) and
+[expanded QR](out/period-35/16-Q-expanded.png) cost 613 and 377 bits,
+saving 46.22% of the grid. In this same class the sharp prices for
+4-M to 2-M and 7-H to 4-H fall to [214](out/period-35/1-M-expanded.png)
+and [270 bits](out/period-35/6-H-expanded.png). Each comparison
+preserves the same text and bytes. Inputs differ between examples.
+
 **[A lower bound before a final ordinary Hanzi run](LATE_F.md)**
 For the direct forward S C H ending the weighted price 128d + m
 is at least 423. On row 582 of the 548-bit M search, this and the

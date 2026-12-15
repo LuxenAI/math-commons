@@ -34,7 +34,6 @@ python3 period_gap.py
 python3 period_tier.py
 python3 period_joint.py
 python3 period_early.py
-python3 period_phase.py --rebuild
 python3 period_nine.py
 python3 period_step.py
 python3 period_strict.py
@@ -43,6 +42,8 @@ python3 period_trade.py
 python3 period_spectrum.py
 python3 period_nineteen.py
 python3 period_budget.py --rebuild
+python3 period_phase.py --rebuild
+python3 period_35.py
 python3 dot_starter.py
 python3 bound224.py
 python3 frontier_l.py

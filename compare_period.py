@@ -6,6 +6,7 @@ from compare_java import grids
 from emit import READ_JS
 from optimize import certify
 from period_fit import second
+from period_35 import witness as at35
 from period_nineteen import example as nineteen
 from period_tier import prices, witness
 from projection import floor
@@ -27,6 +28,13 @@ def verify():
             s, z = nineteen(t, 0)
             pair = (s+'В'*extra, z+b'\xc2'*extra)
             cases.append((pair, t, level, cost+8*extra, grid, controls))
+    for t, level, d, cost, grid, sizes in (
+            (1, 'M', 32, 214, 25, [12,25]),
+            (6, 'H', 32, 270, 33, [None,31]),
+            (16, 'Q', 35, 377, 33, [None,44]),
+            (25, 'Q', 35, 473, 37, [None,56])):
+        controls = [(grid,n,True) if n else None for n in sizes]
+        cases.append((at35(t,0,d),t,level,cost,grid,controls))
     for (text, raw), t, level, cost, grid, controls in cases:
         v, plan, _ = certify(text, raw, level)
         assert plan.bits == floor(text, raw, 0) == cost and grid == 17+4*v

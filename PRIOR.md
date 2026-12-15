@@ -188,3 +188,23 @@ while the JavaScript reader raises a format exception. See
 the [raw-byte comparison](out/replay-compare-period.txt).
 Grid size alone cannot resolve the fixed-payload question.
 These tests leave priority of the mathematical results open.
+
+## Four inputs within 35 bits of the periodic minimum
+
+Run `python3 compare_period.py` for the pinned public Java writers
+and both readers. Their inputs are text and correction level alone.
+The [35-bit proof](PERIOD_35.md) fixes raw bytes as well. All
+successful Java results in these four cases matched the expanded
+grid size and text. None reproduced the required payload.
+
+| t and level | Expanded bits | Width | Required bytes | ZXing Compact bytes | Nayuki optimal bytes |
+|---|---:|---:|---:|---:|---:|
+| 1 M | 214 | 25 | 15 | 12 | 25 |
+| 6 H | 270 | 33 | 22 | WriterException | 31 |
+| 16 Q | 377 | 33 | 35 | WriterException | 44 |
+| 25 Q | 473 | 37 | 47 | WriterException | 56 |
+
+See the [hex measurements](out/replay-compare-period.txt). These
+experiments do not settle priority. A public keyword lookup on
+OpenAlex also returned HTTP 403. No conclusion about the absence
+of related papers follows from this.
