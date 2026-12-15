@@ -8,7 +8,7 @@ from queue_cost import empty_lead, inactive, leads, read, spells, successors
 from queue_meet import Predecessors
 
 
-def verify():
+def verify(write=None):
     back = Predecessors()
     entries = catalogue()
     first = defaultdict(list)
@@ -27,6 +27,8 @@ def verify():
             return
         t,p = z
         if not p and not r and t==c:
+            if write and m in (8,13):
+                write(e,r,p,c,t,m,13)
             return
         delta = sum(map(inactive,t))-inactive(c)
         if delta!=int(bool(p) and e==20)-int(bool(r) and e==20):
@@ -34,6 +36,13 @@ def verify():
         assert not (inactive(c) and not r)
         assert (e,m,r,c) in back.suffix(e if p else 0,p,t),(e,r,c,m,x,z)
         assert (e,m,p,t) in successors(e if r else 0,r,c),(e,r,c,m,x,z)
+        if write:
+            body = 13
+            if m==4:
+                body = min(16,len(x)*8)
+            elif m==2:
+                body = 3 if c.isdigit() else 5
+            write(e,r,p,c,t,m,body)
         counts[e if r else 0]+=1
 
     for e in sorted(SET):
@@ -44,9 +53,9 @@ def verify():
     clear()
 
     # Every shifted 20 input, including all possible ASCII and halfwidth units.
-    for a in leads():
+    for a in sorted(leads()):
         r = bytes([a])
-        for c in active|{chr(i) for i in range(128)}|{chr(i) for i in range(0xff61,0xffa0)}:
+        for c in sorted(active|{chr(i) for i in range(128)}|{chr(i) for i in range(0xff61,0xffa0)}):
             for m,x in spells(c,20):
                 audit(20,r,c,m,x)
         clear()
@@ -66,7 +75,7 @@ def verify():
 
     # Similarly, enumerate every proper UTF-8 prefix of an active
     # completion and all compatible native words.
-    for d in active:
+    for d in sorted(active):
         s = d.encode()
         for k in range(1,len(s)):
             for c,m,x in first[s[k]]:
@@ -76,10 +85,12 @@ def verify():
             clear()
 
     extras = 0
-    for (e,r),rows in empty_lead().items():
-        for a,m,p,t in rows:
+    for (e,r),rows in sorted(empty_lead().items()):
+        for a,m,p,t in sorted(rows):
             assert (e,m,r,'') in back(a,p,t)
             assert (e,m,p,t) in successors(e,r,'')
+            if write:
+                write(e,r,p,'',t,m,13 if m in (8,13) else 3)
             extras+=1
     assert counts=={0:32909,20:135084,25:562998,26:458733}
     print('Aligned and shifted checks',sorted(counts.items()))

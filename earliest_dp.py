@@ -25,8 +25,6 @@ def rest():
     """When no completed scalar remains, match the current JS scalar."""
     table = defaultdict(list)
     for c,m,x in catalogue():
-        if not copyable(c,x):
-            continue
         for i in range(1,len(c.encode())):
             p = c.encode()[:i]
             result = read(26,p,x)
@@ -53,8 +51,6 @@ def moves(a,p,c):
         if (not p or e==20) and e not in (2,25,30) and e in units(c):
             choices.append((4,units(c)[e]))
         for m,x in choices:
-            if not copyable(c,x):
-                continue
             z = read(e,p,x)
             if not z:
                 continue
@@ -102,6 +98,10 @@ def graph(band,cap):
                 heappush(heap,(d+price,u))
     edges = {v:[(z,u,c,x) for z,u,c,x in row if u in tail and z+tail[u]+dist[v]<=cap]
              for v,row in forward.items() if v in tail}
+    # All 7,117 native Hanzi are admitted on construction. Only now
+    # test whether a JS word lacks an aligned declared spelling.
+    assert all(copyable(c,x) for row in edges.values() for z,u,c,x in row)
+    print('Retained edges',sum(map(len,edges.values())),'uncopyable 0')
     assert first+tail[START]==dist[END]
     return first,edges,tail
 
@@ -151,13 +151,13 @@ def bounds(band,cap):
 
 def verify():
     for c,m,x in catalogue():
-        if not copyable(c,x):
-            continue
         for e in SET:
             if whole(e,x)==c:
                 assert (e,m) in offers(c,True)[x]
                 assert m!=13 or e not in (15,26)
-    for b,cap,want in [(0,1329,(1094,(-56,-18,20))),(1,1457,(1168,(-64,-22,20)))]:
+    for b,cap,want in [(0,1329,(1094,(-56,-18,20))),
+                       (1,1457,(1168,(-64,-22,20))),
+                       (2,1513,(1218,(-80,-36,8)))]:
         result = bounds(b,cap)
         print('Standalone minimum and upper gaps',result,flush=True)
         assert result==want

@@ -14,12 +14,13 @@ A shorter exit yields 40-M → 26-M (53.27% less area), 37-Q →
 including the L test, pass both readers. Each pair uses a fixed
 input. The inputs differ from the earlier benchmark family.
 
-**[First savings with a one-character lead](EARLIEST.md)**
+**[Sharp first savings at all three widths](EARLIEST.md)**
 
-With a declared aligned copy for every JS word and at most one
-completed C++ character ahead, savings first occur at 1,329 bits
-at narrow widths and 1,457 at middle widths. A 42-character test
-saves 20 bits at both widths. The smallest destinations are 8-L,
+In the declared paired model, the least price that can beat the
+expanded optimizer is 1,329, 1,457 or 1,513 bits by count width.
+One 42-character input saves 20, 20 and 8 bits respectively.
+The [two-sided exclusion](MULTI_LEAD.md) permits arbitrary reader
+leads. The smallest destinations for a version improvement are 8-L,
 9-M, 12-Q and 14-H. The [9-L](out/earliest/49-L-previous.png) →
 [8-L](out/earliest/49-L-paired.png) pair fills 8-L exactly.
 

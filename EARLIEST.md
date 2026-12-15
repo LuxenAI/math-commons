@@ -1,10 +1,15 @@
-# How soon can a one-character lead save a version?
+# First strict savings with any reader lead
 
-For a declared paired plan with **at most one completed C++ scalar
-ahead**, the first possible strict bit savings over the expanded
-optimizer occur at **1,329 bits** at narrow widths and **1,457 bits**
-at middle widths. A single 42-scalar, 80-byte input attains both,
-saving 20 bits at each width. The first version improvements are
+For [paired.declared](paired.py) the least price that can strictly
+beat the expanded optimizer is **1,329, 1,457 or 1,513 bits**,
+respectively at narrow, middle and wide count widths. The same
+42-scalar, 80-byte input attains all three, saving 20, 20 and
+8 bits. These are fixed-width price comparisons. For example,
+at [27-H](out/earliest/42-wide-H-paired.png) the input saves
+eight bits even though it also fits much smaller symbols.
+
+The smallest possible destination versions of a strict version
+improvement, with an attaining example for each, are
 
 | Level | Scalars | Bytes | Expanded → paired versions | Bits | Spare |
 |---|---:|---:|---:|---:|---:|
@@ -13,14 +18,28 @@ saving 20 bits at each width. The first version improvements are
 | Q | 45 | 86 | 13 → 12 | 1696 → 1576 | 72 |
 | H | 45 | 86 | 15 → 14 | 1696 → 1576 | 0 |
 
-Use the [declared copy assumption](COUNT_FLOOR.md) and the
-[pinned readers](JOINT_FLOOR.md). Compare fixed Unicode text, raw
-bytes and correction level. At every JavaScript word boundary count
-only C++ characters completed by that byte offset. Partial characters
-and changes of mode within an assignment are allowed. The onset
-claim concerns this model. Each example's paired price has a separate
-fixed-input proof without a lead restriction. Historical priority
-and compatibility with other scanners are unverified.
+Fix Unicode text, raw bytes and correction level in each pair.
+Use the [pinned readers and declared model](QUEUE_MEET.md).
+All five data modes are available, with changes of assignment
+only at common raw word boundaries. At each JavaScript word end
+count the C++ characters completed by that byte offset. There is
+no bound on the lead or assumption of an aligned copy for every
+word. This result covers the stated grammar. Priority and
+compatibility with other scanners are unverified.
+
+## Reduction to one completed character
+
+A [two-sided search](MULTI_LEAD.md) shows that an excursion
+with two or more completed C++ characters ahead at any point
+already costs at least the corresponding threshold. It suffices to
+exclude savings below that price for lead zero or one.
+
+Of the 7,117 native JS Hanzi words, 12 lack an aligned declared
+copy. The [reachability check](one_productive.py) starts with
+all spellings, ignores price and finds 2,139 reachable states and
+11,610 transitions, of which 492 states and 3,033 transitions
+can reach the end. No productive transition needs one of the 12
+words. The price search independently checks all retained edges.
 
 ## Computing a bound for one interval
 
@@ -69,6 +88,7 @@ All transitions have positive paired cost. The resulting bounds are
 |---|---:|---:|---:|---:|---:|
 | 1–9 | 1094 | 1329 | −56 | −18 | 20 |
 | 10–26 | 1168 | 1457 | −64 | −22 | 20 |
+| 27–40 | 1218 | 1513 | −80 | −36 | 8 |
 
 ## Restoring both joins
 
@@ -94,13 +114,15 @@ in the first table has capacity below its own threshold.
 
 ## Replay
 
-Run `PYTHONPATH=.deps:. python3 -B earliest_dp.py` for the two
-bounds and `PYTHONPATH=.deps:. python3 -B earliest.py` for the
+With `PYTHONPATH=.deps:.`, run `python3 -B multi_lead.py` and
+`python3 -B one_productive.py` for the reductions. Then run
+`python3 -B earliest_dp.py` for the three bounds and
+`python3 -B earliest.py` for the
 [fixed witnesses](earliest.py). The latter excludes no-ECI streams
 by the [JavaScript search](js_floor.js). With any ECI, an undeclared
 Latin-1 prefix could not return ” from A1. The [joint search](TRANSFER_FLOOR.md)
 then checks each complete input without internal cuts, and
 [aligned bounds](cuts.py) certify the previous prices. The replay
 checks all smaller versions, the one-character limit at every word
-and both readers on all twelve PNGs. Inputs and segment traces are
+on the minimum-version examples and both readers on all fourteen PNGs. Inputs and segment traces are
 in `out/earliest`.

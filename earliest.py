@@ -1,7 +1,8 @@
-"""Attainment of the single-lead bounds in EARLIEST.md."""
+"""Attainment of the first-savings bounds in EARLIEST.md."""
 from pathlib import Path
 
 from cuts import proofs
+from emit import render
 from earliest_dp import copyable
 from optimize import band_of, capacity, certify, solve
 from paired import declared, first, js_options
@@ -65,6 +66,13 @@ def check(text,hex_data,old,new,levels):
     ends,largest = window((text,raw))
     assert ends=={(0,0):new}
     print(len(text),'scalars',len(raw),'bytes',old,new,'largest block',largest,flush=True)
+    if len(text)==42:
+        for name,solver,bits in (('previous',solve,1521),('paired',declared,1513)):
+            plan = solver(text,raw,2)
+            assert plan.bits==bits
+            png = render(text,raw,'H',27,plan.segments)
+            (OUT/f'42-wide-H-{name}.png').write_bytes(png)
+            print('H',name,27,bits,'fixed wide version, both readers',flush=True)
     for level,a,b in levels:
         for name,emit,want,prices in (('previous',certify,a,old),('paired',first,b,new)):
             v,plan,png = emit(text,raw,level)
