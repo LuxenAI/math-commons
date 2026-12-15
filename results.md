@@ -42,6 +42,13 @@ declarations. An optimal expanded plan with this property needs
 at least **287 bits** in total. [Both limits are attained](CLOSURE.md).
 The 287-bit example fits version 4-H by one bit.
 
+The [new exact suffix bound](ROUND_PRICE.md) raises one required
+ending from 36 to **87 non-ASCII bytes**. It applies after a shared
+Hanzi middle dot with a single final character set and at most two
+units of non-native excess. The matching example passed both readers.
+Optimizing its full input at L takes 2,340 bits down to 937, or
+61×61 down to 41×41 modules. The table above concerns different inputs.
+
 The [terminal checks](TERMINAL_PRICE.md) exclude six more bit counts.
 One L case took 537,473,525 search visits. Limiting the intermediate
 character set to two possibilities cut that to 1,617,265.
