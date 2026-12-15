@@ -21,6 +21,8 @@ S cell and five UTF-8 scalars. No bound on the size of a byte lead
 is assumed. Other orders or additional non-ASCII segments are outside
 this theorem. The lower bound over *all* 10-Q inputs remains lower.
 
+At [level M](SWAP_M.md), this same order costs at least 555 bits.
+
 ## 1. A limit on the UTF-8 tail
 
 The alignment argument in section 2 ensures that C and U both

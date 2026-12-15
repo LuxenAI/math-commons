@@ -148,7 +148,7 @@ struct Budget {
         return dz0-32*joins-5*excess-4*kanji;
     }
 };
-constexpr int H=30,R=48,D=400;
+constexpr int H=36,R=60,D=400;
 int need[H][R][D],tail[H][R][D],last[H];
 long long visited=0,contacts=0;
 void prepare(int s){
@@ -161,6 +161,12 @@ void prepare(int s){
         for(int m=1;13*n+104+8*B+8*m<=limit;m++){
             Budget b(s,n,m);
             if(b.dx0+b.extra<0)continue;
+            // The rounded width condition after reserving any implicit
+            // first word. See SWAP_M.md for the adjusted byte count.
+            if(Y>=546 && !asciiEnds){
+                int size=2*n+m+B,extra=n+B-s;
+                if(8*size+15*extra-4*(b.dx0%3)<4*X-3*Z)continue;
+            }
             assert(b.dx0+b.extra<D);
             last[n]=m;
             for(int i=0;i<=n;i++)for(int q=0;q<=B-s+i;q++){
@@ -283,7 +289,8 @@ int main(int argc,char**argv){
     pairs.load(argv[5]);
     Y=stoi(argv[1]);
     // Reserve an aligned, undeclared Latin-1 initial word.
-    if(Y==451){X-=20;Z-=28;}
+    if(Y==554 || Y==546){X=1457;Z=1728;}
+    if(Y==451 || Y==546){X-=20;Z-=28;}
     // Positive control appends one lowercase z to the U segment.
     if(asciiEnds && Y==468){X=1070;Z=1238;}
     int biggest=stoi(argv[2]);

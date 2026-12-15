@@ -56,7 +56,9 @@ two families. At H this second order cannot fit version 5.
 cuts the UTF-8 ending from 26 possible bytes to at most 24 at M
 through 554 bits. It applies to four segments in the order of
 the 460-bit Q example, without ASCII. The test rules out 14 of 776
-M profiles without enumerating any suffix text.
+M profiles without enumerating any suffix text. The [full search](SWAP_M.md)
+then shows that this order needs **at least 555 bits at M**, including
+ASCII. That separates it from the order achieving 554 at M.
 
 **[Three segments starting with UTF-8](FORWARD_76.md)** require at
 least **659, 555, 499 and 397 bits** at L, M, Q and H respectively,
