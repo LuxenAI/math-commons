@@ -67,11 +67,20 @@ def potential(rules):
     return price
 
 
-def exclude(page,rules,cap):
+def exclude(page,rules,cap,*,project=False):
     # Reverse UTF-8, S and C can emit no low byte on a non-ASCII
     # scalar. Thus no first ASCII step is possible. Read the same
     # interval in physical order from the reverse terminal on C.
-    high={a:[r for r in sorted(row) if min(r[0])>=128] for a,row in rules.items()}
+    if project:
+        # Preserve each original cost and mask when deleting low bytes.
+        # These low bytes can come from a preceding Kanji label.
+        high={a:sorted({(bytes(b for b in x if b>=128),m,d) for x,m,d in row})
+              for a,row in rules.items()}
+        assert all(x for row in high.values() for x,_,_ in row)
+        assert all(min(x[1:])>=128 for a,row in rules.items() for x,_,_ in row
+                   if len(x)>1 and x[0]==a)
+    else:
+        high={a:[r for r in sorted(row) if min(r[0])>=128] for a,row in rules.items()}
     price=potential(high) if page==7 else lambda q:0
     roots={(x[1:],mask,d) for a,row in high.items() for x,mask,d in row
            if len(x)>1 and x[0]==a}

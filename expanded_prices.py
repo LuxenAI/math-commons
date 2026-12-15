@@ -180,7 +180,7 @@ def search(level,y,*,tight=False):
     if y>={'L':653,'M':541,'Q':439}.get(level,10000):
         flags.extend(['-DQR_SIX','-DQR_FOUR116','-DQR_REVPAIR','-DQR_LAYOUT112','-DQR_SINGLE100','-DQR_FREE_G','-DQR_ASCII_BK'])
     if y>={'Q':444,'M':545,'L':657}.get(level,10000):
-        flags.append('-DQR_SEVEN')
+        flags.extend(['-DQR_SEVEN','-DQR_DIRECT17'])
     if y>={'Q':445,'M':545,'L':657}.get(level,10000):
         flags.extend(['-DQR_GSC',f'-DQR_REVERSE82={y}'])
     if y>={'Q':445,'M':544,'L':657}.get(level,10000):
@@ -212,6 +212,8 @@ if __name__=='__main__':
     check_reverse()
     check_last()
     check_shrink()
+    import direct17
+    direct17.verify()
     check_round()
     check_shift()
     phase_prices.verify()

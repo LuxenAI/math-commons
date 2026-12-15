@@ -741,6 +741,17 @@ struct Tight {
 #ifdef QR_LAYOUT112
         // Other prefixes would leave a single 24-bit exit or a
         // 36-bit exit on 20 or through an unmarked terminal.
+#ifdef QR_DIRECT17
+        // A detour before S forces the direct ending S C in reverse.
+        // Its charge applies to any incoming bytes (DIRECT17.md).
+        if (reverse && lim.headers==100 && !s.marked &&
+                (lim.d-s.d+lim.u-s.u<7 || lim.words-s.count<17)) {
+            if (s.headers!=24 && s.page!=30) return;
+            int spare=lim.d-s.d;
+            if (spare<0) return;
+            if (s.headers==24 && spare<=5 && !toDot(r,lim.t-s.t,spare)) return;
+        }
+#endif
         if (reverse && ((lim.headers==100 && lim.d<=4) ||
                         (lim.headers==112 && lim.d<=2)) && !s.marked) {
             if (s.headers!=24 && s.page!=30) return;
@@ -845,6 +856,10 @@ struct Tight {
         // Only S and one final assignment remain. See LAST_GROUP.md.
         if (!s.marked && s.headers+(s.page==30?0:28)+24==lim.headers) {
             if (reverse && lim.d-s.d<=4) return;
+#ifdef QR_DIRECT17
+            if (reverse && (lim.words-s.count<17 ||
+                    lim.d-s.d+lim.u-s.u<7)) return;
+#endif
 #ifdef QR_ONE
             // A forward exit on 20 needs at least 20 d. All other
             // multibyte pages fail. Reserve a direct single-byte ending.

@@ -1,5 +1,12 @@
 # Smaller QR symbols with fixed bytes
 
+**[A sharp reverse ending for mixed bytes](DIRECT17.md).** In a
+direct reverse exit from shared Hanzi to one single-byte page,
+17 non-ASCII words are necessary, even with ASCII rotations.
+A separate lower bound on excess bytes plus saved openings drops
+from eight to seven when low bytes can enter. Two local examples
+attain the bounds.
+
 **[A 13-bit saving crosses the version 4-Q boundary](BSC_PRICE.md).**
 On either of two 27-character inputs, keeping the first pair in Byte
 with its neighbors saves 16 bits of header and costs three bits of
