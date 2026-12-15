@@ -1,0 +1,6 @@
+{"ok": true, "checked": "Recomputed E(n,k) for n<=600 from the descent recurrence (cross-checked vs statement rows, row sums (n+1)!, symmetry, and the alternating-sum closed form); recomputed all 898505 contiguous minors D_m(n,k)=det(E(n+i,k+j))_{i,j<m}, 1<=m<=5, 0<=k<=n, n+m-1<=600, by exact Bareiss elimination (9260 sampled against Laplace expansion); all are > 0 and every data line's count/hash/mindigits matches. Finite contiguous-minor evidence only; NOT a proof of the order-5 claim for arbitrary indices."}
+
+real	6m51.010s
+user	6m47.889s
+sys	0m0.108s
+exit=0

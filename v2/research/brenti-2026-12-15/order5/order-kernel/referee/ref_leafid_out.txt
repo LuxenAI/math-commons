@@ -1,0 +1,8 @@
+((1, 0, 0), (1, 0, 0), (2, 0, 0), (3, 0, 0), (6, 0, 0)) direct K = 3.5348621127947636e-12 expansion == direct: True
+((1, 0, 0), (4, 0, 0), (7, 0, 0), (7, 0, 0), (7, 0, 0)) direct K = 3.736384369442704e-11 expansion == direct: True
+((3, 0, 0), (6, 0, 0), (7, 0, 0), (7, 0, 0), (8, 0, 0)) direct K = 2.208205334586514e-11 expansion == direct: True
+((0, 0, 0), (0, 0, 0), (1, 0, 0), (2, 0, 0), (8, 0, 0)) direct K = 3.367854978972495e-25 expansion == direct: True
+((3, 0, 0), (3, 0, 0), (4, 0, 0)) direct K = 0.00029814210935684486 expansion == direct: True
+((0, 0, 0), (0, 0, 0), (5, 0, 0)) direct K = 1.2995937068864287e-12 expansion == direct: True
+((2, 0, 0), (2, 0, 0), (5, 0, 0)) direct K = 0.00024022920400388454 expansion == direct: True
+((1, 1, 2), (1, 1, 2), (1, 1, 2)) direct K = 3.964160568002649e-07 expansion == direct: True

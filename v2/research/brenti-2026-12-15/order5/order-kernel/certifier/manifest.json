@@ -1,0 +1,27 @@
+{
+ "description": "sha256 of certifier deliverables; see README.md",
+ "files": {
+  "README.md": "83cd558335dfb0bb6dc2f7f403796d780c87456888cfabfecc12e05a7900fe30",
+  "bbcore.py": "4f175717ddff235c8291816412c061ecd447c8f3a7681e5fa83a43351cc9713b",
+  "cert_m2_a1.json": "e39534b1e6c3ca302e214669451014b0fff5312ec14b63bcf7a56263998bcf0a",
+  "cert_m3_a4.json": "121cdf13ba50c884ff62f0fca7a1616643fb99383a0faf60b4c52b6ffdd8cbde",
+  "cert_m4_a5.json": "d013a5aff071fb8fc1700b5200fcbde583b7fcee8397bae09121e6b121add2cf",
+  "cert_m5_a7.json": "b884546eb8e1798c6376ba8236d8f1effef1c0746008fbba2991ac226b09e9ac",
+  "check.py": "820cbf4362b0d0b19902b50bc56d83d77a7db6e368f43c1cdf134fe9d2dbddd1",
+  "chk57_p0.txt": "22857aba12c226597406a01210a0bcdd96822bdb4fa74b0a2741dc721a76ee7c",
+  "chk57_p1.txt": "ab2a0eadfd5f881e6d3c2b49134a0b36651c6548242e3cf7935705218413dc12",
+  "gen.py": "a45177dcd43ed8b429906e3747183610973b609becf9cf1182720b57378d277b",
+  "log_gen_m2_a1.txt": "e5f0ed77fed213b0af045f80f26ef6de4848ae65d772364ba294736e56c1500a",
+  "log_gen_m3_a4.txt": "2257728d5ae2f184e2d34a28853370d40dff6759721fea73d8c240a84125bbe5",
+  "log_gen_m4_a5.txt": "fdb48629f9674ea4c878c7a200c92397dea184fa0333b5b3473bff27929db0f2",
+  "log_gen_m5_a7.txt": "2cc714e3a403f8d0d2489a319432b24b687dbb0ef74d63e022dfeabfd9aa6a2d",
+  "negctl.py": "d1391fd8493a5b74f259e28a7ce77d8097a18245c439a0963d5204a5cd8eb857",
+  "negctl_out.txt": "2ffa1c0c5502ffb73f2dbc28a8f752bc5e4893249fa2983ead4e991b161c286b",
+  "run_all.sh": "5e7d0e436bb0df79b28a1c1274be3a0309be6cac97309c9a9677ed7a603f515b",
+  "run_all_out.txt": "93fb9717dde712f4cf97e72400f1c58bcc72ea97786a422726a3351fe594cda8",
+  "strict_check.py": "4a6110819a49cea6b553f8fecab65ad1e89a4f0c8088904c6d58dfd385fde364",
+  "strict_check_out.txt": "9fed36928323cb1cd7cbbc4a759e8a3ed765829455c85aa714e40d378805a4c1",
+  "tamper.py": "52e2f576aa763bced46d7cc82b9c814cbc9bac2821aee596d3520bc557252fa0",
+  "tamper_out.txt": "5c45e1940d29de636b581098b19978956c6aae7519db8a48fb06a0636159017e"
+ }
+}

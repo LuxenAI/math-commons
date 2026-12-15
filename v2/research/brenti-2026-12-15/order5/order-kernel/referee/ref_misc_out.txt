@@ -1,0 +1,11 @@
+S1/G ok m=2 a0=1: K(sigma+l)>0 for all half-integer sigma<a0 (min 1/2); G(s*)>0 and SW window for n in [a0-1, a0+43], 0<=k<=n (1035 cases)
+S1/G ok m=3 a0=4: K(sigma+l)>0 for all half-integer sigma<a0 (min 1/70778880); G(s*)>0 and SW window for n in [a0-1, a0+43], 0<=k<=n (1170 cases)
+S1/G ok m=4 a0=5: K(sigma+l)>0 for all half-integer sigma<a0 (min 1/43834436222976000); G(s*)>0 and SW window for n in [a0-1, a0+43], 0<=k<=n (1215 cases)
+S1/G ok m=5 a0=7: K(sigma+l)>0 for all half-integer sigma<a0 (min 1/211840722338223087420130197504000000); G(s*)>0 and SW window for n in [a0-1, a0+43], 0<=k<=n (1305 cases)
+D_m(n,k) > 0 for m<=5, 0<=k<=n<=15
+K_{3,3}(15/16,1,9/8) = -6.984919309616089e-08  (NEG)
+K_{4,4}(2,57/28,29/14,59/28) = -3.0289975644987894e-13  (NEG)
+K_{5,6}(83/58,85/58,3/2,89/58,91/58) = -1.4444674635354099e-30  (NEG)
+K_{5,5}(3,109/36,55/18,37/12,28/9) = -7.981206664676413e-20  (NEG)
+C2 three-term identity holds in 1212 exact random instances (first/last/interior deleted column)
+brute force: all 925045 minors of order 2..5 with indices <= 11: >0 iff admissible, else 0

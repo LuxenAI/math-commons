@@ -1,0 +1,4 @@
+split->leaf at top 286       exit=1  FAIL: negative minor at pattern ((0, 0, 0), (1, 0, 0), (1, 0, 0), (1, 0, 0), (1, 0, 0)), J=(9, 3, 4, 5, 6)
+drop top 5                   exit=1  AssertionError: top-level patterns are not all nondecreasing cell tuples in [0,D]
+all-leaf a=6                 exit=1  FAIL: negative minor at pattern ((0, 0, 0), (0, 0, 0), (0, 0, 0), (1, 0, 0), (1, 0, 0)), J=(7, 8, 9, 4, 5)
+wall 20 s

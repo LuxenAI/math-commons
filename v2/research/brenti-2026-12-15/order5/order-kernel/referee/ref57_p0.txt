@@ -1,0 +1,1 @@
+m=5 a=7 part 0/2: leaves=1539 minors=100171918 negative=0 zero=56858981 all-zero-leaves=230 intervals=17 located=1494 -> OK

@@ -1,0 +1,37 @@
+{
+ "description": "Independent exact verifier for the order-kernel certificates in okr/certifier (K_{m,a0} >= 0). Written from the definitions and the documented format; certifier code not read.",
+ "claim": "For (m,a) in {(2,1),(3,4),(4,5),(5,7)}: K_{m,a}(s) = det[M_{a+i}(s_l)]_{0<=i,l<m} >= 0 for all real s_0 < ... < s_{m-1}, M_q the cardinal B-spline of order q on knots 0..q.",
+ "certificate_dir": "order-kernel/certifier",
+ "certificate_files": {
+  "cert_m2_a1.json": "e39534b1e6c3ca302e214669451014b0fff5312ec14b63bcf7a56263998bcf0a",
+  "cert_m3_a4.json": "121cdf13ba50c884ff62f0fca7a1616643fb99383a0faf60b4c52b6ffdd8cbde",
+  "cert_m4_a5.json": "d013a5aff071fb8fc1700b5200fcbde583b7fcee8397bae09121e6b121add2cf",
+  "cert_m5_a7.json": "b884546eb8e1798c6376ba8236d8f1effef1c0746008fbba2991ac226b09e9ac"
+ },
+ "verifier": {
+  "path": "verify.py",
+  "command": [
+   "python3",
+   "-I",
+   "-B",
+   "verify.py"
+  ],
+  "run_id": null
+ },
+ "files": {
+  "verify.py": "f03cd45751b6efe391bd6adf8022b354bfc9eccbed901a309fdcc823e8bb0836",
+  "VERIFIER.md": "b69dd2420040f7b99ac652eca37b1f2bbe2353d190b256796886a3701ef66265",
+  "verify_out.txt": "2d5811d8b8e3fae51a5eaa4fefa3cd5b598d836cbf835713ffa43ae283e8e41e",
+  "explore33.py": "f2ae5c8b53037f8140294f45c3440436f742101d0565dafa42a86048738cd7d9",
+  "mutate_c7.py": "cb8c1183df7f123f46cceef47a998862a8d7806335db6a51c78b7c4c5b045e0a"
+ },
+ "result": {
+  "exit_code": 0,
+  "verdicts": {
+   "(2,1)": "pass",
+   "(3,4)": "pass",
+   "(4,5)": "pass",
+   "(5,7)": "pass"
+  }
+ }
+}

@@ -1,0 +1,17 @@
+# Certificates for the order-3 chain (a0=4) and order-4 chain (a0=5); run 2026-12-15
+# ect_strict.py (Fraction, Bernstein + de Casteljau subdivision, exact values at interior knots)
+ECT(2,5) CERTIFIED; ECT(2,6) CERTIFIED; ECT(2,7) CERTIFIED
+ECT(3,4) CERTIFIED; ECT(3,5) CERTIFIED; ECT(3,6) CERTIFIED
+ECT(4,5) CERTIFIED; ECT(4,6) CERTIFIED
+# hermite_cert.py
+(m,a)=(4,5) H_2(x), x in (5,8): ALL pieces Bernstein>=0
+(m,a)=(4,5) H_1(x1,x2): 5 cells certified, 0 not   [redundant: covered by G*(3,6)]
+(m,a)=(4,6) H_2(x), x in (6,9): ALL pieces Bernstein>=0
+(m,a)=(4,6) H_1(x1,x2): 5 cells certified, 0 not
+# indep_verify34.py (sympy, Bernstein WITHOUT subdivision)
+ECT(2,5) VERIFIED; ECT(3,4) VERIFIED; ECT(2,7) VERIFIED; ECT(3,6) VERIFIED
+ECT(4,5) FAILED k=4 piece 1  <- expected: this piece needs subdivision, which indep_verify.py does not do
+H_2(x) for (4,5): VERIFIED
+# indep_sturm.py (sympy exact Sturm root counting; independent of the Bernstein code)
+ECT(4,5) VERIFIED; ECT(3,4) VERIFIED; ECT(2,5) VERIFIED; ECT(3,6) VERIFIED; ECT(2,7) VERIFIED
+ECT(5,7) VERIFIED; ECT(4,8) VERIFIED; ECT(3,9) VERIFIED; ECT(2,10) VERIFIED

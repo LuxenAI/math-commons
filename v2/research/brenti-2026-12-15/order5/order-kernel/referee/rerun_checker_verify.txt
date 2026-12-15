@@ -1,0 +1,63 @@
+verify.py: certificate dir order-kernel/certifier, cases [(2, 1), (3, 4), (4, 5), (5, 7)], jobs 2
+PASS C0a: truncated-power M_q equals the recurrence at 58 points, q=1..13
+PASS C0b: E rows (1),(1,1),(1,4,1),(1,11,11,1) and E(N,k)=(N+1)! M_{N+2}(k+1), N<=12
+PASS C0c: support [0,q) (half-open), M_q>=0, symmetry M_q(x)=M_q(q-x) at test points
+PASS E0: fast exterior-product minor enumeration agrees with itertools+Bareiss (count, min, sum, zeros) on random patterns of (3,3),(4,4),(4,5),(5,7)
+     order-kernel/certifier/cert_m2_a1.json sha256 e39534b1e6c3ca302e214669451014b0fff5312ec14b63bcf7a56263998bcf0a
+PASS C1 (2,1): header m=2 a=1 D=1 (expected 2,1,1)
+PASS C3 (2,1): tops = all 3 nondecreasing cell tuples in {0..1}^2, one code list each
+PASS C4 (2,1): all 3 code lists parse in preorder, consumed exactly; interval order invariant holds at every node; 3 leaves
+PASS C6 (2,1): Bernstein coefficients on all 2 used intervals reproduce M_q (truncated-power formula) at 5 points each, and integer scaling > 0
+PASS C7 (2,1): leaf expansion identity K(s)=sum_J det[b_J]*prod_g Bernstein-minor holds exactly, and every Bernstein collocation minor used is >= 0, at a random rational point of 3 leaves
+PASS R (2,1): sanity: K >= 0 at 300 random rational ordered points (direct evaluation)
+PASS E1 (2,1): plain itertools+Bareiss minors agree exactly with the fast enumerator on 3 leaves
+PASS C8 (2,1): every minor det[b_J] >= 0 on every leaf: 3 leaves, 6 minors (count = prod C(D+1,r_g) at each leaf), 1 leaves with all minors zero, max dyadic level 0, sum of minors 3 [0s]
+     order-kernel/certifier/cert_m3_a4.json sha256 121cdf13ba50c884ff62f0fca7a1616643fb99383a0faf60b4c52b6ffdd8cbde
+PASS C1 (3,4): header m=3 a=4 D=5 (expected 3,4,5)
+PASS C3 (3,4): tops = all 56 nondecreasing cell tuples in {0..5}^3, one code list each
+PASS C4 (3,4): all 56 code lists parse in preorder, consumed exactly; interval order invariant holds at every node; 65 leaves
+PASS C6 (3,4): Bernstein coefficients on all 12 used intervals reproduce M_q (truncated-power formula) at 5 points each, and integer scaling > 0
+PASS C7 (3,4): leaf expansion identity K(s)=sum_J det[b_J]*prod_g Bernstein-minor holds exactly, and every Bernstein collocation minor used is >= 0, at a random rational point of 65 leaves
+PASS R (3,4): sanity: K >= 0 at 300 random rational ordered points (direct evaluation)
+PASS E1 (3,4): plain itertools+Bareiss minors agree exactly with the fast enumerator on 65 leaves
+PASS C8 (3,4): every minor det[b_J] >= 0 on every leaf: 65 leaves, 7936 minors (count = prod C(D+1,r_g) at each leaf), 8 leaves with all minors zero, max dyadic level 2, sum of minors 563134310768 [0s]
+     order-kernel/certifier/cert_m4_a5.json sha256 d013a5aff071fb8fc1700b5200fcbde583b7fcee8397bae09121e6b121add2cf
+PASS C1 (4,5): header m=4 a=5 D=7 (expected 4,5,7)
+PASS C3 (4,5): tops = all 330 nondecreasing cell tuples in {0..7}^4, one code list each
+PASS C4 (4,5): all 330 code lists parse in preorder, consumed exactly; interval order invariant holds at every node; 375 leaves
+PASS C6 (4,5): Bernstein coefficients on all 16 used intervals reproduce M_q (truncated-power formula) at 5 points each, and integer scaling > 0
+PASS C7 (4,5): leaf expansion identity K(s)=sum_J det[b_J]*prod_g Bernstein-minor holds exactly, and every Bernstein collocation minor used is >= 0, at a random rational point of 18 leaves
+PASS R (4,5): sanity: K >= 0 at 300 random rational ordered points (direct evaluation)
+PASS E1 (4,5): plain itertools+Bareiss minors agree exactly with the fast enumerator on 375 leaves
+PASS C8 (4,5): every minor det[b_J] >= 0 on every leaf: 375 leaves, 686610 minors (count = prod C(D+1,r_g) at each leaf), 55 leaves with all minors zero, max dyadic level 2, sum of minors 554382970468 [0s]
+     order-kernel/certifier/cert_m5_a7.json sha256 b884546eb8e1798c6376ba8236d8f1effef1c0746008fbba2991ac226b09e9ac
+PASS C1 (5,7): header m=5 a=7 D=10 (expected 5,7,10)
+PASS C3 (5,7): tops = all 3003 nondecreasing cell tuples in {0..10}^5, one code list each
+PASS C4 (5,7): all 3003 code lists parse in preorder, consumed exactly; interval order invariant holds at every node; 3068 leaves
+PASS C6 (5,7): Bernstein coefficients on all 17 used intervals reproduce M_q (truncated-power formula) at 5 points each, and integer scaling > 0
+PASS C7 (5,7): leaf expansion identity K(s)=sum_J det[b_J]*prod_g Bernstein-minor holds exactly, and every Bernstein collocation minor used is >= 0, at a random rational point of 18 leaves
+PASS R (5,7): sanity: K >= 0 at 300 random rational ordered points (direct evaluation)
+PASS E1 (5,7): plain itertools+Bareiss minors agree exactly with the fast enumerator on 12 leaves
+PASS C8 (5,7): every minor det[b_J] >= 0 on every leaf: 3068 leaves, 200121493 minors (count = prod C(D+1,r_g) at each leaf), 455 leaves with all minors zero, max dyadic level 1, sum of minors 499776007168 [30s]
+PASS C9bcd (2,1): dropped top, changed header a, truncated and extended code list all rejected
+PASS C9a (3,4): replacing each of the 2 split nodes at top level by a leaf is rejected (2/2 rejected by a negative minor)
+PASS C9bcd (3,4): dropped top, changed header a, truncated and extended code list all rejected
+PASS C9a (4,5): replacing each of the 10 split nodes at top level by a leaf is rejected (10/10 rejected by a negative minor)
+PASS C9bcd (4,5): dropped top, changed header a, truncated and extended code list all rejected
+PASS C9a (5,7): replacing each of the 15 split nodes at top level by a leaf is rejected (15/15 rejected by a negative minor)
+PASS C9bcd (5,7): dropped top, changed header a, truncated and extended code list all rejected
+PASS C9e (3,3): exact K_{3,3}(s) = -75/1073741824 < 0 at s = ['15/16', '1', '9/8']; the all-leaf (3,3) certificate is rejected at 3 of 35 top patterns
+PASS S1 (2,1): K(sigma,...,sigma+m-1) > 0 for sigma = 1/2..1/2 (min 1/2)
+PASS S1 (3,4): K(sigma,...,sigma+m-1) > 0 for sigma = 1/2..7/2 (min 1/70778880)
+PASS S1 (4,5): K(sigma,...,sigma+m-1) > 0 for sigma = 1/2..9/2 (min 1/43834436222976000)
+PASS S1 (5,7): K(sigma,...,sigma+m-1) > 0 for sigma = 1/2..13/2 (min 1/211840722338223087420130197504000000)
+PASS S2 m=1: D_m(n,k) > 0 exactly for 0<=k<=n<=30
+PASS S2 m=2: D_m(n,k) > 0 exactly for 0<=k<=n<=30
+PASS S2 m=3: D_m(n,k) > 0 exactly for 0<=k<=n<=30
+PASS S2 m=4: D_m(n,k) > 0 exactly for 0<=k<=n<=30
+PASS S2 m=5: D_m(n,k) > 0 exactly for 0<=k<=n<=30
+PASS S3: collocation factor det[M_p(delta+l-j)] > 0 for half-integer delta in (0,p), p<=20, m<=5 (sanity for Schoenberg-Whitney step)
+per-case verdicts: (2,1): pass, (3,4): pass, (4,5): pass, (5,7): pass
+elapsed 48s
+VERIFIED
+exit=0
