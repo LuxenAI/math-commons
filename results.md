@@ -130,7 +130,7 @@ bytes with a version 10-L base. The general minimum lies between
 the optimized base needs version 10-M. The attaining input keeps
 44 characters and 63 bytes. The base misses version 9 by three bits
 and fits version 10 by one. Both readers confirmed the 37×37 result.
-The [general floor](ENDPOINTS.md#excluding-544-bits-at-m) is 545.
+The [general floor](ENDPOINTS.md#excluding-545-bits-at-m) is 546.
 
 **[684 bits for a version 10-L input](684_L.md).** Both encoders
 preserve all 54 characters and 83 bytes. The base would need 1,857
@@ -247,7 +247,7 @@ L, M and Q are 24, 9 and 15 bits respectively.
 | Level | Version 4 capacity | Lower bound | Smallest verified example | Earlier example |
 |---|---:|---:|---:|---:|
 | L | 640 | 657 | 681 | 684 |
-| M | 512 | 545 | 554 | 608 |
+| M | 512 | 546 | 554 | 608 |
 | Q | 384 | 445 | 460 | 463 |
 | H | 288 | 350 | **350** | 354 |
 

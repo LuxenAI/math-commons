@@ -757,3 +757,26 @@ native cells require at least four additional joins. The refined
 run excludes the pattern in 15,339,496 forward visits and 34
 reverse visits. Run `python3 short_labels.py` and
 `python3 expanded_prices.py --case M 545 --tight --rows 192 192` to check.
+
+## Excluding 545 bits at M
+
+The 10-M price is **546 to 554 bits** across all inputs. The upper
+endpoint comes from the [554-bit construction](554_M.md). Both
+grammars preserve the same text, bytes and level for each comparison.
+
+At a ceiling of 545 the slack is 1,640. The 25,362 arithmetic
+profiles from the [earlier check](#arithmetic-through-1662-spare-points)
+leave 1,885 header patterns and 283 GB tests after the additional
+neutral and split-copy bounds. All patterns passed in both
+directions. The run recorded 1,395,032,615 forward and 158,348,362
+reverse visits, seven exact Byte-count rechecks, both Byte prefix
+checks and all GB cases. The final GB case examined 12,507,242
+prefixes, with 24,085 reaching the mark.
+
+The first 28 patterns used the reverse 82 test. Patterns 29–191
+included the additional label restrictions. From pattern 192
+through the end the replay also used the aligned 29 argument
+above. Independently regenerated inputs match all three parts in
+order. See `out/replay-M545.txt`. After the [prerequisites](README.md),
+run `python3 expanded_prices.py --case M 545 --tight` to use the
+current cuts throughout. Intermediate visit totals can then differ.
