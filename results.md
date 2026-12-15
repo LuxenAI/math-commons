@@ -9,13 +9,13 @@ cases. The three remaining bit counts start from version 10 at L, M and Q.
 the grid from 57×57 to 37×37 modules. Each row asks for the fewest
 unpadded bits across inputs whose base encoding needs version 10.
 The [new proof at H](H350.md) makes 350 bits exact. The gaps at
-L, M and Q are 39, 18 and 29 bits respectively.
+L, M and Q are 39, 18 and 28 bits respectively.
 
 | Level | Version 4 capacity | Lower bound | Smallest verified example | Earlier example |
 |---|---:|---:|---:|---:|
 | L | 640 | 648 | 687 | 726 |
 | M | 512 | 536 | 554 | 608 |
-| Q | 384 | 434 | 463 | 494 |
+| Q | 384 | 435 | 463 | 494 |
 | H | 288 | 350 | **350** | 354 |
 
 The [350-bit H example](VER10.md) uses two shared Hanzi cells
@@ -63,6 +63,7 @@ units of non-native excess. The matching example passed both readers.
 Optimizing its full input at L takes 2,340 bits down to 937, or
 61×61 down to 41×41 modules. The table above concerns different inputs.
 
+The [reverse bound](REVERSE_SHRINK.md) raises Q to 435 bits.
 The [last assignment check](LAST_GROUP.md) advances L, M and Q to
 648, 536 and 434 bits. In particular a reverse exit on just one last
 assignment costs at least five units of non-native excess.

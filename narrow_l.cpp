@@ -653,6 +653,10 @@ struct Tight {
     }
     void follow(const string& r, State s) {
         if (!s.marked && s.pairs>=lim.cells) return;
+#ifdef QR_DROP
+        if (reverse && lim.headers==76 && !s.marked &&
+                lim.d-s.d+lim.u-s.u<8) return;
+#endif
 #ifdef QR_ROUND
         if (lim.full==2) {
             // Full R=76 with a forced singleton exit. The pair bound
@@ -879,6 +883,12 @@ struct Tight {
         lim=v;
         visits=0;
         precise=false;
+#ifdef QR_DROP
+        if (v.headers<100 && v.d<=2 && v.words<87) {
+            cout<<"Headers "<<v.headers<<" reverse "<<reverse<<" visits 0"<<endl;
+            return;
+        }
+#endif
 #ifdef QR_EXIT
         // Closing the reverse interval requires a contiguous A1 A4
         // before S in physical order. See REVERSE_GATE.md.

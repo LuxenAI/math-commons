@@ -13,10 +13,11 @@ from optimize import capacity
 from terminal_price import verify as check_terminal
 from reverse_gate import verify as check_reverse
 from last_group import verify as check_last
+from reverse_shrink import verify as check_shrink
 from reprice import rounded,width
 import additional
 
-FLOORS = dict(additional.FLOORS,L=648,M=536,Q=434,H=350)
+FLOORS = dict(additional.FLOORS,L=648,M=536,Q=435,H=350)
 
 def ascii_parts(y,slack):
     for other in range(slack//234+1):
@@ -134,6 +135,7 @@ if __name__=='__main__':
     check_terminal()
     check_reverse()
     check_last()
+    check_shrink()
     additional.check_utf8()
     additional.check_terminals()
     for level in FLOORS:
