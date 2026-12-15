@@ -80,8 +80,9 @@ def catalogue(path):
                     assert mode==4 or (p,mode)==(29,13)
             if mode==4:
                 assert 3<=p<=24 and len(y)==1
-                if p==20 and d==0:
-                    assert x==y and 0xa1<=x[0]<=0xdf
+                if p==20:
+                    assert 0xa1<=y[0]<=0xdf
+                    assert (not d and x==y) or (d==2 and len(x)==3 and mask==(1<<26))
                 continue
             kind = {(30,13):'S',(29,13):'H',(20,8):'K'}[p,mode]
             assert len(y)==2 and 1<=len(x)<=3 and 0<=d<=2

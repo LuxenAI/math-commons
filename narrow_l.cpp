@@ -735,6 +735,55 @@ struct Tight {
     }
 #endif
     void follow(const string& r, State s) {
+#ifdef QR_FIVE116
+        // With no excess Byte bytes only seven orders survive.
+        // See ORDERS116.md for the header and consumption tests.
+        if (!reverse && !lim.t && lim.headers==116 && lim.words<87 && lim.d<20) {
+            int left=lim.d-s.d, room=lim.cells-s.pairs, h=s.headers;
+            if (h!=28 && h!=52 && h!=56 && h!=64 && h!=80 && h!=92 && h!=104 && h!=116) return;
+            if (h==28 && s.page==30 && left<3) return;
+            if ((h==52 || h==64) && (s.page!=20 || left<3)) return;
+            if (h==56 && s.page!=30) return;
+            if (h==80 && (s.page==30 || s.page==29 || !s.marked)) return;
+            if (h==92 && (s.page==30 ? left<3 : s.page!=20 || !s.marked)) return;
+            if (h==104 && (s.page!=20 || s.mode!=8 || !s.marked)) return;
+            if (h==116 && (!s.marked || s.page>=25)) return;
+            if (s.marked && (h==56 || h==80 || (h==92 && s.page==20) || h==104) &&
+                    lim.cells<=24 && s.d<3) return;
+            if (h==80 && s.page!=20 && left<2) return;
+            if ((h==104 || (h==116 && s.page==20)) && left<2) return;
+            if (!s.marked) {
+                int bytes=2*room+lim.ascii-s.ascii+(left-1)/2;
+                if (h==28 || h==52 || (h==64 && s.mode==4))
+                    bytes+=lim.u-s.u+1+3*(max(0,left-3)/2);
+                if (int(r.size())>=bytes && r.find(char(0xb7))==string::npos &&
+                        r.find(char(0x50))==string::npos) return;
+            }
+        }
+        // Check the remaining changes of label before doing a queue
+        // lookup. In reverse only UTF-8 and 29 can precede S here.
+        if (reverse && !s.marked && (lim.headers==104 || lim.headers==116)) {
+            if (s.page!=26 && s.page!=29 && s.page!=30) return;
+            if (s.page==26 && s.headers!=24) return;
+            if ((lim.headers==104 || lim.d-s.d<=4) &&
+                    s.headers!=24 && s.headers!=52 && s.headers!=80) return;
+            if (s.headers==80 && s.page!=30) return;
+        }
+        if (!reverse) {
+            int remain=lim.headers-s.headers, left=lim.d-s.d;
+            if (!s.marked && left<20) {
+                int extra=remain-(s.page==30 ? 24:52);
+                int charge=lim.words-s.count<87 ? 3:2;
+                if (extra==12 && ((s.page!=20 && s.page!=29) || left<charge)) return;
+                if (extra==16 && (s.page!=29 || s.mode!=4 || left<charge)) return;
+                if (extra==20) return;
+            }
+            if (left<2 && (remain==12 ||
+                    (remain==0 && (s.page==20 || s.page==29 || s.page==30)))) return;
+            if (s.pairs<lim.minimum && s.mode==4 && remain==24 &&
+                    (s.page!=20 || left<2)) return;
+        }
+#endif
 #ifdef QR_MARK34
         // See MARK_REACH.md. The only openings that can reach the
         // dot without spending the last d now start with F or T.

@@ -102,6 +102,17 @@ def check(path, reverse):
     assert {a for a in shapes[100] if a.endswith('U')} == (
         {'FSBKU','FSKBU'} if reverse else set())
     if reverse:
+        # A reverse prefix is known up to, but not including, the marked S.
+        for width in (104, 116):
+            prefixes=set()
+            for z in shapes[width]:
+                assert z.count('S')==1
+                head,tail=z.split('S')
+                if head in ('FGH','FHG'):
+                    assert tail in ('B','C','K')
+                prefixes.add(head)
+            assert prefixes==({'F','FH'} if width==104 else {'F','FH','FGH','FHG'})
+            print('Reverse',width,'prefixes',sorted(prefixes))
         assert not shapes[80] and not shapes[92]
         assert {a for a in shapes[104] if a.startswith('FSC')} == {'FSCH'}
         assert {a.split('S')[1] for a in shapes[100] if a[1]!='S'} == {'K','B','C'}
@@ -174,7 +185,47 @@ def unmarked(path,cap=14):
         print('unmarked predecessor',p,len(best))
 
 
+
+def short_suffixes():
+    """Enumerate forward labels near the last change. See ORDERS116.md."""
+    page=dict(B=20,K=20,H=29,G=29,S=30,F=26,T=28,C=22)
+
+    def paths(w, price):
+        last=w[-1]
+        if last in 'BCGH':
+            yield w,price
+        for ch in page:
+            if ch==last and ch!='C':
+                continue
+            step=(16 if ch in 'HS' else 12)+12*(page[last]!=page[ch] or ch=='C')
+            if price+step<=72:
+                yield from paths(w+ch,price+step)
+
+    near=set()
+    for start in page:
+        for path,price in paths(start,0):
+            if price==12:
+                assert path[-1]!='C'
+            if price==24 and start in 'BGFTC' and set(path[1:]) & set('KHS'):
+                assert path=='BKB'
+            if 'S' not in path:
+                continue
+            extra=price-(24 if start=='S' else 52)
+            if extra not in (12,16,20):
+                continue
+            assert path.count('S')==1
+            tail=path.split('S')[1]
+            # A suffix confined to 20 costs at least 20 d. A suffix
+            # confined to 29 cannot consume the A4 of the dot.
+            if set(tail)<=set('BK') or set(tail)<=set('GH'):
+                continue
+            near.add((extra,path))
+    assert near=={(12,'BKSC'),(12,'KBSC'),(12,'HGSC'),(16,'GHSC')}
+    print('Short forward changes',sorted(near))
+
+
 def verify():
+    short_suffixes()
     TMP.mkdir(exist_ok=True)
     path=TMP/'short-label-transitions.txt'
     tables(path)
