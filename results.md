@@ -4,6 +4,12 @@
 Select a price to see its verified H symbols. The 16 examples
 cover every attainable cell across the three count widths.
 
+**[Three bits save a version at 146 thresholds](QUOTE_THRESHOLD.md)**
+The same quotation-mark move takes a [33×33 level M symbol](out/quote-threshold/3M-before.png)
+to [29×29](out/quote-threshold/3M-after.png), removing 22.77%
+of the modules. The family reaches every level from version 4
+through 39, plus 3-L and 3-M. All 438 symbols passed both readers.
+
 **[Three bits cross the version 5-H threshold](PERIOD_43.md)**
 Moving one quotation mark into an adjacent Hanzi segment preserves
 all 34 bytes. The [369-bit plan](out/period-43/6H.png) becomes a
