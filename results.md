@@ -1,5 +1,14 @@
 # Smaller QR symbols with fixed bytes
 
+**[One 91-character input reaches all four pulse maxima](PULSE_COMPACT.md)**
+
+At the shortest possible pulse length, the largest saving at
+middle widths is 380 bits. A 182-byte example attains it and
+reaches the four area maxima for this class. At level M it
+goes from [15-M](out/pulse-compact/saving-M-previous.png) to
+[13-M](out/pulse-compact/saving-M-paired.png), using 2,667 bits
+with five left. Both readers pass with all four levels.
+
 **[Sharp bounds on the difference between byte and character counts](SPREAD.md)**
 
 A declared plan with differing character boundaries and m Unicode
