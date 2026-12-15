@@ -41,7 +41,7 @@ def charge(c):
     return 5 if 65<=c<=90 else 8
 
 
-def passes(rules,wrap,limit,budget,*,ascii_cost=0,edges_for=arcs,states=N,trace=None):
+def passes(rules,wrap,limit,budget,*,ascii_cost=0,edges_for=arcs,states=N,trace=None,terminal83=False):
     """Least C count up to limit for the specified queue language and d cap.
 
     budget=None ignores d. Matrices store endpoints, d and minimum cost.
@@ -73,6 +73,11 @@ def passes(rules,wrap,limit,budget,*,ascii_cost=0,edges_for=arcs,states=N,trace=
         choices.add((x if weighted else bytes(b if b>=128 else 0 for b in x),y,d))
     for c in (range(64,128) if weighted else (0,)):
         choices.add((bytes([c]),c,0))
+    if terminal83:
+        # Reverse unmarked Latin-1 ends with C3 in the expanded
+        # stream against 83 C3 in the base. No earlier U can move.
+        assert not wrap and not weighted
+        roots={(0x83,0 if budget is None else 1)}
     if budget is None:
         budget=0
     if not roots or min(d for _,d in roots)>budget:

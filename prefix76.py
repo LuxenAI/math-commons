@@ -63,10 +63,16 @@ def verify():
     shared,pages = catalogue(path)
     seed = reverse_seed(shared)
     assert seed == (0xa4,0xa1,False) and LEADS == [0xa1,0xa3,0xf5]
-    contained, longer = {}, {}
+    contained, longer, unmarked = {}, {}, {}
     for page, row in pages.items():
         rules = [(x[::-1],y,d) for x,y,d in row if min(x) >= 128]
         _,pairs = checked_distances([(x,y[0],d) for x,y,d in rules])
+        _, extra = checked_distances([(x,y[0],d) for x,y,d in rules] + [(b'\x83\xc3',0xc3,1)])
+        if seed in extra:
+            unmarked[page] = tuple(
+                passes(rules, False, 45, cap, edges_for=f, states=n, terminal83=True)
+                for f, n in ((arcs,8), (overflow,15)) for cap in (None,3))
+            print('Page',page,'with unmarked terminal',unmarked[page],flush=True)
         if seed not in pairs:
             continue
         if page == 22:
@@ -75,6 +81,7 @@ def verify():
         contained[page] = passes(rules,False,50,None,edges_for=arcs,states=8)
         longer[page] = passes(rules,False,50,None,edges_for=overflow,states=15)
         print('Page',page,'contained',contained[page],'longer',longer[page],flush=True)
+    assert unmarked == {7:(inf,)*4, 21:(inf,)*4, 22:(14,23,14,23), 23:(39,inf,37,inf)}
     assert contained == {7:inf,21:45,22:inf,23:39}
     assert longer == {7:26,21:45,22:17,23:37}
     print('Verified the three necessary alternatives for a reverse 76-bit interval')

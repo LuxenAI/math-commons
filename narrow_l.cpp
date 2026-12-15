@@ -759,10 +759,17 @@ struct Tight {
 #ifdef QR_REVERSE88
         // At most 15 d still forces UTF-8, shared Hanzi, C and unmarked Latin-1.
         if (reverse && lim.headers==88 && lim.d<=15 && (s.page==26 || s.page==30)) {
-            int spare=lim.d-s.d-3;
+            // One unmarked terminal and at least 13 preceding C words.
+            int left=lim.words-s.count;
+            if (left<14) return;
+            int spare=lim.d-s.d-(left<23 ? 4:3);
             if (spare<0) return;
             if (s.page==26 && prefix->price(r,lim.minimum)>lim.t-s.t) return;
+#ifdef QR_ONE
+            if (s.page==26 && spare<=5 && !toDot(r,lim.t-s.t,spare)) return;
+#else
             if (s.page==26 && spare<=1 && !toDot(r,lim.t-s.t,spare)) return;
+#endif
         }
 #else
         if (reverse && lim.headers==88 && lim.d<=4 && (s.page==26 || s.page==30)) {

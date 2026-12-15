@@ -119,6 +119,44 @@ The interval search uses `-DQR_PREFIX76`. It also applies the
 [reverse 88-bit rule](SHORT_LABELS.md) through d = 15 with
 `-DQR_REVERSE88`. Only F S C and unmarked Latin-1 can remain in
 that case. Keep the minimum retained S count, reserve three d for
-the exit, and restrict C to the four possible pages. The prefix
-parser with explicit d is used only when at most one d remains
-available before or at the dot.
+the exit, and restrict C to the four possible pages.
+
+## At least fourteen words with the unmarked terminal
+
+In this reverse 88-bit layout, U ends by consuming expanded C3
+against base 83 C3 in scan order. The remaining 83 must have been
+supplied by C. No U word can have supplied it. There is no first
+ASCII rotation since F, S, C and U all emit high non-ASCII words.
+Thus **exactly one U word** is retained, costing one d. In the
+[synchronized passes](ROUND_PRICE.md) replace the ordinary terminal
+roots by that single 83. Keep only C productions, permitting every
+positive rewrite before U. Charge the terminal one word and one d.
+The same two languages cover the queue when C starts.
+
+| C page | Contained | Overflow | Contained with d≤3 | Overflow with d≤3 |
+|---|---:|---:|---:|---:|
+| 7 | — | — | — | — |
+| 21 | — | — | — | — |
+| 22 | 14 | 14 | 23 | 23 |
+| 23 | 39 | 37 | — | — |
+
+The entries are minimum C plus U counts in the relaxation through
+45 words. A dash means there is no such path through 45. Consequently
+all solutions need at least 14 words, and those with fewer than 23
+need at least four d. Neither consequence assumes a global limit
+of 45, since a counterexample to either would be shorter than 23.
+
+The search reserves those counts before leaving S. When the
+long-word parser is enabled it can also test the pending UTF-8
+bytes against F followed by S through the dot with at most five
+remaining d. In reverse a partial UTF-8 word starts with trails,
+and a full word ends with its lead. Every longer base word is a
+UTF-8 identity on F or a three-byte spelling on S. Ignoring the
+actual scalar for the latter allows more paths. One d or less still
+uses the original short-word test.
+
+With R=88, three to five retained S cells, at most 24 Byte words,
+12 excess Byte bytes, zero joins, d≤5, k≤2 and no ASCII, the
+reverse search went from 65,264,408 visits to 929,073. Run
+`python3 prefix76.py` to check the table. The benchmark is the
+1,096th retained pattern at 441-Q.
