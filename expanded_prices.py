@@ -16,8 +16,11 @@ from last_group import verify as check_last
 from reverse_shrink import verify as check_shrink
 from reprice import rounded,width
 import additional
+import phase_prices
+from round_price import verify as check_round
+from shift_exit import verify as check_shift
 
-FLOORS = dict(additional.FLOORS,L=648,M=537,Q=435,H=350)
+FLOORS = dict(additional.FLOORS,L=648,M=537,Q=436,H=350)
 
 def ascii_parts(y,slack):
     for other in range(slack//234+1):
@@ -120,6 +123,8 @@ def search(level,y):
                       f'-DQR_NARROW={capacity(9,level)+1}'])
         if level!='H' or y>=348:
             flags.extend(['-DQR_EXIT','-DQR_DROP'])
+    if y>={'Q':435,'M':537,'L':648}.get(level,10000):
+        flags.extend(['-D_GLIBCXX_ASSERTIONS','-DQR_ONE','-DQR_TAIL'])
     traverse(tests,patterns,'expanded-'+level+str(y),flags)
     print('Excluded',y,'for',level,flush=True)
 
@@ -136,6 +141,9 @@ if __name__=='__main__':
     check_reverse()
     check_last()
     check_shrink()
+    check_round()
+    check_shift()
+    phase_prices.verify()
     additional.check_utf8()
     additional.check_terminals()
     for level in FLOORS:

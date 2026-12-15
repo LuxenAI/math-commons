@@ -554,7 +554,7 @@ struct Tight {
     const GBStart* finalPage=nullptr;
 
     // Minimum t to consume a known prefix before the exceptional dot.
-    // Keep up to one spare d before or on the dot.
+    // Keep up to three spare d before or on the dot.
     struct Word {
         int t=127; bool s=false,dot=false;
     };
@@ -576,7 +576,7 @@ struct Tight {
     }
     bool toDot(const string& q,int remaining,int spare) const {
         int n=min((int)q.size(),31);
-        int native[2][32],bytes[2][32];
+        int native[4][32],bytes[4][32];
         for (int d=0;d<=spare;d++) bytes[d][n]=native[d][n]=0;
         for (int d=0;d<=spare;d++)
         for (int i=n-1;i>=0;i--) {
@@ -584,7 +584,7 @@ struct Tight {
             int h=(c<128 ? native[d][i+1]:127);
             int b=(c<128 ? bytes[d][i+1]:127);
             auto step=[&](const Choices& choices,int j) {
-                for (int delta=0;delta<=d;delta++) {
+                for (int delta=0;delta<=min(d,1);delta++) {
                     auto& w=choices[delta];
                     if (w.dot) h=0;
                     if (w.s) h=min(h,1+native[d-delta][j]);
@@ -596,6 +596,19 @@ struct Tight {
                 step(one[c],i+1);
                 step(two[(c<<8)+(unsigned char)q[i+1]],i+2);
             }
+#ifdef QR_ONE
+            // All longer base words are UTF-8. A three-byte base word
+            // can also match an ordinary S cell. Relax that last test.
+            for (int len=3;len<=d+1;len++) {
+                if (len==3 ? c<0xe0 || c>0xef : c<0xf0 || c>0xf4) continue;
+                int j=min(n,i+len);
+                bool ok=true;
+                for (int k=i+1;k<j;k++) if ((q[k]&0xc0)!=0x80) ok=false;
+                if (!ok) continue;
+                if (len==3) h=min(h,1+native[d-2][j]);
+                b=min(b,len-1+bytes[d-len+1][j]);
+            }
+#endif
             native[d][i]=h;
             bytes[d][i]=h<lim.cells ? 0:b;
         }
@@ -685,6 +698,19 @@ struct Tight {
         // Only S and one final assignment remain. See LAST_GROUP.md.
         if (!s.marked && s.headers+(s.page==30?0:28)+24==lim.headers) {
             if (reverse && lim.d-s.d<=4) return;
+#ifdef QR_ONE
+            // A forward exit on 20 needs at least 20 d. All other
+            // multibyte pages fail. Reserve a direct single-byte ending.
+            if (!reverse && lim.d-s.d<20) {
+                int m=lim.words-s.count;
+                int a=lim.ascii-s.ascii;
+                if (m<9) return;
+                int need=m>=87 ? 2 : m>=10 && m+a>=15 ? 3 : m>=10 ? 4 : 5;
+                int spare=lim.d-s.d-need;
+                if (spare<0) return;
+                if (s.page==26 && spare<=3 && !toDot(r,lim.t-s.t,spare)) return;
+            }
+#endif
             if (!reverse && lim.d-s.d<=3 && lim.words-s.count<87) {
                 if (lim.d-s.d<3 || lim.words-s.count<10 ||
                         lim.words-s.count+lim.ascii-s.ascii<15) return;
@@ -724,6 +750,53 @@ struct Tight {
             for (auto& w:finalPage->bounds[s.page])
                 if (!w.allows(r,lim.d-s.d,lim.k-s.k,lim.words-s.count)) return;
         }
+#ifdef QR_TAIL
+        // No remaining joins means disjoint consecutive masks inside
+        // the suffix. See the terminal22 closure in phase_prices.py.
+        if (reverse && s.page==22 && s.headers==lim.headers &&
+                lim.u==s.u && lim.ascii==s.ascii && lim.d-s.d<=4 &&
+                int(r.size())>2*(lim.d-s.d)-1) return;
+        // Additive queue certificates for a final singleton page, with
+        // an optional intervening S segment. See phase_prices.py.
+        if (!reverse && lim.headers==104 && lim.full==1 && !lim.ascii
+                && lim.t==s.t && lim.d<12 && lim.words<87) {
+            if (s.headers==104 && s.page==20 && s.mode==4) {
+                // Each non-identity contributes EF BD to the queue.
+                if (r.size()%2) return;
+                for (unsigned char c:r) if (c!=0xef && c!=0xbd) return;
+            }
+            bool before=!s.marked && ((s.headers==52 && s.mode==4) ||
+                                      (s.headers==80 && s.page==30));
+            bool after=s.marked && s.headers==80 && s.mode==4 && s.page==22;
+            if ((before || after) && all_of(r.begin(),r.end(),
+                                    [](unsigned char c){return c>=128;})) {
+                struct Tail {
+                    int kind,pages,ends,m,d,k,h,dot,rm,rd,w[384];
+                };
+                static constexpr Tail weights[]={
+#include "phase_prices.inc"
+                };
+                // In the first case the last page follows S directly.
+                int d=lim.d-s.d;
+                int ends=before ? (1<<22)|(1<<7)|(1<<21)|(1<<23)
+                                : ((1<<25)-8) & ~(1<<14|1<<19|1<<22);
+                if (before) {
+                    if (d<4) ends&=~(1<<7);
+                    if (d<7) ends&=~(1<<21);
+                    if (d<9) ends&=~(1<<23);
+                }
+                for (auto& w:weights) {
+                    if ((w.kind==2)!=after || !(w.pages&(1<<s.page)) ||
+                            !(w.ends&ends)) continue;
+                    int price=w.m*(lim.words-s.count)+w.d*d+w.k*(lim.k-s.k)
+                             +w.h*(lim.cells-s.pairs)-w.dot-9*w.rm-3*w.rd;
+                    for (unsigned char c:r) price-=w.w[c-128];
+                    if (price<0) ends&=~w.ends;
+                    if (!ends) return;
+                }
+            }
+        }
+#endif
         if (seen(r,s)) return;
         if (s.ascii<lim.ascii && (unsigned char)r.front()<128) {
             State moved=s;
@@ -752,6 +825,15 @@ struct Tight {
             // only one word. AF is its only possible lead in physical order.
             if (reverse && s.page==30 && s.marked && change && e.byte && e.page!=20
                     && room==24 && n+1<lim.minimum) return;
+#endif
+#ifdef QR_ONE
+            if (!reverse && lim.headers==76 && s.headers==52 && s.page==30
+                    && s.marked && change && lim.d-s.d<20) {
+                // There is just one S in this three-group interval.
+                int need=e.page==22 ? 2 : e.page==7 ? 4 :
+                         e.page==21 ? 7 : e.page==23 ? 9 : 20;
+                if (lim.d-s.d<need) return;
+            }
 #endif
             if (n<lim.minimum && e.byte && j+12>lim.headers) return;
             if (n<lim.minimum && e.byte && e.page!=20 && e.page!=29 && j+24>lim.headers) return;
