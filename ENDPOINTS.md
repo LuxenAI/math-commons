@@ -217,3 +217,18 @@ A check without the extra restriction on omitted 12-bit openings
 at R=104 also covers the same case with that restriction.
 The single-command replay uses all the restrictions throughout.
 Traversal counts can therefore differ.
+
+## Excluding 653 bits at L
+
+The 10,213 profiles at 653-L reduce to 1,000 retained patterns
+and 196 GB tests. Both orientations, the two extra prefix checks
+and all GB tests passed. The range is **654 to 687 bits** across
+all inputs with base version 10-L. The smallest grid remains 37×37.
+
+The recorded test joined blocks of 4, 2, 57 and 937 complete
+patterns. We compared their concatenated inputs, GB test inputs
+and ordered results with the regenerated cases as above. The
+replay command is `python3 expanded_prices.py --case L 653`.
+The two examples with 116 bits of headers above are patterns
+three and four in this run. The reverse suffix tests are
+described in [the last group proof](LAST_GROUP.md).

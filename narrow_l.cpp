@@ -627,10 +627,14 @@ struct Tight {
             // All longer base words are UTF-8. A three-byte base word
             // can also match an ordinary S cell. Relax that last test.
             for (int len=3;len<=d+1;len++) {
-                if (len==3 ? c<0xe0 || c>0xef : c<0xf0 || c>0xf4) continue;
                 int j=min(n,i+len);
                 bool ok=true;
-                for (int k=i+1;k<j;k++) if ((q[k]&0xc0)!=0x80) ok=false;
+                for (int k=i;k<j;k++) {
+                    unsigned char b=q[k];
+                    if (k==(reverse ? i+len-1:i)) {
+                        if (len==3 ? b<0xe0 || b>0xef : b<0xf0 || b>0xf4) ok=false;
+                    } else if ((b&0xc0)!=0x80) ok=false;
+                }
                 if (!ok) continue;
                 if (len==3) h=min(h,1+native[d-2][j]);
                 b=min(b,len-1+bytes[d-len+1][j]);
@@ -708,6 +712,19 @@ struct Tight {
 #ifdef QR_REVPAIR
         if (lim.headers==76 && s.page==26 && lim.full!=2 &&
                 prefix->price(r,lim.minimum)>lim.t-s.t) return;
+        if (reverse && lim.headers==100 && lim.d<=2) {
+            if (!s.marked && s.page!=26 && s.page!=30) return;
+            if (s.page==0 && (s.headers!=100 || r!="\x83")) return;
+            if (s.headers>=88 && s.page>=20 && !(s.page>=21 && s.page<=24)) {
+                if (r.size()>1 || s.d==lim.d) return;
+                if (s.headers==100 && (lim.d-s.d<2 ||
+                        (s.page!=20 && s.page!=29))) return;
+            }
+#ifdef QR_ONE
+            if (s.page==26 && s.headers==24 &&
+                    !toDot(r,lim.t-s.t,lim.d-s.d)) return;
+#endif
+        }
         if (needsKanji() && s.page==26) {
             // Reserve one d for the terminal. All S cells come before K.
             if (lim.d<=s.d || !toDot(r,lim.t-s.t,lim.d-s.d-1)) return;
@@ -818,7 +835,7 @@ struct Tight {
         if (reverse && !reverseBounds.empty() &&
                 (s.headers==lim.headers || s.headers+12==lim.headers) &&
                 ((s.page>=3 && s.page<=18) || (s.page>=21 && s.page<=24)) &&
-                all_of(r.begin(),r.end(),[](unsigned char c){return c>=128;}) &&
+                (lim.ascii==s.ascii || all_of(r.begin(),r.end(),[](unsigned char c){return c>=128;})) &&
                 !reverseBounds[s.page+(s.headers==lim.headers ? 0:25)].allows(
                     r,lim.d-s.d,lim.k-s.k,lim.words-s.count)) return;
 #endif

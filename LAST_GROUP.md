@@ -141,3 +141,32 @@ Run `python3 reverse_pairs.py` to regenerate both suffix tables
 from the catalogue. The Python distances agree with the C++ test
 on all 5,253,120 entries, including impossible states. The second
 table is a relaxation for a possible final unmarked label.
+
+## Reverse 100 at two d
+
+Every such interval begins with UTF-8 and has a single S. Another
+declaration before S would leave only 24 bits after S. The reverse
+direct-exit bound above requires five d there. Hence UTF-8 leads
+directly into S. While still in UTF-8, test the known queue through
+the dot by the same [prefix parser](PREFIX_PRICE.md). Allow all
+remaining d before reaching it. The parser need not know how many
+native cells follow the mark or which of them are Kanji. Two spare
+d permit three-byte UTF-8 words. The possible lead is last in the
+scan order, and a partial word can stop before reaching it. As
+before, allow every such triple also for a non-dot shared cell.
+
+With at most one 12-bit opening left on page 20, 26, 28 or 29, the
+only possible assignment change is to unmarked Latin-1. Its terminal
+requires one d and the residual 83. An earlier unmarked word cannot
+leave this byte. A terminal on a multibyte page can occur only on
+20 or 29, costs two d and needs a one-byte queue by the catalogue
+above, including crossings. Every other shortening on these pages
+costs two d, so no shortening can precede either terminal within
+budget. Rotations preserve length. Require a single pending byte.
+
+The reverse singleton test also works on mixed queues when no ASCII
+allowance remains. All base words including those with low bytes
+are present in the graph. No rotation remains to change the marked
+orientation. These tests reduce the 541-M reverse pattern with
+3 through 5 native cells, 37 Byte words, 10 extra bytes, no joins
+or ASCII, two d and two Kanji from 152,656,841 visits to 1,669,400.
