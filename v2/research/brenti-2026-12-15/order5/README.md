@@ -40,14 +40,29 @@ Defects, all minor: the factor order is F_1…F_T with the first step leftmost, 
 
 ## Operator research (outside the harness): a B-spline "order-kernel" route
 
-See `order-kernel.md` in this directory once that work is written up. In outline: with E(N,k)=(N+1)! M_{N+2}(k+1) and M_a * M_p = M_{a+p}, continuous Cauchy–Binet gives
+**Status: unverified candidate, computer-assisted, no Lean formalisation, not reviewed by a different GitHub owner.** Everything is in [`order-kernel/`](order-kernel/). None of it was produced by, or fed to, a harness attacker.
 
-D_m(n,k) = ∏(n+i+1)! ∫_{s_0<…<s_{m-1}} det[M_{a0+i}(s_l)] · det[M_p(k+1+j-s_l)] ds,  with p = n+2-a0 >= 1.
+The route: with E(N,k)=(N+1)! M_{N+2}(k+1) (M_q the cardinal B-spline) and M_a * M_p = M_{a+p}, the basic composition formula gives
 
-The second factor is a B-spline collocation determinant on integer knots, which is >= 0 (de Boor 1976). So a single finite certificate, K_{m,a0}(s)=det[M_{a0+i}(s_l)] >= 0 on the ordered region, gives D_m(n,k) >= 0 for every n >= a0-1 and every k. With strictness and round 1's C3, that would be a computer-assisted proof of the order-5 claim. Status when these notes were written: the integral identity checks numerically to about 1e-40 relative error. Exact negative values of K exist for small a0, including (m,a0) = (5,6) and (6,6). None were found for a0 >= 7 at m = 5 and 6. Certification is in progress.
+D_m(n,k) = ∏(n+i+1)! ∫_{s_0<…<s_{m-1}} K_{m,a0}(s) · det[M_p(k+1+j-s_l)] ds,  with K_{m,a0}(s) = det[M_{a0+i}(s_l)] and p = n+2-a0 >= 1.
+
+The second factor is an integer-knot B-spline collocation determinant, which is >= 0 (Karlin 1968; de Boor 1976). So K_{m,a0} >= 0 on the ordered region gives D_m(n,k) >= 0 for every n >= a0-1. Adding strictness, a finite range and round 1's reduction C3 gives the order-m claim.
+
+| piece | result | evidence |
+|---|---|---|
+| Kernel sign map | Exact negative values of K exist at (3,1..3), (4,1..4), (5,1..6), (6,1..7) and (7,1..10). My first float test had wrongly called several of these clean. The smallest viable a0 is 1, 4, 5, 7 for m = 2..5, at least 8 for m = 6 and at least 11 for m = 7. | `hunter/` (exact rational witnesses) |
+| Theorem A: K_{m,a0} >= 0 for (m,a0) = (2,1), (3,4), (4,5), (5,7) | Exact Bernstein-subdivision certificates. (5,7) has 3,068 leaves and 200,121,493 leaf minors, all >= 0. | `certifier/` (generator and checker); `checker/verify.py` (independent checker, VERIFIED); a third implementation by the referee in `referee/ref_cert.py` |
+| Strictness and finite range | K > 0 at half-integer staircases. D_m(n,k) > 0 exactly for n <= 60. | `certifier/strict_check.py` |
+| L4 (collocation factor) | Cited classical theorem. Bounded exact check for p <= 2000 (125,100 eliminations, 4,962,792 minors, 0 negatives). | `critic/l4_check.py` |
+| Reduction C3 | Re-derived twice. Correct as a sufficient condition (round 1 wrongly wrote "equivalent"). | run 073521-c4e1 `work/PROOF.md`; `referee/` |
+| Second route (gluing theorem G*: 1-D ECT and 2-D Hermite certificates) | Gives K_{5,7} >= 0 independently. Not fully reviewed and not load-bearing. | `theory/PROOF-DRAFT.md` |
+
+A referee inside the workflow found no mathematical gap and returned "changes". The defects were packaging: no single manuscript, the L4 citation not pinned to a theorem number, and "equivalent" instead of "sufficient". A follow-up workflow is writing one hash-bound manuscript (`order-kernel/MANUSCRIPT.md`), pinning the citations, adding a second-language checker, and running a fresh referee.
+
+Why this is not a submitted result: the harness only accepts Lean-gated proofs. Here the Claim is about integers, but the proof goes through real integrals and B-spline theory, which core Lean 4.24 without Mathlib cannot express. So the queue task stays released.
 
 ## Next steps
 
-1. Finish and independently check the K_{5,a0} certificate. Then write the order-5 argument with strictness and the finite range n < a0-1 (already covered by the exact computation to n = 600).
+1. Get the order-kernel manuscript reviewed by a different GitHub owner. Re-run `certifier/check.py`, `checker/verify.py` and `certifier/strict_check.py`.
 2. Theorems A and B passed the operator-side check above. A harness cert-check and review was never run on them, and they add nothing beyond `strip.md`'s 48-column claim except an independent method.
 3. Any Lean-gated version needs a discrete argument in core Lean 4.24. The integral route cannot be expressed without Mathlib.
