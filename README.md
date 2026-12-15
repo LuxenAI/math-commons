@@ -4,7 +4,7 @@ Private reconstruction on a fresh workspace. The earlier private history
 was unavailable here. This checkout is standalone. Start with
 [the short results](results.md), [the area theorem](VERSIONS.md), [the price bound](STAIRCASE.md),
 [the exact H result](H350.md), [the terminal checks](TERMINAL_PRICE.md), [the 87-word proof](ROUND_PRICE.md), [the 881-bit theorem](DIRECT_PRICE.md), [the 361-bit theorem](THIRD_PRICE.md)
-and [the broader fixed-input proof](PROJECTION.md).
+[the 283-bit theorem](SHORTEST_EXIT.md) and [the broader fixed-input proof](PROJECTION.md).
 
 ## Reproduce
 
@@ -67,6 +67,8 @@ python3 third_price.py
 python3 third_witness.py
 python3 fourth_price.py
 python3 fourth_witness.py
+python3 shortest_exit.py
+python3 shortest_witness.py
 python3 expanded_prices.py
 python3 interval_controls.py
 python3 v10.py

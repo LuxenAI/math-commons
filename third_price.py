@@ -15,6 +15,8 @@ def entries(rules,wrap,limit,budget=3):
     """Recover all rotated words under the cap, including non-minimal parses."""
     trace={}
     passes(rules,wrap,limit,budget,trace=trace)
+    if not trace:
+        return {}
     history=trace['history']
     by=defaultdict(list)
     for x,y,d in trace['moves']:
@@ -75,11 +77,13 @@ def entries(rules,wrap,limit,budget=3):
     final={}
     for n,h in enumerate(history):
         for c,e in trace['roots']:
+            # With a finite cap the caller separately excludes smaller d.
+            # Without one the matrices collapse the d coordinate to zero.
+            target=0 if budget is None else budget-e
             for i in range(N):
-                # The caller separately excludes every smaller d.
-                if h[c].get(i,{}).get((i+N,budget-e),inf)>limit-8:
+                if h[c].get(i,{}).get((i+N,target),inf)>limit-8:
                     continue
-                for (u,v),k in parse(n,c,i,i+N,budget-e,limit-8).items():
+                for (u,v),k in parse(n,c,i,i+N,target,limit-8).items():
                     if k+8<final.get(v+u,inf):
                         final[v+u]=k+8
     print('Split' if wrap else 'Intact',len(final),'queues, minimum',min(final.values(),default=inf),flush=True)
