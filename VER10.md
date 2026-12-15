@@ -32,17 +32,24 @@ now uses a different family, similar to the Q and H examples below.
 |---|---:|---:|---:|---:|---:|---:|---:|
 | L | 55 | 83 | 26 | 27 | 1,859 | 2,187 | **687** |
 | M | 44 | 63 | 17 | 25 | 1,459 | 1,727 | **554** |
+| Q | 32 | 52 | 18 | 12 | 1,058 | 1,231 | **463** |
+| H | 24 | 35 | 9 | 13 | 806 | 956 | **354** |
 
 The expanded prefix ط· consumes D8 B7 A1 A4, while the base has used
-only D8 B7. A single ordinary Hanzi segment leaves seven bytes pending.
+only D8 B7. A single ordinary Hanzi segment leaves seven bytes pending at L and M.
 At L these are EC E4 DD A1 AE C0 A1. At M they are F6 A1 EC A1 AE C0 BC.
-The Windows-1251 tail resolves the difference. For n ordinary cells
+The shorter Q and H sequences each leave four bytes, A1 A5 A1 E3
+and A1 A6 A1 DC respectively. The Windows-1251 tail resolves the difference. For n ordinary cells
 and t tail bytes the price is 40 + 41 + (28 + 13n) + (24 + 8t).
 The base uses 36 Byte segments, 13 Hanzi segments including 12
 singletons, and one Kanji segment at L. Thus changing widths saves
 8×36 + 2×14 + 12 = 328 bits. At M it saves 8×30 + 2×10 + 8 = 268.
 
-Run `python3 v10_further.py` to check these equalities, independent
+At Q it saves 8×19 + 2×8 + 5 = 173. At H it saves 8×17 + 2×5 + 4 = 150.
+The H text contains both U+3000 and a final U+00A0. Both are significant.
+
+Run `python3 v10_further.py` for L and M and `python3 v10_qh.py` for Q
+and H. The scripts check these equalities, independent
 price certificates and both readers. These are different synthetic
 inputs from earlier examples. Within each comparison the text, raw
 bytes and correction level are fixed. Only the fixed-input minima
