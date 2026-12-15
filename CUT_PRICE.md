@@ -13,6 +13,8 @@ interval must remove exactly 16 header bits. This does not apply
 to every QR carrying Hanzi, nor does it imply that a cropped QR
 decodes to the original message.
 
+For the other count widths see [CUT_WIDTHS.md](CUT_WIDTHS.md).
+
 ## Two examples
 
 Let W be six U+3000 characters and P six A1 A1 byte pairs.

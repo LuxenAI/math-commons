@@ -39,7 +39,7 @@ def check(table, folder):
                        (1, 0, 0): 239, (1, 1, 0): 239, (0, 1, 1): 239}
 
 
-def literal_base(chain):
+def literal_base(chain, band=0):
     # Both fixed inputs force a declaration on the very first word.
     # Price every labeling of their unique strict factorization.
     assert all(e for e, _ in chain[0][1])
@@ -51,7 +51,7 @@ def literal_base(chain):
             if a != page:
                 total += 12
             if (a, m) != (page, mode):
-                total += 16 if m == 13 else 12
+                total += {4: (12, 20, 20), 8: (12, 14, 16), 13: (16, 18, 20)}[m][band]
             total += body
             page, mode = a, m
         return total

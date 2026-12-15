@@ -10,7 +10,9 @@ only a 16-bit Hanzi header, the minimum complete spelling costs
 **324 bits**. At the minimum of two extra Byte-mode bytes the price
 is **348 bits**. Both examples need version 3-M, down from 4-M
 for the same text and raw bytes. The [six-cell bound](ISOLATED16.md)
-accounts for 110 bits beyond the retained interval.
+accounts for 110 bits beyond the retained interval. The
+[other count widths](CUT_WIDTHS.md) give exact prices of 360 and
+384 bits at versions 10–26 and 377 and 401 at versions 27–40.
 
 **[A necessary final assignment at version 10-L](FORWARD_L.md).**
 In the four-segment order UTF-8 ط, shared Hanzi ·, ordinary

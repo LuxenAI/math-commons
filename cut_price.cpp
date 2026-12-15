@@ -17,9 +17,13 @@ static string unhex(const string& h) {
     return z;
 }
 using Index=unordered_map<string,vector<Rule>>;
-static constexpr int limit=238;
+int band=0;
+int header(int m) {
+    if(m==4) return band ? 20 : 12;
+    return (m==13?16:12)+2*band;
+}
 struct Node { string q; int a,m,hit; };
-static constexpr int cap=104;
+int cap=104;
 // Before a terminal on page 29 the positive lead is determined.
 // Charge the suffix without its very first opening.
 using Prices=unordered_map<string,int>;
@@ -52,7 +56,7 @@ Prices invert(const vector<Rule>& data,bool rev) {
         answer.emplace(r,p);
         if(p+8>cap)continue;
         auto visit=[&](const Rule& e) {
-            int cost=p+(e.m==4?8*e.y.size():13)+(e.a==s.a && e.m==s.m?0:s.m==13?16:12)
+            int cost=p+(e.m==4?8*e.y.size():13)+(e.a==s.a && e.m==s.m?0:header(s.m))
                       +12*(e.a!=s.a);
             if(cost>cap)return;
             string z=e.x+r;
@@ -73,6 +77,7 @@ Prices invert(const vector<Rule>& data,bool rev) {
     return answer;
 }
 void search(const vector<Rule>& data,bool rev,bool last,bool single=false) {
+    int limit=238+4*(header(4)-12)+2*band;
     Prices lower;
     if(last)lower=invert(data,rev);
     Index exact,part;
@@ -86,11 +91,11 @@ void search(const vector<Rule>& data,bool rev,bool last,bool single=false) {
         int need=8*((int(q.size())+1)/2);
         if(last) {
             if(r.a==0) return;
-            need=max(need,16+(r.a==29?(r.m==4?0:12):24));
+            need=max(need,16+(r.a==29 && r.m==4?0:header(4)+12*(r.a!=29)));
         }
         if(!hit) {
             if(r.a==0) return;
-            need=max(need,13+(r.a==30?0:28)+(last?48:rev?28:40));
+            need=max(need,13+(r.a==30?0:header(13)+12)+header(4)+(last?36:rev?16:28));
         }
         if(price+need>=best) return;
         if(last && price+cap>=limit) {
@@ -113,7 +118,7 @@ void search(const vector<Rule>& data,bool rev,bool last,bool single=false) {
         exact[x].push_back(r);
         for(size_t i=1;i<x.size();i++) part[x.substr(0,i)].push_back(r);
         if(!last && (r.a!=29 || r.m!=4)) continue;
-        int cost=(r.m==4?8*y.size():13)+(r.m==13?16:12)+(r.a?12:0);
+        int cost=(r.m==4?8*y.size():13)+(header(r.m))+(r.a?12:0);
         if(y.size()>x.size() && y.starts_with(x)) put(y.substr(x.size()),r,false,cost);
         if(y.size()==x.size()+2 && y.substr(1,1)==x) put(y.substr(2),r,false,cost);
     }
@@ -125,7 +130,7 @@ void search(const vector<Rule>& data,bool rev,bool last,bool single=false) {
             auto visit=[&](const Rule& r) {
                 if(!e && r.a) return;
                 int cost=price+(r.m==4?8*r.y.size():13)+
-                    (e==r.a && m==r.m?0:r.m==13?16:12)+12*(e!=r.a && r.a);
+                    (e==r.a && m==r.m?0:header(r.m))+12*(e!=r.a && r.a);
                 if(cost>=best) return;
                 string z=q+r.y;
                 if(z.size()<=r.x.size()) {
@@ -149,7 +154,11 @@ void search(const vector<Rule>& data,bool rev,bool last,bool single=false) {
     }
     cout<<"result "<<rev<<" "<<last<<" "<<single<<" "<<visits<<" "<<dist.size()<<" "<<best<<endl;
 }
-int main() {
+int main(int argc,char** argv) {
+    assert(argc==1 || argc==2);
+    if(argc==2) band=stoi(argv[1]);
+    assert(0<=band && band<=2);
+    if(band)cap=120;
     vector<Rule> data;
     string u,v;
     int a,m,hit,mask;
