@@ -32,17 +32,20 @@ def routes(case, table, last):
             head = len(case[0][1])
             i = next(k for k in range(len(parts))
                      if sum(len(x) for e,m,x in parts[:k]) == head)
-            core = parts[i:i+6]
-            assert core*6 == parts[i:i+36]
-            assert core[0][0]==parts[i+36][0]==29
-            assert core[-1][0]==parts[i-1][0]==20
+            j = next(k for k in range(i+1,len(parts)+1)
+                     if sum(len(x) for e,m,x in parts[i:k]) == len(case[1][1]))
+            core = parts[i:j]
+            tail = i+6*len(core)
+            assert core*6 == parts[i:tail]
+            assert core[0][0] not in (parts[i-1][0],core[-1][0])
+            assert parts[tail][0] not in (parts[i-1][0],core[-1][0])
             for n in range(last+1):
-                plan = parts[:i]+core*n+parts[i+36:]
+                plan = parts[:i]+core*n+parts[tail:]
                 assert b''.join(x for e,m,x in plan)==sample(case,n)[1]
                 assert len(stream(v,plan)) == price(table,n,shifted)[band]
 
 
-def audit(name,case,table,n,level,x,y):
+def audit(name,case,table,n,level,x,y,folder=OUT):
     t,r = sample(case,n)
     p,q = (price(table,n,k) for k in (0,1))
     assert p == tuple(z['bits'] for z in proofs(t,r))
@@ -55,7 +58,7 @@ def audit(name,case,table,n,level,x,y):
         assert (actual,plan.bits)==(v,bits)
         assert all(values[(w>=10)+(w>=27)]>capacity(w,level) for w in range(1,v))
         assert bits <= capacity(v,level)
-        out = OUT/f'{prefix}-{label}'
+        out = folder/f'{prefix}-{label}'
         out.with_suffix('.png').write_bytes(png)
         out.with_suffix('.txt').write_text(t+'\n'+r.hex()+'\n'+''.join(
             f'{e} {m} {x.hex()}\n' for e,m,x in plan.segments))

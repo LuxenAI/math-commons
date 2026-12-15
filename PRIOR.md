@@ -272,3 +272,21 @@ Both writers retain the correction level in the C++ reader. All ten
 payload hashes differ from the prescribed ones. These controls show
 why exact bytes matter to the comparison. They leave historical priority
 of the independent-position bound unresolved.
+
+## The two-character lead
+
+Run `python3 compare_orbit.py --pulse` using the same Java setup.
+On the [five shrinking inputs](PULSE.md) in table order, the
+[controls](out/replay-compare-pulse.txt) give ZXing widths
+109, 109, 109, 105 and 105. Each C++ payload has one extra byte,
+the C++ text differs and JavaScript raises FormatException.
+Nayuki gives 121, 121, 117, 113 and 117. Its text and levels pass
+both readers, with respectively 248, 254, 182, 116 and 92 extra
+bytes. For example, both Nayuki and the paired encoder use 26-L
+for 37 copies. Only the latter preserves the specified raw payload.
+
+At 94 copies, ZXing compact emits a 161-wide symbol with the same
+text failure and one extra byte. Nayuki reports 24,181 bits against
+23,648 available. The paired plan uses 23,513 bits at 40-L.
+These results concern the two selected automatic Java APIs on fixed
+synthetic inputs. Both receive only the Unicode string and level.

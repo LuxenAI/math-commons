@@ -33,8 +33,12 @@ class Compare {
         } catch (com.google.zxing.WriterException error) {
             System.out.println("WriterException");
         }
-        var segments=QrSegmentAdvanced.makeSegmentsOptimally(input, ecc,1,40);
-        var qr=QrCode.encodeSegments(segments,ecc,1,40,-1,false);
-        print(qr.size,qr::getModule);
+        try {
+            var segments=QrSegmentAdvanced.makeSegmentsOptimally(input, ecc,1,40);
+            var qr=QrCode.encodeSegments(segments,ecc,1,40,-1,false);
+            print(qr.size,qr::getModule);
+        } catch (io.nayuki.qrcodegen.DataTooLongException error) {
+            System.out.println("DataTooLongException " + error.getMessage());
+        }
     }
 }

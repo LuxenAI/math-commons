@@ -1,5 +1,18 @@
 # Smaller QR symbols with fixed bytes
 
+**[Fourteen versions smaller](PULSE.md)**
+
+On a synthetic 530-character, 1,059-byte input the previous
+[40-L](out/pulse/dot-37-L-previous.png) becomes
+[26-L](out/pulse/dot-37-L-paired.png). Both readers agree on the
+text and correction level. C++ recovers every prescribed byte.
+The grid area drops **53.27%**. The joint lower bound proves
+10,713 bits at middle widths, excluding every smaller version.
+The [Hanzi period theorem](LAG_PERIOD.md) proves a sharp 11/27
+wide-width price floor relative to the aligned optimizer for any
+fixed scalar lead in that model. Other scanners and historical
+priority remain open.
+
 **[Five versions smaller with one bit left](TRANSFER_FLOOR.md)**
 
 For a fixed 305-character, 605-byte test input, the paired search

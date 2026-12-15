@@ -50,6 +50,10 @@ def grids(text, level='Q'):
         if size=='WriterException':
             yield engine,None,None,None,None
             continue
+        if engine=='Nayuki' and size.startswith('DataTooLongException '):
+            print(engine,size,flush=True)
+            yield engine,None,None,None,None
+            continue
         n=int(size)
         width=n+2*BORDER
         rows=[]

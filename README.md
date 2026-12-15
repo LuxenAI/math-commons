@@ -1,7 +1,7 @@
 # Exact-payload QR lab
 
 For the opt-in optimizer with independent reader positions, start
-with [the 27.07% reduction and proof](TRANSFER_FLOOR.md) and the
+with [the 53.27% reduction and proof](PULSE.md) and the
 [original mechanism](PAIRED.md). The command `paired.py`
 preserves the same full text, bytes and error correction in the
 two pinned readers. It goes beyond the reversible tables used
