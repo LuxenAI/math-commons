@@ -3,8 +3,8 @@
   "track": "open",
   "runId": "20261215-071239-647a",
   "createdAt": "2026-12-15T07:12:39.626Z",
-  "stage": "done",
-  "status": "done",
+  "stage": "attack",
+  "status": "running",
   "routing": {
     "author": "claude",
     "reviewer": "claude"
@@ -214,17 +214,13 @@
       "at": "2026-12-15T07:13:58.828Z"
     }
   },
-  "label": "unverified",
-  "reasons": [
-    "parked at attack: attack did not finish (over-budget: claude stopped at 2632695 tokens, over the 2500000-token budget)",
-    "no Lean gate receipt",
-    "review missing",
-    "a step ran over budget"
-  ],
+  "label": null,
+  "reasons": [],
   "pending": null,
   "fixture": false,
-  "parkReason": "attack did not finish (over-budget: claude stopped at 2632695 tokens, over the 2500000-token budget)",
-  "parkedAt": "attack",
+  "parkReason": null,
+  "parkedAt": null,
   "tokens": 2868199,
-  "finishedAt": "2026-12-15T07:36:49.867Z"
+  "finishedAt": "2026-12-15T07:36:49.867Z",
+  "resumedAt": "2026-12-15T07:37:18.437Z"
 }
