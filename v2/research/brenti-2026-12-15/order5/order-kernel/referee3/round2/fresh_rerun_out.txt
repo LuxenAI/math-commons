@@ -1,0 +1,240 @@
+Tue Dec 15 14:05:14 UTC 2026
+Python 3.13.18
+gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+== manuscript sha256 before
+ad652fdc3ade1e36be56c47a6134b8ad6bd8ccdd2153585ae822634663cc711b  MANUSCRIPT.md
+1b01e161d911935d7399b53fb4d211041190b7704dee9d144950fe62bc8f2b86  supplement/L4-PROOF.md
+== [1] checker/verify.py, run in its directory (2 workers)
+     /home/user/math-commons/v2/research/brenti-2026-12-15/order5/order-kernel/checker/../certifier/cert_m4_a5.json sha256 d013a5aff071fb8fc1700b5200fcbde583b7fcee8397bae09121e6b121add2cf
+PASS C1 (4,5): header m=4 a=5 D=7 (expected 4,5,7)
+PASS C3 (4,5): tops = all 330 nondecreasing cell tuples in {0..7}^4, one code list each
+PASS C4 (4,5): all 330 code lists parse in preorder, consumed exactly; interval order invariant holds at every node; 375 leaves
+PASS C6 (4,5): Bernstein coefficients on all 16 used intervals reproduce M_q (truncated-power formula) at 5 points each, and integer scaling > 0
+PASS C7 (4,5): leaf expansion identity K(s)=sum_J det[b_J]*prod_g Bernstein-minor holds exactly, and every Bernstein collocation minor used is >= 0, at a random rational point of 18 leaves
+PASS R (4,5): sanity: K >= 0 at 300 random rational ordered points (direct evaluation)
+PASS E1 (4,5): plain itertools+Bareiss minors agree exactly with the fast enumerator on 375 leaves
+PASS C8 (4,5): every minor det[b_J] >= 0 on every leaf: 375 leaves, 686610 minors (count = prod C(D+1,r_g) at each leaf), 55 leaves with all minors zero, max dyadic level 2, sum of minors 554382970468 [0s]
+     /home/user/math-commons/v2/research/brenti-2026-12-15/order5/order-kernel/checker/../certifier/cert_m5_a7.json sha256 b884546eb8e1798c6376ba8236d8f1effef1c0746008fbba2991ac226b09e9ac
+PASS C1 (5,7): header m=5 a=7 D=10 (expected 5,7,10)
+PASS C3 (5,7): tops = all 3003 nondecreasing cell tuples in {0..10}^5, one code list each
+PASS C4 (5,7): all 3003 code lists parse in preorder, consumed exactly; interval order invariant holds at every node; 3068 leaves
+PASS C6 (5,7): Bernstein coefficients on all 17 used intervals reproduce M_q (truncated-power formula) at 5 points each, and integer scaling > 0
+PASS C7 (5,7): leaf expansion identity K(s)=sum_J det[b_J]*prod_g Bernstein-minor holds exactly, and every Bernstein collocation minor used is >= 0, at a random rational point of 18 leaves
+PASS R (5,7): sanity: K >= 0 at 300 random rational ordered points (direct evaluation)
+PASS E1 (5,7): plain itertools+Bareiss minors agree exactly with the fast enumerator on 12 leaves
+PASS C8 (5,7): every minor det[b_J] >= 0 on every leaf: 3068 leaves, 200121493 minors (count = prod C(D+1,r_g) at each leaf), 455 leaves with all minors zero, max dyadic level 1, sum of minors 499776007168 [39s]
+PASS C9bcd (2,1): dropped top, changed header a, truncated and extended code list all rejected
+PASS C9a (3,4): replacing each of the 2 split nodes at top level by a leaf is rejected (2/2 rejected by a negative minor)
+PASS C9bcd (3,4): dropped top, changed header a, truncated and extended code list all rejected
+PASS C9a (4,5): replacing each of the 10 split nodes at top level by a leaf is rejected (10/10 rejected by a negative minor)
+PASS C9bcd (4,5): dropped top, changed header a, truncated and extended code list all rejected
+PASS C9a (5,7): replacing each of the 15 split nodes at top level by a leaf is rejected (15/15 rejected by a negative minor)
+PASS C9bcd (5,7): dropped top, changed header a, truncated and extended code list all rejected
+PASS C9e (3,3): exact K_{3,3}(s) = -75/1073741824 < 0 at s = ['15/16', '1', '9/8']; the all-leaf (3,3) certificate is rejected at 3 of 35 top patterns
+PASS S1 (2,1): K(sigma,...,sigma+m-1) > 0 for sigma = 1/2..1/2 (min 1/2)
+PASS S1 (3,4): K(sigma,...,sigma+m-1) > 0 for sigma = 1/2..7/2 (min 1/70778880)
+PASS S1 (4,5): K(sigma,...,sigma+m-1) > 0 for sigma = 1/2..9/2 (min 1/43834436222976000)
+PASS S1 (5,7): K(sigma,...,sigma+m-1) > 0 for sigma = 1/2..13/2 (min 1/211840722338223087420130197504000000)
+PASS S2 m=1: D_m(n,k) > 0 exactly for 0<=k<=n<=30
+PASS S2 m=2: D_m(n,k) > 0 exactly for 0<=k<=n<=30
+PASS S2 m=3: D_m(n,k) > 0 exactly for 0<=k<=n<=30
+PASS S2 m=4: D_m(n,k) > 0 exactly for 0<=k<=n<=30
+PASS S2 m=5: D_m(n,k) > 0 exactly for 0<=k<=n<=30
+PASS S3: collocation factor det[M_p(delta+l-j)] > 0 for half-integer delta in (0,p), p<=20, m<=5 (sanity for Schoenberg-Whitney step)
+per-case verdicts: (2,1): pass, (3,4): pass, (4,5): pass, (5,7): pass
+elapsed 63s
+VERIFIED
+    exit=0 wall 62.769514342 s
+== [2] certifier/check.py small certificates
+OK m=2 a=1 part 0/1: leaves=3 minors=6 max_level=0
+    exit=0 wall .035460251 s
+OK m=3 a=4 part 0/1: leaves=65 minors=7936 max_level=2
+    exit=0 wall .064630887 s
+OK m=4 a=5 part 0/1: leaves=375 minors=686610 max_level=2
+    exit=0 wall .762052964 s
+== [3] certifier/check.py (5,7) two halves in parallel
+OK m=5 a=7 part 0/2: leaves=1539 minors=100171918 max_level=1
+OK m=5 a=7 part 1/2: leaves=1529 minors=99949575 max_level=1
+    exit=0,0 wall 137.912194553 s
+== [4] checker-c/run_all.sh in a scratch copy, certificates read in place via symlink
+[PASS] C1.tops: 330 = C(11,4) top patterns, exactly the nondecreasing tuples of {0..7}^4 in lexicographic order; cells cover [0,8) = [0,a+m-1)
+[PASS] C2.tree: 330 code lists consumed exactly; nodes=392, split nodes=17, children=62, leaves=375, max dyadic level=2
+[PASS] C2.children: every split: children = r+1 valid patterns, child k has exactly the first k group points in the left half, k = r..0 each once, other positions unchanged
+[PASS] C2.gridcount: for every top, sum over its leaves of #(increasing grid tuples) equals the top's count, grid of G=32 points per unit cell
+[PASS] C3.bernstein: 16 distinct leaf intervals; Bernstein coefficients (Taylor composition) agree with direct evaluation at 6 rational t per row and with de Casteljau halving of the parent
+[PASS] C3.scaling: every integer vector V^I_j equals mult^I_j * b^I_j exactly with mult^I_j > 0 (so sign det[V_J] = sign det[b_J])
+[PASS] C4.bound: primitive integer vectors, max entry 23 bits (< 2^48); Hadamard bound for every minor <= 2^89 < 2^255, so arithmetic mod 2^256 is exact
+[PASS] C3.identity: K(s) = sum_J det[b_J] prod_g det[B^D_{j_k}(t_l)] exactly at 2 points of each of 375 leaves (every 1-th; 1373220 terms; t = (3q+1)/(3r+1) and t = q/(r+1), the latter includes t=0)
+[PASS] C4.minors: all 686610 leaf minors >= 0 exactly (positive 298968, zero 387642; 55 leaves with all minors zero); per-leaf count = prod_g C(D+1,r_g) at all 375 leaves
+[PASS] C4.crosscheck: 686610 minors (every 1-th in sweep order) recomputed by GMP Bareiss elimination from the same integer vectors: all equal
+summary: m=4 a=5 leaves=375 minors=686610 zero_minors=387642 splits=17 maxL=2 entry_bits=23 wall=1.2s (informational)
+VERIFIED
+-- ./kcheck  ../certifier/cert_m5_a7.json
+kcheck: ../certifier/cert_m5_a7.json
+[PASS] selftest.support: piece of M_q on every cell c in [q,20] is 0 and deg <= q-1, q=1..16 (so K=0 if some s_l >= a+m-1; M_q=0 on x<0 by definition)
+[PASS] selftest.eulerian: (N+1)! M_{N+2}(k+1) = E(N,k) for 0<=k<=N+1, 0<=N<=12, from both adjacent pieces (208 exact comparisons; E by the descent recurrence, rows sum to (N+1)!)
+[PASS] selftest.truncpower: convolution pieces = truncated-power formula at 1080 rational points (q=2..16, cells -1..q+1)
+[PASS] selftest.unity: sum_{c<q} M_q(t+c) = 1 identically in t, q=1..16
+[PASS] selftest.k33witness: K_{3,3}(31/32, 33/32, 9/8) = -112868489/105553116266496 < 0 (exact)
+[PASS] selftest.wedge: 256-bit wedge determinant = GMP Bareiss determinant on 20000 integer matrices (m=1..5, entries up to 2^48-1 in absolute value, incl. extreme and singular cases)
+[PASS] C1.header: m=5 a=7 D=10=a+m-2; key 'stats' (if present) is ignored
+[PASS] C1.tops: 3003 = C(15,5) top patterns, exactly the nondecreasing tuples of {0..10}^5 in lexicographic order; cells cover [0,11) = [0,a+m-1)
+[PASS] C2.tree: 3003 code lists consumed exactly; nodes=3086, split nodes=18, children=83, leaves=3068, max dyadic level=1
+[PASS] C2.children: every split: children = r+1 valid patterns, child k has exactly the first k group points in the left half, k = r..0 each once, other positions unchanged
+[PASS] C2.gridcount: for every top, sum over its leaves of #(increasing grid tuples) equals the top's count, grid of G=20 points per unit cell
+[PASS] C3.bernstein: 17 distinct leaf intervals; Bernstein coefficients (Taylor composition) agree with direct evaluation at 6 rational t per row and with de Casteljau halving of the parent
+[PASS] C3.scaling: every integer vector V^I_j equals mult^I_j * b^I_j exactly with mult^I_j > 0 (so sign det[V_J] = sign det[b_J])
+[PASS] C4.bound: primitive integer vectors, max entry 30 bits (< 2^48); Hadamard bound for every minor <= 2^149 < 2^255, so arithmetic mod 2^256 is exact
+[PASS] C3.identity: K(s) = sum_J det[b_J] prod_g det[B^D_{j_k}(t_l)] exactly at 2 points of each of 99 leaves (every 31-th; 11505362 terms; t = (3q+1)/(3r+1) and t = q/(r+1), the latter includes t=0)
+[PASS] C4.minors: all 200121493 leaf minors >= 0 exactly (positive 86408145, zero 113713348; 455 leaves with all minors zero); per-leaf count = prod_g C(D+1,r_g) at all 3068 leaves
+[PASS] C4.crosscheck: 200724 minors (every 997-th in sweep order) recomputed by GMP Bareiss elimination from the same integer vectors: all equal
+summary: m=5 a=7 leaves=3068 minors=200121493 zero_minors=113713348 splits=18 maxL=1 entry_bits=30 wall=15.1s (informational)
+VERIFIED
+== negative controls (each must be REJECTED by the stated check)
+wrote <tmp>/top_only_m3_a3.json: (m,a)=(3,3), 35 top patterns, every tree = [-1]
+NEGCTL (a) (m,a)=(3,3) top patterns only: REJECTED as expected | [FAIL] C4.minors: 5 of 2300 leaf minors are NEGATIVE | first negative minor: leaf 1 (top 1), intervals [0+0/2^0] [0+0/2^0] [1+0/2^0], J = (3,4,2), det = -1
+split node 0 of 18 (top 286, tops[286] = [0,1,1,1,1], code position 0) turned into a leaf; 12 subtree codes removed
+wrote <tmp>/m5_leafify0.json
+NEGCTL (b) cert_m5_a7, split node 0 turned into a leaf: REJECTED as expected | [FAIL] C4.minors: 11 of 199964193 leaf minors are NEGATIVE | first negative minor: leaf 286 (top 286), intervals [0+0/2^0] [1+0/2^0] [1+0/2^0] [1+0/2^0] [1+0/2^0], J = (7,5,6,7,8), det = -10488
+split node 0 of 18 (top 286, code position 0) overwritten by -1, subtree kept
+wrote <tmp>/m5_overwrite0.json
+NEGCTL (c) cert_m5_a7, split code 0 overwritten by -1 (subtree left in place): REJECTED as expected | [FAIL] C2.tree: top 286: 1 codes consumed but the list has 13
+last top pattern and its tree removed
+wrote <tmp>/m5_droptop.json
+NEGCTL (d1) cert_m5_a7, last top pattern removed: REJECTED as expected | [FAIL] C1.tops: only 3002 tops, expected 3003
+first two top patterns (and their trees) swapped
+wrote <tmp>/m5_swaptops.json
+NEGCTL (d2) cert_m5_a7, first two top patterns swapped: REJECTED as expected | [FAIL] C1.tops: top 0 differs from the 0-th nondecreasing tuple
+extra code -1 appended to tree[0]
+wrote <tmp>/m5_extracode.json
+NEGCTL (e) cert_m5_a7, extra code appended to tree[0]: REJECTED as expected | [FAIL] C2.tree: top 0: 1 codes consumed but the list has 2
+== supplementary sweep: every split node of every certificate turned into a leaf
+   (stops at the first negative minor; identity test on leaf 0 only, to save time)
+SWEEP cert_m3_a4: 4 split nodes; leafified copies rejected by C4.minors: 4; not rejected: 0
+SWEEP cert_m4_a5: 17 split nodes; leafified copies rejected by C4.minors: 17; not rejected: 0
+SWEEP cert_m5_a7: 18 split nodes; leafified copies rejected by C4.minors: 18; not rejected: 0
+== done
+Tue Dec 15 14:09:56 UTC 2026
+RUN_ALL: all four certificates VERIFIED and all negative controls REJECTED
+    exit=0 wall 80.712881331 s
+== [5] certifier/strict_check.py
+T1 ok: E(N,k) = (N+1)! M_{N+2}(k+1) for N <= 25
+S1 ok: m=1 a0=1: K(sigma+l) > 0 at sigma = 1/2..1/2; min value 1
+S2 ok: D_1(n,k) > 0 for 0<=k<=n<=60 (needed: n <= -1)
+T2 ok: m=1: collocation det > 0 at chosen points for p<=40 (820 cases)
+S1 ok: m=2 a0=1: K(sigma+l) > 0 at sigma = 1/2..1/2; min value 1/2
+S2 ok: D_2(n,k) > 0 for 0<=k<=n<=60 (needed: n <= -1)
+T2 ok: m=2: collocation det > 0 at chosen points for p<=40 (820 cases)
+S1 ok: m=3 a0=4: K(sigma+l) > 0 at sigma = 1/2..7/2; min value 1/70778880
+S2 ok: D_3(n,k) > 0 for 0<=k<=n<=60 (needed: n <= 2)
+T2 ok: m=3: collocation det > 0 at chosen points for p<=40 (940 cases)
+S1 ok: m=4 a0=5: K(sigma+l) > 0 at sigma = 1/2..9/2; min value 1/43834436222976000
+S2 ok: D_4(n,k) > 0 for 0<=k<=n<=60 (needed: n <= 3)
+T2 ok: m=4: collocation det > 0 at chosen points for p<=40 (980 cases)
+S1 ok: m=5 a0=7: K(sigma+l) > 0 at sigma = 1/2..13/2; min value 1/211840722338223087420130197504000000
+S2 ok: D_5(n,k) > 0 for 0<=k<=n<=60 (needed: n <= 5)
+T2 ok: m=5: collocation det > 0 at chosen points for p<=40 (1060 cases)
+ALL STRICT CHECKS PASSED
+    exit=0 wall 4.706264640 s
+== [6] manuscript-aux/aux_checks.py
+Z (2,1): 1 of 3 top cell tuples have some c_l >= a+l (K identically 0 there)
+Z (3,4): 8 of 56 top cell tuples have some c_l >= a+l (K identically 0 there)
+Z (4,5): 55 of 330 top cell tuples have some c_l >= a+l (K identically 0 there)
+Z (5,7): 455 of 3003 top cell tuples have some c_l >= a+l (K identically 0 there)
+S1: exact K_{m,a0}(sigma+l) at half-integer staircases
+  (2,1): sigma=1/2: 1/2
+  (2,1): min 1/2 at sigma=1/2; value at sigma=a0-1/2 equals prod_l M_{a0+l}(1/2)
+  (3,4): sigma=1/2: 14543/23592960; sigma=3/2: 1752553/35389440; sigma=5/2: 161381/35389440; sigma=7/2: 1/70778880
+  (3,4): min 1/70778880 at sigma=7/2; value at sigma=a0-1/2 equals prod_l M_{a0+l}(1/2)
+  (4,5): sigma=1/2: 58749419713/43834436222976000; sigma=3/2: 15244945642823/8766887244595200; sigma=5/2: 12374651903669/8766887244595200; sigma=7/2: 921011003/1753377448919040; sigma=9/2: 1/43834436222976000
+  (4,5): min 1/43834436222976000 at sigma=9/2; value at sigma=a0-1/2 equals prod_l M_{a0+l}(1/2)
+  (5,7): sigma=1/2: 120743461893573464308577/211840722338223087420130197504000000; sigma=3/2: 2135369492838766704688373083/7565740083507967407861792768000000; sigma=5/2: 992388441266802367362877639/24018222487326880659878707200000; sigma=7/2: 19615882712588356459376219/1667932117175477823602688000000; sigma=9/2: 1377611512928025322390921/360273337309903209898180608000000; sigma=11/2: 130851027253892489/2521913361169322469287264256000000; sigma=13/2: 1/211840722338223087420130197504000000
+  (5,7): min 1/211840722338223087420130197504000000 at sigma=13/2; value at sigma=a0-1/2 equals prod_l M_{a0+l}(1/2)
+S1 ok
+S2: exact D_m(n,k) for 0 <= k <= n <= a0-2
+  m=3 n=0: D_m(n,k), k=0..n: [1]
+  m=3 n=1: D_m(n,k), k=0..n: [23, 1]
+  m=3 n=2: D_m(n,k), k=0..n: [235, 620, 1]
+  m=4 n=0: D_m(n,k), k=0..n: [1]
+  m=4 n=1: D_m(n,k), k=0..n: [425, 1]
+  m=4 n=2: D_m(n,k), k=0..n: [33145, 26525, 1]
+  m=4 n=3: D_m(n,k), k=0..n: [1472345, 38215345, 905765, 1]
+  m=5 n=0: D_m(n,k), k=0..n: [1]
+  m=5 n=1: D_m(n,k), k=0..n: [18129, 1]
+  m=5 n=2: D_m(n,k), k=0..n: [18349681, 2519664, 1]
+  m=5 n=3: D_m(n,k), k=0..n: [6950657889, 80290157311, 186123259, 1]
+  m=5 n=4: D_m(n,k), k=0..n: [1664634164641, 513156784110964, 122246093136916, 10119247684, 1]
+  m=5 n=5: D_m(n,k), k=0..n: [310564487722209, 1478973953220342138, 9213581459091026136, 106152847629819480, 461102826618, 1]
+S2 ok: 37 values, all > 0
+W: window cases
+  (2,1), n in [0,301]: case (i) 302, case (ii) only 301, interior (iii) 45150; literal triangular G checked 84
+  (3,4), n in [3,304]: case (i) 1208, case (ii) only 1198, interior (iii) 44253; literal triangular G checked 336
+  (4,5), n in [4,305]: case (i) 1510, case (ii) only 1495, interior (iii) 43956; literal triangular G checked 420
+  (5,7), n in [6,307]: case (i) 2114, case (ii) only 2086, interior (iii) 43365; literal triangular G checked 588
+W ok
+T1 ok: V_p(h) = 2^(p-1)(p-1)! M_p(h+1/2) obeys V_q(h) = (2h+1)V_{q-1}(h) + (2q-2h-1)V_{q-1}(h-1) (p <= 40); V_p = type-B Eulerian numbers B(p-1,.), e.g. V_4 = [1, 23, 23, 1]
+T2 ok: P_p(z) = sum_h V_p(h) z^h is squarefree with p-1 real roots in (-oo,0), 2 <= p <= 50 (sympy exact)
+T3 ok: det[V_p(h+j-l)]_{l,j<m} > 0 for 1 <= p <= 40, 0 <= h <= p-1, 1 <= m <= 5 (4100 determinants)
+ALL AUX CHECKS PASSED (67.2 s)
+    exit=0 wall 67.268960980 s
+== [7] referee/ref_identity.py and ref_identity5.py
+m=2 n=0 k=0 a0=1 p=1 : D=1  prod*int=1  EQUAL
+m=2 n=3 k=1 a0=1 p=4 : D=440  prod*int=440  EQUAL
+m=2 n=5 k=5 a0=1 p=6 : D=1  prod*int=1  EQUAL
+m=2 n=4 k=0 a0=2 p=4 : D=31  prod*int=31  EQUAL
+m=2 n=6 k=2 a0=5 p=3 : D=8230341  prod*int=8230341  EQUAL
+m=3 n=3 k=0 a0=4 p=1 : D=1835  prod*int=1835  EQUAL
+m=3 n=3 k=3 a0=4 p=1 : D=1  prod*int=1  EQUAL
+m=3 n=4 k=1 a0=4 p=2 : D=3744370  prod*int=3744370  EQUAL
+m=3 n=5 k=2 a0=4 p=3 : D=2173620155  prod*int=2173620155  EQUAL
+m=3 n=6 k=6 a0=4 p=4 : D=1  prod*int=1  EQUAL
+m=3 n=8 k=3 a0=4 p=6 : D=161494046652857688  prod*int=161494046652857688  EQUAL
+m=3 n=4 k=2 a0=3 p=3 : D=7433300  prod*int=7433300  EQUAL
+m=3 n=3 k=1 a0=2 p=3 : D=66900  prod*int=66900  EQUAL
+m=4 n=4 k=0 a0=5 p=1 : D=50409961  prod*int=50409961  EQUAL
+m=4 n=4 k=4 a0=5 p=1 : D=1  prod*int=1  EQUAL
+m=4 n=5 k=2 a0=5 p=2 : D=63424996698574  prod*int=63424996698574  EQUAL
+m=4 n=7 k=3 a0=5 p=4 : D=923997656073147734232  prod*int=923997656073147734232  EQUAL
+    exit=0 wall 64.131328984 s
+m=5 n=6 k=0 a0=7 p=1 : D=49969098085707361 prod*int=49969098085707361 EQUAL
+m=5 n=6 k=6 a0=7 p=1 : D=1 prod*int=1 EQUAL
+m=5 n=8 k=3 a0=7 p=3 : D=964113981417189254044351580831352 prod*int=964113981417189254044351580831352 EQUAL
+m=4 n=6 k=2 a0=5 p=3 : D=113939022819437676 prod*int=113939022819437676 EQUAL
+m=3 n=5 k=1 a0=4 p=3 : D=150052847 prod*int=150052847 EQUAL
+    exit=0 wall 38.303671367 s
+== [8] supplement/l4_proof_checks.py
+  C2 P1 nonneg                                14412 checks
+  C2 P2 support                                6924 checks
+  C2 bounded by 1                              7488 checks
+  C3 two-scale (F1)                            6600 checks
+  C3 two-scale (conv)                         12204 checks
+  C4 A1 = even rows of T                        108 checks
+  C4 U ordered supports                          55 checks
+  C4 U^q Pascal                                1458 checks
+  C5 A1 TN                                    49253 checks
+  C5 A^(r) TN                                282956 checks
+  C5 A^(r) row support                           32 checks
+  C5 T TN                                    169554 checks
+  C5 U TN                                     24309 checks
+  C6 A^(r) generating function                  175 checks
+  C6 iterated refinement                      17150 checks
+  C7 hypothesis holds                           300 checks
+  C7 negative control                             1 checks
+  C7 ordered-support lemma                    81251 checks
+  C8 ordered fine supports                      838 checks
+  C8 support in (2^r y - p, 2^r y]             1478 checks
+  C9 C = F A^T                                 4110 checks
+  C9 det A[J,I] >= 0                           1151 checks
+  C9 det C >= 0                                 640 checks
+  C9 det F[:,I] >= 0                           1151 checks
+  C9 full CB sum                                359 checks
+  C9 reduced CB sum                             640 checks
+  C9 term >= 0                               109470 checks
+TOTAL 1074888 checks, 0 failures, 26.1s
+ALL PASS
+    exit=0 wall 26.172039361 s
+== manuscript sha256 after
+ad652fdc3ade1e36be56c47a6134b8ad6bd8ccdd2153585ae822634663cc711b  MANUSCRIPT.md
+1b01e161d911935d7399b53fb4d211041190b7704dee9d144950fe62bc8f2b86  supplement/L4-PROOF.md
+Tue Dec 15 14:13:17 UTC 2026
+FRESH RERUN: ALL PASSED

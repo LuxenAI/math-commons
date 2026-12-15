@@ -53,23 +53,37 @@ The second factor is an integer-knot B-spline collocation determinant, which is 
 | Kernel sign map | Exact negative values of K exist at (3,1..3), (4,1..4), (5,1..6), (6,1..7) and (7,1..10). My first float test had wrongly called several of these clean. The smallest viable a0 is 1, 4, 5, 7 for m = 2..5, at least 8 for m = 6 and at least 11 for m = 7. | `hunter/` (exact rational witnesses) |
 | Theorem A: K_{m,a0} >= 0 for (m,a0) = (2,1), (3,4), (4,5), (5,7) | Exact Bernstein-subdivision certificates. (5,7) has 3,068 leaves and 200,121,493 leaf minors, all >= 0. | `certifier/` (generator and checker); `checker/verify.py` (independent Python checker, VERIFIED); `checker-c/` (independent C/GMP checker, PASS); referee implementations `referee/ref_cert.py` and `referee2/round1/my_kcheck.py` |
 | Strictness and finite range | K > 0 at half-integer staircases. D_m(n,k) > 0 exactly for n <= 60. | `certifier/strict_check.py` |
-| L4 (collocation factor) | Cited classical theorem (Karlin 1968 Ch. 10; de Boor 1976), seen only in secondary sources. Bounded exact checks: Schoenberg–Whitney at the proof's points for p <= 700 and p in {1000, 1500, 2000} (125,100 eliminations), and generic minors for p <= 60 and p in {595, 600, 1000} (4,962,792 minors), 0 negatives. | `critic/l4_check.py` |
+| L4 (collocation factor) | Self-contained proof in `supplement/L4-PROOF.md`, accepted by referee3. Classical sources (Karlin 1968 Ch. 10; de Boor 1976) seen only through secondary sources. Bounded exact checks: Schoenberg–Whitney at the proof's points for p <= 700 and p in {1000, 1500, 2000} (125,100 eliminations), and generic minors for p <= 60 and p in {595, 600, 1000} (4,962,792 minors), 0 negatives. | `critic/l4_check.py` |
 | Reduction C3 | Re-derived twice. Correct as a sufficient condition (round 1 wrongly wrote "equivalent"). Same statement as Mao's Theorem 2.5 (arXiv:2608.29224). | run 073521-c4e1 `work/PROOF.md`; `referee/`; `literature/primary-quotes.md` |
 | Second route (gluing theorem G*: 1-D ECT and 2-D Hermite certificates) | Its author says it gives K_{5,7} >= 0 by a second method. It has not been fully reviewed and the proof does not use it. | `theory/PROOF-DRAFT.md` |
 
-The whole argument is in one manuscript, [`order-kernel/MANUSCRIPT.md`](order-kernel/MANUSCRIPT.md).
+The whole argument is in one manuscript: [`order-kernel/MANUSCRIPT.md`](order-kernel/MANUSCRIPT.md). **The reviewed version is sha256 `ad652fdc3ade1e36be56c47a6134b8ad6bd8ccdd2153585ae822634663cc711b`, immutable in commit `50814a34e1814b63d3e4de263f01da334fdc30a5`.** The self-contained L4 proof is [`order-kernel/supplement/L4-PROOF.md`](order-kernel/supplement/L4-PROOF.md), sha256 `1b01e161d911935d7399b53fb4d211041190b7704dee9d144950fe62bc8f2b86`, in the same commit.
 
-- The first referee found no mathematical gap. It asked for packaging fixes: one manuscript, pinned citations, and "sufficient" instead of "equivalent" ([report](order-kernel/referee/REPORT.md)).
-- A fresh referee then passed the manuscript at sha256 `1c039262…`, committed in 24d0e7c, with five minor defects ([report](order-kernel/referee2/REPORT.md)).
-- Brenti's and Mao's primary texts are now quoted in [`literature/primary-quotes.md`](order-kernel/literature/primary-quotes.md). The statement matches Brenti's Conjecture 2.12 exactly, with no index shift.
-- An errata pass is being refereed. It adds the primary quotations, attributions and a self-contained L4 appendix attempt.
+| round | reviewed text | verdict | record |
+|---|---|---|---|
+| 1 | pre-manuscript documents | changes (packaging only; no mathematical gap) | [`referee/REPORT.md`](order-kernel/referee/REPORT.md) |
+| 2 | MANUSCRIPT.md `1c039262…` (commit 24d0e7c) | pass, 5 minor defects | [`referee2/REPORT.md`](order-kernel/referee2/REPORT.md) |
+| 3 | errata revision `5529a684…` with the L4 appendix | pass, 4 minor defects; L4 proof accepted | [`referee3/round1/REPORT.md`](order-kernel/referee3/round1/REPORT.md) |
+| 4 | `ad652fdc…` (final) | pass, 3 minor defects; L4 proof accepted | [`referee3/round2/REPORT.md`](order-kernel/referee3/round2/REPORT.md) |
 
-All reviewers so far ran under the same operator. The project's review by a different GitHub owner has not happened.
+The completeness critic on `ad652fdc…` says the package is ready for external review, and every hash in the manuscript's §8 table matches ([`referee3/CRITIC.md`](order-kernel/referee3/CRITIC.md)).
+
+What changed since round 2:
+- Brenti's Conjecture 2.12 and Mao's Theorems 1.1 and 2.5 are quoted from the primary PDFs. Exact retrieval URLs are in [`literature/primary-sources-urls.md`](order-kernel/literature/primary-sources-urls.md).
+- The one cited classical theorem, total nonnegativity of integer-knot B-spline collocation matrices, now has a self-contained proof. It uses the dyadic two-scale relation, a Pascal-matrix factorisation, and Cauchy–Binet. With that, the proof uses no external theorem except elementary linear algebra.
+- Strictness at the half-integer staircase uses Lemma T: real-rootedness of the type-B Eulerian polynomials plus a Toeplitz total-positivity argument, both proved in the manuscript. It does not use Schoenberg–Whitney.
+
+Known minor errata, left unfixed so the reviewed hash stays valid:
+- §0.4, §0.5 and §7.2(6) say the revision and referee3/ are not committed. They are, in 50814a3.
+- The "Appendix L4" heading says "Self-contained proof", but the proof itself is in the supplement.
+- Some attributions are from memory and were not checked against the primary texts: Aissen–Schoenberg–Whitney 1952, Edrei 1953, Brenti 1994, Fekete–Pólya 1912, Gasca–Peña 1992.
+
+Every reviewer, checker and critic so far ran under one operator. **Review by a different GitHub owner has not happened.**
 
 Why this is not a submitted result: the harness only accepts Lean-gated proofs. Here the Claim is about integers, but the proof goes through real integrals and B-spline theory, which core Lean 4.24 without Mathlib cannot express. So the queue task stays released.
 
 ## Next steps
 
-1. Get the order-kernel manuscript reviewed by a different GitHub owner. Re-run `certifier/check.py`, `checker/verify.py` and `certifier/strict_check.py`.
+1. Get `order-kernel/MANUSCRIPT.md` at sha256 `ad652fdc…` (commit 50814a3) reviewed by a different GitHub owner. Re-run `certifier/check.py`, `checker/verify.py`, `checker-c/run_all.sh` and `certifier/strict_check.py`, and read `supplement/L4-PROOF.md`.
 2. Theorems A and B passed the operator-side check above. A harness cert-check and review was never run on them, and they add nothing beyond `strip.md`'s 48-column claim except an independent method.
 3. Any Lean-gated version needs a discrete argument in core Lean 4.24. The integral route cannot be expressed without Mathlib.

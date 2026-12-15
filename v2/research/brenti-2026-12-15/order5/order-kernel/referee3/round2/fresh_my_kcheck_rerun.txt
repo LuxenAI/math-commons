@@ -1,0 +1,25 @@
+== my_kcheck m2_a1
+selftests: descents n<=7, L1 N<=15 (k=-2..N+2), pieces q<=13 OK
+m=2 a=1 part 0/1: {'leaves': 3, 'minors': 6, 'zero': 3, 'allzero': 1, 'maxL': 0, 'splits': 0, 'neg': 0, 'spot': 12, 'ident': 0}
+RESULT PASS
+exit=0 wall 0 s
+== my_kcheck m3_a4
+selftests: descents n<=7, L1 N<=15 (k=-2..N+2), pieces q<=13 OK
+m=3 a=4 part 0/1: {'leaves': 65, 'minors': 7936, 'zero': 4302, 'allzero': 8, 'maxL': 2, 'splits': 4, 'neg': 0, 'spot': 260, 'ident': 0}
+RESULT PASS
+exit=0 wall 1 s
+== my_kcheck m4_a5
+selftests: descents n<=7, L1 N<=15 (k=-2..N+2), pieces q<=13 OK
+m=4 a=5 part 0/1: {'leaves': 375, 'minors': 686610, 'zero': 387642, 'allzero': 55, 'maxL': 2, 'splits': 17, 'neg': 0, 'spot': 1500, 'ident': 0}
+RESULT PASS
+exit=0 wall 1 s
+== my_kcheck m5_a7 --part 0/2
+selftests: descents n<=7, L1 N<=15 (k=-2..N+2), pieces q<=13 OK
+m=5 a=7 part 0/2: {'leaves': 1539, 'minors': 100171918, 'zero': 56858981, 'allzero': 230, 'maxL': 1, 'splits': 10, 'neg': 0, 'spot': 6156, 'ident': 0}
+RESULT PASS
+exit=0 wall 45 s
+== my_kcheck m5_a7 --part 1/2
+selftests: descents n<=7, L1 N<=15 (k=-2..N+2), pieces q<=13 OK
+m=5 a=7 part 1/2: {'leaves': 1529, 'minors': 99949575, 'zero': 56854367, 'allzero': 225, 'maxL': 1, 'splits': 8, 'neg': 0, 'spot': 6116, 'ident': 0}
+RESULT PASS
+exit=0 wall 46 s
