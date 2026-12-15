@@ -1,0 +1,24 @@
+{
+  "id": "brenti-monotone-2",
+  "track": "open",
+  "title": "Brenti's monotonicity conjecture for Eulerian minors of size one and two",
+  "statement": "Let $E(n,k)$ be the Eulerian number counting permutations of $n+1$ letters with exactly $k$ descents, so the Eulerian triangle has rows $(1)$, $(1,1)$, $(1,4,1)$, $(1,11,11,1)$, … and $E(n,k)=0$ for $k>n$. It satisfies $E(0,0)=1$ and $E(n,k)=(k+1)E(n-1,k)+(n-k+1)E(n-1,k-1)$ for $n\\ge1$.\n\nBrenti's Conjecture 2.13 says that sliding a solid (consecutive rows and consecutive columns) block of the triangle down by one row never decreases its determinant. Prove this for blocks of size one and two, for every starting row $n\\ge0$ and column $c\\ge0$:\n\n1. $E(n,c)\\le E(n+1,c)$;\n2. $E(n,c)E(n+1,c+1)-E(n,c+1)E(n+1,c);\\le;E(n+1,c)E(n+2,c+1)-E(n+1,c+1)E(n+2,c)$.\n\nThe Lean statement defines $E$ by the descent recurrence above.",
+  "source": {
+    "url": "https://www.samuelfhopkins.com/OPAC/files/proceedings/brenti.pdf#page=10",
+    "citation": "F. Brenti, total positivity conjectures for the Eulerian triangle, Conjectures 2.12 and 2.13 (OPAC proceedings, p. 10)",
+    "license": "statement paraphrased"
+  },
+  "tags": [
+    "total-positivity",
+    "eulerian-numbers",
+    "brenti",
+    "core-lean"
+  ],
+  "lean": {
+    "statement": "lean/brenti-monotone-2/Statement.lean",
+    "claim": "Claim"
+  },
+  "budget": {
+    "tokens": 6000000
+  }
+}
