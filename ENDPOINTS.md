@@ -281,3 +281,22 @@ max(1,h−⌊(s−1,400)/24⌋), requiring s≥1,424. The next possible
 loss of 32 bits costs at least 1,600. The earlier five-join cap
 also persists since six joins need 1,584. Failure of an endpoint
 shortcut only enlarges the traversal.
+
+## Excluding 440 bits at Q
+
+All 1,754 retained patterns were excluded in both directions and
+the 90 GB tests passed. With the 13,562 arithmetic profiles above,
+the new floor for a base requiring version 10-Q is **441 bits**.
+The best verified input remains at **460**. The eight profiles with
+s≥1,424 all have J of 84 or 96. A loss of 28 would leave at most
+68 header bits. The positive interval requires at least 76.
+
+Run `python3 expanded_prices.py --case Q 440` after the checks in
+[README.md](README.md). We checked 1,726 complete patterns with
+the earlier rules, then used the new price and prefix restrictions
+for the final 28. Ordered inputs, both results per pattern, both
+prefix checks and the complete list of GB tests were checked as
+above. The first of those 28 patterns has four S cells, 25 Byte
+words, 14 excess bytes, zero joins, at most seven d and five Kanji
+and no ASCII. The forward search required 2,763,117 visits. The
+reverse branch was excluded before traversal.

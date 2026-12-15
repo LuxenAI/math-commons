@@ -87,7 +87,7 @@ python3 hs_price.py
 python3 short_labels.py
 python3 prefix76.py
 python3 reverse_pairs.py
-python3 expanded_prices.py  # or add --case M 541 for one price
+python3 expanded_prices.py  # or add --case Q 440 for one price
 python3 interval_controls.py
 python3 v10.py
 python3 v10_shorter.py
