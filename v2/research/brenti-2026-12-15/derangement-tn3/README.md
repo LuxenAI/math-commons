@@ -22,6 +22,7 @@ An operator-side Workflow agent ran these searches with exact integer arithmetic
 - **Table:** the recurrence matches inclusion-exclusion over Eulerian numbers for h<=160 and brute force for h<=9. Rows are symmetric with support 1<=j<=h-1 (h>=2).
 - **Support lemma:** a minor on rows a<b<c and columns x<y<z is identically 0 unless x<=a-1, y<=b-1, z<=c-1. This is exact and was used for pruning.
 - **Exhaustive:** every row triple with c<=73, with all column triples (columns >=c vanish). That box holds C(74,3)^2 ≈ 4.2·10^9 minors, and about 1.39·10^9 were evaluated after pruning. There were 0 negative minors. Every minor inside the support region is strictly positive.
+- **Critic extension:** every minor with largest row 74 <= c <= 140 and arbitrary gaps, 48,110,304,549 minors. A C scanner in long double certified each one (det > 1e-15·perm; proved error about 8u·perm), with 4,020 sampled minors and all 67 per-row minima rechecked exactly. 0 flagged. So arbitrary gaps are covered exhaustively up to row 140.
 - **Families and searches:** structured row families reach row 330; edge strips reach row 2000; simulated annealing reaches row 600; an interior asymptotic probe reaches row 1200. None found a negative minor.
 - **Hardest regime:** consecutive rows (c-2,c-1,c) and consecutive columns near j ≈ 0.32c. There det/permanent ≈ 40.7/c^3, and c^3·min(det/perm) settles near 40.76 by c=1200. This matches a local Gaussian (TP kernel) heuristic. A proof has to be sharp there.
 
