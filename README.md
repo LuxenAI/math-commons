@@ -82,6 +82,7 @@ python3 find35.py
 python3 late4.py
 python3 k_touch.py
 python3 gb_mark.py
+python3 position.py
 python3 end_h.py
 python3 direct16.py
 python3 fourth_join.py
