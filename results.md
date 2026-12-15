@@ -1,5 +1,14 @@
 # Smaller QR symbols with fixed bytes
 
+**[681 bits for a version 10-L input](681_L.md).** At level L,
+the same 53 characters and 83 bytes fit in a 37×37 expanded symbol.
+The optimized base needs 57×57. Its width-specific prices are
+1,860 bits at version 9 and 2,188 at version 10. Replacing two
+singletons with one more native pair in the segment lengths saves
+three bits on a different input. The [26-character proof](PREFIX_26.md)
+also covers this example, and the general minimum lies between
+655 and 681 bits.
+
 **[684 bits for a version 10-L input](684_L.md).** Both encoders
 preserve all 54 characters and 83 bytes. The base would need 1,857
 bits at version 9, exactly one too many. At version 10 it costs
@@ -102,11 +111,11 @@ cases. The three remaining bit counts start from version 10 at L, M and Q.
 the grid from 57×57 to 37×37 modules. Each row asks for the fewest
 unpadded bits across inputs whose base encoding needs version 10.
 The [new proof at H](H350.md) makes 350 bits exact. The gaps at
-L, M and Q are 29, 11 and 17 bits respectively.
+L, M and Q are 26, 11 and 17 bits respectively.
 
 | Level | Version 4 capacity | Lower bound | Smallest verified example | Earlier example |
 |---|---:|---:|---:|---:|
-| L | 640 | 655 | 684 | 687 |
+| L | 640 | 655 | 681 | 684 |
 | M | 512 | 543 | 554 | 608 |
 | Q | 384 | 443 | 460 | 463 |
 | H | 288 | 350 | **350** | 354 |

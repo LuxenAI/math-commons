@@ -1,4 +1,10 @@
-# A sharp price after 26 characters
+# Two sharp prices after 26 characters
+
+For the [681-bit example](681_L.md), fixing only 26 Unicode scalars
+and 52 raw bytes already forces **681 bits** if the base needs version
+10-L. This statement also holds at **684 bits** for a different
+prefix. The following argument derives the second result first,
+then gives the adjustments for [681 bits](#the-681-bit-example).
 
 Take the first 26 Unicode scalars and the first 52 raw bytes of the
 [684-bit example](684_L.md). Allow **any completion and any
@@ -9,8 +15,8 @@ result leaves three more characters free than the first prefix
 proof. No assumption about the sign or length of a byte lead is
 needed.
 
-Run `python3 prefix_26.py` for the lower bound and
-`python3 v10_684.py` for attainment. The second script also checks
+Run `python3 prefix_26.py` for both lower bounds. Run
+`python3 v10_684.py` and `python3 v10_681.py` for attainment. Both check
 both readers and the raw payload. The lower bound uses the fixed
 text and bytes within each comparison. It makes no priority claim.
 
@@ -128,3 +134,46 @@ checks reaches alignment in time.
 As a control, the attaining path adds three Hanzi and enters page
 22. Its budget here is 24 words. Increasing the limit to 25 returns
 exactly 25, the length in the example.
+
+## The 681-bit example
+
+Take just the first 26 scalars and 52 bytes of [this input](681_L.md).
+The two expanded prices are again 421 and 436 with declarations,
+or 369 in implicit Hanzi. This time the base consumes 44 bytes for
+926 bits and leaves an eight-byte lead, `A1 AE B1 A1 EC BA A1 D3`.
+The same upper bound on a base Byte copy requires
+
+    8M + 24k ≥ 1,857 − 926 − 8×8 = 867.
+
+Assume an expanded price through 680. The implicit calculation
+allows at most two more openings, and the same inverse closure
+cannot reach eight bytes. On a declared path leave at most 235
+bits after the mandatory new Byte opening and declaration. For
+Shift JIS, use c = floor((8+h+w)/2). The 20 profiles reaching
+867 before the join test contribute at most 680 after it.
+
+The margin 4×235−867 = 73 permits six further native pairs or at
+most one Byte pair on 29. The 654 paths yield these ordered tests.
+
+| Single-byte page | 4 | 7 | 21 | 22 | 23 | 24 |
+|---|---:|---:|---:|---:|---:|---:|
+| Tests | 15 | 336 | 152 | 652 | 7 | 18 |
+
+Exactly **one** of the 1,180 cases can align in time. It uses four
+ordinary Hanzi pairs `A1 AE A1 C0 A1 EC A1 C2`, hence the first
+30 characters and 60 bytes of the example, followed by assignment
+22. Here alignment needs at least 21 C words and the remaining
+price is at most 235−4×13 = 183. No ASCII can occur before
+alignment. After 21 words only 15 bits remain, too few for even
+the shortest Numeric or Alphanumeric segment. At most 22 Byte
+words can be present, including aligned ones.
+
+The [prefix replay](v10_681.py) gives a 1,070-bit narrow base plan
+at this longer cut with ten bytes left over. Consequently
+
+    X ≤ 1,070 + 8×10 + 32×22 = 1,854.
+
+Version 9-L still fits. One more bit on the expanded side raises
+the remaining budget to 184 and permits exactly the 23 words in
+the verified example. The proof needs no search over arbitrary
+suffix text beyond this point.
