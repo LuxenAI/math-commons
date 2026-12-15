@@ -1,0 +1,16 @@
+{
+  "inputTokens": 74051,
+  "cacheWriteTokens": 14662,
+  "cacheReadTokens": 81601,
+  "outputTokens": 13455,
+  "totalTokens": 183769,
+  "costUsd": 0.214231,
+  "model": "claude-sonnet-5-5",
+  "turns": 14,
+  "source": "result.modelUsage",
+  "runtime": "claude",
+  "identity": "claude:claude-sonnet-5-5:9e75f849-c09f-42bd-b7b2-121005cba22c",
+  "status": "ok",
+  "startedAt": "2026-12-15T08:11:23.571Z",
+  "finishedAt": "2026-12-15T08:12:49.509Z"
+}
