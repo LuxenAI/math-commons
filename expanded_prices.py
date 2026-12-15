@@ -75,7 +75,7 @@ def split_cap(g, x, u, a, other, paid, mode):
 def arithmetic(level,y,*,endpoints=False,tight=False):
     x,z=capacity(9,level)+1,capacity(10,level)
     slack=50*y-11*(8*((x+7)//8))-6*(4*x-3*z)-5642
-    assert slack<=1662 and 4*y-8*((x+7)//8)<IMPLICIT and 8*y<5*x
+    assert slack<1800 and 4*y-8*((x+7)//8)<IMPLICIT and 8*y<5*x
     counts=Counter()
     for mode,size,other,paid,charge in ascii_parts(y,slack):
         a=size+other
@@ -106,7 +106,7 @@ def arithmetic(level,y,*,endpoints=False,tight=False):
                             if explicit_required and (a<=4 or (mode==1 and not other)):
                                 if rounded(total,eligible,g,x)<4*x-3*z:continue
                             assert mode!=3 or s<600
-                            assert s<(1648 if extended(level,y) else 1056)
+                            assert s<(1800 if extended(level,y) else 1056)
                             # Two omitted Hanzi openings also omit two cells
                             # unless a neutral segment separates equal labels.
                             assert not mode or s<1200

@@ -688,3 +688,35 @@ See `out/replay-Q444.txt`. Use
 `python3 expanded_prices.py --case Q 444` after the
 [earlier checks](README.md) for a replay applying all these
 reductions throughout.
+
+## Arithmetic below 1,800 spare points
+
+Three lost openings cost at least 1,800. Without a neutral segment,
+a loss of 32 is two lost 16-bit Hanzi openings. Both must lie
+outside the retained interval and each has at least one cell. A
+declaration change costs 12, so a 32-bit loss cannot include one.
+Consequently this case needs s ≥ 1,648, J ≥ 108 and h ≥ 3. Search
+J−32 with between max(1,h−floor((s−1,600)/24)) and h−2 retained
+cells. The upper and lower endpoints allow further cells to fall
+outside the interval even if they share a retained opening.
+
+A neutral segment costs at least 702, leaving s < 1,200. Two
+leave s < 600. These cases need no new loss, even if deleting a
+neutral separator collapses equal labels. At most six omitted
+joins fit, since seven cost 1,848. The single-byte ASCII count
+outside the neutral segments is at most seven. Keep the separate
+implicit-copy and version conditions in [the code](expanded_prices.py).
+
+| Price | Slack | Max s | Max neutral s | Profiles | Eligible for 32 loss | Patterns | GB tests |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Q 445 | 1,712 | 1,688 | 924 | 32,083 | 4 | 3,981 | 201 |
+| M 546 | 1,690 | 1,666 | 902 | 30,162 | 8 | 3,027 | 441 |
+| L 658 | 1,642 | 1,618 | 854 | 25,476 | 0 | 2,334 | 410 |
+| Q 446 | 1,762 | 1,738 | 974 | 38,196 | 24 | 4,672 | 191 |
+| M 547 | 1,740 | 1,716 | 952 | 36,146 | 15 | 3,729 | 502 |
+| L 659 | 1,692 | 1,668 | 904 | 30,721 | 3 | 2,878 | 513 |
+
+Run `python3 endpoint_checks.py` for the counts in
+`out/replay-1800.txt`. These counts precede the optional
+[split-copy](SPLIT_COPY.md) and [neutral-block](NEUTRAL_BLOCKS.md)
+bounds and require a traversal to establish exclusions.

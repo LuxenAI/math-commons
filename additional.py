@@ -53,6 +53,11 @@ def cases(level, start=None, stop=None, *, ordered=None, profiles=arithmetic,
         # ending or a 76-bit retained interval. See TERMINAL_PRICE.md.
         if few_d and j==88 and d<=2 and b>2*t+2*(d//2)+2*u+2 and b-(t+2)//3<36:
             continue
+        if s>=1648 and j>=108 and h>2:
+            # Losing two 16-bit openings without a neutral separator
+            # also loses two Hanzi cells. See ENDPOINTS.md.
+            assert not mode
+            groups[0].add((j-32,h-2,max(1,h-(s-1600)//24),b,t,u,d,k,a))
         if s>=1424 and j>=104 and h>1:
             # Losing 12+16 requires an omitted Hanzi word.
             groups[0].add((j-28,h-1,max(1,h-(s-1400)//24),b,t,u,d,k,a))
