@@ -107,7 +107,7 @@ Those bounds also exclude 512. Greater count widths only raise prices.
 
 | Level | Floor from this calculation | Strongest combined floor | Version 4 capacity | Minimum version |
 |---|---:|---:|---:|---:|
-| L | 626 | 652 | 640 | **5** |
+| L | 626 | 653 | 640 | **5** |
 | M | 513 | 541 | 512 | **5** |
 | Q | 411 | 438 | 384 | **5** |
 | H | 324 | 350 | 288 | **5** |

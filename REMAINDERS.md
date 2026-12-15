@@ -18,6 +18,13 @@ tests, 31–32 used the no-ASCII phase test and the rest used the
 full test below. Replaying from source enables all three reductions.
 The [687-bit example](VER10.md) leaves 35 bits unresolved.
 
+The subsequent L test excludes **652 bits**, leaving 34 bits between
+the new floor of 653 and the example. The same conditions still hold
+at slack 1,342. Among 8,175 profiles the maximum s is 1,318. Every
+neutral profile has s below 600, so no neutral profile loses an
+opening. Both directions pass all 781 retained patterns. Both Byte
+prefix tests and all 156 GB cases pass in `out/replay-L652.txt`.
+
 ## A fifth exterior join
 
 The next test excludes **540 bits at M**, raising the lower bound
