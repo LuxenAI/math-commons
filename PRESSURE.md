@@ -109,7 +109,7 @@ Those bounds also exclude 512. Greater count widths only raise prices.
 |---|---:|---:|---:|---:|
 | L | 626 | 663 | 640 | **5** |
 | M | 513 | 551 | 512 | **5** |
-| Q | 411 | 450 | 384 | **5** |
+| Q | 411 | 451 | 384 | **5** |
 | H | 324 | 350 | 288 | **5** |
 
 A later

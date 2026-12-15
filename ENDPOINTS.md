@@ -1261,3 +1261,25 @@ endpoint checks](M551.md) use the original opening price to
 restrict the missing native cells. They rule out three apparent
 contacts at retained prices 128, 128 and 116. The entire price
 is still open.
+
+## Excluding 450 bits at Q
+
+**A strict version 10-Q minimum requires at least 451 expanded
+bits.** The [460-bit construction](HANZI_SWAP.md) leaves nine
+bits unresolved. Version 5-Q remains attainable.
+
+Apply the [arithmetic below 2,000 points](#arithmetic-below-2000-points)
+with 72,872 profiles and peak score 1,938. There are 159 profiles
+where seven omitted joins can be affordable. Allow seven in the
+compulsory C test and eight singletons in the GB suffix throughout.
+Use the same [bidirectional and terminal exclusions](#excluding-449-bits-at-q)
+as at 449. The [traversal](out/replay-Q450.txt) excludes all 6,515
+retained header patterns and 194 GB2312 cases. It records
+2,204,574,267 forward and 2,165,939,429 reverse visits with six
+exact Byte-count retries.
+
+Recompute with `python3 expanded_prices.py --case Q 450 --tight`.
+The [coverage audit](out/replay-endpoints-Q451.txt) from
+`python3 replay_endpoints.py` regenerates both ordered inputs and
+checks the saved coverage. Run `python3 area.py` for the
+[160-cell table](out/replay-area-Q451.txt).

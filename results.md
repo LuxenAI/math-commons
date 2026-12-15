@@ -366,9 +366,9 @@ least 681 bits, up from 659. The [10-L to 5-L example](681_L.md)
 attains 681 using two Hanzi segments. At the start of the final
 page the one-segment order needs at least five unmatched bytes.
 
-**[The general 10-Q floor reaches 450 bits](ENDPOINTS.md#excluding-449-bits-at-q)**
-All 5,448 header patterns and 143 GB2312 cases at 449 bits
-are excluded. The least expanded price now lies between 450
+**[The general 10-Q floor reaches 451 bits](ENDPOINTS.md#excluding-450-bits-at-q)**
+All 6,515 header patterns and 194 GB2312 cases at 450 bits
+are excluded. The least expanded price now lies between 451
 and 460 bits. The minimum version remains 5.
 
 **[Why one 448-bit candidate misses version 10-Q](ASCII104.md)**
@@ -854,8 +854,8 @@ The same example costs 1,014 bits at L, M and Q.
 encoders preserve the same 32 scalars and 49 bytes. The base needs
 1,230 bits in version 10. The expanded plan places ordinary Hanzi
 before the shared dot and fits version 5. The [four-segment proof](SWAP_PRICE.md)
-makes 460 exact for this order even with ASCII at both ends. The [overall lower bound](ENDPOINTS.md#excluding-449-bits-at-q)
-is 450 bits across all inputs with this base version and level.
+makes 460 exact for this order even with ASCII at both ends. The [overall lower bound](ENDPOINTS.md#excluding-450-bits-at-q)
+is 451 bits across all inputs with this base version and level.
 Exchanging the two Hanzi segments gives a [lower bound of 483
 bits](REVERSE_HANZI.md), a penalty of at least 23 bits across the
 two families. At H this second order cannot fit version 5.
@@ -934,13 +934,13 @@ cases. The three remaining bit counts start from version 10 at L, M and Q.
 the grid from 57×57 to 37×37 modules. Each row asks for the fewest
 unpadded bits across inputs whose base encoding needs version 10.
 The [new proof at H](H350.md) makes 350 bits exact. The gaps at
-L, M and Q are 18, 3 and 10 bits respectively.
+L, M and Q are 18, 3 and 9 bits respectively.
 
 | Level | Version 4 capacity | Lower bound | Smallest verified example | Earlier example |
 |---|---:|---:|---:|---:|
 | L | 640 | 663 | 681 | 684 |
 | M | 512 | 551 | 554 | 608 |
-| Q | 384 | 450 | 460 | 463 |
+| Q | 384 | 451 | 460 | 463 |
 | H | 288 | 350 | **350** | 354 |
 
 The [350-bit H example](VER10.md) uses two shared Hanzi cells
