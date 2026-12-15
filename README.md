@@ -84,6 +84,7 @@ python3 swap_price.py
 python3 phase_prices.py
 python3 hs_price.py
 python3 short_labels.py
+python3 prefix76.py
 python3 expanded_prices.py
 python3 interval_controls.py
 python3 v10.py

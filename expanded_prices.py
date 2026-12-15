@@ -19,6 +19,7 @@ import additional
 import phase_prices
 import hs_price
 from short_labels import verify as check_labels
+from prefix76 import verify as check_76
 from round_price import verify as check_round
 from shift_exit import verify as check_shift
 
@@ -141,6 +142,8 @@ def search(level,y):
         flags.extend(['-DQR_HS','-DQR_REMAINDER'])
     elif level=='M' and y>=538:
         flags.append("-DQR_HS")
+    if y>={'L':653,'M':541,'Q':438}.get(level,10000):
+        flags.extend(['-DQR_PREFIX76','-DQR_REVERSE88'])
     traverse(tests,patterns,'expanded-'+level+str(y),flags)
     print('Excluded',y,'for',level,flush=True)
 
@@ -162,6 +165,7 @@ if __name__=='__main__':
     phase_prices.verify()
     hs_price.verify()
     check_labels()
+    check_76()
     additional.check_utf8()
     additional.check_terminals()
     for level in FLOORS:

@@ -673,12 +673,22 @@ struct Tight {
     void follow(const string& r, State s) {
         if (!s.marked && s.pairs>=lim.cells) return;
 #ifdef QR_88
+#ifdef QR_REVERSE88
+        // At most 15 d still forces UTF-8, shared Hanzi, C and unmarked Latin-1.
+        if (reverse && lim.headers==88 && lim.d<=15 && (s.page==26 || s.page==30)) {
+            int spare=lim.d-s.d-3;
+            if (spare<0) return;
+            if (s.page==26 && prefix->price(r,lim.minimum)>lim.t-s.t) return;
+            if (s.page==26 && spare<=1 && !toDot(r,lim.t-s.t,spare)) return;
+        }
+#else
         if (reverse && lim.headers==88 && lim.d<=4 && (s.page==26 || s.page==30)) {
             int spare=lim.d-s.d-3;
             if (spare<0) return;
             if (s.page==26 && prefix->price(r,lim.minimum)>lim.t-s.t) return;
             if (s.page==26 && !toDot(r,lim.t-s.t,spare)) return;
         }
+#endif
         if (lim.full==5) {
             // The full pattern has a reverse UTF-8 start, all native
             // cells in S, a singleton page, then unmarked Latin-1.
@@ -875,6 +885,14 @@ struct Tight {
                   +(change || s.mode!=t.mode ? (t.mode==13 ? 16:12):0);
             bool marked=s.marked || e.dot;
 #ifdef QR_88
+#ifdef QR_REVERSE88
+            if (reverse && lim.headers==88 && lim.d<=15 && change) {
+                if (s.page==26 && e.page!=30) return;
+                if (s.page==30 && (!s.marked || s.pairs<lim.minimum ||
+                        !(e.page==7 || e.page==21 || e.page==22 || e.page==23))) return;
+                if (s.page!=26 && s.page!=30 && e.page) return;
+            }
+#endif
             if (lim.full==5 && change) {
                 if (s.page==26 && e.page!=30) return;
                 if (s.page==30 && (!s.marked || s.pairs!=lim.cells ||
@@ -1060,6 +1078,16 @@ struct Tight {
                 (!reverse && v.d<20 &&
                     (v.headers==88 || (v.headers==92 && !v.t)))) {
             cout<<"Headers "<<v.headers<<" reverse "<<reverse<<" visits 0"<<endl;
+            return;
+        }
+#endif
+#ifdef QR_PREFIX76
+        // A reverse F S C lead contained in S needs at least 39 C
+        // words. An overflow also needs enough UTF-8 words to reach it.
+        if (reverse && v.headers==76 && v.words<40 &&
+                (v.t<v.minimum+1 || v.words<26+(v.minimum+2)/2) &&
+                (v.t<v.minimum+2 || v.words<17+(v.minimum+3)/2)) {
+            cout<<"Headers "<<v.headers<<" reverse 1 visits 0"<<endl;
             return;
         }
 #endif
