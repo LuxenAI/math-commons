@@ -248,3 +248,27 @@ different from the prescribed bytes.
 This compares particular text-only APIs on deliberately selected
 inputs. It gives no frequency estimate for other inputs and leaves
 priority of the count-dependent inequalities open.
+
+## Public Java encoders on the six-character repetition
+
+Run `python3 compare_orbit.py` with the same Java prerequisites.
+The [replay](out/replay-compare-orbit.txt) records widths, text checks
+and SHA-256 digests of required and actual payloads. Only the Unicode
+text and correction level are supplied to these automatic writers.
+
+| Copies and level | Paired width | ZXing Java 3.5.3 compact | Nayuki Java 1.8.0 advanced |
+|---|---:|---:|---:|
+| 17 L | 81 | 57 | 57 |
+| 34 M | 117 | 77 | 81 |
+| 45 L | 117 | 77 | 81 |
+| 49 L | 121 | 81 | 81 |
+| 106 L | 177 | 113 | 113 |
+
+On these synthetic inputs the text-only encoders give smaller symbols.
+Nayuki preserves the text in both readers and returns 24 more bytes
+than the specified payload. ZXing compact returns four extra bytes,
+the C++ plain text differs and the JS decoder raises FormatException.
+Both writers retain the correction level in the C++ reader. All ten
+payload hashes differ from the prescribed ones. These controls show
+why exact bytes matter to the comparison. They leave historical priority
+of the independent-position bound unresolved.

@@ -1,6 +1,18 @@
 # Smaller QR symbols with fixed bytes
 
-**[A smaller result than the previous expanded optimizer](PAIRED.md)**
+**[Five versions smaller with one bit left](TRANSFER_FLOOR.md)**
+
+For a fixed 305-character, 605-byte test input, the paired search
+reduces [30-L](out/edge/A-42-L-previous.png) to
+[25-L](out/edge/A-42-L-paired.png). The grid shrinks from 137×137
+to 117×117, saving **27.07%**. The pinned-reader lower bound gives
+10,207 bits at versions 10–26. The [full-input check](out/transfer-floor.txt)
+matches the formula without assuming any internal cuts.
+A second input goes from 31-L to 26-L. Both results compare with the
+previous expanded optimizer. [Java controls](PRIOR.md#public-java-encoders-on-the-six-character-repetition)
+show the impact of requiring exact bytes on the original family.
+
+**[How the two-reader optimizer works](PAIRED.md)**
 Tracking the readers' text positions separately reduces 133×133
 to 117×117 at both L and M on synthetic inputs. The
 [previous 29-L](out/orbit/45-L-previous.png) and
