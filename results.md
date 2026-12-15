@@ -2,26 +2,32 @@
 
 **All 160 minimum grid sizes are determined** for the two encoder
 grammars, across 40 starting versions and four correction levels.
-The [table](VERSIONS.md) also gives exact unpadded bit minima in 156
-cases. The four remaining bit counts start from version 10.
+The [table](VERSIONS.md) also gives exact unpadded bit minima in 157
+cases. The three remaining bit counts start from version 10 at L, M and Q.
 
 **Version 10 shrinks to version 5 at every level.** The examples reduce
 the grid from 57×57 to 37×37 modules. Each row asks for the fewest
 unpadded bits across inputs whose base encoding needs version 10.
-The gaps between the lower bounds and the best examples are 43, 23,
-33 and 3 bits respectively.
+The [new proof at H](H350.md) makes 350 bits exact. The gaps at
+L, M and Q are 43, 23 and 33 bits respectively.
 
 | Level | Version 4 capacity | Lower bound | Smallest verified example | Earlier example |
 |---|---:|---:|---:|---:|
 | L | 640 | 644 | 687 | 726 |
 | M | 512 | 531 | 554 | 608 |
 | Q | 384 | 430 | 463 | 494 |
-| H | 288 | 347 | **350** | 354 |
+| H | 288 | 350 | **350** | 354 |
 
-The new [350-bit H example](VER10.md) uses two shared Hanzi cells
+The [350-bit H example](VER10.md) uses two shared Hanzi cells
 and a three-character Big5 segment. Its base needs 805 bits at
 version 9 widths and 973 at version 10 widths. The base misses version
 9 by five bits. The expanded symbol fits version 5 with 18 bits free.
+
+The final H calculation checked 11,111 arithmetic profiles at 347,
+348 and 349 bits. The [native mode bound](NATIVE_PRICES.md)
+limits how much each mode can save when the count widths change.
+It predicts the measured increase exactly for all four examples.
+Four other test inputs miss version 10 by exactly one bit each.
 
 The [verified examples](VER10.md) use different inputs from the
 earlier examples. Each is optimal for its own input and preserves the

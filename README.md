@@ -2,7 +2,8 @@
 
 Private reconstruction on a fresh workspace. The earlier private history
 was unavailable here. This checkout is standalone. Start with
-[the short results](results.md), [the area theorem](VERSIONS.md), [the price bound](STAIRCASE.md)
+[the short results](results.md), [the area theorem](VERSIONS.md), [the price bound](STAIRCASE.md),
+[the exact H result](H350.md)
 and [the broader fixed-input proof](PROJECTION.md).
 
 ## Reproduce
@@ -49,9 +50,10 @@ python3 queue_prices.py
 python3 additional.py
 python3 hanzi_closure.py
 python3 singleton_price.py
-python3 expanded_prices.py
 python3 edge_prices.py
 python3 native_prices.py
+python3 hanzi_exit.py
+python3 expanded_prices.py
 python3 interval_controls.py
 python3 v10.py
 python3 v10_shorter.py

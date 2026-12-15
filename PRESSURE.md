@@ -110,7 +110,7 @@ Those bounds also exclude 512. Greater count widths only raise prices.
 | L | 626 | 644 | 640 | **5** |
 | M | 513 | 531 | 512 | **5** |
 | Q | 411 | 430 | 384 | **5** |
-| H | 324 | 347 | 288 | **5** |
+| H | 324 | 350 | 288 | **5** |
 
 A later
 [refinement](NARROW_L.md) raises the L floor to 641. [The same approach](NARROW_MORE.md)
@@ -118,7 +118,7 @@ raises the M and Q floors to 525 and 423. The [endpoint proof](NARROW_HIGH.md)
 raises H to 336. The [run bound](WIDTHS.md) then gives 528, 426 and 340.
 [An integer refinement](REPRICE.md) adds one bit at every level.
 [Endpoint and segment bounds](ADDITIONAL.md) and [additional ASCII
-cases](EXPANDED_PRICES.md) give the current floors. Every
+cases](EXPANDED_PRICES.md) narrow the range. [The final H checks](H350.md) prove 350 is exact. Every
 minimum version is attained by a two-reader example in `v10_qh.py`
 or `v10_further.py`. These conclusions apply to the specified pair of encoder
 grammars. Historical priority has not been established.

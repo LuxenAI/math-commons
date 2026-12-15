@@ -207,5 +207,6 @@ is checked in both directions.
 | H | 345 | 1,064 | 2,381 | 25 | 378 | 346 |
 | H | 346 | 1,114 | 2,624 | 28 | 402 | 347 |
 
+The [next three checks](H350.md) prove a sharp bound of 350 bits at H.
 The bounds concern the named grammars. Priority over published and
 unpublished work has not been established.

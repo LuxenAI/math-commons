@@ -6,11 +6,12 @@ from mappings import alphabet, HANZI, SHARED
 from onset import catalog
 from narrow_l import labels, traverse
 from hanzi_closure import closure
+from hanzi_exit import check_exit
 from optimize import capacity
 from reprice import rounded,width
 import additional
 
-FLOORS = dict(additional.FLOORS,L=644,M=531,Q=430,H=347)
+FLOORS = dict(additional.FLOORS,L=644,M=531,Q=430,H=350)
 
 def ascii_parts(y,slack):
     for other in range(slack//234+1):
@@ -69,10 +70,14 @@ def arithmetic(level,y,*,endpoints=False):
                             assert 8*total+12*(h+b+a)+eligible<x
                             if a<=4 or (mode==1 and not other):
                                 if rounded(total,eligible,g,x)<4*x-3*z:continue
-                            assert s<1056
+                            assert s<(1300 if extended(level,y) else 1056)
                             counts[("mixed" if mode and other else str(mode)),a>4]+=1
                             yield j,h,t,u,d,b,g,s,a,mode
     print(level,y,slack,counts,flush=True)
+
+
+def extended(level,y):
+    return level=='H' and y>=347
 
 
 def cases(level,y):
@@ -88,7 +93,9 @@ def cases(level,y):
     # terminal must violate a d limit. Check both possible header totals.
     def blocked(row):
         j,h,_,_,t,_,d,_,a,_=row
-        return j in (76,88) and h==1 and not (a or d) and t>=11
+        if h!=1 or a or d:
+            return False
+        return (j in (76,88) and t>=11) or (extended(level,y) and j==88)
     return tests,[row for row in kept if not blocked(row)]
 
 
@@ -98,6 +105,11 @@ def search(level,y):
              '-DQR_HANZI','-DQR_DEEP','-DQR_EXTEND','-DQR_SINGLE','-DQR_ORDER','-DQR_PRICE']
     if level=='H' and y>=346:
         flags.append('-DQR_LAST')
+    if extended(level,y):
+        flags.extend([f'-DQR_MIDDLE={capacity(10,level)}',
+                      f'-DQR_NARROW={capacity(9,level)+1}'])
+        if y>=348:
+            flags.append('-DQR_EXIT')
     traverse(tests,patterns,'expanded-'+level+str(y),flags)
     print('Excluded',y,'for',level,flush=True)
 
@@ -108,6 +120,7 @@ if __name__=='__main__':
     labels()
     closure()
     endpoint_checks()
+    check_exit()
     additional.check_utf8()
     additional.check_terminals()
     for level in FLOORS:

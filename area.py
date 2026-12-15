@@ -76,8 +76,8 @@ def check():
         assert price <= actual <= capacity(w, level)
         if price < actual:
             gaps.add((level, b))
-    assert gaps == {(level, 10) for level in 'LMQH'}
-    print('All 160 version bounds attained, 156 of 160 bit bounds attained')
+    assert gaps == {(level, 10) for level in 'LMQ'}
+    print(f'All 160 version bounds attained, {len(cells)-len(gaps)} of 160 bit bounds attained')
     with Path('out/versions.csv').open('w', newline='') as stream:
         table = csv.writer(stream)
         table.writerow(['level','base_version','version_floor','price_floor',

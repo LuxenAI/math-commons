@@ -51,7 +51,7 @@ uses exact rational arithmetic. Every minimum in the summary is attained.
   A [sharp width bound](WIDTHS.md) then gives 528, 426 and 340 at M, Q and H.
   [Rounding the price comparison](REPRICE.md) adds one bit at each level.
   [Segment and endpoint bounds](ADDITIONAL.md) and [additional ASCII
-  cases](EXPANDED_PRICES.md) give the current row.
+  cases](EXPANDED_PRICES.md) narrow the prices. The [H proof](H350.md) closes the gap at 350.
 * [Versions 11–40](LONG_PRICES.md) use both the version 9 failure and
   the preceding version failure. Count overflow cannot conceal a fit.
   The cheapest overflow at widths 1–9, 10–26 and 27–40 costs 2,060,
@@ -75,7 +75,7 @@ individually.
 | 7 | 3 / 393 | 3 / 342 | 4 / 278 | 4 / 246 |
 | 8 | 3 / 433 | 4 / 369 | 4 / 302 | 4 / 254 |
 | 9 | 4 / 505 | 4 / 425 | 4 / 342 | 5 / 294 |
-| 10 | 5 / ≥644 | 5 / ≥531 | 5 / ≥430 | 5 / ≥347 |
+| 10 | 5 / ≥644 | 5 / ≥531 | 5 / ≥430 | 5 / 350 |
 | 11 | 4 / 585 | 4 / 481 | 5 / 385 | 5 / 326 |
 | 12 | 5 / 641 | 5 / 529 | 5 / 409 | 5 / 350 |
 | 13 | 5 / 713 | 5 / 585 | 5 / 449 | 6 / 377 |
@@ -114,7 +114,7 @@ at narrow widths must exceed version 9's capacity, and its price at
 middle widths must fit version 10. All four of the following examples
 pass both tests. The lower bounds exceed the version 4 capacities
 at L (640), M (512), Q (384) and H (288). Thus version 5 is the exact
-minimum for all four. The price gaps across inputs remain open.
+minimum for all four. The price is also exact at H. The gaps at L, M and Q remain open.
 
 | Level | Base at narrow widths | Base at middle widths | Expanded | Best possible version |
 |---|---:|---:|---:|---:|

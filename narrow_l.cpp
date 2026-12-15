@@ -421,7 +421,9 @@ struct GBStart {
             if (!fits(w) || !z.starts_with(e.x)) return;
             if (z.size()==e.x.size()) {
                 // One plus the maximum number of exterior joins.
-#ifdef QR_EXTEND
+#ifdef QR_MIDDLE
+                found=count+1>=lim.tail-5;
+#elif defined(QR_EXTEND)
                 found=count+1>=lim.tail-4;
 #else
                 found=count+1>=lim.tail-3;
@@ -575,6 +577,14 @@ struct Tight {
             (uint64_t(s.headers+128*(s.page+32*(s.pairs+32*s.mode)))<<32))*11400714819323198485ull;
         auto& v=cache[(key^(key>>32))&(cache.size()-1)];
         auto& a=v.s;
+#ifdef QR_MIDDLE
+        // Kanji words may lower the middle price. Smaller k does not
+        // dominate larger k once the terminal checks this price.
+        if (precise && s.k!=a.k) {
+            v={r,s};
+            return false;
+        }
+#endif
         if (precise && (s.t!=a.t || s.count!=a.count)) {
             v={r,s};
             return false;
@@ -600,6 +610,11 @@ struct Tight {
         }
 #endif
         // The only header not divisible by twelve is Hanzi (16).
+#ifdef QR_EXIT
+        // With a single 28-bit opening left after S the only new label
+        // can be ordinary Hanzi. Its terminal closure cannot reach S.
+        if (!s.marked && lim.headers-s.headers==(s.page==30?28:56)) return;
+#endif
         int hanzi=(lim.headers-s.headers)%12/4;
         if (!s.marked && s.page!=30 && !hanzi) hanzi=3;
         if (s.pairs+hanzi>lim.cells) return;
@@ -695,6 +710,18 @@ struct Tight {
                     if (initialPage==26 && d==lim.d && extra!=lim.t) return;
 #endif
                 }
+#ifdef QR_MIDDLE
+                if (precise && !lim.ascii) {
+                    // Exact h,b,t. The unobserved cells can only increase K
+                    // by one each. R and U are relaxed in opposite directions.
+                    int U=lim.cells+lim.t-d;
+                    int K=min(U,k+lim.cells+lim.words-n-m);
+                    int R=lim.cells+lim.words-lim.u;
+                    int N=2*lim.cells+lim.words+lim.t;
+                    int credit=(8*N+24*R>=QR_NARROW+12 ? 12:0);
+                    if (8*N+32*R-5*U-4*K-credit>QR_MIDDLE) return;
+                }
+#endif
                 throw Candidate{};
             } else if (z.starts_with(e.x) && (reverse || d<lim.d)) {
                 follow(z.substr(e.x.size()),{common?common:e.mask,e.page,t.mode,j,n,m,d,

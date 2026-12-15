@@ -45,6 +45,10 @@ def cases(level, start=None, stop=None, *, ordered=None, profiles=arithmetic, ex
         k = (g-x)//3+u+a
         if mode:
             assert s<600
+        if s>=1200 and j>=100:
+            # Two lost openings cost at least 24 bits. With s below
+            # 1,300, any loss larger than 24 bits is already impossible.
+            groups[0].add((j-24,h,1,b,t,u,d,k,a))
         if s>=600 and j>=88:
             # Keep the full b,t counts for the optional endpoint check.
             key = (4,b,t) if exact_loss and j==112 else 0
@@ -60,7 +64,7 @@ def cases(level, start=None, stop=None, *, ordered=None, profiles=arithmetic, ex
         if j in (76,88,100) and not t:
             continue
         # Changed halfwidth kana cost exactly two d units apiece.
-        extra = 0 if j==76 else 1 if j==80 else (j-28)//12+4+(s>=792)
+        extra = 0 if j==76 else 1 if j==80 else (j-28)//12+4+(s>=792)+(s>=1056)
         needs_c = b>2*t+2*(d//2)+u+extra
         if j==76 and needs_c:
             # A four-byte UTF-8 identity alone would use three d.
