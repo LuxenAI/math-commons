@@ -1,4 +1,4 @@
-# Sharp 7-Q to 4-Q prices through ten extra Byte bytes
+# Sharp 7-Q to 4-Q prices at every count
 
 Compare [the paired Model 2 grammars](README.md) with identical text,
 concatenated bytes and level Q. Require the least strict version to
@@ -7,7 +7,7 @@ bit prices before padding. Pick any minimum-price expanded plan, even
 in a tie, and sum length minus one over its Byte-mode scalars to get t.
 Minimization for that input includes competing plans of **all** counts.
 
-The table gives the least possible Y for each t through ten. Every row
+The table gives the least possible Y for every possible t. Every row
 shrinks 45×45 to 33×33, a 46.22% reduction excluding the quiet zone.
 
 | t | Least Y | Strict X of example | Y minus [P(t)](PERIOD.md) |
@@ -23,8 +23,14 @@ shrinks 45×45 to 33×33, a 46.22% reduction excluding the quiet zone.
 | 8 | 321 | 632 | 59 |
 | 9 | 326 | 616 | 56 |
 | 10 | 329 | 613 | 51 |
+| 11 | [345](out/period-q12/11-expanded.png) | 632 | 51 |
+| 12 | [350](out/period-q12/12-expanded.png) | 616 | 48 |
+| 13 | 353 | 613 | 43 |
+| 14 | 369 | 629 | 43 |
+| 15 | 374 | 613 | 40 |
+| 16 | 377 | 613 | 35 |
 
-The last two rows differ by three bits in Y and five in the excess.
+Counts nine and ten differ by three bits in Y and five in the excess.
 The [326-bit example](out/period-q/9-expanded.png) uses UTF-8,
 two shared Hanzi cells, GB2312 Byte and Windows-1251. Moving
 the quotation mark A1 B1 out of the shared segment into GB2312
@@ -34,8 +40,28 @@ is no longer a minimizer for that input. The actual
 on both sides of its single shared Hanzi cell.
 
 These synthetic examples are conditional on the stated grammars.
-Priority has not been verified. See [the 13 and 14 cases](PERIOD_Q14.md) and [the high counts](PERIOD_Q15.md)
-for t at least 15.
+Priority has not been verified. The proof below covers t through 10.
+The remaining arguments cover [11 and 12](PERIOD_Q12.md),
+[13 and 14](PERIOD_Q14.md) and [15 and above](PERIOD_Q15.md).
+The last argument excludes t ≥ 17.
+
+## How the excess limit changes the minimum
+
+Require t positive and allow at most d bits above P(t). Each
+fixed-count minimum in the table is feasible exactly when its
+last column is at most d. If that test fails, all higher prices
+at the same count also fail. Taking the least remaining price
+gives these sharp lower bounds.
+
+| d | <35 | 35–39 | 40–42 | 43–47 | 48–50 | 51–55 | 56–58 | 59–71 | 72–79 | ≥80 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Least Y | None | 377 | 374 | 353 | 350 | 329 | 326 | 305 | 302 | 278 |
+| One attaining t | — | 16 | 15 | 13 | 12 | 10 | 9 | 7 | 5 | 2 |
+
+Run `python3 period_q_all.py` after the four component proofs.
+It checks the [combined table](out/replay-period-q-all.txt), including
+all whole-segment factorizations at both prices for each example.
+The independent projection agrees with all 17 expanded minima.
 
 ## Necessary scores
 
@@ -48,7 +74,10 @@ The [overall 278-bit floor](SHORT_VERSIONS.md) proves the first
 two positive-count rows. All the other exclusions stop by Y=328,
 where [the implicit search](ONSET.md) requires a declared plan.
 Its incompatible dot is A1 A4 in shared Hanzi on assignment 30,
-called S below.
+called S below. A forward start in S leaves AE or B1,
+neither of which permits a further S step or a rotation. A reverse
+start in S is impossible. Thus the S segment containing the dot
+has an earlier opening in scan order.
 
 Retain the [positive interval](BOUND224.md) around such a dot in
 either orientation, ignoring ASCII at first. As in

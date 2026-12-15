@@ -18,6 +18,9 @@ using namespace std;
 #if defined(QR_Q7) && !defined(QR_H7)
 #error QR_Q7 also requires a QR_H7 count ceiling
 #endif
+#if defined(QR_Q12) && !defined(QR_Q7)
+#error QR_Q12 also requires QR_Q7
+#endif
 using Mask=uint32_t;
 struct Edge {
     string x,y;
@@ -265,6 +268,9 @@ struct Search {
             reverse(y.begin(),y.end());
         }
         if(t.page==0 && dir>0) return;
+#ifdef QR_Q12
+        if(t.page==30)shared.insert(y);
+#endif
         if(x.size()>y.size() && (x.ends_with(y) ||
                 (x.size()==y.size()+2 && x.substr(1,1)==y))) {
             can_end.insert(t.page);
@@ -320,6 +326,9 @@ struct Search {
             if(s.page==0) return;
 #ifdef QR_Q7
             if(!mayMark(s,p))return;
+#ifdef QR_Q12
+            if(!beforeMark(s,p,f))return;
+#endif
 #endif
             int open=13+(s.page==30?0:12+hanzi);
             need=max(need,open+(strong && dir<0?96:80));
@@ -383,6 +392,10 @@ struct Search {
 #ifdef QR_Q7
         int run=0;
         if(s.run==3) run=3;
+#ifdef QR_Q12
+        // A first shared word on 29 can move into the preceding S.
+        else if(dir>0 && s.page==30 && t.page==29 && t.mode==4 && shared.contains(t.y))run=3;
+#endif
         else if(t.page==29 && t.mode==4) {
             unsigned char lead=dir>0?t.y.front():t.y.back();
             if((lead>=0xa1&&lead<=0xa4)||(lead>=0xb0&&lead<=0xfa))
@@ -408,6 +421,13 @@ struct Search {
 #endif
                                   });
         } else if(z.starts_with(t.x)) {
+#ifdef QR_Q12
+            // After a first dot reserve 48 for the two assignments.
+            // For a direct exit use the queue before the dot.
+            if(!s.dot && t.dot && cap-c<=135 &&
+               !affordable(1,z.substr(t.x.size()),cap-c-48) &&
+               (dir<0 || !directPossible(s,cap-c-24)))return;
+#endif
             put(c,g,{z.substr(t.x.size()),common?common:t.mask,t.page,t.mode,
                      s.first,hit,s.crossed
 #ifdef QR_H7
@@ -504,7 +524,9 @@ struct Search {
 };
 
 int main(int argc,char** argv) {
-#ifdef QR_Q7
+#ifdef QR_Q12
+    if(argc!=7 || string(argv[1])=="fold")return 2;
+#elif defined(QR_Q7)
     if(argc!=6 || string(argv[1])=="fold")return 2;
 #else
     if(argc!=3 && argc!=4) return 2;
@@ -526,6 +548,10 @@ int main(int argc,char** argv) {
         if(budget>504 || cap>269 || cap+8*QR_H7>390 || scale!=4 || scoreOnly)return 2;
         search.load(argv[3]);
         search.readDirect(argv[4],argv[5]);
+#ifdef QR_Q12
+        if(budget>496 || cap>256 || QR_H7>12)return 2;
+        search.readTwo(argv[6]);
+#endif
 #else
         if(argc==4) search.load(argv[3]);
 #endif

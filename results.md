@@ -12,7 +12,14 @@ grid. Under the narrow P(t)+43 hypothesis, X−Y is at most **287**
 for arbitrary plans and **263** for minimizing plans. Examples
 attain both limits. Historical priority is unverified.
 
-**[Eleven exact 7-Q to 4-Q minima](PERIOD_Q.md)**
+**[All 17 exact 7-Q to 4-Q minima](PERIOD_Q.md)**
+The last gaps close at [345 bits for t=11](out/period-q12/11-expanded.png)
+and [350 bits for t=12](out/period-q12/12-expanded.png). At most
+16 extra Byte bytes can occur. For positive t, the required
+allowance above P(t) is at least 35 bits. At 47 bits of allowance
+the least price is 353. At 48 the new t=12 example lowers it to
+350. See [the proof](PERIOD_Q12.md) and [combined replay](out/replay-period-q-all.txt).
+
 For counts zero through ten the smallest expanded prices are
 308, 278, 278, 286, 294, 302, 305, 305, 321, 326 and 329 bits.
 The [326-bit example](out/period-q/9-expanded.png) saves 290

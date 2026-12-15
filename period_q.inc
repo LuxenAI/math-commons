@@ -119,7 +119,11 @@
         if(--fuel<0 || bodyRoom>87)return true;
         if(auto it=canClose.find(s.r);it!=canClose.end() && it->second.any<=bodyRoom)return true;
         if(bodyRoom<16 || (s.page==26 && s.extra==QR_H7))return false;
+#ifdef QR_Q12
+        if(s.page==26)return affordable(3,s.r,bodyRoom);
+#else
         if(s.page==26)return true;
+#endif
         auto onward=[&](const auto& row,const string& prefix){
             auto it=row.find(prefix);
             if(it==row.end())return false;
@@ -210,3 +214,31 @@
         }else probe(exact,longer);
         return ending;
     }
+
+#ifdef QR_Q12
+    // 1 immediately after dot, 2 before S, 3 UTF-8 in first exit
+    // group, other tags before S on that page. See PERIOD_Q12.md.
+    array<unordered_map<string,int>,31> two;
+    set<string> shared;
+    void readTwo(const string& path){
+        ifstream input(path);
+        int side,tag,weight;
+        string code;
+        while(input>>side>>tag>>code>>weight)
+            if(side==dir)two.at(tag)[unhex(code)]=weight;
+        assert(input.eof());
+        for(int label:{1,2,3,20,26,28,29})assert(!two[label].empty());
+    }
+    bool affordable(int label,const string& q,int room) const{
+        auto it=two[label].find(q);
+        return it!=two[label].end() && it->second<=room;
+    }
+    bool beforeMark(const State& s,int p,int f) const{
+        int label=s.page;
+        if(s.page==30 && f+316>budget)label=2;
+        else if(label!=20 && label!=26 && label!=28 && label!=29)return true;
+        int room=cap-p-(label==2?61:89);
+        return room>87 || affordable(label,s.r,room) ||
+               (dir>0 && directPossible(s,room+24));
+    }
+#endif

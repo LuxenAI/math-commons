@@ -49,6 +49,8 @@ python3 period_q15.py
 python3 period_q14.py
 python3 period_43.py
 python3 period_q.py
+python3 period_q12.py
+python3 period_q_all.py
 python3 dot_starter.py
 python3 bound224.py
 python3 frontier_l.py
