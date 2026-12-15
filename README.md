@@ -29,6 +29,7 @@ npm ci --ignore-scripts --no-audit --no-fund
 export PYTHONPATH="$PWD/.deps"
 python3 optimize.py ﾎﾃﾙ駅前馆 cec3d98977c7b0b9dd hotel.png --level Q
 python3 -m unittest test_emit test_paired -v
+python3 overlap_guard.py
 python3 lead_setup.py
 python3 lead_four.py
 python3 exact_fill.py

@@ -1176,3 +1176,39 @@ The archive includes an [audit](out/replay-endpoints-450.txt)
 using `python3 replay_endpoints.py` to regenerate the ordered
 input lists and check coverage, visit totals and all three hashes.
 Use `python3 area.py` for the [160-cell matrix](out/replay-area-450.txt).
+
+## Excluding 662 bits at L
+
+The general expanded optimum for a strict 10-L minimum lies
+between **663 and 681 bits**. Use the original reversible
+grammars. The [upper example](681_L.md) remains feasible.
+
+At 662 the [arithmetic](#arithmetic-below-2000-points) allows at
+most 1,842 spare points. The six-join and seven-singleton limits
+therefore still apply. The [ordered replay](out/replay-L662.txt)
+excludes 3,418 header patterns and 488 GB2312 cases. It records
+2,019,982,564 forward visits and 2,522,381,006 reverse visits.
+No exact-count retry was needed.
+
+The [interval checker](narrow_l.cpp) now skips impossible
+partial matches when building the search tables. In scan order
+write x and y for the two spellings. A nonempty queue r strictly
+shorter than x can lead to a match only if r is a prefix of x.
+With i = len(r), compare x and r+y. Either can be a prefix of
+the other exactly when x[i:] and y agree through the shorter
+length. The same criterion applies in reverse scan order after
+reversing both words. Use it for both page-specific and global
+tables. No complete-word lookup changes.
+
+Run `python3 overlap_guard.py` to rebuild the 182,170 rules and
+check this equivalence on all 472,825 proper splits. The
+[replay](out/replay-overlap.txt) keeps 1,410 of 236,348 forward
+and 1,116 of 236,477 reverse entries. The 662-bit run uses
+the original indexing through row 3,120 and the filtered indexing
+thereafter. An overlapping run agreed on 376 direction counts.
+
+Run `python3 expanded_prices.py --case L 662 --tight` to redo
+the full exclusion. The archive includes a [shorter coverage
+check](out/replay-endpoints-663.txt) from `python3 replay_endpoints.py`
+and the [160-case summary](out/replay-area-663.txt) from
+`python3 area.py`.

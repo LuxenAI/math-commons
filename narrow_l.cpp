@@ -902,9 +902,15 @@ struct Tight {
         indexWord(e);
         if (e.page && e.y.size()>e.x.size()) start.push_back({e,mode});
         fixed[e.page][e.x].push_back({e,mode});
-        for (size_t i=1;i<e.x.size();i++) partial[e.page][e.x.substr(0,i)].push_back({e,mode});
         exact[e.x].push_back({e,mode});
-        for (size_t i=1;i<e.x.size();i++) longer[e.x.substr(0,i)].push_back({e,mode});
+        // At a proper prefix r of x, the remaining x and y must agree
+        // until one ends. Otherwise neither x nor r+y can prefix the other.
+        for (size_t i=1;i<e.x.size();i++) {
+            size_t n=min(e.x.size()-i,e.y.size());
+            if (e.x.compare(i,n,e.y,0,n)!=0) continue;
+            partial[e.page][e.x.substr(0,i)].push_back({e,mode});
+            longer[e.x.substr(0,i)].push_back({e,mode});
+        }
     }
     struct State {
         Mask mask=0;
