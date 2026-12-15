@@ -12,6 +12,12 @@ reaches all three. At Q its optimized base needs version 6 and the
 expanded symbol fits version 4. Both readers passed. The bounds apply
 to the specified shared Hanzi pattern. Historical priority is unverified.
 
+**A [Shift JIS crossing](SHIFT_EXIT.md) needs at least 20 excess
+units** outside eligible native base words. At equality the final
+assignment requires at least 426 bits at narrow widths. The example
+reaches both bounds. Its full L symbol drops from version 8 to 6,
+with 1,075 expanded bits for the same 84 bytes.
+
 **All 160 minimum grid sizes are determined** for the two encoder
 grammars, across 40 starting versions and four correction levels.
 The [table](VERSIONS.md) also gives exact unpadded bit minima in 157

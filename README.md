@@ -71,6 +71,8 @@ python3 shortest_exit.py
 python3 shortest_witness.py
 python3 one_assignment.py
 python3 reverse_witness.py
+python3 shift_exit.py
+python3 shift_witness.py
 python3 expanded_prices.py
 python3 interval_controls.py
 python3 v10.py
