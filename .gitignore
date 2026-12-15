@@ -1,0 +1,6 @@
+__pycache__/
+.deps/
+node_modules/
+.tmp/
+out/
+*.zip
