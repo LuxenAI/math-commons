@@ -1,0 +1,130 @@
+# Exact-payload QR lab
+
+Private reconstruction on a fresh workspace. The earlier private history
+was unavailable here. This checkout is standalone. Start with
+[the short results](results.md), [the sharp version 1 bound](V1.md)
+and [the broader fixed-input proof](PROJECTION.md).
+
+## Reproduce
+
+Tested on Linux, CPython 3.12.14, Node 24.22.3, npm, cc. Use normal Python
+with assertions enabled. The first projection run downloads a SHA-256
+pinned zxing-cpp 2.3.0 source archive from PyPI for its converter. The
+compiled copy is cached under .tmp. No payload is sent to external services.
+
+```sh
+python3 -m pip install --target .deps -r requirements.txt
+npm ci --ignore-scripts --no-audit --no-fund
+export PYTHONPATH="$PWD/.deps"
+python3 optimize.py ﾎﾃﾙ駅前馆 cec3d98977c7b0b9dd hotel.png --level Q
+python3 -m unittest test_emit -v
+python3 audit.py
+python3 replay.py -a
+python3 explore.py --scan
+python3 dot.py
+python3 search_labels.py
+python3 frontier.py
+python3 projection.py
+python3 projection.py --all
+```
+
+Use `--base` with the optimizer to get the comparison spelling. Remove
+`-a` from replay.py for the quick run. Two further experiments,
+`python3 envelope.py` and `python3 five.py`, check parts of a proposed
+long-input envelope. See ENVELOPE.md for its unresolved hypotheses.
+They are independent of the completed results.
+
+## Contract and domains
+
+A pair of symbols has identical Unicode text with no normalization,
+identical complete concatenated bytes in zxing-cpp Plain and identical
+correction level in both readers. ZXing JS 0.23.0 in Node decodes actual
+modules sampled at the centers of the emitted PNG. zxing-cpp 2.3.0 uses
+pure-symbol mode. No claim about camera detection or third-party apps.
+Areas are squares of the symbol side 17+4v, excluding the quiet zone.
+Version changes preserve the correction level, which fixes the nominal
+correction category. They need not preserve a particular number of
+correctable codewords. Prices precede the optional terminator and padding.
+
+Both optimizer grammars use a single standard Model 2 symbol, Numeric,
+Alphanumeric, Byte, Kanji and subset-1 Hanzi modes. No empty segments,
+FNC1, structured append or characters in Unicode categories Cc, Co or Cs.
+Each unit consumes one scalar of the text and a reversible byte word
+from mappings.py. An assignment change costs 12 bits, persists until
+another change and cannot reset to implicit. The order of scalar byte
+lengths may change between two encodings. Both must reproduce the
+entire raw payload. Numeric and Alphanumeric characters use ASCII.
+
+* **Base.** Byte uses the reversible tables for ECI 3, 4–13, 15–18,
+  20–24, 26, 28 and 29. Explicit Kanji uses 20 and strict Hanzi uses
+  29. A prefix of Latin-1 Byte and neutral segments may precede the
+  first declaration. With no declarations the Byte stream uses Latin-1
+  or UTF-8, Kanji uses Shift JIS and Hanzi uses the strict 7,104-cell table.
+* **Expanded.** Also allow an implicit Shift JIS Byte stream, 7,117
+  implicit Hanzi cells and an explicit 114-cell shared Hanzi table
+  under ECI 30. The latter uses the reader intersection, including
+  A1 A4 for U+00B7. Byte segments cannot use 30 under this Node alias.
+* The implicit Byte charset must agree with both the local and the
+  aggregate reader guess. An all-ASCII segment is neutral. UTF-8 Byte
+  intervals cannot start with U+FEFF since Node strips an initial BOM.
+  The first pass relaxes the guesses. On a failed guess the second pass
+  retains the open segment offset and aggregate Byte data and allows
+  same-mode splits. The CLI refuses to certify a failed reader replay.
+
+These are defined comparison grammars. The base is already an optimizer.
+Savings are measured against that specific base for prescribed bytes.
+The projection bound covers a wider domain independently of both.
+
+## How to check the prices
+
+The optimizer advances one Unicode scalar at a time. Its state records
+raw offset, assignment, mode and packing phase. Each choice must match
+the next bytes. An optimal path never needs consecutive identical
+declared modes without an assignment change. Merging such segments
+cannot increase cost and a count overflow cannot fit in the same width
+band. A legal guess may require splitting implicit Byte segments, which
+is why those paths get an additional check. The minimum at the complete
+text and raw endpoint is compared with each capacity in band order.
+
+The independent `cuts.py` check covers text with no Alphanumeric symbols.
+It enumerates exact word factorizations, without choosing a segmentation.
+If successive sets of possible ECI assignments have empty intersection,
+some declaration inside the corresponding cut window is compulsory.
+Select disjoint windows to sum these charges. A similar test on the
+pair of assignment and mode forces headers. For guessed segments only
+discard a Byte span when **no containing interval** can pass the local
+guess. Ignoring aggregate checks weakens the lower bound safely.
+
+For a fixed factorization take a per-position payload charge. Normally
+it is the smallest data cost. One can raise it toward the Byte price by
+subtracting the excess from every eligible header that could cover the
+position. Compute this debt right to left over the longest continuation
+of each label. A shorter segment cannot owe more. Cap the charge so all
+adjusted starts stay nonnegative. The sum of the position charges and
+the minimum adjusted starts in disjoint compulsory windows is therefore
+a lower bound. An alternative charges an interior window the smaller of
+a fresh header and the excess of encoding it all under one common mode.
+Take the strongest verified bound per factorization, then the minimum
+over all factorizations. Every matched optimizer price is attainable
+only when the corresponding plan is feasible.
+
+## Finite families
+
+Let B be the Byte header (12,20,20) and H the Hanzi header (16,18,20)
+by band. For `cycle(n,k)`, 32 ≤ n ≤ 592 and 0 ≤ k ≤ 3, the prices are
+
+    Base       (n−1)(B+12) + 8(n+2+k)
+    Expanded   3(B+12) + 8(n+k) + H + 25.
+
+For `section(j)`, 0 ≤ j ≤ 93 and n=35+6j, they are
+
+    Base       (n−3)(B+12) + 8(n+3) + min(0,H−B−3)
+    Expanded   48 + 3B + H + 8(n+3) − 6.
+
+These are finite fixed-width checks. A price exceeding a band's capacity
+is a rejection, not a claim that the symbol exists in that band. There
+are 2,338 input pairs, three widths and two grammars. All 14,028 checks
+compare formulas, independent cut bounds and shortest paths. The wider
+projection run compares all 7,014 expanded prices. The separate PNG
+runs focus on concrete boundary examples. The input examples in cases.py
+are constructed tests and do not estimate typical savings.
