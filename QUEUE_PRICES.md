@@ -56,8 +56,8 @@ Historical priority for the QR specialization is unverified.
 
 The Python checker validates all 523 rules on page 22. It recomputes
 the distances and checks their local inequalities. It also walks
-all 77 positive queues in the final segments of the four verified
-[version 10 examples](VER10.md). The last column counts strict
+all 77 positive queues in the final segments of the four ordinary-Hanzi
+[version 10 examples](VER10.md), including the 354-bit H input. The last column counts strict
 improvements over **both** P alone and the original mark distance,
 using the same coefficients. The sample sets overlap.
 

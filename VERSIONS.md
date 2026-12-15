@@ -120,14 +120,14 @@ minimum for all four. The price gaps across inputs remain open.
 | L | 1,859 > 1,856 | 2,187 ≤ 2,192 | 687 | 5 |
 | M | 1,459 > 1,456 | 1,727 ≤ 1,728 | 554 | 5 |
 | Q | 1,058 > 1,056 | 1,231 ≤ 1,232 | 463 | 5 |
-| H | 806 > 800 | 956 ≤ 976 | 354 | 5 |
+| H | 805 > 800 | 973 ≤ 976 | 350 | 5 |
 
-These examples all put a single ordinary Hanzi segment immediately
-after the shared middle dot. The expanded spelling finishes in
-Windows-1251. The L, M, Q and H inputs have 26, 17, 18 and 9 ordinary
-Hanzi respectively. The first two have seven unmatched bytes before
-the final segment and the other two have four. See [the width proof](VER10.md) and run
-`python3 v10_further.py` for L and M and `python3 v10_qh.py` for Q and H.
+All four expanded spellings finish in Windows-1251. The L, M and Q
+examples use 26, 17 and 18 ordinary Hanzi after the shared middle dot.
+The H example uses two shared cells followed by three Big5 scalars.
+See [the width proof](VER10.md). Run `python3 v10_further.py` for L and M,
+`python3 v10_qh.py` for Q and the earlier H example, and
+`python3 v10_big5.py` for the 350-bit H result.
 
 ## Replay
 

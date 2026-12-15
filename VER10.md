@@ -24,11 +24,43 @@ price of 325 or below would allow a base price at most 800 by the
 capacity. See [the version table](VERSIONS.md) for the cross-input
 results. This witness check alone does not settle every price minimum.
 
-## Shorter inputs reaching the same versions
+## A 350-bit H example with a Big5 segment
+
+The [new H input](v10_big5.py) has 26 Unicode scalars and 32 prescribed
+bytes. The text below is synthetic. The four rows concatenate directly.
+
+| Text | ECI and mode | Payload bytes in hex | Bits including headers |
+|---|---|---|---:|
+| ط | 26 Byte | D8 B7 | 40 |
+| ·‘ | 30 Hanzi | A1 A4 A1 AE | 54 |
+| 丑恕‘ | 28 Byte | A4 A1 AE A4 A1 A5 | 72 |
+| €Ў„€ЎцЎіЎГЎУЎг°°ААРЏ | 22 Byte | 88 A1 84 88 A1 F6 A1 B3 A1 C3 A1 D3 A1 E3 B0 B0 C0 C0 D0 8F | 184 |
+
+At a narrow width each ECI declaration takes 12 bits and each
+Byte header takes 12. Hanzi has a 16-bit header and costs 13 bits per
+cell. Thus the total is **40 + 54 + 72 + 184 = 350**. After two scalars
+the expanded spelling is ahead by A1 A4. After the next scalar it is
+ahead by A4 A1 AE. Three Big5 words leave A4 A1 A5 for the Windows-1251
+segment to absorb. The two paths end at the same byte offset.
+
+For this input the base prices at the two widths are **805 and 973**.
+The first exceeds the version 9-H capacity of 800 by five bits.
+The second fits in version 10-H with three bits to spare.
+The middle plan has 20 Byte, two single-cell Hanzi and one Kanji
+segment. Repricing at narrow widths and switching each singleton
+Hanzi to Byte saves 8 × 20 + 2 × 3 + 2 = 168 bits.
+
+Run `python3 v10_big5.py` to check the factorization, prices, both
+readers and the independent 350-bit [projection](PROJECTION.md).
+This is a fixed-input optimum. The [cross-input question](ADDITIONAL.md)
+still has a gap. The 354-bit example below uses different text and
+bytes. Each comparison keeps the full payload and H correction fixed.
+
+## Earlier inputs reaching the same versions
 
 The first improvements in `v10_shorter.py` used a repeated shift,
-reaching 726 bits at L and 608 bits at M. The [version table](VERSIONS.md)
-now uses a different family, similar to the Q and H examples below.
+reaching 726 bits at L and 608 bits at M. The next family improved all four
+levels. It still supplies the L, M and Q [version table](VERSIONS.md) entries.
 
 | Level | Text length | Bytes | Ordinary Hanzi | CP1251 tail | Narrow base | Middle base | Expanded |
 |---|---:|---:|---:|---:|---:|---:|---:|

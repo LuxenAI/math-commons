@@ -9,14 +9,19 @@ cases. The four remaining bit counts start from version 10.
 the grid from 57×57 to 37×37 modules. Each row asks for the fewest
 unpadded bits across inputs whose base encoding needs version 10.
 The gaps between the lower bounds and the best examples are 44, 24,
-34 and 11 bits respectively.
+34 and 7 bits respectively.
 
 | Level | Version 4 capacity | Lower bound | Smallest verified example | Earlier example |
 |---|---:|---:|---:|---:|
 | L | 640 | 643 | 687 | 726 |
 | M | 512 | 530 | 554 | 608 |
 | Q | 384 | 429 | 463 | 494 |
-| H | 288 | 343 | 354 | 363 |
+| H | 288 | 343 | **350** | 354 |
+
+The new [350-bit H example](VER10.md) uses two shared Hanzi cells
+and a three-character Big5 segment. Its base needs 805 bits at
+version 9 widths and 973 at version 10 widths. The base misses version
+9 by five bits. The expanded symbol fits version 5 with 18 bits free.
 
 The [verified examples](VER10.md) use different inputs from the
 earlier examples. Each is optimal for its own input and preserves the

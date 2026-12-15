@@ -7,6 +7,7 @@ import bridge
 import long_versions
 import additional
 import small_versions
+import v10_big5
 import v10_qh
 import v10_further
 from optimize import capacity, certify
@@ -44,7 +45,8 @@ def records():
                 assert v == w == 1 and x == y == floor(t, raw, 0) == 18
             elif b == 10:
                 w, y = ten(level)
-                t, raw = (v10_further if level in "LM" else v10_qh).example(level)
+                source = {"L":v10_further,"M":v10_further,"Q":v10_qh,"H":v10_big5}[level]
+                t, raw = source.example(level)
                 v, base, original = certify(t, raw, level, False)
                 aw, new, reduced = certify(t, raw, level, True)
                 assert v == b and w <= aw == 5

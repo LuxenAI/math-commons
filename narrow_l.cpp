@@ -833,7 +833,7 @@ int main(int argc, char** argv) {
 
 #else
 // Feed the same interval checker a small alphabet known to admit
-// a 104-bit header plan. The Python driver checks the provenance
+// a 100- or 104-bit header plan. The Python driver checks the provenance
 // of every edge and the physical symbol separately.
 int main() {
     Tight forward(false);
@@ -845,7 +845,7 @@ int main() {
     string first,second;
     while (cin>>first>>second>>page>>mode>>mask>>hit)
         forward.add({unhex(first),unhex(second),mask,page,mode==4,bool(hit)},mode);
-    if (!cin.eof() || p.headers!=104 || !p.full || !p.d) return 3;
+    if (!cin.eof() || (p.headers!=104 && p.headers!=100) || !p.full || !p.d) return 3;
     forward.precise=true;
     forward.lim=p;
     try {
