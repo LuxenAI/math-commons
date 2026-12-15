@@ -11,7 +11,7 @@ for the strict and expanded minimum prices.
 
 **The least strict price X is P + 18 at t = 1 and 2. For every
 t ≥ 3, X ≥ P + 27.** The second bound is sufficient to settle
-all four remaining joint limits. Its sharpness is open.
+all four remaining joint limits. The [exact strict result](PERIOD_STRICT.md) subsequently raises 27 to 34.
 
 | Level | Largest t with both fitting 9 | X | Y | Capacity | Next P + 27 |
 |---|---:|---:|---:|---:|---:|

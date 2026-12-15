@@ -58,7 +58,12 @@ void equality(const vector<Rule>& all,const unordered_map<string,int>& dist,
             auto visit=[&](const Rule& r){
                 if(p<fee+body(r) || (r.hit && !mark))return;
                 string z=q+r.y;
+#ifdef QR_PERIOD_TWO
+                int left=t-(r.m==4?int(r.y.size())-1:0);
+                if(left<0)return;
+#else
                 int left=(t+3-(r.m==4?(int(r.y.size())-1)%3:0))%3;
+#endif
                 if(z.size()<=r.x.size()){
                     if(p==fee+body(r) && r.x.starts_with(z) && !left && !mark)
                         cout<<"path "<<path<<describe(r)<<" "<<r.x.size()-z.size()<<endl;
@@ -82,7 +87,14 @@ void equality(const vector<Rule>& all,const unordered_map<string,int>& dist,
             assert(!r.hit);
             for(int j=excess?0:1;j<3;j++)for(int delta=0;delta<=3*excess;delta+=3){
                 if(only>=0 && only!=j)continue;
+#ifdef QR_PERIOD_TWO
+                // With at most two extra bytes, j and every suffix
+                // count are exact. No reduction modulo three is needed.
+                int t=j-(r.m==4?int(r.y.size())-1:0);
+                if(t<0)continue;
+#else
                 int t=(j+3-(r.m==4?int(r.y.size())-1:0))%3;
+#endif
                 string tag=excess?to_string(j)+"+"+to_string(delta)+" ":"";
                 walk(walk,r.y.substr(i+r.x.size()),r.a,r.m,
                      best[j]+delta-body(r)-opening(-1,-1,r.a,r.m),t,true,tag+to_string(i)+describe(r));
@@ -111,6 +123,16 @@ void joinSearch(const vector<Rule>& all,bool rev,int cap){
     array<int,3> ans{cap+1,cap+1,cap+1};
     auto put=[&](string q,const Rule& e,int p,int seen,int t) {
         if(p>cap)return;
+#if defined(QR_PERIOD_TWO) && defined(QR_PERIOD_GROW)
+        // The prefix can increase the lead by at most one per
+        // extra Byte byte and one per native cell. See PERIOD_STRICT.md.
+        int rem=2-t;
+        int need=max(int(q.size())-rem, int(!seen));
+        int cost=39*need;
+        if(int(q.size())>rem)cost+=(rem==1?16:rem==2?8:0);
+        if(!seen)cost+=36+head(8)+(e.a==30?0:head(13)+36);
+        if(p+cost>cap)return;
+#endif
         // The opening step cannot share the marked run.
         if(!seen && p+first+39+(e.a==30?0:head(13)+36)>cap)return;
 #ifdef QR_PERIOD_EARLY
@@ -154,7 +176,12 @@ void joinSearch(const vector<Rule>& all,bool rev,int cap){
                 if(a!=r.a||m!=r.m)cost+=head(r.m);
                 if(cost>cap)return;
                 string z=r.x+q;
+#ifdef QR_PERIOD_TWO
+                int rt=t+extra(r);
+                if(rt>2)return;
+#else
                 int rt=(t+extra(r))%3;
+#endif
                 if(z.size()<=r.y.size()){
                     if(hit && (z==r.y || (z.size()==2 && r.y.size()==3 && r.y.ends_with(z)))){
                         ans[rt]=min(ans[rt],cost);
@@ -202,7 +229,7 @@ int main(int argc,char**argv) {
            ((argc==5 || argc==6) && string(argv[3])=="--tier"));
     excess=argc==3?0:argc==4?7:stoi(argv[4]);
     if(argc==6)only=stoi(argv[5]);
-    assert(excess>=0 && excess<=26 && only>=-1 && only<3);
+    assert(excess>=0 && excess<=33 && only>=-1 && only<3);
     band=stoi(argv[1]);
     assert(0<=band && band<3);
     assert(stoi(argv[2])==(band==0?530:band==1?608:614)+3*excess-(only==1?16:only==0?8:0));

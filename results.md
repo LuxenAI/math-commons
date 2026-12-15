@@ -4,6 +4,16 @@
 Select a price to see its verified H symbols. The 16 examples
 cover every attainable cell across the three count widths.
 
+**[Exact minimum strict price for every positive t](PERIOD_STRICT.md)**
+Choose a minimum expanded spelling using an incompatible Hanzi cell.
+Here t counts extra Byte-mode bytes and P is the least expanded
+price for that t. At narrow widths the least strict price is P + 18
+for t = 1,2 and **P + 34** for all larger t. The two wider groups have
+identical strict minima starting at 232, 256, 256, 264, 272, 280 bits.
+The [160 joint limits](out/strict-limits/limits.csv) include 154
+attained maxima verified with both readers. The strict spelling
+fills capacity in 109 cases. Six capacities cannot fit a pair.
+
 **[150 one-version drops with exact limits](PERIOD_STEP.md)**
 For each adjacent pair of versions and level we found the maximum
 extra-byte count t among marked optimal expanded spellings. The
@@ -15,9 +25,8 @@ saving. The only exception to the general formula is 7-H to 6-H,
 where t = 27 works and 28 would make the strict grid too large.
 
 **[All twelve joint limits are exact](PERIOD_NINE.md)**
-At versions 1–9 the strict price is at least P + 27 when t ≥ 3.
-This rules out the next t by exactly one bit at each correction
-level. The four new maxima together with the eight below are
+The earlier P + 27 bound for narrow t ≥ 3 already rules out the
+next t by exactly one bit at each correction level. The four new maxima together with the eight below are
 
 | Version | L | M | Q | H |
 |---|---:|---:|---:|---:|

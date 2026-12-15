@@ -8,9 +8,14 @@ from larger import tables
 PREFIX = ['early 0 108709 10926', 'early 1 100051 2177']
 
 
-def compile_search(folder, fast=False, both=False):
+def compile_search(folder, fast=False, both=False, two=False, grow=False):
     exe = folder/('fast' if fast else 'baseline')
     flags = ['-DQR_PERIOD_EARLY'] if fast else []
+    if grow:
+        assert two
+        flags.append('-DQR_PERIOD_GROW')
+    if two:
+        flags.append('-DQR_PERIOD_TWO')
     if both:
         flags.append('-DQR_PERIOD_BOTH')
     run(['g++', '-std=c++20', '-D_GLIBCXX_ASSERTIONS', '-O3', *flags,
