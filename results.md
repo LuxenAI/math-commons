@@ -86,7 +86,9 @@ If the readers differ on any scalar boundary, at least 30 native
 cells and 63 nonpacked bytes are necessary. The least possible
 payload starts at 414 bits. Each additional nonpacked byte adds
 44/7 bits to this lower bound. The [77-byte construction](out/payload/77-L.png)
-meets the line again at 502 bits. All eight images pass both readers.
+meets the line again at 502 bits. The [exact payload minima](PAYLOAD_EXACT.md)
+are attained at all 37 lengths from 63 through 99 nonpacked bytes.
+Every image passes both readers.
 
 **[A sharp 1,094-bit threshold](QUEUE_MEET.md)**
 

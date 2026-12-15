@@ -298,7 +298,7 @@ int main(int argc,char** argv){
   string unit=argv[3];
   if(unit=="scalars")metric=Scalars;
   else if(unit=="bytes")metric=Bytes;
-  else if(unit=="native-byte")metric=Weighted;
+  else if(unit=="native-byte"||unit=="weighted-cut")metric=Weighted;
   else if(unit=="native")metric=Native;
   else assert(false);
   folder=argv[4];
@@ -321,7 +321,7 @@ int main(int argc,char** argv){
  Search r(true,stoi(argv[2]),b);
  r.run();
  Search f(false,stoi(argv[1]),b);
- if(weighted||flagLead==4){
+ if(weighted||flagLead==4||string(argv[3])=="weighted-cut"){
   assert(r.peak==f.peak);
   f.bridge=&r;
   cout<<"Upper charge for an isolated word "<<f.peak<<endl;
@@ -355,6 +355,6 @@ int main(int argc,char** argv){
  }
  cout<<"Common keys, single "<<single<<" multiple "<<multi<<endl;
  if(capLead)return 0;
- if(weighted||flagLead==4)cout<<"Multiple-lead contacts across an extra edge "<<f.extra<<endl;
+ if(weighted||flagLead==4||string(argv[3])=="weighted-cut")cout<<"Multiple-lead contacts across an extra edge "<<f.extra<<endl;
  return multi!=0||f.extra!=0;
 }
