@@ -12,10 +12,11 @@ from prefix_price import verify as check_prefix
 from optimize import capacity
 from terminal_price import verify as check_terminal
 from reverse_gate import verify as check_reverse
+from last_group import verify as check_last
 from reprice import rounded,width
 import additional
 
-FLOORS = dict(additional.FLOORS,L=647,M=535,Q=433,H=350)
+FLOORS = dict(additional.FLOORS,L=648,M=535,Q=434,H=350)
 
 def ascii_parts(y,slack):
     for other in range(slack//234+1):
@@ -117,7 +118,7 @@ def search(level,y):
         flags.extend([f'-DQR_MIDDLE={capacity(10,level)}',
                       f'-DQR_NARROW={capacity(9,level)+1}'])
         if level!='H' or y>=348:
-            flags.append('-DQR_EXIT')
+            flags.extend(['-DQR_EXIT','-DQR_DROP'])
     traverse(tests,patterns,'expanded-'+level+str(y),flags)
     print('Excluded',y,'for',level,flush=True)
 
@@ -132,6 +133,7 @@ if __name__=='__main__':
     check_prefix()
     check_terminal()
     check_reverse()
+    check_last()
     additional.check_utf8()
     additional.check_terminals()
     for level in FLOORS:

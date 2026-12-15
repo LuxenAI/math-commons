@@ -52,7 +52,7 @@ uses exact rational arithmetic. Every minimum in the summary is attained.
   [Rounding the price comparison](REPRICE.md) adds one bit at each level.
   [Segment and endpoint bounds](ADDITIONAL.md) and [additional ASCII
   cases](EXPANDED_PRICES.md) narrow the prices. The [H proof](H350.md) closes the gap at 350.
-  The [prefix price](PREFIX_PRICE.md) improves M and Q. The [terminal checks](TERMINAL_PRICE.md) raise all three open floors. A [reverse closure](REVERSE_GATE.md) strengthens M and Q again.
+  The [prefix price](PREFIX_PRICE.md) improves M and Q. The [terminal checks](TERMINAL_PRICE.md) raise all three open floors. A [reverse closure](REVERSE_GATE.md) strengthens M and Q again. The [last assignment](LAST_GROUP.md) raises L and Q.
 * [Versions 11–40](LONG_PRICES.md) use both the version 9 failure and
   the preceding version failure. Count overflow cannot conceal a fit.
   The cheapest overflow at widths 1–9, 10–26 and 27–40 costs 2,060,
@@ -76,7 +76,7 @@ individually.
 | 7 | 3 / 393 | 3 / 342 | 4 / 278 | 4 / 246 |
 | 8 | 3 / 433 | 4 / 369 | 4 / 302 | 4 / 254 |
 | 9 | 4 / 505 | 4 / 425 | 4 / 342 | 5 / 294 |
-| 10 | 5 / ≥647 | 5 / ≥535 | 5 / ≥433 | 5 / 350 |
+| 10 | 5 / ≥648 | 5 / ≥535 | 5 / ≥434 | 5 / 350 |
 | 11 | 4 / 585 | 4 / 481 | 5 / 385 | 5 / 326 |
 | 12 | 5 / 641 | 5 / 529 | 5 / 409 | 5 / 350 |
 | 13 | 5 / 713 | 5 / 585 | 5 / 449 | 6 / 377 |

@@ -677,6 +677,19 @@ struct Tight {
         int hanzi=(lim.headers-s.headers)%12/4;
         if (!s.marked && s.page!=30 && !hanzi) hanzi=3;
         if (s.pairs+hanzi>lim.cells) return;
+#ifdef QR_DROP
+        // Only S and one final assignment remain. See LAST_GROUP.md.
+        if (!s.marked && s.headers+(s.page==30?0:28)+24==lim.headers) {
+            if (reverse && lim.d-s.d<=4) return;
+            if (!reverse && lim.d-s.d<=3 && lim.words-s.count<87) {
+                if (lim.d-s.d<3 || lim.words-s.count<10 ||
+                        lim.words-s.count+lim.ascii-s.ascii<15) return;
+                // A C exit needs all three d. A prefix in 26 must
+                // still be parseable up to the dot at zero d.
+                if (s.page==26 && !toDot(r,lim.t-s.t,0)) return;
+            }
+        }
+#endif
         if (!reverse && !s.marked && s.headers+(s.page==30?0:28)+24==lim.headers) {
             // Only these two intermediate pages can supply B7 at d=0.
             if (lim.headers==104 && s.headers==52 && lim.t==0 && lim.d<=3
