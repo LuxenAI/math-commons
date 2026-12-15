@@ -10,8 +10,8 @@ allows every completion of those characters and the first 48
 bytes with a version 10-L base. The general minimum lies between
 656 and 681 bits.
 
-**[554 bits for a version 10-M input](554_M.md).** Fixing 16
-characters and 32 bytes already forces the full 554-bit price if
+**[554 bits for a version 10-M input](554_M.md).** Fixing just
+[11 characters and 22 bytes](PREFIX_11.md) forces the full 554-bit price if
 the optimized base needs version 10-M. The attaining input keeps
 44 characters and 63 bytes. The base misses version 9 by three bits
 and fits version 10 by one. Both readers confirmed the 37×37 result.
