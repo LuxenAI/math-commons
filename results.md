@@ -15,7 +15,7 @@ accounts for 110 bits beyond the retained interval.
 **[A necessary final assignment at version 10-L](FORWARD_L.md).**
 In the four-segment order UTF-8 ط, shared Hanzi ·, ordinary
 Hanzi, then one single-byte assignment with no ASCII, at least
-669 bits are necessary. Any improvement on 681 bits in this
+675 bits are necessary. Any improvement on 681 bits in this
 family must finish on ECI 22. The verifier checks the 681-bit
 control and excludes all 18 other pages through 680.
 For [the opposite order](SWAP_L.md), with the two Hanzi roles

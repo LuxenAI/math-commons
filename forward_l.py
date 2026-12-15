@@ -16,6 +16,9 @@ from v10_681 import C, G, QUEUE, example
 
 X, Z = capacity(9, 'L')+1, capacity(10, 'L')
 SEARCH = (4, 7, 9, 15, 21, 22, 23, 24)
+THROUGH = 674
+# Split the largest price slices by their queue at the fifteenth G word.
+PARTS = {(669, 24): 2, (672, 23): 3, (674, 25): 4}
 
 
 def counts():
@@ -33,7 +36,9 @@ def counts():
             assert 80+40*g+32*m-24*(1+m-5) < X
             profiles.append((g, m))
     assert {g for g, m in profiles} == set(range(15, 32))
+    assert len(profiles) == 52
     print('Affordable count outer cover', len(profiles), 'profiles', flush=True)
+    return sorted((133+13*g+8*m, g, m) for g, m in profiles)
 
 
 def productive(rules):
@@ -146,22 +151,24 @@ def compile_checker(folder):
     return binary
 
 
-def verify(folder, extension):
-    counts()
+def verify(folder, extension, slices):
+    profiles = counts()
     witness()
     table, pairs, potentials = (folder/name for name in ('catalogue', 'pairs', 'potentials'))
     tables(table)
     export(inventory(table), pairs, potentials)
     binary = compile_checker(folder)
 
-    def check(page, ceiling, lo, hi, parts):
+    def check(page, ceiling, lo, hi, parts, exact=False):
         start = perf_counter()
         stats = [0]*5
         for part in range(parts):
             args = [binary, *map(str, (ceiling, page, lo, hi, part, parts)), pairs, potentials]
+            if exact:
+                args.append('exact')
             with table.open() as data:
                 lines = check_output(args, stdin=data, text=True).splitlines()
-            assert lines and lines[-1].startswith('Counts ')
+            assert lines and lines[-1].startswith('Counts ') and len(lines[-1].split()) == 6
             if ceiling == 681:
                 assert lines[:-1] == ['Controls 67121', 'Contact 28 23 23 76 172']
                 print('ECI 22 reverse controls 67121', flush=True)
@@ -178,23 +185,34 @@ def verify(folder, extension):
         assert 669 <= ceiling <= 680 and 15 <= lo <= hi <= 31 and parts >= 1
         check(22, ceiling, lo, hi, parts)
         return
-    check(22, 681, 28, 28, 1)
-    for page in SEARCH:
-        if page == 22:
-            continue
+    check(22, 681, 28, 28, 1, exact=True)
+    if not slices:
+        for page in SEARCH:
+            if page == 22:
+                continue
+            for lo, hi in ((15, 22), (23, 27), (28, 31)):
+                check(page, 680, lo, hi, 4 if (page, lo) == (7, 23) else 1)
         for lo, hi in ((15, 22), (23, 27), (28, 31)):
-            check(page, 680, lo, hi, 4 if (page, lo) == (7, 23) else 1)
-    for lo, hi in ((15, 22), (23, 27), (28, 31)):
-        check(22, 668, lo, hi, 1)
-    print('Direct order requires at least 669 bits and through 680 only ECI 22 survives.', flush=True)
+            check(22, 668, lo, hi, 1)
+        print('Through 668 excluded and through 680 only ECI 22 survives.', flush=True)
+    first, last = slices or (669, THROUGH)
+    assert 669 <= first <= last <= 680
+    print('Additional exact prices on ECI 22', first, last, flush=True)
+    for price, g, m in profiles:
+        if first <= price <= last:
+            check(22, price, g, g, PARTS.get((price, g), 1), exact=True)
+    if not slices:
+        print('Direct order requires at least', last+1, 'bits.', flush=True)
 
 
 if __name__ == '__main__':
     if not __debug__:
         raise RuntimeError('Enable assertions')
     parser = ArgumentParser()
-    parser.add_argument('--extend', nargs=4, type=int, metavar=('CEILING', 'FIRST_G', 'LAST_G', 'PARTS'))
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument('--slices', nargs=2, type=int, metavar=('FIRST_PRICE', 'LAST_PRICE'))
+    mode.add_argument('--extend', nargs=4, type=int, metavar=('CEILING', 'FIRST_G', 'LAST_G', 'PARTS'))
     args = parser.parse_args()
     TMP.mkdir(exist_ok=True)
     with TemporaryDirectory(dir=TMP) as temp:
-        verify(Path(temp), args.extend)
+        verify(Path(temp), args.extend, args.slices)

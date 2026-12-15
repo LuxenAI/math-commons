@@ -3,6 +3,7 @@
 
 constexpr int L=34,M=44,D=260;
 int page,lo,hi,wordLimit;
+bool exactPrice;
 bool high(Byte c){return c>=161 && c<=254;}
 bool kanji(const Edge &e){return e.pages==SJ && e.x.size()==2;}
 
@@ -141,6 +142,7 @@ void prepare(){
     memset(suffix,0x3f,sizeof(suffix));memset(prefix,0x3f,sizeof(prefix));
     memset(tail,0x3f,sizeof(tail));
     for(int g=lo;g<=hi;g++)for(int m=1;133+13*g+8*m<=Y;m++){
+        if(exactPrice && 133+13*g+8*m!=Y)continue;
         int a=maxD(g,m);
         if(a<24)continue;
         assert(a<D && m<=M);
@@ -242,6 +244,88 @@ struct Circle{
         return answer;
     }
 } circle;
+
+// A tighter circular chart for the additional page-22 price slices.
+// Check it against the original synchronized parser in controlsL().
+struct Schedule{
+    static constexpr int W=420;
+    // Shortest unary paths precede each split. extra=0 records a pending
+    // pair for a ternary rule, 1 a binary rule, 2 the ternary completion.
+    struct Rule{int out,a,b,extra,loss;};
+    vector<Rule> edge[W][256];
+    int root[256];
+    void build(){
+        int one[W][W];
+        for(int i=0;i<W;i++)for(int j=0;j<W;j++)one[i][j]=(i==j?0:INF);
+        for(auto p:lang.rules)if(p->x.size()==1&&p->x!=p->y)one[Byte(p->x[0])][Byte(p->y[0])]=1;
+        for(int k=128;k<256;k++)for(int i=128;i<256;i++)if(one[i][k]<INF)
+            for(int j=128;j<256;j++)one[i][j]=min(one[i][j],one[i][k]+one[k][j]);
+        fill(begin(root),end(root),INF);
+        for(int r:lang.roots)for(int i=128;i<256;i++)root[i]=min(root[i],one[i][r]);
+        auto add=[&](int a,int b,int y,int bonus,int loss){
+            for(int i=128;i<W;i++)if(one[i][a]<INF)
+                for(int j=128;j<256;j++)if(one[j][b]<INF)edge[i][j].push_back({y,one[i][a],one[j][b],bonus,loss});
+        };
+        int z=256;
+        for(auto p:lang.rules)if(p->x.size()>=2){
+            int a=Byte(p->x[0]),b=Byte(p->x[1]),y=Byte(p->y[0]);
+            if(p->x.size()==2)add(a,b,y,1,!(p->hanzi||kanji(*p)));
+            else{
+                assert(p->x.size()==3 && z<W);
+                add(a,b,z,0,0);add(z++,Byte(p->x[2]),y,2,2);
+            }
+        }
+    }
+    // d is the step count minus height. loss counts excess base
+    // bytes from ineligible contractions. Neither includes the exit.
+    struct Item{int out,h,d,loss;};
+    using Cell=vector<Item>;
+    Cell cells[L][L];
+    int maximum(const string&q,int m,int lossLimit=L){
+        // At least ceil((n-w)/2) contractions outside the current
+        // interval, plus a terminal, must still fit in m steps.
+        int n=q.size(),answer=-1;
+        for(int i=0;i<n;i++){
+            auto &v=cells[i][1];
+            v.clear();v.push_back({Byte(q[i]),0,0,0});
+        }
+        for(int w=2;w<=n;w++)for(int i=0;i<n;i++){
+            auto &v=cells[i][w];v.clear();
+            int limit=m-(n-w+1)/2-1;
+            for(int j=1;j<w;j++){
+                auto&left=cells[i][j];
+                if(left.empty())continue;
+                // The right child's copy beyond the seam has height
+                // one less and d one more. Pending pairs are left children.
+                int wrap=i+j>=n;
+                auto&right=cells[i+j-(wrap?n:0)][w-j];
+                for(auto b:right)if(b.out<256)for(auto a:left)for(auto r:edge[a.out][b.out]){
+                    int loss=a.loss+b.loss+r.loss;
+                    if(loss>lossLimit)continue;
+                    int h=max(a.h+r.a,b.h+r.b-wrap),d=a.d+b.d+wrap+r.extra*h;
+                    h+=!!r.extra;
+                    if(h+d>limit)continue;
+                    // Each parent is monotone in all three coordinates.
+                    bool accept=true;
+                    for(size_t t=0;t<v.size();){
+                        auto item=v[t];
+                        if(item.out==r.out){
+                            if(item.h<=h && item.d<=d && item.loss<=loss){accept=false;break;}
+                            if(item.h>=h && item.d>=d && item.loss>=loss){
+                                v[t]=v.back();v.pop_back();continue;
+                            }
+                        }
+                        t++;
+                    }
+                    if(accept)v.push_back({r.out,h,d,loss});
+                }
+            }
+        }
+        for(int i=0;i<n;i++)for(auto v:cells[i][n])if(v.out<256 && v.h+v.d+root[v.out]+1<=m)
+            answer=max(answer,n-1-v.loss);
+        return answer;
+    }
+} schedule;
 
 constexpr int weights[][129]={
 #include "forward_l.inc"
@@ -398,7 +482,9 @@ bool eligible(const string&q,int g,int d,int f,int m,int done){
     if(!done&&q.size()>1){
         auto charge=second.charge(q);
         for(int i=0;i<LayerTwo::count;i++){
-            int score=initial[i]-charge[i];
+            // From six initial high bytes the second pass also
+            // leaves at least one step for the terminal.
+            int score=initial[i]-charge[i]-(exactPrice && q.size()>=6?costs[i].terminal:0);
             if(score<0 || f<tail[g][min(L-1,score/120)][d])return false;
         }
     }
@@ -418,13 +504,17 @@ void controlsL(){
         for(auto &[q,h]:cur){
             if(all_of(q.begin(),q.end(),high)){
                 hits++;
+                int upper=schedule.maximum(q,m);
+                assert(upper>=h && upper==int(q.size())-parsers[22].minimum(q,m));
+                assert(schedule.maximum(q,m,int(q.size())-1-upper)==upper);
                 auto test=second.charge(q);
                 for(int i=0;i<int(size(weights));i++){
                     auto &p=weights[i];
                     int v=m*p[128]-120*h;
                     for(Byte c:q)v+=p[c-128];
                     assert(costs[i].charge(q)<=v);
-                    if(i<LayerTwo::count&&q.size()>1)assert(test[i]<=v);
+                    if(i<LayerTwo::count&&q.size()>1)
+                        assert(test[i]+(q.size()>=6?costs[i].terminal:0)<=v);
                 }
             }
             if(m<10)for(auto &[x,g]:reverse[Byte(q.back())]){
@@ -450,7 +540,13 @@ void finish(const Layer& seeds,int g){
         if(!eligible(k.q,g,d,f,last[g]-done,done))return false;
         if(!done){
             candidates++;
-            int available=circle.maximum(k.q);
+            int available;
+            if(exactPrice){
+                // A terminal always accounts for one non-native byte.
+                int loss=0;
+                while(loss<q && f>=tail[g][q-1-loss][d])loss++;
+                available=schedule.maximum(k.q,last[g],loss-1);
+            }else available=circle.maximum(k.q);
             if(available<0 || f<tail[g][available][d])return false;
             relaxed++;
         }
@@ -474,6 +570,7 @@ void finish(const Layer& seeds,int g){
         for(auto &[k,f]:done){
             int d=k.dx+closed(k.run,k.mask);
             for(int t=m;t<=last[g];t++){
+                if(exactPrice && 133+13*g+8*t!=Y)continue;
                 int j=max(0,t-m-1);
                 if(d+24*j<=maxD(g,t) && f+32*j>=minF(g,t)){
                     contacts++;
@@ -487,28 +584,43 @@ void finish(const Layer& seeds,int g){
 }
 
 int main(int argc,char**argv){
-    assert(argc==9);
+    assert(argc==9 || (argc==10 && string(argv[9])=="exact"));
+    exactPrice=argc==10;
     Y=stoi(argv[1]);page=stoi(argv[2]);lo=stoi(argv[3]);hi=stoi(argv[4]);
     int part=stoi(argv[5]),parts=stoi(argv[6]);
     assert(0<=part && part<parts && 15<=lo && lo<=hi && hi<=31);
     assert(0<Y && (Y<=680 || (Y==681 && page==22 && lo==28 && hi==28)));
     wordLimit=(Y-133-13*lo)/8;
     assert(wordLimit<=M);
+    if(exactPrice)assert(page==22 && lo==hi && Y>=669 && 133+13*lo+8*wordLimit==Y);
     read();gIndex.index();
     pairs.load(argv[7]);readpot(argv[8]);
     parsers[page].build(C[page]);
-    lang.build();futureG.build();circle.build();
+    lang.build();futureG.build();
+    if(exactPrice || Y==681)schedule.build();
+    if(!exactPrice)circle.build();
     ceilings();prepare();checkPrices();
+    if(exactPrice)assert(last[lo]==wordLimit && wordLimit>=18);
     if(Y==681)controlsL();
     Layer cur;
     cur[{decode("a1a4"),1<<24,24,0,2}]=32;
     for(int g=1;!cur.empty() && g<=hi;g++){
         Layer next;
-        next.reserve(cur.size());
-        for(auto &[k,f]:cur)gIndex.visit(k.q,[&](auto &e){
-            put(next,k,f,e,2,false,g);
-        });
-        cur.clear();
+        if(exactPrice){
+            // Reuse released storage when generating the next frontier.
+            next.reserve(cur.size()*2);
+            for(auto it=cur.begin();it!=cur.end();){
+                auto &[k,f]=*it;
+                gIndex.visit(k.q,[&](auto &e){put(next,k,f,e,2,false,g);});
+                it=cur.erase(it);
+            }
+        }else{
+            next.reserve(cur.size());
+            for(auto &[k,f]:cur)gIndex.visit(k.q,[&](auto &e){
+                put(next,k,f,e,2,false,g);
+            });
+            cur.clear();
+        }
         if(g==15 && parts>1)erase_if(next,[&](auto &p){
             unsigned hash=0;
             for(Byte c:p.first.q)hash=hash*257u+c;

@@ -11,7 +11,7 @@ version 10. Consider expanded spellings with these four segments.
 | Ordinary Hanzi | 29 | Any g ≥ 1 cells |
 | Byte | C | Any m ≥ 1 non-ASCII words on one declared single-byte page |
 
-**The minimum narrow price in this family is between 669 and 681 data
+**The minimum narrow price in this family is between 675 and 681 data
 bits. Any candidate through 680 bits must use ECI 22.** The
 [681-bit example](681_L.md) uses that page. The lower bound leaves
 other starts, ASCII extensions and segment orders open. Historical
@@ -23,8 +23,11 @@ Run `PYTHONPATH=.deps:. python3 -B forward_l.py` after setup. The
 [driver](forward_l.py) builds [the checker](forward_l.cpp) in a
 temporary directory. It includes the catalogue reader, assignment
 discount update, pair and potential checks and synchronized parser
-from [the Q traversal](forward_swap.cpp). Output with elapsed times
-is in [the replay log](out/replay-forward-l.txt).
+from [the Q traversal](forward_swap.cpp). See the
+[initial exclusion](out/replay-forward-l.txt) and
+[additional exact prices](out/replay-forward-l-extra.txt) for
+counts and elapsed times. To repeat just the latter, including
+the control, use the same command with `--slices 669 674`.
 
 The 681 control has base prices 1,860 and 2,188 bits and moves from
 10-L to 5-L. Both readers check the same text and the binary reader
@@ -38,14 +41,27 @@ The replay counts include any states revisited across independent
 ranges or parts. The first row covers the seven pages that need a
 search after the eleven elementary exclusions below.
 
-| C pages | Ceiling | G states | Candidate C starts | Pass circular test | Exact C states | Contacts |
+| C pages | Prices | G states | Candidate C starts | Pass circular test | Exact C states | Contacts |
 |---|---:|---:|---:|---:|---:|---:|
-| 4, 7, 9, 15, 21, 23, 24 | 680 | 51,275,753 | 460,840 | 14 | 13 | 0 |
-| 22 | 668 | 7,186,475 | 96,339 | 35,215 | 1 | 0 |
+| 4, 7, 9, 15, 21, 23, 24 | ≤ 680 | 51,275,753 | 460,840 | 14 | 13 | 0 |
+| 22 | ≤ 668 | 7,186,475 | 96,339 | 35,215 | 1 | 0 |
+| 22 | 669 | 9,760,686 | 164,539 | 2 | 43 | 0 |
+| 22 | 670 | 3,100,981 | 11,996 | 0 | 0 | 0 |
+| 22 | 671 | 5,676,340 | 122,159 | 1 | 1 | 0 |
+| 22 | 672 | 15,111,004 | 259,626 | 3 | 26 | 0 |
+| 22 | 673 | 3,154,180 | 10,485 | 0 | 0 | 0 |
+| 22 | 674 | 16,563,044 | 548,495 | 10 | 29 | 0 |
 | 22 control | 681 | 8,062,678 | 3 | 3 | 41 | 1 |
 
+For 669–674 the checker takes all count profiles at each exact
+price after the count cover below. There are eleven profiles.
+For each, g and m are fixed. Early closure is still allowed with
+the full remainder made of identities. These rows and the
+681 control use the synchronized circular test described below.
+The other rows use the original circular test.
+
 For a further ECI 22 calculation the optional arguments
-`--extend 672 15 22 1` check a 672-bit ceiling for g from 15
+`--extend 675 15 22 1` check a 675-bit ceiling for g from 15
 through 22 in one part. A partial range cannot raise the family
 bound by itself. Splitting a range into more parts partitions by
 a deterministic function of the queue after 15 G cells. Every
@@ -248,6 +264,15 @@ charged words as above. Every actual two-pass history is included
 and all omitted steps cost nonnegative δ. Use this bound and
 the first-pass bound separately to avoid double counting.
 
+For the exact prices, if the initial queue has at least six
+letters, also add the least terminal δ to this second-pass test.
+With no overhang the first pass produces at least three outputs.
+With one or two letters of overhang the last word covers just
+one original letter. This uses the three-byte restriction above.
+There must then be at least four outputs, of which at most two
+are consumed. Either way at least two letters remain, so the
+terminal comes strictly after the second pass.
+
 The control reverses the exact page-22 transitions from every
 terminal through ten words. For each queue and length it keeps
 the largest native count, hence the smallest total δ for each
@@ -258,7 +283,7 @@ price row. It checks the bounds at 67,121 high arrivals. The
 
 On C use the [two-mark bounds](PAIR_L.md) on steps and loss,
 the [byte potentials and synchronized parser](FORWARD_SWAP.md)
-and a faster preliminary circular parse. The latter closes
+and a preliminary circular parse. In the initial exclusion this closes
 unary substitutions for free and splits each ternary rule using
 its own intermediate symbol. On each cyclic substring compute
 the maximum number of native contractions per output letter.
@@ -276,3 +301,63 @@ after s words try every permitted m ≥ s. The omitted m−s
 identities contribute exactly max(0,m−s−1) joins since they
 cannot share the terminal's UTF-8 page. A successful exclusion
 has zero contacts satisfying both price tests.
+
+## A synchronized circular test for the additional prices
+
+The extra ECI 22 calculations use the schedule of substitutions
+at C entry. Start with n letters and allow m words. A terminal
+costs one step. Before it, contractions remove n−1 letters.
+Define the loss ℓ as the number of letters removed by non-native
+contractions. A native contraction always removes one letter,
+so n−1−ℓ is the number of native words.
+
+Take any rotation giving a contraction tree in the ordered passes
+above. For each output on a circular interval store triples
+
+    (h, d, ℓ) = (height, steps minus height, loss).
+
+An unwrapped leaf has (0,0,0). A leaf beyond the end of the
+original queue has (−1,1,0), since it must be rewritten one
+additional time. Unary substitutions change only h, increasing
+it by one. Precompute the shortest unary distance from each
+letter to each possible input of a branching rule. Using the
+shortest distance only lowers the cost.
+
+A rule with b children first raises each child by its unary
+distance, then synchronizes the resulting heights to their
+maximum H. These raises leave d unchanged, including when
+synchronization is granted by extra unary steps. The parent has
+
+    h = H+1
+    d = sum of child d + (b−1)H
+    ℓ = sum of child losses + loss of this rule.
+
+These formulas follow by adding the b step counts H+d and the
+one step used by the rule. They are monotone, so a triple dominated
+in all three coordinates for the same output may be dropped.
+
+To check ternary rules by binary splits, give each such rule its
+own intermediate output for the first two children. Store their
+raised maximum height and the sums of their d and ℓ. The pending
+pair still owes its parent step. On seeing the third child, apply
+the formula with b = 3. This charges the synchronization height
+twice even when the third child sets it.
+
+Only n starting positions per width are needed. A completed subtree
+copied entirely beyond the end has h one lower and d one higher.
+The formulas preserve these shifts for every arity, and the total
+steps and loss do not change. A split uses this shift only on its
+right child. A pending pair always occupies the left child.
+
+An interval of width w still needs at least ceil((n−w)/2)
+external contractions and the terminal. This holds for a pending
+pair too, since its step estimate omits the ternary completion.
+Drop labels whose step counts exceed the remaining allowance.
+The credit bound above gives a minimum native count, hence also
+a maximum admissible loss. Loss cannot decrease. At full width
+charge the shortest remaining unary path to a terminal letter and
+the terminal step. Test all rotations. The resulting upper bound
+on native count agrees with the original synchronized parser on
+all 67,121 reverse controls, both before and after imposing the
+corresponding loss limit. The 681 control reaches the same
+discounts with the new test.
