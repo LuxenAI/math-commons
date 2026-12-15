@@ -1083,3 +1083,55 @@ row, so visit counts may fall. With the archive available,
 ordered lists, checks every line of the saved transcript,
 and compares hashes and visit totals. The [coverage report](out/replay-endpoints-449.txt)
 and [160-cell matrix](out/replay-area-449.txt) include this price.
+
+## Excluding 661 bits at L
+
+**The general 10-L interval is now 662 to 681 bits.** The
+[ordered traversal](out/replay-L661.txt) excludes 661 without
+requiring a particular segment order. Its 2,847 header patterns
+produced 1,095,951,170 forward and 73,778,745 reverse visits.
+No exact count retry was needed. The 350 GB2312 cases also
+finished without a terminal. As at 660, the 681-bit upper end
+is [attained](681_L.md).
+
+Run `python3 expanded_prices.py --case L 661 --tight` to
+recompute the exclusion. This search can use the full 104-bit
+ASCII test throughout. The saved run predated that refinement
+and used the weaker pruning rule. Run `python3 replay_endpoints.py`
+on the archive to [audit the ordered lists](out/replay-endpoints-662.txt)
+and `python3 area.py` to reproduce the [matrix](out/replay-area-662.txt).
+
+## Arithmetic below 2,000 points
+
+These are **candidate searches**. The arithmetic alone does
+not rule out the listed prices. Here s is the score available
+after accounting for ASCII, the last two columns are counts after
+the tighter tests, and the profile counts precede them.
+
+| Test | Profiles | Peak s | With neutral | With two neutral | s ≥ 1,848 | Tight patterns | GB cases |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| L 662 | 51,807 | 1,818 | 1,054 | 414 | 0 | 3,418 | 488 |
+| M 550 | 59,036 | 1,866 | 1,102 | 404 | 31 | 4,568 | 458 |
+| L 663 | 60,707 | 1,868 | 1,104 | 464 | 40 | 3,698 | 512 |
+| Q 449 | 61,997 | 1,888 | 1,124 | 426 | 46 | 5,448 | 143 |
+| M 551 | 68,414 | 1,916 | 1,152 | 454 | 77 | 4,938 | 539 |
+| Q 450 | 72,872 | 1,938 | 1,174 | 476 | 159 | 6,515 | 194 |
+
+At s ≥ 1,848 permit a seventh omitted join in the compulsory
+C test. Eight joins cost 2,112. The GB suffix may omit up to
+eight singletons since its first need not cost a join. The
+`QR_EIGHT` check allows that many for the entire new traversal.
+For L at 662, s never reaches 1,848 and the earlier test suffices.
+
+The enumeration includes eight ASCII Byte words whenever affordable.
+Every surviving profile with only Byte ASCII has at most seven.
+A neutral segment leaves s below 1,200 and two leave less than 600
+after width tests. Three would cost at least 2,106 before those
+tests. The earlier lost-opening alternatives therefore suffice.
+In particular replacing one of three missing 12-bit openings by
+a 16-bit opening would require 50·(12+12+16) = 2,000 points.
+
+Run `python3 endpoint_2000.py` to check the [six arithmetic
+profiles](out/replay-endpoint-2000.txt). The driver checks every
+neutral threshold and the maximum ASCII count independently for
+each price.

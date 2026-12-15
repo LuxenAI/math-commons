@@ -176,6 +176,7 @@ python3 late_f.py
 python3 mark_reach.py
 python3 opening120.py
 python3 endpoint_checks.py
+python3 endpoint_2000.py
 python3 prefix76.py
 python3 reverse_pairs.py
 python3 before_multi.py

@@ -56,7 +56,7 @@ def cases(level, start=None, stop=None, *, ordered=None, profiles=arithmetic,
         if s>=1800 and j>=112:
             # Three missing 12-bit openings. A fourth opening, or
             # even a 16-bit one among the three, exceeds the room.
-            assert not mode and s<1848
+            assert not mode and s<2000
             groups[0].add((j-36,h,max(1,h-(s-1800)//24),b,t,u,d,k,a))
         if s>=1648 and j>=108 and h>2:
             # Losing two 16-bit openings without a neutral separator
@@ -94,7 +94,7 @@ def cases(level, start=None, stop=None, *, ordered=None, profiles=arithmetic,
         if few_d and j==88 and d<=2 and b>2*t+2*(d//2)+2*u+2:
             continue
         # Changed halfwidth kana cost exactly two d units apiece.
-        extra = 0 if j==76 else 1 if j==80 else (j-28)//12+4+(s>=792)+(s>=1056)+(s>=1320)+(s>=1584)
+        extra = 0 if j==76 else 1 if j==80 else (j-28)//12+4+(s>=792)+(s>=1056)+(s>=1320)+(s>=1584)+(s>=1848)
         if j==76 and prefix_price:
             # The initial label and S spend at least two units of t+u.
             extra=-1

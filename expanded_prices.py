@@ -24,7 +24,7 @@ from prefix76 import verify as check_76
 from round_price import verify as check_round
 from shift_exit import verify as check_shift
 
-FLOORS = dict(additional.FLOORS,L=661,M=549,Q=449,H=350)
+FLOORS = dict(additional.FLOORS,L=662,M=549,Q=449,H=350)
 
 def single_ascii(y,slack):
     for other in range(slack//234+1):
@@ -75,9 +75,8 @@ def split_cap(g, x, u, a, other, paid, mode):
 def arithmetic(level,y,*,endpoints=False,tight=False):
     x,z=capacity(9,level)+1,capacity(10,level)
     slack=50*y-11*(8*((x+7)//8))-6*(4*x-3*z)-5642
-    # Q448 has slack 1862. Its per-row s is at most 1838,
-    # verified below before any use of the six-join bound.
-    assert slack<1872 and 4*y-8*((x+7)//8)<IMPLICIT and 8*y<5*x
+    # Seven exterior joins cost 1848. Check neutral losses separately.
+    assert slack<2000 and 4*y-8*((x+7)//8)<IMPLICIT and 8*y<5*x
     counts=Counter()
     for mode,size,other,paid,charge in ascii_parts(y,slack):
         a=size+other
@@ -108,7 +107,7 @@ def arithmetic(level,y,*,endpoints=False,tight=False):
                             if explicit_required and (a<=4 or (mode==1 and not other)):
                                 if rounded(total,eligible,g,x)<4*x-3*z:continue
                             assert mode!=3 or s<600
-                            assert s<(1848 if extended(level,y) else 1056)
+                            assert s<(2000 if extended(level,y) else 1056)
                             # Two omitted Hanzi openings also omit two cells
                             # unless a neutral segment separates equal labels.
                             assert not mode or s<1200
@@ -212,7 +211,11 @@ def search(level,y,*,tight=False,subset=None):
         flags.append('-DQR_LATE_F')
     if level=='M' and y==548:
         flags.extend(['-DQR_WORDS100','-DQR_LATE_F'])
-    if (level,y) in (('Q',448),('M',549),('L',661)):
+    if y>={'Q':449,'M':550,'L':662}.get(level,10000):
+        flags.extend(['-DQR_QUEUE_WORDS','-DQR_REVERSE104','-DQR_WORDS100','-DQR_WORDS104'])
+        if y>={'Q':449,'M':550,'L':663}[level]:
+            flags.append('-DQR_EIGHT')
+    if y>={'Q':448,'M':549,'L':661}.get(level,10000):
         flags.append('-DQR_ASCII104')
     tag='expanded-'+level+str(y)
     if subset is not None:
@@ -238,7 +241,7 @@ if __name__=='__main__':
     args=parser.parse_args()
     if args.case:
         level,price=args.case
-        high={'Q':448,'L':661,'M':549,'H':349}
+        high={'Q':450,'L':663,'M':551,'H':349}
         if level not in high or price not in map(str,range(additional.FLOORS[level],high[level]+1)):
             parser.error('Choose a price in the checked arithmetic range')
     elif args.rows:

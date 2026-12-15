@@ -76,7 +76,7 @@ individually.
 | 7 | 3 / 393 | 3 / 342 | 4 / 278 | 4 / 246 |
 | 8 | 3 / 433 | 4 / 369 | 4 / 302 | 4 / 254 |
 | 9 | 4 / 505 | 4 / 425 | 4 / 342 | 5 / 294 |
-| 10 | 5 / ≥661 | 5 / ≥549 | 5 / ≥449 | 5 / 350 |
+| 10 | 5 / ≥662 | 5 / ≥549 | 5 / ≥449 | 5 / 350 |
 | 11 | 4 / 585 | 4 / 481 | 5 / 385 | 5 / 326 |
 | 12 | 5 / 641 | 5 / 529 | 5 / 409 | 5 / 350 |
 | 13 | 5 / 713 | 5 / 585 | 5 / 449 | 6 / 377 |
@@ -126,7 +126,7 @@ minimum for all four. The price is also exact at H. The gaps at L, M and Q remai
 
 At L, 681 is [sharp for declared UTF-8 followed by one or more
 Hanzi segments and a final single-byte page](FORWARD_L_USC.md)
-when a shared dot is present on 30. The general L floor is 661.
+when a shared dot is present on 30. The general L floor is 662.
 
 The [new Q example](HANZI_SWAP.md) starts with assignment 15 and
 places eleven ordinary Hanzi cells before the shared middle dot.
