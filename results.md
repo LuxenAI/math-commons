@@ -376,8 +376,8 @@ uses integer rounding to exclude one more price at each level. A
 five-letter Alphanumeric segment shows why the formula needs a
 three-bit correction. A separate [calculation for undeclared Hanzi](V10_LOWER.md)
 raised its penalty from 704 to 720. The [new mode calculation](IMPLICIT_PRICES.md)
-raises it to **780**. In this branch alone version 10-L needs at
-least 661 bits. The proofs are specific to the
+raises it to **800**. In this branch alone version 10-L needs at
+least 666 bits. The proofs are specific to the
 two encoder grammars and historical priority remains unverified.
 
 **The sharp maximum area saving is 79.06%.** At L a synthetic example

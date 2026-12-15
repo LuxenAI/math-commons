@@ -8,7 +8,7 @@ from implicit_global import NARROW, transitions, utf8
 from mappings import CODECS, HANZI, alphabet, masks, units
 from optimize import capacity
 
-FLOOR = 780
+FLOOR = 800
 SCALE = 8
 # Signed byte weights. These were chosen for traversal speed only.
 WEIGHT = tuple(w - 56 for w in bytes.fromhex(
@@ -86,10 +86,10 @@ def verify():
         source = Path(__file__).parent / 'v10_lower.cpp'
         run(['g++', '-DQR_IMPLICIT_SPLIT', '-std=c++20', '-O3', '-Wall', '-Wextra', str(source), '-o', str(exe)],
             check=True)
-        for codec, name, power in ((20, 'Shift JIS', 23), (3, 'Latin-1', 26)):
+        for codec, name, power in ((20, 'Shift JIS', 23), (3, 'Latin-1', 27)):
             print(name, flush=True)
             records = transitions(old, labels, codec, NARROW)
-            prove(exe, records, codec, 325*SCALE-1, power)
+            prove(exe, records, codec, 335*SCALE-1, power)
     print(f'Incompatible implicit plans require 4Y-G >= {FLOOR}')
     for level in 'LMQH':
         first_x = capacity(9, level) + 1

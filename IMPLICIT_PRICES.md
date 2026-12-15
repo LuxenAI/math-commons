@@ -6,10 +6,10 @@ at every length under the stated narrow-price model. It keeps the same
 greedy base cover G and any expanded spelling of price Y without a
 declaration that contains a Hanzi cell outside the strict table.
 
-    4Y − G ≥ 780.
+    4Y − G ≥ 800.
 
 Since G is a multiple of eight above version 9 capacity for base inputs
-requiring version 10, this forces Y ≥ 661, 561, 461 and 397 bits at L, M,
+requiring version 10, this forces Y ≥ 666, 566, 466 and 402 bits at L, M,
 Q and H, respectively, in this branch. No sharpness claim is made.
 
 Scale all costs by eight and reserve 512 for the first Hanzi header.
@@ -51,10 +51,10 @@ is at most the scaled score after the first header. Extra greedy savings
 across the seam can be dropped, as in [the earlier implicit proof](V10_LOWER.md).
 
 Since 4Y−G is a multiple of four, any counterexample leaves at most
-8 × (776−64) = 5696 after reserving the first header. Stop at the first
-forward adjusted score exceeding 2599. The reverse adjusted score at
-this cut must be at most 3096. The suffix table includes every such
-residual and the empty suffix. An excursion never exceeding 2599 would
+8 × (796−64) = 5856 after reserving the first header. Stop at the first
+forward adjusted score exceeding 2679. The reverse adjusted score at
+this cut must be at most 3176. The suffix table includes every such
+residual and the empty suffix. An excursion never exceeding 2679 would
 give a marked alignment in the forward search. Cache replacement and
 collision arguments are unchanged, since the potential depends only
 on an exact key and the membership test is conservative.
@@ -63,8 +63,8 @@ Run `python3 -B implicit_prices.py` in the [replay environment](README.md).
 
 | Guess | Reverse visits | Reverse signatures | Forward visits | Bridge tests |
 |---|---:|---:|---:|---:|
-| Shift JIS | 473,667 | 250,329 | 1,737,629 | 12,117,719 |
-| Latin-1 | 34,422,546 | 17,850,102 | 33,113,207 | 157,648,170 |
+| Shift JIS | 728,293 | 386,801 | 2,332,530 | 15,129,264 |
+| Latin-1 | 60,801,055 | 30,520,830 | 62,771,803 | 295,510,479 |
 
 These counts describe the local run. Both searches reported no join.
 
