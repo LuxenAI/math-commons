@@ -1,5 +1,12 @@
 # Smaller QR symbols with fixed bytes
 
+**[A necessary final assignment at version 10-L](FORWARD_L.md).**
+In the four-segment order UTF-8 ط, shared Hanzi ·, ordinary
+Hanzi, then one single-byte assignment with no ASCII, at least
+661 bits are necessary. Any improvement on 681 bits in this
+family must finish on ECI 22. The verifier checks the 681-bit
+control and excludes all 18 other pages through 680.
+
 **[The complete price with three units and ASCII](ASCII_DIRECT.md).**
 A direct exit at zero joins costs at least 433 bits, or 425
 with one join. Five rotations of the character `}` suffice for
