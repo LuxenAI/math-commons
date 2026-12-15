@@ -31,7 +31,9 @@ The [opening theorem](OPENING_FLOOR.md) isolates the least possible
 header cost from the payload cost. The [sharp payload line](PAYLOAD_FLOOR.md)
 connects the 63-byte and 77-byte constructions. The [complete attaining set](SIX_FIRST.md)
 has six first winners. The [active character bound](ACTIVE_FLOOR.md) improves
-the whole-symbol comparison with the expanded optimizer.
+the whole-symbol comparison with the expanded optimizer. The
+[two-neighbor bound](FLANK_FLOOR.md) improves it further using the
+text around each character.
 
 Private reconstruction on a fresh workspace. The earlier private history
 was unavailable here. This checkout is standalone. Start with

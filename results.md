@@ -14,6 +14,15 @@ A shorter exit yields 40-M → 26-M (53.27% less area), 37-Q →
 including the L test, pass both readers. Each pair uses a fixed
 input. The inputs differ from the earlier benchmark family.
 
+**[A lower bound using both neighbors](FLANK_FLOOR.md)**
+
+For declared paired encodings whose JS words have aligned copies,
+the maximum possible grid savings over expanded are at most 65.44%
+at L, 64.91% at M and 63.70% at Q and H, rounded. On the 39-L
+example above, even allowing any reader lead, the new bound
+requires at least 7,562 bits. The exact input-specific minimum
+is 10,174.
+
 **[Sharp first savings at all three widths](EARLIEST.md)**
 
 In the declared paired model, the least price that can beat the
