@@ -210,7 +210,7 @@ python3 endpoint_2000.py
 python3 prefix76.py
 python3 reverse_pairs.py
 python3 before_multi.py
-python3 expanded_prices.py --tight  # or add --case Q 448 for one price
+python3 expanded_prices.py --tight  # or add --case Q 449 for one price
 python3 replay_endpoints.py  # audit archived coverage
 python3 interval_controls.py
 python3 v10.py

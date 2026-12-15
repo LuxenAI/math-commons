@@ -1154,3 +1154,25 @@ first 393 patterns. The remaining 3,440 patterns used the
 Run `python3 replay_endpoints.py` to [check the combined
 lists](out/replay-endpoints-550.txt), and `python3 area.py` to
 recompute the [160 version and price floors](out/replay-area-550.txt).
+
+## Excluding 449 bits at Q
+
+**A strict 10-Q minimum forces at least 450 expanded bits**
+under the original reversible tables. The 460-bit construction
+still fits version 5. This proof compares the original two grammars.
+The paired decoder experiment has different premises.
+
+The [ordered search](out/replay-Q449.txt) excludes the 5,448
+header patterns and 143 GB2312 cases from the
+[sub-2,000 arithmetic](#arithmetic-below-2000-points). It covers
+515,787,199 forward visits and 2,607,024,847 reverse visits.
+One row required an exact Byte-count retry at 13 native cells,
+20 Byte words and two extra bytes. The longer GB suffix allowance
+applies throughout. The bidirectional exclusions and terminal tests
+are the same as in the [preceding Q proof](#excluding-448-bits-at-q).
+
+Recompute with `python3 expanded_prices.py --case Q 449 --tight`.
+The archive includes an [audit](out/replay-endpoints-450.txt)
+using `python3 replay_endpoints.py` to regenerate the ordered
+input lists and check coverage, visit totals and all three hashes.
+Use `python3 area.py` for the [160-cell matrix](out/replay-area-450.txt).
