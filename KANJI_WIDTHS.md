@@ -18,6 +18,9 @@ larger count width even if a smaller symbol also fits. The upper
 end of each interval uses level L and the maximum available capacity
 at this width. The strict base price at that width can exceed capacity.
 
+For the stronger condition of one byte per Byte-mode scalar, see
+[the first Hanzi adjustment](KANJI_SINGLE.md).
+
 ## Why two declarations must follow the shared Hanzi
 
 The argument excluding a crossing on page 20 in

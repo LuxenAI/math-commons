@@ -4,6 +4,14 @@
 Select a price to see its verified H symbols. The 16 examples
 cover every attainable cell across the three count widths.
 
+**[An 184-bit saving with single-byte Byte words](KANJI_SINGLE.md).**
+For `”±ĄĄˇ”·§ЎЄЇЁŠ¯īŊ｡漢漢漢漢`, the [base](out/kanji-single/4-Q-base.png)
+costs 556 bits and the [expanded plan](out/kanji-single/4-Q-expanded.png)
+takes 372. At Q this saves 592 modules, 41×41 to 33×33.
+The minimum in the isolated Kanji family with one byte per
+Byte-mode scalar is **372, 421 or 440** depending on count width.
+At the wider counts a different input attains the minimum.
+
 **[Exact Kanji prices at all three widths](KANJI_CUT.md).**
 When the cut around the exceptional dot removes only a Kanji opening
 in a minimum declared plan with no ASCII, the sharp price at versions

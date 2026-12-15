@@ -18,7 +18,7 @@ static string unhex(const string& h) {
 }
 using Index=unordered_map<string,vector<Rule>>;
 int band=0;
-bool kanji=false, allowCross=false;
+bool kanji=false, allowCross=false, unitBytes=false;
 int endpoint() {return kanji ? 20 : 29;}
 int header(int m) {
     if(m==4) return band ? 20 : 12;
@@ -71,7 +71,7 @@ Prices invert(const vector<Rule>& data,bool rev) {
         for(size_t i=1;i<=min(r.size(),size_t(3));i++)
             if(auto it=whole.find(r.substr(r.size()-i));it!=whole.end())
                 for(auto& e:it->second) visit(e);
-        for(int n=2;n<=4;n++){
+        if(!unitBytes) for(int n=2;n<=4;n++){
             string z=r+r+r+r;
             z=z.substr(z.size()-n);
             if(kanji && band) {
@@ -86,6 +86,10 @@ Prices invert(const vector<Rule>& data,bool rev) {
 }
 void search(const vector<Rule>& data,bool rev,bool last,bool single=false) {
     int limit=kanji ? (allowCross?201:band?281+2*band:241) : 238+4*(header(4)-12)+2*band;
+    if(unitBytes)limit=band ? 338+4*band : 308;
+    // Initial singleton Hanzi is cheaper as Byte at narrow widths.
+    // Track the first step separately until the second word is seen.
+    auto pending=[](int price){return unitBytes && !band && price==41;};
     Prices lower;
     if(last)lower=invert(data,rev);
     Index exact,part;
@@ -103,7 +107,7 @@ void search(const vector<Rule>& data,bool rev,bool last,bool single=false) {
         }
         if(!hit) {
             if(r.a==0) return;
-            if(kanji && band)
+            if(kanji && (band || unitBytes))
                 need=max(need,13+(r.a==30?0:header(13)+12)+header(4)+20+12+min(header(4)+8,header(8)+13));
             else need=max(need,13+(r.a==30?0:header(13)+12)+header(4)+(last && !kanji?36:rev && !last?16:28));
         }
@@ -113,6 +117,7 @@ void search(const vector<Rule>& data,bool rev,bool last,bool single=false) {
             if(it==lower.end() || price+it->second>=best) return;
         }
         string key=q+char(r.a)+char(r.m)+char(hit);
+        if(unitBytes)key+=char(pending(price));
         auto [it,fresh]=dist.emplace(key,price);
         if(!fresh) {
             if(it->second<=price) return;
@@ -135,12 +140,15 @@ void search(const vector<Rule>& data,bool rev,bool last,bool single=false) {
     long visits=0;
     for(int price=1;price<best;price++) {
         for(auto& [q,e,m,hit]:by[price]) {
-            if(dist.at(q+char(e)+char(m)+char(hit))!=price) continue;
+            string key=q+char(e)+char(m)+char(hit);
+            if(unitBytes)key+=char(pending(price));
+            if(dist.at(key)!=price) continue;
             visits++;
             auto visit=[&](const Rule& r) {
                 if(!e && r.a) return;
                 int cost=price+(r.m==4?8*r.y.size():13)+
                     (e==r.a && m==r.m?0:header(r.m))+12*(e!=r.a && r.a);
+                if(pending(price) && (r.a!=e || r.m!=m))cost+=13;
                 if(cost>=best) return;
                 string z=q+r.y;
                 if(z.size()<=r.x.size()) {
@@ -154,7 +162,7 @@ void search(const vector<Rule>& data,bool rev,bool last,bool single=false) {
             for(size_t i=1;i<=min(q.size(),size_t(3));i++)
                 if(auto it=exact.find(q.substr(0,i));it!=exact.end())
                     for(auto& r:it->second) visit(r);
-            if(price+16<best) for(int i=2;i<=4;i++) {
+            if(!unitBytes && price+16<best) for(int i=2;i<=4;i++) {
                 string z=(q+q+q+q).substr(0,i);
                 unsigned c=(unsigned char)(rev?z.back():z.front());
                 if((i==2&&194<=c&&c<=223)||(i==3&&224<=c&&c<=239)||(i==4&&240<=c&&c<=244))
@@ -169,6 +177,8 @@ int main(int argc,char** argv) {
     assert(argc==1 || argc==2);
     if(argc==2){
         string arg=argv[1];
+        unitBytes=arg=="single-0" || arg=="single-1" || arg=="single-2";
+        if(unitBytes)arg=arg=="single-0"?"kanji":"kanji-"+arg.substr(7);
         allowCross=arg=="kanji-cross";
         kanji=allowCross || arg=="kanji" || arg=="kanji-1" || arg=="kanji-2";
         if(kanji && arg.size()==7)band=arg.back()-'0';
@@ -176,12 +186,17 @@ int main(int argc,char** argv) {
     }
     assert(0<=band && band<=2);
     if(band)cap=120;
+    if(unitBytes)cap=band?124:110;
     vector<Rule> data;
     string u,v;
     int a,m,hit,mask;
     while(cin>>u>>v>>a>>m>>mask>>hit)
         data.push_back({unhex(u),unhex(v),a,m,hit});
     assert(data.size()==182170);
+    if(unitBytes){
+        erase_if(data,[](const Rule& r){return r.m==4 && r.y.size()>1;});
+        assert(data.size()==51868);
+    }
     for(bool rev:{false,true}) {
         if(!kanji)search(data,rev,false);
         search(data,rev,true);
