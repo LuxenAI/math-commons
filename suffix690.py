@@ -1,11 +1,11 @@
-"""Free the two leading segments of the 701-bit suffix control. See SUFFIX690.md."""
+"""Free the first three segments of the 701-bit suffix control. See SUFFIX690.md."""
 from collections import defaultdict
 from functools import cache
 from pathlib import Path
 
 from cuts import proofs, words
 from emit import stream
-from mappings import HANZI, ONE, units
+from mappings import HANZI, ONE, SHARED, units
 from optimize import band_of, capacity, certify, solve
 from suffix701 import ENDING, check_data, label, moves, tail_price
 
@@ -21,33 +21,63 @@ EXAMPLES = (
 
 def endings():
     assert (len(TEXT), len(RAW)) == (26, 30)
-    paths = {}
-    for guess in (0, 3, 26):
+    text, payload = ENDING[2][2], bytes.fromhex(ENDING[2][3])
+    assert len(text) == len(payload) == 22
+    assert all(min(y) >= 0xa1 and len(y) == 2 for y in SHARED.values())
+    children = defaultdict(list)
+    for c, y in SHARED.items():
+        for x, labels in words(c, False, 0).items():
+            if min(x) < 0xa0:
+                continue
+            children[y].append((x, label(x, labels), c == '·'))
+    for guess in (3, 26, 0):
         layer = [(b'', ())]
-        for c in reversed(TEXT):
+        for c in reversed(text):
             nxt = []
             for tail, path in layer:
                 for x, labels in words(c, False, guess).items():
                     data = x + tail
-                    if not (RAW.endswith(data) or data.endswith(RAW)):
+                    if not (payload.endswith(data) or data.endswith(payload)):
                         continue
-                    if any(v < 0xa0 for v in data[:-len(RAW)]):
+                    if any(v < 0xa0 for v in data[:-len(payload)]):
                         continue
                     nxt.append((data, ((x, labels),)+path))
             layer = nxt
         if guess:
             assert not layer
+    assert len(layer) == 73
+    current = []
+    for data, path in layer:
+        assert data.endswith(payload)
+        q = data[:-len(payload)]
+        steps = tuple(label(x, labels) for x, labels in path)
+        if not q:
+            assert tail_price(steps, 0)[0] == 21
+            assert 4*(LIMIT - 104) - 12*2 - 24*21 < 1857
             continue
-        for data, path in layer:
-            assert data.endswith(RAW)
-            q = data[:-len(RAW)]
-            assert 3 <= len(q) <= 6 and q not in paths
-            steps = [label(x, labels) for x, labels in path]
-            joins, penalty = tail_price(steps, 0)
-            assert joins >= 3 and penalty >= 20
-            assert not any(m & (1 << 20) for m, _, _ in steps)
-            paths[q] = steps
-    assert len(paths) == 18
+        current.append((q, steps, False))
+    paths = defaultdict(list)
+    stats = []
+    for s in range(1, 6):
+        nxt = []
+        for q, steps, hit in current:
+            assert len(q) >= 2
+            for x, row, dot in children[q[-2:]]:
+                r = x + q[:-2]
+                new = (row,) + steps
+                if hit or dot:
+                    assert 3 <= len(r) <= 6
+                    assert not any(m & (1 << 20) for m, _, _ in new)
+                    joins, penalty = tail_price(new, 0)
+                    assert joins >= 3 and penalty >= 20
+                    paths[r].append((s, new))
+                nxt.append((r, new, hit or dot))
+        stats.append((len(nxt),sum(hit for q, steps, hit in nxt)))
+        current = nxt
+    print('C histories and S layers', len(layer), stats, flush=True)
+    assert not current
+    assert stats == [(72, 0), (16, 16), (24, 24), (24, 24), (0, 0)]
+    assert len(paths) == 64
     return paths
 
 
@@ -74,21 +104,25 @@ def page_index(page, paths, depth):
 
 def budgets(limit):
     # j counts joins beyond the three guaranteed in the ending.
-    for g in range(1, (limit - 332 - 8)//13 + 1):
-        for b in range(1, (limit - 332 - 13*g)//8 + 1):
-            copy = 864 + 40*g + 32*b - 24*3
-            for j in range((copy - 1857)//24 + 1):
-                for k in range(min(g, (copy - 24*j - 1857)//3) + 1):
-                    runs = g + b + 26 - 3 - j
-                    room = 2192 - 8*(30 + 2*g + b) - 32*runs + 5*g + 4*k
-                    if room >= 0:
-                        yield g, b, j, k, room
+    for h in range(2, (limit - 280 - 8)//13 + 1):
+        for s in (2, 3, 4):
+            g = h - s
+            if g <= 0:
+                continue
+            for b in range(1, (limit - 280 - 13*h)//8 + 1):
+                copy = 704 + 40*h + 32*b - 24*3
+                for j in range((copy - 1857)//24 + 1):
+                    for k in range(min(g, (copy - 24*j - 1857)//3) + 1):
+                        runs = h + b + 22 - 3 - j
+                        room = 2192 - 8*(22 + 2*h + b) - 32*runs + 5*h + 4*k - 20
+                        if room >= 0:
+                            yield g, b, j, k, room, s
 
 
 def thresholds(rows):
     """Permit a prefix whenever any relaxed completion can pay its charge."""
     before, after = defaultdict(lambda: -1), defaultdict(lambda: -1)
-    for g, b, j, k, room in rows:
+    for g, b, j, k, room, _ in rows:
         for joins in range(j+1):
             key = g, b, joins, k
             after[key] = max(after[key], room)
@@ -114,7 +148,7 @@ def exclude():
     rows = list(budgets(LIMIT))
     before, after = thresholds(rows)
     lengths = defaultdict(set)
-    for g, b, _, _, _ in rows:
+    for g, b, _, _, _, _ in rows:
         lengths[g].add(b)
     print('Ending queues', len(paths), 'count profiles', len(rows),
           'length pairs', sum(map(len, lengths.values())))
@@ -122,7 +156,7 @@ def exclude():
 
     @cache
     def fixed(q, mask):
-        return tail_price(paths[q], mask)
+        return [(s, *tail_price(steps, mask)) for s, steps in paths[q]]
 
     visits = 0
     matches = 0
@@ -133,13 +167,16 @@ def exclude():
             if q not in paths:
                 return
             matches += 1
-            extra, penalty = fixed(q, mask)
-            runs = g + b + 26 - joins - extra
-            body = 8*(30 + 2*g + b)
-            x = body + 24*runs - 3*k
-            z = body + 32*runs - 5*(g+4) - 4*k + cost + penalty
-            if x >= 1857 and z <= 2192:
-                raise AssertionError((g, b, page, q.hex(), x, z))
+            for n, extra, penalty in fixed(q, mask):
+                h = g + n
+                if 280 + 13*h + 8*b > LIMIT:
+                    continue
+                runs = h + b + 22 - joins - extra
+                body = 8*(22 + 2*h + b)
+                x = body + 24*runs - 3*k
+                z = body + 32*runs - 5*h - 4*k + cost + penalty
+                if x >= 1857 and z <= 2192:
+                    raise AssertionError((g, b, page, n, q.hex(), x, z))
             return
         if not 3 <= len(q) <= 6 + left:
             return
@@ -176,6 +213,7 @@ def exclude():
                 for (q, mask, j, k, last), cost in layer.items():
                     if cost <= after.get((g, b, j, k), -1):
                         walk(q, mask, j, k, cost, last, b)
+    assert matches == 7
     print('Peak Hanzi states', peak, 'Byte visits', visits, 'ending matches', matches)
 
 

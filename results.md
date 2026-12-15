@@ -470,11 +470,12 @@ and at most two joins, the complete price is at least 789 narrow
 bits. A single input achieves all three width bounds and passes
 the readers at 12-L → 5-L, 14-M → 6-M, 17-Q → 8-Q and 20-H → 9-H.
 
-**[Freeing the first two segments](SUFFIX690.md)**
+**[Freeing the first three segments](SUFFIX690.md)**
 
-With only the final 26 scalars fixed in the specified modes and
-the preceding Byte segment free on 4 or 6, the 10-L minimum for
-this family falls from 701 to 690 bits. Both pages attain it.
+Fix only the final 22 scalars on page 22. Let ordinary Hanzi,
+a Byte run on 4 or 6 and the shared Hanzi run all vary. The
+minimum stays at 690 bits for this 10-L to 5-L family.
+Both pages attain it.
 
 **[Why a 675-bit candidate misses strict 10-L](SUFFIX701.md)**
 
