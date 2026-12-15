@@ -1,0 +1,1 @@
+TOTAL (5,7): {'leaves': 3068, 'minors': 200121493, 'zero': 113713348, 'allzero': 455, 'maxL': 1, 'splits': 18, 'neg': 0, 'spot': 12272, 'ident': 0}

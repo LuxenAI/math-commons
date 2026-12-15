@@ -1,0 +1,124 @@
+Tue Dec 15 11:53:06 UTC 2026
+Python 3.13.18
+gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+== sha256 of the four certificates
+e39534b1e6c3ca302e214669451014b0fff5312ec14b63bcf7a56263998bcf0a  certifier/cert_m2_a1.json
+121cdf13ba50c884ff62f0fca7a1616643fb99383a0faf60b4c52b6ffdd8cbde  certifier/cert_m3_a4.json
+d013a5aff071fb8fc1700b5200fcbde583b7fcee8397bae09121e6b121add2cf  certifier/cert_m4_a5.json
+b884546eb8e1798c6376ba8236d8f1effef1c0746008fbba2991ac226b09e9ac  certifier/cert_m5_a7.json
+== [1] certifier/check.py
+-- python3 -B certifier/check.py certifier/cert_m2_a1.json
+OK m=2 a=1 part 0/1: leaves=3 minors=6 max_level=0
+    exit=0 wall .032516992 s
+-- python3 -B certifier/check.py certifier/cert_m3_a4.json
+OK m=3 a=4 part 0/1: leaves=65 minors=7936 max_level=2
+    exit=0 wall .057013121 s
+-- python3 -B certifier/check.py certifier/cert_m4_a5.json
+OK m=4 a=5 part 0/1: leaves=375 minors=686610 max_level=2
+    exit=0 wall .611970779 s
+-- python3 -B certifier/check.py certifier/cert_m5_a7.json --part 0/2 and --part 1/2 (2 processes)
+OK m=5 a=7 part 0/2: leaves=1539 minors=100171918 max_level=1
+OK m=5 a=7 part 1/2: leaves=1529 minors=99949575 max_level=1
+    exit=0,0 wall 124.151833546 s
+== [2] certifier/strict_check.py (S1, S2, T1, T2)
+T1 ok: E(N,k) = (N+1)! M_{N+2}(k+1) for N <= 25
+S1 ok: m=1 a0=1: K(sigma+l) > 0 at sigma = 1/2..1/2; min value 1
+S2 ok: D_1(n,k) > 0 for 0<=k<=n<=60 (needed: n <= -1)
+T2 ok: m=1: collocation det > 0 at chosen points for p<=40 (820 cases)
+S1 ok: m=2 a0=1: K(sigma+l) > 0 at sigma = 1/2..1/2; min value 1/2
+S2 ok: D_2(n,k) > 0 for 0<=k<=n<=60 (needed: n <= -1)
+T2 ok: m=2: collocation det > 0 at chosen points for p<=40 (820 cases)
+S1 ok: m=3 a0=4: K(sigma+l) > 0 at sigma = 1/2..7/2; min value 1/70778880
+S2 ok: D_3(n,k) > 0 for 0<=k<=n<=60 (needed: n <= 2)
+T2 ok: m=3: collocation det > 0 at chosen points for p<=40 (940 cases)
+S1 ok: m=4 a0=5: K(sigma+l) > 0 at sigma = 1/2..9/2; min value 1/43834436222976000
+S2 ok: D_4(n,k) > 0 for 0<=k<=n<=60 (needed: n <= 3)
+T2 ok: m=4: collocation det > 0 at chosen points for p<=40 (980 cases)
+S1 ok: m=5 a0=7: K(sigma+l) > 0 at sigma = 1/2..13/2; min value 1/211840722338223087420130197504000000
+S2 ok: D_5(n,k) > 0 for 0<=k<=n<=60 (needed: n <= 5)
+T2 ok: m=5: collocation det > 0 at chosen points for p<=40 (1060 cases)
+ALL STRICT CHECKS PASSED
+    exit=0 wall 3.876710272 s
+== [3] checker/verify.py (2 worker processes)
+    exit=0 wall 52.180373307 s
+PASS C8 (2,1): every minor det[b_J] >= 0 on every leaf: 3 leaves, 6 minors (count = prod C(D+1,r_g) at each leaf), 1 leaves with all minors zero, max dyadic level 0, sum of minors 3 [0s]
+PASS C8 (3,4): every minor det[b_J] >= 0 on every leaf: 65 leaves, 7936 minors (count = prod C(D+1,r_g) at each leaf), 8 leaves with all minors zero, max dyadic level 2, sum of minors 563134310768 [0s]
+PASS C8 (4,5): every minor det[b_J] >= 0 on every leaf: 375 leaves, 686610 minors (count = prod C(D+1,r_g) at each leaf), 55 leaves with all minors zero, max dyadic level 2, sum of minors 554382970468 [0s]
+PASS C8 (5,7): every minor det[b_J] >= 0 on every leaf: 3068 leaves, 200121493 minors (count = prod C(D+1,r_g) at each leaf), 455 leaves with all minors zero, max dyadic level 1, sum of minors 499776007168 [33s]
+PASS C9e (3,3): exact K_{3,3}(s) = -75/1073741824 < 0 at s = ['15/16', '1', '9/8']; the all-leaf (3,3) certificate is rejected at 3 of 35 top patterns
+per-case verdicts: (2,1): pass, (3,4): pass, (4,5): pass, (5,7): pass
+VERIFIED
+== [4] checker-c: kcheck.c built in a temporary copy; certificates read from certifier/
+    exit=0 wall 58.605999155 s
+summary: m=2 a=1 leaves=3 minors=6 zero_minors=3 splits=0 maxL=0 entry_bits=1 wall=0.0s (informational)
+VERIFIED
+summary: m=3 a=4 leaves=65 minors=7936 zero_minors=4302 splits=4 maxL=2 entry_bits=16 wall=0.0s (informational)
+VERIFIED
+summary: m=4 a=5 leaves=375 minors=686610 zero_minors=387642 splits=17 maxL=2 entry_bits=23 wall=0.9s (informational)
+VERIFIED
+summary: m=5 a=7 leaves=3068 minors=200121493 zero_minors=113713348 splits=18 maxL=1 entry_bits=30 wall=12.0s (informational)
+VERIFIED
+NEGCTL (a) (m,a)=(3,3) top patterns only: REJECTED as expected | [FAIL] C4.minors: 5 of 2300 leaf minors are NEGATIVE | first negative minor: leaf 1 (top 1), intervals [0+0/2^0] [0+0/2^0] [1+0/2^0], J = (3,4,2), det = -1
+NEGCTL (b) cert_m5_a7, split node 0 turned into a leaf: REJECTED as expected | [FAIL] C4.minors: 11 of 199964193 leaf minors are NEGATIVE | first negative minor: leaf 286 (top 286), intervals [0+0/2^0] [1+0/2^0] [1+0/2^0] [1+0/2^0] [1+0/2^0], J = (7,5,6,7,8), det = -10488
+NEGCTL (c) cert_m5_a7, split code 0 overwritten by -1 (subtree left in place): REJECTED as expected | [FAIL] C2.tree: top 286: 1 codes consumed but the list has 13
+NEGCTL (d1) cert_m5_a7, last top pattern removed: REJECTED as expected | [FAIL] C1.tops: only 3002 tops, expected 3003
+NEGCTL (d2) cert_m5_a7, first two top patterns swapped: REJECTED as expected | [FAIL] C1.tops: top 0 differs from the 0-th nondecreasing tuple
+NEGCTL (e) cert_m5_a7, extra code appended to tree[0]: REJECTED as expected | [FAIL] C2.tree: top 0: 1 codes consumed but the list has 2
+SWEEP cert_m3_a4: 4 split nodes; leafified copies rejected by C4.minors: 4; not rejected: 0
+SWEEP cert_m4_a5: 17 split nodes; leafified copies rejected by C4.minors: 17; not rejected: 0
+SWEEP cert_m5_a7: 18 split nodes; leafified copies rejected by C4.minors: 18; not rejected: 0
+RUN_ALL: all four certificates VERIFIED and all negative controls REJECTED
+== [5] referee exact checks of the representation R1
+m=2 n=0 k=0 a0=1 p=1 : D=1  prod*int=1  EQUAL
+m=2 n=3 k=1 a0=1 p=4 : D=440  prod*int=440  EQUAL
+m=2 n=5 k=5 a0=1 p=6 : D=1  prod*int=1  EQUAL
+m=2 n=4 k=0 a0=2 p=4 : D=31  prod*int=31  EQUAL
+m=2 n=6 k=2 a0=5 p=3 : D=8230341  prod*int=8230341  EQUAL
+m=3 n=3 k=0 a0=4 p=1 : D=1835  prod*int=1835  EQUAL
+m=3 n=3 k=3 a0=4 p=1 : D=1  prod*int=1  EQUAL
+m=3 n=4 k=1 a0=4 p=2 : D=3744370  prod*int=3744370  EQUAL
+m=3 n=5 k=2 a0=4 p=3 : D=2173620155  prod*int=2173620155  EQUAL
+m=3 n=6 k=6 a0=4 p=4 : D=1  prod*int=1  EQUAL
+m=3 n=8 k=3 a0=4 p=6 : D=161494046652857688  prod*int=161494046652857688  EQUAL
+m=3 n=4 k=2 a0=3 p=3 : D=7433300  prod*int=7433300  EQUAL
+m=3 n=3 k=1 a0=2 p=3 : D=66900  prod*int=66900  EQUAL
+m=4 n=4 k=0 a0=5 p=1 : D=50409961  prod*int=50409961  EQUAL
+m=4 n=4 k=4 a0=5 p=1 : D=1  prod*int=1  EQUAL
+m=4 n=5 k=2 a0=5 p=2 : D=63424996698574  prod*int=63424996698574  EQUAL
+m=4 n=7 k=3 a0=5 p=4 : D=923997656073147734232  prod*int=923997656073147734232  EQUAL
+    exit=0 wall 47.199352094 s
+m=5 n=6 k=0 a0=7 p=1 : D=49969098085707361 prod*int=49969098085707361 EQUAL
+m=5 n=6 k=6 a0=7 p=1 : D=1 prod*int=1 EQUAL
+m=5 n=8 k=3 a0=7 p=3 : D=964113981417189254044351580831352 prod*int=964113981417189254044351580831352 EQUAL
+m=4 n=6 k=2 a0=5 p=3 : D=113939022819437676 prod*int=113939022819437676 EQUAL
+m=3 n=5 k=1 a0=4 p=3 : D=150052847 prod*int=150052847 EQUAL
+    exit=0 wall 26.864839254 s
+== [6] manuscript-aux/aux_checks.py
+    exit=0 wall 52.802176206 s
+D4 ok: stats.minors = leaf minors + minors evaluated at split nodes, in all four files
+S1 ok
+S2 ok: 37 values, all > 0
+W ok
+T1 ok: V_p(h) = 2^(p-1)(p-1)! M_p(h+1/2) obeys V_q(h) = (2h+1)V_{q-1}(h) + (2q-2h-1)V_{q-1}(h-1) (p <= 40); V_p = type-B Eulerian numbers B(p-1,.), e.g. V_4 = [1, 23, 23, 1]
+T2 ok: P_p(z) = sum_h V_p(h) z^h is squarefree with p-1 real roots in (-oo,0), 2 <= p <= 50 (sympy exact)
+T3 ok: det[V_p(h+j-l)]_{l,j<m} > 0 for 1 <= p <= 40, 0 <= h <= p-1, 1 <= m <= 5 (4100 determinants)
+ALL AUX CHECKS PASSED (52.7 s)
+== [7] generator determinism: regenerate in a temporary copy, compare with certifier/ except stats.time
+-- gen.py 2 1
+    exit=0 wall .086946463 s
+-- gen.py 3 4
+    exit=0 wall .092032029 s
+-- gen.py 4 5
+    exit=0 wall .274889599 s
+-- gen.py 5 7
+    exit=0 wall 78.559974017 s
+3ac0d01dc337776f4eca20b444fe23b91bc5814928585af9b7a1a943c0f2b04d  cert_m2_a1.json
+be839086eddd3d5a74d283dc80061ef8f0df8667cae9422fb0d9465081574a1f  cert_m3_a4.json
+4097801fc68af081addd30a04e14d247fccd2ab1c0623e29c757861fbb3925cc  cert_m4_a5.json
+48d8512d34c5dde758b618b620b1c96223654e066770acef3ef826b905cb4293  cert_m5_a7.json
+cert_m2_a1.json: identical except stats.time: True (stored 0.001 s, regenerated 0.000 s)
+cert_m3_a4.json: identical except stats.time: True (stored 0.011 s, regenerated 0.009 s)
+cert_m4_a5.json: identical except stats.time: True (stored 0.227 s, regenerated 0.189 s)
+cert_m5_a7.json: identical except stats.time: True (stored 93.731 s, regenerated 78.462 s)
+Tue Dec 15 12:00:31 UTC 2026
+RERUN: ALL PASSED

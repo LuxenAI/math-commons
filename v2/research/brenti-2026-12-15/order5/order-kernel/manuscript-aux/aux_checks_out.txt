@@ -1,0 +1,48 @@
+P0 ok: E(n,k) (recurrence) = #permutations of [n+1] with k descents, n <= 7
+L1 ok: E(N,k) = (N+1)! M_{N+2}(k+1) for N < 30, -2 <= k <= N+2 (truncated powers)
+D4: minors per node recomputed from tops+tree (gen.py adds len(minors) at EVERY visited node)
+  (2,1): nodes 3 = leaves 3 + split nodes 0; leaf minors 6 + split-node minors 0 = 6; stats: nodes 3 leaves 3 minors 6 maxL 0 time 0.0007076263427734375
+  (3,4): nodes 69 = leaves 65 + split nodes 4; leaf minors 7936 + split-node minors 220 = 8156; stats: nodes 69 leaves 65 minors 8156 maxL 2 time 0.010509490966796875
+  (4,5): nodes 392 = leaves 375 + split nodes 17; leaf minors 686610 + split-node minors 9842 = 696452; stats: nodes 392 leaves 375 minors 696452 maxL 2 time 0.22715210914611816
+  (5,7): nodes 3086 = leaves 3068 + split nodes 18; leaf minors 200121493 + split-node minors 113454 = 200234947; stats: nodes 3086 leaves 3068 minors 200234947 maxL 1 time 93.73085165023804
+D4 ok: stats.minors = leaf minors + minors evaluated at split nodes, in all four files
+Z (2,1): 1 of 3 top cell tuples have some c_l >= a+l (K identically 0 there)
+Z (3,4): 8 of 56 top cell tuples have some c_l >= a+l (K identically 0 there)
+Z (4,5): 55 of 330 top cell tuples have some c_l >= a+l (K identically 0 there)
+Z (5,7): 455 of 3003 top cell tuples have some c_l >= a+l (K identically 0 there)
+S1: exact K_{m,a0}(sigma+l) at half-integer staircases
+  (2,1): sigma=1/2: 1/2
+  (2,1): min 1/2 at sigma=1/2; value at sigma=a0-1/2 equals prod_l M_{a0+l}(1/2)
+  (3,4): sigma=1/2: 14543/23592960; sigma=3/2: 1752553/35389440; sigma=5/2: 161381/35389440; sigma=7/2: 1/70778880
+  (3,4): min 1/70778880 at sigma=7/2; value at sigma=a0-1/2 equals prod_l M_{a0+l}(1/2)
+  (4,5): sigma=1/2: 58749419713/43834436222976000; sigma=3/2: 15244945642823/8766887244595200; sigma=5/2: 12374651903669/8766887244595200; sigma=7/2: 921011003/1753377448919040; sigma=9/2: 1/43834436222976000
+  (4,5): min 1/43834436222976000 at sigma=9/2; value at sigma=a0-1/2 equals prod_l M_{a0+l}(1/2)
+  (5,7): sigma=1/2: 120743461893573464308577/211840722338223087420130197504000000; sigma=3/2: 2135369492838766704688373083/7565740083507967407861792768000000; sigma=5/2: 992388441266802367362877639/24018222487326880659878707200000; sigma=7/2: 19615882712588356459376219/1667932117175477823602688000000; sigma=9/2: 1377611512928025322390921/360273337309903209898180608000000; sigma=11/2: 130851027253892489/2521913361169322469287264256000000; sigma=13/2: 1/211840722338223087420130197504000000
+  (5,7): min 1/211840722338223087420130197504000000 at sigma=13/2; value at sigma=a0-1/2 equals prod_l M_{a0+l}(1/2)
+S1 ok
+S2: exact D_m(n,k) for 0 <= k <= n <= a0-2
+  m=3 n=0: D_m(n,k), k=0..n: [1]
+  m=3 n=1: D_m(n,k), k=0..n: [23, 1]
+  m=3 n=2: D_m(n,k), k=0..n: [235, 620, 1]
+  m=4 n=0: D_m(n,k), k=0..n: [1]
+  m=4 n=1: D_m(n,k), k=0..n: [425, 1]
+  m=4 n=2: D_m(n,k), k=0..n: [33145, 26525, 1]
+  m=4 n=3: D_m(n,k), k=0..n: [1472345, 38215345, 905765, 1]
+  m=5 n=0: D_m(n,k), k=0..n: [1]
+  m=5 n=1: D_m(n,k), k=0..n: [18129, 1]
+  m=5 n=2: D_m(n,k), k=0..n: [18349681, 2519664, 1]
+  m=5 n=3: D_m(n,k), k=0..n: [6950657889, 80290157311, 186123259, 1]
+  m=5 n=4: D_m(n,k), k=0..n: [1664634164641, 513156784110964, 122246093136916, 10119247684, 1]
+  m=5 n=5: D_m(n,k), k=0..n: [310564487722209, 1478973953220342138, 9213581459091026136, 106152847629819480, 461102826618, 1]
+S2 ok: 37 values, all > 0
+W: window cases
+  (2,1), n in [0,301]: case (i) 302, case (ii) only 301, interior (iii) 45150; literal triangular G checked 84
+  (3,4), n in [3,304]: case (i) 1208, case (ii) only 1198, interior (iii) 44253; literal triangular G checked 336
+  (4,5), n in [4,305]: case (i) 1510, case (ii) only 1495, interior (iii) 43956; literal triangular G checked 420
+  (5,7), n in [6,307]: case (i) 2114, case (ii) only 2086, interior (iii) 43365; literal triangular G checked 588
+W ok
+T1 ok: V_p(h) = 2^(p-1)(p-1)! M_p(h+1/2) obeys V_q(h) = (2h+1)V_{q-1}(h) + (2q-2h-1)V_{q-1}(h-1) (p <= 40); V_p = type-B Eulerian numbers B(p-1,.), e.g. V_4 = [1, 23, 23, 1]
+T2 ok: P_p(z) = sum_h V_p(h) z^h is squarefree with p-1 real roots in (-oo,0), 2 <= p <= 50 (sympy exact)
+T3 ok: det[V_p(h+j-l)]_{l,j<m} > 0 for 1 <= p <= 40, 0 <= h <= p-1, 1 <= m <= 5 (4100 determinants)
+ALL AUX CHECKS PASSED (61.8 s)
+exit=0 wall 62.011426929 s

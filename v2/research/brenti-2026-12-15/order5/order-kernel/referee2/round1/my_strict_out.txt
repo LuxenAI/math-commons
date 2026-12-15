@@ -1,0 +1,19 @@
+CMD: python3 -I -B referee2/round1/my_strict.py
+START: 12:10:19
+P: symmetry, Cox-de Boor (q<=15) and L1 (N<40) OK
+S1 (2,1): 1 values match the table, all > 0, min at a0-1/2 = prod M(1/2)
+S1 (3,4): 4 values match the table, all > 0, min at a0-1/2 = prod M(1/2)
+S1 (4,5): 5 values match the table, all > 0, min at a0-1/2 = prod M(1/2)
+S1 (5,7): 7 values match the table, all > 0, min at a0-1/2 = prod M(1/2)
+S2: all 37 tabulated values match and cover n<=a0-2 exactly
+S2+: D_m(n,k) > 0 for m<=5, 0<=k<=n, n+m-1<=90 (20030 minors)
+T: 5175 Lemma-T determinants (p<=45, m<=5, 0<=h<=p-1) all > 0
+W: window nonempty, case-split sigma in window, literal G(s^sigma)>0 (n<=a0+25): 84638 (m,n,k)
+Z (2,1): tops=3, tops with some c_l>=a0+l: 1
+Z (3,4): tops=56, tops with some c_l>=a0+l: 8
+Z (4,5): tops=330, tops with some c_l>=a0+l: 55
+Z (5,7): tops=3003, tops with some c_l>=a0+l: 455
+N: K33 = -75/1073741824 ; -112868489/105553116266496 ; K44 = -667041940325/2202187113462984893005824 ; K56 = -712877515766401417810146422636982329/493522722915195529168247844466290919411739153734842346320691200000
+ALL MY_STRICT CHECKS PASSED
+EXIT: 0
+WALL: 3.114930242 s

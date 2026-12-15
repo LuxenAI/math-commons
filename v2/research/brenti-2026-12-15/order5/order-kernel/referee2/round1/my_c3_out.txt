@@ -1,0 +1,8 @@
+CMD: python3 -I -B referee2/round1/my_c3.py 12
+START: 12:11:10
+I1: three-term identity C2 (and transpose) holds in 19250 exact instances
+I2: C3 Step 1 instances 1947, Step 2 instances 1917: admissibility, dispersion and signs as claimed
+F: all 2255643 minors of order <=5 with row/column indices <= 12 are >= 0; 601055 positive, exactly the admissible ones
+ALL MY_C3 CHECKS PASSED
+EXIT: 0
+WALL: 17.264106610 s
