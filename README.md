@@ -4,7 +4,7 @@ Private reconstruction on a fresh workspace. The earlier private history
 was unavailable here. This checkout is standalone. Start with
 [the short results](results.md), [the area theorem](VERSIONS.md), [the price bound](STAIRCASE.md),
 [the sharp 460-bit order](SWAP_PRICE.md), [the three-segment UTF-8 bound](UTF8_76.md), [the exact H result](H350.md), [the terminal checks](TERMINAL_PRICE.md), [the extended arithmetic](ENDPOINTS.md), [the 87-word proof](ROUND_PRICE.md), [the 881-bit theorem](DIRECT_PRICE.md), [the 361-bit theorem](THIRD_PRICE.md),
-[the 952-bit crossing bound](SHIFT_CHANNELS.md), [the 283-bit theorem](SHORTEST_EXIT.md), [both scan directions](ONE_ASSIGNMENT.md) and [the broader fixed-input proof](PROJECTION.md).
+[the 952-bit crossing bound](SHIFT_CHANNELS.md), [the 283-bit theorem](SHORTEST_EXIT.md), [both scan directions](ONE_ASSIGNMENT.md) [the 35-word bound](MARK_REACH.md) and [the broader fixed-input proof](PROJECTION.md).
 
 ## Reproduce
 
@@ -93,6 +93,8 @@ python3 swap_m.py
 python3 phase_prices.py
 python3 hs_price.py
 python3 short_labels.py
+python3 mark_reach.py
+python3 opening120.py
 python3 endpoint_checks.py
 python3 prefix76.py
 python3 reverse_pairs.py

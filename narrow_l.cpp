@@ -735,6 +735,21 @@ struct Tight {
     }
 #endif
     void follow(const string& r, State s) {
+#ifdef QR_MARK34
+        // See MARK_REACH.md. The only openings that can reach the
+        // dot without spending the last d now start with F or T.
+        if (!reverse && lim.headers==116 && lim.t<=2 && lim.cells+lim.t<=34 &&
+                lim.words<87 && lim.d<=1) {
+            if (!lim.d || lim.t!=2 || !s.t) return;
+            if (s.headers==24) {
+                if ((s.page!=26 && s.page!=28) || s.t!=1) return;
+            } else if (s.headers==52) {
+                if (s.page!=30 || s.t!=1) return;
+            } else if (s.headers==76 || s.headers==80 || s.headers==92) {
+                if (s.page!=29 || !s.marked || (s.headers!=80 && s.t!=2)) return;
+            } else if (s.headers!=116) return;
+        }
+#endif
 #ifdef QR_REVPAIR
         if (lim.headers==76 && s.page==26 && lim.full!=2 &&
                 prefix->price(r,lim.minimum)>lim.t-s.t) return;
@@ -1056,6 +1071,10 @@ struct Tight {
         ++visits;
         auto extend=[&](const Step& t) {
             const auto& e=t.e;
+#ifdef QR_OPENING120
+            if (!reverse && lim.headers==120 && !s.marked &&
+                    e.page!=29 && e.page!=30) return;
+#endif
             Mask common=s.mask&e.mask;
             if ((!s.page && e.page) || (common && s.u>=lim.u)) return;
             int extra=s.t+(e.byte ? int(e.y.size())-1:0);
@@ -1325,6 +1344,9 @@ struct Tight {
             auto& e=t.e;
             int cost=e.byte ? int(e.y.size())-1:0;
             if (cost>v.t || (v.headers==100 && !e.byte)) continue;
+#ifdef QR_OPENING120
+            if (!reverse && v.headers==120 && e.page!=29 && e.page!=30) continue;
+#endif
 #ifdef QR_LAYOUT112
             if (v.headers==112 && !e.byte) continue;
 #endif
@@ -1346,6 +1368,23 @@ struct Tight {
         lim=v;
         visits=0;
         precise=false;
+#ifdef QR_OPENING120
+        // All pre-dot groups belong to 29 and 30 (OPENING120.md).
+        if (!reverse && v.headers==120 && v.cells+v.t<=15 && v.d<=3) {
+            cout<<"Headers 120 reverse 0 visits 0"<<endl;
+            return;
+        }
+#endif
+#ifdef QR_MARK34
+        // The direct S C ending needs three d. Other endings at
+        // 120 still need at least one d for the terminal.
+        if (!reverse && v.t+v.cells<=34 &&
+                ((v.headers==92 && v.d<=3 && v.words<87) ||
+                 (v.headers==120 && v.d<=1))) {
+            cout<<"Headers "<<v.headers<<" reverse 0 visits 0"<<endl;
+            return;
+        }
+#endif
 #ifdef QR_HS
         // With a single excess Byte and one d, a 116-bit prefix
         // must follow ordinary Hanzi and at most one G before S.

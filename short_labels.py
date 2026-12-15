@@ -116,6 +116,12 @@ def check(path, reverse):
         short={z for z in shapes[116] if z.endswith('C') and not z.endswith('SC')
                and sum(c in 'FGT' for c in z)<=1}
         assert short == {'GHSBC','GHSCC','GHSKC','HGSBC','HGSCC','HGSKC','HSBKC','HSKBC'}
+        one116={z for z in shapes[116] if z.endswith('C') and not z.endswith('SC')
+                and sum(c in 'FGT' for c in z)<=2}
+        assert len(one116)==20 and all(z.count('S')==1 for z in one116)
+        assert {z for z in one116 if set(z.split('S')[0])-set('GH')} == {
+            'FSGHC','FSHGC','TSGHC','TSHGC'}
+        print('At 116 with one d and two t,',len(one116),'indirect C exits')
         # Remove direct suffixes B and C, then require K.
         via_k={a for a in shapes[100] if len(a.split("S")[-1])>=2 and "K" in a}
         assert via_k == {a+b for a in "FGT" for b in ("SKC","SKG","SBKB")}

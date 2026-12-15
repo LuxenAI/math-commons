@@ -1,5 +1,14 @@
 # Smaller QR symbols with fixed bytes
 
+**[At least 35 words to the middle dot](MARK_REACH.md).** For
+a forward prefix confined to pages 29 and 30, with no base
+excess beyond strict native pairs and singletons, the first
+34 non-ASCII words cannot contain the required dot. Allowing
+arbitrary switches leaves 3,008,275 queues to check. With
+[120 header bits](OPENING120.md) and at most 15 words on
+these pages, the full interval must spend at least four units
+of base excess.
+
 **[463 bits at Q for UTF-8 followed by Hanzi and one byte page](FORWARD_SWAP.md).**
 The bound covers any number of alternating ordinary and shared Hanzi
 runs between these two Byte segments, with the exceptional middle dot
