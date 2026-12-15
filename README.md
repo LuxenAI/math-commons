@@ -111,6 +111,7 @@ python3 native_room.py
 python3 queue_words.py
 python3 words100.py
 python3 words104.py
+python3 ascii104.py
 python3 end_h.py
 python3 direct16.py
 python3 fourth_join.py

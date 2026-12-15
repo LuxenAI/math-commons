@@ -1050,3 +1050,14 @@ the two stored log digests. The full search commands above rerun the
 exclusions themselves from source. The [160-cell check](out/replay-area-661.txt)
 confirms minimum versions at every level and exact bit prices in 157
 cells. The open cells are 10-L, 10-M and 10-Q.
+
+## The 448-bit Q contact with one ASCII byte
+
+[The full 104-bit endpoint calculation](ASCII104.md) closes row
+441 at 448-Q. Its candidate can be rendered as a real 448-bit
+expanded symbol, but the corresponding strict optimum needs 1,247
+middle-width bits. Version 10-Q holds only 1,232. The stronger test
+uses the first high word to show that a leading implicit declaration
+discount is unavailable. The [reader and arithmetic checks](out/replay-ascii104.txt)
+cover this contact. Ruling out a whole price still requires all the
+other rows and the GB2312 checks.

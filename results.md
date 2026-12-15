@@ -34,6 +34,12 @@ least 681 bits, up from 659. The [10-L to 5-L example](681_L.md)
 attains 681 using two Hanzi segments. At the start of the final
 page the one-segment order needs at least five unmatched bytes.
 
+**[Why one 448-bit candidate misses version 10-Q](ASCII104.md)**
+The [expanded symbol](out/ascii104/expanded.png) fits version 5-Q.
+The [strict symbol](out/ascii104/base.png) needs 1,247 bits at middle
+count widths, 15 over version 10-Q capacity. The new lower bound
+excludes the whole set of contacts with the same relevant counts.
+
 **[Two improved version 10 lower bounds](ENDPOINTS.md#excluding-660-bits-at-l)**
 For an optimized base first fitting version 10, the expanded price
 is now bounded between **661 and 681 at L** and **549 and 554 at M**.

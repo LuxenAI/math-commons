@@ -1153,11 +1153,20 @@ struct Tight {
 #ifdef QR_DOT_SOURCE
 #include "dot_source.inc"
 #endif
+#ifdef QR_ASCII104
+#include "ascii104.inc"
+#endif
 #ifdef QR_HKS32
     // H (or a one-cell S), K, the marked S, then one assignment.
     // HKS32.md uses only upper limits on the retained counts.
     bool excludesHKS32(const State& s) const {
-        return !reverse && lim.headers==104 && !lim.t && !lim.ascii &&
+        bool noRotation=!lim.ascii;
+#ifdef QR_ASCII104
+        // The ASCII can only belong to C. HKS32 already allows low
+        // rotations in C with the full 32-character allowance.
+        noRotation=noRotation || (byteASCII104(lim) && lim.words+lim.ascii<=32);
+#endif
+        return !reverse && lim.headers==104 && !lim.t && noRotation &&
                lim.cells<=23 && lim.words<=32 && lim.d<=7 &&
                s.headers==52 && s.page==20 && s.mode==8 && !s.marked;
     }
@@ -1991,6 +2000,9 @@ struct Tight {
                     if (initialPage==26 && d==lim.d && extra!=lim.t) return;
 #endif
                 }
+#ifdef QR_ASCII104
+                if (e.byte && e.x.size()==z.size() && costly104(d,k)) return;
+#endif
 #ifdef QR_MIDDLE
                 if (precise && !lim.ascii) {
                     // Exact h,b,t. The unobserved cells can only increase K
