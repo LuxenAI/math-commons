@@ -21,9 +21,10 @@ EXPECTED = (
     (-344,-300,-256,-212,-168,-124,-80,-36,8,52,80,114,142,176,204))
 
 
-def intervals(b,cap=CAP,other=None,scale=1,penalty=1):
+def intervals(b,cap=CAP,other=None,scale=1,penalty=1,*,parity=False):
     """Maximize scale times copy bits less penalty times paired bits.
 
+    With parity enabled split states by the low bit of the price difference.
     The queue at level k exhausts all words of one byte before k advances.
     """
     if other is None:
@@ -33,13 +34,13 @@ def intervals(b,cap=CAP,other=None,scale=1,penalty=1):
     x,r = copy(((0,0,0),),'”',bytes.fromhex('a1b1'),other)
     y = 25+HEADER[13][b]
     row = defaultdict(dict)
-    row[1][START,r] = scale*x-penalty*y,'”',bytes.fromhex('a1b1'),y
+    row[1][START,r,(x-y)%2 if parity else 0] = scale*x-penalty*y,'”',bytes.fromhex('a1b1'),y
     ends = {}
     for k in range(1,cap+1):
         todo = deque(row[k])
         while todo:
-            v,r = todo.popleft()
-            diff,text,raw,bits = row[k][v,r]
+            v,r,d = todo.popleft()
+            diff,text,raw,bits = row[k][v,r,d]
             a,h,p,q = v
             for z,u,c,w in edges.get(v,()):
                 assert z==len(w)-1
@@ -48,15 +49,16 @@ def intervals(b,cap=CAP,other=None,scale=1,penalty=1):
                 e,m = u[:2]
                 dy = 12*(e!=a)+HEADER[m][b]*((e,m)!=(a,h))+(8*len(w) if m==4 else 13)
                 dx,r2 = copy(r,c,w,other)
-                key = u,r2
+                key = u,r2,(d+dx-dy)%2 if parity else 0
                 score = diff+scale*dx-penalty*dy
                 if score>row[k+z].get(key,(-INF,))[0]:
                     row[k+z][key] = score,text+c,raw+w,bits+dy
                     if not z:
                         todo.append(key)
-        paths = [path for (v,r),path in row[k].items() if v==END]
-        if paths:
-            ends[k] = max(paths)
+        for (v,r,d),path in row[k].items():
+            if v==END:
+                tag = (k,d) if parity else k
+                ends[tag] = max(path,ends.get(tag,(-INF,)))
         row[k].clear()
     return ends
 

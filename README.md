@@ -1,5 +1,8 @@
 # Exact-payload QR lab
 
+The [26-H price bound](GAP_H.md) settles the last bit with a
+parity check at the minimum two-version byte gap.
+
 For the fewest bytes above the scalar count needed to save
 [one version](GAP_SAVINGS.md) or [two versions](GAP_TWO.md),
 see the new bounds and [verification log](out/replay-gap-two.txt).
@@ -91,6 +94,7 @@ python3 verify_lengths.py
 python3 gap_savings.py
 python3 gap_versions.py
 python3 gap_two.py
+python3 gap_h.py
 python3 verify_gap.py
 python3 short_lead.py
 python3 short_prices.py

@@ -1,5 +1,13 @@
 # Smaller QR symbols with fixed bytes
 
+**[Sharp 4,765-bit price at 26-H](GAP_H.md)**
+
+At the smallest byte gap for a two-version drop at H, the
+[28-H input](out/gap-h/previous.png) fits [26-H](out/gap-h/paired.png)
+with exactly three bits to spare. An odd-price exclusion proves
+a fourth spare bit impossible. Both readers accepted the same
+503 characters, with all 542 raw bytes recovered by the C++ reader.
+
 **[The first two-version reductions](GAP_TWO.md)**
 
 A byte count exceeding the Unicode scalar count by 39 first allows
