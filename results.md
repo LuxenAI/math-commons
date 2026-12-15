@@ -25,12 +25,12 @@ accounts for 110 bits beyond the retained interval. The
 [other count widths](CUT_WIDTHS.md) give exact prices of 360 and
 384 bits at versions 10–26 and 377 and 401 at versions 27–40.
 
-**[A necessary final assignment at version 10-L](FORWARD_L.md).**
-In the four-segment order UTF-8 ط, shared Hanzi ·, ordinary
-Hanzi, then one single-byte assignment with no ASCII, at least
-675 bits are necessary. Any improvement on 681 bits in this
-family must finish on ECI 22. The verifier checks the 681-bit
-control and excludes all 18 other pages through 680.
+**[An exact 681-bit minimum for one order at version 10-L](FORWARD_L.md).**
+Start with UTF-8 ط, then shared Hanzi ·, then ordinary Hanzi,
+then a declared single-byte page with no ASCII. Exhausting this order
+through 680 bits leaves no solution. [The 681-bit encoding](681_L.md)
+ends on ECI 22 and takes the grid from 57×57 to 37×37. The same base
+text and bytes cost 2,188 bits at version 10-L.
 For [the opposite order](SWAP_L.md), with the two Hanzi roles
 reversed and optional ASCII ends, at least 666 bits are necessary.
 

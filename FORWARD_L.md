@@ -1,4 +1,4 @@
-# A necessary final page for a version 10-L construction
+# A sharp 681-bit bound for the direct version 10-L family
 
 Use the [paired Model 2 comparison](README.md) with identical Unicode
 text, complete raw bytes and correction level L. The base first fits
@@ -11,9 +11,9 @@ version 10. Consider expanded spellings with these four segments.
 | Ordinary Hanzi | 29 | Any g ≥ 1 cells |
 | Byte | C | Any m ≥ 1 non-ASCII words on one declared single-byte page |
 
-**The minimum narrow price in this family is between 675 and 681 data
-bits. Any candidate through 680 bits must use ECI 22.** The
-[681-bit example](681_L.md) uses that page. The lower bound leaves
+**The exact minimum narrow price in this family is 681 data bits.**
+The [681-bit example](681_L.md) attains it with ECI 22 and moves
+from 10-L to 5-L. The bound leaves
 other starts, ASCII extensions and segment orders open. Historical
 priority is unverified.
 
@@ -24,10 +24,11 @@ Run `PYTHONPATH=.deps:. python3 -B forward_l.py` after setup. The
 temporary directory. It includes the catalogue reader, assignment
 discount update, pair and potential checks and synchronized parser
 from [the Q traversal](forward_swap.cpp). See the
-[initial exclusion](out/replay-forward-l.txt) and
-[additional exact prices](out/replay-forward-l-extra.txt) for
-counts and elapsed times. To repeat just the latter, including
-the control, use the same command with `--slices 669 674`.
+[initial exclusion](out/replay-forward-l.txt),
+[669–674 replay](out/replay-forward-l-extra.txt) and
+[675–680 replay](out/replay-forward-l-top.txt) for counts and
+elapsed times. To repeat either exact range including its control,
+use the same command with `--slices 669 674` or `--slices 675 680`.
 
 The 681 control has base prices 1,860 and 2,188 bits and moves from
 10-L to 5-L. Both readers check the same text and the binary reader
@@ -51,17 +52,23 @@ search after the eleven elementary exclusions below.
 | 22 | 672 | 15,111,004 | 259,626 | 3 | 26 | 0 |
 | 22 | 673 | 3,154,180 | 10,485 | 0 | 0 | 0 |
 | 22 | 674 | 16,563,044 | 548,495 | 10 | 29 | 0 |
+| 22 | 675 | 17,045,613 | 297,309 | 6 | 11 | 0 |
+| 22 | 676 | 9,423,230 | 48,956 | 0 | 0 | 0 |
+| 22 | 677 | 29,670,316 | 1,008,328 | 31 | 187 | 0 |
+| 22 | 678 | 29,067,988 | 912,052 | 6 | 392 | 0 |
+| 22 | 679 | 26,627,523 | 349,849 | 1 | 3 | 0 |
+| 22 | 680 | 38,475,931 | 1,142,875 | 33 | 143 | 0 |
 | 22 control | 681 | 8,062,678 | 3 | 3 | 41 | 1 |
 
-For 669–674 the checker takes all count profiles at each exact
-price after the count cover below. There are eleven profiles.
+For 669–680 the checker takes all count profiles at each exact
+price after the count cover below. There are 24 profiles.
 For each, g and m are fixed. Early closure is still allowed with
 the full remainder made of identities. These rows and the
 681 control use the synchronized circular test described below.
 The other rows use the original circular test.
 
-For a further ECI 22 calculation the optional arguments
-`--extend 675 15 22 1` check a 675-bit ceiling for g from 15
+For a partial ECI 22 calculation the optional arguments
+`--extend 672 15 22 1` check a 672-bit ceiling for g from 15
 through 22 in one part. A partial range cannot raise the family
 bound by itself. Splitting a range into more parts partitions by
 a deterministic function of the queue after 15 G cells. Every

@@ -16,9 +16,19 @@ from v10_681 import C, G, QUEUE, example
 
 X, Z = capacity(9, 'L')+1, capacity(10, 'L')
 SEARCH = (4, 7, 9, 15, 21, 22, 23, 24)
-THROUGH = 674
+THROUGH = 680
 # Split the largest price slices by their queue at the fifteenth G word.
-PARTS = {(669, 24): 2, (672, 23): 3, (674, 25): 4}
+PARTS = {
+    (669, 24): 2, (672, 23): 3, (674, 25): 4,
+    (675, 22): 3,
+    (676, 27): 3,
+    (677, 24): 8,
+    (678, 21): 4,
+    (678, 29): 8,
+    (679, 26): 8,
+    (680, 23): 8,
+    (680, 31): 2,
+}
 
 
 def counts():
@@ -202,7 +212,7 @@ def verify(folder, extension, slices):
         if first <= price <= last:
             check(22, price, g, g, PARTS.get((price, g), 1), exact=True)
     if not slices:
-        print('Direct order requires at least', last+1, 'bits.', flush=True)
+        print('The direct order has exact minimum', last+1, 'bits.', flush=True)
 
 
 if __name__ == '__main__':
