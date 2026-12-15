@@ -8,7 +8,7 @@ from subprocess import check_output, run
 from tempfile import TemporaryDirectory
 
 from larger import TMP, tables
-from mappings import HANZI, alphabet, units
+from mappings import CODECS, HANZI, alphabet, clean, units
 from optimize import HEADER, capacity
 from pair_l import DOT, catalogue, checked_distances, reverse_seed
 from reverse_hanzi import shared_tail
@@ -24,7 +24,8 @@ SURVIVORS = {
 }
 
 
-def profiles(level, cap):
+def profiles(level, cap, kind='none'):
+    """Include Byte ASCII or ASCII end segments at the largest possible allowance."""
     x, z = capacity(9, level)+1, capacity(10, level)
     headers = 3*12 + 2*HEADER[4][0] + HEADER[13][0]
     assert headers == 76
@@ -33,22 +34,104 @@ def profiles(level, cap):
         for h in range(1, (data-8*m)//13+1):
             for b in range(2, (data-8*m-13*h)//8+1):
                 n = m+2*h+b
-                assert n < 256
+                q = data-8*(m+b)-13*h
+                assert n < 128 and n+3*q//10 < 256
+                if q < {'none': 0, 'byte': 8, 'neutral': 18}[kind]:
+                    continue
                 for s in range((b+3)//4, b//2+1):
                     g = 8*n + 24*(m+h+s)
                     excess = h+b-s
-                    d = (8*n+15*excess-4*x+3*z-4*((g-x)%3))//15
-                    # An implicit base plan may bypass rounded repricing.
-                    # Admit every d when the direct implicit copy reaches x.
-                    if 8*n + 12*(m+h+s) + excess >= x:
-                        d = excess
-                    if d < 0 or g < x:
+                    v = 8*n+15*excess-4*x+3*z
+                    if kind == 'neutral':
+                        if g+q < x:
+                            continue
+                        bound = v+q+5*((q-18)//8)
+                    else:
+                        # The rounded expression is nondecreasing in a.
+                        a = q//8 if kind == 'byte' else 0
+                        if g+8*a < x:
+                            continue
+                        bound = v+13*a
+                        if a <= 4:
+                            bound = v+8*a-4*((g+8*a-x)%3)
+                    reserve = 3*max(0, b-3*s)
+                    d = min(excess, bound//15)-reserve
+                    if d < 0:
                         continue
                     assert m <= MAX_WORDS
-                    reserve = 3*max(0, b-3*s)
                     # The pass test checks this floor for overflow alone.
-                    if d >= reserve and m >= MIN_OVERFLOW:
-                        yield m, h, b, s, excess-reserve, min(d, excess)-reserve
+                    if m >= MIN_OVERFLOW:
+                        yield m, h, b, s, excess-reserve, d
+
+
+def check_endpoints():
+    """Verify the per-segment accounting and equality in the endpoint lemma."""
+    from emit import render, stream
+    from guess import agrees
+    from optimize import certify, solve
+    from projection import floor
+
+    for c in map(chr, range(128)):
+        if clean(c):
+            assert set(units(c)) == set(CODECS)
+            assert set(units(c).values()) == {c.encode()}
+    assert all(units(c).get(29) == x for c, x in HANZI.items())
+    assert agrees(bytes(range(128)), -3)
+    for n in range(1, 256):
+        bodies = {1: (10*n+2)//3, 2: (11*n+1)//2, 4: 8*n, 8: 13*n, 13: 13*n}
+        for mode, body in bodies.items():
+            small, middle, _ = HEADER[mode]
+            assert middle >= small
+            if mode in (1, 2):
+                assert small+body >= 18 and 3*body >= 10*n
+                assert 4*small-3*middle+body <= 13*n
+                continue
+            # A declared plan uses ECI 29 for Hanzi, even if this particular
+            # segment does not pay a new declaration. Convert its singleton.
+            narrow = HEADER[4][0]+16 if mode == 13 and n == 1 else small+body
+            for paid in (0, 12):
+                delta = 12-paid
+                cost = 4*(narrow+paid)-3*(middle+body+paid)+delta
+                assert cost <= (8 if mode == 4 else 31)*n
+
+    for left, right in [('123', ''), ('', '123'), ('123', '456')]:
+        text = left+'ط'+right
+        raw = text.encode(CODECS[24])
+        plan = [(24, 4, bytes([0xd8]))]
+        if left:
+            plan.insert(0, (0, 1, left.encode()))
+        if right:
+            plan.append((24, 1, right.encode()))
+        q = 24*(len(plan)-1)
+        x, z = (solve(text, raw, k, False).bits for k in (0, 1))
+        assert (x, z) == (32+q, 40+q)
+        assert (x, z) == (floor(text, raw, 0), floor(text, raw, 1))
+        assert 4*x-3*z == 8+q
+        version, best, _ = certify(text, raw, 'L', False)
+        assert version == 1 and best.bits == len(stream(1, plan)) == x
+        render(text, raw, 'L', 1, plan)
+        print('Endpoint equality', text, raw.hex(), 'X', x, 'Z', z, 'Q', q)
+
+    # Also exercise mixed Byte and Numeric ends, with an unmarked
+    # leading Byte segment and a final Byte segment retaining ECI 24.
+    text = 'a123ط456z'
+    raw = text.encode(CODECS[24])
+    plan = [(0, 4, b'a'), (0, 1, b'123'), (24, 4, bytes([0xd8])),
+            (24, 1, b'456'), (24, 4, b'z')]
+    x, z = (solve(text, raw, k, False).bits for k in (0, 1))
+    assert (x, z) == (floor(text, raw, 0), floor(text, raw, 1)) == (96, 104)
+    q = 2*(20+24)
+    assert 4*x-3*z <= 8+q and len(stream(1, plan)) == 32+q
+    version, best, _ = certify(text, raw, 'L', False)
+    assert version == 1 and best.bits == x
+    render(text, raw, 'L', 1, plan)
+
+
+def implicit_rule(page, x, y, root):
+    """Reverse C spelling in a fully implicit base plan, ignoring guesses."""
+    c = y.decode(CODECS[page])
+    a = x[::-1]
+    return a == units(c).get(root) or (len(a) == 2 and a in (units(c).get(20), HANZI.get(c)))
 
 
 def budgets(rows):
@@ -306,7 +389,7 @@ def minimum(root, kind, partial):
     return inf
 
 
-def finish(rows, survivors):
+def finish(groups, survivors):
     # The two actual successes in the relaxed search serve as positive
     # controls for both directions. Each can align before charging width.
     assert survivors == SURVIVORS
@@ -319,42 +402,61 @@ def finish(rows, survivors):
         twos = minimum(root, 'twos', partial)
         assert (e, h, t, ds, w, du, twos) == (9, 2, 1, 1, 43, 5, 13)
         print('Aligned UTF control', u, 'minimum d', du, 'minimum two-byte words', twos)
-        for level, group in rows.items():
-            possible = [(b, s) for m, n, b, s, excess, d in group
-                        if n == h and excess >= e+t and d >= ds+du
-                        and m+2*d >= w+2*(ds+du)]
-            expected = [(36, 13), (35, 12), (34, 12), (33, 11), (32, 11), (30, 10)]
-            assert possible == (expected if level == 'L' else [])
-            assert all(b > 4*s-2*twos for b, s in possible)
+        for kind, rows in groups.items():
+            for level, group in rows.items():
+                possible = [(b, s) for m, n, b, s, excess, d in group
+                            if n == h and excess >= e+t and d >= ds+du
+                            and m+2*d >= w+2*(ds+du)]
+                expected = {'none': [(36, 13), (35, 12), (34, 12),
+                                     (33, 11), (32, 11), (30, 10)],
+                            'byte': [(33, 11)], 'neutral': []}
+                assert possible == (expected[kind] if level == 'L' else [])
+                assert all(b > 4*s-2*twos for b, s in possible)
 
 
 def verify(folder):
     table, words = folder/'catalogue', folder/'words'
     graph, limits, binary = folder/'graph', folder/'limits', folder/'utf8-76'
+    check_endpoints()
+    run(['g++', '-std=c++20', '-O3', 'utf8_76.cpp', '-o', binary], check=True)
     tables(table)
     shared, pages = catalogue(table)
     assert all(x[-1] != 0xa4 for x, y, _ in shared if y == DOT)
-    assert not any(len(x) > len(y) and x.endswith(y) for x, y, _ in shared)
+    assert not any(len(x) > len(y) and (x.endswith(y) or x.startswith(y)) for x, y, _ in shared)
+    assert not any(len(x) < len(y) and y.endswith(x) for x, y, _ in shared)
+    assert set(pages).isdisjoint(units('\ufeff'))
     write_words(shared, words)
+
+    candidates = {}
+    seed = reverse_seed(shared)
+    for page, data in pages.items():
+        rules = [(x[::-1], y, d) for x, y, d in data if min(x) >= 128]
+        _, pairs = checked_distances([(x, y[0], d) for x, y, d in rules])
+        if seed in pairs:
+            candidates[page] = rules
+            for root in (3, 26):
+                subset = [(x, y[0], d) for x, y, d in rules if implicit_rule(page, x, y, root)]
+                _, implicit = checked_distances(subset)
+                assert seed not in implicit
+    assert set(candidates) == {7, 21, 22, 23}
+    print('No implicit reverse C page for Latin-1 or UTF-8')
 
     for level, version in zip('LMQH', (5, 5, 6, 6)):
         assert capacity(version-1, level) <= CEILINGS[level] < capacity(version, level)
-    rows = {level: list(profiles(level, cap)) for level, cap in CEILINGS.items()}
-    groups = {level: budgets(data) for level, data in rows.items()}
-    maxima = {level: max(group.values()) for level, group in groups.items()}
+    groups = {kind: {level: list(profiles(level, cap, kind)) for level, cap in CEILINGS.items()}
+              for kind in ('none', 'byte', 'neutral')}
+    rows = groups['none']
+    maxima = {level: max(budgets(data).values()) for level, data in rows.items()}
     print('Maximum weights', maxima, flush=True)
     assert maxima == {'L': 59, 'M': 58, 'Q': 52, 'H': 54}
     all_limits = budgets(row for group in rows.values() for row in group)
     assert max(e for h, e, t in all_limits) == 25
+    extra = budgets(row for kind in ('byte', 'neutral')
+                    for group in groups[kind].values() for row in group)
+    assert (len(extra), len(all_limits)) == (956, 1066)
+    assert all(w <= all_limits.get(key, 0) for key, w in extra.items())
+    print('ASCII budgets dominated', len(extra), 'of', len(all_limits), 'keys', flush=True)
 
-    candidates = {}
-    for page, data in pages.items():
-        rules = [(x[::-1], y, d) for x, y, d in data if min(x) >= 128]
-        _, pairs = checked_distances([(x, y[0], d) for x, y, d in rules])
-        if reverse_seed(shared) in pairs:
-            candidates[page] = rules
-    assert set(candidates) == {7, 21, 22, 23}
-    run(['g++', '-std=c++20', '-O3', 'utf8_76.cpp', '-o', binary], check=True)
     for page, rules in sorted(candidates.items()):
         assert passes(rules, False, MAX_WORDS, None, edges_for=contained,
                       states=STATES) == inf
@@ -378,7 +480,7 @@ def verify(folder):
                      for q, u, h, d, w in [line.split()]}
         print('Page', page, 'survivors', len(survivors), flush=True)
         if page == 22:
-            finish(rows, survivors)
+            finish(groups, survivors)
         else:
             assert not survivors
     print('Verified C S UTF-8 lower bounds', {k: v+1 for k, v in CEILINGS.items()})

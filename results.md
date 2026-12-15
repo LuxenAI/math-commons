@@ -48,7 +48,8 @@ rules out strings that reach back into UTF-8.
 **[Three segments ending in UTF-8](UTF8_76.md)** cost at least
 687, 575, 505 and 441 bits at L, M, Q and H when the base needs
 version 10. This covers a declared single-byte page, shared Hanzi
-with the middle dot and UTF-8 in that order, without ASCII.
+with the middle dot and UTF-8 in that order. ASCII is allowed
+in both Byte segments and in additional ASCII-only end segments.
 At Q and H the result rules out version 5 for that order. The
 bounds have no matching examples yet.
 
