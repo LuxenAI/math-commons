@@ -18,6 +18,9 @@ allows intermediate positions to differ anywhere in the symbol.
 The [whole-symbol count bound](COUNT_FLOOR.md) compares against the
 expanded optimizer for words admitting declared copies. The
 [queue analysis](QUEUE_FLOOR.md) proves at least 14 essential declarations.
+The [two-sided cost proof](QUEUE_MEET.md) gives the sharp 1,094-bit
+threshold for differing boundaries and transfers the [price extrema](PAIRED_BITS.md)
+to all starting versions.
 
 Private reconstruction on a fresh workspace. The earlier private history
 was unavailable here. This checkout is standalone. Start with
@@ -44,6 +47,10 @@ python3 block_floor.py
 python3 paired_versions.py
 python3 count_floor.py
 python3 queue_floor.py
+python3 queue_audit.py
+python3 queue_meet.py
+python3 boundary_example.py
+python3 paired_bits.py
 python3 lead_three.py
 python3 lead_three_exact.py
 python3 aggregate_bound.py

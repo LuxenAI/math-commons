@@ -7,6 +7,23 @@ becomes [25-L](out/pulse-exit/exit-34-L-paired.png). The independent
 joint lower bound is 10,174 bits for versions 10–26. Both readers
 pass, with 34 data bits left.
 
+**[A sharp 1,094-bit threshold](QUEUE_MEET.md)**
+
+Changing character boundaries between these readers needs at least
+1,094, 1,168 and 1,218 bits at narrow, middle and wide widths.
+A [33-character example](out/boundary/divergent-L.png)
+attains each bound. The smallest grids admitting a change are 7-L, 8-M,
+10-Q and 12-H. This measures the mechanism. The same input needs
+only 764 bits with [matching boundaries](out/boundary/aligned-L.png).
+
+**[All starting-version price extrema transfer](PAIRED_BITS.md)**
+
+The minimum prices for the expanded and paired optimizers coincide
+when minimized over all inputs in each starting-version class.
+The [table](out/paired-bits.csv) gives 157 exact prices. Version
+10 remains open at L, M and Q. Every divergent price bound is at
+least 256 bits above a verified example in the same class.
+
 **[Seven exact fills in smaller grids](LEAD_THREE_EXACT.md)**
 
 One 196-character text fills 18-L, 21-M, 25-Q and 30-H exactly.
