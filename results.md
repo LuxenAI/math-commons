@@ -26,7 +26,8 @@ P is the [periodic lower bound](PERIOD.md). The
 29×29 to 25×25.
 
 **[How many native words fit](NATIVE_ROOM.md)**
-At most four out of 14 final singleton words can use native mode
+For a direct forward exit after the exceptional dot, at most
+four out of 14 final singleton words can use native mode
 in the corresponding strict text. A queue of entirely high bytes
 lowers this to two. Both caps are attained locally. Applying the
 test at 10-Q reduced visits from 801,545,335 to 379,497,822 across
@@ -154,6 +155,11 @@ preserves the 681-bit minimum. With a second dot it takes at least
 684 bits. The [checks](out/replay-forward-l-many.txt) give sharp
 local thresholds of 17 UTF-8 bytes before two dots and 21 before
 two adjacent initial dots.
+The [remaining prefix case](FORWARD_L_PREFIX.md) also takes
+at least 684 bits. This settles the 681-bit minimum with the dot
+anywhere in the shared segment. At or below 683 bits the shared
+segment must start with its only dot. The [replay](out/replay-forward-l-prefix.txt)
+checks 55,983 final parses in the remaining case.
 For [the opposite order](SWAP_L.md), with the two Hanzi roles
 reversed and optional ASCII ends, at least 673 bits are necessary.
 
