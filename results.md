@@ -4,6 +4,18 @@
 Select a price to see its verified H symbols. The 16 examples
 cover every attainable cell across the three count widths.
 
+**[A sharp repeating lower bound](PERIOD.md)**
+For a spelling that needs an unavailable strict Hanzi cell, count t
+extra bytes beyond one per Byte-mode scalar. At t = 1 the minimum
+cost is 182, 208 or 210 bits depending on count width. Each further
+step adds **16, 8, 8 bits** in a repeating cycle. For t = 6 at Q,
+[312 bits](out/period/t6-Q-base.png) fall to
+[238](out/period/t6-Q-expanded.png), from 33×33 to 29×29.
+At 26-L the [1,009 example](out/period/26-L-max.png) fills the
+symbol exactly and the [base](out/period/26-L-max-base.png)
+requires version 27. See the [checks](out/replay-period.txt)
+for all four levels and the version-40 limits.
+
 **[The first Hanzi choice outside the base table](UNIT_FLOOR.md)**
 With a strict spelling available and no restriction on segment
 order, the minimum price for an incompatible Hanzi spelling is
