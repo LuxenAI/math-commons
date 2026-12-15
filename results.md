@@ -4,6 +4,15 @@
 Select a price to see its verified H symbols. The 16 examples
 cover every attainable cell across the three count widths.
 
+**[An eight-bit gap above the periodic minimum](PERIOD_GAP.md)**
+For t ≥ 1 an input-optimal spelling that needs an incompatible
+Hanzi cell has price P or at least P + 8. Both are sharp. This
+excludes seven previous endpoints when both spellings must fit.
+A [273-bit candidate](out/period-gap/2-L-candidate.png) shrinks
+to [272 bits](out/period-gap/2-L-minimum.png), saving 25.7% of
+the grid at L. Both optimizers reach 272. The [replay](out/replay-period-gap.txt)
+checks eleven version changes on two readers.
+
 **[A strict price forced by equality](PERIOD_FIT.md)**
 For eight copies of 😀 then `ط··”¤§¤Гø`, [552 bits at 8-H](out/period-fit/double-H-base.png)
 fall to [454 bits at 6-H](out/period-fit/double-H-expanded.png).
