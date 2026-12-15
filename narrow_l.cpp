@@ -797,10 +797,26 @@ struct Tight {
             last[i][1].t=1;
         }
     }
+#ifdef QR_FIND35
+    array<bitset<65536>,2> dotSources;
+    static bool source(const string& x) {
+        return x.find(char(0xb7))!=string::npos || x.find("\x81\x74")!=string::npos ||
+               x.find("\x82\x56")!=string::npos;
+    }
+    static int pairCode(const string& x,int i) {
+        return 256*(unsigned char)x[i]+(unsigned char)x[i+1];
+    }
+#endif
     void add(Edge e, int mode) {
         bool h=e.x.size()==2 && (e.mask&(1u<<29)) && nativeRow(e.x,reverse);
         e.k=e.x.size()==2 && (e.mask&(1u<<20));
         e.d=int(e.x.size())-1-h-e.k;
+#ifdef QR_FIND35
+        if (!reverse && (e.page==20 || e.page==28) && !e.d && e.y.size()==2 && source(e.y)) {
+            if (e.x.size()!=2) throw runtime_error("Unexpected mixed dot source");
+            dotSources[e.page==28].set(pairCode(e.x,0));
+        }
+#endif
         indexWord(e);
         if (e.page && e.y.size()>e.x.size()) start.push_back({e,mode});
         fixed[e.page][e.x].push_back({e,mode});
@@ -1316,6 +1332,33 @@ struct Tight {
                 all_of(r.begin(),r.end(),[](unsigned char c){return c>=128;})) {
             if (zero35[s.page].empty()) buildZero(s.page);
             if (!span37::allows(zero35[s.page],r,lim.words-s.count)) return;
+        }
+#endif
+#ifdef QR_FIND35
+#if defined(QR_ONE) && defined(QR_ROTATED38)
+        // A second declaration before S would force a direct C exit,
+        // excluded by the three-d bounds. Reserve one d for closure.
+        if (!reverse && lim.headers==100 && s.headers==24 && s.page==26 &&
+                lim.d-s.d<=3 && lim.u-s.u<=1 && lim.ascii-s.ascii<=4 &&
+                lim.words-s.count<(lim.u==s.u ? 38:37)) {
+            if (lim.d<=s.d || !toDot(r,lim.t-s.t,lim.d-s.d-1)) return;
+        }
+#endif
+        // Only B7, 8174 and 8256 can supply the marked B7 in S.
+        if (!reverse && !s.marked && s.headers+52==lim.headers &&
+                (s.page==20 || s.page==28) && lim.d-s.d==4 &&
+                lim.ascii==s.ascii && lim.u==s.u && lim.words-s.count<=36 &&
+                !source(r)) {
+            int room=s.mode==8 ? lim.cells-s.pairs-1 : lim.t-s.t;
+            int limit=room*(s.page==20 && s.mode==4 ? 3:2);
+            if (int(r.size())>=limit) {
+                bool hit=false;
+                for(int i=1;i<limit;i++) if(dotSources[s.page==28][pairCode(r,i-1)]) {
+                    hit=true;
+                    break;
+                }
+                if (!hit) return;
+            }
         }
 #endif
         // When every later word belongs to a final singleton page,
