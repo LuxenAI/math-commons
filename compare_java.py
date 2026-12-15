@@ -39,14 +39,18 @@ def download():
     return os.pathsep.join(paths)
 
 
-def grids(text):
+def grids(text, level='Q'):
     # Only the text is given to either public encoder. No private
     # text or bytes leave this machine.
-    result=run(['java','--class-path',download(),'Compare.java'],
+    result=run(['java','--class-path',download(),'Compare.java',level],
                input=text.encode('utf8'),capture_output=True,check=True)
     lines=iter(result.stdout.decode('ascii').splitlines())
     for engine in ('ZXing','Nayuki'):
-        n=int(next(lines))
+        size=next(lines)
+        if size=='WriterException':
+            yield engine,None,None,None,None
+            continue
+        n=int(size)
         width=n+2*BORDER
         rows=[]
         modules=Image.new('L',(width,width),255)

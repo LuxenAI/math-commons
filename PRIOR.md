@@ -122,3 +122,27 @@ This distinction matters for choosing the objective. These tests
 compare two releases on two inputs. They give no evidence about
 the date of any mathematical discovery, and the ZXing outcomes
 apply only to the tested encoder and reader versions.
+
+## Two text-only encoders on the periodic equality paths
+
+Use `python3 compare_period.py` with the Java prerequisites above.
+The lab encoder preserves the full input on the
+[double-dot examples](PERIOD_FIT.md). The [projection](PROJECTION.md)
+also returns 198 and 454 bits at the narrow counts. For each Java
+encoder pass just the text and correction level. All resulting QR
+grids were checked locally. See the [hex replay](out/replay-compare-period.txt).
+
+| t, level | Encoder | Width | Payload bytes | C++ text | JS text |
+|---|---|---:|---:|---|---|
+| 2, Q | Expanded | 29 | 13 | Matches | Matches |
+| 2, Q | ZXing Compact | 25 | 10 | Differs | Matches |
+| 2, Q | Nayuki optimal | 25 | 19 | Matches | Matches |
+| 26, H | Expanded | 41 | 45 | Matches | Matches |
+| 26, H | ZXing Compact | — | — | WriterException | No symbol |
+| 26, H | Nayuki optimal | 41 | 51 | Matches | Matches |
+
+Both Java optimizers use different bytes whenever they produce
+a symbol here. At Q, both meet the smaller version 2 capacity
+for their own bytes. These tests concern two specific versions
+of the text interfaces. They do not establish priority for the
+periodic theorem.

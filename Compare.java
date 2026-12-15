@@ -19,11 +19,22 @@ class Compare {
 
     public static void main(String[] args) throws Exception {
         String input=new String(System.in.readAllBytes(), StandardCharsets.UTF_8);
-        var matrix=Encoder.encode(input, ErrorCorrectionLevel.Q,
-                Map.of(EncodeHintType.QR_COMPACT, true)).getMatrix();
-        print(matrix.getWidth(),(x,y)->matrix.get(x,y)==1);
-        var segments=QrSegmentAdvanced.makeSegmentsOptimally(input, QrCode.Ecc.QUARTILE,1,40);
-        var qr=QrCode.encodeSegments(segments,QrCode.Ecc.QUARTILE,1,40,-1,false);
+        var level=ErrorCorrectionLevel.valueOf(args.length==0 ? "Q" : args[0]);
+        var ecc=switch(level) {
+            case L -> QrCode.Ecc.LOW;
+            case M -> QrCode.Ecc.MEDIUM;
+            case Q -> QrCode.Ecc.QUARTILE;
+            case H -> QrCode.Ecc.HIGH;
+        };
+        try {
+            var matrix=Encoder.encode(input, level,
+                    Map.of(EncodeHintType.QR_COMPACT, true)).getMatrix();
+            print(matrix.getWidth(),(x,y)->matrix.get(x,y)==1);
+        } catch (com.google.zxing.WriterException error) {
+            System.out.println("WriterException");
+        }
+        var segments=QrSegmentAdvanced.makeSegmentsOptimally(input, ecc,1,40);
+        var qr=QrCode.encodeSegments(segments,ecc,1,40,-1,false);
         print(qr.size,qr::getModule);
     }
 }
