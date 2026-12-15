@@ -125,3 +125,29 @@ prefix price gives an upper bound on the byte charge for every byte
 in that queue. Adding each possible following header gives a test
 of the whole supplier bound. All 7,899,738 narrow and 5,173,278
 middle comparisons pass. See `out/replay-supplier-checks.txt`.
+
+## Middle-width exclusion
+
+The middle count widths require at least **1,005 bits**, including
+the shared dot, the Shift JIS crossing at minimum excess and the
+return to alignment. Only this family is covered. The [grouped
+input](PROJECTION.md#an-adjacency-example) costs **1,102** at
+these widths. The minimum grid remains version 11-H since the
+capacity of 10-H is 976 and 11-H holds 1,120 bits.
+
+Run `python3 shift_channels.py --band 1`. Use the table above with
+the middle Shift JIS costs. Relative to the lowest cost of 440,
+the five offsets are 32, 0, 43, 0 and 43 bits. For each of the
+three base spellings of the dot the prefix exclusions therefore
+run through 350, 382, 339, 382 and 339 bits respectively. In the
+second and fourth cases the full price is at least
+
+    383 + 43 + 440 + 139 = 1,005.
+
+The other three use a larger crossing cost by the same amount
+that the prefix exclusion decreases. The 15 tests made 71,592,612
+calls passing the length test, and 21,457,053 passed the cache
+and supplier filters. The input regenerated to the same 126,874
+queues and 156,766 forward labels. We matched the complete table
+and the control paths byte for byte, and verified all 5,173,278
+supplier inequalities and all five complete prefixes.

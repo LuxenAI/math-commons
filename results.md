@@ -8,7 +8,7 @@ on a different input. Its Q grid shrinks from 69×69 to 53×53.
 
 **[Version 16-H to 11-H](SHIFT_DEPTH.md).** The new 89-byte example
 keeps all 55 characters and reduces the grid area by 43.3%. Its
-expanded encoding costs 1,107 bits at H. The 977-bit lower bound
+expanded encoding costs 1,107 bits at H. The [1,005-bit lower bound](SHIFT_CHANNELS.md#middle-width-exclusion)
 proves that 11-H is the smallest grid in this crossing family.
 The same example costs 1,014 bits at L, M and Q.
 

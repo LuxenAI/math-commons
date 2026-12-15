@@ -78,6 +78,7 @@ python3 after_witness.py
 python3 shift_prefix.py
 python3 shift_depth.py
 python3 shift_channels.py
+python3 shift_channels.py --band 1
 python3 reverse_hanzi.py
 python3 utf8_76.py
 python3 hanzi_swap.py
