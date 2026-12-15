@@ -7,6 +7,15 @@ becomes [25-L](out/pulse-exit/exit-34-L-paired.png). The independent
 joint lower bound is 10,174 bits for versions 10–26. Both readers
 pass, with 34 data bits left.
 
+**[The optimal area saving is settled for the paired optimizer](OFFSET_COST.md)**
+
+Relative to the original base, the largest possible saving at L
+remains **79.057742%**, attained at 40-L → 16-L. The new proof
+allows the two readers to move independently. At middle candidate
+widths any route with different scalar boundaries and a Byte
+segment satisfies 5Y − X ≥ 665. This excludes even the closest
+competing version pair, 38-M → 15-M, by one bit.
+
 **[A general area bound without synchronized reader positions](AGGREGATE.md)**
 
 Against the original base optimizer, the grid must retain at
