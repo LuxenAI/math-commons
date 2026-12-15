@@ -1,0 +1,189 @@
+{
+  "problem": "brenti-monotone-2",
+  "track": "open",
+  "runId": "20261215-070105-0a82",
+  "createdAt": "2026-12-15T07:01:05.192Z",
+  "stage": "attack",
+  "status": "running",
+  "routing": {
+    "author": "claude",
+    "reviewer": "claude"
+  },
+  "budget": {
+    "problem": 6000000
+  },
+  "statementSha": "24193b7a701b3ef16afe523f9745b2e05eba855be5c24d35326bf9fc5bb63a55",
+  "steps": [
+    {
+      "n": 1,
+      "stage": "screen",
+      "role": "screen",
+      "runtime": "claude",
+      "model": "claude-sonnet-5-5",
+      "budgetTokens": 600000,
+      "packetTokensEstimate": 658,
+      "dir": "steps/01-screen",
+      "cwd": "screen",
+      "startedAt": "2026-12-15T07:01:05.214Z",
+      "status": "ok",
+      "identity": "claude:claude-sonnet-5-5:a64bf586-bf02-41c9-9d48-a7c17ef135fd",
+      "usage": {
+        "inputTokens": 105566,
+        "cacheWriteTokens": 24920,
+        "cacheReadTokens": 87560,
+        "outputTokens": 13612,
+        "totalTokens": 231658,
+        "costUsd": 0.2648769000000001,
+        "model": "claude-sonnet-5-5",
+        "turns": 14,
+        "source": "result.modelUsage"
+      },
+      "detail": null,
+      "finishedAt": "2026-12-15T07:02:15.590Z"
+    },
+    {
+      "n": 2,
+      "stage": "screen",
+      "role": "audit-statement",
+      "runtime": "claude",
+      "model": "claude-opus-5-5",
+      "budgetTokens": 400000,
+      "packetTokensEstimate": 1008,
+      "dir": "steps/02-audit-statement",
+      "cwd": "audit",
+      "startedAt": "2026-12-15T07:02:15.594Z",
+      "status": "ok",
+      "identity": "claude:claude-opus-5-5:76576d58-e4b4-43e6-b52a-87b0dd34aba8",
+      "usage": {
+        "inputTokens": 6,
+        "cacheWriteTokens": 12578,
+        "cacheReadTokens": 23460,
+        "outputTokens": 1754,
+        "totalTokens": 37798,
+        "costUsd": 0.14042,
+        "model": "claude-opus-5-5",
+        "turns": 4,
+        "source": "result.modelUsage"
+      },
+      "detail": null,
+      "finishedAt": "2026-12-15T07:02:31.565Z"
+    }
+  ],
+  "receipts": {
+    "scout": {
+      "statementSha": "24193b7a701b3ef16afe523f9745b2e05eba855be5c24d35326bf9fc5bb63a55",
+      "source": {
+        "url": "https://www.samuelfhopkins.com/OPAC/files/proceedings/brenti.pdf#page=10",
+        "citation": "F. Brenti, total positivity conjectures for the Eulerian triangle, Conjectures 2.12 and 2.13 (OPAC proceedings, p. 10)",
+        "license": "statement paraphrased"
+      },
+      "pinnedAt": "2026-12-15T07:01:05.212Z",
+      "tokens": 0
+    },
+    "screen": {
+      "verdict": "eligible",
+      "summary": "I found no resolution of Brenti's Conjecture 2.13 for size-1 or size-2 blocks. The conjecture appears to be open in general. Part 1 is easy. By the recurrence, E(n+1,c) = (c+1)E(n,c) + (n+2-c)E(n,c-1) ≥ E(n,c), because c+1 ≥ 1 and all terms are nonnegative. So part 1 is trivial, and the real content is part 2, the 2×2 determinant. I checked part 2 by exact integer computation for 0 ≤ n < 200 and 0 ≤ c < 205 and found no violations. Writing a=E(n,c), b=E(n,c-1), d=E(n,c+1), e=E(n,c-2), I used sympy to get D(n+1,c) − D(n,c) as an explicit quadratic form in (e,b,a,d) with polynomial coefficients in n and c. Mixed signs appear in the coefficients, so the proof needs inequalities among row-n entries. Candidates are log-concavity a² ≥ bd, bounds from the real-rootedness of Eulerian polynomials, or Newton-type ratio bounds. It is not a one-line positivity argument. I could not read the source PDF (host blocked), so I could not confirm the exact wording of Conjecture 2.13 or any partial results the source states. No Lean, Erdős-tracker, MathOverflow or Zenodo entry turned up for this statement. A 2026 arXiv preprint (Mao, 2608.29224) claims TP₂ and TP₃ of the Eulerian triangle. It proves positivity of 2×2 minors, not their monotonicity in n. Its author flags the AI-generated TP₃ argument as unverified by hand, and I did not read it. This is a screening result with partial source access, so a careful prior-art pass on Brenti's OPAC text, Zhang's minors paper and Mao's preprint is still warranted before heavy investment.",
+      "queries": [
+        {
+          "query": "Brenti conjecture Eulerian numbers determinant minors monotone sliding block down one row",
+          "where": "WebSearch (general web / arXiv-indexed results)",
+          "finding": "No paper states or proves the monotonicity conjecture. Found Mao arXiv 2608.29224 (Eulerian triangle TP3, partial answer to Brenti's total positivity Conj. 6.10), Brändén–Jochemko (a different Brenti conjecture, disproved), and related Eulerian-polynomial papers."
+        },
+        {
+          "query": "arXiv Eulerian triangle minors Brenti determinants total positivity conjecture 2.13 proof",
+          "where": "WebSearch (arXiv full-text style)",
+          "finding": "The total positivity conjecture is still open. Mao's TP3 preprint is the newest partial result, and its author says the AI-generated argument is unverified. Zhang proved strict positivity of a family of initial minors. Nothing on the monotone-in-row statement."
+        },
+        {
+          "query": "Eulerian numbers 2x2 minors log-concave E(n,k)E(n+1,k+1)-E(n,k+1)E(n+1,k) increasing in n",
+          "where": "WebSearch (arXiv/general)",
+          "finding": "Mao's paper proves the 2x2 minor is positive, using the recurrence. No source shows the minor is monotone in n."
+        },
+        {
+          "query": "Brenti Eulerian minors monotonicity conjecture OPAC Hopkins open problems",
+          "where": "WebSearch (OPAC / open-problem surveys)",
+          "finding": "Could not retrieve the OPAC brenti.pdf (host blocked, so no text). Brenti's 2024 survey 'Some open problems on Coxeter groups and unimodality' (arXiv 2410.09897) appeared in results, but the snippets did not mention this conjecture."
+        },
+        {
+          "query": "mathoverflow Eulerian numbers 2x2 determinant monotone in n",
+          "where": "WebSearch targeting MathOverflow / Math.SE",
+          "finding": "No MathOverflow or Math.SE thread found."
+        },
+        {
+          "query": "erdosproblems / formal-conjectures Brenti Eulerian monotone minors Lean",
+          "where": "WebSearch targeting trackers and formal-conjectures",
+          "finding": "No erdosproblems entry, no formal-conjectures file and no AI-result repository entry found for this conjecture. The trackers were not browsed directly (hosts blocked), so this is a search-engine absence only."
+        },
+        {
+          "query": "Brenti OPAC 2022 proceedings Eulerian triangle total positivity determinants moving down rows (extended)",
+          "where": "WebSearch extended (Zenodo/Palomar-style recent claims and thesis hits)",
+          "finding": "Only total-positivity literature: Deb's UCL thesis, Chen–Sokal–Zhu-type TP papers, 2507.18959 (says Brenti's conjecture remains a major open problem). No Zenodo/Palomar claim found. Neither site was searched directly."
+        },
+        {
+          "query": "Local exact computation (Python) of D(n,c) = E(n,c)E(n+1,c+1) - E(n,c+1)E(n+1,c) for n<200, c<205, plus sympy expansion of D(n+1,c)-D(n,c)",
+          "where": "Local sandbox",
+          "finding": "D(n,c) ≤ D(n+1,c) holds for every pair tested (0 violations). The difference is an explicit quadratic form in E(n,c-2), E(n,c-1), E(n,c), E(n,c+1) with polynomial coefficients in n and c and mixed signs."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/pdf/2608.29224",
+          "title": "Eulerian triangle is totally positive of order 3 (J. Mao)",
+          "relevance": "Latest partial progress on Brenti's total positivity conjecture. It proves TP2 (positive 2x2 minors) via the recurrence. It does not address monotonicity of minors, and its TP3 argument is flagged as AI-generated and unverified. Read through search-result snippets only."
+        },
+        {
+          "url": "https://www.samuelfhopkins.com/OPAC/files/proceedings/brenti.pdf",
+          "title": "Brenti, OPAC proceedings (problem source)",
+          "relevance": "Source of Conjecture 2.13. Fetch was blocked, so I did not read it and could not confirm the exact wording."
+        },
+        {
+          "url": "https://arxiv.org/html/2410.09897v1",
+          "title": "Brenti, Some open problems on Coxeter groups and unimodality",
+          "relevance": "Brenti's survey of open problems. It surfaced in search, but I could not read it and saw no mention of this monotonicity conjecture."
+        },
+        {
+          "url": "https://arxiv.org/pdf/2507.18959",
+          "title": "Higher-order Stirling cycle and subset triangles: total positivity, continued fractions and real-rootedness",
+          "relevance": "Says Brenti's Eulerian total positivity conjecture is still a major open problem as of 2025."
+        },
+        {
+          "url": "https://arxiv.org/pdf/2512.08369",
+          "title": "A unified planar network approach to total positivity of combinatorial matrices and real-rootedness of polynomials",
+          "relevance": "Related total positivity tools that could be applied to the Eulerian triangle. No Eulerian monotonicity claim seen."
+        }
+      ],
+      "priorArt": [
+        "Brenti, total positivity conjecture for the Eulerian triangle (Conj. 6.10), still open. It is a different statement from the monotone-minors Conjecture 2.13.",
+        "J. Mao, arXiv 2608.29224: Eulerian triangle is TP2 (all admissible 2x2 minors strictly positive), claimed TP3. It proves positivity, not monotonicity in n.",
+        "Zhang: strict positivity of a family of initial minors of the Eulerian triangle (cited in Mao; I did not find the paper itself).",
+        "Brändén–Jochemko: a different Brenti conjecture (preservation of real zeros), disproved. Not related to this problem.",
+        "Elementary and trivial: part 1, E(n,c) ≤ E(n+1,c), follows directly from the recurrence."
+      ],
+      "significance": "The conjecture is a quantitative strengthening of total positivity of the Eulerian triangle, which is a flagship open problem. It says the minors grow along the triangle's rows. Even the 2x2 case gives sharp information on how fast the Eulerian numbers grow. The result would be a modest but genuine step, and the methods (recurrence plus real-rootedness) are the same as for the TP2 and TP3 progress. Part 1 is trivial, so only part 2 matters.",
+      "fullOrPartial": "Full resolution of the stated size-1 and size-2 cases looks realistic. Part 1 is a one-line proof from the recurrence. Part 2 is a single polynomial inequality in four consecutive row-n entries, so it should reduce to known inequalities (log-concavity, ratio bounds) plus some casework in c. The general block-size conjecture is much harder and is not a realistic target here.",
+      "attacks": [
+        "Direct algebra. Expand D(n+1,c) − D(n,c) as the quadratic form in (e,b,a,d) = (E(n,c−2), E(n,c−1), E(n,c), E(n,c+1)) computed in sympy. Then prove it is ≥ 0 using the proved log-concavity a² ≥ bd and ratio bounds from the recurrence (for example a/b ≥ some explicit function of n and c). Treat the boundary cases c=0, c=1 and c ≥ n−1 separately. This can be turned into a Lean proof by induction on n with nlinarith or polyrith.",
+        "Induction on n for a strengthened statement. Define r(n,c)=E(n,c+1)/E(n,c) and use the recurrence to get ratio inequalities. Prove a stronger invariant, such as D(n,c) bounded below by an explicit positive multiple of E(n,c)², which then propagates to monotonicity and is easy to check formally.",
+        "Real-rootedness or Newton-type argument. Use the real-rootedness of Eulerian polynomials and interlacing of consecutive rows, together with Newton's inequalities, to bound the coefficient ratios. Alternatively, use a planar-network or lattice-path interpretation of the recurrence to write D(n+1,c) − D(n,c) as a sum of positive path-pair counts."
+      ],
+      "identity": "claude:claude-sonnet-5-5:a64bf586-bf02-41c9-9d48-a7c17ef135fd",
+      "at": "2026-12-15T07:02:15.590Z"
+    },
+    "leanPin": {
+      "fingerprint": "sha256:a3eba49db3c1463aa596ac48359ee7c894b577c70d127820f611dfed4abd48b5"
+    },
+    "audit": {
+      "verdict": "pass",
+      "fingerprint": "sha256:a3eba49db3c1463aa596ac48359ee7c894b577c70d127820f611dfed4abd48b5",
+      "identity": "claude:claude-opus-5-5:76576d58-e4b4-43e6-b52a-87b0dd34aba8",
+      "defects": [],
+      "summary": "The Lean statement matches the informal statement exactly, and I found no defects. The definition `E` matches the descent recurrence. Its `n+1, 0` case is correct because the `E(n-1,-1)` term is zero. In the `n+1, k+1` case the coefficient (n+1)-(k+1)+1 is written as `n+1-k`, which is exact whenever it matters. Truncated subtraction only happens when k > n+1, and then it multiplies `E n k = 0`. I ran `#eval` in a scratch file: rows 0 to 6 come out as 1; 1,1; 1,4,1; 1,11,11,1; 1,26,66,26,1; 1,57,302,302,57,1; 1,120,1191,2416,1191,120,1, with zeros for k>n. `solid2 n c` is the integer minor E(n,c)E(n+1,c+1) − E(n,c+1)E(n+1,c). So `solid2 (n+1) c` is exactly the right-hand side of item 2. Claim is the conjunction of both items over all n, c ≥ 0 with non-strict ≤, as the informal statement says. The claim is not vacuous: it has no hypotheses and is not trivially true or false. A brute-force check of both parts for n < 12 and c < 14 returned true. The file contains no sorry, axiom, native_decide, opaque, theorems or imports, and its sha256 matches 7f173991e6ec.",
+      "run": "brenti-monotone-2/20261215-070105-0a82",
+      "at": "2026-12-15T07:02:31.565Z"
+    }
+  },
+  "label": null,
+  "reasons": [],
+  "pending": null,
+  "fixture": false
+}
