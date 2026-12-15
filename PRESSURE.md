@@ -2,9 +2,9 @@
 
 Version 4-M holds **512 data bits**. Every input requiring base
 version 10-M under the [comparison rules](README.md) needs **at least
-513 expanded bits**. The [verified 608-bit example](VER10.md) fits
+513 expanded bits**. The [verified 554-bit example](VER10.md) fits
 version 5-M. This proves the exact minimum version. The bit minimum
-lies between 513 and 608 inclusive.
+lies between 513 and 554 inclusive.
 
 ## A sharp price bound
 
@@ -115,5 +115,5 @@ Those bounds also exclude 512. Greater count widths only raise prices.
 The independent short-input table remains stronger at H. A later
 [refinement](NARROW_L.md) raises the L floor to 632. The upper
 end of every version range is backed by the two-reader decodes in
-`v10.py` and `v10_shorter.py`. These conclusions apply to the specified pair of encoder
+`v10.py` and `v10_further.py`. These conclusions apply to the specified pair of encoder
 grammars. Historical priority has not been established.

@@ -24,13 +24,29 @@ results. This witness check alone does not settle every price minimum.
 
 ## Shorter inputs reaching the same versions
 
-The [version table](VERSIONS.md) uses two newer synthetic inputs at L
-and M. They keep the repeated shift and change the end of the sequence.
-The L case uses 726 expanded bits with base prices of 1,861 at narrow
-widths and 2,185 at middle widths. M uses 608 with base prices 1,464
-and 1,721. Run `python3 v10_shorter.py` to verify these pairs. The older
-and newer examples have different payloads. For each pair, the full
-text and bytes are held fixed between base and expanded.
+The first improvements in `v10_shorter.py` used a repeated shift,
+reaching 726 bits at L and 608 bits at M. The [version table](VERSIONS.md)
+now uses a different family, similar to the Q and H examples below.
+
+| Level | Text length | Bytes | Ordinary Hanzi | CP1251 tail | Narrow base | Middle base | Expanded |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| L | 55 | 83 | 26 | 27 | 1,859 | 2,187 | **687** |
+| M | 44 | 63 | 17 | 25 | 1,459 | 1,727 | **554** |
+
+The expanded prefix ط· consumes D8 B7 A1 A4, while the base has used
+only D8 B7. A single ordinary Hanzi segment leaves seven bytes pending.
+At L these are EC E4 DD A1 AE C0 A1. At M they are F6 A1 EC A1 AE C0 BC.
+The Windows-1251 tail resolves the difference. For n ordinary cells
+and t tail bytes the price is 40 + 41 + (28 + 13n) + (24 + 8t).
+The base uses 36 Byte segments, 13 Hanzi segments including 12
+singletons, and one Kanji segment at L. Thus changing widths saves
+8×36 + 2×14 + 12 = 328 bits. At M it saves 8×30 + 2×10 + 8 = 268.
+
+Run `python3 v10_further.py` to check these equalities, independent
+price certificates and both readers. These are different synthetic
+inputs from earlier examples. Within each comparison the text, raw
+bytes and correction level are fixed. Only the fixed-input minima
+are claimed here.
 
 ## Why both width tests matter
 

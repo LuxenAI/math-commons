@@ -111,23 +111,17 @@ minimum versions are exact. The price gaps across inputs remain open.
 
 | Level | Base at narrow widths | Base at middle widths | Expanded | Best possible version |
 |---|---:|---:|---:|---:|
-| L | 1,861 > 1,856 | 2,185 ≤ 2,192 | 726 | 4–5 |
-| M | 1,464 > 1,456 | 1,721 ≤ 1,728 | 608 | 5 |
+| L | 1,859 > 1,856 | 2,187 ≤ 2,192 | 687 | 4–5 |
+| M | 1,459 > 1,456 | 1,727 ≤ 1,728 | 554 | 5 |
 | Q | 1,068 > 1,056 | 1,230 ≤ 1,232 | 494 | 5 |
 | H | 808 > 800 | 964 ≤ 976 | 363 | 5 |
 
-The L and M constructions alternate 蜚 and 沣. Across the
-repetition the base byte boundary stays one byte behind the expanded
-boundary. Big5 E3 F2 for 蜚 and GB2312 E3 E3 for 沣 on the base side
-match GB2312 F2 E3 and E3 E3 with a pending E3 on the expanded side.
-This lets one continuous Hanzi segment replace alternating pages.
-In the L example, a final 肭 changes the pending byte from E3 to C7.
-That allows the base to use Kanji and saves six bits of width increase.
-Run `python3 v10_shorter.py` for the two prices and residual checks.
-
-The Q and H strings use a different run of Hanzi followed by Cyrillic
-and punctuation in Windows-1251. See [the width proof](VER10.md). Run `python3 v10.py` to check each
-price with the independent bound and both images with both readers.
+These examples all put a single ordinary Hanzi segment immediately
+after the shared middle dot. The expanded spelling finishes in
+Windows-1251. The L and M inputs have 26 and 17 ordinary Hanzi
+respectively. Each has seven unmatched expanded bytes just before the
+final segment. See [the width proof](VER10.md) and run
+`python3 v10_further.py` for L and M and `python3 v10.py` for Q and H.
 
 ## Replay
 

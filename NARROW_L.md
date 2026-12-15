@@ -152,5 +152,5 @@ endpoint with the required headers and native count.
 Run `python3 bridge.py` for the score certificate and
 `python3 narrow_l.py` for these cases. The latter regenerates the
 transitions and compiles the independent, bounded C++ traversal. The
-result is a lower bound across inputs. The verified 726-bit example
+result is a lower bound across inputs. The verified 687-bit example
 at level L provides the current upper bound.
