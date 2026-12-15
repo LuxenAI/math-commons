@@ -896,3 +896,27 @@ Run `python3 expanded_prices.py --case Q 446 --tight` after the
 [prerequisites](README.md). The recorded parts use different
 subsets of the current pruning rules. The visit counts can decrease
 when applying them all.
+
+## Excluding 546 bits at M
+
+**A version 10-M base needs at least 547 expanded bits.**
+The [554-bit input](554_M.md) gives the upper bound under
+the same text, complete bytes and level M within each comparison.
+
+At 546 there are 1,690 spare points and 30,162 arithmetic
+profiles. The tight checks leave 2,369 header patterns and
+285 GB tests. The [ordered replay](out/replay-M546.txt) records
+2,027,524,854 forward visits, 695,444,825 reverse visits,
+four exact Byte-count rechecks, both Byte prefixes and every
+GB result. The regenerated input lists match all eight parts.
+
+* Rows 1–248, [249](ISOLATED16.md), 250–642 and 643–1,229
+  use successive sets of prefix and endpoint checks.
+* [Row 1,230](TERMINAL83.md) uses the 693-bit exclusion.
+  The following run covers rows 1,231–2,292.
+* Rows 2,293–2,299 use the complete three-segment bound.
+  The remainder includes the [one-bit test at 2,300](SHORT_LABELS.md).
+
+Use `python3 expanded_prices.py --case M 546 --tight` after
+the [prerequisites](README.md). Applying the current tests
+throughout can decrease the intermediate visit totals.
