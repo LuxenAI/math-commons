@@ -150,6 +150,7 @@ python3 swap_l.py
 python3 phase_prices.py
 python3 hs_price.py
 python3 short_labels.py
+python3 reverse104.py
 python3 mark_reach.py
 python3 opening120.py
 python3 endpoint_checks.py

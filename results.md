@@ -16,6 +16,14 @@ bits or more. At H the [1,271-bit version 13](out/period-budget/68-H-strict.png)
 shrinks to [955 bits in version 10](out/period-budget/68-H-expanded.png).
 See [all twelve pairs and 223 construction checks](out/replay-period-budget.txt).
 
+**[A 20-unit lower bound for a Shift JIS ending](REVERSE104.md)**
+With the 104-bit reverse segment order F S B H, every spelling
+needs at least 20 excess units on the Shift JIS and ordinary Hanzi
+end. All 19,238 less expensive states miss the required A1 A4 pair.
+This leaves just two possible orders in the indicated low-price
+version 10 search. See the [replay](out/replay-reverse104.txt) and
+[six L cases](out/replay-L660-192-197.txt).
+
 **[The first larger jump is exactly 19 bits above P](PERIOD_NINETEEN.md)**
 With eight extra Byte bytes, the [493-bit H symbol](out/period-nineteen/8-H-strict.png)
 drops to [281 bits](out/period-nineteen/8-H-expanded.png). The grid

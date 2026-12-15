@@ -1218,6 +1218,23 @@ struct Tight {
 #include "queue_words.inc"
 #endif
     void follow(const string& r, State s) {
+#if defined(QR_REVERSE104) && defined(QR_FULL104)
+        // At full price 104 scan order F S H C is covered by the
+        // four-segment bound. The other endings on 20 or 29
+        // require the 82 and AF tests in REVERSE104.md.
+        if (reverse && lim.headers==104 && lim.full==1 && !lim.ascii && lim.d<20) {
+            int d=lim.d-s.d, m=lim.words-s.count;
+            if (s.headers==24 && d<5) return;
+            if (s.headers==52) {
+                if (s.page==30) {
+                    // Only F S C H. The final H retains one cell.
+                    if (m<26 || d<6 || (d==6 && m<54) || s.pairs>=lim.cells) return;
+                } else if (d<5) return;
+            }
+            if (s.headers==76 && (s.mode!=4 || s.page>=25 || s.page==20)) return;
+            if (s.headers==80 && s.page!=30) return;
+        }
+#endif
 #ifdef QR_QUEUE_WORDS
         if (!allowsEnding(r,s)) return;
 #endif
