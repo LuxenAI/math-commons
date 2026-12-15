@@ -920,3 +920,21 @@ GB result. The regenerated input lists match all eight parts.
 Use `python3 expanded_prices.py --case M 546 --tight` after
 the [prerequisites](README.md). Applying the current tests
 throughout can decrease the intermediate visit totals.
+
+## Excluding 659 bits at L
+
+**An optimized 10-L base requires at least 660 expanded bits.**
+The [681-bit construction](681_L.md) gives the upper bound.
+The text, raw bytes and correction level are fixed for each input.
+
+At 659 there are 1,692 spare points and 30,721 arithmetic profiles.
+The tight generation leaves 2,142 header patterns and 344
+GB2312 tests. The [ordered replay](out/replay-L659.txt) records
+1,149,293,910 forward visits and 332,366,627 reverse visits.
+The first 147 patterns use the earlier guards, 148–151 and
+152–2,142 use the [position test](POSITION.md). All GB cases
+were checked separately using the [marked prefix](GB_MARK.md).
+The replay verifies each ordered input range and both directions.
+Run `python3 expanded_prices.py --case L 659 --tight` after
+[setup](README.md). Enabling all newer guards together can
+reduce the intermediate visit totals.
