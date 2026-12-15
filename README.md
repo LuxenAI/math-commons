@@ -1,5 +1,8 @@
 # Exact-payload QR lab
 
+For the fewest bytes above the scalar count needed to save
+[one version](GAP_SAVINGS.md) or [two versions](GAP_TWO.md),
+see the new bounds and [verification log](out/replay-gap-two.txt).
 For the exact minimum over inputs with specified character and
 byte counts, see [joint lengths](JOINT_LENGTHS.md). It applies to
 the declared plans with differing reader boundaries. The
@@ -84,6 +87,11 @@ python3 earliest_dp.py
 python3 earliest.py
 python3 first_version.py
 python3 short_input.py
+python3 verify_lengths.py
+python3 gap_savings.py
+python3 gap_versions.py
+python3 gap_two.py
+python3 verify_gap.py
 python3 short_lead.py
 python3 short_prices.py
 python3 six_first.py

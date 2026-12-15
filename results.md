@@ -1,5 +1,31 @@
 # Smaller QR symbols with fixed bytes
 
+**[The first two-version reductions](GAP_TWO.md)**
+
+A byte count exceeding the Unicode scalar count by 39 first allows
+a two-version drop at L and H. The exact thresholds at M and Q
+are 41 and 42. At H, [28-H](out/gap-two/H-previous.png) needs
+5,025 bits, one over the 27-H limit. The same input fits
+[26-H](out/gap-two/H-paired.png) with one bit left. Both readers
+accepted all four pairs.
+
+**[A sharp lower bound of 38 extra bytes](GAP_SAVINGS.md)**
+
+Every strict saving over the expanded grammar requires at least
+38 more raw bytes than Unicode scalars in this paired-reader
+model. A one-version drop at exactly 38 is possible at [all 117
+eligible destinations](out/gap-versions.csv). At 44 the exact
+middle-width maximum is 216 bits. The new filter skips 31 of 98
+searches on the targeted tests, retaining all 67 wins.
+
+**[Two-version drops at Q and H with 92 pulse scalars](PULSE_EXTRA.md)**
+
+At 92 scalars the maximum middle-width saving rises to 422 bits.
+A [21-H](out/pulse-extra/saving-H-previous.png) input reaches
+[19-H](out/pulse-extra/saving-H-paired.png), saving 15.21% of
+the grid. The four best area reductions require at least three
+distinct inputs in this class.
+
 **[Exact price with both lengths fixed](JOINT_LENGTHS.md)**
 
 The paired optimizer now uses a constant-time lower bound before

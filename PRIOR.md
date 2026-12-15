@@ -301,3 +301,11 @@ priority. Public metadata requests to arXiv and Semantic Scholar
 for QR encoding and segmentation literature returned HTTP 403
 at the network tunnel. They supplied no evidence for or against
 either result. No private inputs were submitted.
+
+## Savings at fixed excess bytes
+
+A further Crossref title search for public QR segmentation literature
+was blocked with HTTP 403. The comparisons above establish no priority
+for the bounds in [GAP_SAVINGS.md](GAP_SAVINGS.md) or
+[GAP_TWO.md](GAP_TWO.md). These proofs depend on the two named
+reader versions, their spelling tables and the specified grammars.

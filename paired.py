@@ -131,6 +131,32 @@ def divergent_possible(text,raw,band,ceiling):
     return start>=0 and raw.rfind(b'\xe6\xaf\x94\xe4\xba\xa5')>=start+57
 
 
+# Sharp maxima for X - Y by K = bytes minus scalars, starting at K = 38.
+# Keep this table small and check it independently in gap_savings.py.
+SAVINGS = ((32,70,94,123,147,176,200),
+           (32,74,100,132,158,190,216),
+           (20,64,92,126,154,188,216))
+
+
+def can_improve(text,raw,band,base,ceiling):
+    """Can a fitting declared plan still beat the expanded solution?
+
+    See EARLIEST.md, SHORTEST.md, JOINT_LENGTHS.md and GAP_SAVINGS.md.
+    The direct declared() API still prices non-improving paths as well.
+    """
+    if not divergent_possible(text,raw,band,ceiling):
+        return False
+    if '\ufeff' in text:
+        return True
+    k = len(raw)-len(text)
+    if k<38 or len(text)<42 or len(raw)<80 or ceiling<(1329,1457,1513)[band]:
+        return False
+    if k<=44:
+        # A declared aligned copy always exists at these gaps.
+        return base is not None and base.bits-SAVINGS[band][k-38]<=ceiling
+    return True
+
+
 def first(text,raw,level):
     """Check the old optimizer and the declared search in ascending bands."""
     rejected = None
@@ -139,7 +165,7 @@ def first(text,raw,level):
         ceiling = capacity(hi,level)
         if base is not None:
             ceiling = min(ceiling,base.bits-1)
-        fresh = declared(text,raw,band) if divergent_possible(text,raw,band,ceiling) else None
+        fresh = declared(text,raw,band) if can_improve(text,raw,band,base,ceiling) else None
         choices = [p for p in (base,fresh) if p]
         for plan in sorted(choices,key=lambda p:p.bits):
             if plan.bits>capacity(hi,level):

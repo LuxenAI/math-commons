@@ -65,7 +65,7 @@ def moves(a,p,c):
 
 def graph(band,cap,metric=None):
     """Keep all paths that could reach alignment within a price or length cap."""
-    assert metric in (None,'scalars','bytes')
+    assert metric in (None,'scalars','bytes','difference')
     first = 25+HEADER[13][band] if metric is None else 1+int(metric=='bytes')
     dist = {START:first}
     heap = [(first,START)]
@@ -81,7 +81,7 @@ def graph(band,cap,metric=None):
             body = 13 if m!=4 else 8*len(x)
             price = body+12*(a!=e)+HEADER[m][band]*((a,h)!=(e,m))
             if metric is not None:
-                price = 1 if metric=='scalars' else len(x)
+                price = 1 if metric=='scalars' else len(x)-int(metric=='difference')
             if d+price>cap:
                 continue
             forward[v].append((price,u,c,x))

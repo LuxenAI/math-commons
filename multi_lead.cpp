@@ -38,10 +38,11 @@ static bool openings=false,overhead=false,spread=false,deficit=false,joint=false
 // Otherwise charge two bytes, even for longer Byte words.
 // For the native and weighted counts a native body is exactly 13.
 // Synthetic copies are packed or Byte. See PAYLOAD_FLOOR.md.
-enum Metric { Price, Scalars, Bytes, Native, Nonpacked, Weighted };
+enum Metric { Price, Scalars, Bytes, Native, Nonpacked, Weighted, Difference };
 static Metric metric=Price;
 B lengthUnit(int body){
  if(metric==Weighted)return body==13?1:body>=8?5:0;
+ if(metric==Difference)return body>8;
  if(metric==Native)return body==13;
  if(metric==Nonpacked)return body>=8;
  return 1+(metric==Bytes && body>8);
@@ -128,6 +129,7 @@ struct Search {
    ++count;
   }
   assert(count==1203932);
+  if(metric==Difference)peak=1;
   if(deficit)peak=3;
   if(spread||joint)peak=fee+*max_element(headers,headers+16)+(joint?42:24);
  }
@@ -346,6 +348,7 @@ int main(int argc,char** argv){
   if(unit=="scalars")metric=Scalars;
   else if(unit=="bytes")metric=Bytes;
   else if(unit=="native-byte"||unit=="weighted-cut")metric=Weighted;
+  else if(unit=="difference")metric=Difference;
   else if(unit=="native")metric=Native;
   else if(unit=="nonpacked")metric=Nonpacked;
   else assert(false);
@@ -369,7 +372,7 @@ int main(int argc,char** argv){
  Search r(true,stoi(argv[2]),b);
  r.run();
  Search f(false,stoi(argv[1]),b);
- if(weighted||spread||deficit||joint||flagLead==4||string(argv[3])=="weighted-cut"){
+ if(metric==Difference||weighted||spread||deficit||joint||flagLead==4||string(argv[3])=="weighted-cut"){
   assert(r.peak==f.peak);
   f.bridge=&r;
   cout<<"Upper charge for an isolated word "<<f.peak<<endl;
@@ -407,6 +410,6 @@ int main(int argc,char** argv){
  cout<<"Common keys, single "<<single<<" multiple "<<multi<<endl;
 #endif
  if(capLead)return 0;
- if(weighted||spread||deficit||joint||flagLead==4||string(argv[3])=="weighted-cut")cout<<"Multiple-lead contacts across an extra edge "<<f.extra<<endl;
+ if(metric==Difference||weighted||spread||deficit||joint||flagLead==4||string(argv[3])=="weighted-cut")cout<<"Multiple-lead contacts across an extra edge "<<f.extra<<endl;
  return multi!=0||f.extra!=0;
 }

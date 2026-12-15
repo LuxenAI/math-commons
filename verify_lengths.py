@@ -11,7 +11,7 @@ from length_bound import BASE, floor_bits, recipe
 from mappings import units
 from optimize import HEADER, capacity, offers, solve
 from orbit import example
-from paired import declared, divergent_possible, first
+from paired import can_improve, declared, divergent_possible, first
 from projection import SET
 from pulse_reach import cases as pulse_cases, sample
 
@@ -106,11 +106,15 @@ def compare():
                         stats['endpoints']+=1
                 else:
                     stats['kept']+=1
+                if can_improve(text,raw,j,aligned,limit):
+                    stats['after saving bound']+=1
+                else:
+                    assert p>limit,(j,level,text,raw.hex(),a,p)
                 if p<=limit:
                     stats['improved']+=1
             stats['band checks']+=1
     assert stats=={'band checks':390,'length impossible':720,'price':423,
-                   'endpoints':287,'kept':130,'improved':91}
+                   'endpoints':287,'kept':130,'after saving bound':130,'improved':91}
     print('Search comparisons',stats,flush=True)
     for level,n,want in (('L',17,16),('M',34,25)):
         v,p,_ = first(*example(n),level)
