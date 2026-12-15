@@ -6,19 +6,28 @@ Date: 2026-12-15. Every path in this file is relative to `order-kernel/`, that i
 `v2/research/brenti-2026-12-15/order5/order-kernel/`. This is the single manuscript for the argument
 (round-1 defect D1). It restates, re-derives and cross-references the evidence that is spread over
 `../../../../runs/brenti-order5/20261215-073521-c4e1/work/PROOF.md` (the "run PROOF.md"),
-`theory/PROOF-DRAFT.md`, `certifier/`, `checker/`, `checker-c/`, `referee/`, `referee2/`, `critic/`,
-`literature/` and `CITATIONS.md`. The auxiliary checks in `manuscript-aux/` were written for it.
-Lemma T (§3.4) keeps the strictness step free of any citation.
+`theory/PROOF-DRAFT.md`, `certifier/`, `checker/`, `checker-c/`, `referee/`, `referee2/`, `referee3/`,
+`critic/`, `supplement/`, `literature/` and `CITATIONS.md`. The auxiliary checks in `manuscript-aux/`
+were written for it.
+Lemma T (§3.4) keeps the strictness step free of any citation. Appendix L4 does the same for the
+collocation factor.
 
-**This revision.** This is the errata revision of the manuscript with sha256
+**This revision.** This is the second errata revision. It revises the manuscript with sha256
+`5529a684d804ba7cff3f1d8ffa1cd1e16b0ac48fec7fa0d34ab7a810a07e7cec`, committed in 67b1651. The
+review record of that version is `referee3/round1/REPORT.md`. It was written by a fresh referee under
+the same operator, and its verdict is pass with four minor defects, cited below as ref3-D1 … ref3-D4.
+Its verdict on Appendix L4 (`supplement/L4-PROOF.md` at sha256 `ed188437…`) is **accepted**. This
+revision repairs the four defects (§0.5) and records that acceptance. L4-TN is now proved in the
+supplement, and the classical citations of §3.2 are kept for attribution. The mathematics of §§2–6 is
+unchanged. referee3's verdicts bind the old hashes only, so the diffs need a fresh check (§7.2(5)).
+
+The version with sha256 5529a684… was itself the errata revision of the manuscript with sha256
 `1c03926209b3b0b9cbb657f2461e3a9389cbf927570dcaad6e76b4b7258ec630`, committed in 24d0e7c. The
-review record of that version is `referee2/REPORT.md`. It was written by a fresh referee under the same
-operator, and its verdict is pass with five minor defects, cited below as ref2-D1 … ref2-D5. The
-completeness critic of that version is `referee2/CRITIC.md`. This revision repairs every ref2 defect
-and every critic item that needs no new mathematics (§0.4), and it quotes Brenti's conjecture from the
-primary text (`literature/primary-quotes.md`). The mathematics is unchanged. The kernel offset is
-renamed $\theta$ (§1.4), and attributions and wording are corrected. referee2's pass binds the old
-hash only, so the diff needs a fresh check (§7.2(5)).
+review record of that older version is `referee2/REPORT.md` (a fresh referee under the same operator;
+pass with five minor defects, cited below as ref2-D1 … ref2-D5), and its completeness critic is
+`referee2/CRITIC.md`. Those repairs are listed in §0.4. They quote Brenti's conjecture from the primary
+text (`literature/primary-quotes.md`), rename the kernel offset $\theta$ (§1.4) and correct attributions
+and wording.
 
 ## 0. Overview
 
@@ -42,9 +51,10 @@ the kernel offset $\theta(m)=1,4,5,7$ for $m=2,3,4,5$ (§1.4).
    kernel $K_{m,\theta}(s)=\det[M_{\theta+i}(s_l)]$ and the collocation factor
    $G_{p,k}(s)=\det[M_p(k+1+j-s_l)]$. Here $M_q$ is the cardinal B-spline of order $q$.
 2. **Collocation factor (L4, §3).** $G_{p,k}\ge0$ on ordered points. This is the classical total
-   nonnegativity of B-spline collocation matrices and is the **only external theorem the proof cites**.
-   A self-contained proof for integer knots and every $p\ge1$ is in `supplement/L4-PROOF.md` (Appendix
-   L4). It is pending referee review, so the citation remains the primary support. Strict
+   nonnegativity of B-spline collocation matrices (L4-TN). §3.2 cites it with a secondary-only pin.
+   For integer knots and every $p\ge1$ it is proved in `supplement/L4-PROOF.md` (Appendix L4).
+   referee3 re-derived that proof and accepted it (same operator). So the proof no longer rests on an
+   external theorem, and the citations are kept for attribution. Strict
    positivity of $G$ at the points the proof uses is proved here, by Lemma 3.2 and Lemma T (whose
    content is classical, §3.4). It does not need the Schoenberg–Whitney criterion.
 3. **Theorem A (computer-assisted, §4).** $K_{m,\theta}\ge0$ on ordered points for
@@ -56,8 +66,8 @@ the kernel offset $\theta(m)=1,4,5,7$ for $m=2,3,4,5$ (§1.4).
    finite range $n\le \theta-2$.
 5. **Fekete-type reduction (C1–C3, proved in §6).** Strict positivity of the contiguous minors of
    order $\le r$ is **sufficient** for: every minor of order $\le r$ is $\ge0$, and $>0$ iff admissible.
-   With $r=5$ this gives Theorem 1. C3 is the same statement as Mao's Theorem 2.5 (§6.3). The proof
-   given here is self-contained.
+   With $r=5$ this gives Theorem 1. C3 is the same statement as Mao's Theorem 2.5 (under the reading
+   $b_s\le a_s$ of "admissible", §6.3). The proof given here is self-contained.
 
 | id | statement | status | section | evidence |
 |---|---|---|---|---|
@@ -65,40 +75,42 @@ the kernel offset $\theta(m)=1,4,5,7$ for $m=2,3,4,5$ (§1.4).
 | L1 | $E(N,k)=(N+1)!\,M_{N+2}(k+1)$ | proved | 2.2 | `aux_checks` L1, `certifier/strict_check.py` T1, `checker/verify.py` C0b, `checker-c` selftest |
 | L2 | $M_a*M_b=M_{a+b}$ | proved | 2.3 | |
 | L3, R1 | basic composition formula; integral representation | proved | 2.4 | exact checks `referee/ref_identity.py`, `referee/ref_identity5.py` (round-1 D5), `referee2/round1/my_r1.py` |
-| L4-TN | $\det[M_p(y_l-j_r)]\ge0$ | **cited** (secondary pin); self-contained proof in Appendix L4, pending referee review | 3.2, App. L4 | bounded exact checks `critic/l4_check.py`, `referee2/round1/my_l4.py`; for the Appendix L4 proof, `supplement/l4_proof_checks.py` |
+| L4-TN | $\det[M_p(y_l-j_r)]\ge0$ | proved in `supplement/L4-PROOF.md` (Appendix L4), accepted by referee3 (same operator); classical, cited for attribution with a secondary pin | 3.2, App. L4 | referee3's re-derivation `referee3/round1/REPORT.md`; bounded exact checks `critic/l4_check.py`, `referee2/round1/my_l4.py`; for the Appendix L4 proof, `supplement/l4_proof_checks.py` and `referee3/round1/my_checks.py` |
 | Lemma 3.2 | $G$ triangular with positive diagonal on the two strips | proved | 3.3 | `critic/l4_check.py` part T, `aux_checks` W |
 | Lemma T | $G>0$ at every half-integer staircase in the window | proved; content classical (Aissen–Schoenberg–Whitney 1952, Edrei 1953; Brenti 1994); re-derived by referee2 | 3.4 | `aux_checks` T1–T3, `critic/l4_check.py` part C, `referee2/round1/my_strict.py` part T |
 | A | $K_{m,\theta}\ge0$ | computer-assisted | 4 | 4 certificates, 4 checkers |
 | S1 | $K_{m,\theta}(\sigma+l)_{l<m}>0$, $\sigma\in\{\frac12,\dots,\theta-\frac12\}$ | exact computation | 5.2 | `strict_check.py`, `verify.py`, `aux_checks`, `referee2/round1/my_strict.py` |
 | S2 | $D_m(n,k)>0$ for $n\le \theta-2$ | exact computation | 5.3 | same |
 | B | $D_m(n,k)>0$ for all $m\le5$, $0\le k\le n$ | proved from the above | 5.4 | |
-| C1–C3 | zero block, three-term identity, reduction (C3 is Mao's Thm 2.5) | proved | 6 | `referee/ref_misc_out.txt` (random checks of C2), `referee2/round1/my_c3.py` (C2, the C3 steps, and all minors of order $\le5$ with indices $\le12$) |
+| C1–C3 | zero block, three-term identity, reduction (C3 is Mao's Thm 2.5, under the reading $b_s\le a_s$ of "admissible", §6.3) | proved | 6 | `referee/ref_misc_out.txt` (random checks of C2), `referee2/round1/my_c3.py` (C2, the C3 steps, and all minors of order $\le5$ with indices $\le12$) |
 
 ### 0.3 Repair of the round-1 referee's defects
 
 The labels D1–D6 in this subsection are those of the round-1 referee (`referee/REPORT.md`), who reviewed
 the pre-manuscript documents; the round-1 critic is `critic/REPORT.md`. These repairs were first made in
-the previous revision (sha256 1c03…).
+the revision with sha256 1c03….
 
 | defect | what was wrong | repair in this file |
 |---|---|---|
 | D1 | no single manuscript | this file states and proves every link, and points to the evidence for every computation |
-| D2 | L4 citation not pinned to theorem numbers | §3.2 states L4-TN with exact hypotheses and pins it to Karlin 1968, Ch. 10, Thm 4.1, de Boor 1976, de Boor–DeVore 1985, Thm 2, and Floater 2022, Thm 2. **The pin is secondary only:** no primary text was read and no page numbers were obtained (`CITATIONS.md` §2a). Strictness no longer depends on a citation (§3.3–3.4). The Schoenberg–Whitney 1953 paper is no longer cited for strictness: its main theorem concerns Pólya frequency functions, and $M_p$ is not one. It is mentioned only as the historical origin of the criterion (§3.5) |
+| D2 | L4 citation not pinned to theorem numbers | §3.2 states L4-TN with exact hypotheses and pins it to Karlin 1968, Ch. 10, Thm 4.1, de Boor 1976, de Boor–DeVore 1985, Thm 2, and Floater 2022, Thm 2. **The pin is secondary only:** no primary text was read and no page numbers were obtained (`CITATIONS.md` §2a). Strictness no longer depends on a citation (§3.3–3.4). Since this revision, L4-TN itself is proved in Appendix L4, which referee3 accepted, so the pin is needed for attribution only. The Schoenberg–Whitney 1953 paper is no longer cited for strictness: its main theorem concerns Pólya frequency functions, and $M_p$ is not one. It is mentioned only as the historical origin of the criterion (§3.5) |
 | D3 | "equivalent" where only "sufficient" holds | §6.3 states C3 as a sufficient condition and gives the counterexample to the converse for general triangular matrices |
 | D4 | `stats.minors` disagrees with the leaf counts; `stats.time` makes hashes vary | §4.7: `stats.minors` also counts the minors evaluated at split nodes (recomputed exactly). `stats.time` is wall time; regenerated files are byte-identical apart from that value (checked today). No certificate file was edited |
 | D5 | midpoint rule cited for R1 | §2.5 cites the exact rational checks `referee/ref_identity.py` (17 cases) and `referee/ref_identity5.py` (5 cases, including $m=5$, $\theta=7$), re-run today |
 | D6 | gluing Theorem G in the main proof | Theorem G is not used anywhere here. `theory/PROOF-DRAFT.md` §5 is unreviewed supplementary material only (§7.1) |
 
-### 0.4 Errata repaired in this revision
+### 0.4 Errata for referee2, repaired in the previous revision
 
 The defects ref2-D1 … ref2-D5 are from `referee2/REPORT.md`. The critic items are from the `missing` list
-of `referee2/CRITIC.md`. Both refer to sha256 1c03….
+of `referee2/CRITIC.md`. Both refer to sha256 1c03…. The repairs were made in the revision with sha256
+5529a684… and are carried over. referee3 checked them (`referee3/round1/REPORT.md`). Rows that this
+revision updates say so.
 
 | source | item | repair in this file |
 |---|---|---|
-| ref2-D1 | L4-TN pinned only through secondary sources | The citation is unchanged and remains the primary support. Appendix L4 now records a self-contained proof of L4-TN for integer knots and every $p\ge1$ (`supplement/L4-PROOF.md`), written separately and pending referee review. ref2-D1 is closed only once a referee re-derives it. §3.7 and §7.2(1) now agree on where L4-TN is used |
+| ref2-D1 | L4-TN pinned only through secondary sources | The citation is unchanged. Appendix L4 records a self-contained proof of L4-TN for integer knots and every $p\ge1$ (`supplement/L4-PROOF.md`), written separately. *Updated in this revision:* referee3 re-derived that proof and accepted it, so ref2-D1 is closed at the level of a same-operator review. L4-TN now rests on the supplement, and the citation is attribution (§3.2, §7.2(1)). §3.7 and §7.2(1) agree on where L4-TN is used |
 | ref2-D2 | Lemma T called "new"; Brenti 1994 cited "from memory" | "New" is dropped. The content is attributed to Aissen–Schoenberg–Whitney 1952 and Edrei 1953 (total nonnegativity of Toeplitz matrices of real-rooted sequences) and to Brenti 1994 (real-rootedness of the type-B Eulerian polynomials). The self-contained proof is kept, and the file now records that referee2 re-derived it (§3.4). The bibliographic data are still from memory |
-| ref2-D3 | $a_0$ was both a row index and the kernel offset | The kernel offset is now $\theta=\theta(m)$ throughout §§0.2–7. $a_0$ is only a row index of Theorem 1 (§1.4) |
+| ref2-D3 | $a_0$ was both a row index and the kernel offset | The kernel offset is now $\theta=\theta(m)$ throughout §§0.2–7. $a_0$ is only a row index of Theorem 1 (§1.4). *Updated in this revision (ref3-D1):* the definition of $K$ in §1.4, Theorem A and §§4.1–4.4, and §7.1 had kept a bare $a$; they now write $\theta$ as well |
 | ref2-D4 | stale `checker/manifest.json` (5 entries) and `certifier/manifest.json` (1 entry) | Both regenerated today with current sha256 values and a `note` field (§7.2(4)) |
 | ref2-D5 | "separately written" cannot be checked from the files | Reworded to "separate code bases"; statements about authorship are marked as the authors' own. `referee2/round1/my_kcheck.py` is cited as a fourth implementation (§4.5–4.6) |
 | critic | primary statement not read | Conjecture 2.12 is quoted verbatim. The index convention (no shift) and the origin (JCTA 1995, Conj. 6.10) are settled (§1.2–1.3). Mao's Theorem 1.1 and Remark 1.2 are quoted verbatim (§1.3, §6.5) |
@@ -109,9 +121,23 @@ of `referee2/CRITIC.md`. Both refer to sha256 1c03….
 | critic | Lemma T still called "unreviewed" | It now says Lemma T was re-derived by referee2 (same operator) |
 | critic | unverifiable process claim | The 144 s / 67 s timings from an overwritten log are no longer cited (§4.6) |
 | critic | review record not persisted | `referee2/REPORT.md` and `referee2/CRITIC.md` are the record for sha256 1c03…; `referee/REPORT.md` and `critic/REPORT.md` are the round-1 record. All four are committed (24d0e7c) and pinned in §8 |
-| critic | no immutable commit | The previous revision and its evidence are committed in 24d0e7c, and `literature/primary-quotes.md` in d1e110e. An earlier state of this revision is in 23387bc; the version with Appendix L4 is not yet committed (§7.2(6)) |
-| critic | `../README.md` stale | The operator updated it in d1e110e. It is outside this file and not edited here. It will need this revision's hash once this revision is committed |
-| critic | hash decision | This revision has a new hash; referee2's verdict does not carry over automatically (§7.2(5)) |
+| critic | no immutable commit | The revision with sha256 1c03… and its evidence are committed in 24d0e7c, and `literature/primary-quotes.md` in d1e110e. An intermediate state is in 23387bc. *Updated in this revision (ref3-D2):* the revision with Appendix L4, sha256 5529a684…, is in 67b1651. This revision is not yet committed (§7.2(6)) |
+| critic | `../README.md` stale | The operator updated it in d1e110e. It is outside this file and not edited here. It does not yet record 67b1651, and it will need this revision's hash and commit once this revision is committed (§7.2(6)) |
+| critic | hash decision | The revision 5529a684… had a new hash, so referee2's verdict did not carry over automatically. referee3 then reviewed that revision (§7.2(5)) |
+
+### 0.5 Errata for referee3, repaired in this revision
+
+The defects ref3-D1 … ref3-D4 and the appendix verdict are from `referee3/round1/REPORT.md`, which
+reviewed sha256 5529a684… (commit 67b1651). referee3 ran under the same operator. All four defects are
+minor, and none affects the mathematics.
+
+| source | item | repair in this file |
+|---|---|---|
+| ref3-D1 | §0.4 said the kernel offset is $\theta$ "throughout §§0.2–7", but §1.4 defined $K_{m,a}$, Theorem A (§4.1) was stated for $(m,a)$, and §§4.2–4.4 and §7.1 kept a bare $a$ | $\theta$ is now written in the definition of $K_{m,\theta}$ (§1.4), in Theorem A and its sharpness statement (§4.1), in §§4.2–4.4 and in §7.1. In formulas, $a$ now denotes only row indices (Theorem 1, §§1.4, 6) and the generic orders of L2 (§2.3). The code, certificate fields and file names still say `a` (§1.4, §4.5) |
+| ref3-D2 | §0.4, §7.2(6) and Appendix L4 said the version with Appendix L4 is not committed, but sha256 5529a684… is in 67b1651 | §0.4, §7.2(6) and Appendix L4 now record 67b1651 as the immutable artifact of the reviewed version. This revision and the revised supplement are not yet committed. Recording 67b1651 in `../README.md` is left to the operator, since that file is outside this one (§7.2(6)) |
+| ref3-D3 | Appendix L4 and `supplement/L4-PROOF.md` Remarks 6.3 and 6.5(iii) called the statement false for "anything for non-integer shifts" and said integer shifts "cannot be replaced by a finer lattice", which contradicts the supplement's own $\frac12\mathbb Z$ extension. Remark 6.3 also had process wording ("in the task") | Appendix L4 now says that the statement is false for general real shifts (for example in $\frac13\mathbb Z$ or $\frac14\mathbb Z$) and that shifts in $\frac12\mathbb Z$ remain TN (Remark 6.3). The supplement's Remarks 6.3 and 6.5(iii) are corrected in the same way, and "in the task" is dropped. The supplement is therefore marked as revised after review (Appendix L4, §7.2(5)). §3.5 uses the same wording |
+| ref3-D4 | §0.2 identified C3 with Mao's Theorem 2.5 without qualification, while §6.3 makes this depend on Mao's definition of "admissible", which is not among the quoted passages | §0.2 item 5 and the §0.2 table now add "under the reading $b_s\le a_s$ of 'admissible', §6.3" |
+| ref3, appendix verdict | `supplement/L4-PROOF.md` at sha256 `ed188437…` accepted | The acceptance is recorded in §0.2 (item 2 and table), §3.2, §3.7, §5.4, §7.2(1), §8 and Appendix L4. L4-TN is now proved in the supplement, and the classical citations are attribution. referee3 ran under the same operator, so review by a different GitHub owner is still needed (§7.2(7)) |
 
 ## 1. Statement
 
@@ -150,8 +176,8 @@ Brenti's reference [25] reads: "F. Brenti, Combinatorics and total positivity, J
 **Index convention (settled).** Descents are counted from 0: $k\in\mathbb N$, and the finite check
 includes $n=k=0$. So $A(n+1,k)$ is the number of permutations of $[n+1]$ with exactly $k$ descents, and
 Brenti's matrix is exactly $E$, with $E(n,k)=0$ for $k>n$. There is no index shift and no extra zero row
-or column. The alternative readings that the previous revision had to allow for (a 1-based descent
-count, or rows starting at $n=1$) do not arise.
+or column. The alternative readings that the revision with sha256 1c03… had to allow for (a 1-based
+descent count, or rows starting at $n=1$) do not arise.
 
 **Origin (settled).** By Brenti's own statement, the conjecture first appeared as Conjecture 6.10 of his
 paper in J. Combin. Theory Ser. A 71 (1995). Some secondary sources date it "1996", which had suggested
@@ -183,16 +209,19 @@ snippet level only (`CITATIONS.md` §1.1).
 - $D_m(n,k)=\det(E(n+i,k+j))_{0\le i,j<m}$. It is admissible iff $k\le n$.
 - $M_1=\mathbf 1_{[0,1)}$ and $M_{q+1}=M_q*M_1$, i.e. $M_{q+1}(x)=\int_0^1M_q(x-u)\,du=\int_{x-1}^xM_q$.
   This is the cardinal B-spline of order $q$ (degree $q-1$) with knots $0,1,\dots,q$.
-- $K_{m,a}(s)=\det[M_{a+i}(s_l)]_{i,l=0}^{m-1}$ (rows are orders, columns are points) and
+- For integers $m,\theta\ge1$, $K_{m,\theta}(s)=\det[M_{\theta+i}(s_l)]_{i,l=0}^{m-1}$ (rows are orders,
+  columns are points) and
   $G_{p,k}(s)=\det[M_p(k+1+j-s_l)]_{l,j=0}^{m-1}$ (rows are points). Points are always ordered,
   $s_0<s_1<\dots<s_{m-1}$.
 - $\Sigma_\theta=\{\tfrac12,\tfrac32,\dots,\theta-\tfrac12\}$, and $s^\sigma=(\sigma,\sigma+1,\dots,\sigma+m-1)$.
 - In Theorem 1 the letters $a_i,b_j$ are row and column indices, as in the target statement. From here
   on, minors are indexed by $\alpha=(a_1<\dots<a_m)$ and $\beta=(b_1<\dots<b_m)$.
 - The **kernel offset** is written $\theta$. The values chosen in the proof are $\theta(m)=1,4,5,7$ for
-  $m=2,3,4,5$ (§0.2). It has nothing to do with the row indices $a_i$. The previous revision called it
-  $a_0$ (ref2-D3). The code, logs, certificate fields and file names still call it `a0` or `a`; for
-  example, `cert_m5_a7.json` is the certificate for $\theta=7$.
+  $m=2,3,4,5$ (§0.2). Other values of $\theta$ occur only in the sharpness statements (§4.1, §7.1). The
+  offset has nothing to do with the row indices $a_i$. The revision with sha256 1c03… called it $a_0$
+  (ref2-D3), and the revision with sha256 5529a684… still wrote a bare $a$ in §§1.4, 4.1–4.4 and 7.1
+  (ref3-D1). The code, logs, certificate fields and file names still call it `a0` or `a`; for example,
+  `cert_m5_a7.json` is the certificate for $\theta=7$.
 
 ## 2. The integral representation (L1–L3)
 
@@ -315,7 +344,7 @@ knots $j,j+1,\dots,j+p$, and $y_0<\dots<y_{m-1}$. On unit knots the cardinal nor
 and the partition-of-unity normalisation coincide. So $G$ is a square minor of the B-spline collocation
 matrix $(N_j(y_l))_{l,j}$, with increasing points and increasing B-spline indices.
 
-### 3.2 L4-TN (cited)
+### 3.2 L4-TN (classical; proved in Appendix L4)
 
 > **L4-TN.** Let $p\ge1$, let $y_0<\dots<y_{m-1}$ be real and let $j_0<\dots<j_{m-1}$ be integers. Then
 > $\det[M_p(y_l-j_r)]_{l,r<m}\ge0$.
@@ -340,9 +369,14 @@ snippet; B = bibliographic data only.
 
 **Pinning status.** The theorem numbers come from secondary citations. No primary text was read and no
 page number was confirmed (`CITATIONS.md`: `l4_pinned = false`). The round-1 defect D2 is therefore
-repaired only up to this level, and referee2 raised the same point as ref2-D1. A self-contained proof of
-L4-TN for integer knots and every $p\ge1$ is in `supplement/L4-PROOF.md` (Appendix L4). It is pending
-referee review, so the citations above remain the primary support.
+repaired only up to this level, and referee2 raised the same point as ref2-D1.
+
+**Proof used here.** A self-contained proof of L4-TN for integer knots and every $p\ge1$ is in
+`supplement/L4-PROOF.md` (Appendix L4). referee3 re-derived it in full and accepted it
+(`referee3/round1/REPORT.md`, at sha256 `ed188437…`). So the proof of Theorem 1 uses that proof, and the
+citations above are attribution only; their incomplete pin no longer affects the argument. referee3 ran
+under the same operator, and the supplement was revised after review in two remarks that the proof does
+not use (Appendix L4).
 
 **Lemma 3.1 ($p=1$, proved).** $G_{1,k}(s)\in\{0,1\}$ for ordered $s$. *Proof.*
 $M_1(k+1+j-s_l)=\mathbf 1[k+j<s_l\le k+j+1]$. So row $l$ has at most one nonzero entry, a $1$ in column
@@ -475,10 +509,12 @@ determinants with an application to the interpolation problem by spline curves*,
 246–259, for this step. That citation is withdrawn. The paper's main theorem treats translation
 determinants of Pólya frequency functions, and $M_p$ is not one. The paper is the historical origin of
 the Schoenberg–Whitney condition for spline interpolation, and it is mentioned here in that sense only
-(`CITATIONS.md` §2(b)). With non-integer
-shifts, $M_p(x-t)$ has negative $3\times3$ minors: `critic/negctl_p23_out.txt` for $p=2,3$ and
-`critic/l4_check_out.txt` part N for $p=1$. This shows that the integer-knot hypothesis of L4-TN is
-essential.
+(`CITATIONS.md` §2(b)). With general
+real shifts, $M_p(x-t)$ has negative $3\times3$ minors: `critic/negctl_p23_out.txt` for $p=2,3$ and
+`critic/l4_check_out.txt` part N for $p=1$. The supplement's check C11 finds such minors for shifts in
+$\frac13\mathbb Z$ and $\frac14\mathbb Z$ as well. So the integrality hypothesis of L4-TN cannot simply
+be dropped. Shifts in $\frac12\mathbb Z$ are an exception: they remain TN (`supplement/L4-PROOF.md`,
+Remark 6.3). Nothing here uses that.
 
 ### 3.6 Bounded computational evidence for L4
 
@@ -500,31 +536,34 @@ when its diagonal is positive (`my_l4_out.txt`).
 `aux_checks.py` part W checks the case split of §5.1 for $\theta-1\le n\le \theta+300$, and the literal
 triangular structure for $n\le \theta+40$.
 
-### 3.7 What remains cited
+### 3.7 Where L4-TN is used; nothing remains cited
 
-Only **L4-TN**, and only for $p\ge2$; for $p=1$ the proof uses Lemma 3.1. **Within the proof as written,
-L4-TN is used for every $n\ge\theta(m)$**, $m=2,\dots,5$, that is, for every $p=n+2-\theta\ge2$. There it
-supplies "$G\ge0$ almost everywhere" in R1, hence $D_m(n,k)\ge0$, which §5.1 needs. Strictness does not
-use it (§3.3–3.4). Appendix L4 gives a self-contained proof of L4-TN. Once a referee re-derives it, that
-proof would replace the citation; until then the citation stands.
+**L4-TN** was the only cited theorem, and only for $p\ge2$; for $p=1$ the proof uses Lemma 3.1.
+**Within the proof as written, L4-TN is used for every $n\ge\theta(m)$**, $m=2,\dots,5$, that is, for
+every $p=n+2-\theta\ge2$. There it supplies "$G\ge0$ almost everywhere" in R1, hence $D_m(n,k)\ge0$,
+which §5.1 needs. Strictness does not use it (§3.3–3.4). Appendix L4 gives a self-contained proof of
+L4-TN for every $p\ge1$, and referee3 re-derived and accepted it (same operator). That proof now replaces
+the citation. The classical sources of §3.2 remain as attribution, and they give an independent route
+for a reader who accepts them.
 
 *Outside the proof.* The run's computation C4 (§7.3 row 12) shows $D_m(n,k)>0$ for all $n+m-1\le600$ by
 direct exact evaluation. Its harness checker was re-run twice. The round-1 referee's re-run found
 898,505 minors, all $>0$, with every data line matching (`referee/rerun_C4_N600.txt`, 6 min 51 s). The
 referee2 completeness critic also re-ran it (`referee2/CRITIC.md`). A reader who accepts C4 as well needs
 L4-TN only for $n+m-1>600$. For $(m,\theta)=(5,7)$ that is $n\ge597$, i.e. $p\ge592$. The proof here does
-not use C4, and referee2 did not review C4. So this restriction is an observation about where the
-citation could be avoided. It is not part of the argument.
+not use C4, and neither referee2 nor referee3 reviewed C4. So this restriction is an observation about
+where the citation could be avoided. It is not part of the argument, and since Appendix L4 was accepted
+it is no longer needed for that purpose.
 
 ## 4. Theorem A: the order kernel is nonnegative
 
 ### 4.1 Statement and sharpness
 
 > **Theorem A (computer-assisted, exact arithmetic).** For
-> $(m,a)\in\{(2,1),(3,4),(4,5),(5,7)\}$ and all real $s_0<s_1<\dots<s_{m-1}$,
-> $K_{m,a}(s)=\det[M_{a+i}(s_l)]_{i,l<m}\ge0$.
+> $(m,\theta)\in\{(2,1),(3,4),(4,5),(5,7)\}$ and all real $s_0<s_1<\dots<s_{m-1}$,
+> $K_{m,\theta}(s)=\det[M_{\theta+i}(s_l)]_{i,l<m}\ge0$.
 
-For $m=3,4,5$ the value of $a$ cannot be lowered by one:
+For $m=3,4,5$ the value of $\theta$ cannot be lowered by one:
 - $K_{3,3}(\tfrac{15}{16},1,\tfrac98)=-75/1073741824$ (`checker/verify.py` C9e, re-run today), and
   $K_{3,3}(\tfrac{31}{32},\tfrac{33}{32},\tfrac98)=-112868489/105553116266496$ (`checker-c` selftest).
 - $K_{4,4}(2,\tfrac{57}{28},\tfrac{29}{14},\tfrac{59}{28})=-667041940325/2202187113462984893005824$ and
@@ -532,20 +571,21 @@ For $m=3,4,5$ the value of $a$ cannot be lowered by one:
   exactly. `referee/ref_misc_out.txt` prints them as floats, and `referee2/round1/my_strict_out.txt`
   (part N) prints them as exact rationals.
 
-The unreviewed theory draft also reports exact negatives for smaller $a$ (`theory/PROOF-DRAFT.md`
+The unreviewed theory draft also reports exact negatives for smaller $\theta$ (`theory/PROOF-DRAFT.md`
 §4.1). These negatives are why the proof uses a different $\theta$ for each $m$.
 
 ### 4.2 Domain reduction
 
-Let $D=a+m-2$. Every $M_{a+i}$ with $i<m$ has order $\le a+m-1=D+1$, so it vanishes outside
+In §§4.2–4.4, $(m,\theta)$ is one of the four pairs of Theorem A. Let $D=\theta+m-2$. Every
+$M_{\theta+i}$ with $i<m$ has order $\le \theta+m-1=D+1$, so it vanishes outside
 $[0,D+1)$ by (F2). If some $s_l\notin[0,D+1)$, column $l$ is zero and $K=0$. Otherwise each $s_l$ lies in
 exactly one cell $[c_l,c_l+1)$ with $c_l\in\{0,\dots,D\}$, and ordering makes $c_0\le\dots\le c_{m-1}$.
 The **top patterns** are all $\binom{D+m}m$ nondecreasing cell tuples: 3, 56, 330 and 3003 for the four
 cases.
 
-*Zero block.* If $s_l\ge a+l$ for some $l$, then $M_{a+i}(s_{l'})=0$ for $i\le l\le l'$. This is an
-$(l+1)\times(m-l)$ zero block, and $K=0$ (Frobenius–König). Among the top tuples, those with some
-$c_l\ge a+l$ number 1, 8, 55 and 455 (`aux_checks` part Z). On such a top cell the Bernstein vectors
+*Zero block.* If $s_l\ge \theta+l$ for some $l$, then $M_{\theta+i}(s_{l'})=0$ for $i\le l\le l'$. This
+is an $(l+1)\times(m-l)$ zero block, and $K=0$ (Frobenius–König). Among the top tuples, those with some
+$c_l\ge \theta+l$ number 1, 8, 55 and 455 (`aux_checks` part Z). On such a top cell the Bernstein vectors
 inherit the same zero block, so every leaf minor vanishes there. These counts equal the numbers of
 all-zero leaves reported by `checker/verify.py`, `checker-c/kcheck` and `referee2/round1/my_kcheck.py`,
 so the all-zero leaves are exactly these cells.
@@ -570,8 +610,8 @@ partition the ordered part of $[0,D+1)^m$.
 
 ### 4.4 The leaf lemma
 
-On a leaf interval $I$ with local variable $t\in[0,1)$, each $M_{a+i}$ is one polynomial piece of degree
-$\le a+i-1\le D$ (F2). So $f=(M_a,\dots,M_{a+m-1})^T=\sum_{j=0}^Db^I_j\,B^D_j(t)$, where
+On a leaf interval $I$ with local variable $t\in[0,1)$, each $M_{\theta+i}$ is one polynomial piece of
+degree $\le \theta+i-1\le D$ (F2). So $f=(M_\theta,\dots,M_{\theta+m-1})^T=\sum_{j=0}^Db^I_j\,B^D_j(t)$, where
 $B^D_j(t)=\binom Djt^j(1-t)^{D-j}$ and $b^I_j\in\mathbb Q^m$ are the Bernstein coefficient vectors.
 
 **Expansion.** For $s$ in the region of a pattern with groups $g$, multilinearity of the determinant in
@@ -607,7 +647,7 @@ Replacing each $b^I_j$ by a positive multiple multiplies $\det[b_J]$ by a positi
 test may be run on primitive integer vectors, and then all minors are integer determinants. A leaf has
 $\prod_g\binom{D+1}{r_g}$ minors. At a boundary point of a cell or dyadic interval the half-open
 convention selects the right-hand piece. This matches $M_1=\mathbf 1_{[0,1)}$ and is immaterial for
-$a\ge2$, where every $M_q$ is continuous.
+$\theta\ge2$, where every $M_{\theta+i}$ is continuous.
 
 **Proof of Theorem A from a certificate.** The certificate gives, for each top pattern, a subdivision tree
 all of whose leaves pass the leaf test. By §4.2–4.3 the leaves cover every ordered $s$ with $K$ possibly
@@ -616,7 +656,7 @@ nonzero, and by the leaf lemma $K\ge0$ on each leaf. ∎
 ### 4.5 The certificates
 
 Format (`certifier/README.md` §3):
-- `m`, `a`, `D = a+m-2`.
+- `m`, `a`, `D = a+m-2`. The field `a` is the offset $\theta$, so `D` is the $D=\theta+m-2$ of §4.2.
 - `tops`: all nondecreasing cell tuples, in `itertools.combinations_with_replacement` order.
 - `tree[t]`: a preorder code list. `-1` is a leaf. `l >= 0` splits the group containing position $l$,
   and its children are visited in the order $k=r,\dots,0$.
@@ -698,7 +738,8 @@ other three. Its docstring lists its design choices.
    - Output: `VERIFIED` for all four certificates. Time: 59 s for `run_all.sh`, including 12 s for
      $(5,7)$.
 4. **`referee2/round1/my_kcheck.py`** (Python with numpy object arrays of Python integers). referee2
-   wrote it from the definitions in §§1.4 and 4.2–4.5 of the previous revision and the JSON format.
+   wrote it from the definitions in §§1.4 and 4.2–4.5 of the revision with sha256 1c03… and the JSON
+   format.
    - Commands: `python3 -I -B referee2/round1/my_kcheck.py certifier/cert_m2_a1.json`, the same for
      `m3_a4` and `m4_a5`, and for $(5,7)$ the two halves `... certifier/cert_m5_a7.json --part 0/2` and
      `--part 1/2`.
@@ -847,7 +888,8 @@ All 37 values are positive integers. They are recomputed independently by:
 ### 5.4 Proof of Theorem B
 
 For $m=1$ use L0. For $2\le m\le5$ and $n\ge \theta-1$ use §5.1, which relies on R1, Theorem A, L4-TN
-(or Lemma 3.1 when $p=1$), S1, and Lemma 3.2 or Lemma T. For $n\le \theta-2$ use S2. ∎
+(proved in Appendix L4; or Lemma 3.1 when $p=1$), S1, and Lemma 3.2 or Lemma T. For $n\le \theta-2$ use
+S2. ∎
 
 ## 6. From contiguous minors to all minors (C1–C3), and the conclusion
 
@@ -1009,8 +1051,8 @@ $m=3$. It gives TP$_3$ with the exact sign pattern. With $r=4$ it adds $(4,5)$ a
   - It does not contain the kernels $K_{4,5}$ and $K_{5,7}$, the strictness argument of §5, or the
     reduction of §6.
 
-  The previous revision disclosed this precedent only in `theory/PROOF-DRAFT.md` §8 and `CITATIONS.md`
-  §5.
+  The revision with sha256 1c03… disclosed this precedent only in `theory/PROOF-DRAFT.md` §8 and
+  `CITATIONS.md` §5.
 - **Every order, first 48 columns.** `../../../../../research/brenti-eulerian/strip.md` (unreviewed)
   claims strict positivity of every admissible minor whose columns all lie in $\{0,\dots,47\}$. The
   claim covers every order, gapped minors included.
@@ -1025,8 +1067,8 @@ $m=3$. It gives TP$_3$ with the exact sign pattern. With $r=4$ it adds $(4,5)$ a
 ### 7.1 Not covered
 
 - **Orders $\ge6$.** Not proved. The route needs $K_{6,\theta}\ge0$ for some $\theta$. The unreviewed theory
-  draft reports that $K_{6,a}$ takes negative values for every $a\le7$, through closure from $m=5$ and
-  a Wronskian sign condition (`theory/PROOF-DRAFT.md` §4.1–4.2). The certifier
+  draft reports that $K_{6,\theta}$ takes negative values for every $\theta\le7$, through closure from
+  $m=5$ and a Wronskian sign condition (`theory/PROOF-DRAFT.md` §4.1–4.2). The certifier
   estimates $2.96\cdot10^{10}$ top-level minors at $\theta=8$ (`certifier/README.md` §7). An order-6 claim
   would also need C3 with $r=6$, which holds as stated. A sibling attempt, `../../order6-kernel/`, exists
   and was not read. According to the same unreviewed draft (§4.2), a Wronskian necessary condition forces
@@ -1045,17 +1087,18 @@ $m=3$. It gives TP$_3$ with the exact sign pattern. With $r=4$ it adds $(4,5)$ a
 
 ### 7.2 Gaps and open items
 
-1. **L4-TN is pinned only through secondary sources (ref2-D1).** The pin gives theorem numbers but no
-   pages, and the de Boor 1976 theorem number is unconfirmed. It is the one external theorem the proof
-   needs. Within the proof as written it is used for every $n\ge\theta(m)$, i.e. every $p\ge2$ (§3.7).
-   Restricting it to $n+m-1>600$ would need C4, which is not part of the proof. Two ways to close the
-   gap:
-   - read de Boor 1976 or Floater's notes (hosts `iumj.indiana.edu`, `uio.no`);
-   - have a referee re-derive the self-contained proof for integer knots in `supplement/L4-PROOF.md`
-     (Appendix L4). Its author reports it complete for every $p\ge1$. It has not been refereed.
-
-   Also, the L4 snippet texts quoted in `CITATIONS.md` §2(a) are not archived in
-   `literature/sources/snippets.md`.
+1. **L4-TN: closed by Appendix L4, at the level of a same-operator review (ref2-D1).** Within the proof
+   as written L4-TN is used for every $n\ge\theta(m)$, i.e. every $p\ge2$ (§3.7). referee3 re-derived the
+   self-contained proof for integer knots and every $p\ge1$ in `supplement/L4-PROOF.md` and accepted it
+   at sha256 `ed188437…` (`referee3/round1/REPORT.md`). So the proof no longer depends on the classical
+   citation. What remains:
+   - the acceptance is by a referee under the same operator (item 7);
+   - the supplement was revised after that review, in Remarks 6.3 and 6.5(iii) only (ref3-D3, item 5);
+   - the citation itself is still pinned only through secondary sources: theorem numbers but no pages,
+     and the de Boor 1976 theorem number is unconfirmed. This now affects attribution only. Reading de
+     Boor 1976 or Floater's notes (hosts `iumj.indiana.edu`, `uio.no`) would settle it;
+   - the L4 snippet texts quoted in `CITATIONS.md` §2(a) are not archived in
+     `literature/sources/snippets.md`.
 2. **Lemma T: content classical, attribution from memory.** The bibliographic data for
    Aissen–Schoenberg–Whitney, Edrei and Brenti 1994 were not checked against primary texts (§3.4). The
    proof here was re-derived by referee2, under the same operator. Alternatively, the interior
@@ -1077,29 +1120,47 @@ $m=3$. It gives TP$_3$ with the exact sign pattern. With $r=4$ it adds $(4,5)$ a
      ran exactly these files today and printed `VERIFIED` (§4.6).
    - The `result` block of `checker/manifest.json` (exit code and verdicts) is the checker author's
      record and was not changed.
-5. **Hash and review binding.** referee2's pass (`referee2/REPORT.md`) binds the previous sha256
-   `1c03926209b3…`. This revision has a different hash. Before referee2's verdict can carry over, the
-   diff needs a fresh check: notation, attributions, quotations, wording and §8. The previous text is in
-   git at 24d0e7c.
-6. **Commit status.** Commit 23387bc (2026-12-15, with an order6-kernel commit message) also contains
-   several files of this revision: the update to `CITATIONS.md`, the two regenerated manifests, and the
-   three `supplement/` files at the hashes in §8. It also contains `MANUSCRIPT.md` at sha256
-   `73a0340411b1…`, which is the state before Appendix L4 replaced the placeholder. The version with
-   Appendix L4 is not committed. The operator should commit it and record the commit SHA as the immutable
-   artifact.
+5. **Hash and review binding.**
+   - referee3's pass (`referee3/round1/REPORT.md`) binds the previous sha256 `5529a684d804…`, which is in
+     git at 67b1651. This revision has a different hash. Before referee3's verdict can carry over, the
+     diff (`git diff 67b1651 -- MANUSCRIPT.md`) needs a fresh check. It touches:
+     - the notation in §§1.4, 4.1–4.5 and 7.1;
+     - the L4 status: the opening paragraphs, §0.2, §§3.2, 3.5, 3.7, 5.4, 7.2 and Appendix L4;
+     - §§0.3–0.5, §7.3 and §8;
+     - the wording "previous revision", now replaced by explicit hashes in §§0.3, 1.2, 4.6 and 6.6.
+   - referee3's appendix verdict binds `supplement/L4-PROOF.md` at sha256 `ed188437…`, which is in git at
+     23387bc and unchanged at 67b1651. The supplement was revised after review (ref3-D3). A status
+     paragraph was added and Remarks 6.3 and 6.5(iii) were reworded. The Statement, §§0–5 (the proof),
+     Remarks 6.1, 6.2, 6.4 and 6.6, and §§7–8 are byte-identical to the accepted text, checked with
+     `diff` against the copy in 23387bc. So the proof that this manuscript relies on is the accepted one.
+     The two reworded remarks are not used, but they have not been reviewed.
+   - referee2's pass (`referee2/REPORT.md`) binds the older sha256 `1c03926209b3…` (24d0e7c).
+6. **Commit status.**
+   - Commit 67b1651 contains this manuscript at sha256 `5529a684d804…`, the version with Appendix L4
+     that referee3 reviewed, together with an update of the research index. It is the immutable artifact
+     of that version.
+   - Commit 23387bc (2026-12-15, with an order6-kernel commit message) contains the update to
+     `CITATIONS.md`, the two regenerated manifests and the three `supplement/` files at the accepted
+     hashes. It also contains `MANUSCRIPT.md` at sha256 `73a0340411b1…`, which is the state before
+     Appendix L4 replaced the placeholder.
+   - This revision, the revised `supplement/L4-PROOF.md` and `referee3/` are not committed.
+   - `../README.md` does not yet record 67b1651. It is outside this file and is not edited here.
+
+   The operator should commit this revision and record its commit SHA, as well as 67b1651 for the
+   reviewed version, as immutable artifacts (for example in `../README.md`).
 7. **Review by a different GitHub owner has not happened** (§7.1).
 8. **Not re-run.** The run's `scripts/ident.py`, which checks C2, was not re-run. C2 is covered by
    `referee/ref_misc.py` and `referee2/round1/my_c3.py`.
-9. **Operational note (previous revision).** In the session that wrote the previous revision, three of
-   its processes ran at once for about six minutes, one more than the shared-machine limit of two. An
-   early aux-check run overlapped the first re-run driver. The logged results are unaffected.
+9. **Operational note (revision 1c03…).** In the session that wrote the revision with sha256 1c03…,
+   three of its processes ran at once for about six minutes, one more than the shared-machine limit of
+   two. An early aux-check run overlapped the first re-run driver. The logged results are unaffected.
 
 ### 7.3 Computations
 
 Run from `order-kernel/` unless stated. Every command was run under `nice` and `ulimit -v 4000000`.
 "Today" means 2026-12-15. A run marked "today" went through `manuscript-aux/rerun.sh` unless the last
-column names who ran it (the referee2 referee or critic, or for row 16 the Appendix L4 author and the
-editor).
+column names who ran it (the referee2 referee or critic, referee3, or for row 16 the Appendix L4 author
+and the editor).
 
 | # | command | role | runtime | last run |
 |---|---|---|---|---|
@@ -1112,13 +1173,14 @@ editor).
 | 7 | `python3 -B referee/ref_identity.py` / `python3 -B referee/ref_identity5.py` | exact R1 (round-1 D5) | 47 s / 27 s | today |
 | 8 | `python3 -B manuscript-aux/aux_checks.py` | P0, L1, D4, Z, S1, S2, W, T1–T3 | 53 s (62 s for the run logged in `manuscript-aux/aux_checks_out.txt`) | today |
 | 9 | `python3 critic/l4_check.py` (default 700) | L4 bounded checks, parts V, N, T, C, A | 446 s (450 s in the re-run) | earlier (`critic/l4_check_out.txt`); re-run today by the referee2 critic in a scratch copy |
-| 10 | `python3 critic/negctl_p23.py` | non-integer shifts are not TN | seconds | earlier; re-run today by the referee2 critic, identical output |
+| 10 | `python3 critic/negctl_p23.py` | general real shifts are not TN | seconds | earlier; re-run today by the referee2 critic, identical output |
 | 11 | `python3 -B gen.py m a` in a **copy** of `certifier/` | regeneration; determinism (round-1 D4) | 79 s for $(5,7)$ | today (temporary copy) |
 | 12 | Check: `python3 ../../../../runs/brenti-order5/20261215-073521-c4e1/checkers/contiguous-minors-N600/checker.py ../../../../runs/brenti-order5/20261215-073521-c4e1/work/cert/contiguous_minors_N600.txt`. The data file was generated by `scripts/verify_cert.py` (usage `verify_cert.py N m outfile`) in the run directory `../../../../runs/brenti-order5/20261215-073521-c4e1/work/`; that script is the generator, not the checker | C4 cross-check, $n+m-1\le600$; outside the proof | 6 min 51 s (round-1 referee); 421 s (referee2 critic) | earlier. `referee/rerun_C4_N600.txt` is this checker's JSON output. The harness ran the same checker on `checkers/contiguous-minors-N600/data.txt`, a byte-identical copy of the data (receipt `receipts/cert-contiguous-minors-N600.json` in the run directory) |
 | 13 | `manuscript-aux/rerun.sh > manuscript-aux/rerun_out.txt 2>&1` | re-runs 1–4, 6–8 and 11; ends with `RERUN: ALL PASSED` | 7 min 25 s (11:53:06–12:00:31 UTC) | today |
 | 14 | `python3 -I -B referee2/round1/my_kcheck.py certifier/cert_m{2_a1,3_a4,4_a5}.json`; for $(5,7)$, `... certifier/cert_m5_a7.json --part 0/2` and `--part 1/2` | Theorem A, checker 4, with negative controls | under 1 s each; about 62 s per $(5,7)$ half | today, by referee2 (`referee2/round1/my_kcheck_*_out.txt`) |
 | 15 | `python3 -I -B referee2/round1/my_strict.py`; `my_c3.py 12`; `my_l4.py`; `my_r1.py` | referee2's own exact checks: (F3), (F4), L1, S1, S2, Lemma T, the window, zero blocks and sharpness; C2 and C3; bounded L4; R1 | 3 s; 17 s; 6 s; `my_r1.py` completed 13 of 14 cases | today, by referee2 (`referee2/round1/my_*_out.txt`) |
-| 16 | `python3 supplement/l4_proof_checks.py` | sanity checks C1–C11 of the steps of the Appendix L4 proof; not part of the proof | 23 s | today, by the author of `supplement/L4-PROOF.md` (`supplement/l4_proof_checks_out.txt`); re-run today with `-I -B` by the editor of this revision, output identical apart from timings |
+| 16 | `python3 supplement/l4_proof_checks.py` | sanity checks C1–C11 of the steps of the Appendix L4 proof; not part of the proof | 23 s | today, by the author of `supplement/L4-PROOF.md` (`supplement/l4_proof_checks_out.txt`); re-run today with `-I -B` by the editor of the previous revision, output identical apart from timings; re-run by referee3 (row 17) |
+| 17 | referee3's re-runs: `checker/verify.py`, `certifier/check.py` (all four certificates, $(5,7)$ in two halves), `checker-c/run_all.sh` (scratch copy, certificates read in place), `certifier/strict_check.py`, `manuscript-aux/aux_checks.py` and `supplement/l4_proof_checks.py`; and referee3's own exact check `nice python3 -I -B referee3/round1/my_checks.py`, written without reading the authors' scripts (manuscript claims and the Appendix L4 steps, including the $\frac12\mathbb Z$ extension and a $\frac14\mathbb Z$ negative control) | review of sha256 5529a684… and of Appendix L4 | 54 s; 154 s wall for $(5,7)$; 71 s; 5 s; 65 s; 17 s; `my_checks.py` 52 s (282,707 checks, 0 failures) | today, by referee3 (`referee3/round1/*_rerun.txt`, `check_*_out.txt`, `checkerc_run_all_out.txt`, `my_checks_out.txt`) |
 
 Do **not** run `certifier/run_all.sh` or `certifier/gen.py` inside `certifier/`. They regenerate the
 certificates in place and change the stored `stats.time`, hence the hashes.
@@ -1126,11 +1188,16 @@ certificates in place and change the stored `stats.time`, hence the hashes.
 ## 8. Hashes of the files the proof depends on
 
 sha256 values were recomputed for this revision on 2026-12-15 with `sha256sum`, relative to
-`order-kernel/`. Every file listed in the previous revision was re-hashed. Since then only `CITATIONS.md`,
-`certifier/manifest.json` and `checker/manifest.json` have changed. New rows were added for the files that
-this revision cites. The last three rows, for `supplement/`, were added with Appendix L4. When they were
-added, all 93 rows were recomputed and matched. Groups: (P) carries the proof; (C) certificate or
-checker; (L) log of a cited run; (X) cross-check or context only.
+`order-kernel/`, and every row matched. History of the table:
+- The revision with sha256 1c03… (24d0e7c) had 55 rows. The revision with sha256 5529a684… (67b1651)
+  changed 3 of them (`CITATIONS.md`, `certifier/manifest.json` and `checker/manifest.json`) and added
+  38, the last three for `supplement/`. referee3 checked all 93 rows against `sha256sum`
+  (`referee3/round1/hash_check_out.txt`).
+- In this revision only `supplement/L4-PROOF.md` changed (revised after review, ref3-D3; the accepted
+  hash is given in its row and in Appendix L4). The last 12 rows, for `referee3/round1/`, are new.
+
+Groups: (P) carries the proof; (C) certificate or checker; (L) log of a cited run; (X) cross-check or
+context only.
 
 | file | role | sha256 |
 |---|---|---|
@@ -1224,20 +1291,43 @@ checker; (L) log of a cited run; (X) cross-check or context only.
 | `../../../../../research/brenti-eulerian/order-five.md` | X (obstruction to the other method) | `88108000feb7a8ee5f9375d5050e692224461d0682be77d7a6436a425b7468fa` |
 | `../../monotone-3/README.md` | X (internal precedent, §6.6) | `8691cbf24c26ca4868078b4f341347fd4992153c0c7f4f54511f97e68ad2cc66` |
 | `../../../../../research/brenti-eulerian/strip.md` | X (48-column result, §6.6) | `be8d970501343c6de079a0d9892f846159ff262d4d9251c34d14bd1953530d9a` |
-| `supplement/L4-PROOF.md` | X (self-contained proof of L4-TN, Appendix L4; pending referee review, not yet relied on) | `ed18843728c27aa9e56d6c074f3d1848c44800e9d0fefe85df3908b24759b645` |
+| `supplement/L4-PROOF.md` | P (self-contained proof of L4-TN, Appendix L4). Accepted by referee3 at sha256 `ed18843728c27aa9e56d6c074f3d1848c44800e9d0fefe85df3908b24759b645` (git 23387bc); revised after review in Remarks 6.3 and 6.5(iii) and a status paragraph only (ref3-D3). The hash shown is the revised file | `1b01e161d911935d7399b53fb4d211041190b7704dee9d144950fe62bc8f2b86` |
 | `supplement/l4_proof_checks.py` | X (sanity script for Appendix L4; not part of the proof) | `b62b01a33e7824a9d87e688b931b78e7a0d513075087869d8c4b279734299aba` |
 | `supplement/l4_proof_checks_out.txt` | X (its recorded output) | `495d6eed57b915ac5343c0bef7248e6a3ccc39968acc1abee16b6444f596842e` |
+| `referee3/round1/REPORT.md` | X (review record of sha256 5529a684… and verdict on Appendix L4) | `aa0beea692098e86ced680e96bb9e5626cbd31180bfdfb84379b938908256805` |
+| `referee3/round1/my_checks.py` | X (referee3's own exact check) | `547ab736f67b4ba10015101a5cbcc8555209730002e584b69d644bd07e4f90d8` |
+| `referee3/round1/my_checks_out.txt` | L | `797bc9cba9f6633ff11f5f1918c13c71e951ff961bb6e554705d16d549c727cd` |
+| `referee3/round1/l4_proof_checks_rerun.txt` | L (re-run of `supplement/l4_proof_checks.py`) | `cf8644422dfb49d1e3f4acbdc51e3ebac3f93d1f46c62582e5bdb20748c08062` |
+| `referee3/round1/verify_rerun.txt` | L (re-run of `checker/verify.py`) | `751b70a036721395ab69e5c923ec4cfa6be77f2b4605b74fd6a1fb9508348036` |
+| `referee3/round1/check_small_out.txt` | L (re-run of `certifier/check.py`, small certificates) | `050dff289aa309f3f3fa69e6c37ebf13dfd3a50657d6ac55ec1b324ff799c5db` |
+| `referee3/round1/check_m5_p0_out.txt` | L (re-run of `certifier/check.py`, $(5,7)$ part 0/2) | `22857aba12c226597406a01210a0bcdd96822bdb4fa74b0a2741dc721a76ee7c` |
+| `referee3/round1/check_m5_p1_out.txt` | L (re-run of `certifier/check.py`, $(5,7)$ part 1/2) | `ab2a0eadfd5f881e6d3c2b49134a0b36651c6548242e3cf7935705218413dc12` |
+| `referee3/round1/checkerc_run_all_out.txt` | L (re-run of `checker-c/run_all.sh`) | `4dc81ac6ce26012f21443746329c6138e42aadb1364ae1cab5affe6a2e3b44a5` |
+| `referee3/round1/strict_check_rerun.txt` | L (re-run of `certifier/strict_check.py`) | `6386ed418e8ebbbd23cf46142610143bb072db78a4dbddb7c772fd9d00c2a2c8` |
+| `referee3/round1/aux_checks_rerun.txt` | L (re-run of `manuscript-aux/aux_checks.py`) | `cd08d4dcf92764713888a1d13e31f4f3222a13a831351de1f26d7b3fdefe12bc` |
+| `referee3/round1/hash_check_out.txt` | X (referee3's check of the 93 rows of the previous §8) | `7437c35e26304cf730bf67b6db551fc31ea66b20724a7928352c3f1b8fcd00f0` |
 
 The sha256 of this manuscript itself is reported alongside it, since a file cannot contain its own hash.
 
-## Appendix L4. Self-contained proof of L4-TN for integer knots (pending referee review)
+## Appendix L4. Self-contained proof of L4-TN for integer knots (accepted by referee3; revised after review)
 
-**Status.** `supplement/L4-PROOF.md` was written separately from this manuscript. Its author reports the
-outcome as *proved*. **No referee has re-derived it**, whether under this operator or as a different
-GitHub owner. So the proof above still rests on the classical citations of §3.2: Karlin 1968, Ch. 10,
-Thm 4.1; de Boor 1976; de Boor–DeVore 1985, Thm 2; and Floater 2022, Thm 2. They remain the primary
-support for L4-TN, with the secondary pin described there. Nothing in §§2–6 depends on this appendix.
-If a referee accepts the supplement, it would replace the citation and close ref2-D1 (§7.2(1)).
+**Status.**
+- `supplement/L4-PROOF.md` was written separately from this manuscript. Its author reports the outcome
+  as *proved*.
+- **referee3 re-derived it in full and accepted it** at sha256
+  `ed18843728c27aa9e56d6c074f3d1848c44800e9d0fefe85df3908b24759b645` (`referee3/round1/REPORT.md`):
+  "The proof is complete and correct for its stated Theorem: every $p\ge1$, real increasing $y$, and
+  integer increasing $j$." The accepted supplement is in git at 23387bc, unchanged at 67b1651.
+- referee3 ran under the same operator, so this is not the review by a different GitHub owner that the
+  project requires (§7.2(7)).
+- **Revised after review.** The supplement was then edited for ref3-D3 only. A status paragraph was
+  added, and Remarks 6.3 and 6.5(iii) were reworded (below). Its Statement, the proof (§§0–5) and its
+  other remarks are byte-identical to the accepted text (§7.2(5)). The rewording has not been reviewed.
+
+So L4-TN, and with it the Consequence of §3.2, now rests on this proof. The classical citations of
+§3.2 (Karlin 1968, Ch. 10, Thm 4.1; de Boor 1976; de Boor–DeVore 1985, Thm 2; Floater 2022, Thm 2) are
+kept as attribution, with the secondary pin described there. This closes ref2-D1 at the level of a
+same-operator review (§7.2(1)).
 
 **What `supplement/L4-PROOF.md` proves.** The definitions are those of §1.4, including
 $M_1=\mathbf 1_{[0,1)}$.
@@ -1256,9 +1346,9 @@ Consequence of §3.2 for every $p\ge1$ and every integer $k$, without (F3).
 - the strict-positivity criterion of §3.5. The proof above does not need it, because strictness comes
   from Lemma 3.2 and Lemma T (§3.3–3.4);
 - total nonnegativity for non-uniform or multiple knots;
-- anything for non-integer shifts. There the statement is false (§3.5, and the supplement's check C11).
-
-Its Remark 6.3 notes that the argument also covers shifts in $\frac12\mathbb Z$. Nothing here uses that.
+- the statement for general real shifts. It is false there, for example for shifts in $\frac13\mathbb Z$
+  or $\frac14\mathbb Z$ (§3.5, and the supplement's check C11). Shifts in $\frac12\mathbb Z$ remain TN
+  (its Remark 6.3, which referee3 checked on 18,000 minors). Nothing here uses that extension.
 
 **Route.** The proof uses only the definition of $M_p$, the Leibniz expansion, Cauchy–Binet and
 elementary integration. It takes uniform dyadic (midpoint) refinement, so every knot stays simple, in
@@ -1282,13 +1372,22 @@ Its §7 tabulates each step against possible gaps.
 result C10 and the negative controls C11. Its recorded output is `supplement/l4_proof_checks_out.txt`
 (sha256 `495d6eed57b915ac5343c0bef7248e6a3ccc39968acc1abee16b6444f596842e`). That output reads
 `TOTAL 1074888 checks, 0 failures`, `ALL PASS`, exit status 0, in about 23 s. The proof file
-`supplement/L4-PROOF.md` has sha256 `ed18843728c27aa9e56d6c074f3d1848c44800e9d0fefe85df3908b24759b645`.
-All three are pinned in §8.
+`supplement/L4-PROOF.md` had sha256 `ed18843728c27aa9e56d6c074f3d1848c44800e9d0fefe85df3908b24759b645`
+when referee3 accepted it. After the revision it has sha256
+`1b01e161d911935d7399b53fb4d211041190b7704dee9d144950fe62bc8f2b86`. All three files are pinned in §8.
 
-When this appendix was written, the hashes were recomputed and the script was re-run once (§7.3 row 16).
-The output was identical apart from timings. That is a reproduction check, not a review.
+When this appendix was first written, the hashes were recomputed and the script was re-run once (§7.3
+row 16). The output was identical apart from timings. referee3 re-ran it as well (17 s, identical apart
+from timings, `referee3/round1/l4_proof_checks_rerun.txt`). These are reproduction checks, not reviews.
 
-**What is needed to rely on it.** A referee should re-derive `supplement/L4-PROOF.md` at the hash
-above, in particular its two-scale relation (P3), its Lemma 3.1 (the refinement matrix is totally
-nonnegative) and its Lemma 4 (ordered fine supports). Review by a different GitHub owner
-is still needed for acceptance (§7.1, §7.2(7)).
+**Review record.** referee3's report re-derives each step:
+- the two-scale relation (P3) at every real point, including the base case for $\mathbf 1_{[0,1)}$;
+- Lemmas 2.1–2.3;
+- Lemma 3.1 (the refinement matrix is totally nonnegative) and Lemma 3.2, where integrality enters;
+- Lemma 4 (ordered fine supports);
+- the Cauchy–Binet assembly of §5 and the reorientation of Remark 6.4.
+
+Its own exact script `referee3/round1/my_checks.py` checks these steps independently. Its output is
+`referee3/round1/my_checks_out.txt`: 282,707 checks in total, including the manuscript checks, with 0
+failures. Review by a different GitHub owner is still needed for acceptance on the shared record
+(§7.1, §7.2(7)).

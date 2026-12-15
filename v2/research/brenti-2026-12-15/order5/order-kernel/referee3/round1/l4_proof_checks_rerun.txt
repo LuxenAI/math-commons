@@ -1,0 +1,56 @@
+C1 convolution evaluator == truncated-power F1: 7860 points, p=1..12 (0.2s)
+C2 (P1) M_p>=0, (P2) M_p=0 off [0,p), M_p<=1: 14412 evaluations (0.2s)
+C3 (P3) two-scale relation exact: 12204 points (conv evaluator), 6600 (F1 evaluator) (1.9s)
+C4 U^q = Toeplitz C(q,i-s) (q<=12); A^(1) = 2^(1-p) x rows 2j of T; U has ordered supports (1621 checks, 0.0s)
+C5 TN windows of U, T=U^p (p<=6), A^(1) (p<=6), A^(2), A^(3) (p<=4): 526072 minors >= 0; A^(r) row supports exact (1.3s)
+C6 M_p(y-j) = sum_i A^(r)_{j,i} M_p(2^r y - i), p<=7, r<=4: 17150 identities; row gf = 2^(r(1-p)) (1+...+z^(2^r-1))^p (1.5s)
+C7 Lemma 2.1 on 300 random ordered-support matrices: 81251 minors equal their diagonal product and are >= 0; overlapping-support control det=-1 (0.1s)
+C8 fine supports ordered and inside (2^r y - p, 2^r y]: 640 configurations (r=r_min and r_min+1)
+C9 Cauchy-Binet assembly: reduced sum == det C in 640 cases, full window sum == det C in 359 cases, all terms >= 0 (11.1s)
+C10 end result: 249752 collocation minors (order<=5, p<=8) >= 0; G_{p,k} reorientation identity in 180 cases (0.8s)
+  control p=1 real shifts (task statement)   det = -1 (< 0 expected)
+  control p=1 shifts in (1/3)Z               det = -1 (< 0 expected)
+  control p=1 shifts in (1/4)Z               det = -1 (< 0 expected)
+  control p=2 shifts in (1/4)Z               det = -1/512 (< 0 expected)
+  control p=2 shifts in (1/3)Z               det = -5/192 (< 0 expected)
+  control p=3 shifts in (1/4)Z               det = -109999/84934656 (< 0 expected)
+  control: 1_[0,1] at x=1/2: lhs=1, rhs=2 (two-scale relation fails)
+C11 negative controls behave as expected; 22553 minors with half-integer shifts are >= 0 (0.2s)
+
+  C1 conv==F1                                  7860 checks
+  C10 G = reoriented det                        180 checks
+  C10 collocation minors >= 0                249752 checks
+  C10 reorientation                             180 checks
+  C11 (0,1] satisfies P3                        289 checks
+  C11 closed indicator fails P3                   1 checks
+  C11 half-integer shifts TN                  22553 checks
+  C11 negative control                            6 checks
+  C2 P1 nonneg                                14412 checks
+  C2 P2 support                                6924 checks
+  C2 bounded by 1                              7488 checks
+  C3 two-scale (F1)                            6600 checks
+  C3 two-scale (conv)                         12204 checks
+  C4 A1 = even rows of T                        108 checks
+  C4 U ordered supports                          55 checks
+  C4 U^q Pascal                                1458 checks
+  C5 A1 TN                                    49253 checks
+  C5 A^(r) TN                                282956 checks
+  C5 A^(r) row support                           32 checks
+  C5 T TN                                    169554 checks
+  C5 U TN                                     24309 checks
+  C6 A^(r) generating function                  175 checks
+  C6 iterated refinement                      17150 checks
+  C7 hypothesis holds                           300 checks
+  C7 negative control                             1 checks
+  C7 ordered-support lemma                    81251 checks
+  C8 ordered fine supports                      838 checks
+  C8 support in (2^r y - p, 2^r y]             1478 checks
+  C9 C = F A^T                                 4110 checks
+  C9 det A[J,I] >= 0                           1151 checks
+  C9 det C >= 0                                 640 checks
+  C9 det F[:,I] >= 0                           1151 checks
+  C9 full CB sum                                359 checks
+  C9 reduced CB sum                             640 checks
+  C9 term >= 0                               109470 checks
+TOTAL 1074888 checks, 0 failures, 17.4s
+ALL PASS

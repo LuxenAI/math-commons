@@ -1,0 +1,39 @@
+  K_{4,4} sharpness value -667041940325/2202187113462984893005824 ; K_{5,6} value -712877515766401417810146422636982329/493522722915195529168247844466290919411739153734842346320691200000
+part M done (1.6s)
+  section-5 assembly cases: 751
+  p=1, shifts in (1/4)Z, negative minor: ((Fraction(0, 1), Fraction(1, 4), Fraction(1, 2)), (Fraction(-1, 2), Fraction(-1, 4), Fraction(1, 4)), Fraction(-1, 1))
+part L done (50.6s)
+  L.6.4                       119
+  L.6.4.incr                  119
+  L.A^(r).TN                13710
+  L.Ar.gf=prod                 72
+  L.CB=det                    751
+  L.Lemma3.2                 6012
+  L.Lemma4.ordered           1340
+  L.P3                       1210
+  L.P3.closed_fails             1
+  L.TN                        751
+  L.halfZ                   18000
+  L.p1.grid                 13000
+  L.quarter.control             1
+  L.term>=0                181534
+  M.(3.1)                       4
+  M.L1                        290
+  M.LemmaT                   1625
+  M.S1                         17
+  M.S1.count                    4
+  M.S1.min=prod                 4
+  M.S2                         37
+  M.S2.range                    3
+  M.S2.total37                  1
+  M.Thm1                    40185
+  M.ThmB                     3905
+  M.caseiii.lowertri            4
+  M.sharp33a                    1
+  M.sharp33b                    1
+  M.sharp44                     1
+  M.sharp56                     1
+  M.tops/zero                   4
+TOTAL 282707 checks, 0 failures, 52.2s
+ALL PASS
+exit=0 wall=52s

@@ -1,0 +1,41 @@
+[
+ {
+  "chain": [
+   5,
+   7
+  ],
+  "level": [
+   5,
+   7
+  ],
+  "n0": 3,
+  "N": 2,
+  "faces": [
+   {
+    "composition": [
+     2
+    ],
+    "samples": 100,
+    "nonpositive": 0,
+    "examples": []
+   },
+   {
+    "composition": [
+     1,
+     1
+    ],
+    "samples": 100,
+    "nonpositive": 0,
+    "examples": []
+   }
+  ],
+  "lattice": {
+   "step": "1/32",
+   "offset": "1/64",
+   "points": 7632,
+   "nonpositive": 0,
+   "examples": []
+  },
+  "seconds": 0.5
+ }
+]

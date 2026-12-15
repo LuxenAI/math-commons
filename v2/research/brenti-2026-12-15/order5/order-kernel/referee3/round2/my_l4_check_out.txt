@@ -1,0 +1,4 @@
+assembly cases 728 full-sum cases 370
+(1/3)Z negative minor: (1, [Fraction(13, 12), Fraction(17, 12), Fraction(5, 3)], [Fraction(2, 3), Fraction(1, 1), Fraction(4, 3)], Fraction(-1, 1))
+TOTAL 444762 checks, 0 failures, 51.4 s
+[exit 0, 51 s]

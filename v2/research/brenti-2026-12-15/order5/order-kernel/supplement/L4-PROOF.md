@@ -1,5 +1,13 @@
 # Supplement: a self-contained proof of L4-TN (cardinal B-splines, integer knots)
 
+**Review status: accepted, then revised after review.** referee3 re-derived this proof in full and
+accepted it at sha256 `ed18843728c27aa9e56d6c074f3d1848c44800e9d0fefe85df3908b24759b645`
+(`referee3/round1/REPORT.md`). referee3 ran under the same operator as the author, so this is not the
+review by a different GitHub owner that the project requires. The accepted text is in git at 23387bc,
+unchanged at 67b1651. This file was revised after that review, for referee3's defect D3 only. This
+paragraph was added, Remark 6.3 was reworded and Remark 6.5(iii) was corrected. The Statement, §§0–5,
+Remarks 6.1, 6.2, 6.4 and 6.6, and §§7–8 are unchanged. The revision has not been reviewed.
+
 This supplement replaces the citation of **L4-TN** in `MANUSCRIPT.md` §3.2 by a complete proof. It uses
 only the definition of $M_p$ in `MANUSCRIPT.md` §1.4 and three elementary facts: the Leibniz expansion
 of a determinant, the Cauchy–Binet formula for a product of an $m\times N$ and an $N\times m$ matrix, and
@@ -194,9 +202,10 @@ of §0.
 **6.3 Where integrality of the shifts is used, and what fails without it.** Integrality enters only in
 Lemmas 3.1/3.2: row $j$ of $A$ is row $2j$ of $T^{(p)}$, which needs $2j\in\mathbb Z$, and the iteration
 needs every intermediate index in $\mathbb Z$. The script exhibits negative $3\times3$ minors of
-$[M_p(y_l-t_r)]$ when the shifts are real (the counterexample in the task, $p=1$), lie in
-$\frac13\mathbb Z$ ($p=1,2$), or lie in $\frac14\mathbb Z$ ($p=1,2,3$) (C11). Integer shifts cannot be
-replaced by a finer lattice. The proof also gives a small extension, which is not needed: *for
+$[M_p(y_l-t_r)]$ when the shifts are general reals ($p=1$), lie in $\frac13\mathbb Z$ ($p=1,2$), or
+lie in $\frac14\mathbb Z$ ($p=1,2,3$) (C11). So the statement is false for general real shifts, for
+example in $\frac13\mathbb Z$ or $\frac14\mathbb Z$. It stays true for shifts in $\frac12\mathbb Z$.
+This small extension follows from the proof and is not needed: *for
 $j_0<\dots<j_{m-1}$ in $\frac12\mathbb Z$ the determinant is still $\ge0$.* Indeed, (P3) gives
 $M_p(y-j)=\sum_i2^{1-p}T^{(p)}_{2j,i}M_p(2y-i)$ with $2j\in\mathbb Z$. So
 $[M_p(y_l-j_t)]=[M_p(2y_l-i)]_{l,i\in W}\cdot\big(2^{1-p}T^{(p)}[2J,W]\big)^{T}$. Cauchy–Binet, the
@@ -213,8 +222,9 @@ For $p=1$ it is consistent with Lemma 3.1 there. The script checks the identity 
 
 **6.5 Not proved here.** (i) The Schoenberg–Whitney criterion of `MANUSCRIPT.md` §3.5 (a minor is $>0$
 iff its diagonal entries are $>0$). The manuscript does not need it, because strictness is handled by
-Lemma T (§3.4). (ii) Total positivity for non-uniform or multiple knot sequences. (iii) Anything about
-real (non-integer) shifts, which is false (6.3).
+Lemma T (§3.4). (ii) Total positivity for non-uniform or multiple knot sequences. (iii) The statement
+for general real shifts. It is false there, for example for shifts in $\frac13\mathbb Z$ or
+$\frac14\mathbb Z$. Shifts in $\frac12\mathbb Z$ remain TN (Remark 6.3).
 
 **6.6 Relation to the classical proofs (attribution only, from memory, not checked).** This is the
 knot-insertion route (Boehm's algorithm and the Oslo algorithm, 1980), which textbook and lecture-note

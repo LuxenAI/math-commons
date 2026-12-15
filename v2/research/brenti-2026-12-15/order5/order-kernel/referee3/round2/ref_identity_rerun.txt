@@ -1,0 +1,18 @@
+m=2 n=0 k=0 a0=1 p=1 : D=1  prod*int=1  EQUAL
+m=2 n=3 k=1 a0=1 p=4 : D=440  prod*int=440  EQUAL
+m=2 n=5 k=5 a0=1 p=6 : D=1  prod*int=1  EQUAL
+m=2 n=4 k=0 a0=2 p=4 : D=31  prod*int=31  EQUAL
+m=2 n=6 k=2 a0=5 p=3 : D=8230341  prod*int=8230341  EQUAL
+m=3 n=3 k=0 a0=4 p=1 : D=1835  prod*int=1835  EQUAL
+m=3 n=3 k=3 a0=4 p=1 : D=1  prod*int=1  EQUAL
+m=3 n=4 k=1 a0=4 p=2 : D=3744370  prod*int=3744370  EQUAL
+m=3 n=5 k=2 a0=4 p=3 : D=2173620155  prod*int=2173620155  EQUAL
+m=3 n=6 k=6 a0=4 p=4 : D=1  prod*int=1  EQUAL
+m=3 n=8 k=3 a0=4 p=6 : D=161494046652857688  prod*int=161494046652857688  EQUAL
+m=3 n=4 k=2 a0=3 p=3 : D=7433300  prod*int=7433300  EQUAL
+m=3 n=3 k=1 a0=2 p=3 : D=66900  prod*int=66900  EQUAL
+m=4 n=4 k=0 a0=5 p=1 : D=50409961  prod*int=50409961  EQUAL
+m=4 n=4 k=4 a0=5 p=1 : D=1  prod*int=1  EQUAL
+m=4 n=5 k=2 a0=5 p=2 : D=63424996698574  prod*int=63424996698574  EQUAL
+m=4 n=7 k=3 a0=5 p=4 : D=923997656073147734232  prod*int=923997656073147734232  EQUAL
+[exit 0, 41 s]

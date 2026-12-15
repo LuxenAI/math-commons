@@ -1,0 +1,635 @@
+[
+ {
+  "m": 3,
+  "a": 4,
+  "levels": [
+   {
+    "level": [
+     3,
+     4
+    ],
+    "ECT": [
+     {
+      "k": 1,
+      "b": 4,
+      "ok": true,
+      "note": "M_b > 0 on (0,b)"
+     },
+     {
+      "k": 2,
+      "b": 4,
+      "interval": "(0,4)",
+      "ok": true,
+      "failures": [],
+      "pieces_checked": 4
+     },
+     {
+      "k": 3,
+      "b": 4,
+      "interval": "(0,4)",
+      "ok": true,
+      "failures": [],
+      "pieces_checked": 4
+     }
+    ],
+    "C_1d": [],
+    "C_confluent": [],
+    "ECT_ok": true,
+    "C_1d_ok": true,
+    "C_confluent_ok": true
+   },
+   {
+    "level": [
+     2,
+     5
+    ],
+    "ECT": [
+     {
+      "k": 1,
+      "b": 5,
+      "ok": true,
+      "note": "M_b > 0 on (0,b)"
+     },
+     {
+      "k": 2,
+      "b": 5,
+      "interval": "(0,5)",
+      "ok": true,
+      "failures": [],
+      "pieces_checked": 5
+     }
+    ],
+    "C_1d": [],
+    "C_confluent": [],
+    "ECT_ok": true,
+    "C_1d_ok": true,
+    "C_confluent_ok": true
+   }
+  ],
+  "all_1d_hyp_ok": true,
+  "all_necessary_reductions_ok": true,
+  "seconds": 0.0
+ },
+ {
+  "m": 4,
+  "a": 5,
+  "levels": [
+   {
+    "level": [
+     4,
+     5
+    ],
+    "ECT": [
+     {
+      "k": 1,
+      "b": 5,
+      "ok": true,
+      "note": "M_b > 0 on (0,b)"
+     },
+     {
+      "k": 2,
+      "b": 5,
+      "interval": "(0,5)",
+      "ok": true,
+      "failures": [],
+      "pieces_checked": 5
+     },
+     {
+      "k": 3,
+      "b": 5,
+      "interval": "(0,5)",
+      "ok": true,
+      "failures": [],
+      "pieces_checked": 5
+     },
+     {
+      "k": 4,
+      "b": 5,
+      "interval": "(0,5)",
+      "ok": true,
+      "failures": [],
+      "pieces_checked": 5
+     }
+    ],
+    "C_1d": [
+     {
+      "level": [
+       4,
+       5
+      ],
+      "n0": 3,
+      "N": 1,
+      "ok": true,
+      "failures": [],
+      "knot_values": {
+       "6": "299/10886400",
+       "7": "1/3225600"
+      }
+     }
+    ],
+    "C_confluent": [],
+    "ECT_ok": true,
+    "C_1d_ok": true,
+    "C_confluent_ok": true
+   },
+   {
+    "level": [
+     3,
+     6
+    ],
+    "ECT": [
+     {
+      "k": 1,
+      "b": 6,
+      "ok": true,
+      "note": "M_b > 0 on (0,b)"
+     },
+     {
+      "k": 2,
+      "b": 6,
+      "interval": "(0,6)",
+      "ok": true,
+      "failures": [],
+      "pieces_checked": 6
+     },
+     {
+      "k": 3,
+      "b": 6,
+      "interval": "(0,6)",
+      "ok": true,
+      "failures": [],
+      "pieces_checked": 6
+     }
+    ],
+    "C_1d": [],
+    "C_confluent": [],
+    "ECT_ok": true,
+    "C_1d_ok": true,
+    "C_confluent_ok": true
+   },
+   {
+    "level": [
+     2,
+     7
+    ],
+    "ECT": [
+     {
+      "k": 1,
+      "b": 7,
+      "ok": true,
+      "note": "M_b > 0 on (0,b)"
+     },
+     {
+      "k": 2,
+      "b": 7,
+      "interval": "(0,7)",
+      "ok": true,
+      "failures": [],
+      "pieces_checked": 7
+     }
+    ],
+    "C_1d": [],
+    "C_confluent": [],
+    "ECT_ok": true,
+    "C_1d_ok": true,
+    "C_confluent_ok": true
+   }
+  ],
+  "all_1d_hyp_ok": true,
+  "all_necessary_reductions_ok": true,
+  "seconds": 0.0
+ },
+ {
+  "m": 5,
+  "a": 7,
+  "levels": [
+   {
+    "level": [
+     5,
+     7
+    ],
+    "ECT": [
+     {
+      "k": 1,
+      "b": 7,
+      "ok": true,
+      "note": "M_b > 0 on (0,b)"
+     },
+     {
+      "k": 2,
+      "b": 7,
+      "interval": "(0,7)",
+      "ok": true,
+      "failures": [],
+      "pieces_checked": 7
+     },
+     {
+      "k": 3,
+      "b": 7,
+      "interval": "(0,7)",
+      "ok": true,
+      "failures": [],
+      "pieces_checked": 7
+     },
+     {
+      "k": 4,
+      "b": 7,
+      "interval": "(0,7)",
+      "ok": true,
+      "failures": [],
+      "pieces_checked": 7
+     },
+     {
+      "k": 5,
+      "b": 7,
+      "interval": "(0,7)",
+      "ok": true,
+      "failures": [],
+      "pieces_checked": 7
+     }
+    ],
+    "C_1d": [
+     {
+      "level": [
+       5,
+       7
+      ],
+      "n0": 4,
+      "N": 1,
+      "ok": true,
+      "failures": [],
+      "knot_values": {
+       "8": "50402773/12641461862400000",
+       "9": "91846603/455092627046400000",
+       "10": "289759/1365277881139200000"
+      }
+     }
+    ],
+    "C_confluent": [
+     {
+      "level": [
+       5,
+       7
+      ],
+      "n0": 3,
+      "N": 2,
+      "reduction": "all x_r -> y",
+      "ok": true,
+      "failures": []
+     }
+    ],
+    "ECT_ok": true,
+    "C_1d_ok": true,
+    "C_confluent_ok": true
+   },
+   {
+    "level": [
+     4,
+     8
+    ],
+    "ECT": [
+     {
+      "k": 1,
+      "b": 8,
+      "ok": true,
+      "note": "M_b > 0 on (0,b)"
+     },
+     {
+      "k": 2,
+      "b": 8,
+      "interval": "(0,8)",
+      "ok": true,
+      "failures": [],
+      "pieces_checked": 8
+     },
+     {
+      "k": 3,
+      "b": 8,
+      "interval": "(0,8)",
+      "ok": true,
+      "failures": [],
+      "pieces_checked": 8
+     },
+     {
+      "k": 4,
+      "b": 8,
+      "interval": "(0,8)",
+      "ok": true,
+      "failures": [],
+      "pieces_checked": 8
+     }
+    ],
+    "C_1d": [
+     {
+      "level": [
+       4,
+       8
+      ],
+      "n0": 3,
+      "N": 1,
+      "ok": true,
+      "failures": [],
+      "knot_values": {
+       "9": "29329/983224811520000",
+       "10": "901/26547069911040000"
+      }
+     }
+    ],
+    "C_confluent": [],
+    "ECT_ok": true,
+    "C_1d_ok": true,
+    "C_confluent_ok": true
+   },
+   {
+    "level": [
+     3,
+     9
+    ],
+    "ECT": [
+     {
+      "k": 1,
+      "b": 9,
+      "ok": true,
+      "note": "M_b > 0 on (0,b)"
+     },
+     {
+      "k": 2,
+      "b": 9,
+      "interval": "(0,9)",
+      "ok": true,
+      "failures": [],
+      "pieces_checked": 9
+     },
+     {
+      "k": 3,
+      "b": 9,
+      "interval": "(0,9)",
+      "ok": true,
+      "failures": [],
+      "pieces_checked": 9
+     }
+    ],
+    "C_1d": [],
+    "C_confluent": [],
+    "ECT_ok": true,
+    "C_1d_ok": true,
+    "C_confluent_ok": true
+   },
+   {
+    "level": [
+     2,
+     10
+    ],
+    "ECT": [
+     {
+      "k": 1,
+      "b": 10,
+      "ok": true,
+      "note": "M_b > 0 on (0,b)"
+     },
+     {
+      "k": 2,
+      "b": 10,
+      "interval": "(0,10)",
+      "ok": true,
+      "failures": [],
+      "pieces_checked": 10
+     }
+    ],
+    "C_1d": [],
+    "C_confluent": [],
+    "ECT_ok": true,
+    "C_1d_ok": true,
+    "C_confluent_ok": true
+   }
+  ],
+  "all_1d_hyp_ok": true,
+  "all_necessary_reductions_ok": true,
+  "seconds": 0.4
+ },
+ {
+  "m": 5,
+  "a": 6,
+  "levels": [
+   {
+    "level": [
+     5,
+     6
+    ],
+    "ECT": [
+     {
+      "k": 1,
+      "b": 6,
+      "ok": true,
+      "note": "M_b > 0 on (0,b)"
+     },
+     {
+      "k": 2,
+      "b": 6,
+      "interval": "(0,6)",
+      "ok": true,
+      "failures": [],
+      "pieces_checked": 6
+     },
+     {
+      "k": 3,
+      "b": 6,
+      "interval": "(0,6)",
+      "ok": true,
+      "failures": [],
+      "pieces_checked": 6
+     },
+     {
+      "k": 4,
+      "b": 6,
+      "interval": "(0,6)",
+      "ok": true,
+      "failures": [],
+      "pieces_checked": 6
+     },
+     {
+      "k": 5,
+      "b": 6,
+      "interval": "(0,6)",
+      "ok": false,
+      "failures": [
+       {
+        "type": "neg_somewhere",
+        "piece": [
+         1,
+         2
+        ],
+        "detail": {
+         "status": "neg_somewhere",
+         "roots": 2,
+         "point_t": "125/256",
+         "value": "-1230687821972666890274030633739984960373196766940989285130807/82290695608899121444544715838183564343883630998815948818145928124825600000"
+        },
+        "x": "381/256",
+        "W_direct": "-1230687821972666890274030633739984960373196766940989285130807/82290695608899121444544715838183564343883630998815948818145928124825600000",
+        "W_direct_float": -1.4955370262292172e-14
+       }
+      ],
+      "pieces_checked": 6
+     }
+    ],
+    "C_1d": [
+     {
+      "level": [
+       5,
+       6
+      ],
+      "n0": 4,
+      "N": 1,
+      "ok": true,
+      "failures": [],
+      "knot_values": {
+       "7": "50340061/90296156160000",
+       "8": "98981/1975228416000",
+       "9": "1913/17557585920000"
+      }
+     }
+    ],
+    "C_confluent": [
+     {
+      "level": [
+       5,
+       6
+      ],
+      "n0": 3,
+      "N": 2,
+      "reduction": "all x_r -> y",
+      "ok": true,
+      "failures": []
+     }
+    ],
+    "ECT_ok": false,
+    "C_1d_ok": true,
+    "C_confluent_ok": true
+   },
+   {
+    "level": [
+     4,
+     7
+    ],
+    "ECT": [
+     {
+      "k": 1,
+      "b": 7,
+      "ok": true,
+      "note": "M_b > 0 on (0,b)"
+     },
+     {
+      "k": 2,
+      "b": 7,
+      "interval": "(0,7)",
+      "ok": true,
+      "failures": [],
+      "pieces_checked": 7
+     },
+     {
+      "k": 3,
+      "b": 7,
+      "interval": "(0,7)",
+      "ok": true,
+      "failures": [],
+      "pieces_checked": 7
+     },
+     {
+      "k": 4,
+      "b": 7,
+      "interval": "(0,7)",
+      "ok": true,
+      "failures": [],
+      "pieces_checked": 7
+     }
+    ],
+    "C_1d": [
+     {
+      "level": [
+       4,
+       7
+      ],
+      "n0": 3,
+      "N": 1,
+      "ok": true,
+      "failures": [],
+      "knot_values": {
+       "8": "11579/2633637888000",
+       "9": "37/3511517184000"
+      }
+     }
+    ],
+    "C_confluent": [],
+    "ECT_ok": true,
+    "C_1d_ok": true,
+    "C_confluent_ok": true
+   },
+   {
+    "level": [
+     3,
+     8
+    ],
+    "ECT": [
+     {
+      "k": 1,
+      "b": 8,
+      "ok": true,
+      "note": "M_b > 0 on (0,b)"
+     },
+     {
+      "k": 2,
+      "b": 8,
+      "interval": "(0,8)",
+      "ok": true,
+      "failures": [],
+      "pieces_checked": 8
+     },
+     {
+      "k": 3,
+      "b": 8,
+      "interval": "(0,8)",
+      "ok": true,
+      "failures": [],
+      "pieces_checked": 8
+     }
+    ],
+    "C_1d": [],
+    "C_confluent": [],
+    "ECT_ok": true,
+    "C_1d_ok": true,
+    "C_confluent_ok": true
+   },
+   {
+    "level": [
+     2,
+     9
+    ],
+    "ECT": [
+     {
+      "k": 1,
+      "b": 9,
+      "ok": true,
+      "note": "M_b > 0 on (0,b)"
+     },
+     {
+      "k": 2,
+      "b": 9,
+      "interval": "(0,9)",
+      "ok": true,
+      "failures": [],
+      "pieces_checked": 9
+     }
+    ],
+    "C_1d": [],
+    "C_confluent": [],
+    "ECT_ok": true,
+    "C_1d_ok": true,
+    "C_confluent_ok": true
+   }
+  ],
+  "all_1d_hyp_ok": false,
+  "all_necessary_reductions_ok": true,
+  "seconds": 0.1
+ }
+]
