@@ -1,5 +1,5 @@
 """Refine the physical version 10-L price floor. See NARROW_L.md."""
-from collections import Counter
+from collections import Counter, defaultdict
 from subprocess import run, check_output
 
 from bridge import lower
@@ -138,10 +138,16 @@ def reduce_cases():
 
 
 def undominated(tests,patterns,exact_100=False):
-    patterns={r for r in patterns if not any(
-        r!=z and r[:2]==z[:2] and r[2]>=z[2]
-        and (not exact_100 or r[0]!=100 or r[3:5]==z[3:5]) and all(a<=b for a,b in zip(r[3:],z[3:]))
-        for z in patterns)}
+    # Compare only matching header and native counts. Sort by the
+    # minimum retained count, then by decreasing resource bounds.
+    # A future row can never dominate a distinct earlier row.
+    buckets = defaultdict(list)
+    for row in sorted(set(patterns),key=lambda r:(r[2],)+tuple(-v for v in r[3:])):
+        key=row[:2]+(row[3:5] if exact_100 and row[0]==100 else ())
+        group=buckets[key]
+        if not any(all(a<=b for a,b in zip(row[3:],other[3:])) for other in group):
+            group.append(row)
+    patterns=[r for group in buckets.values() for r in group]
     # A case with the same lengths and weaker limits covers the other.
     def covers(x,z):
         return x!=z and x[0]==z[0] and x[-1]==z[-1] and all(
