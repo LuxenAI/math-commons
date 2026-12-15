@@ -415,3 +415,26 @@ the remaining 1,381 in order. We checked the concatenated inputs
 against a new run of the generator and required both directional
 results for every pattern, both prefix checks and all GB results.
 See `out/replay-M542.txt`.
+
+## Excluding 654 bits at L
+
+The general lower bound is **655 bits**. With 1,442 points of
+slack we checked 12,049 profiles, 1,110 retained patterns and
+265 GB tests. The four runs covered the first 9, the next 50,
+the next 11 and the final 1,040 patterns. We matched the ordered
+inputs against fresh arithmetic and checked both directions
+per pattern, both prefix results and every GB result. Pattern
+70, with 104 retained bits, h = 22, b = 33, t = 0, u ≤ 3 and
+d ≤ 6, took 989,624,493 forward visits. See `out/replay-L654.txt`.
+Replay with `python3 expanded_prices.py --case L 654`.
+
+## Excluding 442 bits at Q
+
+The new minimum is bounded below by **443 bits** and above by
+[460](HANZI_SWAP.md). At 442 the arithmetic retains 19,243
+profiles with s up to 1,538, including 46 with two neutral
+segments. The search excludes all 2,487 retained patterns in
+both directions, verifies both prefix tests and excludes the
+138 GB cases. See `out/replay-Q442.txt`. Replay with
+`python3 expanded_prices.py --case Q 442` after the shared
+prerequisites in [README.md](README.md).
