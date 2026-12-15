@@ -4,7 +4,7 @@ Version 4-M holds **512 data bits**. Every input requiring base
 version 10-M under the [comparison rules](README.md) needs **at least
 513 expanded bits**. The [verified 554-bit example](VER10.md) fits
 version 5-M. This proves the exact minimum version. A [later refinement](WIDTHS.md) puts the bit minimum
-between 532 and 554 inclusive after [further exclusions](PREFIX_PRICE.md).
+between 534 and 554 inclusive after [further exclusions](TERMINAL_PRICE.md).
 
 ## A sharp price bound
 
@@ -107,9 +107,9 @@ Those bounds also exclude 512. Greater count widths only raise prices.
 
 | Level | Floor from this calculation | Strongest combined floor | Version 4 capacity | Minimum version |
 |---|---:|---:|---:|---:|
-| L | 626 | 644 | 640 | **5** |
-| M | 513 | 532 | 512 | **5** |
-| Q | 411 | 431 | 384 | **5** |
+| L | 626 | 647 | 640 | **5** |
+| M | 513 | 534 | 512 | **5** |
+| Q | 411 | 432 | 384 | **5** |
 | H | 324 | 350 | 288 | **5** |
 
 A later
@@ -118,7 +118,7 @@ raises the M and Q floors to 525 and 423. The [endpoint proof](NARROW_HIGH.md)
 raises H to 336. The [run bound](WIDTHS.md) then gives 528, 426 and 340.
 [An integer refinement](REPRICE.md) adds one bit at every level.
 [Endpoint and segment bounds](ADDITIONAL.md) and [additional ASCII
-cases](EXPANDED_PRICES.md) narrow the range. [The final H checks](H350.md) prove 350 is exact. A [prefix bound](PREFIX_PRICE.md) raises M and Q again. Every
+cases](EXPANDED_PRICES.md) narrow the range. [The final H checks](H350.md) prove 350 is exact. A [prefix bound](PREFIX_PRICE.md) raises M and Q again. The [terminal checks](TERMINAL_PRICE.md) give the latest L, M and Q bounds. Every
 minimum version is attained by a two-reader example in `v10_qh.py`
 or `v10_further.py`. These conclusions apply to the specified pair of encoder
 grammars. Historical priority has not been established.

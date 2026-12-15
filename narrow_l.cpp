@@ -678,6 +678,11 @@ struct Tight {
         if (!s.marked && s.page!=30 && !hanzi) hanzi=3;
         if (s.pairs+hanzi>lim.cells) return;
         if (!reverse && !s.marked && s.headers+(s.page==30?0:28)+24==lim.headers) {
+            // Only these two intermediate pages can supply B7 at d=0.
+            if (lim.headers==104 && s.headers==52 && lim.t==0 && lim.d<=3
+                    && lim.words<36 && s.page!=4 && s.page!=6
+                    && ((s.page>=3 && s.page<=18) || (s.page>=21 && s.page<=24)))
+                return;
 #ifdef QR_SINGLE
             // With at most one d the terminal must be a singleton
             // page C. From S to C the pair lemma requires at least two.

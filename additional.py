@@ -34,7 +34,7 @@ def check_utf8():
 
 
 def cases(level, start=None, stop=None, *, ordered=None, profiles=arithmetic,
-          exact_loss=False, suffix_count=False, prefix_price=False):
+          exact_loss=False, suffix_count=False, prefix_price=False, few_d=False):
     if ordered is None:
         ordered = level=='L'
     x = capacity(9,level)+1
@@ -46,6 +46,10 @@ def cases(level, start=None, stop=None, *, ordered=None, profiles=arithmetic,
         k = (g-x)//3+u+a
         if mode:
             assert s<600
+        # At J=88 a forced C leads to either a reverse unmarked
+        # ending or a 76-bit retained interval. See TERMINAL_PRICE.md.
+        if few_d and j==88 and d<=2 and b>2*t+2*(d//2)+2*u+2 and b-(t+2)//3<36:
+            continue
         if s>=1200 and j>=100:
             # Two lost openings cost at least 24 bits. With s below
             # 1,300, any loss larger than 24 bits is already impossible.
@@ -63,6 +67,8 @@ def cases(level, start=None, stop=None, *, ordered=None, profiles=arithmetic,
         if j in (84,96):
             continue
         if j in (76,88,100) and not t:
+            continue
+        if few_d and j==88 and d<=2 and b>2*t+2*(d//2)+2*u+2:
             continue
         # Changed halfwidth kana cost exactly two d units apiece.
         extra = 0 if j==76 else 1 if j==80 else (j-28)//12+4+(s>=792)+(s>=1056)

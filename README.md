@@ -3,7 +3,7 @@
 Private reconstruction on a fresh workspace. The earlier private history
 was unavailable here. This checkout is standalone. Start with
 [the short results](results.md), [the area theorem](VERSIONS.md), [the price bound](STAIRCASE.md),
-[the exact H result](H350.md)
+[the exact H result](H350.md), [the terminal checks](TERMINAL_PRICE.md)
 and [the broader fixed-input proof](PROJECTION.md).
 
 ## Reproduce
@@ -55,6 +55,7 @@ python3 edge_prices.py
 python3 native_prices.py
 python3 hanzi_exit.py
 python3 prefix_price.py
+python3 terminal_price.py
 python3 expanded_prices.py
 python3 interval_controls.py
 python3 v10.py

@@ -10,10 +10,11 @@ from hanzi_exit import check_exit
 from implicit_prices import FLOOR as IMPLICIT
 from prefix_price import verify as check_prefix
 from optimize import capacity
+from terminal_price import verify as check_terminal
 from reprice import rounded,width
 import additional
 
-FLOORS = dict(additional.FLOORS,L=644,M=532,Q=431,H=350)
+FLOORS = dict(additional.FLOORS,L=647,M=534,Q=432,H=350)
 
 def ascii_parts(y,slack):
     for other in range(slack//234+1):
@@ -83,11 +84,12 @@ def extended(level,y):
 
 
 def cases(level,y):
+    low = y >= {"L":645,"M":532,"Q":431}.get(level,10000)
     endpoints = extended(level,y) or (level=='H' and y>=346)
     tests,patterns = additional.cases(level,y,y+1,ordered=True,
         profiles=partial(arithmetic,endpoints=endpoints),exact_loss=endpoints,
         suffix_count=(level=='Q' and y==429),
-        prefix_price=extended(level,y))
+        prefix_price=extended(level,y),few_d=low)
     assert y<8*128
     # With t=0 and at most one d, a retained price below 128 is impossible.
     kept = [row for row in patterns if not (row[0]<128 and row[4]==0 and row[6]<=1)]
@@ -96,6 +98,8 @@ def cases(level,y):
     # terminal must violate a d limit. Check both possible header totals.
     def blocked(row):
         j,h,_,_,t,_,d,_,a,_=row
+        if low and j<100 and d<=1:
+            return True
         if h!=1 or a or d:
             return False
         return (j in (76,88) and t>=11) or (extended(level,y) and j==88)
@@ -125,6 +129,7 @@ if __name__=='__main__':
     endpoint_checks()
     check_exit()
     check_prefix()
+    check_terminal()
     additional.check_utf8()
     additional.check_terminals()
     for level in FLOORS:
