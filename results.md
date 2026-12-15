@@ -104,6 +104,11 @@ The [same minimum](FORWARD_L_REPEAT.md) holds with any UTF-8
 prefix before ط and ASCII at both ends. Four [679-bit examples](FORWARD_L_ENDS.md)
 fill version 9-L exactly in the base spelling, one bit short of
 requiring version 10.
+The [arbitrary UTF-8 proof](FORWARD_L_ANY.md) removes the
+restriction on the last UTF-8 character when the shared segment
+begins with a single dot. The [replay](out/replay-forward-l-any.txt)
+rejects all 74,264 final parses from longer leads and verifies
+another 679-bit input exactly one base bit short.
 For [the opposite order](SWAP_L.md), with the two Hanzi roles
 reversed and optional ASCII ends, at least 671 bits are necessary.
 
