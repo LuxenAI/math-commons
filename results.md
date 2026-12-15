@@ -7,6 +7,16 @@ becomes [25-L](out/pulse-exit/exit-34-L-paired.png). The independent
 joint lower bound is 10,174 bits for versions 10–26. Both readers
 pass, with 34 data bits left.
 
+**[Exact bounds for every positive even lead](LAG_EVEN.md)**
+
+When C++ stays 2r characters ahead, the sharp wide-width ratio
+in the mixed model is (199r + 21)/(543r − 3). The
+[two-character equality proof](LAG_TWO.md) identifies the unique
+best cycle up to rotation and repetition. A separate pair of
+[full-input proofs](BALTIC.md) verifies 38-M to 25-M and 39-Q to 27-Q.
+Fixed ends can change byte alignment, so the [rate argument](MIXED_RATIO.md#what-fixed-ends-can-change)
+uses an upper bound on the aligned copy.
+
 **[A sharp mixed-mode bit bound](MIXED_RATIO.md)**
 
 For recurring Byte, Kanji and Hanzi words with any fixed scalar

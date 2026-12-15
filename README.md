@@ -2,7 +2,7 @@
 
 For the opt-in optimizer with independent reader positions, start
 with [the 54.26% reduction](PULSE_EXIT.md), the
-[sharp mixed-mode lower bound](MIXED_RATIO.md) and the
+[sharp bounds for all even leads](LAG_EVEN.md) and the
 [original mechanism](PAIRED.md). The command `paired.py`
 preserves the same full text, bytes and error correction in the
 two pinned readers. It goes beyond the reversible tables used
@@ -27,6 +27,10 @@ npm ci --ignore-scripts --no-audit --no-fund
 export PYTHONPATH="$PWD/.deps"
 python3 optimize.py ﾎﾃﾙ駅前馆 cec3d98977c7b0b9dd hotel.png --level Q
 python3 -m unittest test_emit test_paired -v
+python3 lag_even.py
+python3 lag_two.py
+python3 baltic.py
+python3 rate_ends.py
 python3 mixed_ratio.py
 python3 native_ratio.py
 python3 pulse_exit.py

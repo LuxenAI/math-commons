@@ -33,9 +33,13 @@ per copy on repeated copies of these exact words and text, prefixed
 once with € and byte 80 to force declaration. Use fixed widths i,
 relaxing count overflow in this rate calculation. Let Yⱼ be the
 paired cost of a period at widths j with cyclic opening costs.
-A constant assignment or constant segment type carries no recurring
-opening cost. A bounded head and tail do not affect either rate if
-each can be copied separately by the expanded optimizer.
+A constant assignment has no recurring declaration cost. If the pair
+of assignment and mode stays constant, no data headers recur either.
+Changing ECI opens a new segment even when the mode stays the same.
+The same lower bound holds in the limit with fixed ends that admit
+independent declared copies. The aligned construction below adds only
+bounded cost there, and clipping the cycle changes boundedly many
+openings.
 
 The infimum of Yⱼ/Xᵢ is Bⱼ/Aᵢ. The following constants give every
 pair of widths, in the order 1–9, 10–26, 27–40.
@@ -168,3 +172,21 @@ The [replay](out/replay-mixed-ratio.txt) checks both decoded rotations
 and the aligned price for seven leads through 200. Taking r to
 infinity gives the first row. For the native-dot restriction the
 [lag-two Hanzi period](LAG_PERIOD.md) attains the second row exactly.
+
+## What fixed ends can change
+
+A bounded head or tail can change the optimum by permitting a
+different byte alignment throughout the body. A [replay](rate_ends.py)
+illustrates the issue. With € followed by n copies of ŪŽ and bytes
+80 followed by n copies of AE DE, the wide price is 40 + 80n.
+Each repeated scalar requires a single byte, and the two permissible
+assignment sets are disjoint.
+
+Insert ‘ with byte A1 after the marker and append ŽДľ with bytes
+AE B4 C4 BE. Both additions admit independent declared spellings.
+Now ‘ can take A1 AE. The entire body moves by one byte and can
+use DE AE repeatedly under 6. The [controls](out/replay-rate-ends.txt)
+find a wide price of 237 + 16n at each tested length. At n = 200
+both separate inputs pass both readers. These are different inputs,
+so they cannot be compared as an optimization saving. The main proof
+only requires an upper bound on the aligned cost with the extra ends.
