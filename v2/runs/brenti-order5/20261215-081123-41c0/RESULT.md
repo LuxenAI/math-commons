@@ -3,7 +3,7 @@
 **Label: unverified** · problem `brenti-order5` (open) · run `20261215-081123-41c0`
 
 Why not verified:
-- parked at attack: attack did not finish (over-budget: claude stopped at 2537788 tokens, over the 2500000-token budget)
+- parked at attack: attack did not finish (over-budget: claude stopped at 2675198 tokens, over the 2500000-token budget)
 - no Lean gate receipt
 - review missing
 - a step ran over budget
@@ -31,8 +31,9 @@ Source: https://www.samuelfhopkins.com/OPAC/files/proceedings/brenti.pdf#page=10
 |---|---|---|---|---|---|
 | 1 | screen | claude (claude-sonnet-5-5) | ok | 183,769 | 600,000 |
 | 2 | attack | claude (claude-opus-5-5) | over-budget | 2,537,788 | 2,500,000 |
+| 3 | attack | claude (claude-opus-5-5) | over-budget | 2,675,198 | 2,500,000 |
 
-Total: 2,721,557 tokens (runtime-reported; zero-token stages are deterministic).
+Total: 5,396,755 tokens (runtime-reported; zero-token stages are deterministic).
 
 ## Proof (as submitted)
 

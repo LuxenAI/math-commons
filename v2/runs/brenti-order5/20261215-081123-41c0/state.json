@@ -3,8 +3,8 @@
   "track": "open",
   "runId": "20261215-081123-41c0",
   "createdAt": "2026-12-15T08:11:23.524Z",
-  "stage": "attack",
-  "status": "running",
+  "stage": "done",
+  "status": "done",
   "routing": {
     "author": "claude",
     "reviewer": "claude"
@@ -67,6 +67,33 @@
       },
       "detail": "claude stopped at 2537788 tokens, over the 2500000-token budget",
       "finishedAt": "2026-12-15T08:39:35.353Z"
+    },
+    {
+      "n": 3,
+      "stage": "attack",
+      "role": "attack",
+      "runtime": "claude",
+      "model": "claude-opus-5-5",
+      "budgetTokens": 2500000,
+      "packetTokensEstimate": 926,
+      "dir": "steps/03-attack",
+      "cwd": "work",
+      "startedAt": "2026-12-15T08:39:42.991Z",
+      "status": "over-budget",
+      "identity": "claude:claude-opus-5-5:74a6dd0e-c82c-421b-9660-fff6012562ec",
+      "usage": {
+        "inputTokens": 52,
+        "cacheWriteTokens": 201987,
+        "cacheReadTokens": 2472954,
+        "outputTokens": 205,
+        "totalTokens": 2675198,
+        "costUsd": null,
+        "model": "claude-opus-5-5",
+        "turns": 26,
+        "source": "stream"
+      },
+      "detail": "claude stopped at 2675198 tokens, over the 2500000-token budget",
+      "finishedAt": "2026-12-15T09:09:24.522Z"
     }
   ],
   "receipts": {
@@ -182,13 +209,18 @@
       "at": "2026-12-15T07:37:17.709Z"
     }
   },
-  "label": null,
-  "reasons": [],
+  "label": "unverified",
+  "reasons": [
+    "parked at attack: attack did not finish (over-budget: claude stopped at 2675198 tokens, over the 2500000-token budget)",
+    "no Lean gate receipt",
+    "review missing",
+    "a step ran over budget"
+  ],
   "pending": null,
   "fixture": false,
-  "parkReason": null,
-  "parkedAt": null,
-  "tokens": 2721557,
-  "finishedAt": "2026-12-15T08:39:35.355Z",
+  "parkReason": "attack did not finish (over-budget: claude stopped at 2675198 tokens, over the 2500000-token budget)",
+  "parkedAt": "attack",
+  "tokens": 5396755,
+  "finishedAt": "2026-12-15T09:09:24.523Z",
   "resumedAt": "2026-12-15T08:39:42.969Z"
 }

@@ -5,8 +5,8 @@ Headline: **tokens per verified result** (lower is better). all input (uncached,
 | Track | Runs | Verified | Refuted | Unverified | Tokens | Tokens per verified result | Solve rate | Cache-read share | CLI-reported USD |
 |---|---|---|---|---|---|---|---|---|---|
 | benchmark | 3 | 3 | 0 | 0 | 932,066 | **310,689** | 100% | 80% | $0.22 (1 step) |
-| open | 7 | 1 | 0 | 6 | 16,077,940 | **16,077,940** | 14% | 86% | $9.70 (20 steps) |
-| all | 10 | 4 | 0 | 6 | 17,010,006 | **4,252,502** | 40% | 85% | $9.92 (21 steps) |
+| open | 8 | 1 | 0 | 7 | 21,474,695 | **21,474,695** | 13% | 87% | $9.92 (21 steps) |
+| all | 11 | 4 | 0 | 7 | 22,406,761 | **5,601,690** | 36% | 87% | $10.14 (22 steps) |
 
 2 run(s) include a step with no reported usage (manual steps); their tokens are undercounted.
 
@@ -22,5 +22,6 @@ Headline: **tokens per verified result** (lower is better). all input (uncached,
 | brenti-monotone-3 | [20261215-071239-647a](../runs/brenti-monotone-3/20261215-071239-647a/RESULT.md) | open | unverified | 3,652,603 | Lean gate missing; a step ran over budget |
 | brenti-monotone-3 | [20261215-080907-4c13](../runs/brenti-monotone-3/20261215-080907-4c13/RESULT.md) | open | unverified | 2,830,965 | parked at attack: attack did not finish (over-budget: claude stopped at 2535906 tokens, over the 2500000-token budget); no Lean gate receipt; review missing; a step ran over budget |
 | brenti-order5 | [20261215-073521-c4e1](../runs/brenti-order5/20261215-073521-c4e1/RESULT.md) | open | unverified | 1,795,026 | Lean gate missing; review fail |
+| brenti-order5 | [20261215-081123-41c0](../runs/brenti-order5/20261215-081123-41c0/RESULT.md) | open | unverified | 5,396,755 | parked at attack: attack did not finish (over-budget: claude stopped at 2675198 tokens, over the 2500000-token budget); no Lean gate receipt; review missing; a step ran over budget |
 | frobenius-6-9-20 | [20261130-042510-4340](../runs/frobenius-6-9-20/20261130-042510-4340/RESULT.md) | benchmark | verified | 294,471 |  |
 | frobenius-6-9-20 | [20261130-045646-6c56](../runs/frobenius-6-9-20/20261130-045646-6c56/RESULT.md) | benchmark | verified | 252,860 |  |

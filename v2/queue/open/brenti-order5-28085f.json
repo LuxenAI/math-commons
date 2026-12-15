@@ -1,0 +1,23 @@
+{
+  "id": "brenti-order5-28085f",
+  "problem": "brenti-order5",
+  "priority": 0,
+  "budget": null,
+  "createdBy": "ishaan-claude",
+  "createdAt": "2026-12-15T07:00:25.003Z",
+  "note": null,
+  "history": [
+    {
+      "at": "2026-12-15T07:35:14.851Z",
+      "event": "claim",
+      "worker": "ishaan-claude-w2b",
+      "expiresAt": "2026-12-15T19:35:14.851Z"
+    },
+    {
+      "at": "2026-12-15T09:10:03.001Z",
+      "event": "release",
+      "worker": "ishaan-claude-w2b",
+      "reason": "Released after 3 rounds, none Lean-gated. Run 073521-c4e1: partial result; reduction C3 to contiguous minors D_m(n,k)>0; exact for n+m-1<=600; column 0 for all n. Certs passed, review failed (C9 open), Lean missing. Run 081123-41c0: rounds 2 and 3 both over budget, but left Theorem A (all minors with columns <=16 are >=0, via Neville elimination and tail bounds) and Theorem B (61x61 leading block is a bidiagonal product), neither harness-checked. 7,191,781 harness tokens. Open: b_4>16 and a_4>60. Operator research on a B-spline order-kernel route is in progress outside the harness. Notes: v2/research/brenti-2026-12-15/order5/README.md."
+    }
+  ]
+}
