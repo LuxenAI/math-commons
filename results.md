@@ -4,6 +4,15 @@
 Select a price to see its verified H symbols. The 16 examples
 cover every attainable cell across the three count widths.
 
+**[The first larger jump is exactly 19 bits above P](PERIOD_NINETEEN.md)**
+With eight extra Byte bytes, the [493-bit H symbol](out/period-nineteen/8-H-strict.png)
+drops to [281 bits](out/period-nineteen/8-H-expanded.png). The grid
+shrinks from 45×45 to 33×33, saving **46.2%**. Both pinned readers
+recover the same text and raw bytes. This is a constructed example.
+At that excess, 212 bits is the largest possible saving at the narrow
+width. The ceiling is 284 bits at both wider widths. See the
+[replay for all three widths](out/replay-period-nineteen.txt).
+
 **[Sharp ceilings on bit savings near the minimum](PERIOD_SPECTRUM.md)**
 For an expanded optimum with an incompatible Hanzi cell and
 t ≥ 1 extra Byte bytes, a saving above 164 bits at versions 1–9

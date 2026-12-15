@@ -10,8 +10,8 @@ strict and expanded minima. Let P be the [least Y at t](PERIOD.md).
 **If Y ≤ P + 18, the saving X−Y is at most 164 bits at versions
 1–9 and at most 220 bits at both wider groups.** Both ceilings
 are attained. Equivalently, a larger saving requires **Y ≥ P + 19**.
-The threshold is a necessary condition. This result does not say
-that larger savings are attained exactly at P + 19.
+The [next calculation](PERIOD_NINETEEN.md) shows this threshold
+is exact and gives the best savings there.
 
 Only **P, P + 8, P + 11 and P + 16** can occur in this range.
 See the [equality](PERIOD_FIT.md) and [second-price](PERIOD_TIER.md)
