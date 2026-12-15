@@ -192,6 +192,8 @@ def search(level,y,*,tight=False,subset=None):
         flags.extend(['-DQR_GSC',f'-DQR_REVERSE82={y}','-DQR_MARK34','-DQR_OPENING120','-DQR_FIVE116','-DQR_NOJOIN38','-DQR_ROTATED38','-DQR_SPAN37'])
     if y>={'Q':445,'M':544,'L':657}.get(level,10000):
         flags.append('-DQR_CYCLIC_G')
+    if y>={'Q':446,'M':546,'L':657}.get(level,10000):
+        flags.append('-DQR_ISOLATED16')
     tag='expanded-'+level+str(y)
     if subset is not None:
         tag+=f'-rows-{start}-{stop}'

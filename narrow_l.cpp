@@ -1486,6 +1486,15 @@ struct Tight {
         lim=v;
         visits=0;
         precise=false;
+#ifdef QR_ISOLATED16
+        // Under the driver's pressure ceiling a single lost Hanzi
+        // header cannot pay for six native words, one extra Byte
+        // word and six exterior joins. See ISOLATED16.md.
+        if(v.full==3 && !v.ascii){
+            cout<<"Headers "<<v.headers<<" reverse "<<int(reverse)<<" visits 0"<<endl;
+            return;
+        }
+#endif
 #ifdef QR_OPENING120
         // All pre-dot groups belong to 29 and 30 (OPENING120.md).
         if (!reverse && v.headers==120 && v.cells+v.t<=15 && v.d<=3) {

@@ -4,6 +4,13 @@
 Select a price to see its verified H symbols. The 16 examples
 cover every attainable cell across the three count widths.
 
+**[A sharp bound for an omitted Hanzi header](ISOLATED16.md).**
+With no ASCII, removing only a Hanzi header from a minimum declared plan
+at an interval boundary requires at least six omitted Hanzi cells,
+one omitted Byte word and two extra Byte bytes in total. The same
+356-bit input attains all three limits. Against its 430-bit base
+encoding it drops from version 5 to 4 at Q and from 6 to 5 at H.
+
 **[A necessary final assignment at version 10-L](FORWARD_L.md).**
 In the four-segment order UTF-8 ط, shared Hanzi ·, ordinary
 Hanzi, then one single-byte assignment with no ASCII, at least
