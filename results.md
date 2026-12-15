@@ -1,5 +1,22 @@
 # Smaller QR symbols with fixed bytes
 
+**[54.26% less grid area](PULSE_EXIT.md)**
+
+On the same 505 characters and 1,009 bytes, [39-L](out/pulse-exit/exit-34-L-previous.png)
+becomes [25-L](out/pulse-exit/exit-34-L-paired.png). The independent
+joint lower bound is 10,174 bits for versions 10–26. Both readers
+pass, with 34 data bits left.
+
+**[A sharp mixed-mode bit bound](MIXED_RATIO.md)**
+
+For recurring Byte, Kanji and Hanzi words with any fixed scalar
+lead in the stated model, the wide-width price is at least
+199/543 of the expanded optimizer's rate. A construction using
+two spellings of the dot approaches this constant. The checker
+covers all nine width pairs. [Fixing the lead to one](NATIVE_RATIO.md)
+gives the stronger 167/215 wide-width bound. These are rate
+results. Priority remains unverified.
+
 **[Fourteen versions smaller](PULSE.md)**
 
 On a synthetic 530-character, 1,059-byte input the previous

@@ -1,7 +1,8 @@
 # Exact-payload QR lab
 
 For the opt-in optimizer with independent reader positions, start
-with [the 53.27% reduction and proof](PULSE.md) and the
+with [the 54.26% reduction](PULSE_EXIT.md), the
+[sharp mixed-mode lower bound](MIXED_RATIO.md) and the
 [original mechanism](PAIRED.md). The command `paired.py`
 preserves the same full text, bytes and error correction in the
 two pinned readers. It goes beyond the reversible tables used
@@ -26,6 +27,13 @@ npm ci --ignore-scripts --no-audit --no-fund
 export PYTHONPATH="$PWD/.deps"
 python3 optimize.py ﾎﾃﾙ駅前馆 cec3d98977c7b0b9dd hotel.png --level Q
 python3 -m unittest test_emit test_paired -v
+python3 mixed_ratio.py
+python3 native_ratio.py
+python3 pulse_exit.py
+python3 pulse.py
+python3 lag_period.py
+python3 transfer_floor.py
+python3 five_versions.py
 python3 joint_floor.py
 python3 orbit.py
 python3 audit.py
