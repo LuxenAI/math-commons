@@ -1,0 +1,97 @@
+{
+  "verdict": "uncertain",
+  "summary": "I found no source that proves or refutes total nonnegativity of order 3 for the derangement–excedance triangle d. The nearby literature has moved, though. A 2026 preprint, Jianxi Mao's \"Eulerian triangle is totally positive of order 3\" (arXiv 2608.29224, found only through search snippets), claims that every admissible minor of order at most 3 of the Eulerian triangle E is strictly positive. It credits GPT-5.6 Sol and Rethlas for computer assistance. If that holds, Brenti's order-3 conjectures for E, which the problem gives as its motivation, are already covered. That would remove most of the \"why it matters\" argument. It would not settle the d-statement, because E = P·d does not imply total nonnegativity of d. Mao's route to E is unknown to me, since I could not read the paper. It may go through d or a similar factorization, and it may prove d TN3 along the way. I could not fetch arXiv full texts (the proxy refused the connections), so I could not check whether Mao treats d, or whether E = P·d appears there. I found no entry for d in a tracker, MathOverflow, or Zenodo, and found no source calling d's order-3 conjecture open or resolved. The problem is well posed and nontrivial. The recurrence matches OEIS A046739 and the stated rows. As a check I computed all 132,496 3×3 minors for rows and columns 0..13 using the stated recurrence. None was negative, so there is no small counterexample. Treat this as uncertain, leaning eligible. First read Mao's paper to see whether it proves TN3 for d. If it does, the status is known. Order 2 for d is known (Gu–Wang).",
+  "queries": [
+    {
+      "query": "derangement excedance triangle total positivity 3x3 minors Brenti conjecture Eulerian triangle",
+      "where": "WebSearch (general web, Scholar-like)",
+      "finding": "Found Mao arXiv 2608.29224 (Eulerian triangle TP3), Chen–Deb–Dyachenko–Gilmore–Sokal arXiv 2012.03629, arXiv 2507.18959, arXiv 2512.08369, and a Deb thesis. All treat E, not d. No source on total positivity of the derangement triangle."
+    },
+    {
+      "query": "Gu Wang interlacing log-concavity derangement polynomials European J. Combin. 2016 Brenti Eulerian triangle total positivity order three",
+      "where": "WebSearch",
+      "finding": "Confirmed that the title 'Interlacing log-concavity of the derangement polynomials and the Eulerian polynomials' exists (MaRDI Q739049). Nothing on order 3 for d."
+    },
+    {
+      "query": "\"Eulerian triangle is totally positive of order 3\" and a follow-up with Mao, derangement triangle, minors, Brenti conjecture 2026",
+      "where": "WebSearch extended, arXiv listing via search",
+      "finding": "Mao, arXiv 2608.29224 (Aug 2026): all admissible minors of order ≤3 of E are strictly positive. A computer-assisted argument is said to suggest TP4. AI assistance is credited. Full text not readable here. Unknown whether it handles d or uses E = P·d."
+    },
+    {
+      "query": "derangement triangle excedances totally positive Liu Wang unimodality Brenti conjecture derangement",
+      "where": "WebSearch (arXiv full-text style)",
+      "finding": "Found math/0509207 (Liu–Wang), Brenti's derangement-polynomial real-rootedness conjecture (settled by Zhang), and related papers. No statement about total positivity of d beyond order 2."
+    },
+    {
+      "query": "mathoverflow / math.stackexchange total positivity derangement numbers excedances triangle minors Brenti",
+      "where": "WebSearch",
+      "finding": "No MathOverflow or MSE thread found. Found OEIS A046739 (triangle matches the stated rows) and Deb thesis / FPSAC material on Brenti's Conjecture 6.10 for E."
+    },
+    {
+      "query": "github google-deepmind formal-conjectures Brenti Eulerian triangle total positivity",
+      "where": "WebSearch; direct GitHub/arXiv fetches blocked by proxy",
+      "finding": "No formal-conjectures entry found for this problem. The Formal Conjectures paper (arXiv 2605.13171) exists. Could not check the teorth/erdosproblems data, the AI-contributions wiki, solved-conjectures or lefttosolve."
+    },
+    {
+      "query": "zenodo derangement triangle excedances total nonnegativity 3x3 minors proof AI Brenti",
+      "where": "WebSearch (Zenodo/Palomar proxy)",
+      "finding": "Nothing relevant. Zenodo and Palomar could not be searched directly."
+    },
+    {
+      "query": "Numerical check: all 3x3 minors of d(h,j) for h,j ≤ 13 from the stated recurrence",
+      "where": "local Python",
+      "finding": "132,496 minors computed, 0 negative. The rows (0,1,7,1,0) and (0,1,21,21,1,0) are reproduced."
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://arxiv.org/pdf/2608.29224",
+      "title": "Eulerian triangle is totally positive of order 3 (J. Mao, 2026)",
+      "relevance": "Claims TP3 for E, which is Brenti's order-3 conjecture. This is the most important thing to read. It may subsume the motivation, and it may or may not prove TN3 for d. Not directly read here."
+    },
+    {
+      "url": "https://arxiv.org/pdf/math/0509207",
+      "title": "A unified approach to polynomial sequences with only real zeros (Liu–Wang)",
+      "relevance": "Source of the problem. Section 3.3 gives E = P·d. Not directly read here; its content is taken from the problem statement."
+    },
+    {
+      "url": "https://arxiv.org/html/2012.03629",
+      "title": "Coefficientwise total positivity of some matrices defined by linear recurrences (Chen, Deb, Dyachenko, Gilmore, Sokal)",
+      "relevance": "Describes Brenti's Conjecture 6.10 as open and gives a generalized triangle. No result on d."
+    },
+    {
+      "url": "https://arxiv.org/pdf/2507.18959",
+      "title": "Higher-order Stirling cycle and subset triangles: Total positivity, continued fractions and real-rootedness",
+      "relevance": "Calls total positivity of the Eulerian triangle a longstanding open problem and gives related TP techniques."
+    },
+    {
+      "url": "https://arxiv.org/pdf/2512.08369",
+      "title": "A unified planar network approach to total positivity of combinatorial matrices",
+      "relevance": "Planar-network method. It lists derangement-related sequences, and the method is a candidate for proving TN3 for d."
+    },
+    {
+      "url": "https://oeis.org/A046739",
+      "title": "OEIS A046739 (derangements by excedances)",
+      "relevance": "Confirms the triangle rows and the recurrence. No total positivity statement."
+    },
+    {
+      "url": "https://portal.mardi4nfdi.de/wiki/Item:Q739049",
+      "title": "MaRDI entry for Gu–Wang, Interlacing log-concavity of derangement and Eulerian polynomials",
+      "relevance": "Confirms the order-2 result cited in the problem."
+    }
+  ],
+  "priorArt": [
+    "Mao, 'Eulerian triangle is totally positive of order 3' (arXiv 2608.29224, 2026): E is TP3, with all admissible minors of order ≤3 strictly positive. This may imply the E-side consequences, but it does not by itself give d TN3.",
+    "Brenti (1996), Conjecture 6.10: the Eulerian triangle is totally positive. Open in general, per Chen–Deb–Dyachenko–Gilmore–Sokal and the 2025 papers.",
+    "Gu–Wang (European J. Combin. 58 (2016) 52–60): interlacing log-concavity of derangement and Eulerian polynomials, which gives order 2 for d.",
+    "Brenti's derangement real-rootedness conjecture, settled by Zhang (and Canfield, unpublished). It gives Pólya-frequency-type rows but no minor-by-minor positivity across rows.",
+    "Zhang: strict positivity of a family of initial minors of E. Deb thesis and Chen et al. (arXiv 2012.03629): planar-network and production-matrix methods for related triangles."
+  ],
+  "significance": "A proof would show a TN3 property for a basic combinatorial triangle (derangements by excedances). It would extend the Gu–Wang order-2 result and, through E = P·d and Cauchy–Binet, give Brenti's order-3 statements for E. These include arbitrary row gaps and higher-order forward differences. Mao's claimed TP3 for E reduces the second point, since E-side order 3 may already be settled. The d-statement would then be a separate structural result, and a step toward full total positivity of d and E.",
+  "fullOrPartial": "Full order-3 nonnegativity is realistic if it can be proved by a uniform argument, since the numerics show no failures up to size 13. Full total positivity (all orders) is the open Brenti-type problem and is not realistic here. A proof by cases or a partial result is more likely. For example, one could prove all minors with consecutive rows, or minors in a stable range of columns, and then handle the remaining boundary cases separately. The zero boundary (d(h,0) = d(h,h) = 0 for h ≥ 1) and the sparse early rows make the case split necessary.",
+  "attacks": [
+    "Read Mao's arXiv 2608.29224 first. Check whether it proves TN3 or TP3 for d, or for an equivalent factor in E = P·d. If it does, d's statement is known. If it works only on E, adapt its method (probably a planar-network or production-matrix argument) to d.",
+    "Production matrix and planar network: d is generated by a three-term recurrence, so d(h+1,·) = d(h,·)·A + h·d(h−1,·)·S for bidiagonal A and shift S. Embed it as a Riordan-like array, or use the Chen–Deb–Dyachenko–Gilmore–Sokal / unified planar network technique to realize d as a path-weight matrix of a planar network with nonnegative weights. Lindström–Gessel–Viennot would then give all minors ≥ 0, so TN3 would be a special case.",
+    "Factor d as a product of known TN matrices, such as an exponential-Riordan or Stirling-type factor times a binomial-type or bidiagonal matrix. Another option is to use the Eulerian-transformation structure of the derangement polynomials (d is the Eulerian transformation applied to (−1)^k-type data). Then apply Cauchy–Binet to inherit TN3. As a fallback, prove TN3 by induction on the row index using the recurrence and a Dodgson/Desnanot–Jacobi condensation argument that reduces 3×3 minors to 2×2 minors, which Gu–Wang gives. Check the base cases and the zero boundary by computer, since all minors up to size 13 are already ≥ 0."
+  ]
+}

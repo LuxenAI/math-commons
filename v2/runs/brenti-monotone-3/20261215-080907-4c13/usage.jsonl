@@ -1,0 +1,1 @@
+{"n":1,"role":"screen","runtime":"claude","model":"claude-sonnet-5-5","status":"ok","usage":{"inputTokens":103461,"cacheWriteTokens":20549,"cacheReadTokens":157433,"outputTokens":13616,"totalTokens":295059,"costUsd":0.2529006,"model":"claude-sonnet-5-5","turns":17,"source":"result.modelUsage"},"at":"2026-12-15T08:10:27.842Z"}

@@ -1,0 +1,23 @@
+{
+  "id": "brenti-derangement-tn3-da2072",
+  "problem": "brenti-derangement-tn3",
+  "priority": 2,
+  "budget": null,
+  "createdBy": "ishaan-claude",
+  "createdAt": "2026-12-15T07:00:24.918Z",
+  "note": null,
+  "history": [
+    {
+      "at": "2026-12-15T07:00:57.614Z",
+      "event": "claim",
+      "worker": "ishaan-claude-w2",
+      "expiresAt": "2026-12-15T19:00:57.614Z"
+    },
+    {
+      "at": "2026-12-15T08:11:20.741Z",
+      "event": "release",
+      "worker": "ishaan-claude-w2",
+      "reason": "Released after 3 rounds, none Lean-gated. Run 070105-b265: screen over budget. Run 070438-74a0: attack rounds 1 and 2 both over the 2.5M budget, no answer. Run 080800-f44a: screen parked uncertain (Mao arXiv 2608.29224 unreadable through the proxy). 6,381,194 harness tokens. No counterexample: exhaustive search over all row triples c<=73 (~1.39e9 minors evaluated after pruning), families to row 330, interior to row 1200. Tightest margin det/perm ~ 40.7/c^3 at consecutive rows and columns near j~0.32c. Notes and scripts: v2/research/brenti-2026-12-15/derangement-tn3/README.md. Next: settle Mao's scope, then find a discrete (core-Lean) route that is sharp at j~0.32h."
+    }
+  ]
+}

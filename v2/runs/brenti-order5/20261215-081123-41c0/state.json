@@ -1,0 +1,33 @@
+{
+  "problem": "brenti-order5",
+  "track": "open",
+  "runId": "20261215-081123-41c0",
+  "createdAt": "2026-12-15T08:11:23.524Z",
+  "stage": "screen",
+  "status": "running",
+  "routing": {
+    "author": "claude",
+    "reviewer": "claude"
+  },
+  "budget": {
+    "problem": 6000000
+  },
+  "statementSha": "1f9c99a762680576751615302bf45a1d6188493db6706e093d19f925d09d38bb",
+  "steps": [],
+  "receipts": {
+    "scout": {
+      "statementSha": "1f9c99a762680576751615302bf45a1d6188493db6706e093d19f925d09d38bb",
+      "source": {
+        "url": "https://www.samuelfhopkins.com/OPAC/files/proceedings/brenti.pdf#page=10",
+        "citation": "F. Brenti, total positivity conjectures for the Eulerian triangle, Conjectures 2.12 and 2.13 (OPAC proceedings, p. 10)",
+        "license": "statement paraphrased"
+      },
+      "pinnedAt": "2026-12-15T08:11:23.563Z",
+      "tokens": 0
+    }
+  },
+  "label": null,
+  "reasons": [],
+  "pending": null,
+  "fixture": false
+}
