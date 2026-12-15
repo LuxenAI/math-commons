@@ -3,8 +3,8 @@
   "track": "open",
   "runId": "20261215-070105-b265",
   "createdAt": "2026-12-15T07:01:05.240Z",
-  "stage": "screen",
-  "status": "running",
+  "stage": "done",
+  "status": "done",
   "routing": {
     "author": "claude",
     "reviewer": "claude"
@@ -13,7 +13,35 @@
     "problem": 6000000
   },
   "statementSha": "85d88426bfd49730973408f31fed8a4d056e81f833f6bab57fcbf441083a0e10",
-  "steps": [],
+  "steps": [
+    {
+      "n": 1,
+      "stage": "screen",
+      "role": "screen",
+      "runtime": "claude",
+      "model": "claude-sonnet-5-5",
+      "budgetTokens": 600000,
+      "packetTokensEstimate": 784,
+      "dir": "steps/01-screen",
+      "cwd": "screen",
+      "startedAt": "2026-12-15T07:01:05.254Z",
+      "status": "over-budget",
+      "identity": "claude:claude-sonnet-5-5:5d08684a-f5e3-41dd-a299-7a976879f240",
+      "usage": {
+        "inputTokens": 243501,
+        "cacheWriteTokens": 41108,
+        "cacheReadTokens": 324088,
+        "outputTokens": 28077,
+        "totalTokens": 636774,
+        "costUsd": 0.5191531000000001,
+        "model": "claude-sonnet-5-5",
+        "turns": 30,
+        "source": "result.modelUsage"
+      },
+      "detail": "claude finished at 636774 tokens, over the 600000-token budget",
+      "finishedAt": "2026-12-15T07:03:33.046Z"
+    }
+  ],
   "receipts": {
     "scout": {
       "statementSha": "85d88426bfd49730973408f31fed8a4d056e81f833f6bab57fcbf441083a0e10",
@@ -26,8 +54,17 @@
       "tokens": 0
     }
   },
-  "label": null,
-  "reasons": [],
+  "label": "unverified",
+  "reasons": [
+    "parked at screen: screen did not finish (over-budget)",
+    "no Lean gate receipt",
+    "review missing",
+    "a step ran over budget"
+  ],
   "pending": null,
-  "fixture": false
+  "fixture": false,
+  "parkReason": "screen did not finish (over-budget)",
+  "parkedAt": "screen",
+  "tokens": 636774,
+  "finishedAt": "2026-12-15T07:03:33.048Z"
 }

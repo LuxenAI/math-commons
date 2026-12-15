@@ -2,15 +2,15 @@
   "headline": "tokens per verified result",
   "definition": "all input (uncached, cache-write, cache-read) plus output tokens reported by the runtimes, over every counted run, divided by runs labelled verified",
   "overall": {
-    "runs": 3,
+    "runs": 4,
     "verified": 3,
     "refuted": 0,
-    "unverified": 0,
-    "tokens": 932066,
-    "cacheReadTokens": 747624,
-    "outputTokens": 12363,
-    "costUsd": 0.2164,
-    "costReported": 1,
+    "unverified": 1,
+    "tokens": 1568840,
+    "cacheReadTokens": 1071712,
+    "outputTokens": 40440,
+    "costUsd": 0.7356,
+    "costReported": 2,
     "usageMissingRuns": 2,
     "byRole": {
       "audit-statement": {
@@ -24,11 +24,15 @@
       "review": {
         "steps": 2,
         "tokens": 154737
+      },
+      "screen": {
+        "steps": 1,
+        "tokens": 636774
       }
     },
-    "tokensPerVerified": 310689,
-    "solveRate": 1,
-    "cacheReadShare": 0.8021148716936354
+    "tokensPerVerified": 522947,
+    "solveRate": 0.75,
+    "cacheReadShare": 0.6831238367201244
   },
   "tracks": {
     "benchmark": {
@@ -61,20 +65,25 @@
       "cacheReadShare": 0.8021148716936354
     },
     "open": {
-      "runs": 0,
+      "runs": 1,
       "verified": 0,
       "refuted": 0,
-      "unverified": 0,
-      "tokens": 0,
-      "cacheReadTokens": 0,
-      "outputTokens": 0,
-      "costUsd": 0,
-      "costReported": 0,
+      "unverified": 1,
+      "tokens": 636774,
+      "cacheReadTokens": 324088,
+      "outputTokens": 28077,
+      "costUsd": 0.5192,
+      "costReported": 1,
       "usageMissingRuns": 0,
-      "byRole": {},
+      "byRole": {
+        "screen": {
+          "steps": 1,
+          "tokens": 636774
+        }
+      },
       "tokensPerVerified": null,
-      "solveRate": null,
-      "cacheReadShare": null
+      "solveRate": 0,
+      "cacheReadShare": 0.5089529409178138
     }
   },
   "excludedFixtureRuns": 0,
@@ -86,6 +95,19 @@
       "label": "verified",
       "tokens": 384735,
       "reasons": []
+    },
+    {
+      "problem": "brenti-derangement-tn3",
+      "runId": "20261215-070105-b265",
+      "track": "open",
+      "label": "unverified",
+      "tokens": 636774,
+      "reasons": [
+        "parked at screen: screen did not finish (over-budget)",
+        "no Lean gate receipt",
+        "review missing",
+        "a step ran over budget"
+      ]
     },
     {
       "problem": "frobenius-6-9-20",
