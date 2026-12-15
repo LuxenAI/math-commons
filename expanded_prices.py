@@ -17,10 +17,11 @@ from reverse_shrink import verify as check_shrink
 from reprice import rounded,width
 import additional
 import phase_prices
+from short_labels import verify as check_labels
 from round_price import verify as check_round
 from shift_exit import verify as check_shift
 
-FLOORS = dict(additional.FLOORS,L=648,M=537,Q=436,H=350)
+FLOORS = dict(additional.FLOORS,L=649,M=537,Q=437,H=350)
 
 def ascii_parts(y,slack):
     for other in range(slack//234+1):
@@ -89,13 +90,17 @@ def extended(level,y):
     return y>={'H':347,'L':644,'M':531,'Q':430}[level]
 
 
+def forced(level,y):
+    return y>={'L':649,'M':537,'Q':437}.get(level,10000)
+
+
 def cases(level,y):
     low = y >= {"L":645,"M":532,"Q":431}.get(level,10000)
     endpoints = extended(level,y) or (level=='H' and y>=346)
     tests,patterns = additional.cases(level,y,y+1,ordered=True,
         profiles=partial(arithmetic,endpoints=endpoints),exact_loss=endpoints,
         suffix_count=(level=='Q' and (y==429 or y>=432)),
-        prefix_price=extended(level,y),few_d=low)
+        prefix_price=extended(level,y),few_d=low,force88=forced(level,y))
     assert y<8*128
     # With t=0 and at most one d, a retained price below 128 is impossible.
     kept = [row for row in patterns if not (row[0]<128 and row[4]==0 and row[6]<=1)]
@@ -125,6 +130,8 @@ def search(level,y):
             flags.extend(['-DQR_EXIT','-DQR_DROP'])
     if y>={'Q':435,'M':537,'L':648}.get(level,10000):
         flags.extend(['-D_GLIBCXX_ASSERTIONS','-DQR_ONE','-DQR_TAIL'])
+    if forced(level,y) or (level=='Q' and y==436):
+        flags.append('-DQR_88')
     traverse(tests,patterns,'expanded-'+level+str(y),flags)
     print('Excluded',y,'for',level,flush=True)
 
@@ -144,6 +151,7 @@ if __name__=='__main__':
     check_round()
     check_shift()
     phase_prices.verify()
+    check_labels()
     additional.check_utf8()
     additional.check_terminals()
     for level in FLOORS:

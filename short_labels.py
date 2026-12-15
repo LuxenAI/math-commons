@@ -1,0 +1,144 @@
+"""Short retained label sequences. Edge checks include strict crossings."""
+from collections import defaultdict
+from larger import TMP, tables
+
+
+def check(path, reverse):
+    steps = defaultdict(set)
+    first, last = defaultdict(set), defaultdict(set)
+    for row in path.read_text().splitlines():
+        raw,new,page,mode,_,hit = row.split()
+        label = int(page), int(mode)
+        p,m = label
+        if not p and not reverse:
+            continue
+        x,y = bytes.fromhex(raw),bytes.fromhex(new)
+        if reverse:
+            x,y = x[::-1],y[::-1]
+        steps[label].add((x,y))
+        # Start with either alignment or a sign change. Similarly at exit.
+        for i in range(len(y)-len(x)):
+            if y[i:i+len(x)]==x:
+                first[label].add(y[i+len(x):])
+                assert not int(hit)
+        for i in range(1,len(x)-len(y)+1):
+            if x[i:i+len(y)]==y:
+                last[label].add(x[:i])
+                assert not int(hit)
+        if p==29:
+            assert len(y)==2
+    S = (30,13)
+    assert S not in last
+    if reverse:
+        assert set(first)=={(26,4)} and last[0,4]=={b'\x83'}
+        # No prior unmarked word. S or 29 immediately before the
+        # unmarked label also cannot leave this queue.
+        assert all(y[-1]!=0x83 for (p,m),rules in steps.items()
+                   if p in (0,29,30) for x,y in rules)
+    else:
+        assert set(first)=={(26,4),(28,4),(29,4),(29,13),S}
+        assert first[S]=={b'\xae',b'\xb1'}
+        assert not any(x.startswith(q) for q in first[S] for x,y in steps[S])
+    # Undo both Byte and native words on 29, including arbitrary ASCII.
+    # In scan order an inverse step has q+y=x+r, so q is x+r minus y.
+    pending = last[29,4] | last[29,13]
+    found = set()
+    while pending:
+        r = pending.pop()
+        if r in found:
+            continue
+        found.add(r)
+        assert r[-1]>=128
+        for x,y in steps[29,4] | steps[29,13]:
+            z = x+r
+            if len(z)>len(y) and z.endswith(y):
+                pending.add(z[:-len(y)])
+    assert found==({b'\x82'} if reverse else {b'\xe4',b'\xd1'})
+    assert all(0xa4 not in q for q in found)
+
+    def code(label):
+        p,m = label
+        if p==20:
+            return 'K' if m==8 else 'B'
+        if p==29:
+            return 'H' if m==13 else 'G'
+        return {0:'U',26:'F',28:'T',30:'S'}.get(p,'C')
+
+    shapes = defaultdict(set)
+    def grow(labels,cost):
+        here = labels[-1]
+        # A start in S cannot itself contain the dot, nor can an ending.
+        if here in last and S in labels[1:-1]:
+            shape = ''.join(map(code,labels))
+            tail = shape.rsplit('S',1)[1]
+            if not set(tail)<={'G','H'} and not shape.endswith(('SU','HU','GU')):
+                shapes[cost].add(shape)
+        if not here[0] or cost+12>96:
+            return
+        for label in steps:
+            if label!=here:
+                p,m = label
+                price = cost+(16 if m==13 else 12)+12*int(p!=here[0] and p!=0)
+                if price<=96:
+                    grow(labels+[label],price)
+    for label in first:
+        grow([label],28 if label[1]==13 else 24)
+    print('reverse' if reverse else 'forward',dict(sorted(shapes.items())))
+    assert not shapes[84] and not shapes[96]
+    if reverse:
+        assert not shapes[80] and not shapes[92]
+        assert shapes[88]=={"FSKB","FSBU","FSKU","FSCU","FSTU","FSFU","FSBK"}
+    else:
+        assert shapes[80]=={'HSB','HSC'}
+        assert shapes[88]=={'FSKB','GSKB','TSKB'}
+        assert shapes[92]=={'GHSB','GHSC','HGSB','HGSC','HSKB'}
+
+
+def unmarked(path,cap=14):
+    """Reverse terminal on implicit Latin-1, allowing any multibyte-assignment predecessor."""
+    moves = defaultdict(set)
+    with path.open() as source:
+        for row in source:
+            a,b,p,m,label,_ = row.split()
+            p,mask = int(p),int(label)
+            if p not in (20,26,28,29):
+                continue
+            x,y = bytes.fromhex(a),bytes.fromhex(b)
+            native = 0xa1<=x[0]<=0xa4 or 0xb0<=x[0]<=0xfa
+            h = len(x)==2 and native and bool(mask&(1<<29))
+            k = len(x)==2 and bool(mask&(1<<20))
+            d = len(x)-1-h-k
+            assert d>=0
+            moves[p,y[0]].add((x,y,d))
+    for p in (20,26,28,29):
+        todo = [(0,b'\x83')]
+        best = {}
+        while todo:
+            d,q = todo.pop()
+            if d>=best.get(q,cap+1):
+                continue
+            best[q] = d
+            assert b'\xa1\xa4' not in q
+            if q[0]<128:
+                todo.append((d,q[1:]+q[:1]))
+            for x,y,c in moves[p,q[0]]:
+                z = q+x
+                if d+c<=cap and len(z)>len(y) and z.startswith(y):
+                    todo.append((d+c,z[len(y):]))
+        assert len(best)==(16706 if p==20 else 1)
+        print('unmarked predecessor',p,len(best))
+
+
+def verify():
+    TMP.mkdir(exist_ok=True)
+    path=TMP/'short-label-transitions.txt'
+    tables(path)
+    for rev in (False,True):
+        check(path,rev)
+    unmarked(path)
+
+
+if __name__=='__main__':
+    if not __debug__:
+        raise RuntimeError('Enable assertions')
+    verify()

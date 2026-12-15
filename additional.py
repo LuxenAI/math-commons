@@ -34,7 +34,7 @@ def check_utf8():
 
 
 def cases(level, start=None, stop=None, *, ordered=None, profiles=arithmetic,
-          exact_loss=False, suffix_count=False, prefix_price=False, few_d=False):
+          exact_loss=False, suffix_count=False, prefix_price=False, few_d=False, force88=False):
     if ordered is None:
         ordered = level=='L'
     x = capacity(9,level)+1
@@ -60,6 +60,11 @@ def cases(level, start=None, stop=None, *, ordered=None, profiles=arithmetic,
             groups[key].add((j-12,h,max(1,h-(s-600)//24),b,t,u,d,k,a))
         if s>=824 and j>=92 and h>1:
             groups[3].add((j-16,h-1,max(1,h-(s-800)//24),b,t,u,d,k,a))
+        # Full J=88 only. Keep every omitted-header alternative above.
+        if force88 and j==88 and not a and b>2*t+2*(d//2)+2*u+2:
+            if d>=3:
+                groups[5].add((j,h,h,b,t,u,d,k,a))
+            continue
         if j in (76,84,96) and b<=t:
             # No guaranteed singleton. Allow the whole segment grammar.
             groups[0].add((j,h,1,b,t,u,d,k,a))

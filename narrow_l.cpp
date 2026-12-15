@@ -666,6 +666,25 @@ struct Tight {
     }
     void follow(const string& r, State s) {
         if (!s.marked && s.pairs>=lim.cells) return;
+#ifdef QR_88
+        if (reverse && lim.headers==88 && lim.d<=4 && (s.page==26 || s.page==30)) {
+            int spare=lim.d-s.d-3;
+            if (spare<0) return;
+            if (s.page==26 && prefix->price(r,lim.minimum)>lim.t-s.t) return;
+            if (s.page==26 && !toDot(r,lim.t-s.t,spare)) return;
+        }
+        if (lim.full==5) {
+            // The full pattern has a reverse UTF-8 start, all native
+            // cells in S, a singleton page, then unmarked Latin-1.
+            if (!reverse) return;
+            if (s.page==26 || s.page==30) {
+                int spare=lim.d-s.d-3;
+                if (spare<0) return;
+                if (s.page==26 && prefix->price(r,lim.cells)>lim.t-s.t) return;
+                if (s.page==26 && spare<=1 && !toDot(r,lim.t-s.t,spare)) return;
+            }
+        }
+#endif
 #ifdef QR_DROP
         if (reverse && lim.headers==76 && !s.marked &&
                 lim.d-s.d+lim.u-s.u<8) return;
@@ -814,6 +833,14 @@ struct Tight {
             int j=s.headers+(change && e.page ? 12 : 0)
                   +(change || s.mode!=t.mode ? (t.mode==13 ? 16:12):0);
             bool marked=s.marked || e.dot;
+#ifdef QR_88
+            if (lim.full==5 && change) {
+                if (s.page==26 && e.page!=30) return;
+                if (s.page==30 && (!s.marked || s.pairs!=lim.cells ||
+                        !(e.page==7 || e.page==21 || e.page==22 || e.page==23))) return;
+                if (s.page!=26 && s.page!=30 && e.page) return;
+            }
+#endif
             if (j>lim.headers || (!marked && j+(e.page==30 ? 0:28)+24>lim.headers)) return;
             int room=lim.headers-j;
             if (room==4 || room==8 || room==20) return;
@@ -965,6 +992,15 @@ struct Tight {
         lim=v;
         visits=0;
         precise=false;
+#ifdef QR_88
+        if (v.headers==84 || v.headers==96 ||
+                (reverse && (v.headers==80 || v.headers==92)) ||
+                (!reverse && v.d<20 &&
+                    (v.headers==88 || (v.headers==92 && !v.t)))) {
+            cout<<"Headers "<<v.headers<<" reverse "<<reverse<<" visits 0"<<endl;
+            return;
+        }
+#endif
 #ifdef QR_DROP
         if (v.headers<100 && v.d<=2 && v.words<87) {
             cout<<"Headers "<<v.headers<<" reverse "<<reverse<<" visits 0"<<endl;
@@ -1052,6 +1088,11 @@ int main(int argc, char** argv) {
 #ifdef QR_ROUND
         if (p.full==2 && (p.headers!=76 || p.cells<1 || p.minimum!=p.cells)) return 6;
 #ifdef QR_EXTEND
+#ifdef QR_88
+        if (p.full==5) {
+            if (p.headers!=88 || p.ascii || p.minimum!=p.cells) return 6;
+        } else
+#endif
         if (p.full<0 || p.full>4 || (p.full==4 && p.headers!=100)) return 6;
 #else
         if (p.full<0 || p.full>2) return 6;
