@@ -1,5 +1,15 @@
 # Smaller QR symbols with fixed bytes
 
+**[The shortest grid reduction using a full pulse](PULSE_REACH.md)**
+
+A pulse in any phase needs at least 91 characters and 172 bytes.
+At 172 bytes the largest middle-width saving is 26 bits and the
+version cannot fall. At 173 bytes a single 91-character input
+saves one version at L, M and Q. At 180 bytes the same text goes
+from [15-M](out/pulse-reach/180-M-previous.png) to
+[13-M](out/pulse-reach/180-M-paired.png), saving 19.70% of the
+grid with all 180 bytes fixed.
+
 **[Sharp bit counts at the four record grid pairs](PULSE_FINISH.md)**
 
 The new L, M, Q and H symbols use 9,996, 8,439, 5,680 and 4,722
