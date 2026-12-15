@@ -780,3 +780,25 @@ above. Independently regenerated inputs match all three parts in
 order. See `out/replay-M545.txt`. After the [prerequisites](README.md),
 run `python3 expanded_prices.py --case M 545 --tight` to use the
 current cuts throughout. Intermediate visit totals can then differ.
+
+## Excluding 445 bits at Q
+
+The 10-Q price lies between **446 and 460 bits**. The upper end
+uses the [460-bit input](HANZI_SWAP.md). The lower end covers all
+inputs under the same text, byte and two-reader contract at Q.
+
+At a ceiling of 445 bits the slack is 1,712. Of the 32,083
+arithmetic profiles, only four can afford the 32-point loss
+identified above. After the [neutral-block](NEUTRAL_BLOCKS.md)
+and [split-copy](SPLIT_COPY.md) bounds, the ordered replay
+checked 2,990 patterns in both directions. All passed, including
+one exact Byte-count recheck. The totals were 1,373,283,675
+forward and 187,939,114 reverse visits. A single 92-bit opening
+pattern required 481,956,163 forward visits. Both Byte prefixes
+and all 132 GB cases passed. The input lists matched independent
+regeneration.
+
+See `out/replay-Q445.txt`. After the [prerequisites](README.md),
+run `python3 expanded_prices.py --case Q 445 --tight` to include
+all current reductions. The recorded run predates the 37-word
+entry tests and can have more intermediate visits.
