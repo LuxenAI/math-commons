@@ -802,3 +802,34 @@ See `out/replay-Q445.txt`. After the [prerequisites](README.md),
 run `python3 expanded_prices.py --case Q 445 --tight` to include
 all current reductions. The recorded run predates the 37-word
 entry tests and can have more intermediate visits.
+
+## Arithmetic below 1,848 spare points
+
+The [800-point implicit bound](IMPLICIT_PRICES.md) allows two
+additional narrow L prices in the profile enumeration. The following
+six ceilings extend the arithmetic checks. These counts alone do
+not exclude any price.
+
+| Test | Slack | Max s | Profiles | Eligible for 32 loss | Eligible for 36 loss | Patterns | GB tests |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| L 660 | 1,742 | 1,718 | 36,122 | 8 | 0 | 3,305 | 603 |
+| Q 447 | 1,812 | 1,788 | 45,138 | 28 | 0 | 5,582 | 240 |
+| M 548 | 1,790 | 1,766 | 41,765 | 32 | 0 | 4,214 | 580 |
+| M 549 | 1,840 | 1,816 | 49,762 | 62 | 0 | 5,025 | 642 |
+| L 661 | 1,792 | 1,768 | 43,169 | 30 | 0 | 3,929 | 618 |
+| L 662 | 1,842 | 1,818 | 51,807 | 29 | 4 | 4,723 | 757 |
+
+Allow losing three 12-bit openings at s ≥ 1,800, with J ≥ 112
+so at least 76 bits remain. A fourth opening costs another 600
+points, and replacing even one by a Hanzi opening adds 200. Keep
+between max(1,h−floor((s−1,800)/24)) and h native cells. Seven
+exterior joins or eight Byte ASCII words would already exhaust
+this range. One neutral segment leaves s < 1,146 and two leave
+s < 444, so their previous loss cases still suffice. The
+[isolated header bound](ISOLATED16.md) is applied in the traversal
+after generating these lists.
+
+Run `python3 endpoint_checks.py` to reproduce the counts in
+`out/replay-1848.txt`. The numbers precede the optional tight
+reductions. The most recent L ceiling has 3,418 tight patterns
+and 488 GB cases.
