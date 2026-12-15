@@ -4,6 +4,17 @@
 Select a price to see its verified H symbols. The 16 examples
 cover every attainable cell across the three count widths.
 
+**[Sharp ceilings on bit savings near the minimum](PERIOD_SPECTRUM.md)**
+For an expanded optimum with an incompatible Hanzi cell and
+t ≥ 1 extra Byte bytes, a saving above 164 bits at versions 1–9
+or 220 bits at the wider counts requires at least 19 bits above
+the expanded minimum P(t). Both ceilings are attained. At Q,
+[1,447 bits](out/period-spectrum/11-95-Q-strict.png) drop to
+[1,227](out/period-spectrum/11-95-Q-expanded.png), saving 23.1%
+of the grid. At H, [296 bits](out/period-spectrum/16-1-H-strict.png)
+drop to [198](out/period-spectrum/16-1-H-expanded.png), saving
+38.6%. See all [eight two-reader checks](out/replay-period-spectrum.txt).
+
 **[Reverse exit with one possible join](ONE83.md)**
 For an 88-bit reverse interval with up to four excess units and
 one possible Byte join, the final single-byte page needs at least
