@@ -3,7 +3,7 @@
   "track": "open",
   "runId": "20261215-071239-647a",
   "createdAt": "2026-12-15T07:12:39.626Z",
-  "stage": "attack",
+  "stage": "verify",
   "status": "running",
   "routing": {
     "author": "claude",
@@ -94,6 +94,33 @@
       },
       "detail": "claude stopped at 2632695 tokens, over the 2500000-token budget",
       "finishedAt": "2026-12-15T07:36:49.865Z"
+    },
+    {
+      "n": 4,
+      "stage": "attack",
+      "role": "attack",
+      "runtime": "claude",
+      "model": "claude-opus-5-5",
+      "budgetTokens": 2500000,
+      "packetTokensEstimate": 875,
+      "dir": "steps/04-attack",
+      "cwd": "work",
+      "startedAt": "2026-12-15T07:37:18.463Z",
+      "status": "ok",
+      "identity": "claude:claude-opus-5-5:6b7110ed-e344-4505-8507-239bf22f7dcb",
+      "usage": {
+        "inputTokens": 14078,
+        "cacheWriteTokens": 53823,
+        "cacheReadTokens": 437539,
+        "outputTokens": 42821,
+        "totalTokens": 548261,
+        "costUsd": 1.371669,
+        "model": "claude-opus-5-5",
+        "turns": 14,
+        "source": "result.modelUsage"
+      },
+      "detail": null,
+      "finishedAt": "2026-12-15T07:44:08.586Z"
     }
   ],
   "receipts": {
@@ -212,6 +239,10 @@
       "summary": "MC.Claim matches the informal statement exactly. E follows the descent recurrence. The k=0 case reduces to E(n-1,0) because the E(n-1,-1) term is 0. The coefficient n+1-k is the reindexed (n-k+1). Natural-number subtraction only truncates when k > n+1, and then E n k is 0, so it changes nothing. Running #eval gives the rows (1), (1,1), (1,4,1), (1,11,11,1), (1,26,66,26,1), (1,57,302,302,57,1), (1,120,1191,2416,1191,120,1), with E(n,k)=0 for k>n. det3 is the correct cofactor expansion along the first row, computed over Int. solid3 n c uses rows n..n+2 and columns c..c+2 (for example, solid3 0 0 = 1). Claim quantifies over all n, c ≥ 0 and uses the non-strict inequality solid3 n c ≤ solid3 (n+1) c, as stated. It is not vacuous: it is a real inequality between integer determinants. An #eval check found it holds for n<10, c<12, which fits the conjecture but does not make it trivial. The file has no sorry, axiom, native_decide, opaque, theorems or attributes, and its sha256 matches 24a4bf6da739.",
       "run": "brenti-monotone-3/20261215-071239-647a",
       "at": "2026-12-15T07:13:58.828Z"
+    },
+    "peek": {
+      "flagged": false,
+      "matches": []
     }
   },
   "label": null,
@@ -222,5 +253,18 @@
   "parkedAt": null,
   "tokens": 2868199,
   "finishedAt": "2026-12-15T07:36:49.867Z",
-  "resumedAt": "2026-12-15T07:37:18.437Z"
+  "resumedAt": "2026-12-15T07:37:18.437Z",
+  "attack": {
+    "step": 4,
+    "identity": "claude:claude-opus-5-5:6b7110ed-e344-4505-8507-239bf22f7dcb",
+    "certificates": [
+      {
+        "name": "bspline-V",
+        "dataFile": "cert/bspline_V.json",
+        "claim": "C6",
+        "format": "JSON object. \"theta\":\"1/6\". \"bspline_pieces_local\": for q in 3..6 and a in 0..q-1, the coefficients (low to high) of u ↦ M_q(a+u), as 'p/q' strings. \"cells\": 56 entries, one per a=(a0≤a1≤a2) in {0..5}^3, each with \"cell\" a; \"divisors\" = all pairs [i,j], i<j, with a_i=a_j; \"zero\" (true iff V_a≡0); \"degrees\" [d0,d1,d2] of Q_a = V_a / ∏(u_j−u_i); \"boxes\" = list of {\"box\":[[lo,hi]x3], \"min_bernstein\"} with rationals as 'p/q'. Here V_a(u)=det[M_{4+i}(a_k+u_k)] − (1/6)det[(a_k+u_k)M_{3+i}(a_k+u_k)/(3+i)]. A checker verifies: exact divisibility; that the boxes tile [0,1]^3; and, after substituting u_k=lo_k+(hi_k−lo_k)v_k and expanding Q_a=Σc_I v^I, that the Bernstein coefficients b_J = Σ_{I≤J} c_I ∏_k C(J_k,I_k)/C(d_k,I_k) have min = min_bernstein ≥ 0. Full description in PROOF.md §C6."
+      }
+    ],
+    "leanProof": null
+  }
 }
