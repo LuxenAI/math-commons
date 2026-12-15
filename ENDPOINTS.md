@@ -855,3 +855,24 @@ match the regenerated lists. The [isolated Hanzi
 test](ISOLATED16.md) now also applies. Repeat with
 `python3 expanded_prices.py --case L 657 --tight` after
 [setup](README.md). Intermediate visit counts can differ.
+
+## Excluding 658 bits at L
+
+**A version 10-L base requires at least 659 expanded bits.**
+The [681-bit example](681_L.md) still supplies the upper bound.
+The [direct order](FORWARD_L.md) attains its own minimum there.
+The general problem permits all orders.
+
+At 658 the score leaves 1,642 points of slack. The 25,476
+profiles in the arithmetic table reduce to 1,729 header
+patterns and 239 GB tests with the tight reductions. All
+patterns passed in both directions. The [ordered
+replay](out/replay-L658.txt) contains 649,808,865 forward
+visits and 47,727,441 reverse visits, the two Byte prefix
+checks and all 239 GB results.
+
+Run `python3 expanded_prices.py --case L 658 --tight`
+after [setup](README.md). The recorded run used the checks
+through [PRE30](PRE30.md). Later necessary conditions can
+reduce the visit totals. No count of visits alone is an
+exclusion. The replay must finish with every case closed.

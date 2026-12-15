@@ -185,7 +185,7 @@ singletons with one more native pair in the segment lengths saves
 three bits on a different input. The [24-character proof](PREFIX_24.md)
 allows every completion of those characters and the first 48
 bytes with a version 10-L base. The general minimum lies between
-[658](ENDPOINTS.md#excluding-657-bits-at-l) and 681 bits.
+[659](ENDPOINTS.md#excluding-658-bits-at-l) and 681 bits.
 
 **[554 bits for a version 10-M input](554_M.md).** Fixing just
 [nine characters and 18 bytes](PREFIX_9.md) forces the full 554-bit price if
@@ -308,7 +308,7 @@ L, M and Q are 24, 9 and 15 bits respectively.
 
 | Level | Version 4 capacity | Lower bound | Smallest verified example | Earlier example |
 |---|---:|---:|---:|---:|
-| L | 640 | 658 | 681 | 684 |
+| L | 640 | 659 | 681 | 684 |
 | M | 512 | 546 | 554 | 608 |
 | Q | 384 | 446 | 460 | 463 |
 | H | 288 | 350 | **350** | 354 |
