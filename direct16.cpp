@@ -11,8 +11,6 @@
 using namespace std;
 
 constexpr int S=30*16+13;
-constexpr int bound=233;
-constexpr int split=128;
 struct Rule {string out; int page,fee;};
 using Index=unordered_map<string,vector<Rule>>;
 struct Table {Index exact, overlap;};
@@ -56,7 +54,7 @@ void neighbors(const Table& idx,const string& q,bool rev,F consume) {
         if(valid) consume(rev?q.substr(n-i)+q.substr(0,n-i):q.substr(i)+q.substr(0,i),26*16+4,8*i);
     }
 }
-Rows search(const Table& index,const vector<Rule>& starts,int cap,bool rev) {
+Rows search(const Table& index,const vector<Rule>& starts,int cap,bool rev,int bound) {
     vector<vector<pair<string,int>>> todo(cap+1);
     Rows best;
     auto add=[&](const string& q,int p,int c) {
@@ -90,7 +88,9 @@ Rows search(const Table& index,const vector<Rule>& starts,int cap,bool rev) {
     return best;
 }
 int main(int argc,char**argv) {
-    if(argc!=2)return 2;
+    if(argc!=4)return 2;
+    int bound=stoi(argv[2]),split=bound==196 ? 112:128;
+    if(bound!=196 && bound!=233)return 2;
     int lines=0;
     string a,b;
     int p,m,v,h;
@@ -126,11 +126,11 @@ int main(int argc,char**argv) {
         target[t]=penalty;
         targets.push_back({t,S,penalty});
     }
-    if(!input.eof() || target.size()!=314)return 3;
+    if(!input.eof() || target.size()!=stoul(argv[3]) || target.empty())return 3;
     // Join a prefix up to split, one additional scalar, then a tail
     // priced backward. Include the zero-additional-scalar case too.
-    Rows left=search(f,starts,split,false);
-    Rows right=search(r,targets,bound-split,true);
+    Rows left=search(f,starts,split,false,bound);
+    Rows right=search(r,targets,bound-split,true,bound);
     int result=100000;
     for(auto& [q,row]:left) {
         if(target.count(q))

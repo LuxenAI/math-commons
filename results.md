@@ -1,13 +1,14 @@
 # Smaller QR symbols with fixed bytes
 
-**[361 bits with an unrestricted opening](DIRECT16.md).**
-With a direct single-byte exit after shared Hanzi, no ASCII in the
-suffix and three units of base excess from the middle dot onward,
-361 bits is the least complete price. The attaining example
-preserves all 29 characters and 34 payload bytes. Its optimized
-base takes 776 bits at Q. The expanded price also equals the
-independent fixed-input projection. At Q the side drops from
-49 to 33 modules.
+**[The complete cost of limiting joins](DIRECT16.md).**
+After a shared Hanzi middle dot, with no ASCII, at most three units
+of base excess and a direct single-byte exit, the sharp prices
+are 537, 529, 398, 390, 369 and 361 bits for join caps 0, 1, 2,
+3–5, 6 and 7 or more. The second join alone saves 131 bits at
+the minimum. The zero-join example drops from 69 to 41 modules
+per side at Q. The unrestricted row reproduces the earlier
+[361-bit bound](THIRD_PRICE.md), which allows ASCII and counts
+excess only on the final page.
 
 **[Seven exact prices by entry length](ENTRY_SPAN.md).** With
 three units of base excess and no ASCII from the dot through a
