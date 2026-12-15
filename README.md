@@ -54,6 +54,7 @@ python3 period_q.py
 python3 period_q12.py
 python3 period_q_all.py
 python3 period_m.py
+python3 period_l.py
 python3 dot_starter.py
 python3 bound224.py
 python3 frontier_l.py
@@ -301,3 +302,5 @@ compare formulas, independent cut bounds and shortest paths. The wider
 projection run compares all 7,014 expanded prices. The separate PNG
 runs focus on concrete boundary examples. The input examples in cases.py
 are constructed tests and do not estimate typical savings.
+
+For the [text-only Java controls](PRIOR.md) run `python3 compare_steps.py`.

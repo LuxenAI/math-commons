@@ -4,6 +4,15 @@
 Select a price to see its verified H symbols. The 16 examples
 cover every attainable cell across the three count widths.
 
+**[Exactly two prices for 8-L to 3-L](PERIOD_L.md)**
+Every qualifying expanded plan costs **433 or 438 bits** and has
+one extra Byte byte. The [438-bit example](out/period-l/438-1-expanded.png)
+shrinks 49×49 to 29×29, saving 64.97% of the grid. A different
+input with the same strict minimum of 1,256 bits needs
+[441 bits](out/period-l/441-3-expanded.png), one beyond 3-L.
+The [text-only comparisons](PRIOR.md#ten-inputs-at-the-m-q-and-l-boundaries)
+check the two examples that fit 3-L and eight other inputs.
+
 **[A sharp lower bound for 7-M to 3-M](PERIOD_M.md)**
 Only t=1, 2 or 3 can occur. At the first two counts, at least
 342 bits are necessary. At the third the floor is 350.

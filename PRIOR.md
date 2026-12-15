@@ -220,3 +220,31 @@ use 43 and 46 bytes. The prescribed payloads use 32 and 34 bytes.
 The [comparison log](out/replay-q14-java.txt) gives all four byte
 strings. This tests the particular entry points used here and
 leaves the priority of the 239-bit bound open.
+
+## Ten inputs at the M, Q and L boundaries
+
+Run `python3 compare_steps.py` with the pinned Java libraries
+above. Both public entry points receive the Unicode text and
+the same correction level. They choose their payload bytes.
+No test input leaves the machine. The [log](out/replay-compare-steps.txt)
+gives every recovered payload. Widths below exclude the quiet zone.
+
+| Inputs | Count | Fixed-payload width | ZXing compact | Nayuki |
+|---|---:|---:|---|---|
+| [7-M to 3-M](PERIOD_M.md) | 5 | 29 | 29 | 33 |
+| [7-Q to 4-Q, t=11 or 12](PERIOD_Q12.md) | 2 | 33 | WriterException | 33 |
+| [8-L to 3-L, 433 bits](PERIOD_L.md) | 1 | 29 | 29 | 33 |
+| [8-L to 3-L, 438 bits](PERIOD_L.md) | 1 | 29 | 33 | 33 |
+| [Quote move at 3-M](QUOTE_THRESHOLD.md) | 1 | 29 | WriterException | 29 |
+
+Nayuki recovered the intended text through both readers in all ten
+cases. ZXing compact produced seven symbols. For the five M symbols,
+C++ recovered the intended text and JavaScript raised FormatException.
+For the two L symbols, JavaScript recovered the intended text and
+the C++ plain text differed. Every emitted control had the intended
+correction level in C++. All 17 emitted controls had payload bytes
+different from the prescribed bytes.
+
+This compares particular text-only APIs on deliberately selected
+inputs. It gives no frequency estimate for other inputs and leaves
+priority of the count-dependent inequalities open.
