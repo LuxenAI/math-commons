@@ -139,6 +139,17 @@ struct Side {
         }
     }
 
+#ifdef QR_IMPLICIT_SPLIT
+    static constexpr int scale=8;
+    int potential(int mode, bool marked) const {
+        if (mode==13) return 0;
+        if (marked==backwards) return 512;
+        return mode==8 ? -144:-384;
+    }
+#else
+    static constexpr int scale=1;
+    int potential(int, bool) const {return 0;}
+#endif
     void visit(Key k, int cost) {
         string& q = k.q;
         Word h = mix(hash<string>{}(q) ^ (k.mask + (Word(k.mode + 16*k.bad) << 32)));
@@ -152,14 +163,15 @@ struct Side {
             edges(q, [&](size_t n, const Step& t) {
                 bool bad = k.bad || t.bad;
                 Mask common = k.mask & t.mask;
-                int next = cost + t.charge + 24 * bool(common);
+                int next = cost + t.charge + scale * 24 * bool(common);
                 if (k.mode && k.mode != t.mode) {
                     int entered = backwards ? k.mode : t.mode;
-                    next += entered == 13 ? 64 : 48;
+                    next += scale * (entered == 13 ? 64 : 48);
                 }
-                if (backwards && next > cap) return;
+                int price = next + (backwards ? -1 : 1) * potential(t.mode, bad);
+                if (backwards && price > cap) return;
                 string r = q.substr(n) + t.tail;
-                if (!backwards && next > cap) {
+                if (!backwards && price > cap) {
                     ++probes;
                     if (ends.possible(r, bad))
                         throw runtime_error("Possible join across cost threshold");

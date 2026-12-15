@@ -7,6 +7,7 @@ from onset import catalog
 from narrow_l import labels, traverse
 from hanzi_closure import closure
 from hanzi_exit import check_exit
+from implicit_prices import FLOOR as IMPLICIT
 from prefix_price import verify as check_prefix
 from optimize import capacity
 from reprice import rounded,width
@@ -41,7 +42,7 @@ def endpoint_checks():
 def arithmetic(level,y,*,endpoints=False):
     x,z=capacity(9,level)+1,capacity(10,level)
     slack=50*y-11*(8*((x+7)//8))-6*(4*x-3*z)-5642
-    assert slack<1302 and 4*y-8*((x+7)//8)<720 and 8*y<5*x
+    assert slack<1302 and 4*y-8*((x+7)//8)<IMPLICIT and 8*y<5*x
     counts=Counter()
     for mode,size,other,paid,charge in ascii_parts(y,slack):
         a=size+other

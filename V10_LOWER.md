@@ -34,6 +34,9 @@ At H this branch also misses version 5, which holds 368 bits. Expanded
 plans with declarations or only strict cells need separate bounds. No
 sharpness or priority claim is made for the constant.
 
+The [mode-dependent calculation](IMPLICIT_PRICES.md) strengthens
+720 to 780 under these assumptions.
+
 ## Why a finite calculation suffices
 
 Use the [implicit reduction](IMPLICIT_GLOBAL.md) with base words x
