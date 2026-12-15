@@ -4,12 +4,13 @@
 Select a price to see its verified H symbols. The 16 examples
 cover every attainable cell across the three count widths.
 
-**[A sharp bound for an omitted Hanzi header](ISOLATED16.md).**
-With no ASCII, removing only a Hanzi header from a minimum declared plan
-at an interval boundary requires at least six omitted Hanzi cells,
-one omitted Byte word and two extra Byte bytes in total. The same
-356-bit input attains all three limits. Against its 430-bit base
-encoding it drops from version 5 to 4 at Q and from 6 to 5 at H.
+**[Two exact prices for an isolated Hanzi header](CUT_PRICE.md).**
+In the no-ASCII declared case, if cropping around the dot removes
+only a 16-bit Hanzi header, the minimum complete spelling costs
+**324 bits**. At the minimum of two extra Byte-mode bytes the price
+is **348 bits**. Both examples need version 3-M, down from 4-M
+for the same text and raw bytes. The [six-cell bound](ISOLATED16.md)
+accounts for 110 bits beyond the retained interval.
 
 **[A necessary final assignment at version 10-L](FORWARD_L.md).**
 In the four-segment order UTF-8 ط, shared Hanzi ·, ordinary

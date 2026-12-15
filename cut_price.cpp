@@ -1,0 +1,164 @@
+// Shortest retained interval adjacent to a single omitted header. See CUT_PRICE.md.
+#include <algorithm>
+#include <stdexcept>
+#include <cassert>
+#include <iostream>
+#include <string>
+#include <unordered_map>
+#include <vector>
+using namespace std;
+struct Rule {
+    string x,y;
+    int a,m,hit;
+};
+static string unhex(const string& h) {
+    string z;
+    for(size_t j=0;j<h.size();j+=2) z+=char(stoi(h.substr(j,2),nullptr,16));
+    return z;
+}
+using Index=unordered_map<string,vector<Rule>>;
+static constexpr int limit=238;
+struct Node { string q; int a,m,hit; };
+static constexpr int cap=104;
+// Before a terminal on page 29 the positive lead is determined.
+// Charge the suffix without its very first opening.
+using Prices=unordered_map<string,int>;
+Prices invert(const vector<Rule>& data,bool rev) {
+    Index whole,partial;
+    vector<vector<Node>> by(cap+1);
+    Prices dist,answer;
+    auto put=[&](const string& q,const Rule& r,int cost) {
+        string key=q+char(r.a)+char(r.m);
+        auto [it,fresh]=dist.emplace(key,cost);
+        if(!fresh) {
+            if(it->second<=cost)return;
+            it->second=cost;
+        }
+        by[cost].push_back({q,r.a,r.m,0});
+    };
+    for(auto r:data) {
+        if(!r.a)continue;
+        auto& x=r.x;
+        auto& y=r.y;
+        if(rev) { reverse(x.begin(),x.end());reverse(y.begin(),y.end()); }
+        whole[y].push_back(r);
+        for(size_t i=1;i<y.size();i++) partial[y.substr(i)].push_back(r);
+        if(r.a==29 && r.m==4 && x.size()>y.size() && x.ends_with(y))
+            put(x.substr(0,x.size()-y.size()),r,16);
+    }
+    for(int p=16;p<=cap;p++) for(auto& s:by[p]) {
+        auto& r=s.q;
+        if(dist.at(r+char(s.a)+char(s.m))!=p)continue;
+        answer.emplace(r,p);
+        if(p+8>cap)continue;
+        auto visit=[&](const Rule& e) {
+            int cost=p+(e.m==4?8*e.y.size():13)+(e.a==s.a && e.m==s.m?0:s.m==13?16:12)
+                      +12*(e.a!=s.a);
+            if(cost>cap)return;
+            string z=e.x+r;
+            if(z.size()>e.y.size() && z.ends_with(e.y))
+                put(z.substr(0,z.size()-e.y.size()),e,cost);
+        };
+        if(auto it=partial.find(r);it!=partial.end()) for(auto& e:it->second) visit(e);
+        for(size_t i=1;i<=min(r.size(),size_t(3));i++)
+            if(auto it=whole.find(r.substr(r.size()-i));it!=whole.end())
+                for(auto& e:it->second) visit(e);
+        for(int n=2;n<=4;n++){
+            string z=r+r+r+r;
+            z=z.substr(z.size()-n);
+            visit({z,z,26,4,0});
+        }
+    }
+    cout<<"inverse "<<rev<<" "<<dist.size()<<" "<<answer.size()<<endl;
+    return answer;
+}
+void search(const vector<Rule>& data,bool rev,bool last,bool single=false) {
+    Prices lower;
+    if(last)lower=invert(data,rev);
+    Index exact,part;
+    vector<vector<Node>> by(limit+1);
+    unordered_map<string,int> dist;
+    int best=limit+1;
+    auto put=[&](string q,const Rule& r,bool hit,int price) {
+        // At t=2 one extra byte lies outside. The other is already
+        // spent on the terminal ECI 29 word, which never enters put().
+        if(single && r.m==4 && r.y.size()>1)return;
+        int need=8*((int(q.size())+1)/2);
+        if(last) {
+            if(r.a==0) return;
+            need=max(need,16+(r.a==29?(r.m==4?0:12):24));
+        }
+        if(!hit) {
+            if(r.a==0) return;
+            need=max(need,13+(r.a==30?0:28)+(last?48:rev?28:40));
+        }
+        if(price+need>=best) return;
+        if(last && price+cap>=limit) {
+            auto it=lower.find(q);
+            if(it==lower.end() || price+it->second>=best) return;
+        }
+        string key=q+char(r.a)+char(r.m)+char(hit);
+        auto [it,fresh]=dist.emplace(key,price);
+        if(!fresh) {
+            if(it->second<=price) return;
+            it->second=price;
+        }
+        by[price].push_back({q,r.a,r.m,hit});
+    };
+    for(auto r:data) {
+        auto& x=r.x;
+        auto& y=r.y;
+        if(rev) { reverse(x.begin(),x.end());reverse(y.begin(),y.end()); }
+        if(!rev && r.a==0) continue;
+        exact[x].push_back(r);
+        for(size_t i=1;i<x.size();i++) part[x.substr(0,i)].push_back(r);
+        if(!last && (r.a!=29 || r.m!=4)) continue;
+        int cost=(r.m==4?8*y.size():13)+(r.m==13?16:12)+(r.a?12:0);
+        if(y.size()>x.size() && y.starts_with(x)) put(y.substr(x.size()),r,false,cost);
+        if(y.size()==x.size()+2 && y.substr(1,1)==x) put(y.substr(2),r,false,cost);
+    }
+    long visits=0;
+    for(int price=1;price<best;price++) {
+        for(auto& [q,e,m,hit]:by[price]) {
+            if(dist.at(q+char(e)+char(m)+char(hit))!=price) continue;
+            visits++;
+            auto visit=[&](const Rule& r) {
+                if(!e && r.a) return;
+                int cost=price+(r.m==4?8*r.y.size():13)+
+                    (e==r.a && m==r.m?0:r.m==13?16:12)+12*(e!=r.a && r.a);
+                if(cost>=best) return;
+                string z=q+r.y;
+                if(z.size()<=r.x.size()) {
+                    if(!(hit || r.hit) || !r.x.starts_with(z) || (last && (r.a!=29 || r.m!=4))) return;
+                    best=cost;
+                } else if(z.starts_with(r.x))
+                    put(z.substr(r.x.size()),r,hit||r.hit,cost);
+            };
+            if(auto it=part.find(q);it!=part.end()) for(auto& r:it->second) visit(r);
+            for(size_t i=1;i<=min(q.size(),size_t(3));i++)
+                if(auto it=exact.find(q.substr(0,i));it!=exact.end())
+                    for(auto& r:it->second) visit(r);
+            if(price+16<best) for(int i=2;i<=4;i++) {
+                string z=(q+q+q+q).substr(0,i);
+                unsigned c=(unsigned char)(rev?z.back():z.front());
+                if((i==2&&194<=c&&c<=223)||(i==3&&224<=c&&c<=239)||(i==4&&240<=c&&c<=244))
+                    visit({z,z,26,4,0});
+            }
+        }
+
+    }
+    cout<<"result "<<rev<<" "<<last<<" "<<single<<" "<<visits<<" "<<dist.size()<<" "<<best<<endl;
+}
+int main() {
+    vector<Rule> data;
+    string u,v;
+    int a,m,hit,mask;
+    while(cin>>u>>v>>a>>m>>mask>>hit)
+        data.push_back({unhex(u),unhex(v),a,m,hit});
+    assert(data.size()==182170);
+    for(bool rev:{false,true}) {
+        search(data,rev,false);
+        search(data,rev,true);
+    }
+    search(data,false,true,true);
+}
