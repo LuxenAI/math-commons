@@ -8,7 +8,7 @@ import long_versions
 import expanded_prices
 import small_versions
 import v10_big5
-import v10_qh
+import hanzi_swap
 import v10_further
 from optimize import capacity, certify
 from projection import floor
@@ -45,7 +45,7 @@ def records():
                 assert v == w == 1 and x == y == floor(t, raw, 0) == 18
             elif b == 10:
                 w, y = ten(level)
-                source = {"L":v10_further,"M":v10_further,"Q":v10_qh,"H":v10_big5}[level]
+                source = {"L":v10_further,"M":v10_further,"Q":hanzi_swap,"H":v10_big5}[level]
                 t, raw = source.example(level)
                 v, base, original = certify(t, raw, level, False)
                 aw, new, reduced = certify(t, raw, level, True)

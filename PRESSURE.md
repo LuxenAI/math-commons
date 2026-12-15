@@ -107,9 +107,9 @@ Those bounds also exclude 512. Greater count widths only raise prices.
 
 | Level | Floor from this calculation | Strongest combined floor | Version 4 capacity | Minimum version |
 |---|---:|---:|---:|---:|
-| L | 626 | 650 | 640 | **5** |
+| L | 626 | 651 | 640 | **5** |
 | M | 513 | 538 | 512 | **5** |
-| Q | 411 | 437 | 384 | **5** |
+| Q | 411 | 438 | 384 | **5** |
 | H | 324 | 350 | 288 | **5** |
 
 A later
@@ -118,7 +118,6 @@ raises the M and Q floors to 525 and 423. The [endpoint proof](NARROW_HIGH.md)
 raises H to 336. The [run bound](WIDTHS.md) then gives 528, 426 and 340.
 [An integer refinement](REPRICE.md) adds one bit at every level.
 [Endpoint and segment bounds](ADDITIONAL.md) and [additional ASCII
-cases](EXPANDED_PRICES.md) narrow the range. [The final H checks](H350.md) prove 350 is exact. A [prefix bound](PREFIX_PRICE.md) raises M and Q again. The [terminal checks](TERMINAL_PRICE.md) and [reverse closure](REVERSE_GATE.md) are followed by [last assignment checks](LAST_GROUP.md) and a [reverse bound](REVERSE_SHRINK.md). Every
-minimum version is attained by a two-reader example in `v10_qh.py`
-or `v10_further.py`. These conclusions apply to the specified pair of encoder
+cases](EXPANDED_PRICES.md) narrow the range. [The final H checks](H350.md) prove 350 is exact. A [prefix bound](PREFIX_PRICE.md) raises M and Q again. The [terminal checks](TERMINAL_PRICE.md) and [reverse closure](REVERSE_GATE.md) are followed by [last assignment checks](LAST_GROUP.md) and a [reverse bound](REVERSE_SHRINK.md). The [latest arithmetic](EXTENDED_SLACK.md)
+raises L and Q again. All four minima have [two-reader examples](VERSIONS.md). These conclusions apply to the specified pair of encoder
 grammars. Historical priority has not been established.

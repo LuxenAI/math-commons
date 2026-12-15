@@ -52,7 +52,7 @@ def cases(level, start=None, stop=None, *, ordered=None, profiles=arithmetic,
             continue
         if s>=1200 and j>=100:
             # Two lost openings cost at least 24 bits. With s below
-            # 1,300, any loss larger than 24 bits is already impossible.
+            # 1,320, any loss larger than 24 bits is already impossible.
             groups[0].add((j-24,h,1,b,t,u,d,k,a))
         if s>=600 and j>=88:
             # Keep the full b,t counts for the optional endpoint check.

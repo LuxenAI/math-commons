@@ -21,7 +21,7 @@ from short_labels import verify as check_labels
 from round_price import verify as check_round
 from shift_exit import verify as check_shift
 
-FLOORS = dict(additional.FLOORS,L=650,M=538,Q=437,H=350)
+FLOORS = dict(additional.FLOORS,L=651,M=538,Q=438,H=350)
 
 def ascii_parts(y,slack):
     for other in range(slack//234+1):
@@ -50,7 +50,7 @@ def endpoint_checks():
 def arithmetic(level,y,*,endpoints=False):
     x,z=capacity(9,level)+1,capacity(10,level)
     slack=50*y-11*(8*((x+7)//8))-6*(4*x-3*z)-5642
-    assert slack<1302 and 4*y-8*((x+7)//8)<IMPLICIT and 8*y<5*x
+    assert slack<1404 and 4*y-8*((x+7)//8)<IMPLICIT and 8*y<5*x
     counts=Counter()
     for mode,size,other,paid,charge in ascii_parts(y,slack):
         a=size+other
@@ -68,7 +68,7 @@ def arithmetic(level,y,*,endpoints=False):
                         r=h+b-u
                         g=8*total+24*r
                         if g<x:break
-                        if endpoints and mode==1 and not other and g-(8*a-paid)<x:break
+                        if endpoints and slack-charge<600 and mode==1 and not other and g-(8*a-paid)<x:break
                         for d in range(min((cap-264*u)//90,h+t)+1):
                             s=50*j+24*h+174*t+264*u+90*d-5642
                             if s<0:continue
@@ -80,7 +80,7 @@ def arithmetic(level,y,*,endpoints=False):
                             assert 8*total+12*(h+b+a)+eligible<x
                             if a<=4 or (mode==1 and not other):
                                 if rounded(total,eligible,g,x)<4*x-3*z:continue
-                            assert s<(1300 if extended(level,y) else 1056)
+                            assert s<(1320 if extended(level,y) else 1056)
                             counts[("mixed" if mode and other else str(mode)),a>4]+=1
                             yield j,h,t,u,d,b,g,s,a,mode
     print(level,y,slack,counts,flush=True)

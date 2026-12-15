@@ -76,7 +76,7 @@ individually.
 | 7 | 3 / 393 | 3 / 342 | 4 / 278 | 4 / 246 |
 | 8 | 3 / 433 | 4 / 369 | 4 / 302 | 4 / 254 |
 | 9 | 4 / 505 | 4 / 425 | 4 / 342 | 5 / 294 |
-| 10 | 5 / ≥650 | 5 / ≥538 | 5 / ≥437 | 5 / 350 |
+| 10 | 5 / ≥651 | 5 / ≥538 | 5 / ≥438 | 5 / 350 |
 | 11 | 4 / 585 | 4 / 481 | 5 / 385 | 5 / 326 |
 | 12 | 5 / 641 | 5 / 529 | 5 / 409 | 5 / 350 |
 | 13 | 5 / 713 | 5 / 585 | 5 / 449 | 6 / 377 |
@@ -121,14 +121,15 @@ minimum for all four. The price is also exact at H. The gaps at L, M and Q remai
 |---|---:|---:|---:|---:|
 | L | 1,859 > 1,856 | 2,187 ≤ 2,192 | 687 | 5 |
 | M | 1,459 > 1,456 | 1,727 ≤ 1,728 | 554 | 5 |
-| Q | 1,058 > 1,056 | 1,231 ≤ 1,232 | 463 | 5 |
+| Q | 1,062 > 1,056 | 1,230 ≤ 1,232 | 460 | 5 |
 | H | 805 > 800 | 973 ≤ 976 | 350 | 5 |
 
-All four expanded spellings finish in Windows-1251. The L, M and Q
-examples use 26, 17 and 18 ordinary Hanzi after the shared middle dot.
+The [new Q example](HANZI_SWAP.md) starts with assignment 15 and
+places eleven ordinary Hanzi cells before the shared middle dot.
+The L and M examples use 26 and 17 ordinary Hanzi after the dot.
 The H example uses two shared cells followed by three Big5 scalars.
 See [the width proof](VER10.md). Run `python3 v10_further.py` for L and M,
-`python3 v10_qh.py` for Q and the earlier H example, and
+`python3 hanzi_swap.py` for Q and
 `python3 v10_big5.py` for the 350-bit H result.
 
 ## Replay

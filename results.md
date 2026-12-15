@@ -1,5 +1,11 @@
 # Smaller QR symbols with fixed bytes
 
+**[460 bits for a version 10-Q input](HANZI_SWAP.md).** The two
+encoders preserve the same 32 scalars and 49 bytes. The base needs
+1,230 bits in version 10. The expanded plan places ordinary Hanzi
+before the shared dot and fits version 5. The [new lower bound](EXTENDED_SLACK.md)
+is 438 bits across all inputs with this base version and level.
+
 **[A sharp grid bound for the Shift JIS crossing](SHIFT_PREFIX.md).**
 Any complete symbol in the minimum-excess crossing family costs at
 least 881 bits at narrow widths. Version 8-Q holds only 880. A
@@ -41,13 +47,13 @@ cases. The three remaining bit counts start from version 10 at L, M and Q.
 the grid from 57×57 to 37×37 modules. Each row asks for the fewest
 unpadded bits across inputs whose base encoding needs version 10.
 The [new proof at H](H350.md) makes 350 bits exact. The gaps at
-L, M and Q are 37, 16 and 26 bits respectively.
+L, M and Q are 36, 16 and 22 bits respectively.
 
 | Level | Version 4 capacity | Lower bound | Smallest verified example | Earlier example |
 |---|---:|---:|---:|---:|
-| L | 640 | 650 | 687 | 726 |
+| L | 640 | 651 | 687 | 726 |
 | M | 512 | 538 | 554 | 608 |
-| Q | 384 | 437 | 463 | 494 |
+| Q | 384 | 438 | 460 | 463 |
 | H | 288 | 350 | **350** | 354 |
 
 The [350-bit H example](VER10.md) uses two shared Hanzi cells
