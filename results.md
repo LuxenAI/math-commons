@@ -1,13 +1,21 @@
 # Smaller QR symbols with fixed bytes
 
-**A 928-bit synthetic input fits in 350 bits at correction level M.**
-That shrinks the symbol from 45×45 to 29×29, saving **58.47%** of grid area.
+**A 1,848-bit input fits in 577 bits at correction level L.**
+It moves from version 9 to version 4. That cuts the grid from 53×53 to
+33×33, saving **61.23%** of the area. This is a synthetic stress test.
 
-The [new lower bound](BOUND352.md) gives a simple rule. If the base
-price X is between 267 and 940 bits, the expanded encoding needs at
-least **ceil((X + 472) / 4)** bits under the specified rules. For X=928
-this gives exactly 350. The sharper table now covers 335 integer bit
-ceilings from 18 through 352.
+The [new lower bound](STAIRCASE.md) predicts the result exactly.
+For an optimal base price X of at least 969 at narrow count widths,
+the expanded price is at least **8 ceil((X + 8) / 32) + 113**.
+Every step has a matching construction in the fixed-width model.
+The formula continues to give a lower bound when wider headers
+are required. It uses the specified base optimizer for the same
+Unicode text and prescribed raw bytes.
+
+The [shorter-input proof](BOUND352.md) also gives an exact example.
+At level M a 928-bit input fits in 350 bits, moving from 45×45 to 29×29
+modules. For base prices from 267 to 1,004 the expanded price is at
+least **ceil((X + 472) / 4)** bits.
 
 **Another synthetic payload drops from 584 bits to 270 at level L.**
 That takes the grid from 33×33 to 25×25, **42.61% less area**. Both

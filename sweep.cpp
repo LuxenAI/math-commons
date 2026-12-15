@@ -6,6 +6,8 @@
 #include <cstdint>
 #include <iostream>
 #include <fstream>
+#include <deque>
+#include <tuple>
 #include <map>
 #include <set>
 #include <string>
@@ -49,7 +51,7 @@ static int price(const State& s,const Edge& t) {
 
 struct Search {
     int dir,cap,budget;
-    bool strong=false;
+    bool strong=false,periodic=false;
     // Lower cost of a possible suffix, indexed by pending word.
     struct Option {int page,mode,price;};
     unordered_map<string,vector<Option>> bounded;
@@ -92,6 +94,10 @@ struct Search {
     vector<pair<Edge,string>> starts;
     using Row=unordered_map<State,int,Hash>;
     vector<Row> rows;
+    // Past this point the unbounded calculation tracks only p modulo 8.
+    static constexpr int seam=369;
+    array<Row,8> reached;
+    deque<tuple<State,int,int>> pending;
     using Terminal=array<int,6>;
     set<Terminal> terminals;
     set<int> can_end;
@@ -114,7 +120,7 @@ struct Search {
         if(y.size()==x.size()+2 && y.substr(1,1)==x) starts.emplace_back(t,y.substr(2));
     }
     void put(int p,int f,State s) {
-        if(f>budget || p>cap) return;
+        if(f>budget || (!periodic && p>cap)) return;
         int need=8*((int(s.r.size())+1)/2);
         if(!s.dot) {
             if(s.page==0) return;
@@ -126,15 +132,19 @@ struct Search {
             if(f+4*extra>budget) return;
             need+=extra;
         }
-        if(p+need>cap || (strong && s.dot && !possible(s,cap-p,budget-f))) return;
+        if((!periodic && p+need>cap) ||
+           (strong && s.dot && !possible(s,periodic?100000:cap-p,budget-f))) return;
         // ASCII transitions have zero relaxed price. Expand the entire
         // closure before visiting the row to keep row iteration stable.
         for(size_t i=0;i<s.r.size();++i) {
-            auto [at,inserted]=rows[p].emplace(s,f);
+            bool folded=periodic && p>=seam;
+            auto& target=folded?reached[p%8]:rows[p];
+            auto [at,inserted]=target.emplace(s,f);
             if(!inserted) {
                 if(at->second<=f) break;
                 at->second=f;
             }
+            if(folded) pending.emplace_back(s,seam+(p-seam)%8,f);
             if((unsigned char)s.r.front()>=128) break;
             rotate(s.r.begin(),s.r.begin()+1,s.r.end());
         }
@@ -143,7 +153,7 @@ struct Search {
         if(!s.page && t.page) return;
         int step=price(s,t);
         int c=p+step;
-        if(c>cap) return;
+        if(!periodic && c>cap) return;
         Mask common=s.mask&t.mask;
         int g=f+4*step-8*int(t.y.size())-(common?0:24);
         assert(g>=f);
@@ -158,6 +168,27 @@ struct Search {
                      s.first,hit,s.crossed});
         }
     }
+    void advance(const State& s,int p,int f) {
+        if(auto it=longer.find(s.r);it!=longer.end())
+            for(auto& t:it->second) visit(s,p,f,t);
+        for(size_t i=1;i<=min(size_t(3),s.r.size());++i) {
+            auto it=exact.find(s.r.substr(0,i));
+            if(it!=exact.end()) for(auto& t:it->second) visit(s,p,f,t);
+        }
+        // Permit a superset of UTF-8 identity rotations. Valid
+        // non-ASCII UTF-8 units are exclusive to assignment 26.
+        if(periodic || p+16<=cap) {
+            string z;
+            for(size_t i=0;i<4;++i) {
+                z+=s.r[i%s.r.size()];
+                if(!i) continue;
+                auto a=(unsigned char)(dir>0?z.front():z.back());
+                if((i==1 && a>=0xc2 && a<=0xdf) || (i==2 && a>=0xe0 && a<=0xef)
+                     || (i==3 && a>=0xf0 && a<=0xf4))
+                    visit(s,p,f,{z,z,26,4,Mask(1)<<26,false});
+            }
+        }
+    }
     void run() {
         for(auto& [t,r]:starts) {
             int p=body(t)+header(t.mode)+(t.page?12:0);
@@ -168,27 +199,16 @@ struct Search {
         for(int p=0;p<=cap;++p) {
             visited+=rows[p].size();
             for(auto& [s,f]:rows[p]) {
-                if(auto it=longer.find(s.r);it!=longer.end())
-                    for(auto& t:it->second) visit(s,p,f,t);
-                for(size_t i=1;i<=min(size_t(3),s.r.size());++i) {
-                    auto it=exact.find(s.r.substr(0,i));
-                    if(it!=exact.end()) for(auto& t:it->second) visit(s,p,f,t);
-                }
-                // Permit a superset of UTF-8 identity rotations. Valid
-                // non-ASCII UTF-8 units are exclusive to assignment 26.
-                if(p+16<=cap) {
-                    string z;
-                    for(size_t i=0;i<4;++i) {
-                        z+=s.r[i%s.r.size()];
-                        if(!i) continue;
-                        auto a=(unsigned char)(dir>0?z.front():z.back());
-                        if((i==1 && a>=0xc2 && a<=0xdf) || (i==2 && a>=0xe0 && a<=0xef)
-                             || (i==3 && a>=0xf0 && a<=0xf4))
-                            visit(s,p,f,{z,z,26,4,Mask(1)<<26,false});
-                    }
-                }
+                advance(s,p,f);
             }
             Row().swap(rows[p]);
+        }
+        while(!pending.empty()) {
+            auto [s,p,f]=move(pending.front());
+            pending.pop_front();
+            if(reached[p%8].at(s)!=f) continue;
+            ++visited;
+            advance(s,p,f);
         }
         cout<<"states "<<dir<<" "<<visited<<" "<<terminals.size()<<endl;
         for(auto& t:terminals) {
@@ -202,7 +222,8 @@ struct Search {
 
 int main(int argc,char** argv) {
     if(argc!=3 && argc!=4) return 2;
-    int cap=stoi(argv[1]),budget=stoi(argv[2]);
+    bool periodic=string(argv[1])=="fold";
+    int cap=periodic?Search::seam-1:stoi(argv[1]),budget=stoi(argv[2]);
     vector<Edge> all;
     string x,y;
     int e,m,flag;
@@ -212,6 +233,7 @@ int main(int argc,char** argv) {
     if(!cin.eof() || all.size()<100000) return 3;
     for(int dir:{1,-1}) {
         Search search(dir,cap,budget);
+        search.periodic=periodic;
         if(argc==4) search.load(argv[3]);
         for(auto& t:all) search.add(t);
         search.run();

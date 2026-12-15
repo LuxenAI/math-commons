@@ -2,7 +2,7 @@
 
 Private reconstruction on a fresh workspace. The earlier private history
 was unavailable here. This checkout is standalone. Start with
-[the short results](results.md), [the sharp bounds through version 3-M](BOUND352.md)
+[the short results](results.md), [the exact price bound](STAIRCASE.md)
 and [the broader fixed-input proof](PROJECTION.md).
 
 ## Reproduce
@@ -32,6 +32,9 @@ python3 frontier_l.py
 python3 larger.py
 python3 frontier_m.py
 python3 bound352.py
+python3 implicit_global.py
+python3 midpoints.py
+python3 staircase.py
 python3 projection.py
 python3 projection.py --all
 ```
