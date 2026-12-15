@@ -1776,6 +1776,9 @@ struct Tight {
 #ifdef QR_WORDS100
         if (!allows100(r,s)) return;
 #endif
+#ifdef QR_WORDS104
+        if (!allows104(r,s)) return;
+#endif
 #endif
         if (seen(r,s)) return;
         if (s.ascii<lim.ascii && (unsigned char)r.front()<128) {

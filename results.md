@@ -31,6 +31,13 @@ from the 681-bit example also needs at least 681 bits. The
 final tests through 680. With three or more Hanzi runs the lower bound
 is 686. The [681-bit input](681_L.md) remains sharp over this family.
 
+**[A mandatory continuation after 40 header bits](WORDS104.md)**
+With all 104 opening bits retained, positive Byte excess and
+strict excess below 20, only one forward label order can pass
+through 40. The test cut row 208 of the 660-bit L search from
+72,903,358 to 6,335,963 forward visits. A 396-bit split QR passes
+the test and both readers.
+
 **[Two 438-bit symbols with different intermediate assignments](WORDS100.md)**
 At Q a [920-bit strict QR](out/words100/20-Q-strict.png) falls from
 version 9 to [version 5](out/words100/20-Q-expanded.png). Both readers

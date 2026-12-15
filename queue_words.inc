@@ -22,9 +22,13 @@
                 auto& value=pair[256*(unsigned char)e.x[0]+(unsigned char)e.x[1]];
                 value=max(value,(unsigned char)(2-e.d));
             }
-            if (p>24 && p!=30) return;
+            if (p>24 && p!=30
+#ifdef QR_WORDS104
+                    && !(p==29 && mode==13)
+#endif
+                    ) return;
             if (p==20 && mode!=8) {
-#ifdef QR_WORDS100
+#if defined(QR_WORDS100) || defined(QR_WORDS104)
                 if (e.y.size()!=1) return;
                 p=25; // halfwidth on 20, separate from Kanji
 #else
@@ -81,7 +85,7 @@
                             plain<(a.m<=25?9:2)+int(!dot)) return false;
                     if (exact && ((a.d==3 && (a.m<15 || (!dot && a.u<=1))) ||
                                   (a.d==4 && a.m<10))) return false;
-                    if (a.m<=25 && (page==30 || (exact && (page==20 || page==25)))) {
+                    if (a.m<=25 && (page==30 || (exact && (page==20 || page==25 || page==29)))) {
                         if (a.length+int(!dot)-a.d>nativeLimit(a.m,high)) return false;
                     }
                 } else if (plain<1 || 2*a.m<a.length) return false;
@@ -89,7 +93,7 @@
                 // Positive pages are the current D or S. Negative
                 // pages denote a fixed final singleton assignment.
                 auto read=[&](int next)->bool{
-                    bool native=next==30 || next==20;
+                    bool native=next==30 || next==20 || next==29;
                     if (native ? !a.n:!a.m) return false;
                     int h=next<0 ? -next:next;
                     for (int j=i;j<int(r.size());j++) {
@@ -159,3 +163,31 @@
         return queueWords.allows(r,s.page,lim.cells-lim.minimum,
             {lim.cells-s.pairs,m,d,lim.k-s.k,lim.u-s.u,int(r.size()),s.mask},s.marked);
     }
+
+#ifdef QR_WORDS104
+    // WORDS104.md. Full 104-bit openings, including multibyte Byte runs.
+    bool allows104(const string& r,const State& s) const {
+        if (reverse || lim.full!=1 || lim.headers!=104 || !lim.t || lim.d>=20)
+            return true;
+        // At 40 only G H G S C can finish. The next G costs a Byte excess.
+        if (s.headers==40 && s.page==29 && (s.mode==4 || s.t==lim.t)) return false;
+        if (s.headers==92 && s.page==20 && s.mode==8 && s.marked) return false;
+        if ((s.headers==80 || s.headers==104) && s.mode==4 && s.marked &&
+                lim.cells-s.pairs>lim.u-s.u+1) return false;
+        int m=lim.words-s.count,d=lim.d-s.d,p=s.page;
+        if (d>8 || m>36) return true;
+        int slack=lim.cells-lim.minimum;
+        if (p==30) {
+            if (s.headers!=80) return true;
+        } else if (s.headers!=52 || s.marked) return true;
+        else if (p==29 && s.mode==13) slack=0; // F H or T H, both endpoints Byte
+        else if (p>=25 || (p==20 && s.mode==4)) {
+            if (lim.t>s.t) return true;
+            p=p==20 ? 25:30;
+        }
+        if (s.ascii<lim.ascii && (p==20 ||
+                any_of(r.begin(),r.end(),[](unsigned char c){return c<128;}))) return true;
+        return queueWords.allows(r,p,slack,
+            {lim.cells-s.pairs,m,d,lim.k-s.k,lim.u-s.u,int(r.size()),s.mask},s.marked,true);
+    }
+#endif
