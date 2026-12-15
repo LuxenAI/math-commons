@@ -1,0 +1,81 @@
+# Remaining words and headers at version 10-M
+
+The [10-M lower bound](HS_PRICE.md) increases by one more bit to
+**540**. The 539-bit test has slack 1,340 and maximum retained s
+1,316. All 8,506 profiles meet the [updated arithmetic](EXTENDED_SLACK.md).
+The [interval checker](narrow_l.cpp) tests 846 retained patterns in
+both directions, the two Byte prefixes and 157 GB cases. The first
+75 patterns passed without the new tests. They are included in the
+full replay with the tests enabled. The [554-bit example](VER10.md)
+leaves a 14-bit gap.
+
+## Omitted Byte words
+
+Use these endpoint tests only on a refined profile with exact full b,t.
+After retaining m non-ASCII Byte words and e excess Byte bytes,
+
+    t − e ≤ 3(b − m).
+
+Each omitted Byte scalar contributes at most three excess bytes, even
+for an uncatalogued four-byte UTF-8 scalar. ASCII contributes none.
+The inequality works for a strict crossing in either orientation.
+
+If the terminal label is a single-byte assignment, then e = 0 forces
+t = 0. A Byte start must be multibyte by the start catalogue. The
+first retained label is therefore native. With all headers retained
+the omitted ends can only continue that native label and the terminal
+single-byte label. Neither spends t. We apply this second test only to full patterns with flag 1. Both tests
+preserve refined dominance because the cache then fixes m and e.
+
+At 539-M with (J,h,b,t,u,d) = (104,15,27,3,1,6), the original
+relaxation admitted 15 terminal hits. All used 27 Byte words and
+zero excess bytes, starting on Hanzi under 29 and ending on 22.
+
+## Twelve remaining bits in forward traversal
+
+For a retained pattern with exactly 12 header bits left in forward
+order, the declared assignment cannot change. A different declaration
+and its data cost at least 24, and the implicit prefix is unavailable.
+Repeated identical labels have been merged. Neutral ASCII is separately
+charged and contributes no retained header. The last opening therefore
+changes mode on the current page. Hanzi needs 16. A final Kanji label
+cannot close forward by the terminal catalogue. This leaves only a
+switch from native to Byte on 20 or 29. On 29 a retained non-ASCII
+Byte scalar costs one more t. The search retains no ASCII-only label.
+This test is monotone in t already used.
+
+## Further forward tests
+
+Once 29 consumes the final header, the nonempty queue must be E4 or
+D1 by the inverse closure in SHIFT_EXIT.md. Both modes on declared
+29 use the same strict mapping. The closure includes overlaps.
+
+For a full profile with no ASCII, positive t, zero used t and d < 20,
+the first retained label is native. No earlier Byte word was omitted.
+A final single-byte label makes it impossible to spend any more t.
+This also applies before the dot when exactly S (if not yet open)
+and 24 more header bits are available, unless the present mode is
+Byte on 20. All other labels usable so far either are native or emit
+singletons, since multibyte-only Byte labels would already have spent
+t. The last assignment directly follows S and must be single-byte
+by SHIFT_EXIT.md. For this early test separate zero from positive
+used t even in the coarse cache. The other dominance coordinates are
+unchanged.
+
+## High queues with ASCII elsewhere
+
+For the full R=104 test in PHASE_PRICES, after spending all t take a
+queue consisting entirely of high bytes. In either tested suffix,
+every further non-ASCII y consists entirely of high bytes by
+phase_prices.edges. The exceptional dot and all S words do as well.
+An ASCII step requires a low first byte, so induction keeps every
+remaining queue high up to closure. A strict crossing still cannot be
+repaired by singleton words or ASCII outside the interval. Therefore
+the all-high phase bounds apply even with ASCII elsewhere in the full
+input. The separate parity test for page 20 may keep its original
+no-ASCII hypothesis. At L651 row 33 with a=1 the extension gave
+18,470,779 forward visits, zero reverse and no hits.
+
+Run `python3 expanded_prices.py` after the checks in [README.md](README.md).
+The new conditions are enabled by `-DQR_REMAINDER`. This is a
+bound for the two stated encoder grammars. Historical priority is open.

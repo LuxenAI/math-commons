@@ -654,6 +654,12 @@ struct Tight {
             return false;
         }
 #endif
+#ifdef QR_REMAINDER
+        if (!reverse && lim.full==1 && bool(s.t)!=bool(a.t)) {
+            v={r,s};
+            return false;
+        }
+#endif
         if (precise && (s.t!=a.t || s.count!=a.count)) {
             v={r,s};
             return false;
@@ -777,9 +783,12 @@ struct Tight {
                 int(r.size())>2*(lim.d-s.d)-1) return;
         // Additive queue certificates for a final singleton page, with
         // an optional intervening S segment. See phase_prices.py.
-        if (!reverse && lim.headers==104 && lim.full==1 && !lim.ascii
+        if (!reverse && lim.headers==104 && lim.full==1
+#ifndef QR_REMAINDER
+                && !lim.ascii
+#endif
                 && lim.t==s.t && lim.d<12 && lim.words<87) {
-            if (s.headers==104 && s.page==20 && s.mode==4) {
+            if (s.headers==104 && s.page==20 && s.mode==4 && !lim.ascii) {
                 // Each non-identity contributes EF BD to the queue.
                 if (r.size()%2) return;
                 for (unsigned char c:r) if (c!=0xef && c!=0xbd) return;
@@ -835,6 +844,19 @@ struct Tight {
             }
         }
 #endif
+#ifdef QR_REMAINDER
+        if (!reverse && s.headers+12==lim.headers &&
+                (s.page==29 ? s.mode!=13 || lim.t==s.t :
+                 s.page!=20 || s.mode!=8)) return;
+        if (!reverse && s.headers==lim.headers && s.page==29 &&
+                r!="\xe4" && r!="\xd1") return;
+        if (!reverse && lim.full==1 && lim.t && !s.t && !lim.ascii && lim.d<20) {
+            bool singleton=(s.page>=3 && s.page<=18)||(s.page>=21 && s.page<=24);
+            if (singleton && s.headers==lim.headers) return;
+            if (!s.marked && s.headers+(s.page==30 ? 0:28)+24==lim.headers &&
+                    !(s.page==20 && s.mode==4)) return;
+        }
+#endif
         if (seen(r,s)) return;
         if (s.ascii<lim.ascii && (unsigned char)r.front()<128) {
             State moved=s;
@@ -863,6 +885,9 @@ struct Tight {
             if (j>lim.headers || (!marked && j+(e.page==30 ? 0:28)+24>lim.headers)) return;
             int room=lim.headers-j;
             if (room==4 || room==8 || room==20) return;
+#ifdef QR_REMAINDER
+            if (!reverse && room==12 && e.page!=20 && e.page!=29) return;
+#endif
             int d=s.d+e.d, k=s.k+e.k;
             int n=s.pairs+(!e.byte), m=s.count+e.byte;
             if (d>lim.d || k>lim.k || n>lim.cells || m>lim.words) return;
@@ -900,7 +925,15 @@ struct Tight {
                 if (lim.full!=3 && lim.headers==100 && n!=lim.cells &&
                         (e.page<=18 || (e.page>=21 && e.page<=24))) return;
 #endif
+#ifdef QR_REMAINDER
+                // Every omitted non-ASCII Byte word contributes at most
+                // three excess bytes. The precise cache matches both counts.
+                if (precise && lim.t-extra>3*(lim.words-m)) return;
+#endif
                 if (precise && (e.page<=18 || (e.page>=21 && e.page<=24))) {
+#ifdef QR_REMAINDER
+                    if (lim.full==1 && lim.t && !extra) return;
+#endif
                     // Only a Byte start can omit multibyte Byte words.
                     // See NARROW_HIGH.md and WIDTHS.md.
 #ifdef QR_WIDTH

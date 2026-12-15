@@ -22,7 +22,7 @@ from short_labels import verify as check_labels
 from round_price import verify as check_round
 from shift_exit import verify as check_shift
 
-FLOORS = dict(additional.FLOORS,L=651,M=539,Q=438,H=350)
+FLOORS = dict(additional.FLOORS,L=651,M=540,Q=438,H=350)
 
 def ascii_parts(y,slack):
     for other in range(slack//234+1):
@@ -135,7 +135,9 @@ def search(level,y):
         flags.append('-DQR_88')
     if forced(level,y):
         flags.append('-DQR_DOT_PRICE')
-    if level=="M" and y>=538:
+    if y>={'L':651,'M':539,'Q':438}.get(level,10000):
+        flags.extend(['-DQR_HS','-DQR_REMAINDER'])
+    elif level=='M' and y>=538:
         flags.append("-DQR_HS")
     traverse(tests,patterns,'expanded-'+level+str(y),flags)
     print('Excluded',y,'for',level,flush=True)
