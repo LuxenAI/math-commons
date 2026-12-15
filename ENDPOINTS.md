@@ -398,3 +398,20 @@ a neutral segment, since the elementary 702-point estimate no
 longer guarantees it. The actual maxima for such profiles at
 442-Q, 543-M and 655-L are 774, 752 and 704. Passing those checks
 alone does not exclude any of these three prices.
+
+## Excluding 542 bits at M
+
+The lower bound at version 10-M is **543 bits**, eleven below
+the best example. The 15,071 arithmetic profiles include seven
+with two neutral segments. All 1,505 retained patterns and 257
+GB cases passed. In pattern 124, one missing opening allowed a
+Latin-1 prefix. The [missing Hanzi argument](#an-extra-latin-1-prefix)
+eliminated all 30 partial matches.
+
+Run `python3 expanded_prices.py --case M 542` after the checks
+in [README.md](README.md). The initial verification used the
+first ten patterns, then 113 more, pattern 124 separately and
+the remaining 1,381 in order. We checked the concatenated inputs
+against a new run of the generator and required both directional
+results for every pattern, both prefix checks and all GB results.
+See `out/replay-M542.txt`.
