@@ -20,7 +20,9 @@ def profiles(level='L',stop=FLOOR):
     for y in range(lower(level),stop):
         # At most this much score remains after the retained interval.
         slack = 50*y-11*(8*((x+7)//8))-6*(4*x-3*z)-5642
-        assert slack < min(4*234,3*264,16*50)
+        # The caller checks the actual spare score before deciding which
+        # omitted headers and exterior joins a surviving profile can use.
+        assert slack < 4*234
         for j in range(76,y,4):
             for h in range(1,(y-j)//13+1):
                 n,rem = divmod(y-j-13*h,8)

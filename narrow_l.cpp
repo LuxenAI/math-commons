@@ -462,6 +462,9 @@ struct Tight {
     struct Candidate {};
     bool precise=false;
     int initialPage=-1;
+#ifdef QR_ROUND
+    const ByteStart* prefix=nullptr;
+#endif
     const GBStart* finalPage=nullptr;
 
     explicit Tight(bool rev):reverse(rev) {}
@@ -500,6 +503,14 @@ struct Tight {
     }
     void follow(const string& r, State s) {
         if (!s.marked && s.pairs>=lim.cells) return;
+#ifdef QR_ROUND
+        if (lim.full==2) {
+            // Full R=76 with a forced singleton exit. The pair bound
+            // reserves d even when some of the initial Byte run is skipped.
+            if (!s.marked && s.d+(reverse?5:2)>lim.d) return;
+            if (s.page==26 && prefix->price(r)>lim.t-s.t) return;
+        }
+#endif
         // The only header not divisible by twelve is Hanzi (16).
         int hanzi=(lim.headers-s.headers)%12/4;
         if (!s.marked && s.page!=30 && !hanzi) hanzi=3;
@@ -548,6 +559,12 @@ struct Tight {
             if (e.x.size()>=z.size()) {
                 if (!e.x.starts_with(z) || !marked || n<lim.minimum || (j!=lim.headers && e.page))
                     return;
+#ifdef QR_ROUND
+                // Even if a 12-bit header was omitted at R=100, a Kanji
+                // segment cannot adjoin these endpoint pages.
+                if (lim.headers==100 && n!=lim.cells &&
+                        (e.page<=18 || (e.page>=21 && e.page<=24))) return;
+#endif
                 if (precise && (e.page<=18 || (e.page>=21 && e.page<=24))) {
                     // Only a Byte start can omit multibyte Byte words.
                     // See NARROW_HIGH.md and WIDTHS.md.
@@ -623,7 +640,7 @@ struct Tight {
 #ifdef QR_HIGH
             // Only the flagged families have exact Byte and excess counts.
 #ifdef QR_WIDTH
-            if (v.full) {
+            if (v.full==1) {
 #else
             if (v.headers==100) {
 #endif
@@ -671,12 +688,24 @@ int main(int argc, char** argv) {
         gb.bounds[a][2].build(gb.last[a],128,128);
     }
     ft.finalPage=&gb;
+#ifdef QR_ROUND
+    backward.rev=true;
+    ft.prefix=&forward;
+    rt.prefix=&backward;
+#endif
     ifstream patterns(argv[2]);
     Pattern p;
     int total=0;
     while (patterns>>p.headers>>p.cells>>p.minimum>>p.words>>p.t>>p.u>>p.d>>p.k>>p.ascii) {
 #ifdef QR_WIDTH
-        if (!(patterns>>p.full) || (p.full && p.headers!=100 && p.headers!=104)) return 6;
+        if (!(patterns>>p.full)) return 6;
+        if (p.full==1 && p.headers!=100 && p.headers!=104) return 6;
+#ifdef QR_ROUND
+        if (p.full==2 && (p.headers!=76 || p.cells<4 || p.minimum!=p.cells)) return 6;
+        if (p.full<0 || p.full>2) return 6;
+#else
+        if (p.full<0 || p.full>1) return 6;
+#endif
 #endif
         ft.run(p);
         rt.run(p);

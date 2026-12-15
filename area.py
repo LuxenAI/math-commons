@@ -5,8 +5,7 @@ from pathlib import Path
 
 import bridge
 import long_versions
-import narrow_l
-import widths
+import reprice
 import small_versions
 import v10_qh
 import v10_further
@@ -28,10 +27,7 @@ def ten(level):
         assert cap == 800
         y = next(p for p, x in enumerate(small_versions.bounds()) if x > cap)
     y = max(y, bridge.lower(level))
-    if level == "L":
-        y = max(y, narrow_l.FLOOR)
-    else:
-        y = max(y, widths.FLOORS[level])
+    y = max(y, reprice.FLOORS[level])
     return long_versions.least_level_version(y, level), y
 
 

@@ -5,34 +5,33 @@ grammars, across 40 starting versions and four correction levels.
 The [table](VERSIONS.md) also gives exact unpadded bit minima in 156
 cases. The four remaining bit counts start from version 10.
 
-**Version 10-L cannot shrink below version 5.** Its expanded
-[price floor](NARROW_L.md) is 641 bits. Version 4-L holds 640. The
-proof combines a [bound from two adjacent bytes](PAIR_L.md) with the
-[digit calculation](NEUTRAL_L.md) and checks 4,203 arithmetic profiles.
-At M the [two-width inequality](PRESSURE.md) first excluded version 4
-by one bit. A [further check](NARROW_MORE.md) raised the M and Q
-lower bounds by 12 bits each. At H, [accounting for both ends](NARROW_HIGH.md)
-raises the lower bound from 326 to 336 bits.
-
-**A [sharp bound on header growth](WIDTHS.md) lifts the M, Q and H
-floors again.** It predicts a rise of at least 120 bits for a test
-message with 24 runs and 12 native-eligible words. The measured rise
-is exactly 120, from 828 to 948. The proof eliminates another three
-possible prices at M and Q and four at H, without changing grid sizes.
+**Version 10 shrinks to version 5 at every level.** The examples reduce
+the grid from 57×57 to 37×37 modules. Each row asks for the fewest
+unpadded bits across inputs whose base encoding needs version 10.
+The gaps between the lower bounds and the best examples are 45, 25,
+36 and 13 bits respectively.
 
 | Level | Version 4 capacity | Lower bound | Smallest verified example | Earlier example |
 |---|---:|---:|---:|---:|
-| L | 640 | 641 | 687 | 726 |
-| M | 512 | 528 | 554 | 608 |
-| Q | 384 | 426 | 463 | 494 |
-| H | 288 | 340 | 354 | 363 |
+| L | 640 | 642 | 687 | 726 |
+| M | 512 | 529 | 554 | 608 |
+| Q | 384 | 427 | 463 | 494 |
+| H | 288 | 341 | 354 | 363 |
 
-The [new examples](VER10.md) have different payloads from the earlier
-ones. Each comparison preserves the full text, the concatenated raw
-bytes and the correction level. Both pinned readers return the text
-and level. The C++ reader also checks the raw bytes. Each example goes
-from 57×57 to 37×37 modules. Its own optimized price is certified.
-Historical priority for the bounds remains unverified.
+The [verified examples](VER10.md) use different inputs from the
+earlier examples. Each is optimal for its own input and preserves the
+exact text, raw bytes and correction level. Both pinned readers return
+the text and level, and the C++ reader checks the bytes.
+
+**Two new bounds narrow the gaps.** The [first](WIDTHS.md)
+predicts how much the price must rise when QR headers widen. For a
+24-character example it predicts at least 120 extra bits and the
+optimizer measures exactly 120, from 828 to 948. The [second](REPRICE.md)
+uses integer rounding to exclude one more price at each level. A
+five-letter Alphanumeric segment shows why the formula needs a
+three-bit correction. A separate [calculation for undeclared Hanzi](V10_LOWER.md)
+raised its penalty from 704 to 720. The proofs are specific to the
+two encoder grammars and historical priority remains unverified.
 
 **The sharp maximum area saving is 79.06%.** At L a synthetic example
 reaches this limit, shrinking from 177×177 to 81×81 modules. It uses
