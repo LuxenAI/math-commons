@@ -4,6 +4,15 @@
 Select a price to see its verified H symbols. The 16 examples
 cover every attainable cell across the three count widths.
 
+**[A sharp lower bound for 7-M to 3-M](PERIOD_M.md)**
+Only t=1, 2 or 3 can occur. At the first two counts, at least
+342 bits are necessary. At the third the floor is 350.
+A [928-bit strict symbol](out/period-m/350-1-strict.png) and
+[350-bit expanded symbol](out/period-m/350-1-expanded.png)
+encode the same text and bytes at M, saving 58.47% of the grid.
+Across this version pair every plan satisfies
+Y ≥ 342 + 8 ceil((X+24t−920)/32).
+
 **[Exact savings by count through 43 bits of excess](PERIOD_43_COUNTS.md)**
 For t ≥ 9 the greatest saving by a minimizing plan is 263
 when t has remainder two modulo three and 260 otherwise. At t=16
