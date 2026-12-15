@@ -8,11 +8,11 @@ from larger import TMP
 from optimize import capacity
 import swap_price
 
-CEILING = 665
+CEILING = 668
 # Count the nonempty suffix layers and all final-page visits.
-CHECKS = (('regular', 22, 39, 19476),
-          ('latin', 18, 29, 7254),
-          ('ascii', 26, 51, 1510))
+CHECKS = (('regular', 24, 47, 83252),
+          ('latin', 20, 34, 36534),
+          ('ascii', 28, 47, 4244))
 
 
 def arithmetic():
@@ -21,7 +21,7 @@ def arithmetic():
     for name, bmax, _, _ in CHECKS[:2]:
         implicit = int(name == 'latin')
         rows = list(dot_reach.profiles(x-20*implicit, z-28*implicit, CEILING-8*implicit))
-        assert len(rows) == (332 if implicit else 480)
+        assert len(rows) == (453 if implicit else 638)
         assert max(r[2] for r in rows) == bmax
         print(name, 'profiles', len(rows), 'UTF-8 bytes through', bmax)
     counts = []
@@ -40,8 +40,27 @@ def arithmetic():
                     runs = 8*N+24*min(T, 2*(N-T)+1)+q
                     counts.append((m, b, min(direct, runs)))
     summary = len(counts), min(t[0] for t in counts), max(t[1] for t in counts), max(t[2] for t in counts)
-    assert summary == (2990, 23, CHECKS[2][1], 1500) and summary[-1] < x
+    assert summary == (3430, 22, CHECKS[2][1], 1511) and summary[-1] < x
     print('ASCII profiles, minimum C words, maximum U bytes, implicit cap', *summary, flush=True)
+
+
+def byte_edge(table):
+    # Reverse scan starts inside U. All two-byte base choices must
+    # be proper suffixes of the first active expanded UTF-8 scalar.
+    first = set()
+    adjacent = set()
+    for line in table.read_text().splitlines():
+        old, new, page, mode, mask, _ = line.split()
+        if (page, mode) not in (('26', '4'), ('30', '13')):
+            continue
+        x, y = bytes.fromhex(old), bytes.fromhex(new)
+        if page == '26' and len(x) < len(y) and y.endswith(x) and len(x) > 1:
+            first.add((old, new, int(mask)))
+        if int(mask) & (1 << 29) and (y+b'\xe4').endswith(x):
+            adjacent.add((page, old, new))
+    assert first == {('baa5', 'e4baa5', 1 << 29)}
+    assert not adjacent
+    print('U edge BAA5 is forced on 29 and cannot extend on that page', flush=True)
 
 
 def compile_checker(folder):
@@ -91,6 +110,7 @@ def check(exe, table, prices, ceiling, name, bmax):
 def verify():
     arithmetic()
     table, prices = swap_price.inputs()
+    byte_edge(table)
     with TemporaryDirectory(dir=TMP) as tmp:
         exe = compile_checker(Path(tmp))
         check(exe, table, prices, 460, 'regular', 10)

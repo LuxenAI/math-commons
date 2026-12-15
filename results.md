@@ -32,7 +32,7 @@ through 680 bits leaves no solution. [The 681-bit encoding](681_L.md)
 ends on ECI 22 and takes the grid from 57×57 to 37×37. The same base
 text and bytes cost 2,188 bits at version 10-L.
 For [the opposite order](SWAP_L.md), with the two Hanzi roles
-reversed and optional ASCII ends, at least 666 bits are necessary.
+reversed and optional ASCII ends, at least 669 bits are necessary.
 
 **[The complete price with three units and ASCII](ASCII_DIRECT.md).**
 A direct exit at zero joins costs at least 433 bits, or 425

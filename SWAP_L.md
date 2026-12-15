@@ -1,6 +1,6 @@
 # A lower bound on the C G S U order at 10-L
 
-**At least 666 bits are needed** in the [C G S U
+**At least 669 bits are needed** in the [C G S U
 family](SWAP_PRICE.md) if the optimized base first fits version
 10-L. The four nonempty segments in physical order use a declared
 single-byte page, ordinary Hanzi, shared Hanzi containing a middle
@@ -12,7 +12,7 @@ Attainment and historical priority are open.
 ## Capacities and coverage
 
 Take x = 1,857 and z = 2,192. A counterexample needs narrow base
-price X ≥ x, middle base price Z ≤ z and expanded price Y ≤ 665.
+price X ≥ x, middle base price Z ≤ z and expanded price Y ≤ 668.
 Use m C words, n total Hanzi cells, and b bytes in s UTF-8 scalars,
 counting only the non-ASCII words. Put N = m+2n+b and T = m+n+s.
 The [alignment proof](SWAP_PRICE.md#2-alignment-can-occur-only-on-the-outside)
@@ -30,16 +30,45 @@ replacing them with additional C words. If reserving a leading
 implicit Latin-1 word, decrease Y, x and z by 8, 20 and 28 before
 testing the rest. This subtracts a singleton, leaves excess
 unchanged and preserves the modulo-three calculation on the active
-part. The two runs retain 480 and 332 count profiles respectively.
+part. The two runs retain 638 and 453 count profiles respectively.
 
-With ASCII allow q = 665−104−8(m+b)−13n bits for all remaining
-data and headers. Require q ≥ 8 and g+q ≥ x. This leaves 2,990
-count profiles with at least 23 C words and at most 26 UTF-8 bytes.
+With ASCII allow q = 668−104−8(m+b)−13n bits for all remaining
+data and headers. Require q ≥ 8 and g+q ≥ x. This leaves 3,430
+count profiles with at least 22 C words and at most 28 UTF-8 bytes.
 The smaller of the [two implicit copy bounds](SWAP_PRICE.md#with-ascii)
-is at most 1,500 bits. The [ASCII width test](SWAP_PRICE.md#5-aligned-ends-with-arbitrary-ascii)
+is at most 1,511 bits. The [ASCII width test](SWAP_PRICE.md#5-aligned-ends-with-arbitrary-ascii)
 therefore applies. The driver checks the table sizes against all
-counts, including the room for an extra opening next to the UTF-8
-edge.
+counts. The allowance W for the two ASCII ends can be reduced to q.
+
+## The UTF-8 edge is already Byte
+
+Scan backwards from the active U end, reversing the order of
+words. Express their bytes here in physical order. The base x of
+the first active scalar must be a shorter proper suffix of its
+UTF-8 spelling y. No scalar omitted from the table can do this
+since its only spelling is the UTF-8 identity. A one-byte x is
+not native. Over all longer x the only case is BA A5 against
+E4 BA A5. Its base assignment is forced to 29. This leaves E4
+pending. A continuation of that same base run would need a word
+x′ on 29 such that y′ followed by E4 ends in x′. The next active
+word belongs to U or S. The catalogue contains no such pair and
+a missing UTF-8 identity cannot share page 29.
+
+Thus any pure native block at the U edge is a singleton Hanzi.
+The narrow copy uses Byte even in that case, since switching to
+Hanzi would spend four more header bits to save three data bits.
+An ASCII-only continuation can attach with no extra opening.
+The same conclusion at the C edge was proved in
+[section 5](SWAP_PRICE.md#5-aligned-ends-with-arbitrary-ascii).
+When either aligned end also contains a non-ASCII word the
+existing copy of that entire end still works. This proves W = q
+suffices, including when b > 2s.
+
+As a check at ceiling 668 the earlier relaxation on the same
+ASCII inputs retained 60 nonempty layers and visited 10,712
+final states. The improved calculation leaves 47 layers and
+4,244 visits. The largest reported intermediate layer goes from
+1,655,739 to 143,194 states.
 
 ## Two ways to finish an open native block
 
@@ -93,9 +122,9 @@ control with discounts 98 and 186.
 
 | Case | UTF-8 byte cap | Nonempty layers | C visits | Terminal contacts |
 |---|---:|---:|---:|---:|
-| Ordinary | 22 | 39 | 19,476 | 0 |
-| Latin-1 reserved | 18 | 29 | 7,254 | 0 |
-| With ASCII | 26 | 51 | 1,510 | 0 |
+| Ordinary | 24 | 47 | 83,252 | 0 |
+| Latin-1 reserved | 20 | 34 | 36,534 | 0 |
+| With ASCII | 28 | 47 | 4,244 | 0 |
 
 The [replay](out/replay-swap-l.txt) counts raw contacts before any
 final filtering. Every case finishes with zero.

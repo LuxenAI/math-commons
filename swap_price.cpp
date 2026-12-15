@@ -129,7 +129,13 @@ struct Budget {
             assert(q>=8);
             // One extra Byte header can attach ASCII to a pure native
             // U edge. A two-byte UTF-8 terminal shortens to a singleton.
+#ifdef QR_SWAP_L
+            // At the U boundary a pure native block can only be
+            // singleton Hanzi, which already chooses Byte. See SWAP_L.md.
+            extra=q;
+#else
             extra=q+12*(B>2*u);
+#endif
         }
     }
     int need(int dx,int excess)const{
