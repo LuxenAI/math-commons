@@ -12,6 +12,9 @@ encoders preserve the same 32 scalars and 49 bytes. The base needs
 before the shared dot and fits version 5. The [four-segment proof](SWAP_PRICE.md)
 makes 460 exact for this order without ASCII. The [overall lower bound](EXTENDED_SLACK.md)
 is 438 bits across all inputs with this base version and level.
+Exchanging the two Hanzi segments gives a [lower bound of 483
+bits](REVERSE_HANZI.md), a penalty of at least 23 bits across the
+two families. At H this second order cannot fit version 5.
 
 **[A sharp grid bound for the Shift JIS crossing](SHIFT_PREFIX.md).**
 Any complete symbol in the minimum-excess crossing family costs at
