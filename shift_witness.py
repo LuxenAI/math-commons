@@ -8,8 +8,8 @@ from projection import floor
 from round_witness import cost, pack
 
 
-def example(compact=False, *, shorter=False):
-    assert not (compact and shorter)
+def example(compact=False, *, shorter=False, high=False):
+    assert compact+shorter+high<=1
     prefix='ظｸпЅø§áĽÃļˇмĻĒјГķ·'
     tail='ﾜﾄｻ区ｳ蟆廿ﾄｻ区ｳ尓鬮ｻ区ｳ尓髻区ｳ尓韋泛戊蟠戊崕蛻列胥ｽ'
     suffix='НЭ葸ľ'
@@ -23,6 +23,10 @@ def example(compact=False, *, shorter=False):
         prefix='ˇŚغุ÷àøøÃ粪ψّأƒ·ـĻЧјГѓ·'
         pages=(29,15)+(26,)*3+(3,)*3+(26,29,29)+(24,)*5+(26,)+(7,)*4+(30,)
         first='a1 a6 da d8 ba e0 b8 b8 c3 b7e0 f8 f8 c3 83 b7 e0 a6 d7 f8 c3 83 b7 '
+    if high:
+        prefix='”š禳çĻГأ§幕坐ÃˇмФЛЧјГѓ·'
+        pages=(28,)+(26,)*4+(29,24)+(29,)*3+(26,4)+(7,)*7+(30,)
+        first='a1 a8 c5a1 e7 a6 b3 c3 a7 c4bb a7a4 c3 a1 ec c4 bb d7 f8 c3 83 b7 '
     words=list(map(bytes.fromhex,(first+
         'dc c4 bb c7f8 b3 f3a1 a4dc c4 bb 8be6 b3 e5b093 f9c4 bb 8be6 b3 '
         '9b95 e9abbb 8be6 b3 9b95 e99f8b e6b39b 95e8 e89fa0 95e8 e5b495 '
@@ -35,7 +39,8 @@ def example(compact=False, *, shorter=False):
     last=len(prefix)+len(tail)-1
     for i,(c,e,x) in enumerate(zip(text,labels,words,strict=True)):
         y=SHARED[c] if e==30 else units(c)[e]
-        expanded.append((e,13 if e==30 else 4,y))
+        native=e==30 or (high and 7<=i<10)
+        expanded.append((e,13 if native else 4,y))
         if i==len(prefix):
             assert q.hex()=='dcc4bbc7f8b3f3a1a4'
         if len(prefix)<=i<=last:

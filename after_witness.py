@@ -7,10 +7,10 @@ from projection import floor
 from shift_witness import example
 
 
-def check(shorter, sizes, prices, base_rows, optimized_rows):
-    folder=Path('out/shorter' if shorter else 'out/recovery')
+def check(shorter, sizes, prices, base_rows, optimized_rows, *, high=False):
+    folder=Path('out/high' if high else 'out/shorter' if shorter else 'out/recovery')
     folder.mkdir(exist_ok=True,parents=True)
-    text,raw,base,start,narrow,wide,stop=example(not shorter,shorter=shorter)
+    text,raw,base,start,narrow,wide,stop=example(not (shorter or high),shorter=shorter,high=high)
     print(text,raw.hex(),len(text),'scalars',len(raw),'bytes')
     assert (len(text),len(raw))==sizes
     for band,v in enumerate((9,10,27)):
@@ -49,6 +49,9 @@ def verify():
     check(True,(57,89),(1043,1145,1151),
           [(9,1594),(11,1858),(13,1858),(16,1858)],
           [(6,1043),(8,1043),(9,1043),(12,1145)])
+    check(False,(55,89),(1014,1107,1113),
+          [(9,1594),(11,1858),(13,1858),(16,1858)],
+          [(6,1014),(8,1014),(9,1014),(11,1107)],high=True)
 
 
 if __name__=='__main__':

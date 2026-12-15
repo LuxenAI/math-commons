@@ -43,7 +43,7 @@ def report(band,log):
     if band==0:
         assert capacity(9,'H')<total
     else:
-        assert capacity(10,'H')<total<=capacity(11,'H')<1145<=capacity(12,'H')
+        assert capacity(10,'H')<total<=1107<=capacity(11,'H')<1145<=capacity(12,'H')
 
 
 def verify():

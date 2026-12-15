@@ -1,5 +1,11 @@
 # Smaller QR symbols with fixed bytes
 
+**[Version 16-H to 11-H](SHIFT_DEPTH.md).** The new 89-byte example
+keeps all 55 characters and reduces the grid area by 43.3%. Its
+expanded encoding costs 1,107 bits at H. The 977-bit lower bound
+proves that 11-H is the smallest grid in this crossing family.
+The same example costs 1,014 bits at L, M and Q.
+
 **[460 bits for a version 10-Q input](HANZI_SWAP.md).** The two
 encoders preserve the same 32 scalars and 49 bytes. The base needs
 1,230 bits in version 10. The expanded plan places ordinary Hanzi
@@ -11,8 +17,7 @@ Any complete symbol in the minimum-excess crossing family costs at
 least 881 bits at narrow widths. Version 8-Q holds only 880. A
 1,043-bit example fits 9-Q and 6-L, proving both minimum versions.
 It saves another eight bits on a different input. The exact family
-minimum in bits is still open. The [middle-width bound](SHIFT_DEPTH.md)
-of 977 also rules out version 10-H by one bit.
+minimum in bits is still open. The new 1,014-bit example also attains both grid minima.
 
 **[Version 13-Q to 9-Q](AFTER_SHIFT.md).** The new example encodes
 the same 56 characters and 90 bytes in 1,051 bits, down from 1,852
