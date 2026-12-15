@@ -1,5 +1,13 @@
 # Smaller QR symbols with fixed bytes
 
+**[A five-bit gap at four units of excess](FOURTH_JOIN.md).**
+With four units allowed on the final single-byte assignment and
+up to two joins from the shared dot, complete expanded prices
+are 292, 315 and 321 bits across the three count widths. With
+three or more joins allowed they are 287, 315 and 317. Both
+narrow-width examples fit version 4-Q. At H only the lower
+price fits version 4, with a single data bit to spare.
+
 **[The complete cost of limiting joins](DIRECT16.md).**
 After a shared Hanzi middle dot, with no ASCII, at most three units
 of base excess and a direct single-byte exit, the sharp prices
