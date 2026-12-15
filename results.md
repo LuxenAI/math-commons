@@ -1,5 +1,15 @@
 # Smaller QR symbols with fixed bytes
 
+**[Sharp bit counts at the four record grid pairs](PULSE_FINISH.md)**
+
+The new L, M, Q and H symbols use 9,996, 8,439, 5,680 and 4,722
+bits respectively. The M input exceeds the expanded capacity of
+39-M by one bit. At the existing grid records, these are the least
+paired prices within the stated pattern family with exits of up to
+68 scalars and a completed lead of at most three. The examples
+use different inputs from the previous records. Both readers pass
+on each pair with the same text, payload and correction level.
+
 **[54.26% less grid area](PULSE_EXIT.md)**
 
 On the same 505 characters and 1,009 bytes, [39-L](out/pulse-exit/exit-34-L-previous.png)
@@ -432,6 +442,13 @@ lies between **664 and 681 at L** and equals [551 at M](551_M.md).
 The [L replay](out/replay-L663.txt) and [M replay](out/replay-M550.txt)
 exclude the previous lower endpoints across all segment orders.
 The L gap remains open.
+
+**[Why a 675-bit candidate misses strict 10-L](SUFFIX701.md)**
+
+Its strict plan needs four bits more than 10-L holds. Keeping just
+the final 38 scalars and 42 bytes in their three declared runs and
+changing the entire ordinary Hanzi prefix leaves a sharp 701-bit
+minimum for this pattern. The 681-bit example uses a different ending.
 
 **[Two 374-bit examples at Q](PERIOD_Q15.md)**
 A 7-Q to 4-Q reduction with 15 extra Byte bytes needs at least
