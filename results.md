@@ -187,6 +187,10 @@ at least 684 bits. This settles the 681-bit minimum with the dot
 anywhere in the shared segment. At or below 683 bits the shared
 segment must start with its only dot. The [replay](out/replay-forward-l-prefix.txt)
 checks 55,983 final parses in the remaining case.
+Allowing [three or more Hanzi segments](FORWARD_L_RUNS.md)
+in any order between UTF-8 and the single-byte page still takes
+at least 686 bits. The [check](out/replay-forward-l-runs.txt)
+excludes all 12,656 final parses through 685 bits.
 For [the opposite order](SWAP_L.md), with the two Hanzi roles
 reversed and optional ASCII ends, at least 673 bits are necessary.
 
