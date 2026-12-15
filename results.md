@@ -1,5 +1,13 @@
 # Smaller QR symbols with fixed bytes
 
+**[463 bits at Q for UTF-8 followed by Hanzi and one byte page](FORWARD_SWAP.md).**
+The bound covers any number of alternating ordinary and shared Hanzi
+runs between these two Byte segments, with the exceptional middle dot
+and a version 10-Q base. Two 458-bit alignments survive the byte test.
+Both fail the price change required at version 10. The attaining input
+costs 1,058 bits at base version 9 and 1,231 at version 10. The
+[opposite order](SWAP_PRICE.md) reaches 460 on a different input.
+
 **[A sharp reverse ending for mixed bytes](DIRECT17.md).** In a
 direct reverse exit from shared Hanzi to one single-byte page,
 17 non-ASCII words are necessary, even with ASCII rotations.
