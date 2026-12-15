@@ -115,3 +115,9 @@ between. The projection now matches all three prices.
 
 The prefix search is heuristic and the lower bound is independent
 of its search limits. No priority claim is made.
+
+The control run also checks all reached forward labels. Each exact
+prefix price gives an upper bound on the byte charge for every byte
+in that queue. Adding each possible following header gives a test
+of the whole supplier bound. All 7,899,738 narrow and 5,173,278
+middle comparisons pass. See `out/replay-supplier-checks.txt`.

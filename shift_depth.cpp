@@ -318,6 +318,20 @@ void control(Solver& proof,istream& data,int n){
 int main(int argc,char **argv){
     Solver proof;
     if(argc==3 && string(argv[1])=="--controls"){
+        // Every reached forward prefix is an independent upper bound
+        // on all byte distances and on the entire supplier table row.
+        int rows=0;
+        for(auto& [q,labels]:proof.front){
+            auto values=proof.supply(q);
+            for(auto [l,t]:labels){
+                int surplus=6*(t-12-header[l])-price(q);
+                for(Byte b:q)assert(proof.distance[b][l]<=surplus);
+                for(int r=0;r<width;r++)assert(values[r]<=surplus+6*fees(l,r));
+                rows++;
+            }
+        }
+        cout<<"Verified "<<rows<<" forward labels and "<<rows*width
+            <<" supplier inequalities"<<endl;
         ifstream f(argv[2]);
         int n,total=0;
         while(f>>n){control(proof,f,n);total++;}
