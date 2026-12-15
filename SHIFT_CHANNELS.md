@@ -187,3 +187,23 @@ The input regenerated to the same 126,874
 queues and 156,766 forward labels. We matched the complete table
 and the control paths byte for byte, and verified all 5,173,278
 supplier inequalities and all five complete prefixes.
+
+## Wide-width exclusion
+
+For the count fields of versions 27–40 the same crossing family
+needs at least **1,017 bits**. The grouped input costs **1,106**.
+The version band sets the header widths here. The example also fits
+smaller versions with different widths.
+
+Run `python3 shift_channels.py --band 2`. The five crossing costs
+are 472, 440, 485, 440 and 485. Subtracting the offsets from 390
+excludes prefix prices through 358, 390, 345, 390 and 345 for
+each spelling of the dot. The dot needs 45 bits and restoration
+needs 141. In the third case, for example,
+
+    346 + 45 + 485 + 141 = 1,017.
+
+The 15 checks used 94,436,100 calls and expanded 29,616,283
+states. The independent controls cover 125,150 queues, 154,850
+forward labels, 5,110,050 supplier inequalities and five complete
+prefixes. See `out/replay-shift-wide.txt`.

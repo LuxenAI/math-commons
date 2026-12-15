@@ -79,6 +79,7 @@ python3 shift_prefix.py
 python3 shift_depth.py
 python3 shift_channels.py
 python3 shift_channels.py --band 1
+python3 shift_channels.py --band 2
 python3 near_miss.py
 python3 reverse_hanzi.py
 python3 utf8_76.py

@@ -51,8 +51,14 @@ least 881 bits at narrow widths. Version 8-Q holds only 880. A
 1,043-bit example fits 9-Q and 6-L, proving both minimum versions.
 It saves another eight bits on a different input. The exact family
 minimum in bits is still open. A [stronger prefix proof](SHIFT_CHANNELS.md)
-now narrows the price range to **952–1,011 bits**. The two
-shorter examples also attain both grid minima.
+gives these ranges at the three count widths. The upper endpoints
+come from the same [grouped input](PROJECTION.md#an-adjacency-example).
+
+| Count widths | Lower bound | Achieved | Gap |
+|---|---:|---:|---:|
+| Versions 1–9 | 952 | 1,011 | 59 |
+| Versions 10–26 | 1,005 | 1,102 | 97 |
+| Versions 27–40 | [1,017](SHIFT_CHANNELS.md#wide-width-exclusion) | 1,106 | 89 |
 
 **[Version 13-Q to 9-Q](AFTER_SHIFT.md).** The new example encodes
 the same 56 characters and 90 bytes in 1,051 bits, down from 1,852

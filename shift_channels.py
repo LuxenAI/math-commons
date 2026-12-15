@@ -86,6 +86,8 @@ def check(band,cap,controls_only=False):
         assert total==952
     if band==1 and cap==382:
         assert total==1005
+    if band==2 and cap==390:
+        assert total==1017
 
 
 if __name__=='__main__':
