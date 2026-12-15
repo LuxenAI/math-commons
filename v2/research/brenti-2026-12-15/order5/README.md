@@ -26,6 +26,8 @@ Rounds 2–3 (`20261215-081123-41c0/work/PROOF.md`; **no harness cert-check or r
 
 What remains open from the harness side: order-5 minors with b_4>16 and a_4>60.
 
+**Priority note.** Neither theorem is new relative to this repository. `research/brenti-eulerian/strip.md` (unreviewed) already claims strict positivity of every admissible minor, gapped minors included, in the first **48** columns, and `check_box.py` covers rows and columns through 128. Theorems A and B are independent derivations by a different method (Gasca–Peña initial minors with a Vandermonde-perturbation tail). Mao's order-3 theorem also uses initial-minor (Fekete-type) reductions.
+
 ## Operator research (outside the harness): a B-spline "order-kernel" route
 
 See `order-kernel.md` in this directory once that work is written up. In outline: with E(N,k)=(N+1)! M_{N+2}(k+1) and M_a * M_p = M_{a+p}, continuous Cauchy–Binet gives
