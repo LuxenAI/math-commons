@@ -1,5 +1,12 @@
 # Exact-payload QR lab
 
+For the opt-in optimizer with independent reader positions, start
+with [the 22.61% reduction](PAIRED.md) and its
+[independent proof](JOINT_FLOOR.md). The command `paired.py`
+preserves the same full text, bytes and error correction in the
+two pinned readers. It goes beyond the reversible tables used
+in the original comparisons below.
+
 Private reconstruction on a fresh workspace. The earlier private history
 was unavailable here. This checkout is standalone. Start with
 [the short results](results.md), [the area theorem](VERSIONS.md), [the price bound](STAIRCASE.md),
@@ -18,7 +25,9 @@ python3 -m pip install --target .deps -r requirements.txt
 npm ci --ignore-scripts --no-audit --no-fund
 export PYTHONPATH="$PWD/.deps"
 python3 optimize.py ﾎﾃﾙ駅前馆 cec3d98977c7b0b9dd hotel.png --level Q
-python3 -m unittest test_emit -v
+python3 -m unittest test_emit test_paired -v
+python3 joint_floor.py
+python3 orbit.py
 python3 audit.py
 python3 replay.py -a
 python3 explore.py --scan

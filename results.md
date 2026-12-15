@@ -1,5 +1,17 @@
 # Smaller QR symbols with fixed bytes
 
+**[A smaller result than the previous expanded optimizer](PAIRED.md)**
+Tracking the readers' text positions separately reduces 133×133
+to 117×117 at both L and M on synthetic inputs. The
+[previous 29-L](out/orbit/45-L-previous.png) and
+[new 25-L](out/orbit/45-L-paired.png) preserve all 304 characters
+and 604 bytes, saving **22.61%** of the grid. The [independent
+lower bound](JOINT_FLOOR.md) excludes every smaller version in
+the pinned reader model. A [670-character input](out/orbit/106-L-paired.png)
+now fits a single 40-L symbol. This opt-in search uses a broader
+set of mode and ECI combinations than the two original grammars.
+Other readers and historical priority remain unverified.
+
 [Explore the complete direct-exit price table](out/direct-map.html) offline.
 Select a price to see its verified H symbols. The 16 examples
 cover every attainable cell across the three count widths.

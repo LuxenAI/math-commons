@@ -1,0 +1,149 @@
+"""Opt-in QR search with independent scalar boundaries for two pinned readers.
+
+A candidate must pass both readers on the final PNG. See PAIRED.md.
+"""
+from argparse import ArgumentParser
+from functools import cache
+from pathlib import Path
+from subprocess import CalledProcessError
+
+import emit
+from mappings import PLAIN, clean, units
+from optimize import AN, HEADER, Plan, capacity, pack, solve
+from projection import units as cpp_units
+
+
+@cache
+def js_options(c):
+    """One JavaScript scalar, with native modes independent of the ECI."""
+    byte = units(c)
+    sjis = byte.get(20)
+    modes = []
+    if sjis and len(sjis) == 2:
+        modes.append((8,sjis))
+    if c in PLAIN:
+        modes.append((13,PLAIN[c]))
+    if c in AN:
+        modes.append((2,c.encode()))
+        if c in AN[:10]:
+            modes.append((1,c.encode()))
+    return byte,tuple(modes)
+
+
+def declared(text,raw,band):
+    """Least price in the declared submodel. Keep the C++ byte cursor ahead."""
+    if not text or not isinstance(raw,bytes) or not all(map(clean,text)) or '\ufffd' in text:
+        raise ValueError('Expected clean, nonempty Unicode without U+FFFD and prescribed bytes')
+    if band not in range(3):
+        raise ValueError
+
+    @cache
+    def pages(q,i):
+        if i == len(text) or q == len(raw):
+            return {}
+        choices = cpp_units(raw[q:q+4]).get(text[i],())
+        table = {e:n for n,e in choices}
+        assert len(table)==len(choices)
+        return table
+
+    @cache
+    def cpp_to(q,i,e,end):
+        while q < end:
+            n = pages(q,i).get(e)
+            if n is None:
+                return None
+            q += n
+            i += 1
+        return q,i
+
+    # p: JS byte cursor, q: end of last actual or prepaid C++ word,
+    # i: C++ scalar cursor, e: assignment, last: mode, r: packing phase.
+    row = {(0,0,0,0,0,0):(0,None)}
+    for j,c in enumerate(text):
+        nxt = {}
+        byte,universal = js_options(c)
+        limit = len(raw)-len(text)+j+1
+        for (p,q,i,prev,last,r),(cost,link) in row.items():
+            if p == q:
+                options = pages(q,i)
+                # An ASCII-only leading segment needs no declaration.
+                if prev==0 and c.isascii() and 3 in options:
+                    options = (*options,0)
+            else:
+                options = (prev,)
+            for e in options:
+                changed = e != prev
+                word = byte.get(e or 3) if e or c.isascii() else None
+                modes = universal+((4,word),) if word else universal
+                for m,x in modes:
+                    end = p+len(x)
+                    if end>limit or not raw.startswith(x,p):
+                        continue
+                    opening = changed or last!=m
+                    if opening and m==4 and e==26 and c=='\ufeff':
+                        continue
+                    result = cpp_to(q,i,e or 3,end)
+                    if result is None:
+                        continue
+                    v,h = result
+                    if v+len(text)-h > len(raw):
+                        continue
+                    price,phase = pack(m,0 if opening else r,len(x))
+                    total = cost+12*changed+HEADER[m][band]*opening+price
+                    state = end,v,h,e,m,phase
+                    if state not in nxt or total<nxt[state][0]:
+                        node = (link,p,e,m) if opening else link
+                        nxt[state] = total,node
+        if not nxt:
+            return None
+        row = nxt
+    finals = [item for (p,q,i,e,_,_),item in row.items()
+              if e and p==q==len(raw) and i==len(text)]
+    if not finals:
+        return None
+    bits,link = min(finals,key=lambda t:t[0])
+    end = len(raw)
+    segments = []
+    while link:
+        link,start,e,m = link
+        segments.append((e,m,raw[start:end]))
+        end = start
+    return Plan(bits,tuple(reversed(segments)))
+
+
+def first(text,raw,level):
+    """Check the old optimizer and the declared search in ascending bands."""
+    rejected = None
+    for band,(lo,hi) in enumerate(((1,9),(10,26),(27,40))):
+        base = solve(text,raw,band)
+        fresh = declared(text,raw,band) if '\ufffd' not in text else None
+        choices = [p for p in (base,fresh) if p]
+        for plan in sorted(choices,key=lambda p:p.bits):
+            if plan.bits>capacity(hi,level):
+                continue
+            v = next(k for k in range(lo,hi+1) if capacity(k,level)>=plan.bits)
+            if len(emit.stream(v,plan.segments)) != plan.bits:
+                raise ArithmeticError('Price mismatch')
+            try:
+                png = emit.render(text,raw,level,v,plan.segments)
+            except (CalledProcessError,ValueError) as error:
+                # Actual reader acceptance takes precedence over a table
+                # candidate. The original verified route may still fit.
+                if plan is base:
+                    raise
+                rejected = error
+                continue
+            return v,plan,png
+    raise ValueError('No verified fitting path in these grammars') from rejected
+
+
+if __name__=='__main__':
+    cli = ArgumentParser()
+    cli.add_argument('text')
+    cli.add_argument('hex')
+    cli.add_argument('png',type=Path)
+    cli.add_argument('--level',choices='LMQH',default='M')
+    a = cli.parse_args()
+    v,plan,png = first(a.text,bytes.fromhex(a.hex),a.level)
+    a.png.write_bytes(png)
+    print('Version',v,a.level,'bits',plan.bits,'both readers passed')
