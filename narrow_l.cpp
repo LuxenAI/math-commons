@@ -2063,6 +2063,23 @@ struct Tight {
             return;
         }
 #endif
+#ifdef QR_FULL76
+        // Flag 2 comes only from a full 76-bit opening. Reverse
+        // layouts require C S F in physical order. See UTF8_76.md.
+        if (reverse && v.headers==76 && v.full==2) {
+            cout<<"Headers 76 reverse 1 visits 0"<<endl;
+            return;
+        }
+#endif
+#ifdef QR_FULL104
+        // The only reverse layouts ending at d<=1 are FHSC and
+        // FSHC. The former needs five d, the latter has the
+        // four-segment price obstruction when no header is omitted.
+        if (reverse && v.full==1 && v.headers==104 && !v.ascii && v.d<=1) {
+            cout<<"Headers 104 reverse 1 visits 0"<<endl;
+            return;
+        }
+#endif
 #ifdef QR_TERMINAL83
         // Reverse F S C and an unmarked Latin-1 word. With at most
         // four d and no joins, C alone needs at least 71 words.

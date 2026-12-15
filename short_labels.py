@@ -114,6 +114,9 @@ def check(path, reverse):
             assert prefixes==({'F','FH'} if width==104 else {'F','FH','FGH','FHG'})
             print('Reverse',width,'prefixes',sorted(prefixes))
         assert not shapes[80] and not shapes[92]
+        cheap104 = {a for a in shapes[104] if a[-1] in {'C','U'}}
+        assert cheap104 == {'FHSC', 'FSHC'}
+        print('Reverse 104 through one d before the pair test', sorted(cheap104))
         assert {a for a in shapes[104] if a.startswith('FSC')} == {'FSCH'}
         assert {a.split('S')[1] for a in shapes[100] if a[1]!='S'} == {'K','B','C'}
         assert {a.split('S')[1] for a in shapes[112] if a[1]!='S'} == {

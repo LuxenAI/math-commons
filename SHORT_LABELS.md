@@ -83,3 +83,41 @@ the label check now excludes this case immediately.
 
 Run `python3 short_labels.py`, `python3 expanded_prices.py` and
 `python3 area.py` after the earlier checks in [README.md](README.md).
+
+## Applying complete order bounds at 76 and 104 bits
+
+Take a reverse interval and a version 10 base at L, M or Q.
+At 76 retained header bits the possible ends in scan order are
+F S B, F S K and F S C. The [last-group closure](LAST_GROUP.md)
+excludes both endings on 20. In the remaining order read the
+physical segments as C, shared Hanzi S and UTF-8. With **every
+opening present**, the [three-segment lower bounds](UTF8_76.md)
+are 687, 575 and 505 bits at L, M and Q. The proof allows exterior
+ASCII segments and excludes neutral segments between the high
+groups. The traversal uses this check only with flag 2, assigned
+in `additional.cases` only from the full J = 76 cases. Some full
+cases receive flag 0 and remain under the original search.
+
+At 104 retained bits and d ≤ 1 the terminal must be on a declared
+single-byte page or undeclared Latin-1. The [label check](short_labels.py)
+leaves only F H S C or F S H C, with H denoting ordinary Hanzi
+and F UTF-8. The former cannot finish because S C in reverse
+needs at least five d by the [pair bound](LAST_GROUP.md).
+Read the latter in physical order. These are exactly the four
+segments of the [460-bit Q theorem](SWAP_PRICE.md), with lower
+bounds of [555 at M](SWAP_M.md) and [671 at L](SWAP_L.md).
+For this check require no ASCII and flag 1, which at 104 comes
+only from the full J = 104 group. In particular flag 6 for a
+lost 12-bit opening cannot use this argument.
+
+The full header condition in each case means that any cropped
+exterior high words must belong to the endpoint segments
+themselves. The four-segment bound is applied to the **whole**
+spelling, including these words. The flags QR_FULL76 and
+QR_FULL104 are enabled only at tested prices strictly below
+both bounds for the relevant level. The [short-label replay](out/replay-short104.txt)
+checks the inventories. At 447-Q row 587 the forward count is
+24,929,534. At 546-M row 2,293 it is 4,182,506. The reverse
+check now needs zero visits on both. To reproduce, run the
+order proofs and `python3 expanded_prices.py --case Q 447
+--tight --rows 587 587` or the corresponding M case.
