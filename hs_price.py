@@ -133,20 +133,26 @@ def last_hanzi(rules):
     print('SHSH terminal residuals', sorted(q.hex() for q in seen))
 
 
-def check(starts,rules,mixed,one_g=False):
+def check(starts,rules,mixed,one_g=False,free_g=False):
     # P and Q denote K before and after B. B is a single block of
     # unchanged halfwidth words. The initial H also relaxes a start in S.
     phases = {'H':'HPQ','P':'PS','Q':'QS','S':'S'} if mixed else {'H':'HS','S':'S'}
     limit = 1 if one_g else 0 if mixed else 2
     words = CELLS + int(one_g)
+    if free_g:
+        assert not mixed and not one_g
+        limit,words=0,18
     moves = defaultdict(set)
     for (source,x),options in rules.items():
-        if source=='G' and not one_g:
+        if source=='G' and not (one_g or free_g):
             continue
         # In the one-G check, count the G words as ordinary Hanzi
         # with a unit charge. All other words must have zero d.
         kind='H' if source=='G' else source
         for y,d,hit in options:
+            if free_g and source=='G':
+                # The G catalogue contains exactly the zero-d choices.
+                d=0
             if one_g and source!='G' and d:
                 continue
             if d>limit:
@@ -189,6 +195,10 @@ def check(starts,rules,mixed,one_g=False):
                             if cost<best.get((z,target),limit+1):
                                 best[z,target]=nxt[z,target]=cost
         frontier = nxt
+    if free_g:
+        assert len(best)==179200
+        print('Arbitrary G, H then S, through 18 cells at zero d',len(best),'keys, no dot')
+        return
     if one_g:
         assert len(best)==183394
         print('H and up to one G before S',len(best),'keys, no dot')
@@ -207,6 +217,7 @@ def verify():
     check(starts,rules,False)
     check(starts,rules,True)
     check(starts,rules,False,one_g=True)
+    check(starts,rules,False,free_g=True)
 
 
 if __name__=='__main__':

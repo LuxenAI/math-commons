@@ -169,3 +169,37 @@ The new rule excludes both immediately. The first has two ASCII
 characters and no joins, the second has one join and one ASCII.
 Run `python3 short_labels.py` and `python3 hs_price.py` to check
 the layout and prefix parts separately.
+
+## Eighteen words on 29 and 30
+
+At zero d, a forward interval cannot reach the exceptional dot
+within **18** non-ASCII words if every expanded word through the
+dot is first on 29 (ordinary Hanzi or Byte) and then in S. This
+allows any interleaving of Byte and Hanzi on 29 before S. The
+number of joins is unrestricted.
+
+Use `python3 hs_price.py` to replay this assertion. The initial
+word leaves one of A6, AE or B1. These are also all possible
+one-byte departures on 29 in Byte. No proper crossing is possible
+at entry since y has length two. All expanded words are high, so
+a first ASCII rotation is impossible. Every base word x has
+length at most two when d=0. For each queue q append the expanded
+pair y and remove x from the front, also allowing x to extend by
+one byte into y. Switch from 29 to S at any step.
+
+The dot needs the base byte B7. With w words left, at most 2w
+bytes can be consumed. If q already has that length, B7 must occur
+among its first 2w bytes. Keep each queue and phase at its earliest
+depth, since all later occurrences have fewer remaining steps.
+The traversal checks **179,200** distinct keys and reaches no dot.
+
+In particular, suppose the retained header price is 92, there are
+at most three d, fewer than 87 non-ASCII Byte words and h+t ≤ 18.
+Reverse order has no layout. The [forward labels](SHORT_LABELS.md)
+and the [Shift JIS bound](SHIFT_EXIT.md) leave only G H S C or
+H G S C. The final page needs at least three d by the
+[ordered passes](ROUND_PRICE.md). This leaves zero d through S.
+Each G word adds one excess Byte byte, so h+t bounds all words
+through the dot. The 443-Q case with at most three native cells,
+27 Byte words, twelve excess bytes and no joins is excluded this
+way. The replay flag is `-DQR_FREE_G`.

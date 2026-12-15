@@ -1319,6 +1319,15 @@ struct Tight {
             return;
         }
 #endif
+#ifdef QR_FREE_G
+        // A 92-bit forward exit must be G H S C or H G S C.
+        // All three d go to C, leaving none to reach the dot.
+        if (!reverse && v.headers==92 && v.d<=3 && v.words<87 &&
+                v.t+v.cells<=18) {
+            cout<<"Headers 92 reverse 0 visits 0"<<endl;
+            return;
+        }
+#endif
         if (!v.t && (v.headers==112 ||
                 (v.headers==116 && v.cells<=24 && v.words<87 &&
                  (v.d<=2 || (v.d==3 && !v.ascii && v.u<=2))))) {
