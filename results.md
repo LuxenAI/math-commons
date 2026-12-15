@@ -29,6 +29,14 @@ The [449-bit example](out/period-four/449-expanded.png) takes a
 gives sharp maxima 32n−80 for X and 24n−193 for X−Y,
 where n = floor((C−113)/8).
 
+**[A sharp extension bound at 10-M](PREFIX_23.md)**
+Fix a particular 23-scalar and 42-byte prefix. No choice of
+segmentation or continuation beats **575 bits** under the
+requirement that the strict plan first fit 10-M. The
+[551-bit attempt](out/prefix-23/over-expanded.png) misses
+the strict 10-M ceiling by three bits. The 554-bit general
+candidate uses different prefixes.
+
 **[A sharp lower bound for 7-M to 3-M](PERIOD_M.md)**
 Only t=1, 2 or 3 can occur. At the first two counts, at least
 342 bits are necessary. At the third the floor is 350.
