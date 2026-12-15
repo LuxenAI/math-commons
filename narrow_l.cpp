@@ -894,6 +894,9 @@ struct Tight {
         if (!reverse && e.page<25 && e.page!=20 && mode==4 && !e.d && e.x.size()==2)
             eligibleD[pairIndex(e.x,0)]|=1u<<e.page;
 #endif
+#ifdef QR_QUEUE_WORDS
+        if (!reverse && e.page) queueWords.add(e,mode);
+#endif
         indexWord(e);
         if (e.page && e.y.size()>e.x.size()) start.push_back({e,mode});
         fixed[e.page][e.x].push_back({e,mode});
@@ -1170,6 +1173,13 @@ struct Tight {
         return initialPage==29 && !lim.t && lim.cells-n>lim.u-joins+1;
     }
 #endif
+#if defined(QR_NATIVE_ROOM) || defined(QR_QUEUE_WORDS)
+    static int nativeLimit(int m,bool high) {
+        static constexpr int mixed[]={0,1,2,2,3,4,4,4,5,5,6,6,6,7,7,8,8};
+        static constexpr int onlyHigh[]={0,1,2,2,2,2,3,3,3,3,4,4,5,5,5,6,6};
+        return (high ? onlyHigh:mixed)[m-9];
+    }
+#endif
 #ifdef QR_NATIVE_ROOM
     // See NATIVE_ROOM.md. A second declaration before S leaves
     // only one assignment after it, with an aligned singleton exit.
@@ -1186,9 +1196,7 @@ struct Tight {
         bool initial=s.headers==24;
         bool high=s.page!=28 && (s.page!=20 || (s.mode==4 && lim.t==s.t)) &&
                   all_of(r.begin(),r.end(),[](unsigned char c){return c>=128;});
-        static constexpr int mixed[]={0,1,2,2,3,4,4,4,5,5,6,6,6,7,7,8,8};
-        static constexpr int onlyHigh[]={0,1,2,2,2,2,3,3,3,3,4,4,5,5,5,6,6};
-        int cap=(high && !initial ? onlyHigh:mixed)[m-9];
+        int cap=nativeLimit(m,high && !initial);
         if (required<=cap) return true;
         if (!initial && (s.page>=25 || s.page==20)) return false;
         if (!high) return true;
@@ -1206,7 +1214,13 @@ struct Tight {
         return required<=max(cap+pairs,m-9-waste);
     }
 #endif
+#ifdef QR_QUEUE_WORDS
+#include "queue_words.inc"
+#endif
     void follow(const string& r, State s) {
+#ifdef QR_QUEUE_WORDS
+        if (!allowsEnding(r,s)) return;
+#endif
 #ifdef QR_NATIVE_ROOM
         bool avoidD=false;
         if (!reverse && lim.headers==100) {
@@ -1641,11 +1655,14 @@ struct Tight {
                 && !lim.ascii
 #endif
                 && lim.t==s.t && lim.words<87
+                && (lim.d<12
 #ifdef QR_DOT_SOURCE
-                && (lim.d<12 || (!s.marked && lim.d-s.d<20))
-#else
-                && lim.d<12
+                    || (!s.marked && lim.d-s.d<20)
 #endif
+#ifdef QR_QUEUE_WORDS
+                    || (!lim.t && s.marked && s.headers==80 && s.page==22)
+#endif
+                )
                 ) {
             if (s.headers==104 && s.page==20 && s.mode==4 && !lim.ascii) {
                 // Each non-identity contributes EF BD to the queue.
@@ -1736,6 +1753,9 @@ struct Tight {
             if (!s.marked && s.headers+(s.page==30 ? 0:28)+24==lim.headers &&
                     !(s.page==20 && s.mode==4)) return;
         }
+#endif
+#ifdef QR_QUEUE_WORDS
+        if (!allowsThroughS(r,s)) return;
 #endif
         if (seen(r,s)) return;
         if (s.ascii<lim.ascii && (unsigned char)r.front()<128) {
