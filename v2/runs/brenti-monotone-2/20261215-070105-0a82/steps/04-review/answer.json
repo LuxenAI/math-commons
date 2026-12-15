@@ -1,0 +1,25 @@
+{
+  "verdict": "pass",
+  "summary": "The submission proves that, for all n, c ≥ 0, E(n,c) ≤ E(n+1,c) and the 2×2 solid minor D(n,c) = E(n,c)E(n+1,c+1) − E(n,c+1)E(n+1,c) satisfies D(n,c) ≤ D(n+1,c). This is exactly the stated problem, with the same quantifiers and the same recurrence. Part 1 follows directly from the recurrence. For part 2, the submission proves by induction that the four 2×2 minors F, G, H, H′ of rows n and n+1 are ≥ 0. It then writes 2(D(n+1,c) − D(n,c)) as a sum of these minors with coefficients that are ≥ 0 when 0 ≤ c ≤ n+1; outside that range both sides are zero. I re-checked both key identities with sympy (difference 0) and the chain identities by hand. A numerical check finds no counterexample for n < 60, c < 65. The Lean gate passed against a statement that matches the problem. The only issue is one index typo in the exposition.",
+  "checked": [
+    "Statement fidelity: the Lean recurrence E(n+1,k+1) = (k+2)E(n,k+1) + (n+1−k)E(n,k) is the problem's recurrence after reindexing. The rows (1), (1,1), (1,4,1), (1,11,11,1) reproduce. Claim quantifies over all n, c : Nat for both parts. solid2 is the problem's 2×2 minor, computed over Int.",
+    "C0: vanishing for k>n, positivity for 0≤k≤n, and the integer-coefficient recurrence for all k ∈ Z (the natural-subtraction factor only multiplies zero entries).",
+    "C1: E(n+1,c) = (c+1)E(n,c) + (nonnegative term) ≥ E(n,c); the c=0 case is equality.",
+    "Chain identities a_k H = a_{k−1}F(k) + a_{k+1}F(k−1) and a_{k−1}H′ = a_k G(k−1) + a_{k−2}G(k), re-derived by hand.",
+    "Boundary cases where H and H′ vanish (k<0, k=n+1, k>n+1; k≤0, k=n+2, k>n+2), checked entry by entry.",
+    "Identities (★) and (★★): independent sympy expansion gives difference 0 for both.",
+    "Coefficient signs for 0≤c≤n+1: (m+2)^2 ≥ 0, c^2+3c+1 ≥ 1, c+1 > 0, (c+2)(2m+5) ≥ 0 with m ≥ −1, m+3 > 0; j^2+3j+2, (c+1)^2, j+1, (j+2)(2c+3), c+2 are all ≥ 0 with j ≥ 0.",
+    "Base case: rows 0 and 1 give F(0,k), G(0,k) ∈ {0,1}.",
+    "Out-of-range cases (c<0 or c>n+1): F(n,c), F(n+1,c) and G(n+1,c) vanish.",
+    "Numerical check: both inequalities hold for n<60, c<65.",
+    "Lean gate receipt: pass. Proof.lean has no sorry, admit, native_decide or axiom. main : MC.Claim is assembled from part1 and part2, and part2 identifies solid2 with F correctly.",
+    "File hashes match the listed sha256 prefixes."
+  ],
+  "defects": [
+    {
+      "severity": "minor",
+      "location": "PROOF.md §C2, H(n,k) boundary case k=n+1",
+      "text": "The text says 'a_{k+1}=b_{k+2}=0'. The entry that vanishes is b_{k+1} = e(n+1, n+2), not b_{k+2}. This is an index typo only; the conclusion H(n,n+1)=0 is correct, and the Lean proof handles this case correctly."
+    }
+  ]
+}

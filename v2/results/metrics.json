@@ -2,37 +2,37 @@
   "headline": "tokens per verified result",
   "definition": "all input (uncached, cache-write, cache-read) plus output tokens reported by the runtimes, over every counted run, divided by runs labelled verified",
   "overall": {
-    "runs": 4,
-    "verified": 3,
+    "runs": 5,
+    "verified": 4,
     "refuted": 0,
     "unverified": 1,
-    "tokens": 1568840,
-    "cacheReadTokens": 1071712,
-    "outputTokens": 40440,
-    "costUsd": 0.7356,
-    "costReported": 2,
+    "tokens": 2986992,
+    "cacheReadTokens": 2159800,
+    "outputTokens": 120080,
+    "costUsd": 3.4804,
+    "costReported": 6,
     "usageMissingRuns": 2,
     "byRole": {
       "audit-statement": {
-        "steps": 2,
-        "tokens": 225349
+        "steps": 3,
+        "tokens": 263147
       },
       "attack": {
-        "steps": 6,
-        "tokens": 551980
+        "steps": 7,
+        "tokens": 1596497
       },
       "review": {
-        "steps": 2,
-        "tokens": 154737
+        "steps": 3,
+        "tokens": 258916
       },
       "screen": {
-        "steps": 1,
-        "tokens": 636774
+        "steps": 2,
+        "tokens": 868432
       }
     },
-    "tokensPerVerified": 522947,
-    "solveRate": 0.75,
-    "cacheReadShare": 0.6831238367201244
+    "tokensPerVerified": 746748,
+    "solveRate": 0.8,
+    "cacheReadShare": 0.7230685586034379
   },
   "tracks": {
     "benchmark": {
@@ -65,25 +65,37 @@
       "cacheReadShare": 0.8021148716936354
     },
     "open": {
-      "runs": 1,
-      "verified": 0,
+      "runs": 2,
+      "verified": 1,
       "refuted": 0,
       "unverified": 1,
-      "tokens": 636774,
-      "cacheReadTokens": 324088,
-      "outputTokens": 28077,
-      "costUsd": 0.5192,
-      "costReported": 1,
+      "tokens": 2054926,
+      "cacheReadTokens": 1412176,
+      "outputTokens": 107717,
+      "costUsd": 3.264,
+      "costReported": 5,
       "usageMissingRuns": 0,
       "byRole": {
         "screen": {
+          "steps": 2,
+          "tokens": 868432
+        },
+        "audit-statement": {
           "steps": 1,
-          "tokens": 636774
+          "tokens": 37798
+        },
+        "attack": {
+          "steps": 1,
+          "tokens": 1044517
+        },
+        "review": {
+          "steps": 1,
+          "tokens": 104179
         }
       },
-      "tokensPerVerified": null,
-      "solveRate": 0,
-      "cacheReadShare": 0.5089529409178138
+      "tokensPerVerified": 2054926,
+      "solveRate": 0.5,
+      "cacheReadShare": 0.6872150140686332
     }
   },
   "excludedFixtureRuns": 0,
@@ -108,6 +120,14 @@
         "review missing",
         "a step ran over budget"
       ]
+    },
+    {
+      "problem": "brenti-monotone-2",
+      "runId": "20261215-070105-0a82",
+      "track": "open",
+      "label": "verified",
+      "tokens": 1418152,
+      "reasons": []
     },
     {
       "problem": "frobenius-6-9-20",

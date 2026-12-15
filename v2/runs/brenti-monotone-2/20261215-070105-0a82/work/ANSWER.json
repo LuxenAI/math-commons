@@ -1,0 +1,39 @@
+{
+  "answer": null,
+  "kind": null,
+  "summary": "I proved both parts for every n, c ≥ 0, by hand and in Lean (`lean/Proof.lean` builds with `lake build Statement Proof` and depends only on the standard axioms propext, Classical.choice and Quot.sound). Part 1 follows directly from the recurrence. Part 2 rests on an exact identity: 2(D(n+1,c) − D(n,c)) = 2(n−c+2)²F(n,c−1) + 2(c²+3c+1)F(n,c) + 2(c+1)G(n,c) + (c+2)(2n−2c+5)H(n,c) + (n−c+3)H′(n,c), where F, G, H and H′ are 2×2 minors of rows n and n+1 and every coefficient is ≥ 0. Those minors are shown to be ≥ 0 by induction on n, using a second identity of the same kind for G and two chain identities for H and H′.",
+  "confidence": 0.97,
+  "claims": [
+    {
+      "id": "C0",
+      "statement": "E(n,k)=0 for k>n (and zero for negative k); E(n,k)>0 for 0≤k≤n; the recurrence E(n+1,k)=(k+1)E(n,k)+(n+2-k)E(n,k-1) holds with integer coefficients for every integer k",
+      "status": "proved",
+      "evidence": "Induction on n; Lean lemmas E_zero, E_pos, e_rec"
+    },
+    {
+      "id": "C1",
+      "statement": "E(n,c) ≤ E(n+1,c) for all n,c ≥ 0",
+      "status": "proved",
+      "evidence": "E(n+1,c) = (c+1)E(n,c) + (nonnegative term); Lean lemma part1"
+    },
+    {
+      "id": "C2",
+      "statement": "For every n and integer k, the 2×2 minors of rows n,n+1 are ≥ 0: F(n,k)=a_k b_{k+1}-a_{k+1}b_k, G(n,k)=a_k b_k-a_{k-1}b_{k+1}, H(n,k)=a_{k-1}b_{k+1}-a_{k+1}b_{k-1}, H'(n,k)=a_k b_{k-1}-a_{k-2}b_{k+1}",
+      "status": "proved",
+      "evidence": "Induction on n using the identities (★) and (★★) and the chain identities a_k H = a_{k-1}F(n,k)+a_{k+1}F(n,k-1) and a_{k-1}H' = a_k G(n,k-1)+a_{k-2}G(n,k), plus positivity of the entries; Lean lemmas FG_all, H_nonneg, H'_nonneg"
+    },
+    {
+      "id": "C3",
+      "statement": "(★) 2F(n+1,c) = 2F(n,c)+2(n-c+2)^2F(n,c-1)+2(c^2+3c+1)F(n,c)+2(c+1)G(n,c)+(c+2)(2(n-c)+5)H(n,c)+(n-c+3)H'(n,c), and (★★) 2G(n+1,c) = 2(j^2+3j+2)G(n,c-1)+2(c+1)^2G(n,c)+2(j+1)F(n,c-1)+(j+2)(2c+3)H'(n,c)+(c+2)H(n,c) with j=n+1-c",
+      "status": "proved",
+      "evidence": "Polynomial identities in n, c and a_{c-2..c+1}; full sympy expansion gives difference 0, and Lean's grind proves them (algF, algG)"
+    },
+    {
+      "id": "C4",
+      "statement": "D(n,c) ≤ D(n+1,c) for all n,c ≥ 0, where D(n,c)=E(n,c)E(n+1,c+1)-E(n,c+1)E(n+1,c)",
+      "status": "proved",
+      "evidence": "D=F; (★) with C2 gives the inequality for 0≤c≤n+1, and both sides are 0 for c≥n+2; Lean lemmas F_step, part2, main"
+    }
+  ],
+  "author": "claude:claude-opus-5-5:39a0bc31-0c20-42a3-845f-6fa985def1b9"
+}
