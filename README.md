@@ -64,6 +64,7 @@ python3 reverse_shrink.py
 python3 round_price.py
 python3 nojoin38.py
 python3 rotated38.py
+python3 entry_span.py
 python3 round_witness.py
 python3 direct_price.py
 python3 direct_witness.py

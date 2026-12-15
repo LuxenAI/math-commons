@@ -720,3 +720,40 @@ Run `python3 endpoint_checks.py` for the counts in
 `out/replay-1800.txt`. These counts precede the optional
 [split-copy](SPLIT_COPY.md) and [neutral-block](NEUTRAL_BLOCKS.md)
 bounds and require a traversal to establish exclusions.
+
+## A Byte run before omitted ordinary Hanzi
+
+The flag 6 bound with a 29 start, single-byte C ending and no
+ASCII continues to hold with **arbitrary excess Byte bytes**.
+
+    h − n ≤ u − v + [h>n]
+
+A lost 12-bit opening cannot hide an exterior Kanji group.
+Both endpoints use other pages and a change of assignment and
+a segment cost at least 24. A lost Hanzi group would itself cost
+at least 16. The only omitted native cells therefore belong to
+the initial group on 29. The one additional label can be implicit
+Latin-1 or Byte on 29 before ordinary Hanzi. All non-ASCII labels
+inside the retained interval must remain.
+
+In either 29 mode the expanded word is the same high pair. A
+base departure from alignment would leave 82 on 29 or 83 on
+implicit Latin-1. Neither can start another word of either
+page. The interval itself begins with a strict expanded gain, so
+there cannot be a base departure immediately before that gain
+either. An expanded departure on 29 leaves A6, AE or B1. The
+[reverse closure](SHORT_LABELS.md) of a later alignment on 29
+is E4 and D1, disjoint from all three. The lead cannot skip
+alignment on these two-byte words. Thus all omitted initial
+29 words align and can use the same base assignment. Their
+native cells alone save at least h−n−1 openings. The argument
+requires only the exact h and an upper bound on u. Both remain
+valid under flag 6 dominance.
+
+At 545-M, tight pattern 192 has 17 native cells, 25 Byte words,
+one excess Byte byte and at most one join. A relaxed contact
+uses 12 native cells and spends the join. Its five missing
+native cells require at least four additional joins. The refined
+run excludes the pattern in 15,339,496 forward visits and 34
+reverse visits. Run `python3 short_labels.py` and
+`python3 expanded_prices.py --case M 545 --tight --rows 192 192` to check.

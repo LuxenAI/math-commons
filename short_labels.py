@@ -186,6 +186,26 @@ def unmarked(path,cap=14):
 
 
 
+def leading_29(path):
+    # One omitted 12-bit opening may put an implicit Latin-1 run or
+    # more 29 pairs before ordinary Hanzi. See ENDPOINTS.md.
+    departures = {0:set(), 29:set()}
+    incoming = set()
+    for row in path.read_text().splitlines():
+        a,b,p,_,_,_ = row.split()
+        if p not in ('0','29'):
+            continue
+        x,y = bytes.fromhex(a),bytes.fromhex(b)
+        p = int(p)
+        assert len(y) == (1 if p==0 else 2)
+        incoming.add(y[0])
+        if x != y and x.startswith(y):
+            departures[p].add(x[len(y):])
+    assert departures == {0:{bytes([0x83])}, 29:{bytes([0x82])}}
+    assert not incoming & {0x82,0x83}
+    print('Leading 29 and implicit base departures cannot continue')
+
+
 def short_suffixes():
     """Enumerate forward labels near the last change. See ORDERS116.md."""
     page=dict(B=20,K=20,H=29,G=29,S=30,F=26,T=28,C=22)
@@ -232,6 +252,7 @@ def verify():
     for rev in (False,True):
         check(path,rev)
     unmarked(path)
+    leading_29(path)
 
 
 if __name__=='__main__':

@@ -81,7 +81,7 @@ independently of the previous seven orders.
 ## Replay
 
 Run `python3 short_labels.py`, `python3 hs_price.py` and
-`python3 expanded_prices.py --case M 545 --tight` after
+`python3 expanded_prices.py --case M 545 --tight --rows 29 37` after
 [setup](README.md). The flag is `-DQR_FIVE116`. See
 `out/replay-orders116.txt`. Examples below count queue visits
 before the optional [join-dependent test](NOJOIN38.md).

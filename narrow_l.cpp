@@ -550,6 +550,34 @@ static string unhex(const string& h) {
     return t;
 }
 
+#ifdef QR_SPAN37
+namespace span37 {
+#include "entry_span.inc"
+// A single Byte group can still run before S. Invert its zero-d
+// transitions using the number of words from both Byte groups.
+using Table=unordered_map<string,int>;
+Table preceding(const Index& rules) {
+    array<vector<string>,256> incoming;
+    for (auto& [x, group]:rules.exact)
+        for (auto& e:group) if (!e.d)
+            incoming[(unsigned char)e.y[0]].push_back(x);
+    array<vector<string>,38> layers;
+    for (auto& [q, count]:before) layers[count].push_back(q);
+    Table costs;
+    for (int i=1;i<=37;i++) for (auto& q:layers[i]) {
+        if (!costs.emplace(q,i).second || i==37) continue;
+        for (auto& x:incoming[(unsigned char)q.back()])
+            layers[i+1].push_back(x+q.substr(0,q.size()-1));
+    }
+    return costs;
+}
+bool allows(const Table& costs,const string& q,int room) {
+    auto it=costs.find(q);
+    return it!=costs.end() && it->second<=room;
+}
+}
+#endif
+
 // Header totals that leave little freedom in multibyte Byte words.
 // The label is the pair (assignment, mode), with implicit Latin-1
 // available only at the reverse end.
@@ -735,6 +763,24 @@ struct Tight {
     }
 #endif
     void follow(const string& r, State s) {
+#ifdef QR_SPAN37
+        // Before the mark, with exactly the S and final declaration
+        // left, all three d are reserved for the exit. See ENTRY_SPAN.md.
+        if (!reverse && !s.marked && s.ascii==lim.ascii && lim.d-s.d<=3 &&
+                lim.words-s.count<=37 && lim.headers-s.headers==(s.page==30 ? 24:52)) {
+            int m=lim.words-s.count;
+            if (lim.d-s.d<3 || m<15) return;
+            if (s.page==30 && !span37::allows(span37::before,r,m)) return;
+            if (finalPage && s.page==4) {
+                static const auto costs=span37::preceding(finalPage->last[4]);
+                if (!span37::allows(costs,r,m)) return;
+            }
+            if (finalPage && s.page==6) {
+                static const auto costs=span37::preceding(finalPage->last[6]);
+                if (!span37::allows(costs,r,m)) return;
+            }
+        }
+#endif
 #ifdef QR_FIVE116
         // With no excess Byte bytes only seven orders survive.
         // See ORDERS116.md for the header and consumption tests.
@@ -1290,7 +1336,9 @@ struct Tight {
                     // One lost opening also allows a Latin-1 prefix.
                     // It cannot leave 83 before ordinary Hanzi. The
                     // omitted initial Hanzi therefore still form one run.
-                    if (lim.full==6 && initialPage==29 && !lim.t && !lim.ascii &&
+                    // A preceding Byte run on 29 uses exactly the
+                    // same scalar pairs and cannot break that cover.
+                    if (lim.full==6 && initialPage==29 && !lim.ascii &&
                             lim.cells-n>lim.u-s.u-bool(common)+1) return;
                     // All omitted initial ordinary Hanzi and trailing
                     // singletons align and save all but two openings.
@@ -1352,6 +1400,11 @@ struct Tight {
 #endif
                 throw Candidate{};
             } else if (z.starts_with(e.x) && (reverse || d<lim.d)) {
+#ifdef QR_SPAN37
+                if (!reverse && e.dot && j+24==lim.headers && s.ascii==lim.ascii &&
+                        lim.d-d<=3 && lim.words-m<=37 &&
+                        !span37::allows(span37::after,z.substr(e.x.size()),lim.words-m)) return;
+#endif
                 follow(z.substr(e.x.size()),{common?common:e.mask,e.page,t.mode,j,n,m,d,
                        s.u+bool(common),extra,k,marked,s.ascii});
             }

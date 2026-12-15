@@ -154,8 +154,15 @@ def cases(level,y,*,tight=False):
     return tests,[row for row in kept if not blocked(row)]
 
 
-def search(level,y,*,tight=False):
+def search(level,y,*,tight=False,subset=None):
     tests,patterns = cases(level,y,tight=tight)
+    if subset is not None:
+        start,stop=subset
+        if not 1<=start<=stop<=len(patterns):
+            raise ValueError(f'Choose a header interval within 1 to {len(patterns)}')
+        patterns=patterns[start-1:stop]
+        # Keep a single GB control so the executable checks its input.
+        tests=tests[:1]
     flags = ['-DQR_SHORT','-DQR_HIGH','-DQR_WIDTH','-DQR_ROUND','-DQR_EXTRA',
              '-DQR_HANZI','-DQR_DEEP','-DQR_EXTEND','-DQR_SINGLE','-DQR_ORDER','-DQR_PRICE']
     if extended(level,y) or (level=='H' and y>=346):
@@ -182,11 +189,17 @@ def search(level,y,*,tight=False):
     if y>={'Q':444,'M':545,'L':657}.get(level,10000):
         flags.extend(['-DQR_SEVEN','-DQR_DIRECT17','-DQR_REACH100'])
     if y>={'Q':445,'M':545,'L':657}.get(level,10000):
-        flags.extend(['-DQR_GSC',f'-DQR_REVERSE82={y}','-DQR_MARK34','-DQR_OPENING120','-DQR_FIVE116','-DQR_NOJOIN38','-DQR_ROTATED38'])
+        flags.extend(['-DQR_GSC',f'-DQR_REVERSE82={y}','-DQR_MARK34','-DQR_OPENING120','-DQR_FIVE116','-DQR_NOJOIN38','-DQR_ROTATED38','-DQR_SPAN37'])
     if y>={'Q':445,'M':544,'L':657}.get(level,10000):
         flags.append('-DQR_CYCLIC_G')
-    traverse(tests,patterns,'expanded-'+level+str(y),flags)
-    print('Excluded',y,'for',level,flush=True)
+    tag='expanded-'+level+str(y)
+    if subset is not None:
+        tag+=f'-rows-{start}-{stop}'
+    traverse(tests,patterns,tag,flags)
+    if subset is None:
+        print('Excluded',y,'for',level,flush=True)
+    else:
+        print(f'Checked {level} {y} header rows {start} through {stop} only',flush=True)
 
 
 if __name__=='__main__':
@@ -195,14 +208,19 @@ if __name__=='__main__':
     from argparse import ArgumentParser
     parser=ArgumentParser(description=__doc__)
     parser.add_argument('--case',nargs=2,metavar=('LEVEL','PRICE'),
-                        help='Replay one exclusion after the shared prerequisites')
+                        help='Test one price after the shared prerequisites')
+    parser.add_argument('--rows',type=int,nargs=2,metavar=('FIRST','LAST'),
+                        help='Test only this inclusive range of header patterns, numbered from 1')
     parser.add_argument('--tight',action='store_true',
                         help='Apply neutral block and split-copy bounds before traversal')
     args=parser.parse_args()
     if args.case:
         level,price=args.case
-        if level not in FLOORS or price not in map(str,range(additional.FLOORS[level],FLOORS[level])):
-            parser.error('Choose a verified case from the expanded price series')
+        high={'Q':446,'L':659,'M':547,'H':349}
+        if level not in high or price not in map(str,range(additional.FLOORS[level],high[level]+1)):
+            parser.error('Choose a price in the checked arithmetic range')
+    elif args.rows:
+        parser.error('--rows requires --case')
     labels()
     closure()
     endpoint_checks()
@@ -232,11 +250,15 @@ if __name__=='__main__':
         nojoin38.verify()
         import rotated38
         rotated38.verify()
+        import entry_span
+        entry_span.verify()
     check_labels()
     check_76()
     additional.check_utf8()
     additional.check_terminals()
-    for level in FLOORS:
-        for y in range(additional.FLOORS[level],FLOORS[level]):
-            if not args.case or args.case==[level,str(y)]:
+    if args.case:
+        search(args.case[0],int(args.case[1]),tight=args.tight,subset=args.rows)
+    else:
+        for level in FLOORS:
+            for y in range(additional.FLOORS[level],FLOORS[level]):
                 search(level,y,tight=args.tight)

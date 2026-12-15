@@ -1,5 +1,12 @@
 # Smaller QR symbols with fixed bytes
 
+**[Seven exact prices by entry length](ENTRY_SPAN.md).** With
+three units of base excess and no ASCII from the dot through a
+direct ending, a lead of four to ten bytes requires 15, 19, 24,
+34, 40, 44 or 46 single-byte words respectively. These are local
+minima. The replay supplies every attaining sequence and checks
+the 664,487 states in the inverse calculation.
+
 **[The fifth ASCII rotation](ROTATED38.md).** With zero joins and
 three units of base excess, a direct exit needs 38 non-ASCII C
 words through four rotations. A fifth allows eleven. A different
