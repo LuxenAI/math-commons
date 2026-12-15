@@ -7,6 +7,14 @@ becomes [25-L](out/pulse-exit/exit-34-L-paired.png). The independent
 joint lower bound is 10,174 bits for versions 10–26. Both readers
 pass, with 34 data bits left.
 
+**[Three characters ahead in a complete QR](LEAD_THREE.md)**
+
+The [34-L](out/lead-three/three-17-L-previous.png) and
+[26-L](out/lead-three/three-17-L-paired.png) symbols preserve 504
+characters and 1,004 bytes with **37.46% less area**. Two smaller
+examples fill 21-M and 20-L with just three bits left. The
+[replay](out/replay-lead-three.txt) verifies twelve symbols.
+
 **[Every minimum destination version is exact](PAIRED_VERSIONS.md)**
 
 Changing scalar boundaries between the readers needs at least five
