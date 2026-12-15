@@ -860,6 +860,14 @@ struct Tight {
         lim=v;
         visits=0;
         precise=false;
+#ifdef QR_EXIT
+        // Closing the reverse interval requires a contiguous A1 A4
+        // before S in physical order. See REVERSE_GATE.md.
+        if (reverse && v.headers<124 && !v.d && !v.u && !v.ascii && v.cells+v.t<=13) {
+            cout<<"Headers "<<v.headers<<" reverse 1 visits 0"<<endl;
+            return;
+        }
+#endif
         try {
             search(v);
         } catch (Candidate&) {

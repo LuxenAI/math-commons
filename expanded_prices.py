@@ -11,10 +11,11 @@ from implicit_prices import FLOOR as IMPLICIT
 from prefix_price import verify as check_prefix
 from optimize import capacity
 from terminal_price import verify as check_terminal
+from reverse_gate import verify as check_reverse
 from reprice import rounded,width
 import additional
 
-FLOORS = dict(additional.FLOORS,L=647,M=534,Q=432,H=350)
+FLOORS = dict(additional.FLOORS,L=647,M=535,Q=433,H=350)
 
 def ascii_parts(y,slack):
     for other in range(slack//234+1):
@@ -88,7 +89,7 @@ def cases(level,y):
     endpoints = extended(level,y) or (level=='H' and y>=346)
     tests,patterns = additional.cases(level,y,y+1,ordered=True,
         profiles=partial(arithmetic,endpoints=endpoints),exact_loss=endpoints,
-        suffix_count=(level=='Q' and y==429),
+        suffix_count=(level=='Q' and (y==429 or y>=432)),
         prefix_price=extended(level,y),few_d=low)
     assert y<8*128
     # With t=0 and at most one d, a retained price below 128 is impossible.
@@ -130,6 +131,7 @@ if __name__=='__main__':
     check_exit()
     check_prefix()
     check_terminal()
+    check_reverse()
     additional.check_utf8()
     additional.check_terminals()
     for level in FLOORS:

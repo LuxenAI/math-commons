@@ -9,13 +9,13 @@ cases. The three remaining bit counts start from version 10 at L, M and Q.
 the grid from 57×57 to 37×37 modules. Each row asks for the fewest
 unpadded bits across inputs whose base encoding needs version 10.
 The [new proof at H](H350.md) makes 350 bits exact. The gaps at
-L, M and Q are 40, 20 and 31 bits respectively.
+L, M and Q are 40, 19 and 30 bits respectively.
 
 | Level | Version 4 capacity | Lower bound | Smallest verified example | Earlier example |
 |---|---:|---:|---:|---:|
 | L | 640 | 647 | 687 | 726 |
-| M | 512 | 534 | 554 | 608 |
-| Q | 384 | 432 | 463 | 494 |
+| M | 512 | 535 | 554 | 608 |
+| Q | 384 | 433 | 463 | 494 |
 | H | 288 | 350 | **350** | 354 |
 
 The [350-bit H example](VER10.md) uses two shared Hanzi cells
@@ -48,6 +48,10 @@ Hanzi middle dot with a single final character set and at most two
 units of non-native excess. The matching example passed both readers.
 Optimizing its full input at L takes 2,340 bits down to 937, or
 61×61 down to 41×41 modules. The table above concerns different inputs.
+
+The [reverse closure](REVERSE_GATE.md) raises the M and Q floors
+to 535 and 433 bits. It rules out a Q case that previously needed
+647,809,848 search visits.
 
 The [terminal checks](TERMINAL_PRICE.md) exclude six more bit counts.
 One L case took 537,473,525 search visits. Limiting the intermediate

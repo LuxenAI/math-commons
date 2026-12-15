@@ -56,6 +56,7 @@ python3 native_prices.py
 python3 hanzi_exit.py
 python3 prefix_price.py
 python3 terminal_price.py
+python3 reverse_gate.py
 python3 round_price.py
 python3 round_witness.py
 python3 expanded_prices.py
