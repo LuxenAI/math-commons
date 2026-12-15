@@ -7,6 +7,13 @@ becomes [25-L](out/pulse-exit/exit-34-L-paired.png). The independent
 joint lower bound is 10,174 bits for versions 10–26. Both readers
 pass, with 34 data bits left.
 
+**[Improved M, Q and H examples](TUNED.md)**
+
+A shorter exit yields 40-M → 26-M (53.27% less area), 37-Q →
+25-Q (49.72%) and 37-H → 26-H (46.22%). All eight images,
+including the L test, pass both readers. Each pair uses a fixed
+input. The inputs differ from the earlier benchmark family.
+
 **[First savings with a one-character lead](EARLIEST.md)**
 
 With a declared aligned copy for every JS word and at most one

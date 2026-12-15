@@ -1,7 +1,7 @@
 # Exact-payload QR lab
 
 For the opt-in optimizer with independent reader positions, start
-with [the 54.26% reduction](PULSE_EXIT.md), the
+with [the 54.26% reduction](PULSE_EXIT.md), the [M, Q and H examples](TUNED.md), the
 [all-mode exact fit](ALL_MODES.md), the [three-character construction](LEAD_THREE.md),
 its [seven exact fills](LEAD_THREE_EXACT.md),
 the [four-character construction](LEAD_FOUR.md),
@@ -71,6 +71,7 @@ python3 baltic.py
 python3 rate_ends.py
 python3 mixed_ratio.py
 python3 native_ratio.py
+python3 tuned.py
 python3 pulse_exit.py
 python3 pulse.py
 python3 lag_period.py
