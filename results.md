@@ -18,6 +18,8 @@ Hanzi, then one single-byte assignment with no ASCII, at least
 669 bits are necessary. Any improvement on 681 bits in this
 family must finish on ECI 22. The verifier checks the 681-bit
 control and excludes all 18 other pages through 680.
+For [the opposite order](SWAP_L.md), with the two Hanzi roles
+reversed and optional ASCII ends, at least 666 bits are necessary.
 
 **[The complete price with three units and ASCII](ASCII_DIRECT.md).**
 A direct exit at zero joins costs at least 433 bits, or 425

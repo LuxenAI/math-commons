@@ -106,6 +106,7 @@ python3 hanzi_swap.py
 python3 swap_price.py
 python3 dot_reach.py
 python3 swap_m.py
+python3 swap_l.py
 python3 phase_prices.py
 python3 hs_price.py
 python3 short_labels.py

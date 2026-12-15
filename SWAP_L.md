@@ -1,0 +1,101 @@
+# A lower bound on the C G S U order at 10-L
+
+**At least 666 bits are needed** in the [C G S U
+family](SWAP_PRICE.md) if the optimized base first fits version
+10-L. The four nonempty segments in physical order use a declared
+single-byte page, ordinary Hanzi, shared Hanzi containing a middle
+dot, and UTF-8. The same optional ASCII ends are allowed. The
+[reader contract](README.md), text, complete raw bytes and level L
+are fixed in each comparison. This is an order-specific lower bound.
+Attainment and historical priority are open.
+
+## Capacities and coverage
+
+Take x = 1,857 and z = 2,192. A counterexample needs narrow base
+price X ≥ x, middle base price Z ≤ z and expanded price Y ≤ 665.
+Use m C words, n total Hanzi cells, and b bytes in s UTF-8 scalars,
+counting only the non-ASCII words. Put N = m+2n+b and T = m+n+s.
+The [alignment proof](SWAP_PRICE.md#2-alignment-can-occur-only-on-the-outside)
+gives a strict internal lead in reverse order. The price is at least
+104 + 8(m+b) + 13n.
+
+For text without ASCII, check the Byte copy and rounded width tests
+
+    g = 8N + 24T ≥ x
+    8N + 15(N−T) − 4((g−x) mod 3) ≥ 4x − 3z.
+
+The implicit copy costs at most 8N + 12T + N−T, below x throughout.
+As in [the M calculation](SWAP_M.md), permit aligned words by
+replacing them with additional C words. If reserving a leading
+implicit Latin-1 word, decrease Y, x and z by 8, 20 and 28 before
+testing the rest. This subtracts a singleton, leaves excess
+unchanged and preserves the modulo-three calculation on the active
+part. The two runs retain 480 and 332 count profiles respectively.
+
+With ASCII allow q = 665−104−8(m+b)−13n bits for all remaining
+data and headers. Require q ≥ 8 and g+q ≥ x. This leaves 2,990
+count profiles with at least 23 C words and at most 26 UTF-8 bytes.
+The smaller of the [two implicit copy bounds](SWAP_PRICE.md#with-ascii)
+is at most 1,500 bits. The [ASCII width test](SWAP_PRICE.md#5-aligned-ends-with-arbitrary-ascii)
+therefore applies. The driver checks the table sizes against all
+counts, including the room for an extra opening next to the UTF-8
+edge.
+
+## Two ways to finish an open native block
+
+Follow the [active-run savings](SWAP_PRICE.md#3-keeping-the-two-base-prices-coupled)
+of the reverse search. At a partial path let d be the narrow
+discount already committed, f the allowed middle discount. Suppose
+the open block consists entirely of k eligible words. The previous
+relaxation deferred its whole narrow saving and retained its pure
+middle bonus. Once the UTF-8 run has been selected, test the
+following two possibilities separately.
+
+* If the block stays pure, its narrow saving is at least 3k on 20
+  or max(0,3k−4) on 29. Use the ordinary completion test with this
+  added to d. Further extensions of this block need at most three
+  middle bits per eligible word.
+* If the block becomes mixed, at least one more join on its forced
+  page is required. Reserve one join in advance, adding 24 to d
+  and 32 to f. Remove the pure bonus already included in f, six
+  on 20 or two on 29. In a mixed block the total middle credit
+  for native words is bounded by three per eligible word. The
+  reserved join cannot start a future pure Kanji block.
+
+These substitutions apply to both the ordinary and ASCII
+inequalities. In the ASCII case, for example, replacing d by
+d+24 reduces the remaining budget by 24 and replacing f by
+f+32 gives exactly the eight-bit change from removing one future
+join in the width test, before the bonus correction. A state with
+an already mixed block needs only the original test. The earlier
+UTF-8 prefix search still uses its weaker relaxation.
+
+## Final page 22
+
+Use the [synchronized circular parser](FORWARD_SWAP.md) with the
+reversed rule table. At a C state a step replaces a consumed word
+x by a singleton y at the end of the queue. This is the same
+queue operation in the working direction. Every rule is high.
+The parser checks every two-byte closure is non-native and that
+there is no three-byte closing overlap. Thus its bound on
+non-native excess can be subtracted from the remaining lead length
+to bound future eligible words. Apply it with the maximum allowed
+remaining C count. The original [pair tests](PAIR_L.md) and the
+other 18 final assignments stay in the search.
+
+## Replay
+
+Run `python3 swap_l.py` after [setup](README.md). The driver compiles
+`swap_price.cpp` with QR_SWAP_L, taking the shared parser directly
+from `forward_swap.cpp`. It checks 71 literal backwards histories
+on 22 through depth five and recovers the positive 460-bit Q
+control with discounts 98 and 186.
+
+| Case | UTF-8 byte cap | Nonempty layers | C visits | Terminal contacts |
+|---|---:|---:|---:|---:|
+| Ordinary | 22 | 39 | 19,476 | 0 |
+| Latin-1 reserved | 18 | 29 | 7,254 | 0 |
+| With ASCII | 26 | 51 | 1,510 | 0 |
+
+The [replay](out/replay-swap-l.txt) counts raw contacts before any
+final filtering. Every case finishes with zero.

@@ -148,7 +148,11 @@ struct Budget {
         return dz0-32*joins-5*excess-4*kanji;
     }
 };
+#ifdef QR_SWAP_L
+constexpr int H=45,R=60,D=400;
+#else
 constexpr int H=36,R=60,D=400;
+#endif
 int need[H][R][D],tail[H][R][D],last[H];
 long long visited=0,contacts=0;
 void prepare(int s){
@@ -180,9 +184,21 @@ void prepare(int s){
         }
     }
 }
-bool possible(const State &k,int z,int n,bool final){
-    assert(k.q.size()<R);
-    return k.dx<D && z>=(final?tail:need)[n][k.q.size()][k.dx];
+// The open native block can stay pure or become mixed. A mixed
+// continuation spends another join and loses the initial bonus.
+// Before U is finished, allowed() retains the weaker original test.
+bool possible(const State &k,int f,int n,bool final,int r){
+    if(r<0)return false;
+    assert(r<R);
+    const auto& row=(final?tail:need)[n][r];
+#ifdef QR_SWAP_L
+    int pure=k.dx+closed(k.run,k.mask);
+    if(pure<D && f>=row[pure])return true;
+    if(k.run<=0 || k.dx+24>=D)return false;
+    return f+32-(k.mask==GB?2:6)>=row[k.dx+24];
+#else
+    return k.dx<D && f>=row[k.dx];
+#endif
 }
 struct PairPrices{
     int value[25][2][256][256][2];
@@ -202,15 +218,48 @@ struct PairPrices{
         return v;
     }
 } pairs;
+#ifdef QR_SWAP_L
+// Directly reuse the circular parser, with reversed words from read().
+#include "swap_l.inc"
+void controls(){
+    long count=0;
+    auto& parser=parsers[22];
+    parser.build(C[22]);
+    auto walk=[&](auto& self,const string& q,int depth,int loss)->void{
+        assert(parser.minimum(q,depth)<=loss);
+        ++count;
+        if(depth==5)return;
+        for(auto& row:C[22])for(auto& e:row)if(e.y[0]==q.back()){
+            int d=int(e.x.size())-1-int(e.hanzi || (e.pages==SJ && e.x.size()==2));
+            self(self,e.x+q.substr(0,q.size()-1),depth+1,loss+d);
+        }
+    };
+    for(int i=128;i<256;i++)if(parser.roots[i])walk(walk,string(1,char(i)),1,1);
+    assert(count>0);
+    cerr<<"Control histories "<<count<<endl;
+}
+#endif
 void finish(const Layer &seeds,int s,int n,int page){
     auto keep=[&](const State& k,int z,int done){
-        if(!possible(k,z,n,true))return false;
+        if(!possible(k,z,n,true,k.q.size()))return false;
         int r=int(k.q.size())-pairs.price(page,1,k.q);
-        return r>=0 && z>=tail[n][r][k.dx] && done+pairs.price(page,0,k.q)<=last[n];
+        return possible(k,z,n,true,r) && done+pairs.price(page,0,k.q)<=last[n];
     };
     Layer cur;
-    for(auto &[k,z]:seeds)
-        if(k.phase==2 && keep(k,z,0))cur.emplace(k,z);
+#ifdef QR_SWAP_L
+    unordered_map<string,int> fits;
+#endif
+    for(auto &[k,z]:seeds){
+        if(k.phase!=2 || !keep(k,z,0))continue;
+#ifdef QR_SWAP_L
+        if(page==22){
+            auto [it,fresh]=fits.try_emplace(k.q,0);
+            if(fresh)it->second=parsers[page].minimum(k.q,last[n]);
+            if(!possible(k,z,n,true,int(k.q.size())-it->second))continue;
+        }
+#endif
+        cur.emplace(k,z);
+    }
     for(int m=1;!cur.empty() && m<=last[n];m++){
         visited+=cur.size();
         Layer next,done;
@@ -229,23 +278,36 @@ void finish(const Layer &seeds,int s,int n,int page){
                 if(Y<460)exit(3);
             }
         }
-        erase_if(next,[&](auto &p){return !keep(p.first,p.second,m);});
+        erase_if(next,[&](auto &p){
+            const auto& k=p.first;
+            if(!keep(k,p.second,m))return true;
+#ifdef QR_SWAP_L
+            if(page==22){
+                int r=int(k.q.size())-parsers[page].minimum(k.q,last[n]-m);
+                if(!possible(k,p.second,n,true,r))return true;
+            }
+#endif
+            return false;
+        });
         cur.swap(next);
     }
 }
 void check(const Layer &roots,int s,int first,int stop){
     prepare(s);
     Layer cur;
-    for(auto &[k,v]:roots)if(!beforeDot(k.q) && possible(k,v,0,false))cur.emplace(k,v);
+    for(auto &[k,v]:roots)if(!beforeDot(k.q) && possible(k,v,0,false,k.q.size()))cur.emplace(k,v);
     int peak=0;
     for(int n=1;!cur.empty() && n<H;n++){
         Layer next;
-        for(auto &[k,z]:cur){
+        while(!cur.empty()){
+            auto node=cur.extract(cur.begin());
+            const auto& k=node.key();
+            int z=node.mapped();
             Byte b=k.q.front();
             if(k.phase!=2)for(auto &e:S[b])put(next,k,z,e,k.phase||e.dot,false);
             if(k.phase)for(auto &e:G[b])put(next,k,z,e,2,false);
         }
-        erase_if(next,[&](auto &p){return !possible(p.first,p.second,n,false);});
+        erase_if(next,[&](auto &p){return !possible(p.first,p.second,n,false,p.first.q.size());});
         peak=max(peak,int(next.size()));
         if(last[n])for(int a=first;a<=stop;a++)if(a!=14 && a!=19 && a!=20)finish(next,s,n,a);
         cur.swap(next);
@@ -253,12 +315,16 @@ void check(const Layer &roots,int s,int first,int stop){
     assert(cur.empty());
     cout<<"UTF-8 "<<B<<" "<<s<<" peak "<<peak<<" visited "<<visited<<" terminals "<<contacts<<endl;
 }
+#ifdef QR_SWAP_L
+constexpr int bmax=32;
+#else
 constexpr int bmax=26;
-constexpr int limit=14;
-short pending[bmax+1][limit][22][D][limit];
+#endif
+constexpr int limit=bmax/2+1,residuals=bmax-bmax/4+1;
+short pending[bmax+1][limit][residuals][D][limit];
 bool allowed(const State &k,int z,int b,int s){
     if(k.dx>=D)return false;
-    assert(int(k.q.size())<=b-s && k.q.size()<22);
+    assert(int(k.q.size())<=b-s && k.q.size()<residuals);
     auto &entry=pending[b][s][k.q.size()][k.dx];
     if(z<entry[0])return false;
     int u=beforeDot(k.q);
@@ -274,7 +340,7 @@ void plan(int biggest){
             for(int r=1;r<=b-t;r++)for(int dx=0;dx<D;dx++){
                 int price=need[0][r+growth][dx];
                 if(price==INF)continue;
-                assert(price>=-3000 && price<3000 && r<22);
+                assert(price>=-3000 && price<3000 && r<residuals);
                 for(int a=0;a<=s-t;a++){
                     auto &v=pending[b][t][r][dx][a];
                     v=min(v,short(price));
@@ -284,18 +350,31 @@ void plan(int biggest){
     }
 }
 int main(int argc,char**argv){
-    assert(argc==6 || (argc==7 && string(argv[6])=="ascii"));
-    asciiEnds=argc==7;
+    assert(argc==6 || argc==7);
+    asciiEnds=argc==7 && string(argv[6])=="ascii";
     pairs.load(argv[5]);
     Y=stoi(argv[1]);
+#ifdef QR_SWAP_L
+    assert(Y==460 || (Y>=640 && Y<=681));
+    if(Y!=460){X=1857;Z=2192;}
+    if(argc==7 && !asciiEnds){
+        assert(string(argv[6])=="latin");
+        X-=20;Z-=28;
+    }
+#else
+    assert(argc==6 || asciiEnds);
     // Reserve an aligned, undeclared Latin-1 initial word.
     if(Y==554 || Y==546){X=1457;Z=1728;}
     if(Y==451 || Y==546){X-=20;Z-=28;}
     // Positive control appends one lowercase z to the U segment.
     if(asciiEnds && Y==468){X=1070;Z=1238;}
+#endif
     int biggest=stoi(argv[2]);
     assert(biggest<=bmax);
     read();
+#ifdef QR_SWAP_L
+    controls();
+#endif
     gu.add(U);gs.add(S);
     plan(biggest);
     Layer work[bmax+1][bmax/2+1];
