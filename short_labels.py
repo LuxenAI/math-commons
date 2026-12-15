@@ -6,6 +6,7 @@ from larger import TMP, tables
 def check(path, reverse):
     steps = defaultdict(set)
     first, last = defaultdict(set), defaultdict(set)
+    cheap = set()
     for row in path.read_text().splitlines():
         raw,new,page,mode,mask,hit = row.split()
         label = int(page), int(mode)
@@ -23,14 +24,14 @@ def check(path, reverse):
                 assert not int(hit)
         for i in range(1,len(x)-len(y)+1):
             if x[i:i+len(y)]==y:
-                if not reverse:
-                    eligible=len(x)==2 and (
-                        bool(int(mask)&(1<<20)) or (bool(int(mask)&(1<<29))
-                        and (0xa1<=x[0]<=0xa4 or 0xb0<=x[0]<=0xfa)))
-                    d=len(x)-1-eligible
-                    assert d>=1
-                    if d==1:
-                        assert (3<=p<=18 or 21<=p<=24) and m==4
+                eligible=len(x)==2 and (
+                    bool(int(mask)&(1<<20)) or (bool(int(mask)&(1<<29))
+                    and (0xa1<=x[0]<=0xa4 or 0xb0<=x[0]<=0xfa)))
+                d=len(x)-1-eligible
+                assert reverse or d>=1
+                if d<=1:
+                    assert (3<=p<=18 or 21<=p<=24 or (reverse and p==0)) and m==4
+                    cheap.add(label)
                 last[label].add(x[:i])
                 assert not int(hit)
         if p==29:
@@ -95,6 +96,11 @@ def check(path, reverse):
     assert not shapes[84] and not shapes[96]
     assert shapes[76] == ({"FSB","FSK","FSC"} if reverse else
                           {a+"S"+b for a in "FGT" for b in "BC"})
+    assert {code(label) for label in cheap} == ({'C','U'} if reverse else {'C'})
+    one={a for a in shapes[100] if a.endswith('C') and not a.endswith('SC')}
+    assert one and all(len(a)==4 and a[1]=='S' and a[2] in 'BGCTFK' for a in one)
+    assert {a for a in shapes[100] if a.endswith('U')} == (
+        {'FSBKU','FSKBU'} if reverse else set())
     if reverse:
         assert not shapes[80] and not shapes[92]
         assert {a.split('S')[1] for a in shapes[100] if a[1]!='S'} == {'K','B','C'}

@@ -521,3 +521,35 @@ byte, two joins, three d, seven Kanji and no ASCII, the refined
 forward search reports **39,002 visits**. A sample of the earlier
 search already exceeded three million. With just one join and
 up to 14 Kanji the refined forward count is **7,787**.
+
+## The penultimate assignment at 100
+
+In a forward R=100 interval with fewer than 87 Byte words and
+d≤2, an exit directly from S is impossible. Page 20 is excluded
+by the [Shift JIS result](SHIFT_EXIT.md), any other multibyte page
+fails by the [one-assignment test](ONE_ASSIGNMENT.md), and C needs
+three d by the [ordered passes](ROUND_PRICE.md). Hence the second
+label is S by the [label replay](short_labels.py). Reserve one d
+for the terminal word. This applies at every cell count, including
+when all native cells could be in S. At a UTF-8 start, apply the
+known-byte parser with this reserve.
+
+In either direction, if R=100 and d≤1, the terminal catalogue
+requires C or a reverse unmarked ending. The latter can only
+follow F S B K or F S K B. The [unmarked closure](SHORT_LABELS.md)
+cannot reach the dot through assignment 20. A C exit directly
+from S needs at least two d forward or five in reverse. Therefore
+the four labels have successive header totals 24, 52, 76 and
+100, with S second and C last. At full price, no native cell
+can be omitted beside either Byte endpoint. If the third label
+is Byte all native cells are in S, so require the full cell count
+there. This last test is only applied to full patterns, for which
+dominance preserves the exact count.
+
+Run `python3 short_labels.py` and the other
+[prerequisites](README.md). The interval option is
+`-DQR_SINGLE100`. The 443-Q case with one to three retained
+native cells, 28 Byte words, ten excess bytes, one join, one d,
+six Kanji and no ASCII takes 65,941,560 forward and 845,787 reverse
+visits. Reducing both the join limit and d to zero, and allowing
+13 Kanji, takes zero visits in both directions.

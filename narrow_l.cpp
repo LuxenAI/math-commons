@@ -760,6 +760,15 @@ struct Tight {
                     !toDot(r,lim.t-s.t,lim.d-s.d)) return;
 #endif
         }
+#ifdef QR_SINGLE100
+        // A direct S exit needs at least three d below 87 words.
+        if (!reverse && lim.headers==100 && lim.d<=2 && lim.words<87) {
+            if (lim.d==0) return;
+            if (!s.marked && s.headers!=24 && s.page!=30) return;
+            if (s.headers<100 && s.d==lim.d) return;
+            if (s.headers==24 && s.page==26 && !toDot(r,lim.t-s.t,lim.d-s.d-1)) return;
+        }
+#endif
         if (needsKanji() && s.page==26) {
             // Reserve one d for the terminal. All S cells come before K.
             if (lim.d<=s.d || !toDot(r,lim.t-s.t,lim.d-s.d-1)) return;
@@ -1048,6 +1057,14 @@ struct Tight {
             int n=s.pairs+(!e.byte), m=s.count+e.byte;
             if (d>lim.d || k>lim.k || n>lim.cells || m>lim.words) return;
 #ifdef QR_REVPAIR
+#ifdef QR_SINGLE100
+            if (lim.headers==100 && lim.d<=1) {
+                if (j==52 && e.page!=30) return;
+                if (j==76 && (!s.marked || (e.byte && lim.full==1 && n!=lim.cells))) return;
+                if (j==100 && (e.page==0 || e.page==20 || e.page>=25)) return;
+                if (j!=24 && j!=52 && j!=76 && j!=100) return;
+            }
+#endif
             if (needsKanji()) {
                 if (j==52 && (e.page!=30 || n>3)) return;
                 if (j==76 && (t.mode!=8 || !s.marked)) return;
