@@ -1,5 +1,13 @@
 # Smaller QR symbols with fixed bytes
 
+**[All four minimum prices at the first two-version drops](GAP_LMQ.md)**
+
+At the smallest excess of bytes over scalars allowing each drop,
+the verified paired minima are 1,852 bits at L, 1,449 at M,
+1,931 at Q and 4,765 at H. At H, [499 scalars and 538
+bytes](GAP_H_SHORT.md) are necessary and sufficient to attain this
+price. All four pairs passed both readers.
+
 **[Sharp 4,765-bit price at 26-H](GAP_H.md)**
 
 At the smallest byte gap for a two-version drop at H, the

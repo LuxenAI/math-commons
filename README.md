@@ -1,5 +1,8 @@
 # Exact-payload QR lab
 
+The [four minimum prices](GAP_LMQ.md) at these two-version
+thresholds range from 1,449 to 4,765 bits. The [shortest
+optimal H example](GAP_H_SHORT.md) uses 499 scalars.
 The [26-H price bound](GAP_H.md) settles the last bit with a
 parity check at the minimum two-version byte gap.
 
@@ -95,6 +98,8 @@ python3 gap_savings.py
 python3 gap_versions.py
 python3 gap_two.py
 python3 gap_h.py
+python3 gap_h_short.py
+python3 gap_lmq.py
 python3 verify_gap.py
 python3 short_lead.py
 python3 short_prices.py
