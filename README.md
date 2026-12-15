@@ -68,6 +68,7 @@ python3 queue_meet.py
 python3 boundary_example.py
 python3 paired_bits.py
 python3 multi_lead.py
+python3 zero_blocks.py
 python3 one_productive.py
 python3 earliest_dp.py
 python3 earliest.py

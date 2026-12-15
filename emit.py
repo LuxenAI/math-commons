@@ -1,6 +1,7 @@
 """Encode supplied Model 2 segments, then verify the actual PNG with two readers."""
 from importlib.metadata import version as package_version
 from io import BytesIO
+from itertools import zip_longest
 import json
 from pathlib import Path
 import subprocess
@@ -69,6 +70,35 @@ def stream(version, segments):
     return bits
 
 
+def _codewords(bits, blocks):
+    """Interleave QR data and Reed-Solomon parity, including all-zero blocks."""
+    chunks = []
+    offset = 0
+    for block in blocks:
+        end = offset+block.data_count
+        chunks.append(bits.buffer[offset:end])
+        offset = end
+    if len(bits)!=8*offset:
+        raise ValueError('Data length does not match the QR block layout')
+    if all(map(any,chunks)):
+        return util.create_bytes(bits,blocks)
+
+    # qrcode's polynomial division calls glog(0) for a zero dividend.
+    # Its remainder is exactly zero. Encode the other blocks independently.
+    parity = []
+    for data,block in zip(chunks,blocks,strict=True):
+        n = block.data_count
+        if not any(data):
+            parity.append([0]*(block.total_count-n))
+        else:
+            part = util.BitBuffer()
+            for byte in data:
+                part.put(byte,8)
+            parity.append(util.create_bytes(part,[block])[n:])
+    return [x for group in (chunks,parity) for column in zip_longest(*group)
+            for x in column if x is not None]
+
+
 def _make(bits, level, version):
     ec = LEVELS[level]
     blocks = base.rs_blocks(version, ec)
@@ -80,7 +110,7 @@ def _make(bits, level, version):
     for i in range((cap - len(bits)) // 8):
         bits.put(0x11 if i % 2 else 0xec, 8)
     qr = qrcode.QRCode(version=version, error_correction=ec, box_size=BOX, border=BORDER)
-    qr.data_cache = util.create_bytes(bits, blocks)
+    qr.data_cache = _codewords(bits, blocks)
     qr.make(fit=False)
     buf = BytesIO()
     qr.make_image().save(buf, format='PNG')
