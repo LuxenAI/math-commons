@@ -1,5 +1,8 @@
 # Long price envelope, conditional arithmetic
 
+For the proved result using a different argument see [LONG_PRICES.md](LONG_PRICES.md).
+This file records an earlier approach.
+
 Run `python3 -B envelope.py` from this directory. Python's standard library
 and `mappings.py` suffice. Assertions must be enabled. The script checks a
 reduction and explicit finite sublemmas. The outstanding inputs at the end

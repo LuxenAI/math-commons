@@ -42,7 +42,15 @@ static string unhex(const string& h) {
         t+=char(stoi(h.substr(i,2),nullptr,16));
     return t;
 }
-static int header(int m) {return m==13 ? 16 : 12;}
+#if defined(QR_MIXED)
+constexpr int scale=5, seamPrice=369, native=12, hanzi=16, byteHeader=12;
+#elif defined(QR_MIDDLE)
+constexpr int scale=5, seamPrice=395, native=14, hanzi=18, byteHeader=20;
+#else
+constexpr int scale=4, seamPrice=369, native=12, hanzi=16, byteHeader=12;
+#endif
+constexpr int runPrice=8*(scale-1), change=native+12;
+static int header(int m) {return m==13 ? hanzi : m==8 ? native : byteHeader;}
 static int body(const Edge& t) {return t.mode==4 ? 8*int(t.y.size()) : 13;}
 static int price(const State& s,const Edge& t) {
     return body(t)+(s.page==t.page && s.mode==t.mode?0:header(t.mode))
@@ -78,11 +86,11 @@ struct Search {
                 if(!s.page && t.page) continue;
                 int open=(s.page!=t.page && t.page ? 12 : 0)
                      + (s.page!=t.page || s.mode!=t.mode ? header(t.mode) : 0);
-                if(t.price+open<=room && 4*open<=left) return true;
+                if(t.price+open<=room && scale*open<=left) return true;
             }
             return false;
         }
-        if(s.r.size()<=3 && (s.page==0 || left<(dir>0?96:48)) &&
+        if(s.r.size()<=3 && (s.page==0 || left<scale*(dir>0?change:byteHeader)) &&
            (s.page==0 || (s.page>=3 && s.page<=18) || (s.page>=21 && s.page<=24))) {
             const auto& tab=same[s.page];
             auto it=tab.find(s.r);
@@ -95,7 +103,7 @@ struct Search {
     using Row=unordered_map<State,int,Hash>;
     vector<Row> rows;
     // Past this point the unbounded calculation tracks only p modulo 8.
-    static constexpr int seam=369;
+    static constexpr int seam=seamPrice;
     array<Row,8> reached;
     deque<tuple<State,int,int>> pending;
     using Terminal=array<int,6>;
@@ -124,12 +132,12 @@ struct Search {
         int need=8*((int(s.r.size())+1)/2);
         if(!s.dot) {
             if(s.page==0) return;
-            int open=13+(s.page==30?0:28);
+            int open=13+(s.page==30?0:12+hanzi);
             need=max(need,open+(strong && dir<0?96:80));
-            if (f+4*open-40+((strong || dir>0)?96:48)>budget) return;
+            if (f+scale*open-(16+runPrice)+scale*((strong || dir>0)?change:byteHeader)>budget) return;
         } else if(!can_end.contains(s.page)) {
-            int extra=dir>0?24:12;
-            if(f+4*extra>budget) return;
+            int extra=dir>0?change:byteHeader;
+            if(f+scale*extra>budget) return;
             need+=extra;
         }
         if((!periodic && p+need>cap) ||
@@ -155,14 +163,14 @@ struct Search {
         int c=p+step;
         if(!periodic && c>cap) return;
         Mask common=s.mask&t.mask;
-        int g=f+4*step-8*int(t.y.size())-(common?0:24);
+        int g=f+scale*step-8*int(t.y.size())-(common?0:runPrice);
         assert(g>=f);
         if(g>budget) return;
         string z=s.r+t.y;
         bool hit=s.dot||t.dot;
         if(t.x.size()>=z.size()) {
             if(hit && t.x.starts_with(z))
-                terminals.insert({c,3*c-g,s.first,t.mode,int(z==t.x),int(!s.crossed)});
+                terminals.insert({c,(scale-1)*c-g,s.first,t.mode,int(z==t.x),int(!s.crossed)});
         } else if(z.starts_with(t.x)) {
             put(c,g,{z.substr(t.x.size()),common?common:t.mask,t.page,t.mode,
                      s.first,hit,s.crossed});
@@ -194,7 +202,7 @@ struct Search {
             int p=body(t)+header(t.mode)+(t.page?12:0);
             assert(!t.dot && !r.empty());
             bool cross=t.y.size()-t.x.size()!=r.size();
-            put(p,4*p-24-8*int(t.y.size()),{r,t.mask,t.page,t.mode,t.mode,false,cross});
+            put(p,scale*p-runPrice-8*int(t.y.size()),{r,t.mask,t.page,t.mode,t.mode,false,cross});
         }
         for(int p=0;p<=cap;++p) {
             visited+=rows[p].size();

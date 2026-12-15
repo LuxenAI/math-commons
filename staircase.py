@@ -78,7 +78,7 @@ def infinite(terms):
     print('All long ceilings proved by steps of 8 in Y and 32 in X')
 
 
-def declared(s,raw,initial,excess=2):
+def declared(s,raw,initial,excess=2,wide=False):
     # A base spelling of the cycle must start declared. The implicit
     # options for U+0637 and then U+00B7 fail the raw prefix.
     row={(0,initial,4 if initial else 0):0}
@@ -93,7 +93,7 @@ def declared(s,raw,initial,excess=2):
                     if not a:
                         continue
                     data=8*len(word) if b==4 else 13
-                    head=16 if b==13 else 12
+                    head=({4:20,8:16,13:20} if wide else {4:12,8:12,13:16})[b]
                     price=v+data+12*(e!=a)+head*(e!=a or m!=b)
                     k=(q,a,b)
                     nxt[k]=min(nxt.get(k,10**9),price)

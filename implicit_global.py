@@ -2,6 +2,7 @@
 
 Run python3 -B implicit_global.py for 4Y-X >= 524 with both prices narrow.
 Add --wide for 5Y-X >= 751 with Y middle and X wide instead.
+Add --mixed for 5Y-X >= 625 with Y narrow and X wide instead.
 """
 from argparse import ArgumentParser
 from collections import defaultdict
@@ -45,6 +46,7 @@ class Prices:
 
 NARROW = Prices(4, 12, 16, 12, 3, 524, 221)
 WIDE = Prices(5, 20, 18, 14, 4, 751, 314)
+MIXED = Prices(5, 20, 16, 12, 4, 625, 261)
 
 
 def weight(word):
@@ -220,4 +222,6 @@ if __name__ == '__main__':
         raise RuntimeError('Run with assertions enabled')
     parser = ArgumentParser(description=__doc__)
     parser.add_argument('--wide', action='store_true', help='use middle Y and wide X')
-    verify(WIDE if parser.parse_args().wide else NARROW)
+    parser.add_argument('--mixed', action='store_true', help='use narrow Y and wide X')
+    args=parser.parse_args()
+    verify(WIDE if args.wide else MIXED if args.mixed else NARROW)

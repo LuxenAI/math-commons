@@ -8,9 +8,10 @@ a Hanzi cell outside the strict base table, the following hold.
 | Count widths for Y | Count widths for X | Bound | Replay |
 |---|---|---|---|
 | 1–9 | 1–9 | **4Y − X ≥ 524** | `python3 -B implicit_global.py` |
+| 1–9 | 27–40 | **5Y − X ≥ 625** | `python3 -B implicit_global.py --mixed` |
 | 10–26 | 27–40 | **5Y − X ≥ 751** | `python3 -B implicit_global.py --wide` |
 
-There is no cutoff on Y. Both proofs allow extra guesses and work with
+There is no cutoff on Y. All three proofs allow extra guesses and work with
 relaxed count limits. The last paragraph also handles Byte count splits.
 
 ## Lag
@@ -67,7 +68,7 @@ adjusted charge is nonnegative.
 
 Retain the interval above. Drop ASCII costs and reserve R. Charge each
 remaining mode change the minimum additional header. A violation
-leaves at most 459 or 660 for the adjusted units, mode changes and
+leaves at most 459, 544 or 660 for the adjusted units, mode changes and
 saved starts. Take the first charged unit pushing this sum above the
 left cap, or the last unit if it never does. Its preceding prefix fits
 the left cap. Its following suffix fits the right cap by subtracting
@@ -85,6 +86,11 @@ possible.
 | Shift JIS | 30,319 | 3,332 | 30,319 | 5,100 |
 | Latin-1 | 479,146 | 319,789 | 427,964 | 694,070 |
 
+The mixed run uses the right column for S, J, C and W, with R = 80,
+additional headers costing at least 60 and caps of 261 and 282.
+Shift JIS reaches 5,401 forward and 1,731 reverse residuals, Latin-1
+63,424 and 86,155.
+
 ## Byte count overflow
 
 Let h count native cells, B Byte segments, t two-byte Byte units, a
@@ -101,4 +107,4 @@ scalar. Thus `N=2h+2t+a+g+L ≤ 5h+4t+B+u+L`, giving at least
 `R+CN/5`. If M is the first Byte count overflow, splitting before it
 at scalar boundaries costs at most `(J−12)N/(M−4)` in extra headers,
 with the same assignment. For N ≥ M the remainder already exceeds
-the target in both bands.
+the target in all three cases.
