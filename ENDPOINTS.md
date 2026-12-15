@@ -876,3 +876,23 @@ after [setup](README.md). The recorded run used the checks
 through [PRE30](PRE30.md). Later necessary conditions can
 reduce the visit totals. No count of visits alone is an
 exclusion. The replay must finish with every case closed.
+
+## Excluding 446 bits at Q
+
+**A version 10-Q base requires at least 447 expanded bits.**
+The [460-bit input](HANZI_SWAP.md) still gives the upper bound
+under the same text, byte and correction-level contract.
+
+At 446 the slack is 1,762 points. The 38,196 arithmetic profiles
+reduce to 3,560 ordered patterns and 98 GB cases with the tight
+checks. Both directions passed, with 461,005,795 forward visits,
+551,364,794 reverse visits and six exact Byte-count rechecks.
+The [replay](out/replay-Q446.txt) includes both Byte prefix checks
+and all GB cases. Regeneration matched the ordered pattern lists
+for rows 1–816, row 817 and the remainder. The middle row alone
+used 9,969,799 forward and 11,279,267 reverse visits.
+
+Run `python3 expanded_prices.py --case Q 446 --tight` after the
+[prerequisites](README.md). The recorded parts use different
+subsets of the current pruning rules. The visit counts can decrease
+when applying them all.

@@ -236,8 +236,8 @@ The same example costs 1,014 bits at L, M and Q.
 encoders preserve the same 32 scalars and 49 bytes. The base needs
 1,230 bits in version 10. The expanded plan places ordinary Hanzi
 before the shared dot and fits version 5. The [four-segment proof](SWAP_PRICE.md)
-makes 460 exact for this order even with ASCII at both ends. The [overall lower bound](ENDPOINTS.md#excluding-445-bits-at-q)
-is 446 bits across all inputs with this base version and level.
+makes 460 exact for this order even with ASCII at both ends. The [overall lower bound](ENDPOINTS.md#excluding-446-bits-at-q)
+is 447 bits across all inputs with this base version and level.
 Exchanging the two Hanzi segments gives a [lower bound of 483
 bits](REVERSE_HANZI.md), a penalty of at least 23 bits across the
 two families. At H this second order cannot fit version 5.
@@ -322,7 +322,7 @@ L, M and Q are 24, 9 and 15 bits respectively.
 |---|---:|---:|---:|---:|
 | L | 640 | 659 | 681 | 684 |
 | M | 512 | 546 | 554 | 608 |
-| Q | 384 | 446 | 460 | 463 |
+| Q | 384 | 447 | 460 | 463 |
 | H | 288 | 350 | **350** | 354 |
 
 The [350-bit H example](VER10.md) uses two shared Hanzi cells
