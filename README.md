@@ -48,6 +48,7 @@ python3 period_h.py
 python3 period_q15.py
 python3 period_q14.py
 python3 period_43.py
+python3 period_43_counts.py
 python3 quote_threshold.py
 python3 period_q.py
 python3 period_q12.py

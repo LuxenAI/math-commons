@@ -4,6 +4,13 @@
 Select a price to see its verified H symbols. The 16 examples
 cover every attainable cell across the three count widths.
 
+**[Exact savings by count through 43 bits of excess](PERIOD_43_COUNTS.md)**
+For t ≥ 9 the greatest saving by a minimizing plan is 263
+when t has remainder two modulo three and 260 otherwise. At t=16
+a [385-bit candidate](out/period-43-counts/before.png) admits a
+[382-bit replacement](out/period-43-counts/after.png) at t=15.
+The level Q symbol falls from version 5 to 4.
+
 **[Three bits save a version at 146 thresholds](QUOTE_THRESHOLD.md)**
 The same quotation-mark move takes a [33×33 level M symbol](out/quote-threshold/3M-before.png)
 to [29×29](out/quote-threshold/3M-after.png), removing 22.77%
