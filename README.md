@@ -48,6 +48,7 @@ python3 narrow_more.py
 python3 widths.py
 python3 reprice.py
 python3 neutral_blocks.py
+python3 split_copy.py
 python3 queue_prices.py
 python3 additional.py
 python3 hanzi_closure.py

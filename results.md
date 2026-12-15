@@ -7,6 +7,12 @@ applied at most once. Four version 10-H examples attain equality.
 The bound also removes 1,819 of 17,910 candidate profiles at 656-L
 even without knowing the switches. Historical priority is unverified.
 
+**[Reopening Byte after a digit run](SPLIT_COPY.md).** The number
+of extra openings is bounded by both the neutral segment count and
+the number of joins plus remaining Byte ASCII. Five examples attain
+the bound. Combined with the width test this removes 6,039 of 27,322
+profiles at the candidate price of 444 bits at Q.
+
 **[681 bits for a version 10-L input](681_L.md).** At level L,
 the same 53 characters and 83 bytes fit in a 37×37 expanded symbol.
 The optimized base needs 57×57. Its width-specific prices are

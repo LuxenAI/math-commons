@@ -61,7 +61,17 @@ def endpoint_checks():
     print('Digit barrier and reverse endpoints checked')
 
 
-def arithmetic(level,y,*,endpoints=False):
+def split_cap(g, x, u, a, other, paid, mode):
+    """Maximum base Kanji count, negative if no spelling. See SPLIT_COPY.md."""
+    q = 2 if mode==3 else int(mode>0)
+    extra = min(q,u+other)
+    margin = g-x-8*a+paid+12*extra
+    if margin < 0:
+        return -1
+    return min((g-x)//3+u+a, margin//3+u+other-extra)
+
+
+def arithmetic(level,y,*,endpoints=False,tight=False):
     x,z=capacity(9,level)+1,capacity(10,level)
     slack=50*y-11*(8*((x+7)//8))-6*(4*x-3*z)-5642
     assert slack<=1662 and 4*y-8*((x+7)//8)<IMPLICIT and 8*y<5*x
@@ -99,8 +109,15 @@ def arithmetic(level,y,*,endpoints=False):
                             # Two omitted Hanzi openings also omit two cells
                             # unless a neutral segment separates equal labels.
                             assert not mode or s<1200
+                            if tight:
+                                if explicit_required and rounded(total,eligible,g,x,a//5)<4*x-3*z:
+                                    continue
+                                k=split_cap(g,x,u,a,other,paid,mode)
+                                if k<0:
+                                    continue
                             counts[("mixed" if mode and other else str(mode)),a>4]+=1
-                            yield j,h,t,u,d,b,g,s,a,mode
+                            row=(j,h,t,u,d,b,g,s,a,mode)
+                            yield row+(k,) if tight else row
     print(level,y,slack,counts,flush=True)
 
 
@@ -112,11 +129,11 @@ def forced(level,y):
     return y>={'L':649,'M':537,'Q':437}.get(level,10000)
 
 
-def cases(level,y):
+def cases(level,y,*,tight=False):
     low = y >= {"L":645,"M":532,"Q":431}.get(level,10000)
     endpoints = extended(level,y) or (level=='H' and y>=346)
     tests,patterns = additional.cases(level,y,y+1,ordered=True,
-        profiles=partial(arithmetic,endpoints=endpoints),exact_loss=endpoints,
+        profiles=partial(arithmetic,endpoints=endpoints,tight=tight),exact_loss=endpoints,
         suffix_count=(level=='Q' and (y==429 or y>=432)),
         prefix_price=extended(level,y),few_d=low,force88=forced(level,y),
         single104=y>={'L':653,'M':541,'Q':439}.get(level,10000))
@@ -136,8 +153,8 @@ def cases(level,y):
     return tests,[row for row in kept if not blocked(row)]
 
 
-def search(level,y):
-    tests,patterns = cases(level,y)
+def search(level,y,*,tight=False):
+    tests,patterns = cases(level,y,tight=tight)
     flags = ['-DQR_SHORT','-DQR_HIGH','-DQR_WIDTH','-DQR_ROUND','-DQR_EXTRA',
              '-DQR_HANZI','-DQR_DEEP','-DQR_EXTEND','-DQR_SINGLE','-DQR_ORDER','-DQR_PRICE']
     if extended(level,y) or (level=='H' and y>=346):
@@ -174,6 +191,8 @@ if __name__=='__main__':
     parser=ArgumentParser(description=__doc__)
     parser.add_argument('--case',nargs=2,metavar=('LEVEL','PRICE'),
                         help='Replay one exclusion after the shared prerequisites')
+    parser.add_argument('--tight',action='store_true',
+                        help='Apply neutral block and split-copy bounds before traversal')
     args=parser.parse_args()
     if args.case:
         level,price=args.case
@@ -199,4 +218,4 @@ if __name__=='__main__':
     for level in FLOORS:
         for y in range(additional.FLOORS[level],FLOORS[level]):
             if not args.case or args.case==[level,str(y)]:
-                search(level,y)
+                search(level,y,tight=args.tight)

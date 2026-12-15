@@ -42,8 +42,9 @@ def cases(level, start=None, stop=None, *, ordered=None, profiles=arithmetic,
     tests = set()
     prices = range(start or PREVIOUS[level],stop or FLOORS[level])
     assert prices
-    for j,h,t,u,d,b,g,s,a,mode in chain.from_iterable(profiles(level,y) for y in prices):
-        k = (g-x)//3+u+a
+    for row in chain.from_iterable(profiles(level,y) for y in prices):
+        j,h,t,u,d,b,g,s,a,mode = row[:10]
+        k = row[10] if len(row)==11 else (g-x)//3+u+a
         if mode and s>=800 and j>=92:
             # A neutral segment between equal labels can disappear
             # with a 16-bit opening while keeping all the Hanzi words.
