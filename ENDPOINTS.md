@@ -553,3 +553,21 @@ native cells, 28 Byte words, ten excess bytes, one join, one d,
 six Kanji and no ASCII takes 65,941,560 forward and 845,787 reverse
 visits. Reducing both the join limit and d to zero, and allowing
 13 Kanji, takes zero visits in both directions.
+
+## Excluding 655 bits at L
+
+The general version 10-L minimum is at least **656 bits**.
+The [681-bit example](681_L.md) leaves a 25-bit gap. At 655,
+14,695 profiles reduce to 1,399 patterns. The first 18 were
+checked before adding the [112-bit layout restriction](#reserving-enough-for-the-last-assignment-at-112).
+The other 1,381 were checked with the forward restriction. Both
+blocks together match the regenerated ordered inputs in full.
+Every pattern passed in both directions, both Byte prefixes passed
+and all 255 GB tests passed. The GB case with 27 cells, no
+excess Byte length, four allowed joins, 13 d, seven Kanji and
+28 singletons took 97,941,735 prefix and 56,027,919 suffix visits.
+
+See `out/replay-L655.txt`. Use
+`python3 expanded_prices.py --case L 655` after the
+[prerequisites](README.md) for a single replay using the latest
+restrictions throughout.

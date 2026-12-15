@@ -8,7 +8,7 @@ singletons with one more native pair in the segment lengths saves
 three bits on a different input. The [24-character proof](PREFIX_24.md)
 allows every completion of those characters and the first 48
 bytes with a version 10-L base. The general minimum lies between
-655 and 681 bits.
+656 and 681 bits.
 
 **[554 bits for a version 10-M input](554_M.md).** Fixing 16
 characters and 32 bytes already forces the full 554-bit price if
@@ -118,11 +118,11 @@ cases. The three remaining bit counts start from version 10 at L, M and Q.
 the grid from 57×57 to 37×37 modules. Each row asks for the fewest
 unpadded bits across inputs whose base encoding needs version 10.
 The [new proof at H](H350.md) makes 350 bits exact. The gaps at
-L, M and Q are 26, 10 and 17 bits respectively.
+L, M and Q are 25, 10 and 17 bits respectively.
 
 | Level | Version 4 capacity | Lower bound | Smallest verified example | Earlier example |
 |---|---:|---:|---:|---:|
-| L | 640 | 655 | 681 | 684 |
+| L | 640 | 656 | 681 | 684 |
 | M | 512 | 544 | 554 | 608 |
 | Q | 384 | 443 | 460 | 463 |
 | H | 288 | 350 | **350** | 354 |
