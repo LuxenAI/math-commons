@@ -43,7 +43,8 @@ Indeed even C=393 cannot accommodate that X. The next full step
 required by X is therefore covered by the theorem.
 
 The third row is attained at t=3. It does not assert attainability
-separately at every count in that group. Each example has Y=8n+113.
+separately at every count in that group.
+The [next refinement](PERIOD_FOUR.md) treats t ≥ 4. Each example has Y=8n+113.
 The unbounded statement is mathematical. A physical encoding past
 version 9 requires repricing at its own widths.
 

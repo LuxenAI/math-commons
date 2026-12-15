@@ -13,6 +13,14 @@ input with the same strict minimum of 1,256 bits needs
 The [text-only comparisons](PRIOR.md#ten-inputs-at-the-m-q-and-l-boundaries)
 check the two examples that fit 3-L and eight other inputs.
 
+**[449 bits at four or more extra Byte bytes](PERIOD_FOUR.md)**
+For strict version 8-L, t ≥ 4 requires at least 449 bits.
+The [449-bit example](out/period-four/449-expanded.png) takes a
+[1,264-bit strict input](out/period-four/449-strict.png) from
+49×49 to 33×33 at L. More generally, every narrow ceiling C ≥ 401
+gives sharp maxima 32n−80 for X and 24n−193 for X−Y,
+where n = floor((C−113)/8).
+
 **[A sharp lower bound for 7-M to 3-M](PERIOD_M.md)**
 Only t=1, 2 or 3 can occur. At the first two counts, at least
 342 bits are necessary. At the third the floor is 350.
