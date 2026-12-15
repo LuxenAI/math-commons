@@ -9,7 +9,8 @@ The same example costs 1,014 bits at L, M and Q.
 **[460 bits for a version 10-Q input](HANZI_SWAP.md).** The two
 encoders preserve the same 32 scalars and 49 bytes. The base needs
 1,230 bits in version 10. The expanded plan places ordinary Hanzi
-before the shared dot and fits version 5. The [new lower bound](EXTENDED_SLACK.md)
+before the shared dot and fits version 5. The [four-segment proof](SWAP_PRICE.md)
+makes 460 exact for this order without ASCII. The [overall lower bound](EXTENDED_SLACK.md)
 is 438 bits across all inputs with this base version and level.
 
 **[A sharp grid bound for the Shift JIS crossing](SHIFT_PREFIX.md).**
