@@ -73,3 +73,25 @@ words, 14 excess Byte bytes, no joins, three d and no ASCII.
 The forward run needed 58,032,943 visits. The reverse direction is
 excluded immediately. The [best examples](VER10.md) are still
 687 bits at L and 463 at Q.
+
+## A final Kanji segment at 535-M
+
+After the dot, move in reverse from S into Byte on a page other
+than 20, with exactly 24 bits still to spend. If a native segment
+is still necessary it can only be a final Kanji segment. Opening
+a different Hanzi assignment costs 28. Staying on 29 and changing
+to Hanzi costs 16 and leaves eight unusable bits. Neither a new
+declaration nor an unmarked Latin-1 run can cost eight bits.
+
+In physical order the only Kanji terminal leaves AF. No two-byte
+Shift JIS word begins with AF. ASCII cannot rotate it. Therefore
+**at most one more native cell** can be retained. The last-group
+checker verifies these facts directly on the catalogue.
+
+At 535-M this eliminates the expensive branch of a 100-bit
+pattern with at least five of seven native cells, 35 Byte words,
+eight excess Byte bytes, no ASCII or joins, at most two d and
+two Kanji. The reverse run finished in 9,460,275 visits. The
+whole exclusion used 3,786 profiles, 324 patterns in both
+directions and 70 GB tests. The minimum at M is now at least
+536 bits. The best verified example uses 554.

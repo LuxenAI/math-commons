@@ -41,6 +41,11 @@ def verify():
     rev=reverse_seed(shared)
     fees=predecessors(shared)
     assert roots=={20:{b'\xaf',b'\xbd'},26:set(),28:set(),29:{b'\x82'}}
+    # If the terminal segment itself uses Kanji, only the aligned
+    # lead AF can result and no Kanji word begins there.
+    assert {x[len(y):] for row in moves[20].values() for x,y in row
+            if len(y)==2 and len(x)>2 and x.startswith(y)}=={bytes([0xaf])}
+    assert all(len(y)==1 for _,y in moves[20][0xaf])
     for page,start in roots.items():
         seen=set(start)
         todo=list(start)

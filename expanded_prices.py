@@ -16,7 +16,7 @@ from last_group import verify as check_last
 from reprice import rounded,width
 import additional
 
-FLOORS = dict(additional.FLOORS,L=648,M=535,Q=434,H=350)
+FLOORS = dict(additional.FLOORS,L=648,M=536,Q=434,H=350)
 
 def ascii_parts(y,slack):
     for other in range(slack//234+1):

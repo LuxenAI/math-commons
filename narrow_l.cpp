@@ -743,6 +743,12 @@ struct Tight {
             int d=s.d+e.d, k=s.k+e.k;
             int n=s.pairs+(!e.byte), m=s.count+e.byte;
             if (d>lim.d || k>lim.k || n>lim.cells || m>lim.words) return;
+#ifdef QR_DROP
+            // With 24 bits remaining a final Kanji segment can retain
+            // only one word. AF is its only possible lead in physical order.
+            if (reverse && s.page==30 && s.marked && change && e.byte && e.page!=20
+                    && room==24 && n+1<lim.minimum) return;
+#endif
             if (n<lim.minimum && e.byte && j+12>lim.headers) return;
             if (n<lim.minimum && e.byte && e.page!=20 && e.page!=29 && j+24>lim.headers) return;
             if (j==lim.headers && !reverse && (e.page==30 || e.page==26 || e.page==28 || t.mode==8)) return;
