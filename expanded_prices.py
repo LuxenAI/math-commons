@@ -181,6 +181,8 @@ def search(level,y,*,tight=False):
         flags.extend(['-DQR_SIX','-DQR_FOUR116','-DQR_REVPAIR','-DQR_LAYOUT112','-DQR_SINGLE100','-DQR_FREE_G','-DQR_ASCII_BK'])
     if y>={'Q':444,'M':545,'L':657}.get(level,10000):
         flags.append('-DQR_SEVEN')
+    if y>={'Q':445,'M':545,'L':657}.get(level,10000):
+        flags.append('-DQR_GSC')
     if y>={'Q':445,'M':544,'L':657}.get(level,10000):
         flags.append('-DQR_CYCLIC_G')
     traverse(tests,patterns,'expanded-'+level+str(y),flags)
@@ -215,6 +217,9 @@ if __name__=='__main__':
     phase_prices.verify()
     hs_price.verify()
     cyclic_g.verify()
+    if not args.case or int(args.case[1]) >= {'Q':445,'M':545,'L':657}.get(args.case[0],10000):
+        import gsc_price
+        gsc_price.verify()
     check_labels()
     check_76()
     additional.check_utf8()

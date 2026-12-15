@@ -1330,6 +1330,14 @@ struct Tight {
             return;
         }
 #endif
+#ifdef QR_GSC
+        // Forward H S C with aligned endpoints, see GSC_PRICE.md.
+        if (!reverse && v.headers==80 && v.d<20 &&
+                80+13*v.cells+8*v.words<649) {
+            cout<<"Headers 80 reverse 0 visits 0"<<endl;
+            return;
+        }
+#endif
 #ifdef QR_CYCLIC_G
         // With at most four d and fewer than 87 words, the final
         // singleton page needs three d. See CYCLIC_G.md.

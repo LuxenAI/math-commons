@@ -1,5 +1,12 @@
 # Smaller QR symbols with fixed bytes
 
+**[649 bits for three declared segments](GSC_PRICE.md).** With ordinary
+Hanzi first, then shared Hanzi carrying a middle dot and finally
+one single-byte page, the least narrow price is 649 bits. The example
+keeps 58 characters and 79 bytes. A version 10 base raises the bound
+to 665 bits for that order. Changing the first segment to Byte on the
+same assignment allows a different 374-bit example.
+
 **[A sharp bound for mixed Numeric and Alphanumeric blocks](NEUTRAL_BLOCKS.md).**
 Each adjacent switch in the middle-width base optimum raises the lower
 bound on that price by eight bits, with a one-bit rounding adjustment
