@@ -29,6 +29,14 @@ The [449-bit example](out/period-four/449-expanded.png) takes a
 gives sharp maxima 32n−80 for X and 24n−193 for X−Y,
 where n = floor((C−113)/8).
 
+**[Ten equality prices with no extra Byte bytes](PERIOD_ZERO.md)**
+For t=0 and X ≥ 360 the sharp bound is **4Y−X ≥ 539**.
+The only ties are 608 through 680 in steps of eight. At strict
+8-L a separate calculation proves a sharp **456-bit** minimum
+for t=0. Its [1,264-bit strict symbol](out/period-zero/456-L-strict.png)
+and [456-bit expanded symbol](out/period-zero/456-L-expanded.png)
+pass both readers.
+
 **[Exactly sixteen prices reach the five-extra-byte bound](PERIOD_FIVE.md)**
 With t=5 and X ≥ 357 the sharp bound is **4Y−X ≥ 535**.
 Equality occurs at 577 through 697 in steps of eight. At every

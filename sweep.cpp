@@ -167,7 +167,10 @@ struct Search {
     using Row=unordered_map<State,int,Hash>;
     vector<Row> rows;
     // Past this point the unbounded calculation tracks only p modulo 8.
-#ifdef QR_FIVE
+#if defined(QR_ZERO_EXACT)
+    // See PERIOD_ZERO.md. Keep all potential equalities below the seam.
+    static constexpr int seam=741;
+#elif defined(QR_FIVE)
     // See PERIOD_FIVE.md. Preserve the finite equality prices.
     static constexpr int seam=801;
 #else
@@ -401,7 +404,14 @@ struct Search {
 #ifdef QR_H7
         int extra=s.extra+(t.mode==4?int(t.y.size())-1:0);
         if(extra>QR_H7) return;
+#ifdef QR_ZERO_PILCROW
+        // No ASCII can occur at equality. Detect a separate greedy run
+        // consisting of just the strict pilcrow pair, between two runs.
+        if(s.isolated && !(s.mask&t.mask))return;
+        bool isolated=t.x=="\x81\xf7" && !(s.mask&t.mask);
+#else
         bool isolated=s.isolated || (!QR_H7 && p==41 && (t.mode!=s.mode || t.page!=s.page));
+#endif
 #endif
 #ifdef QR_Q7
         int run=0;
@@ -567,6 +577,10 @@ int main(int argc,char** argv) {
     while(cin>>x>>y>>e>>m>>mask>>flag)
         all.push_back({unhex(x),unhex(y),e,m,mask,bool(flag)});
     if(!cin.eof() || all.size()<100000) return 3;
+#if defined(QR_ZERO_EXACT) || defined(QR_ZERO_PILCROW)
+    static_assert(QR_H7==0 && scale==4 && !scoreOnly);
+    if(!periodic || budget!=536 || argc!=4)return 2;
+#endif
 #ifdef QR_FIVE
     static_assert(QR_H7==5 && scale==4 && !scoreOnly);
     if(!periodic || budget!=534 || argc!=4)return 2;
