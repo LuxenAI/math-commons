@@ -3,7 +3,7 @@
   "track": "open",
   "runId": "20261215-073521-c4e1",
   "createdAt": "2026-12-15T07:35:21.270Z",
-  "stage": "attack",
+  "stage": "verify",
   "status": "running",
   "routing": {
     "author": "claude",
@@ -67,6 +67,60 @@
       },
       "detail": null,
       "finishedAt": "2026-12-15T07:37:17.709Z"
+    },
+    {
+      "n": 3,
+      "stage": "attack",
+      "role": "attack",
+      "runtime": "claude",
+      "model": "claude-opus-5-5",
+      "budgetTokens": 2500000,
+      "packetTokensEstimate": 926,
+      "dir": "steps/03-attack",
+      "cwd": "work",
+      "startedAt": "2026-12-15T07:37:17.712Z",
+      "status": "ok",
+      "identity": "claude:claude-opus-5-5:dee60879-811b-48cf-b9dd-818bdb5fd701",
+      "usage": {
+        "inputTokens": 28577,
+        "cacheWriteTokens": 75823,
+        "cacheReadTokens": 1094030,
+        "outputTokens": 69058,
+        "totalTokens": 1267488,
+        "costUsd": 2.1954621,
+        "model": "claude-opus-5-5",
+        "turns": 25,
+        "source": "result.modelUsage"
+      },
+      "detail": null,
+      "finishedAt": "2026-12-15T07:51:23.533Z"
+    },
+    {
+      "n": 4,
+      "stage": "verify",
+      "role": "cert-check",
+      "runtime": "claude",
+      "model": "claude-opus-5-5",
+      "budgetTokens": 400000,
+      "packetTokensEstimate": 779,
+      "dir": "steps/04-cert-check",
+      "cwd": "checkers/contiguous-minors-N600",
+      "startedAt": "2026-12-15T07:51:23.543Z",
+      "status": "ok",
+      "identity": "claude:claude-opus-5-5:722c181e-2535-4d0d-be0b-f59a84217f43",
+      "usage": {
+        "inputTokens": 10,
+        "cacheWriteTokens": 10006,
+        "cacheReadTokens": 64307,
+        "outputTokens": 6424,
+        "totalTokens": 80747,
+        "costUsd": 0.2214294,
+        "model": "claude-opus-5-5",
+        "turns": 6,
+        "source": "result.modelUsage"
+      },
+      "detail": null,
+      "finishedAt": "2026-12-15T07:59:14.957Z"
     }
   ],
   "receipts": {
@@ -195,10 +249,34 @@
       "summary": "Pass: `MC.Claim` says exactly what the informal statement says, and I found no defects. It says every 5×5 minor of the Eulerian triangle is nonnegative, for any strictly increasing natural-number row indices a0<…<a4 and column indices b0<…<b4. The definition `E` follows the descent recurrence with the index shifted: E(n+1,0)=E(n,0) and E(n+1,k+1)=(k+2)E(n,k+1)+(n+1−k)E(n,k). The natural-number subtraction is exact whenever k≤n+1. When k>n+1 it multiplies E n k, which is 0, so nothing goes wrong. `#eval` printed rows 0 to 5 as (1), (1,1), (1,4,1), (1,11,11,1), (1,26,66,26,1) and (1,57,302,302,57,1). The entry just past each row was 0, and by induction E(n,k)=0 for every k>n, so E matches the informal rule E(n,k)=0 for k>n. The determinant `det` is Laplace expansion along the first row with fuel equal to the number of rows (5 here). The signs alternate correctly, and each recursive call drops one row and one column. It gives −2 for [[1,2],[3,4]] and 0 for a hand-checked 3×3 matrix. It gives the expected +1/−1 on an upper-triangular matrix and on a permutation matrix. On a random 5×5 integer matrix it gives −1922, the same value numpy gives. `sub` builds the minor with rows and columns in the given order. Columns may be larger than rows (those entries are 0), which matches the informal statement. The hypotheses can be satisfied (for example 0..4 and 0..4), so the claim is not vacuous. It is also not trivially true or false: the minimum over all 5×5 minors with indices in 0..9, computed independently in Python, is exactly 0. The claim is a Prop with no answer parameter, as expected. There are no theorems, sorry, axiom, native_decide, opaque or imports. I deleted the scratch file.",
       "run": "brenti-order5/20261215-073521-c4e1",
       "at": "2026-12-15T07:37:17.709Z"
-    }
+    },
+    "peek": {
+      "flagged": false,
+      "matches": []
+    },
+    "certificates": {}
   },
   "label": null,
   "reasons": [],
   "pending": null,
-  "fixture": false
+  "fixture": false,
+  "attack": {
+    "step": 3,
+    "identity": "claude:claude-opus-5-5:dee60879-811b-48cf-b9dd-818bdb5fd701",
+    "certificates": [
+      {
+        "name": "contiguous-minors-N600",
+        "dataFile": "cert/contiguous_minors_N600.txt",
+        "claim": "C4",
+        "format": "Lines starting with # are comments. Each data line is 'm n count hash mindigits', one per pair (m,n) with 1≤m≤5 and 0≤n≤601−m. Here D_m(n,k)=det(E(n+i,k+j))_{0≤i,j<m}, with E from the recurrence E(0,0)=1, E(n,k)=(k+1)E(n−1,k)+(n−k+1)E(n−1,k−1). count=n+1. hash: start h=0, then for k=0..n set h=(h*1000003 + (D_m(n,k) mod 1000000007)) mod 1000000007. mindigits is the minimum over k of the number of decimal digits of D_m(n,k). The claim is that every D_m(n,k) > 0."
+      },
+      {
+        "name": "all-minors-N13",
+        "dataFile": "cert/all_minors_N13.txt",
+        "claim": "C10",
+        "format": "Lines starting with # are comments. Each data line is 'm admissible_count inadmissible_count failures' for m=2..5, counting all pairs of m-subsets of {0..13} (rows, columns). A minor is admissible iff b_s ≤ a_s for all s. The claim is that every admissible minor is > 0, every inadmissible minor is exactly 0, and failures = 0."
+      }
+    ],
+    "leanProof": null
+  }
 }

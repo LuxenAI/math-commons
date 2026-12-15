@@ -1,0 +1,9 @@
+# Brute-force check of EVERY minor of order m (2<=m<=5) of the truncated Eulerian triangle
+# T = (E(a,b))_{0<=a,b<=13}: all row sets a_0<...<a_{m-1} and column sets b_0<...<b_{m-1} in {0..13}.
+# A minor is "admissible" iff b_s <= a_s for every s.
+# Claim: every admissible minor is > 0 and every inadmissible minor is exactly 0.
+# Data line: m admissible_count inadmissible_count failures
+2 3185 5096 0
+3 41405 91091 0
+4 273273 728728 0
+5 1002001 3006003 0
