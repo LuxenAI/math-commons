@@ -1,0 +1,33 @@
+{
+  "problem": "brenti-derangement-tn3",
+  "track": "open",
+  "runId": "20261215-070438-74a0",
+  "createdAt": "2026-12-15T07:04:38.381Z",
+  "stage": "screen",
+  "status": "running",
+  "routing": {
+    "author": "claude",
+    "reviewer": "claude"
+  },
+  "budget": {
+    "problem": 6000000
+  },
+  "statementSha": "85d88426bfd49730973408f31fed8a4d056e81f833f6bab57fcbf441083a0e10",
+  "steps": [],
+  "receipts": {
+    "scout": {
+      "statementSha": "85d88426bfd49730973408f31fed8a4d056e81f833f6bab57fcbf441083a0e10",
+      "source": {
+        "url": "https://arxiv.org/pdf/math/0509207",
+        "citation": "L. L. Liu and Y. Wang, A unified approach to polynomial sequences with only real zeros, §3.3 and (3.2) (derangement–excedance recurrence and E = P d); motivated by F. Brenti, Conjectures 2.12–2.13",
+        "license": "statement paraphrased"
+      },
+      "pinnedAt": "2026-12-15T07:04:38.397Z",
+      "tokens": 0
+    }
+  },
+  "label": null,
+  "reasons": [],
+  "pending": null,
+  "fixture": false
+}
