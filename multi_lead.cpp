@@ -33,7 +33,7 @@ struct Label{ U next; W d; B e,m; };
 struct Event{ U id,record; };
 static constexpr U NIL=~U(0);
 static int potential[65536]{};
-static bool openings=false,overhead=false;
+static bool openings=false,overhead=false,spread=false,deficit=false;
 // The body values 3, 5 and 8 permit a one-byte spelling.
 // Otherwise charge two bytes, even for longer Byte words.
 // For the native and weighted counts a native body is exactly 13.
@@ -72,6 +72,10 @@ struct Search {
   headers[8]=12+2*band;
   fee=openings?band:12;
   if(openings) fill_n(headers,16,1);
+  if(spread){
+   fee*=3;
+   for(int &h:headers) h*=3;
+  }
   ifstream file(folder+"/lead-actions.bin",ios::binary);
   ifstream cost(folder+"/lead-copy.bin",ios::binary);
   cost.read((char*)copy,sizeof(copy));assert(cost);
@@ -79,6 +83,13 @@ struct Search {
   peak=12+max(headers[2]+1+6,headers[4]+32);
   for(B value:copy)assert(value<=16);
   if(openings||overhead)fill_n(copy,65536,B(0));
+  // SPREAD.md. Each synthetic rotation covers a single BMP scalar.
+  if(spread)fill_n(copy,65536,B(8));
+  if(deficit){
+   fee=0;
+   fill_n(headers,16,0);
+   fill_n(copy,65536,B(1));
+  }
   if(metric!=Price){
    fee=0;
    fill_n(headers,16,0);
@@ -90,6 +101,12 @@ struct Search {
    int price=int(a.cost)+change;
    assert(price>=0 && price<=255);
    a.cost=(openings||overhead)?B(0):B(price);
+   if(spread||deficit){
+    // 3 * body bits - 32 * (bytes - 1), rounding packed data down.
+    if(a.m==4)assert(a.e==20 && (price==8 || price==16));
+    if(deficit)a.cost=a.m==4 ? (price==8?3:2) : a.m==2 ? 3 : 2;
+    else a.cost=a.m==4 ? (price==8?24:16) : a.m==2 ? 9 : 7;
+   }
    if(metric!=Price)a.cost=lengthUnit(a.cost);
    if(flagLead==4){
     assert(a.p<=1130 && a.r<=1130);
@@ -107,6 +124,8 @@ struct Search {
    ++count;
   }
   assert(count==1203932);
+  if(deficit)peak=3;
+  if(spread)peak=fee+*max_element(headers,headers+16)+24;
  }
  // Hash collisions are followed by exact comparison of the raw queue.
  U hash(W p,W n,const W *q)const{
@@ -196,6 +215,12 @@ struct Search {
     q[0]=u'豈';push(3*amount-weight[q[0]],26,8,0,1,q,false);
     q[0]=u'姣';push(3*amount-weight[q[0]],26,13,0,1,q,false);
    }else{q[0]=u'±';push(amount+weight[q[0]],15,13,0,1,q,false);}
+  }else if(spread||deficit){
+   int body=deficit?2:7;
+   if(rev){
+    q[0]=u'豈';push(fee+headers[8]+headers[13]+3*body,26,8,0,1,q,false);
+    q[0]=u'姣';push(fee+headers[8]+2*headers[13]+3*body,26,13,0,1,q,false);
+   }else{q[0]=u'±';push(fee+headers[13]+body,15,13,0,1,q,false);}
   }else if(rev) {
    q[0]=u'豈';push((openings||overhead)?fee+headers[8]+headers[13]:79+4*band-potential[q[0]],26,8,0,1,q,false);
    q[0]=u'姣';push((openings||overhead)?fee+headers[8]+2*headers[13]:95+6*band-potential[q[0]],26,13,0,1,q,false);
@@ -308,6 +333,9 @@ int main(int argc,char** argv){
  }
  openings=argc==5 && string(argv[4])=="openings";
  overhead=argc==5 && string(argv[4])=="overhead";
+ spread=argc==6 && string(argv[4])=="spread";
+ deficit=argc==6 && string(argv[4])=="deficit";
+ if(spread||deficit)folder=argv[5];
  if(argc==5 && !openings && !overhead){
   string unit=argv[3];
   if(unit=="scalars")metric=Scalars;
@@ -318,7 +346,7 @@ int main(int argc,char** argv){
   else assert(false);
   folder=argv[4];
  }
- bool weighted=argc==6;
+ bool weighted=argc==6 && !spread && !deficit;
  if(weighted){
   ifstream in(argv[4]);
   assert(in);
@@ -336,7 +364,7 @@ int main(int argc,char** argv){
  Search r(true,stoi(argv[2]),b);
  r.run();
  Search f(false,stoi(argv[1]),b);
- if(weighted||flagLead==4||string(argv[3])=="weighted-cut"){
+ if(weighted||spread||deficit||flagLead==4||string(argv[3])=="weighted-cut"){
   assert(r.peak==f.peak);
   f.bridge=&r;
   cout<<"Upper charge for an isolated word "<<f.peak<<endl;
@@ -374,6 +402,6 @@ int main(int argc,char** argv){
  cout<<"Common keys, single "<<single<<" multiple "<<multi<<endl;
 #endif
  if(capLead)return 0;
- if(weighted||flagLead==4||string(argv[3])=="weighted-cut")cout<<"Multiple-lead contacts across an extra edge "<<f.extra<<endl;
+ if(weighted||spread||deficit||flagLead==4||string(argv[3])=="weighted-cut")cout<<"Multiple-lead contacts across an extra edge "<<f.extra<<endl;
  return multi!=0||f.extra!=0;
 }

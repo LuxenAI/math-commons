@@ -1,5 +1,14 @@
 # Smaller QR symbols with fixed bytes
 
+**[Sharp bounds on the difference between byte and character counts](SPREAD.md)**
+
+A declared plan with differing character boundaries and m Unicode
+scalars requires at least m + 30 bytes and permits at most 4m − 69.
+Both limits are attainable. The proof gives exact bit prices at a
+fixed difference and the [largest difference at all 160 capacities](out/spread.csv).
+All 127 reachable maxima passed both readers. At [10-Q](out/spread/10-Q.png),
+37 characters and 71 bytes fill all 1,232 bits.
+
 **[The shortest grid reduction using a full pulse](PULSE_REACH.md)**
 
 A pulse in any phase needs at least 91 characters and 172 bytes.
