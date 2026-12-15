@@ -114,6 +114,9 @@ def check(path, reverse):
             assert prefixes==({'F','FH'} if width==104 else {'F','FH','FGH','FHG'})
             print('Reverse',width,'prefixes',sorted(prefixes))
         assert not shapes[80] and not shapes[92]
+        assert shapes[104] == {
+            'FHSB','FHSC','FHSK','FSBH','FSCH','FSFH',
+            'FSHB','FSHC','FSHK','FSKH','FSTH'}
         cheap104 = {a for a in shapes[104] if a[-1] in {'C','U'}}
         assert cheap104 == {'FHSC', 'FSHC'}
         print('Reverse 104 through one d before the pair test', sorted(cheap104))
@@ -247,6 +250,39 @@ def short_suffixes():
     print('Short forward changes',sorted(near))
 
 
+def end_bytes(path):
+    """Physical-order roots of the reverse 104-bit layouts. See SHORT_LABELS.md."""
+    roots = defaultdict(set)
+    on_82 = set()
+    on_af = set()
+    for line in path.read_text().splitlines():
+        a, b, page, mode, mask, _ = line.split()
+        p, m, v = int(page), int(mode), int(mask)
+        x, y = bytes.fromhex(a), bytes.fromhex(b)
+        native = len(x) == 2 and (v & (1 << 20) or
+                                   v & (1 << 29) and (161 <= x[0] <= 164 or 176 <= x[0] <= 250))
+        d = len(x)-1-int(bool(native))
+        if p in (20, 29):
+            if x.startswith(y) and len(x) > len(y):
+                roots[p, m].add((x.hex(), y.hex(), d))
+            if p == 20:
+                assert not (len(y) > len(x) and y.startswith(x))
+                if y.startswith(b'\xaf') and d <= 1:
+                    on_af.add((x, y))
+            elif m == 13:
+                assert y[0] not in (0xaf, 0x82)
+        if d <= 1 and p:
+            if p in (20, 26, 28):
+                assert len(x) <= len(y)
+            elif len(y) == 1 and y == b'\x82':
+                on_82.add((p, x))
+    assert roots[20, 4] == roots[20, 8] == {('e9acaf','e9ac',2)}
+    assert roots[29, 13] == {('e7bc82','e7bc',2)}
+    assert on_af == {(b'\xaf', b'\xaf')}
+    assert on_82 == {(p, b'\x82') for p in (21, 22, 23, 24)}
+    print('Reverse non-C terminals at 104 through three d, AF and 82 cannot reach S')
+
+
 def verify():
     short_suffixes()
     TMP.mkdir(exist_ok=True)
@@ -255,6 +291,7 @@ def verify():
     for rev in (False,True):
         check(path,rev)
     unmarked(path)
+    end_bytes(path)
     leading_29(path)
 
 

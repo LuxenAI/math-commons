@@ -121,3 +121,56 @@ checks the inventories. At 447-Q row 587 the forward count is
 check now needs zero visits on both. To reproduce, run the
 order proofs and `python3 expanded_prices.py --case Q 447
 --tight --rows 587 587` or the corresponding M case.
+
+## Extending the full 104-bit test through three d
+
+Keep the no-ASCII condition. The only remaining scan orders
+through three d are still F H S C and F S H C, before applying
+the last-group test. Use the same [catalogue](short_labels.py).
+Read from the terminal in physical order.
+
+* For a non-C ending on 20, the last segment in scan order
+  is B or K. An aligned terminal on either uses E9 AC AF
+  against E9 AC, leaving AF ahead at a cost of two d. A strict
+  crossing is impossible. At the outer edge only page 20
+  can remain, and returning to alignment would require a proper
+  prefix x of y on 20, which the catalogue excludes. With
+  at most one d left, the only continuation on 20 is AF against
+  AF. Neither shared nor ordinary Hanzi can start with AF.
+* With an ordinary Hanzi last segment, E7 BC 82 against E7 BC
+  leaves 82, again costing two d. No further H step is possible.
+  The next physical segment D is Byte on 26, 20, 28 or a
+  single-byte page, or Kanji on 20. On the multibyte assignments
+  no step can increase length with only one d. A missing UTF-8
+  identity also preserves length. On singleton pages the only
+  continuation is 82 against 82, on 21 through 24. Consequently
+  the necessary pair A1 A4 cannot be present at entry to S.
+
+For example the 590th pattern at 447-Q has three native cells,
+at most 27 Byte scalars and two d. Its original forward check
+made 71,030,627 visits. The full order test closes the reverse
+direction without any visits.
+
+## Recognizing a full 76-bit case inside flag 0
+
+The [arithmetic cover](additional.py) sometimes combines full
+and cropped profiles. Dominance preserves the header total and
+cell field, and only increases limits such as Byte count and
+ASCII count. For a 76-bit flag 0 row with zero ASCII, write c
+for its cell field and b for its Byte count limit. If an opening
+was omitted, the original opening total J must lie in
+88, 92, …, 112. This uses the [36-bit loss limit](ENDPOINTS.md).
+The original native count h is between c and c+2. Only the
+branches losing 28 and 32 bits subtract any from that field.
+
+At tested price Y the Byte data cost P = Y−13h−J must be nonnegative
+and divisible by eight. With a narrow base needing at least x bits,
+the simple per-scalar Byte copy gives
+
+    16h + P + 24(h+b) ≥ x.
+
+No admissible J,h means every covered profile has all its headers,
+so the three-segment proof applies in reverse. For 546-M row
+2,300 has c = 6 and b = 35. Divisibility forces h = 6, and even
+J = 92 allows only 1,456 bits against x = 1,457. This excludes
+the omitted-header alternative by one bit.

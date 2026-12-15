@@ -2066,16 +2066,30 @@ struct Tight {
 #ifdef QR_FULL76
         // Flag 2 comes only from a full 76-bit opening. Reverse
         // layouts require C S F in physical order. See UTF8_76.md.
-        if (reverse && v.headers==76 && v.full==2) {
-            cout<<"Headers 76 reverse 1 visits 0"<<endl;
-            return;
+        if (reverse && v.headers==76) {
+            // Flag 0 can also come from omitted openings. To lose
+            // any costs at least 12 bits. Check every possible original
+            // cell count and the all-Byte upper bound before ruling it out.
+            bool lost=v.full!=2;
+            if (!v.ascii && !v.full) {
+                lost=false;
+                for(int h=v.cells;h<=v.cells+2;h++)
+                    for(int j=88;j<=112;j+=4) {
+                        int data=QR_FULL76-13*h-j;
+                        if(data>=0 && data%8==0 &&
+                            16*h+data+24*(h+v.words)>=QR_NARROW)lost=true;
+                    }
+            }
+            if (!lost) {
+                cout<<"Headers 76 reverse 1 visits 0"<<endl;
+                return;
+            }
         }
 #endif
 #ifdef QR_FULL104
-        // The only reverse layouts ending at d<=1 are FHSC and
-        // FSHC. The former needs five d, the latter has the
-        // four-segment price obstruction when no header is omitted.
-        if (reverse && v.full==1 && v.headers==104 && !v.ascii && v.d<=1) {
+        // At most three d excludes all non-C endings by the
+        // AF and 82 tests. Only FSHC can remain. See SHORT_LABELS.md.
+        if (reverse && v.full==1 && v.headers==104 && !v.ascii && v.d<=3) {
             cout<<"Headers 104 reverse 1 visits 0"<<endl;
             return;
         }
