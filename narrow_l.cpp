@@ -1143,6 +1143,9 @@ struct Tight {
         return true;
     }
 #endif
+#ifdef QR_DOT_SOURCE
+#include "dot_source.inc"
+#endif
 #ifdef QR_HKS32
     // H (or a one-cell S), K, the marked S, then one assignment.
     // HKS32.md uses only upper limits on the retained counts.
@@ -1153,6 +1156,9 @@ struct Tight {
     }
 #endif
     void follow(const string& r, State s) {
+#ifdef QR_DOT_SOURCE
+        if (!canSupplyDot(r,s)) return;
+#endif
 #ifdef QR_HKS32
         if (excludesHKS32(s)) return;
 #endif
@@ -1569,7 +1575,13 @@ struct Tight {
 #ifndef QR_REMAINDER
                 && !lim.ascii
 #endif
-                && lim.t==s.t && lim.d<12 && lim.words<87) {
+                && lim.t==s.t && lim.words<87
+#ifdef QR_DOT_SOURCE
+                && (lim.d<12 || (!s.marked && lim.d-s.d<20))
+#else
+                && lim.d<12
+#endif
+                ) {
             if (s.headers==104 && s.page==20 && s.mode==4 && !lim.ascii) {
                 // Each non-identity contributes EF BD to the queue.
                 if (r.size()%2) return;

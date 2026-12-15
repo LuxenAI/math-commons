@@ -4,6 +4,13 @@
 Select a price to see its verified H symbols. The 16 examples
 cover every attainable cell across the three count widths.
 
+**[A sharp local bound for the middle dot](DOT_SOURCE.md)**
+When the required B7 byte is missing from a high-byte queue, the
+three remaining groups in the proof need at least 20 units of
+the score m + 2d. Two further restrictions each raise that to 21.
+The [complete controls](out/replay-dot-source.txt) shrink from
+464 to 315 and 456 to 361 bits, both from 4-L to 3-L.
+
 **[Exactly two or three strict prices](PERIOD_TIER.md)**
 At one byte above the periodic minimum the strict price has only
 two or three possible values. At Q the [392-bit base](out/period-tier/Q-15-base.png)
