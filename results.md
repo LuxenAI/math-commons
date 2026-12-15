@@ -1,12 +1,18 @@
 # Smaller QR symbols with fixed bytes
 
-**[Why 684 bits falls one bit short at L](NEAR_MISS.md).** With a
-fixed 29-character prefix and a final Byte segment on any one of 19
-single-byte pages, the 684-bit plan can force at most 1,856 base
-bits. That fits version 9 exactly. A circular parsing bound proves
-that the cheapest four-segment plan in this family forcing version
-10 costs 692 bits. The [687-bit example](VERSIONS.md) uses a different
-prefix.
+**[684 bits for a version 10-L input](684_L.md).** Both encoders
+preserve all 54 characters and 83 bytes. The base would need 1,857
+bits at version 9, exactly one too many. At version 10 it costs
+2,189 bits. The expanded symbol uses version 5. This improves the
+[earlier example](v10_further.py) by three bits on a different input.
+Every continuation of this example’s first 29 characters and 58 bytes
+with a version 10-L base needs at least 684 bits.
+
+**[A one-bit near miss](NEAR_MISS.md)** with the same four segment
+lengths fits version 9-L exactly. The difference comes from how two
+short runs of ordinary Hanzi are priced. For that earlier prefix
+followed by any one of 19 single-byte pages, the cheapest plan of
+this form forcing version 10 costs 692 bits.
 
 **[1,011 bits for a Shift JIS crossing](PROJECTION.md#an-adjacency-example).**
 Requiring the two JavaScript characters from neighboring native
@@ -95,11 +101,11 @@ cases. The three remaining bit counts start from version 10 at L, M and Q.
 the grid from 57×57 to 37×37 modules. Each row asks for the fewest
 unpadded bits across inputs whose base encoding needs version 10.
 The [new proof at H](H350.md) makes 350 bits exact. The gaps at
-L, M and Q are 33, 11 and 18 bits respectively.
+L, M and Q are 30, 11 and 18 bits respectively.
 
 | Level | Version 4 capacity | Lower bound | Smallest verified example | Earlier example |
 |---|---:|---:|---:|---:|
-| L | 640 | 654 | 687 | 726 |
+| L | 640 | 654 | 684 | 687 |
 | M | 512 | 543 | 554 | 608 |
 | Q | 384 | 442 | 460 | 463 |
 | H | 288 | 350 | **350** | 354 |

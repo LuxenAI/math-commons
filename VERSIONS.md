@@ -119,16 +119,16 @@ minimum for all four. The price is also exact at H. The gaps at L, M and Q remai
 
 | Level | Base at narrow widths | Base at middle widths | Expanded | Best possible version |
 |---|---:|---:|---:|---:|
-| L | 1,859 > 1,856 | 2,187 ≤ 2,192 | 687 | 5 |
+| L | 1,857 > 1,856 | 2,189 ≤ 2,192 | 684 | 5 |
 | M | 1,459 > 1,456 | 1,727 ≤ 1,728 | 554 | 5 |
 | Q | 1,062 > 1,056 | 1,230 ≤ 1,232 | 460 | 5 |
 | H | 805 > 800 | 973 ≤ 976 | 350 | 5 |
 
 The [new Q example](HANZI_SWAP.md) starts with assignment 15 and
 places eleven ordinary Hanzi cells before the shared middle dot.
-The L and M examples use 26 and 17 ordinary Hanzi after the dot.
+The [L](684_L.md) and M examples use 27 and 17 ordinary Hanzi after the dot.
 The H example uses two shared cells followed by three Big5 scalars.
-See [the width proof](VER10.md). Run `python3 v10_further.py` for L and M,
+See [the width proof](VER10.md). Run `python3 v10_684.py` for L, `python3 v10_further.py` for M,
 `python3 hanzi_swap.py` for Q and
 `python3 v10_big5.py` for the 350-bit H result.
 
