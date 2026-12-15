@@ -1,5 +1,12 @@
 # Smaller QR symbols with fixed bytes
 
+**[A sharp bound for mixed Numeric and Alphanumeric blocks](NEUTRAL_BLOCKS.md).**
+Each adjacent switch in the middle-width base optimum raises the lower
+bound on that price by eight bits, with a one-bit rounding adjustment
+applied at most once. Four version 10-H examples attain equality.
+The bound also removes 1,819 of 17,910 candidate profiles at 656-L
+even without knowing the switches. Historical priority is unverified.
+
 **[681 bits for a version 10-L input](681_L.md).** At level L,
 the same 53 characters and 83 bytes fit in a 37×37 expanded symbol.
 The optimized base needs 57×57. Its width-specific prices are

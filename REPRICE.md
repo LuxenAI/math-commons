@@ -19,6 +19,10 @@ can remove four or eight points from an upper bound for 4x−3Z. The
 earlier estimate in [BRIDGE.md](BRIDGE.md) also paid five extra points
 per ASCII scalar.
 
+The [mixed block bound](NEUTRAL_BLOCKS.md) removes the restriction
+on adjacent neutral segments and tightens the estimate for each
+Numeric to Alphanumeric switch in either direction.
+
 ## Why the assumptions matter
 
 The neutral conditions are automatic when there are at most four
