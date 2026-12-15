@@ -816,6 +816,25 @@ struct Tight {
             }
         }
 #endif
+#ifdef QR_DOT_PRICE
+        if (!reverse && lim.headers==76 && lim.cells==1 && s.page==26 &&
+                s.headers==24 && !s.marked && !lim.ascii && lim.d-s.d<=6 &&
+                all_of(r.begin(),r.end(),[](unsigned char c){return c>=128;})) {
+            struct DotPrice { int page,m,d,k,h,t,w[256]; };
+            static constexpr DotPrice dotWeights[]={
+#include "dot_prices.inc"
+            };
+            int pages=(1<<22) | (lim.d-s.d>=4 ? 1<<7:0);
+            for (auto& w:dotWeights) {
+                if (!(pages&(1<<w.page))) continue;
+                int bound=w.m*(lim.words-s.count)+w.d*(lim.d-s.d)+w.k*(lim.k-s.k)
+                         +w.h+w.t*(lim.t-s.t);
+                for (unsigned char c:r) bound-=w.w[c-128];
+                if (bound<0) pages&=~(1<<w.page);
+                if (!pages) return;
+            }
+        }
+#endif
         if (seen(r,s)) return;
         if (s.ascii<lim.ascii && (unsigned char)r.front()<128) {
             State moved=s;

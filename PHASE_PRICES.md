@@ -120,3 +120,38 @@ and check all 30 price rows on 60,373 applicable edges. Run
 `python3 expanded_prices.py` to repeat the full arithmetic and
 interval tests with the prerequisite checks, then `python3 area.py`
 to verify the capacity table. The checks use integer arithmetic.
+
+## A single shared Hanzi cell
+
+In a forward 76-bit interval with one native cell and no ASCII,
+suppose the first group is UTF-8, the shared cell is still ahead,
+and at most six d remain. There is just one final group. By the
+[20-unit bound](SHIFT_EXIT.md) it must be C. The two-mark filter
+allows page 22, or 7 when four d remain. No low byte can appear,
+since all expanded words here contain only high bytes.
+
+For each row of `dot_prices.inc`, let A be its first 128 byte
+prices and F its final 128. The verifier checks A ≤ F and the
+following inequalities for every applicable catalogue edge.
+
+    A(x) − A(y) ≤ m + tprice·(|y|−1) + dprice·d + kprice·k     on UTF-8
+    A(x) − A(y) ≤ h + dprice·d + kprice·k                     on the dot
+    F(x) − F(y) ≤ m + dprice·d + kprice·k                     on C
+
+UTF-8 identities absent from the catalogue have zero difference.
+The coefficients are nonnegative except for the possible fixed
+dot term h. Exactly one dot must follow. The C terminal must align.
+Sum as above to bound A(q) using the remaining word, excess, d
+and Kanji allowances and one h. Three rows pass 116,820 exact
+inequalities. They reduce a forward M case with 41 Byte words,
+15 excess bytes and four d from 297,989,273 visits to 778,835.
+
+| Excluded price | Slack | Profiles | Header patterns | GB tests | New floor |
+|---|---:|---:|---:|---:|---:|
+| 649 at L | 1,192 | 4,157 | 368 | 74 | 650 |
+| 537 at M | 1,240 | 5,300 | 502 | 79 | 538 |
+
+Both use the [full and retained label classification](SHORT_LABELS.md).
+At M only three profiles reach 1,200, all with 84 non-neutral
+header bits. Losing 24 there leaves less than the required 76.
+The same replay commands above include these tests.

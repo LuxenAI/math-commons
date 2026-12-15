@@ -111,12 +111,51 @@ def terminal22(path):
         print('C22 reverse',budget,'d',len(states),'states, length',max(states))
 
 
+def dot_prices(path):
+    data=Path(__file__).with_name('dot_prices.inc').read_text()
+    prices=[]
+    for header,values in re.findall(r'\{([^{}]+)\{([^{}]+)\}\},',data):
+        page,m,d,k,h,t=map(int,re.findall(r'-?\d+',header))
+        w=list(map(int,re.findall(r'-?\d+',values)))
+        assert page in (7,22) and min(m,d,k,t)>=0
+        assert len(w)==256 and all(a<=b for a,b in zip(w,w[128:]))
+        assert max(map(abs,[m,d,k,h,t,*w]))<=30000
+        prices.append((page,m,d,k,h,t,w))
+    assert len(prices)==data.count('}},')==3
+    checks=0
+    with path.open() as rows:
+        for line in rows:
+            old,new,p,mode,mask,dot=line.split()
+            x,y=bytes.fromhex(old),bytes.fromhex(new)
+            p,mask=int(p),int(mask)
+            if p not in (7,22,26,30):
+                continue
+            assert min(y)>=128
+            native=0xa1<=x[0]<=0xa4 or 0xb0<=x[0]<=0xfa
+            hanzi=len(x)==2 and native and bool(mask&(1<<29))
+            kanji=len(x)==2 and bool(mask&(1<<20))
+            fee=len(x)-1-hanzi-kanji
+            assert fee>=0
+            if min(x)<128 or (p==30 and not int(dot)):
+                continue
+            for page,m,d,k,h,t,w in prices:
+                if p not in (26,30,page):
+                    continue
+                off=0 if p==page else -128
+                price=(h if p==30 else m+t*(len(y)-1))+d*fee+k*kanji
+                value=sum(w[c+off] for c in x)-sum(w[c+off] for c in y)
+                assert value<=price,(page,p,x,y,value,price)
+                checks+=1
+    print('Verified',len(prices),'prices on',checks,'edges')
+
+
 def verify():
     TMP.mkdir(exist_ok=True)
     path = TMP/'phase_transitions.txt'
     tables(path)
     check(path)
     terminal22(path)
+    dot_prices(path)
 
 
 if __name__=='__main__':
