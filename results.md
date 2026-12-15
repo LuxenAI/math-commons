@@ -7,6 +7,15 @@ becomes [25-L](out/pulse-exit/exit-34-L-paired.png). The independent
 joint lower bound is 10,174 bits for versions 10–26. Both readers
 pass, with 34 data bits left.
 
+**[A general area bound without synchronized reader positions](AGGREGATE.md)**
+
+Against the original base optimizer, the grid must retain at
+least 529/2601 of its area under the aggregate count assumptions.
+A physical pair saves 79.057742% against a ceiling of 79.661669%.
+For [40-L](out/aggregate/40-L.png) the [16-L example](out/aggregate/16-L.png)
+attains the minimum version. The remaining gap is across input
+versions and correction levels.
+
 **[Four characters ahead in a complete QR](LEAD_FOUR.md)**
 
 A [40-L](out/lead-four/four-14-L-previous.png) symbol becomes

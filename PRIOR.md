@@ -290,3 +290,14 @@ text failure and one extra byte. Nayuki reports 24,181 bits against
 23,648 available. The paired plan uses 23,513 bits at 40-L.
 These results concern the two selected automatic Java APIs on fixed
 synthetic inputs. Both receive only the Unicode string and level.
+
+## Bounds without synchronized positions
+
+The [aggregate proof](AGGREGATE.md) uses counts across the entire
+payload. The [setup proof](LEAD_SETUP.md) instead follows both
+readers' text and minimizes the cost of reaching a prescribed
+difference. The encoder comparisons above establish neither result's
+priority. Public metadata requests to arXiv and Semantic Scholar
+for QR encoding and segmentation literature returned HTTP 403
+at the network tunnel. They supplied no evidence for or against
+either result. No private inputs were submitted.

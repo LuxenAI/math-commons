@@ -8,7 +8,8 @@ its [setup minima](LEAD_SETUP.md), sharp bounds for
 [original mechanism](PAIRED.md). The command `paired.py`
 preserves the same full text, bytes and error correction in the
 two pinned readers. It goes beyond the reversible tables used
-in the original comparisons below.
+in the original comparisons below. The [aggregate area proof](AGGREGATE.md)
+allows intermediate positions to differ anywhere in the symbol.
 
 Private reconstruction on a fresh workspace. The earlier private history
 was unavailable here. This checkout is standalone. Start with
@@ -30,6 +31,7 @@ export PYTHONPATH="$PWD/.deps"
 python3 optimize.py ﾎﾃﾙ駅前馆 cec3d98977c7b0b9dd hotel.png --level Q
 python3 -m unittest test_emit test_paired -v
 python3 overlap_guard.py
+python3 aggregate_bound.py
 python3 lead_setup.py
 python3 lead_four.py
 python3 exact_fill.py
