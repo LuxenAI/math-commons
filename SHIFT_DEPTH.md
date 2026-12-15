@@ -98,3 +98,8 @@ files, compiles with assertions and requires all fifteen targets to
 pass at each width. See `out/replay-shift-depth.txt` for the
 checkpoint log. The middle-width run can take several minutes.
 Historical priority has not been established.
+
+The [five entry costs](SHIFT_CHANNELS.md) and the stronger initial
+byte test now give a narrow lower bound of 933. The current traversal
+groups certain equal-cost choices. Earlier visit counts describe the
+ungrouped replay in this report.

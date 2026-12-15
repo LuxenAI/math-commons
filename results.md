@@ -27,7 +27,9 @@ Any complete symbol in the minimum-excess crossing family costs at
 least 881 bits at narrow widths. Version 8-Q holds only 880. A
 1,043-bit example fits 9-Q and 6-L, proving both minimum versions.
 It saves another eight bits on a different input. The exact family
-minimum in bits is still open. The new 1,014-bit example also attains both grid minima.
+minimum in bits is still open. A [stronger prefix proof](SHIFT_CHANNELS.md)
+now narrows the price range to **933–1,011 bits**. The two
+shorter examples also attain both grid minima.
 
 **[Version 13-Q to 9-Q](AFTER_SHIFT.md).** The new example encodes
 the same 56 characters and 90 bytes in 1,051 bits, down from 1,852
