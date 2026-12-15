@@ -17,6 +17,14 @@ coefficient](SLOPE_CEILING.md). For real coefficients the upper
 limit is **85/23**. It works for every copyable or implicit plan.
 Historical priority is unverified.
 
+**[681 bits is exact for a larger family at 10-L](FORWARD_L_USC.md)**
+Start with declared UTF-8, use one or more Hanzi segments on 29 or
+30 with a shared dot on 30, then end on a single-byte page. The
+last open order, with just one shared Hanzi segment, needs at
+least 681 bits, up from 659. The [10-L to 5-L example](681_L.md)
+attains 681 using two Hanzi segments. At the start of the final
+page the one-segment order needs at least five unmatched bytes.
+
 **[Two improved version 10 lower bounds](ENDPOINTS.md#excluding-660-bits-at-l)**
 For an optimized base first fitting version 10, the expanded price
 is now bounded between **661 and 681 at L** and **549 and 554 at M**.

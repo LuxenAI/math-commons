@@ -124,6 +124,10 @@ minimum for all four. The price is also exact at H. The gaps at L, M and Q remai
 | Q | 1,062 > 1,056 | 1,230 ≤ 1,232 | 460 | 5 |
 | H | 805 > 800 | 973 ≤ 976 | 350 | 5 |
 
+At L, 681 is [sharp for declared UTF-8 followed by one or more
+Hanzi segments and a final single-byte page](FORWARD_L_USC.md)
+when a shared dot is present on 30. The general L floor is 661.
+
 The [new Q example](HANZI_SWAP.md) starts with assignment 15 and
 places eleven ordinary Hanzi cells before the shared middle dot.
 The [L](681_L.md) and M examples use 28 and 17 ordinary Hanzi after the dot.
