@@ -644,3 +644,23 @@ free-G and ASCII B/K reductions. The ordered pattern and GB lists
 agree exactly with regeneration. Run
 `python3 expanded_prices.py --case L 656` after the
 [prerequisites](README.md) to repeat with the newer reductions.
+
+## Excluding 544 bits at M
+
+At **545 to 554 bits** the 10-M interval now has a nine-bit gap.
+The [554-bit example](554_M.md) uses the same Unicode string, bytes
+and level within the comparison. The exclusion below allows all
+inputs with a 10-M base.
+
+At 544 the slack is 1,590. The [profile replay](endpoint_checks.py)
+generates 21,795 possibilities. The search excluded every one of
+the 2,237 retained patterns in both directions, both Byte prefixes
+and all 354 GB tests. The first 634 patterns were run before the
+additional short-opening cuts, the next 144 before the [circular
+reduction](CYCLIC_G.md), and the rest with that reduction. It
+eliminates pattern 779 immediately. The merged pattern and GB
+inputs matched separate regeneration in order.
+
+See `out/replay-M544.txt`. Run
+`python3 expanded_prices.py --case M 544` after the
+[prerequisites](README.md) to use the current tests throughout.
