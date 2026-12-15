@@ -1,5 +1,13 @@
 # Smaller QR symbols with fixed bytes
 
+**[Why 684 bits falls one bit short at L](NEAR_MISS.md).** With a
+fixed 29-character prefix and a final Byte segment on any one of 19
+single-byte pages, the 684-bit plan can force at most 1,856 base
+bits. That fits version 9 exactly. A circular parsing bound proves
+that the cheapest four-segment plan in this family forcing version
+10 costs 692 bits. The [687-bit example](VERSIONS.md) uses a different
+prefix.
+
 **[1,011 bits for a Shift JIS crossing](PROJECTION.md#an-adjacency-example).**
 Requiring the two JavaScript characters from neighboring native
 pairs to appear together proves the new example optimal at all three
