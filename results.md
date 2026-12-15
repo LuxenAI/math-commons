@@ -121,6 +121,11 @@ restriction on the last UTF-8 character when the shared segment
 begins with a single dot. The [replay](out/replay-forward-l-any.txt)
 rejects all 74,264 final parses from longer leads and verifies
 another 679-bit input exactly one base bit short.
+Allowing [further dots in that shared segment](FORWARD_L_MANY.md)
+preserves the 681-bit minimum. With a second dot it takes at least
+684 bits. The [checks](out/replay-forward-l-many.txt) give sharp
+local thresholds of 17 UTF-8 bytes before two dots and 21 before
+two adjacent initial dots.
 For [the opposite order](SWAP_L.md), with the two Hanzi roles
 reversed and optional ASCII ends, at least 673 bits are necessary.
 
