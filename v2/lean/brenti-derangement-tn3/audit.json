@@ -1,0 +1,9 @@
+{
+  "verdict": "pass",
+  "fingerprint": "sha256:255fd7d9420a83452d53b7e1670290d9e8477da94fbfff8633650c6aa452deff",
+  "identity": "claude:claude-opus-5-5:d2c9ad07-5dcd-45f7-ae42-cd11044c5d2d",
+  "defects": [],
+  "summary": "The Lean statement matches the informal statement. D uses the given recurrence with the index shift h+2, j+1 ↔ h+1, j. The middle coefficient (h+2)-(j+1) = h+1-j is correct, and the j=0 case (d(h,-1)=0) gives 0. The truncated natural-number subtraction only matters when D(h+1,j)=0. Running #eval on rows 0–8 gives exactly the brute-force derangement-by-excedance counts: 1; 0,0; 0,1,0; 0,1,1,0; 0,1,7,1,0; 0,1,21,21,1,0; 0,1,51,161,51,1,0; 0,1,113,813,813,113,1,0; 0,1,239,3361,7631,3361,239,1,0. minor3 is the correct cofactor expansion of the 3×3 determinant over Int. Claim quantifies over all Nat rows a<b<c and columns x<y<z with strict inequalities, as the informal statement says. It is not vacuous: the minimum over all minors with indices up to 8 is 0, and some minors are positive, e.g. rows 2,3,4 and columns 1,2,3 give 1. No theorems, sorry, axioms, native_decide or opaque definitions.",
+  "run": "brenti-derangement-tn3/20261215-070438-74a0",
+  "at": "2026-12-15T07:06:14.678Z"
+}
