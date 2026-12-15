@@ -1061,3 +1061,25 @@ uses the first high word to show that a leading implicit declaration
 discount is unavailable. The [reader and arithmetic checks](out/replay-ascii104.txt)
 cover this contact. Ruling out a whole price still requires all the
 other rows and the GB2312 checks.
+
+## Excluding 448 bits at Q
+
+**A version 10-Q base needs at least 449 expanded bits.**
+The [460-bit construction](HANZI_SWAP.md) gives the other end of
+the remaining interval. The version minimum remains 5.
+
+The [ordered traversal](out/replay-Q448.txt) covers 4,682 header
+patterns in both directions. It records 333,987,448 forward
+and 111,120,990 reverse visits with eight exact count retries.
+The split at row 441 uses [the one-ASCII test](ASCII104.md)
+from that row onward. All 158 GB2312 cases also close. This
+uses the same [two-width argument](PRESSURE.md) and the same
+fixed-payload assumptions as at 447.
+
+Use `python3 expanded_prices.py --case Q 448 --tight` to repeat
+the search. The present code enables the new test from the first
+row, so visit counts may fall. With the archive available,
+`python3 replay_endpoints.py` independently regenerates both
+ordered lists, checks every line of the saved transcript,
+and compares hashes and visit totals. The [coverage report](out/replay-endpoints-449.txt)
+and [160-cell matrix](out/replay-area-449.txt) include this price.
