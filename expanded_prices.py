@@ -210,7 +210,7 @@ def flags_for(level,y):
     if y>={'Q':448,'M':549,'L':661}.get(level,10000):
         flags.append('-DQR_ASCII104')
     if (level,y) in (('Q',451),('L',664)):
-        flags.append('-DQR_DIRECT31')
+        flags.extend(['-DQR_DIRECT31',f'-DQR_TURN112={y}'])
     return flags
 
 
@@ -287,6 +287,8 @@ if __name__=='__main__':
     if args.case and tuple(args.case) in (('Q','451'),('L','664')):
         import direct31
         direct31.verify()
+        import turn112
+        turn112.verify()
     check_labels()
     check_76()
     additional.check_utf8()

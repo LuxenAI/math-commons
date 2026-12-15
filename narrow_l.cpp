@@ -1465,6 +1465,10 @@ struct Tight {
 #endif
         if (reverse && ((lim.headers==100 && lim.d<=4) ||
                         (lim.headers==112 && lim.d<=2)
+#ifdef QR_TURN112
+                        // TURN112.md. The only detour crosses with BD.
+                        || (lim.headers==112 && lim.d==3 && lim.u<=2 && QR_TURN112<789)
+#endif
 #ifdef QR_DIRECT31
                         // DIRECT31.md. An indirect start needs C, U and F.
                         || (lim.headers==112 && lim.d==3 && !lim.u &&
@@ -2374,6 +2378,14 @@ struct Tight {
             cout<<"Headers 88 reverse 1 visits 0"<<endl;
             return;
         }
+#ifdef QR_TURN112
+        // With no intermediate label after S in physical order, even
+        // a strict crossing is impossible at these budgets.
+        if (reverse && v.headers==88 && v.d==3 && v.u<=2) {
+            cout<<"Headers 88 reverse 1 visits 0"<<endl;
+            return;
+        }
+#endif
         // Reverse F S C and an unmarked Latin-1 word. With at most
         // four d and no joins, C alone needs at least 71 words.
         if (reverse && v.headers==88 && v.d<=4 && !v.u && v.words<=72) {

@@ -443,6 +443,20 @@ The [L replay](out/replay-L663.txt) and [M replay](out/replay-M550.txt)
 exclude the previous lower endpoints across all segment orders.
 The L gap remains open.
 
+**[A forced one-byte crossing](TURN112.md)**
+
+With 112 retained opening bits, an intervening label before shared
+Hanzi in reverse, three units of strict excess after native discounts
+and at most two joins, the complete price is at least 789 narrow
+bits. A single input achieves all three width bounds and passes
+the readers at 12-L → 5-L, 14-M → 6-M, 17-Q → 8-Q and 20-H → 9-H.
+
+**[Freeing the first two segments](SUFFIX690.md)**
+
+With only the final 26 scalars fixed in the specified modes and
+the preceding Byte segment free on 4 or 6, the 10-L minimum for
+this family falls from 701 to 690 bits. Both pages attain it.
+
 **[Why a 675-bit candidate misses strict 10-L](SUFFIX701.md)**
 
 Its strict plan needs four bits more than 10-L holds. Keeping just
