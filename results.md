@@ -14,6 +14,15 @@ A shorter exit yields 40-M → 26-M (53.27% less area), 37-Q →
 including the L test, pass both readers. Each pair uses a fixed
 input. The inputs differ from the earlier benchmark family.
 
+**[Exact grid limits for the repeated pattern](PULSE_HEAD.md)**
+
+For a copyable entry with complete C++ characters at JS boundaries,
+one or more canonical repeats and either tested exit, all four
+reductions above are optimal within that family. Two sharp linear
+inequalities exclude 2,018 better level and version combinations.
+A 957-byte example using the shortest entry goes from 38-L to 25-L
+with both readers, saving 52.07% of the grid.
+
 **[A lower bound using both neighbors](FLANK_FLOOR.md)**
 
 For declared paired encodings whose JS words have aligned copies,

@@ -151,7 +151,12 @@ struct Search {
   assert(d>=0);
   if(!n&&!p)return;
   if(capLead && n>capLead)return;
+#ifdef QR_PULSE_HEAD
+  // Detect any unfinished C++ prefix in the setup to ·⊥.
+  multi|=p!=0;
+#else
   multi|=n>=flagLead;
+#endif
   if(d>limit){
    // One extra successor at every forward node covers the entire
    // crossing word, even when its adjusted charge equals the peak.
@@ -178,6 +183,13 @@ struct Search {
  }
  void run(){
   W q[128]{},t[128]{};
+#ifdef QR_PULSE_HEAD
+  if(rev){
+   q[0]=u'·';q[1]=u'⊥';push(0,0,0,0,2,q,false);
+  }else{
+   q[0]=u'±';push(metric==Price?41+2*band:lengthUnit(13),15,13,0,1,q,false);
+  }
+#else
   if(metric!=Price){
    int amount=scale*lengthUnit(13);
    if(rev){
@@ -188,6 +200,7 @@ struct Search {
    q[0]=u'豈';push((openings||overhead)?fee+headers[8]+headers[13]:79+4*band-potential[q[0]],26,8,0,1,q,false);
    q[0]=u'姣';push((openings||overhead)?fee+headers[8]+2*headers[13]:95+6*band-potential[q[0]],26,13,0,1,q,false);
   }else{q[0]=u'±';push((openings||overhead)?fee+headers[13]:41+2*band+potential[q[0]],15,13,0,1,q,false);}
+#endif
   for(int d=0;d<=limit;++d){
    auto& todo=buckets[d];
    while(!todo.empty()){
@@ -355,7 +368,11 @@ int main(int argc,char** argv){
    ++multi;
   }else ++single;
  }
+#ifdef QR_PULSE_HEAD
+ cout<<"Common keys, no incomplete prefix "<<single<<" with prefix "<<multi<<endl;
+#else
  cout<<"Common keys, single "<<single<<" multiple "<<multi<<endl;
+#endif
  if(capLead)return 0;
  if(weighted||flagLead==4||string(argv[3])=="weighted-cut")cout<<"Multiple-lead contacts across an extra edge "<<f.extra<<endl;
  return multi!=0||f.extra!=0;
