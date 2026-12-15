@@ -1,4 +1,4 @@
-"""Two base widths constrain one expanded price. Read BRIDGE.md."""
+"""Two base widths constrain one expanded price. Read BRIDGE.md and PRESSURE.md."""
 from subprocess import check_output
 
 from bound352 import write_index
@@ -12,15 +12,20 @@ def certificate():
     TMP.mkdir(exist_ok=True)
     tables(TMP/'transitions.txt')
     write_index(TMP/'tails.txt')
-    exe = compile_sweep('bridge')
+    for name, limit in [('bridge',2493), ('pressure',5641)]:
+        run_score(name, limit)
+
+
+def run_score(name, limit):
+    exe = compile_sweep(name)
     with (TMP/'transitions.txt').open() as stream:
-        rows = check_output([str(exe), 'fold', '2493', str(TMP/'tails.txt')],
+        rows = check_output([str(exe), 'fold', str(limit), str(TMP/'tails.txt')],
                             stdin=stream, text=True).splitlines()
     assert len(rows)==2
     for d, row in zip((1,-1),rows):
         tag, direction, visits, hits = row.split()
         assert tag=='states' and int(direction)==d and int(visits)>0 and int(hits)==0
-        print(row, flush=True)
+        print(name, row, flush=True)
 
 
 def lower(level):
@@ -29,7 +34,8 @@ def lower(level):
     # The Byte-only cover of the selected middle-width plan costs a multiple of 8.
     g = 8*((x+7)//8)
     # Copyable, incompatible implicit, incompatible declared respectively.
-    prices = ((5*x+7)//8, (x+704+3)//4, (5*g+8*x-6*z+2494+21)//22)
+    declared = max((5*g+8*x-6*z+2494+21)//22, (11*g+24*x-18*z+5642+49)//50)
+    prices = ((5*x+7)//8, (x+704+3)//4, declared)
     return min(prices)
 
 
@@ -41,7 +47,9 @@ def witnesses():
         y=solve(*case,0,True).bits
         assert (x,z,y)==(32*n-8,40*n-16,8*n+113)
         assert 22*y-13*x+6*z == 2494
-    assert [lower(level) for level in 'LMQH']==[615,505,404,323]
+        assert 50*y-35*x+18*z == 5642
+    assert [lower(level) for level in 'LMQH']==[626,513,411,324]
+    assert lower("M")==capacity(4,"M")+1
     for level in 'LMQH':
         print('Base version 10',level,'requires at least',lower(level),'bits by this test.')
 

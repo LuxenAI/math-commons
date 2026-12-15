@@ -21,6 +21,7 @@ struct Edge {
     int page,mode;
     Mask mask;
     bool dot;
+    bool validH=false;
 };
 struct State {
     string r;
@@ -42,14 +43,19 @@ static string unhex(const string& h) {
         t+=char(stoi(h.substr(i,2),nullptr,16));
     return t;
 }
-#if defined(QR_BRIDGE)
+#if defined(QR_PRESSURE)
+constexpr bool pressure=true;
+#else
+constexpr bool pressure=false;
+#endif
+#if defined(QR_BRIDGE) || defined(QR_PRESSURE)
 constexpr bool bridge=true;
 #else
 constexpr bool bridge=false;
 #endif
-#if defined(QR_BRIDGE)
-// See BRIDGE.md. In this run only the minimum score matters.
-constexpr int scale=22, seamPrice=1, native=12, hanzi=16, byteHeader=12;
+#if defined(QR_BRIDGE) || defined(QR_PRESSURE)
+// See BRIDGE.md and PRESSURE.md. In this run only the minimum score matters.
+constexpr int scale=pressure?50:22, seamPrice=1, native=12, hanzi=16, byteHeader=12;
 #elif defined(QR_MIXED)
 constexpr int scale=5, seamPrice=369, native=12, hanzi=16, byteHeader=12;
 #elif defined(QR_MIDDLE)
@@ -62,12 +68,13 @@ static int header(int m) {return m==13 ? hanzi : m==8 ? native : byteHeader;}
 static int body(const Edge& t) {return t.mode==4 ? 8*int(t.y.size()) : 13;}
 static int unitScore(const Edge& t,int step,bool join) {
     if constexpr(bridge) {
-        int data=t.mode==4?90*int(t.y.size()-1):24;
+        int data=t.mode==4?(pressure?174:90)*int(t.y.size()-1):24;
         // The upper bound on 4X-3Z needs a two-byte surcharge
         // only when x can be native in the base spelling.
-        bool eligible=t.x.size()==2 && (t.mask&((1u<<20)|(1u<<29)));
+        bool eligible=t.x.size()==2 && ((t.mask&(1u<<20))||t.validH);
         int excess=int(t.x.size())-1-int(eligible);
-        return scale*(step-body(t))+data+(join?120:0)+30*excess;
+        int saved=pressure?264:120;
+        return scale*(step-body(t))+data+(join?saved:0)+(pressure?90:30)*excess;
     }
     return scale*step-8*int(t.y.size())-(join?0:runPrice);
 }
@@ -132,8 +139,91 @@ struct Search {
     uint64_t visited=0;
     Search(int d,int c,int b):dir(d),cap(c),budget(b),rows(c+1) {}
 
+    static bool singlePage(int page) {
+        return page==0 || (page>=3 && page<=18) || (page>=21 && page<=24);
+    }
+
+    // A suffix on a single-byte page must discharge all the weight of
+    // its pending bytes. Every local weight inequality is checked below.
+    struct Potential {
+        array<int,256> phi;
+        int last=99999;
+        int weight(const string& x) const {
+           int sum=0;
+           for(unsigned char c:x) sum+=phi[c];
+           return sum;
+        }
+    };
+    array<Potential,31> potentials;
+    void init_potentials(){
+        for(int page=0;page<=24;page++) {
+            if(!singlePage(page))continue;
+            auto& pot=potentials[page];
+            pot.phi.fill(45);
+            auto& tab=fixed[page];
+            for(auto& [x,items]:tab)for(auto& t:items) {
+                assert(t.y.size()==1);
+                if(x.size()==2 && !unitScore(t,body(t),false))
+                    pot.phi[(unsigned char)x[dir>0?0:1]]=0;
+            }
+            for(bool changed=true;changed;){
+                changed=false;
+                for(auto& [x,items]:tab)for(auto& t:items) {
+                    int c=unitScore(t,body(t),false);
+                    if(pot.weight(x)>pot.weight(t.y)+c){
+                        for(unsigned char a:x)pot.phi[a]=0;
+                        changed=true;
+                    }
+                }
+            }
+            for(auto& [x,items]:tab)for(auto& t:items) {
+                int bill=unitScore(t,body(t),false);
+                assert(pot.weight(x)<=bill+pot.weight(t.y));
+                if(x.size()>1 && x.ends_with(t.y))pot.last=min(pot.last,bill-pot.weight(x.substr(0,x.size()-1)));
+                if(x.size()==3 && x.substr(1,1)==t.y)pot.last=min(pot.last,bill-pot.weight(x.substr(0,1)));
+            }
+        }
+    }
+    // Before the first dot, with no other change of assignment affordable,
+    // parse the known pending prefix at 26 then 30. Permit arbitrary bytes
+    // beyond that prefix. See PRESSURE.md for the relaxed transitions.
+    struct Cost {int unit=99999,dot=99999,part=99999;};
+    array<unordered_map<string,Cost>,2> stem;
+    int unavoidable(const State& s) const {
+        int reserve=scale*24 + (dir>0?90:0);
+        int open=s.page==30?0:scale*28;
+
+        if(s.page!=26 && s.page!=30)return 0;
+        if(s.r.size()>512) return 0;
+        int a[514],b[514];
+        int n=s.r.size();
+        a[n]=b[n]=24;
+        for(int i=n-1;i>=0;--i){
+            int v=(unsigned char)s.r[i];
+            a[i]=v<128?a[i+1]:99999;
+            b[i]=v<128?b[i+1]:99999;
+            for(int k=1;k<=min(4,n-i);++k){
+                auto q=s.r.substr(i,k);
+                for(int j=0;j<=1;++j) {
+                  auto it=stem[j].find(q);
+                  if(it==stem[j].end())continue;
+                  auto c=it->second;
+                  auto& dp=j?b:a;
+                  dp[i]=min({dp[i],c.dot,c.unit+dp[i+k]});
+                  if(i+k==n)dp[i]=min(dp[i],c.part);
+                }
+                if(k>=2)a[i]=min(a[i],174*(k-1)+a[i+k]);
+                if(k==n-i && k<4)a[i]=min(a[i],174*k+24);
+            }
+            a[i]=min(a[i],b[i]);
+        }
+        return (s.page==30?b[0]:a[0])+reserve+open;
+    }
+    array<int,31> terminal={};
     void add(Edge t) {
         auto& x=t.x;
+        unsigned char a=x[0];
+        t.validH=(t.mask&(1u<<29)) && (!pressure || (a>=0xa1&&a<=0xa4) || (a>=0xb0&&a<=0xfa));
         auto& y=t.y;
         if (dir<0) {
             reverse(x.begin(),x.end());
@@ -141,35 +231,60 @@ struct Search {
         }
         if(t.page==0 && dir>0) return;
         if(x.size()>y.size() && (x.ends_with(y) ||
-                (x.size()==y.size()+2 && x.substr(1,1)==y))) can_end.insert(t.page);
-        if(bridge && (t.page==0 || (t.page>=3 && t.page<=18) || (t.page>=21 && t.page<=24))) {
+                (x.size()==y.size()+2 && x.substr(1,1)==y))) {
+            can_end.insert(t.page);
+            int k=unitScore(t,body(t),false)+1;
+            int& v=terminal[t.page];
+            if(!v || k<v)v=k;
+            if(pressure && dir>0) assert(k>=91);
+        }
+        if(bridge && t.page!=26 && (pressure || singlePage(t.page))) {
             fixed[t.page][x].push_back(t);
             for(size_t i=1;i<x.size();++i) partial[t.page][x.substr(0,i)].push_back(t);
+        }
+        if(pressure && (t.page==30 || t.page==26)){
+            auto& tab=stem[t.page==30];
+            int bill=unitScore(t,body(t),false);
+            int& v=t.dot?tab[x].dot:tab[x].unit;
+            v=min(v,bill);
+            for(size_t i=1;i<x.size();++i){
+                auto& v=tab[x.substr(0,i)].part;
+                v=min(v,bill+(t.dot?0:24));
+            }
         }
         exact[x].push_back(t);
         for(size_t i=1;i<x.size();++i) longer[x.substr(0,i)].push_back(t);
         if(y.size()>x.size() && y.starts_with(x)) starts.emplace_back(t,y.substr(x.size()));
         if(y.size()==x.size()+2 && y.substr(1,1)==x) starts.emplace_back(t,y.substr(2));
     }
-    // After the last declaration change a single-byte page cannot grow
-    // the queue. Finish these subgraphs locally. Forgetting a finished
-    // subgraph permits a repeated visit but cannot remove an edge.
+    // Finish fixed-page suffixes locally. The caches may be cleared
+    // independently of their work queues. A cache miss always expands
+    // the entry, even if that requires revisiting some states.
     Row suffix;
     deque<pair<State,int>> local;
     bool lastPage(const State& s,int f) const {
         return bridge && s.dot && budget-f < scale*(dir>0?24:12)
-               && (s.page==0 || (s.page>=3 && s.page<=18) || (s.page>=21 && s.page<=24));
+               && s.page!=26 && (pressure || singlePage(s.page));
     }
     static int bucket(int p) {return bridge?0:p%8;}
     void put(int p,int f,State s) {
         if(f>budget || (!periodic && p>cap)) return;
+        if(pressure && lastPage(s,f) && singlePage(s.page)) {
+            auto& pot=potentials[s.page];
+            if(f+pot.weight(s.r)+pot.last>budget)return;
+        }
+        if(pressure && lastPage(s,f) && (!terminal[s.page] || f+terminal[s.page]-1>budget))return;
         int need=8*((int(s.r.size())+1)/2);
         if(!s.dot) {
             if(s.page==0) return;
             int open=13+(s.page==30?0:12+hanzi);
             need=max(need,open+(strong && dir<0?96:80));
             int dotCost=bridge?scale*(open-13)+24:scale*open-(16+runPrice);
-            if (f+dotCost+scale*((strong || dir>0)?change:byteHeader)>budget) return;
+            if constexpr(pressure) {
+                int rem=budget-f-dotCost-scale*change-(dir>0?90:0);
+                if(rem<0)return;
+                if(rem<scale*24 && f+unavoidable(s)>budget) return;
+            } else if(f+dotCost+scale*((strong || dir>0)?change:byteHeader)>budget) return;
         } else if(!can_end.contains(s.page)) {
             int extra=dir>0?change:byteHeader;
             if(f+scale*extra>budget) return;
@@ -254,17 +369,20 @@ struct Search {
         while(!pending.empty()) {
             auto [s,p,f]=move(pending.front());
             pending.pop_front();
-            if(reached[bucket(p)].at(s)!=f) continue;
+            auto& epoch=reached[bucket(p)];
+            if(auto it=epoch.find(s);it!=epoch.end() && it->second<f)continue;
+            if(pressure && epoch.size()>1800000)epoch.clear();
             ++visited;
             advance(s,p,f);
             while(!local.empty()) {
                 auto [z,v]=move(local.front());
                 local.pop_front();
-                if(suffix.at(z)!=v) continue;
+                if(auto it=suffix.find(z);it!=suffix.end() && it->second<v) continue;
+                if(pressure && suffix.size()>1000000) suffix.clear();
                 ++visited;
                 advance(z,seam,v);
             }
-            if(suffix.size()>150000) suffix.clear();
+            if(suffix.size()>(pressure?250000:150000)) suffix.clear();
         }
         cout<<"states "<<dir<<" "<<visited<<" "<<terminals.size()<<endl;
         for(auto& t:terminals) {
@@ -293,6 +411,7 @@ int main(int argc,char** argv) {
         search.periodic=periodic;
         if(argc==4) search.load(argv[3]);
         for(auto& t:all) search.add(t);
+        if(pressure) search.init_potentials();
         search.run();
     }
 }

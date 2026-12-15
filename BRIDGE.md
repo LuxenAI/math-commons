@@ -1,5 +1,8 @@
 # Using both sides of a change in character-count widths
 
+See [PRESSURE.md](PRESSURE.md) for a second weighting that improves
+the version 10 consequences and settles version 10-M.
+
 Let X and Z be the minimum base prices at the version 1–9 and 10–26
 widths respectively. Let Y be the narrow price of an expanded spelling
 with at least one declaration and a Hanzi character outside the strict

@@ -42,7 +42,8 @@ uses exact rational arithmetic. Every minimum in the summary is attained.
   capacity. At H the [shorter table](BOUND352.md) gives at least 326
   bits since 325 would allow the base to fit in 800. The [two-width
   proof](BRIDGE.md) raises the L, M and Q price floors by using the
-  version 10 capacity simultaneously.
+  version 10 capacity simultaneously. The [stronger inequality](PRESSURE.md)
+  excludes version 4-M by one bit.
 * [Versions 11–40](LONG_PRICES.md) use both the version 9 failure and
   the preceding version failure. Count overflow cannot conceal a fit.
   The cheapest overflow at widths 1–9, 10–26 and 27–40 costs 2,060,
@@ -66,7 +67,7 @@ individually.
 | 7 | 3 / 393 | 3 / 342 | 4 / 278 | 4 / 246 |
 | 8 | 3 / 433 | 4 / 369 | 4 / 302 | 4 / 254 |
 | 9 | 4 / 505 | 4 / 425 | 4 / 342 | 5 / 294 |
-| 10 | ≥4 / ≥615 | ≥4 / ≥505 | 5 / ≥404 | 5 / ≥326 |
+| 10 | ≥4 / ≥626 | 5 / ≥513 | 5 / ≥411 | 5 / ≥326 |
 | 11 | 4 / 585 | 4 / 481 | 5 / 385 | 5 / 326 |
 | 12 | 5 / 641 | 5 / 529 | 5 / 409 | 5 / 350 |
 | 13 | 5 / 713 | 5 / 585 | 5 / 449 | 6 / 377 |
@@ -104,13 +105,13 @@ There are two simultaneous conditions on the base optimizer. Its price
 at narrow widths must exceed version 9's capacity, and its price at
 middle widths must fit version 10. All four of the following examples
 pass both tests. The lower bound on the expanded price exceeds the
-version 4 capacity at Q (384) and H (288), so those minimum versions
-are now exact. The price gaps across inputs remain open.
+version 4 capacity at M (512), Q (384) and H (288), so those three
+minimum versions are exact. The price gaps across inputs remain open.
 
 | Level | Base at narrow widths | Base at middle widths | Expanded | Best possible version |
 |---|---:|---:|---:|---:|
 | L | 1,872 > 1,856 | 2,153 ≤ 2,192 | 773 | 4–5 |
-| M | 1,472 > 1,456 | 1,698 ≤ 1,728 | 643 | 4–5 |
+| M | 1,472 > 1,456 | 1,698 ≤ 1,728 | 643 | 5 |
 | Q | 1,068 > 1,056 | 1,230 ≤ 1,232 | 494 | 5 |
 | H | 808 > 800 | 964 ≤ 976 | 363 | 5 |
 

@@ -2,17 +2,21 @@
 
 **The sharp maximum area saving is 79.06%** between our two encoder
 grammars at fixed error correction. The [proof and table](VERSIONS.md)
-give exact minimum versions for 158 of 160 combinations and exact
-minimum bit prices for 156. Version 10 reaches 5 at every level. At L a synthetic example reaches the limit, shrinking from 177×177
+give exact minimum versions for 159 of 160 combinations and exact
+minimum bit prices for 156. Version 10 reaches 5 at every level.
+At L a synthetic example reaches the limit, shrinking from 177×177
 to 81×81 modules. It uses **4,643 bits instead of 22,504**, preserving
 the same 563 characters and 565 raw payload bytes. The [wide price
 bound](LONG_PRICES.md) rules out even one fewer bit in that cell.
 
-A [new inequality](BRIDGE.md) uses two base prices for the same input,
-X at versions 1–9 and Z at 10–26. Any expanded spelling with a declared
-non-strict Hanzi cell satisfies **22Y ≥ 8X + 40 ceil(X/8) − 6Z + 2,494**.
-The constant is attained. Combining this with the other cases raises
-the version 10 floors to 615, 505 and 404 bits at L, M and Q.
+**One bit rules out version 4-M.** A [sharp inequality](PRESSURE.md)
+uses two base prices for the same input, X at versions 1–9 and Z at
+10–26. An expanded spelling with a declared non-strict Hanzi cell
+satisfies **50Y ≥ 24X + 88 ceil(X/8) − 18Z + 5,642**.
+Combining this with the other cases gives a floor of 513 bits for
+version 10-M inputs. Version 4-M holds 512 bits. The minimum expanded
+version is therefore 5. At L the current floor is 626 and version 4
+holds 640, leaving one open version question.
 
 **A 1,848-bit input fits in 577 bits at correction level L.**
 It moves from version 9 to version 4. That cuts the grid from 53×53 to
