@@ -4,6 +4,13 @@
 Select a price to see its verified H symbols. The 16 examples
 cover every attainable cell across the three count widths.
 
+**[A lower bound before a final ordinary Hanzi run](LATE_F.md)**
+For the direct forward S C H ending the weighted price 128d + m
+is at least 423. On row 582 of the 548-bit M search, this and the
+other opening checks reduced forward visits from 74,340,579 to 5,525.
+The [nine-row replay](out/replay-M548-582-590.txt) excludes both
+orientations. The full M search continues.
+
 **[Twelve exact grid reductions within 27 bits of the minimum](PERIOD_BUDGET.md)**
 For expanded optima with an incompatible Hanzi cell and t ≥ 1 extra
 Byte bytes, restrict the price to at most P(t)+27. The largest grid

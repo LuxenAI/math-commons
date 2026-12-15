@@ -2076,6 +2076,15 @@ struct Tight {
             auto& e=t.e;
             int cost=e.byte ? int(e.y.size())-1:0;
             if (cost>v.t || (v.headers==100 && !e.byte)) continue;
+#if defined(QR_LATE_F) && defined(QR_FULL104)
+            // Through one d only the two C endings remain even
+            // with exterior ASCII. See LATE_F.md.
+            if (reverse && v.full==1 && v.headers==104 && v.d<=1) continue;
+#ifdef QR_FORWARD_M
+            if (!reverse && v.full==1 && v.headers==104 && e.page==26 &&
+                    v.d<=3 && 128*v.d+v.words<423) continue;
+#endif
+#endif
 #ifdef QR_FULL76
             // Full opening F S C with any outer ASCII, see SHORT_LABELS.md.
             if (!reverse && complete76(v) && e.page==26 && v.d<20 &&

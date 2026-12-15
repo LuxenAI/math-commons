@@ -154,6 +154,7 @@ def check(path, reverse):
         assert shapes[80]=={'HSB','HSC'}
         assert shapes[88]=={'FSKB','GSKB','TSKB'}
         assert shapes[92]=={'GHSB','GHSC','HGSB','HGSC','HSKB'}
+    return shapes
 
 
 def unmarked(path,cap=14):
