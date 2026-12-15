@@ -23,6 +23,14 @@ widths any route with different scalar boundaries and a Byte
 segment satisfies 5Y − X ≥ 665. This excludes even the closest
 competing version pair, 38-M → 15-M, by one bit.
 
+**[A 550-bit near miss at M](FULL128.md)**
+
+A family of 7,104 Hanzi prefixes has the same prices. The
+[11-M example](out/full128/strict.png) uses 1,744 bits and the
+[5-M example](out/full128/expanded.png) uses 550. The first
+misses version 10 by 16 bits. Four profiles are excluded at 550.
+The full 10-M search remains open.
+
 **[A general area bound without synchronized reader positions](AGGREGATE.md)**
 
 Against the original base optimizer, the grid must retain at

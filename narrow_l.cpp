@@ -920,6 +920,15 @@ struct Tight {
     };
     struct Entry { string r; State s; };
     vector<Entry> cache;
+    // FULL128.md. No missing openings. All Byte excess lies in the stated bounds.
+    bool full128() const {
+#if QR_FORWARD_M == 550 && defined(QR_REMAINDER)
+        return !lim.full && lim.headers==128 && lim.cells==14 && !lim.ascii &&
+               lim.words+lim.t==30 && lim.t+lim.u==2;
+#else
+        return false;
+#endif
+    }
     bool seen(const string& r, State s) {
         uint64_t key=hash<string>{}(r) ^ (uint64_t(s.mask) +
             (uint64_t(s.headers+128*(s.page+32*(s.pairs+32*s.mode)))<<32))*11400714819323198485ull;
@@ -928,13 +937,13 @@ struct Tight {
 #ifdef QR_MIDDLE
         // Kanji words may lower the middle price. Smaller k does not
         // dominate larger k once the terminal checks this price.
-        if (precise && s.k!=a.k) {
+        if ((precise || (!reverse && full128() && lim.t<=1)) && s.k!=a.k) {
             v={r,s};
             return false;
         }
 #endif
 #ifdef QR_REMAINDER
-        if (!reverse && lim.full==1 && bool(s.t)!=bool(a.t)) {
+        if (!reverse && (lim.full==1 || full128()) && bool(s.t)!=bool(a.t)) {
             v={r,s};
             return false;
         }
@@ -1235,6 +1244,12 @@ struct Tight {
 #include "queue_words.inc"
 #endif
     void follow(const string& r, State s) {
+        // FULL128.md. The observed eligible count at T=0 is n-d-|r|.
+        // Reserve one d and one ineligible word for the terminal.
+        if (!reverse && full128() && !lim.t) {
+            int remaining=min(13-s.pairs+int(r.size()),43-s.pairs-s.count);
+            if (4*(s.k+remaining)<15+5*s.d) return;
+        }
 #if defined(QR_REVERSE104) && defined(QR_FULL104)
         // At full price 104 scan order F S H C is covered by the
         // four-segment bound. The other endings on 20 or 29
@@ -1860,6 +1875,14 @@ struct Tight {
             if (d>lim.d || k>lim.k || n>lim.cells || m>lim.words) return;
 #ifdef QR_FORWARD_M
             if (forwardM(e.page,j,n,s.u+bool(common))) return;
+#if QR_FORWARD_M == 550
+            if (!reverse && lim.full==6 && j==104 && !lim.t && lim.ascii==1 &&
+                    lim.cells==18 && lim.words==24 && lim.u==1 &&
+                    (e.page<=18 || (e.page>=21 && e.page<=24)) &&
+                    lim.cells-n>lim.u-s.u-bool(common)+1) return;
+#endif
+            if (!reverse && j==128 && full128() && (e.page<=18 || (e.page>=21 && e.page<=24)) &&
+                    ((lim.t && !extra) || 14-n>lim.u-s.u-bool(common)+1)) return;
 #endif
 #ifdef QR_REVPAIR
 #ifdef QR_SINGLE100
@@ -2012,6 +2035,11 @@ struct Tight {
                 if (e.byte && e.x.size()==z.size() && costly104(d,k)) return;
 #endif
 #ifdef QR_MIDDLE
+                // Omitted initial native cells and aligned singletons
+                // contribute no Kanji. The middle price uses exact k.
+                if (!reverse && full128() && lim.t<=1 &&
+                        (e.page<=18 || (e.page>=21 && e.page<=24)) &&
+                        8*58+32*42-5*(14+lim.t-d)-4*k-12*(n==14 && lim.t)>QR_MIDDLE) return;
                 if (precise && !lim.ascii) {
                     // Exact h,b,t. The unobserved cells can only increase K
                     // by one each. R and U are relaxed in opposite directions.
