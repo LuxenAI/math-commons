@@ -82,36 +82,36 @@ def inventory():
     assert half == {(1, True): 63, (3, False): 63}
 
 
-def shift_jis():
+def shift_jis(start=START, room=ROOM, floor=NEED, expected=(290, 1008)):
     corrected = []
-    for h in range(ROOM//13+1):
-        for w in range((ROOM-13*h)//16+1):
-            for s in range(1, (ROOM-13*h-16*w)//8+1):
-                left = ROOM-13*h-16*w-8*s
+    for h in range(room//13+1):
+        for w in range((room-13*h)//16+1):
+            for s in range(1, (room-13*h-16*w)//8+1):
+                left = room-13*h-16*w-8*s
                 for a in range(left//3+1):
                     if min(8*a, 12+3*a) > left:
                         continue
                     price = 40*(h+w)+32*s+8*a
-                    if price < NEED:
+                    if price < floor:
                         continue
-                    changed = (len(START)+h+w)//2
+                    changed = (len(start)+h+w)//2
                     interruptions = w + (h if left >= 24 else 0)
                     joins = max(0, s-2*changed-interruptions-1)
                     corrected.append(price-24*joins)
-    assert (len(corrected), max(corrected)) == (290, 1008) and max(corrected) < NEED
+    assert (len(corrected), max(corrected)) == expected and max(corrected) < floor
 
 
-def widths(k, u, left):
+def widths(k, u, left, floor=NEED, middle=401, lead=6):
     """Yield ASCII count, equal neighbors, Kanji cap and required native saving."""
     for a in range(left//3+1):
         digits = (10*a+2)//3
         if min(8*a, 12+digits) > left:
             continue
-        extra = 32*k+8*(u+a)-NEED
+        extra = 32*k+8*(u+a)-floor
         for j in range(min(k, extra//24)+1):
             kmax = 2*j+2*a+(extra-24*j)//3
-            need = 401+8*(6+k+u)+32*(k-j)+min(8*a, 15+digits)-1728
-            cells = 6+u-1
+            need = middle+8*(lead+k+u)+32*(k-j)+min(8*a, 15+digits)-1728
+            cells = lead+u-1
             if need <= min(9*cells, 5*cells+4*kmax):
                 yield a, j, kmax, need
 
@@ -125,13 +125,13 @@ def multiple_changes():
 
 
 @cache
-def profiles(n, left):
+def profiles(n, left, floor=NEED, middle=401):
     return [(m, a, j, kmax, need)
             for m in range(1, left//8+1)
-            for a, j, kmax, need in widths(n+m, n, left-8*m)]
+            for a, j, kmax, need in widths(n+m, n, left-8*m, floor, middle)]
 
 
-def entrances():
+def entrances(start=START, room=ROOM, floor=NEED, initial=28):
     by = defaultdict(set)
     for c, xs in alphabet():
         if c.isascii():
@@ -147,8 +147,8 @@ def entrances():
                            len(x) == 2 and units(c).get(20) == x))
 
     def grow(q, h, g, mask, joins, H, K):
-        left = ROOM-13*h-16*g-12*bool(g)
-        if left < 8 or 40*(h+g)+4*left < NEED:
+        left = room-13*h-16*g-12*bool(g)
+        if left < 8 or 40*(h+g)+4*left < floor:
             return
         # Every retained queue covers every possible next base word.
         assert len(q) >= 6
@@ -158,7 +158,7 @@ def entrances():
                 common = mask & pages
                 yield from grow(q[size:]+y, h+1-byte, g+byte, common or pages,
                                 joins+bool(common), H+hz, K+kj)
-    yield from grow(START, 0, 0, {28}, 0, 0, 0)
+    yield from grow(start, 0, 0, {initial}, 0, 0, 0)
 
 
 def queues():

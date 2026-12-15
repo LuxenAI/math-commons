@@ -24,6 +24,9 @@ The second command checks the two readers, both grids and the same
 at narrow widths and 1,727 at middle widths. The expanded plan fits
 5-M. The required base inequalities are X ≥ 1,457 and Z ≤ 1,728.
 
+The [nine-character extension](PREFIX_9.md) proves the same price
+with another two characters and four bytes left free.
+
 ## The cut
 
 Assume an expanded plan of at most 553 bits. Match all possible
