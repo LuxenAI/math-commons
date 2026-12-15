@@ -23,7 +23,14 @@
                 value=max(value,(unsigned char)(2-e.d));
             }
             if (p>24 && p!=30) return;
-            if (p==20 && mode!=8) return;
+            if (p==20 && mode!=8) {
+#ifdef QR_WORDS100
+                if (e.y.size()!=1) return;
+                p=25; // halfwidth on 20, separate from Kanji
+#else
+                return;
+#endif
+            }
             for (unsigned char c:e.x) {
                 int j=trie[p].next[c];
                 if (!j) {
@@ -64,14 +71,17 @@
         // prefix began. Stop at the end of the old bytes, or sooner
         // if the search branches too much. Both stops admit the state.
         struct Budget {int n,m,d,k,u,length;Mask mask;};
-        bool allows(const string& r,int p,int slack,Budget b,bool hit) const {
+        bool allows(const string& r,int p,int slack,Budget b,bool hit,bool exact=false) const {
             int attempts=0;
             bool high=p!=20 && all_of(r.begin(),r.end(),[](unsigned char c){return c>=128;});
             auto walk=[&](auto&& self,int i,int page,Budget a,bool dot)->bool {
                 int plain=a.m+a.d-a.length;
                 if (page>0) {
-                    if (a.d<3 || a.m<9 || a.n<int(!dot) || plain<9+int(!dot)) return false;
-                    if (page==30) {
+                    if (a.d<3 || a.m<9 || a.n<int(!dot) ||
+                            plain<(a.m<=25?9:2)+int(!dot)) return false;
+                    if (exact && ((a.d==3 && (a.m<15 || (!dot && a.u<=1))) ||
+                                  (a.d==4 && a.m<10))) return false;
+                    if (a.m<=25 && (page==30 || (exact && (page==20 || page==25)))) {
                         if (a.length+int(!dot)-a.d>nativeLimit(a.m,high)) return false;
                     }
                 } else if (plain<1 || 2*a.m<a.length) return false;
@@ -118,6 +128,24 @@
                 any_of(r.begin(),r.end(),[](unsigned char c){return c<128;})) return true;
         return queueWords.singletons(r,lim.words-s.count,lim.d-s.d);
     }
+#ifdef QR_WORDS100
+    // WORDS100.md. A direct D S C ending. All native cells
+    // must have been used by the switch to the final C.
+    bool allows100(const string& r,const State& s) const {
+        if (reverse || lim.full!=1 || lim.headers!=100 || lim.ascii) return true;
+        int m=lim.words-s.count,d=lim.d-s.d,p=s.page;
+        if (d>8 || m>36) return true;
+        if (p==30) {
+            if (s.headers!=76) return true;
+        } else if (s.headers!=48 || s.marked) return true;
+        else if (p>=25 || (p==20 && s.mode==4)) {
+            if (lim.t>s.t) return true;
+            p=p==20 ? 25:30;  // only halfwidth, or next step must be S
+        }
+        return queueWords.allows(r,p,0,
+            {lim.cells-s.pairs,m,d,lim.k-s.k,lim.u-s.u,int(r.size()),s.mask},s.marked,true);
+    }
+#endif
     bool allowsThroughS(const string& r,const State& s) const {
         if (reverse || lim.full!=1 || lim.headers!=104 || lim.t) return true;
         int m=lim.words-s.count,d=lim.d-s.d;

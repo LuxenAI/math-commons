@@ -16,6 +16,14 @@ bits or more. At H the [1,271-bit version 13](out/period-budget/68-H-strict.png)
 shrinks to [955 bits in version 10](out/period-budget/68-H-expanded.png).
 See [all twelve pairs and 223 construction checks](out/replay-period-budget.txt).
 
+**[Two 438-bit symbols with different intermediate assignments](WORDS100.md)**
+At Q a [920-bit strict QR](out/words100/20-Q-strict.png) falls from
+version 9 to [version 5](out/words100/20-Q-expanded.png). Both readers
+check it along with a second, 896-bit example. Their byte boundaries
+exercise a new test for 100 retained opening bits. In a version 10-M
+search case the test cut forward visits from 63,116,834 to 17,145,530.
+See [the replay](out/replay-words100.txt).
+
 **[A 20-unit lower bound for a Shift JIS ending](REVERSE104.md)**
 With the 104-bit reverse segment order F S B H, every spelling
 needs at least 20 excess units on the Shift JIS and ordinary Hanzi

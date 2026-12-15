@@ -200,6 +200,8 @@ def search(level,y,*,tight=False,subset=None):
         flags.extend(['-DQR_FULL104',f'-DQR_FULL76={y}'])
     if (level,y) in (('L',660),('M',548)):
         flags.extend(['-DQR_QUEUE_WORDS','-DQR_REVERSE104'])
+    if level=='M' and y==548:
+        flags.append('-DQR_WORDS100')
     tag='expanded-'+level+str(y)
     if subset is not None:
         tag+=f'-rows-{start}-{stop}'
