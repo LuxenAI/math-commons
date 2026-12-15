@@ -1011,6 +1011,16 @@ struct Tight {
         lim=v;
         visits=0;
         precise=false;
+#ifdef QR_HS
+        // See HS_PRICE.md. At 112 the sole layout ends on 29.
+        // At 116 a third d permits a direct singleton exit.
+        if (!v.t && (v.headers==112 ||
+                (v.headers==116 && v.cells<=24 && v.words<87 &&
+                 (v.d<=2 || (v.d==3 && !v.ascii && v.u<=2))))) {
+            cout<<"Headers "<<v.headers<<" reverse "<<reverse<<" visits 0"<<endl;
+            return;
+        }
+#endif
 #ifdef QR_88
         if (v.headers==84 || v.headers==96 ||
                 (reverse && (v.headers==80 || v.headers==92)) ||

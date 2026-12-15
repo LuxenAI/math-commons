@@ -55,10 +55,15 @@ def verify():
         c, g, s, u = [data for _, _, data in expanded.segments]
         assert y == 104 + 8*(len(c)+len(u)) + 13*((len(g)+len(s))//2)
         paths = list(factors(text, raw, False))
-        assert paths
+        assert len(paths) == 1
         for _, words in paths:
-            end = sum(len(data) for data, _ in words[:len(c)])
-            assert raw[len(c):end].hex() == residual
+            i = len(c) + len(g)//2
+            j = len(c) + len(g)
+            cuts = [(len(c), len(c), residual), (i, j, 'a1a4c2b1d8'),
+                    (i+1, j+2, 'c2b1d8b7')]
+            for count, start, pending in cuts:
+                end = sum(len(data) for data, _ in words[:count])
+                assert raw[start:end].hex() == pending
         (directory/f'{level}-base.png').write_bytes(original)
         (directory/f'{level}-expanded.png').write_bytes(reduced)
         print(level, x, z, y, v, w, flush=True)

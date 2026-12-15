@@ -79,6 +79,7 @@ python3 shift_prefix.py
 python3 reverse_hanzi.py
 python3 hanzi_swap.py
 python3 phase_prices.py
+python3 hs_price.py
 python3 short_labels.py
 python3 expanded_prices.py
 python3 interval_controls.py
