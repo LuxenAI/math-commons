@@ -52,7 +52,7 @@ Hanzi to Byte saves 8 × 20 + 2 × 3 + 2 = 168 bits.
 
 Run `python3 v10_big5.py` to check the factorization, prices, both
 readers and the independent 350-bit [projection](PROJECTION.md).
-This is a fixed-input optimum. The [cross-input question](ADDITIONAL.md)
+This is a fixed-input optimum. The [cross-input question](EXPANDED_PRICES.md)
 still has a gap. The 354-bit example below uses different text and
 bytes. Each comparison keeps the full payload and H correction fixed.
 

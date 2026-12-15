@@ -4,7 +4,7 @@ Version 4-M holds **512 data bits**. Every input requiring base
 version 10-M under the [comparison rules](README.md) needs **at least
 513 expanded bits**. The [verified 554-bit example](VER10.md) fits
 version 5-M. This proves the exact minimum version. A [later refinement](WIDTHS.md) puts the bit minimum
-between 530 and 554 inclusive after [further exclusions](ADDITIONAL.md).
+between 531 and 554 inclusive after [further exclusions](EXPANDED_PRICES.md).
 
 ## A sharp price bound
 
@@ -107,17 +107,18 @@ Those bounds also exclude 512. Greater count widths only raise prices.
 
 | Level | Floor from this calculation | Strongest combined floor | Version 4 capacity | Minimum version |
 |---|---:|---:|---:|---:|
-| L | 626 | 643 | 640 | **5** |
-| M | 513 | 530 | 512 | **5** |
+| L | 626 | 644 | 640 | **5** |
+| M | 513 | 531 | 512 | **5** |
 | Q | 411 | 429 | 384 | **5** |
-| H | 324 | 343 | 288 | **5** |
+| H | 324 | 346 | 288 | **5** |
 
 A later
 [refinement](NARROW_L.md) raises the L floor to 641. [The same approach](NARROW_MORE.md)
 raises the M and Q floors to 525 and 423. The [endpoint proof](NARROW_HIGH.md)
 raises H to 336. The [run bound](WIDTHS.md) then gives 528, 426 and 340.
 [An integer refinement](REPRICE.md) adds one bit at every level.
-[Endpoint and segment bounds](ADDITIONAL.md) give the current floors. Every
+[Endpoint and segment bounds](ADDITIONAL.md) and [additional ASCII
+cases](EXPANDED_PRICES.md) give the current floors. Every
 minimum version is attained by a two-reader example in `v10_qh.py`
 or `v10_further.py`. These conclusions apply to the specified pair of encoder
 grammars. Historical priority has not been established.

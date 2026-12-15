@@ -1,0 +1,85 @@
+"""Check a wider range of ASCII and neutral profiles near version 10."""
+from collections import Counter
+from narrow_l import labels, traverse
+from hanzi_closure import closure
+from optimize import capacity
+from reprice import rounded,width
+import additional
+
+FLOORS = dict(additional.FLOORS,L=644,M=531,H=346)
+
+def ascii_parts(y,slack):
+    for other in range(slack//234+1):
+        yield 0,0,other,8*other,234*other
+        for mode,header in [(1,14),(2,13)]:
+            for size in range(1,(y-76-13)//3+1):
+                data=(10*size+2)//3 if mode==1 else (11*size+1)//2
+                charge=50*(header+data)-166*size+234*other
+                if charge<=slack:
+                    yield mode,size,other,8*other+header+data,charge
+
+def arithmetic(level,y):
+    x,z=capacity(9,level)+1,capacity(10,level)
+    slack=50*y-11*(8*((x+7)//8))-6*(4*x-3*z)-5642
+    assert slack<1302 and 4*y-8*((x+7)//8)<720 and 8*y<5*x
+    counts=Counter()
+    for mode,size,other,paid,charge in ascii_parts(y,slack):
+        a=size+other
+        room=y-paid
+        for j in range(76,room,4):
+            for h in range(1,(room-j)//13+1):
+                n,rem=divmod(room-j-13*h,8)
+                if rem:continue
+                for t in range(n+1):
+                    b=n-t
+                    total=2*h+n+a
+                    cap=slack+5642-charge-50*j-24*h-174*t
+                    if cap<0:break
+                    for u in range(min(h+b,cap//264+1)):
+                        r=h+b-u
+                        g=8*total+24*r
+                        if g<x:break
+                        for d in range(min((cap-264*u)//90,h+t)+1):
+                            s=50*j+24*h+174*t+264*u+90*d-5642
+                            if s<0:continue
+                            eligible=h+t-d
+                            assert s+charge<=slack
+                            p=8*total+15*eligible+5*a
+                            if p<4*x-3*z:break
+                            if width(r,eligible)>z-x:continue
+                            assert 8*total+12*(h+b+a)+eligible<x
+                            if a<=4 or (mode==1 and not other):
+                                if rounded(total,eligible,g,x)<4*x-3*z:continue
+                            assert s<1056
+                            counts[("mixed" if mode and other else str(mode)),a>4]+=1
+                            yield j,h,t,u,d,b,g,s,a,mode
+    print(level,y,slack,counts,flush=True)
+
+
+def cases(level,y):
+    tests,patterns = additional.cases(level,y,y+1,ordered=True,profiles=arithmetic)
+    assert y<8*128
+    # With t=0 and at most one d, a retained price below 128 is impossible.
+    kept = [row for row in patterns if not (row[0]<128 and row[4]==0 and row[6]<=1)]
+    print('Header patterns removed by closure',len(patterns)-len(kept),flush=True)
+    return tests,kept
+
+
+def search(level,y):
+    tests,patterns = cases(level,y)
+    flags = ['-DQR_SHORT','-DQR_HIGH','-DQR_WIDTH','-DQR_ROUND','-DQR_EXTRA',
+             '-DQR_HANZI','-DQR_DEEP','-DQR_EXTEND','-DQR_SINGLE','-DQR_ORDER','-DQR_PRICE']
+    traverse(tests,patterns,'expanded-'+level+str(y),flags)
+    print('Excluded',y,'for',level,flush=True)
+
+
+if __name__=='__main__':
+    if not __debug__:
+        raise RuntimeError('Enable assertions')
+    labels()
+    closure()
+    additional.check_utf8()
+    additional.check_terminals()
+    for level in FLOORS:
+        for y in range(additional.FLOORS[level],FLOORS[level]):
+            search(level,y)

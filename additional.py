@@ -33,7 +33,7 @@ def check_utf8():
     print('UTF-8 dominates each catalogued alternative in byte length')
 
 
-def cases(level, start=None, stop=None, *, ordered=None):
+def cases(level, start=None, stop=None, *, ordered=None, profiles=arithmetic):
     if ordered is None:
         ordered = level=='L'
     x = capacity(9,level)+1
@@ -41,22 +41,22 @@ def cases(level, start=None, stop=None, *, ordered=None):
     tests = set()
     prices = range(start or PREVIOUS[level],stop or FLOORS[level])
     assert prices
-    for j,h,t,u,d,b,g,s,a,mode in chain.from_iterable(arithmetic(level,y) for y in prices):
+    for j,h,t,u,d,b,g,s,a,mode in chain.from_iterable(profiles(level,y) for y in prices):
         k = (g-x)//3+u+a
         if mode:
             assert s<600
         if s>=600 and j>=88:
             groups[0].add((j-12,h,max(1,h-(s-600)//24),b,t,u,d,k,a))
-        if s>=824 and j>=92:
-            assert h>1
+        if s>=824 and j>=92 and h>1:
             groups[3].add((j-16,h-1,max(1,h-(s-800)//24),b,t,u,d,k,a))
+        if j in (76,84,96) and b<=t:
+            # No guaranteed singleton. Allow the whole segment grammar.
+            groups[0].add((j,h,1,b,t,u,d,k,a))
+            continue
         if j in (84,96):
-            assert b>t
             continue
         if j in (76,88,100) and not t:
             continue
-        if j==76:
-            assert b>t
         # Changed halfwidth kana cost exactly two d units apiece.
         extra = 0 if j==76 else 1 if j==80 else (j-28)//12+4+(s>=792)
         needs_c = b>2*t+2*(d//2)+u+extra

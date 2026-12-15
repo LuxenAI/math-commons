@@ -8,15 +8,15 @@ cases. The four remaining bit counts start from version 10.
 **Version 10 shrinks to version 5 at every level.** The examples reduce
 the grid from 57×57 to 37×37 modules. Each row asks for the fewest
 unpadded bits across inputs whose base encoding needs version 10.
-The gaps between the lower bounds and the best examples are 44, 24,
-34 and 7 bits respectively.
+The gaps between the lower bounds and the best examples are 43, 23,
+34 and 4 bits respectively.
 
 | Level | Version 4 capacity | Lower bound | Smallest verified example | Earlier example |
 |---|---:|---:|---:|---:|
-| L | 640 | 643 | 687 | 726 |
-| M | 512 | 530 | 554 | 608 |
+| L | 640 | 644 | 687 | 726 |
+| M | 512 | 531 | 554 | 608 |
 | Q | 384 | 429 | 463 | 494 |
-| H | 288 | 343 | **350** | 354 |
+| H | 288 | 346 | **350** | 354 |
 
 The new [350-bit H example](VER10.md) uses two shared Hanzi cells
 and a three-character Big5 segment. Its base needs 805 bits at
@@ -28,9 +28,17 @@ earlier examples. Each is optimal for its own input and preserves the
 exact text, raw bytes and correction level. Both pinned readers return
 the text and level, and the C++ reader checks the bytes.
 
-**A [new check](ADDITIONAL.md) raises the lower bounds** by one
-bit each at L and M and two each at Q and H. The [last-segment
-proof](QUEUE_PRICES.md) combines a price for every pending byte with
+**Two new sharp bounds** apply when all non-ASCII Byte words
+are singletons and at most one excess byte lies outside the two
+native modes in the base spelling. For a shifted interval containing
+the exceptional middle dot, at least 128 bits go to headers and
+declarations. An optimal expanded plan with this property needs
+at least **287 bits** in total. [Both limits are attained](CLOSURE.md).
+The 287-bit example fits version 4-H by one bit.
+
+The [new version 10 checks](EXPANDED_PRICES.md) raise the earlier
+[price floors](ADDITIONAL.md) by one at L and M and three at H.
+The [last-segment proof](QUEUE_PRICES.md) combines a price for every pending byte with
 one for its neighbors. For a five-byte sequence in the L example,
 the shortest possible ending costs 96 data bits. Reducing its
 non-native excess from five to four forces at least 496 data bits.

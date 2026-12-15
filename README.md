@@ -47,6 +47,9 @@ python3 widths.py
 python3 reprice.py
 python3 queue_prices.py
 python3 additional.py
+python3 hanzi_closure.py
+python3 singleton_price.py
+python3 expanded_prices.py
 python3 interval_controls.py
 python3 v10.py
 python3 v10_shorter.py

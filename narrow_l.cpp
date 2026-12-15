@@ -75,9 +75,9 @@ struct ByteStart {
             else w.byte=min(int(w.byte),int(e.y.size())-1);
         }
     }
-    int price(const string& r) const {
-        int n=min(lookahead,int(r.size()));
-        int b[9],g[9];
+    int price(const string& r,int depth=lookahead) const {
+        int n=min({depth,int(r.size()),31});
+        int b[32],g[32];
         b[n]=g[n]=0;
         for (int i=n-1;i>=0;i--) {
             int c=(unsigned char)r[i];
@@ -580,7 +580,11 @@ struct Tight {
             // Full R=76 with a forced singleton exit. The pair bound
             // reserves d even when some of the initial Byte run is skipped.
             if (!s.marked && s.d+(reverse?5:2)>lim.d) return;
-            if (s.page==26 && prefix->price(r.substr(0,lim.cells))>lim.t-s.t) return;
+#ifdef QR_DEEP
+            if (s.page==26 && prefix->price(r,lim.cells)>lim.t-s.t) return;
+#else
+            if (s.page==26 && prefix->price(r,min(4,lim.cells))>lim.t-s.t) return;
+#endif
         }
 #endif
         // The only header not divisible by twelve is Hanzi (16).
@@ -635,6 +639,12 @@ struct Tight {
             if (e.x.size()>=z.size()) {
                 if (!e.x.starts_with(z) || !marked || n<lim.minimum || (j!=lim.headers && e.page))
                     return;
+#ifdef QR_HANZI
+                // Losing a 16-bit header alone leaves the associated
+                // declaration at an endpoint of the retained interval.
+                if (lim.full==3 && initialPage!=29 && initialPage!=30 &&
+                        e.page!=29 && e.page!=30) return;
+#endif
 #ifdef QR_ROUND
                 // Even if a 12-bit header was omitted at R=100, a Kanji
                 // segment cannot adjoin these endpoint pages.
@@ -708,7 +718,11 @@ struct Tight {
         cache.clear();
         cache.resize(1<<20);
         initialPage=-1;
-        if (precise)
+        bool separate=precise;
+#ifdef QR_HANZI
+        separate=separate || v.full==3;
+#endif
+        if (separate)
             stable_sort(start.begin(),start.end(),[](const Step& a,const Step& b) {
                 return a.e.page<b.e.page;
             });
@@ -716,7 +730,7 @@ struct Tight {
             auto& e=t.e;
             int cost=e.byte ? int(e.y.size())-1:0;
             if (cost>v.t || (v.headers==100 && !e.byte)) continue;
-            if (precise && initialPage!=e.page) {
+            if (separate && initialPage!=e.page) {
                 initialPage=e.page;
                 cache.clear();
                 cache.resize(1<<20);
