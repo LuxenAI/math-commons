@@ -43,7 +43,8 @@ uses exact rational arithmetic. Every minimum in the summary is attained.
   bits since 325 would allow the base to fit in 800. The [two-width
   proof](BRIDGE.md) raises the L, M and Q price floors by using the
   version 10 capacity simultaneously. The [stronger inequality](PRESSURE.md)
-  excludes version 4-M by one bit.
+  excludes version 4-M by one bit. The [header analysis](NARROW_L.md)
+  excludes four further prices at L.
 * [Versions 11–40](LONG_PRICES.md) use both the version 9 failure and
   the preceding version failure. Count overflow cannot conceal a fit.
   The cheapest overflow at widths 1–9, 10–26 and 27–40 costs 2,060,
@@ -67,7 +68,7 @@ individually.
 | 7 | 3 / 393 | 3 / 342 | 4 / 278 | 4 / 246 |
 | 8 | 3 / 433 | 4 / 369 | 4 / 302 | 4 / 254 |
 | 9 | 4 / 505 | 4 / 425 | 4 / 342 | 5 / 294 |
-| 10 | ≥4 / ≥626 | 5 / ≥513 | 5 / ≥411 | 5 / ≥326 |
+| 10 | ≥4 / ≥630 | 5 / ≥513 | 5 / ≥411 | 5 / ≥326 |
 | 11 | 4 / 585 | 4 / 481 | 5 / 385 | 5 / 326 |
 | 12 | 5 / 641 | 5 / 529 | 5 / 409 | 5 / 350 |
 | 13 | 5 / 713 | 5 / 585 | 5 / 449 | 6 / 377 |

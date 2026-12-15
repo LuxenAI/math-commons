@@ -1,0 +1,127 @@
+"""Refine the physical version 10-L price floor. See NARROW_L.md."""
+from collections import Counter
+from subprocess import run, check_output
+
+from bridge import lower
+from larger import TMP, tables
+from mappings import alphabet, HANZI, units
+from onset import catalog
+from optimize import capacity
+
+
+FLOOR = 630
+
+
+def profiles():
+    # h native cells, b non-ASCII Byte words, n total bytes in Byte
+    # mode, t extra bytes, u saved base openings, d non-native excess.
+    x = capacity(9, 'L')+1
+    z = capacity(10, 'L')
+    for y in range(lower('L'),FLOOR):
+        # At most this much score remains after the retained interval.
+        slack = 50*y-11*(8*((x+7)//8))-6*(4*x-3*z)-5642
+        assert slack < min(234,264,12*50)
+        for j in range(76,y,4):
+            for h in range(1,(y-j)//13+1):
+                n,rem = divmod(y-j-13*h,8)
+                if rem:
+                    continue
+                for t in range(n+1):
+                    # Every saved opening costs 264. Skipping a larger t
+                    # is valid even if a Byte word uses more than two bytes.
+                    if 50*j+24*h+174*t > slack+5642:
+                        break
+                    for u in range((slack+5642-50*j-24*h-174*t)//264+1):
+                        g = 32*n+40*h-24*(t+u)
+                        if g < x:
+                            continue
+                        for d in range(h+t+1):
+                            p = 8*(2*h+n)+15*(h+t-d)
+                            f = 50*y-11*g-6*p
+                            if p < 4*x-3*z or f < 5642:
+                                continue
+                            assert f==50*j+24*h+174*t+264*u+90*d
+                            yield y,j,h,t,u,d,n-t,g,f
+
+
+def labels():
+    old=dict(alphabet())
+    for c,xs in old.items():
+        if c.isascii():
+            continue
+        row=units(c)
+        if 20 in row and len(row[20])==1:
+            assert xs=={row[20],c.encode()} and len(c.encode())==3
+        if 20 in row and len(row[20])==2:
+            assert all(x!=row[20] for e,x in row.items() if e!=20)
+        if 29 in row:
+            lead=row[29][0]
+            assert (c in HANZI)==(161<=lead<=164 or 176<=lead<=250)
+        if 29 in row or c in '·' or any(e in row for e in (*range(3,14),*range(15,19),21,22,23,24)):
+            assert len(row.get(20,b''))!=1
+    for direction in [1,-1]:
+        exact,longer,seeds=catalog(old,direction)
+        if direction==1:
+            assert {(a,b) for r,(x,y,a,b,d) in seeds}=={(29,13),(29,4),(28,4),(26,4),(30,13)}
+        else:
+            assert {(a,b) for r,(x,y,a,b,d) in seeds}=={(26,4)}
+        for r,(_,_,p,_,_) in seeds:
+            if p==30:
+                assert len(r)==1 and not any(a==30 and (r+y).startswith(x)
+                                             for x,y,a,b,d in longer[r]|exact[r])
+        for entries in exact.values():
+            for x,y,a,b,d in entries:
+                if a==0:
+                    assert len(y)==1 and y!=b'\x83'
+                if a in (26,28,29):
+                    assert len(y)>1
+    print('First pages, native row eligibility and halfwidth alternatives checked')
+
+
+def reduce_cases():
+    count=Counter()
+    tests=set()
+    for y,j,h,t,u,d,b,g,f in profiles():
+        count[y]+=1
+        # A declared single-byte page C is indispensable.
+        assert b > 2*t+d+u+(j-28)//12+2
+        if j in (76,88):
+            assert t+u<=8 and 13<=h<=29
+        elif j in (80,92):
+            # One GB2312 page, G and C. The two-mode case needs t>0.
+            if (j==80)!=(t==0):
+                continue
+            if d==0:  # A forward terminal must spend at least one d.
+                continue
+            tests.add((h+t,t,u,d,(g-1857)//3,(f-5642)//24,b-t))
+        elif j in (84,96):
+            continue  # impossible header sum
+        else:
+            assert j==100 and t==0
+    assert count=={626:4,627:10,628:19,629:44}
+    assert len(tests)==5
+    print('Surviving arithmetic profiles',dict(count))
+    return sorted(tests)
+
+
+def verify():
+    labels()
+    tests=reduce_cases()
+    TMP.mkdir(exist_ok=True)
+    path=TMP/'narrow-transitions.txt'
+    tables(path)
+    binary=TMP/'narrow-l'
+    run(['g++','-Wall','-Wextra','-std=c++20','-O3','narrow_l.cpp','-o',str(binary)],check=True)
+    cases=TMP/'narrow-cases.txt'
+    cases.write_text(''.join(' '.join(map(str,row))+'\n' for row in tests))
+    with path.open() as data:
+        result=check_output([str(binary),str(cases)],stdin=data,text=True)
+    assert result.splitlines()[-1]=='All five GB2312 cases excluded'
+    print(result,end='')
+    print('Version 10-L needs at least 630 expanded bits')
+
+
+if __name__=='__main__':
+    if not __debug__:
+        raise RuntimeError('Enable assertions')
+    verify()
