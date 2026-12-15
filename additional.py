@@ -44,9 +44,10 @@ def cases(level, start=None, stop=None, *, ordered=None, profiles=arithmetic,
     assert prices
     for j,h,t,u,d,b,g,s,a,mode in chain.from_iterable(profiles(level,y) for y in prices):
         k = (g-x)//3+u+a
-        if mode:
-            # Losing a Hanzi opening would leave fewer than 76 bits.
-            assert s<800 or j<92
+        if mode and s>=800 and j>=92:
+            # A neutral segment between equal labels can disappear
+            # with a 16-bit opening while keeping all the Hanzi words.
+            groups[0].add((j-16,h,max(1,h-(s-800)//24),b,t,u,d,k,a))
         # At J=88 a forced C leads to either a reverse unmarked
         # ending or a 76-bit retained interval. See TERMINAL_PRICE.md.
         if few_d and j==88 and d<=2 and b>2*t+2*(d//2)+2*u+2 and b-(t+2)//3<36:
@@ -82,7 +83,7 @@ def cases(level, start=None, stop=None, *, ordered=None, profiles=arithmetic,
         if few_d and j==88 and d<=2 and b>2*t+2*(d//2)+2*u+2:
             continue
         # Changed halfwidth kana cost exactly two d units apiece.
-        extra = 0 if j==76 else 1 if j==80 else (j-28)//12+4+(s>=792)+(s>=1056)+(s>=1320)
+        extra = 0 if j==76 else 1 if j==80 else (j-28)//12+4+(s>=792)+(s>=1056)+(s>=1320)+(s>=1584)
         if j==76 and prefix_price:
             # The initial label and S spend at least two units of t+u.
             extra=-1

@@ -36,15 +36,15 @@ def single_ascii(y,slack):
                     yield mode,size,other,8*other+header+data,charge
 
 def ascii_parts(y,slack):
-    # Allow pairs of neutral segments. Three or two plus Byte ASCII exceed 1,612.
+    # Three neutral segments cost at least 2,106. A pair may coexist with Byte ASCII.
     entries = list(single_ascii(y,slack))
     yield from entries
     if slack>=1404:
         neutral = [row for row in entries if row[0] and not row[2] and row[4]+702<=slack]
         for i,(_,n,_,paid,cost) in enumerate(neutral):
             for _,m,_,more,fee in neutral[i:]:
-                if cost+fee<=slack:
-                    yield 3,n+m,0,paid+more,cost+fee
+                for other in range((slack-cost-fee)//234+1):
+                    yield 3,n+m,other,paid+more+8*other,cost+fee+234*other
 
 
 def endpoint_checks():
@@ -64,7 +64,7 @@ def endpoint_checks():
 def arithmetic(level,y,*,endpoints=False):
     x,z=capacity(9,level)+1,capacity(10,level)
     slack=50*y-11*(8*((x+7)//8))-6*(4*x-3*z)-5642
-    assert slack<=1612 and 4*y-8*((x+7)//8)<IMPLICIT and 8*y<5*x
+    assert slack<=1662 and 4*y-8*((x+7)//8)<IMPLICIT and 8*y<5*x
     counts=Counter()
     for mode,size,other,paid,charge in ascii_parts(y,slack):
         a=size+other
@@ -95,9 +95,10 @@ def arithmetic(level,y,*,endpoints=False):
                             if explicit_required and (a<=4 or (mode==1 and not other)):
                                 if rounded(total,eligible,g,x)<4*x-3*z:continue
                             assert mode!=3 or s<600
-                            assert s<(1589 if extended(level,y) else 1056)
-                            if j not in (84,96):
-                                assert s<1584
+                            assert s<(1648 if extended(level,y) else 1056)
+                            # Two omitted Hanzi openings also omit two cells
+                            # unless a neutral segment separates equal labels.
+                            assert not mode or s<1200
                             counts[("mixed" if mode and other else str(mode)),a>4]+=1
                             yield j,h,t,u,d,b,g,s,a,mode
     print(level,y,slack,counts,flush=True)
@@ -160,6 +161,8 @@ def search(level,y):
         flags.extend(['-DQR_PREFIX76','-DQR_REVERSE88'])
     if y>={'L':653,'M':541,'Q':439}.get(level,10000):
         flags.extend(['-DQR_SIX','-DQR_FOUR116','-DQR_REVPAIR','-DQR_LAYOUT112','-DQR_SINGLE100','-DQR_FREE_G','-DQR_ASCII_BK'])
+    if y>={'Q':444,'M':545,'L':657}.get(level,10000):
+        flags.append('-DQR_SEVEN')
     traverse(tests,patterns,'expanded-'+level+str(y),flags)
     print('Excluded',y,'for',level,flush=True)
 

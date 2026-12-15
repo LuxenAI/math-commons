@@ -592,3 +592,34 @@ regeneration. The header searches recorded 410,192,822 forward and
 See `out/replay-Q443.txt`. After the [prerequisites](README.md),
 run `python3 expanded_prices.py --case Q 443` for one replay with
 the latest restrictions. Later pruning can reduce the visit counts.
+
+## Arithmetic through 1,662 spare points
+
+The next three candidate prices require three adjustments.
+
+* Two neutral segments and a Byte ASCII scalar cost at least 1,638.
+  Enumerate that case as well, including two Numeric triples at the
+  threshold. Three neutral segments would cost at least 2,106.
+* A neutral segment can separate two Hanzi runs of the same label.
+  When dropping the separator merges those runs, a 16-bit opening
+  can disappear without losing a native cell. At s ≥ 800 allow the
+  entire cell count and a minimum of max(1,h−floor((s−800)/24)) on
+  that branch. Every neutral profile has s below 1,200. Without a
+  neutral segment, a 32-bit loss must omit two Hanzi openings and
+  hence two cells. This costs at least 1,648, above every s below.
+* Six exterior joins now fit in some profiles. Add the sixth join
+  to the estimate for determining whether a C page is compulsory.
+  The GB tail can omit seven singletons including a first word
+  without a join. Use `-DQR_SEVEN` in this price range.
+
+| Case | Slack | Max s | Max neutral s | Profiles | Two neutral | Patterns | GB tests |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Q 444 | 1,662 | 1,638 | 874 | 27,322 | 369 | 3,509 | 166 |
+| M 545 | 1,640 | 1,616 | 852 | 25,362 | 318 | 2,514 | 397 |
+| L 657 | 1,592 | 1,568 | 804 | 21,132 | 336 | 1,930 | 415 |
+
+Run `python3 endpoint_checks.py` to reproduce these counts, including
+57, 22 and zero profiles with s ≥ 1,584 respectively. The possible
+16-bit loss with a neutral separator affects 25, nine and two profiles.
+These are inputs to the exhaustive search, so the table alone establishes
+no new exclusion at these prices.

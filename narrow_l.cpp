@@ -439,7 +439,9 @@ struct GBStart {
             if (!fits(w) || !z.starts_with(e.x)) return;
             if (z.size()==e.x.size()) {
                 // One plus the maximum number of exterior joins.
-#if defined(QR_SIX)
+#if defined(QR_SEVEN)
+                found=count+1>=lim.tail-7;
+#elif defined(QR_SIX)
                 found=count+1>=lim.tail-6;
 #elif defined(QR_MIDDLE)
                 found=count+1>=lim.tail-5;
