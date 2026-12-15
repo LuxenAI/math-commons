@@ -28,7 +28,8 @@ actual grid reductions. The [shortest inputs](SHORTEST.md) give
 exact length thresholds in Unicode scalars and raw bytes. The [one-character area theorem](ONE_AREA.md)
 settles the sharp ceiling when C++ leads by at most one completed scalar.
 The [opening theorem](OPENING_FLOOR.md) isolates the least possible
-header cost from the payload cost. The [complete attaining set](SIX_FIRST.md)
+header cost from the payload cost. The [sharp payload line](PAYLOAD_FLOOR.md)
+connects the 63-byte and 77-byte constructions. The [complete attaining set](SIX_FIRST.md)
 has six first winners. The [active character bound](ACTIVE_FLOOR.md) improves
 the whole-symbol comparison with the expanded optimizer.
 

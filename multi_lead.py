@@ -4,6 +4,7 @@ from itertools import product
 from pathlib import Path
 from struct import Struct
 from subprocess import run
+from tempfile import TemporaryDirectory
 
 from mappings import units
 from optimize import AN, HEADER
@@ -18,11 +19,21 @@ LIMITS = ((565,803,1329),(625,878,1457),(648,911,1513))
 
 
 def catalogue():
+    # A concurrent consumer must see complete tables, even while the
+    # deterministic audit regenerates them for another verifier.
+    with TemporaryDirectory(dir=TMP) as folder:
+        stage = Path(folder)
+        generate(stage)
+        for name in ('lead-actions.bin','lead-copy.bin'):
+            (stage/name).replace(TMP/name)
+
+
+def generate(stage):
     prefix = {}
     def key(e,p):
         return prefix.setdefault((e,p),len(prefix)+1) if p else 0
 
-    with (TMP/'lead-actions.bin').open('wb') as stream:
+    with (stage/'lead-actions.bin').open('wb') as stream:
         def write(e,r,p,c,t,m,n):
             assert len(t)<=2 and 0 not in map(ord,c+t)
             a,b = map(ord,t.ljust(2,chr(0)))
@@ -41,7 +52,7 @@ def catalogue():
         if c in AN:
             possible.append(3 if c in AN[:10] else 5)
         charge[i] = min(16,min(possible))
-    (TMP/'lead-copy.bin').write_bytes(charge)
+    (stage/'lead-copy.bin').write_bytes(charge)
 
 
 def audit():

@@ -62,6 +62,14 @@ Any change of reader boundaries requires at least 28 data segments.
 Including declarations, the minimum overhead alone is 680, 754
 or 804 bits by count width. The same input attains all three.
 
+**[Best linear payload bound through 63 bytes](PAYLOAD_FLOOR.md)**
+
+If the readers differ on any scalar boundary, at least 30 native
+cells and 63 nonpacked bytes are necessary. The least possible
+payload starts at 414 bits. Each additional nonpacked byte adds
+44/7 bits to this lower bound. The [77-byte construction](out/payload/77-L.png)
+meets the line again at 502 bits. All eight images pass both readers.
+
 **[A sharp 1,094-bit threshold](QUEUE_MEET.md)**
 
 Changing character boundaries between these readers needs at least

@@ -36,9 +36,15 @@ static int potential[65536]{};
 static bool openings=false,overhead=false;
 // The body values 3, 5 and 8 permit a one-byte spelling.
 // Otherwise charge two bytes, even for longer Byte words.
-enum Metric { Price, Scalars, Bytes };
+// For the native and weighted counts a native body is exactly 13.
+// Synthetic copies are packed or Byte. See PAYLOAD_FLOOR.md.
+enum Metric { Price, Scalars, Bytes, Native, Weighted };
 static Metric metric=Price;
-B lengthUnit(int body){return 1+(metric==Bytes && body>8);}
+B lengthUnit(int body){
+ if(metric==Weighted)return body==13?1:body>=8?5:0;
+ if(metric==Native)return body==13;
+ return 1+(metric==Bytes && body>8);
+}
 static string folder=".tmp";
 struct Search {
  const Search* bridge=nullptr;
@@ -235,8 +241,11 @@ int main(int argc,char** argv){
  overhead=argc==5 && string(argv[4])=="overhead";
  if(argc==5 && !openings && !overhead){
   string unit=argv[3];
-  assert(unit=="scalars" || unit=="bytes");
-  metric=unit=="scalars" ? Scalars : Bytes;
+  if(unit=="scalars")metric=Scalars;
+  else if(unit=="bytes")metric=Bytes;
+  else if(unit=="native-byte")metric=Weighted;
+  else if(unit=="native")metric=Native;
+  else assert(false);
   folder=argv[4];
  }
  bool weighted=argc==6;
