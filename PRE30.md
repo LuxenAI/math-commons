@@ -66,3 +66,13 @@ and compares all [407,543 prices](out/replay-pre30.txt) with those
 of the C++ traversal built from the serialized transition catalogue.
 Enable the filter with `-DQR_PRE30` alongside `-DQR_SPAN37` and
 `-DQR_SPAN35`. It applies only to the four pages in the table.
+
+On row 130 of the tight 657-L search the retained pattern was
+`104 21 15 35 0 4 5 6 0 1`. Adding both the SPAN35 and PRE30
+filters to the SPAN37 traversal reduced forward visits from
+1,753,570,203 to [337,490,336](out/replay-pre30-L657.txt), an 80.8%
+reduction. This includes the retry with exact Byte counts. Both
+runs excluded this row, with zero reverse visits. Use
+`python3 expanded_prices.py --case L 657 --tight --rows 130 130`
+with the indicated flags enabled to check the row. This measurement
+covers one pattern only.
