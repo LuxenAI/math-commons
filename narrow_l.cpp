@@ -856,6 +856,52 @@ struct Tight {
 #ifdef QR_PRE30
     array<span35::Table,25> pre30;
 #endif
+#ifdef QR_TWOEND
+    vector<PairBound> singleEnd,twoEnd;
+    void buildEnds() {
+        PairBound terminal;
+        terminal.one.fill(PairBound::inf);
+        terminal.pairDist.assign(131072,PairBound::inf);
+        // With at most two d, a multibyte terminal spends both.
+        // Charge no words to it and include its zero-d predecessors.
+        auto allow=[&](const string& q) {
+            for(unsigned char a:q) terminal.one[a]=256;
+            if(q.size()==2) {
+                unsigned char a=q[0],b=q[1];
+                terminal.pairDist[PairBound::key(a,b,0)]=256;
+                terminal.pairDist[PairBound::key(b,a,1)]=256;
+            }
+        };
+        if(reverse) {
+            allow("\x82"); allow("\xaf"); allow("\xbd");
+        } else {
+            allow("\xe4"); allow("\xef"); allow("\xf1");
+            allow("\xef\xbd"); allow("\xbd\xef");
+        }
+        // Allow the final page to be chosen separately for each pair.
+        singleEnd.resize(25);
+        twoEnd.resize(25);
+        Index rule[25];
+        for(int p=3;p<=24;p++) if(p!=14 && p!=19 && p!=20) {
+            Index crossed;
+            for(auto& [x,row]:fixed[p]) for(auto& t:row) {
+                auto e=t.e;
+                rule[p].add(e);
+                crossed.add(e);
+                if (x.size()==3 && x[1]==e.y[0]) {
+                    e.x.resize(2);
+                    crossed.add(e);
+                }
+            }
+            auto& v=singleEnd[p];
+            v.build(crossed,128,0);
+            for(int i=0;i<256;i++) terminal.one[i]=min(terminal.one[i],v.one[i]);
+            for(int i=0;i<131072;i++) terminal.pairDist[i]=min(terminal.pairDist[i],v.pairDist[i]);
+        }
+        for(int p=3;p<=24;p++) if(p!=14 && p!=19 && p!=20)
+            twoEnd[p].build(rule[p],128,0,1,nullptr,false,&terminal);
+    }
+#endif
     vector<PairBound> mixed;
     void buildMixed() {
         Index rules[25];
@@ -889,6 +935,17 @@ struct Tight {
             auto& tab=pre30[s.page];
             if (tab.empty()) tab=span35::earlier(finalPage->last[s.page]);
             if (!span37::allows(tab,r,lim.words-s.count)) return;
+        }
+#endif
+#ifdef QR_TWOEND
+        if (lim.ascii==s.ascii && ((s.page>=3 && s.page<=18) ||
+                                (s.page>=21 && s.page<=24))) {
+            bool two=s.headers+24==lim.headers && lim.d-s.d<=2;
+            if (two || (!reverse && s.headers==lim.headers)) {
+                if (singleEnd.empty()) buildEnds();
+                if (!(two ? twoEnd:singleEnd)[s.page].allows(
+                        r,lim.d-s.d,0,lim.words-s.count)) return;
+            }
         }
 #endif
         if (!reverse && s.headers+24==lim.headers) {
