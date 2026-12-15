@@ -10,7 +10,7 @@ from subprocess import CalledProcessError
 import emit
 from length_bound import floor_bits
 from mappings import PLAIN, clean, units
-from optimize import AN, HEADER, Plan, capacity, pack, solve
+from optimize import AN, HEADER, Plan, capacity, pack, solve, switches
 from projection import units as cpp_units
 
 
@@ -62,6 +62,7 @@ def declared(text,raw,band):
     row = {(0,0,0,0,0,0):(0,None)}
     for j,c in enumerate(text):
         nxt = {}
+        leaders = {}
         byte,universal = js_options(c)
         limit = len(raw)-len(text)+j+1
         for (p,q,i,prev,last,r),(cost,link) in row.items():
@@ -70,6 +71,12 @@ def declared(text,raw,band):
                 # An ASCII-only leading segment needs no declaration.
                 if prev==0 and c.isascii() and 3 in options:
                     options = (*options,0)
+                if len(options)>1:
+                    extra = switches(leaders,(p,i),prev,cost)
+                    if extra==0:
+                        options = (prev,) if prev in options else ()
+                    elif extra is not None:
+                        options = tuple(e for e in options if e==prev or e==extra)
             else:
                 options = (prev,)
             for e in options:

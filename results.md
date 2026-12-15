@@ -1,5 +1,13 @@
 # Smaller QR symbols with fixed bytes
 
+**[Fewer calculations on long ASCII runs](SWITCHES.md)**
+
+On the 499-character H example the paired optimizer evaluated
+300,847 candidate prices, down from 4,347,848. Both optimizers
+retained the same plans or failures in 888 reference comparisons.
+The change uses only the best two earlier prices on different
+assignments to rule out redundant character-set changes.
+
 **[How short can the first two-version reductions be?](GAP_LENGTHS.md)**
 
 At the minimum gap between bytes and characters the shortest

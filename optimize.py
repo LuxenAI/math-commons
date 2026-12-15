@@ -4,7 +4,7 @@ A finite lower bound becomes an optimality certificate once render() succeeds.
 """
 import argparse
 from dataclasses import dataclass
-from functools import cache
+from functools import cache, lru_cache
 from pathlib import Path
 
 from guess import agrees,admissible
@@ -92,15 +92,49 @@ def solve(text,raw,band,expanded=True):
         return Plan(cost,segments)
 
 
+def switches(leaders,key,prev,cost):
+    """Undominated changed assignments for one source in iteration order.
+
+    Return None for all, zero for none, or a single positive assignment.
+    Keep the two lowest prior prices on distinct pages at these cursors.
+    An unchanged page is always considered separately. See SWITCHES.md.
+    """
+    front=leaders.get(key)
+    if front is None:
+        leaders[key]=(prev,cost,None)
+        return None
+    page,low,other=front
+    if cost<low:
+        leaders[key]=(prev,cost,other if prev==page else low)
+        return None
+    if prev!=page and (other is None or cost<other):
+        leaders[key]=(page,low,cost)
+        return page if page>0 else 0
+    return 0
+
+
+@lru_cache(maxsize=2048)
+def reduced_offers(c,expanded,prev,extra):
+    """Only positive declarations are subject to the switch test."""
+    return {w:tuple((e,m) for e,m in labels if e<=0 or e==prev or e==extra)
+            for w,labels in offers(c,expanded).items()}
+
+
 def _paths(text,raw,band,expanded,roots,refine):
     # Relaxed keys need only offset, assignment, mode and packing phase.
     # On failure keep the open guessed interval and all implicit Byte data.
     row={(0,e,0,0,0,b''):(0,None) for e in roots}
     for i,c in enumerate(text):
         nxt={}
-        options=offers(c,expanded)
+        all_options=offers(c,expanded)
+        leaders={}
         limit=len(raw)-len(text)+i+1
         for (p,prev,last,r,start,history),(cost,link) in row.items():
+            options=all_options
+            if not refine and c.isascii():
+                extra=switches(leaders,p,prev,cost) if prev>=-2 else 0
+                if extra is not None:
+                    options=reduced_offers(c,expanded,prev,extra)
             for x,choices in options.items():
                 end=p+len(x)
                 if end>limit or not raw.startswith(x,p):

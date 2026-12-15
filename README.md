@@ -1,5 +1,7 @@
 # Exact-payload QR lab
 
+The [assignment change shortcut](SWITCHES.md) speeds up both
+solvers and preserves their tie order.
 The [shortest inputs at all four levels](GAP_LENGTHS.md) include
 [the price and length tradeoff at H](GAP_H_LENGTH.md).
 The [four minimum prices](GAP_LMQ.md) at these two-version
@@ -104,6 +106,7 @@ python3 gap_h_short.py
 python3 gap_lmq.py
 python3 gap_lengths.py
 python3 gap_h_length.py
+python3 verify_switches.py
 python3 verify_gap.py
 python3 short_lead.py
 python3 short_prices.py
