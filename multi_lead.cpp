@@ -1,4 +1,5 @@
-// Search both directions with the completed-lead flag. See MULTI_LEAD.md.
+// Search both directions with the completed-lead flag.
+// See MULTI_LEAD.md and the optional weighted search in FIRST_VERSION.md.
 #include <algorithm>
 #include <bit>
 #include <array>
@@ -31,7 +32,12 @@ struct Node{ U begin,chain; W n,p; };
 struct Label{ U next; W d; B e,m; };
 struct Event{ U id,record; };
 static constexpr U NIL=~U(0);
+static int potential[65536]{};
+static string folder=".tmp";
 struct Search {
+ const Search* bridge=nullptr;
+ L extra=0;
+ int peak=0;
  Table edges;
  vector<Node> nodes;
  vector<W> chars;
@@ -47,11 +53,22 @@ struct Search {
   headers[2]=13+2*band;
   headers[13]=16+2*band;
   headers[8]=12+2*band;
-  ifstream file(".tmp/lead-actions.bin",ios::binary);
-  ifstream cost(".tmp/lead-copy.bin",ios::binary);
+  ifstream file(folder+"/lead-actions.bin",ios::binary);
+  ifstream cost(folder+"/lead-copy.bin",ios::binary);
   cost.read((char*)copy,sizeof(copy));assert(cost);
+  // Include synthetic copies. The potential change of a rotation is zero.
+  peak=12+max(headers[2]+1+6,headers[4]+32);
+  for(B value:copy)assert(value<=16);
   Edge a;U count=0;
   while(file.read((char*)&a,sizeof a)){
+   int change=potential[a.s]+potential[a.t]-potential[a.c];
+   int price=int(a.cost)+change;
+   assert(price>=0 && price<=255);
+   a.cost=B(price);
+   // Numeric has one additional header bit. A packed payload adds at
+   // most six bits per character, a Byte spelling at most four bytes.
+   int body=(a.m==2?6:a.m==4?32:13);
+   peak=max(peak,12+headers[a.m]+int(a.m==2)+body+change);
    L key=rev?code(a.r,a.s,a.t):code(a.p,a.c);
    edges[key].push_back(a);
    ++count;
@@ -98,8 +115,23 @@ struct Search {
   return u.d+12*(u.e!=e)+headers[m]*(u.e!=e||mode!=m)<=d;
  }
  void push(int d,int e,int m,W p,int n,const W *q,bool multi){
-  if(d>limit||(!n&&!p))return;
+  assert(d>=0);
+  if(!n&&!p)return;
   multi|=n>=2;
+  if(d>limit){
+   // One extra successor at every forward node covers the entire
+   // crossing word, even when its adjusted charge equals the peak.
+   if(bridge){
+    assert(d-limit<=peak);
+    U k=bridge->hashTable[bridge->slot(p,n,q)];
+    if(k!=NIL){
+     for(U j=bridge->nodes[k].chain;j!=NIL;j=bridge->labels[j].next){
+      if(multi||(bridge->labels[j].m&128)){++extra; break;}
+     }
+    }
+   }
+   return;
+  }
   U i=node(p,n,q);
   auto& z=nodes[i];
   for(U j=z.chain;j!=NIL;j=labels[j].next)
@@ -113,9 +145,9 @@ struct Search {
  void run(){
   W q[128]{},t[128]{};
   if(rev) {
-   q[0]=u'豈';push(79+4*band,26,8,0,1,q,false);
-   q[0]=u'姣';push(95+6*band,26,13,0,1,q,false);
-  }else{q[0]=u'±';push(41+2*band,15,13,0,1,q,false);}
+   q[0]=u'豈';push(79+4*band-potential[q[0]],26,8,0,1,q,false);
+   q[0]=u'姣';push(95+6*band-potential[q[0]],26,13,0,1,q,false);
+  }else{q[0]=u'±';push(41+2*band+potential[q[0]],15,13,0,1,q,false);}
   for(int d=0;d<=limit;++d){
    auto& todo=buckets[d];
    while(!todo.empty()){
@@ -130,7 +162,7 @@ struct Search {
     }
     if(skip)continue;
     ++visits;
-    if(d+(m==8||m==13?13:3)>limit)continue;
+
     W n=z.n,p=z.p;
     assert(n+2<128);
     if(n)memcpy(q,chars.data()+z.begin,2*n);
@@ -139,7 +171,7 @@ struct Search {
     if(!p&&n>=2){
      int k=rev?n-1:0;
      int fee=m==4?0:min(headers[2],headers[4]);
-     if(d+fee+copy[q[k]]<=limit){
+     if(bridge||d+fee+copy[q[k]]<=limit){
       if(rev){memcpy(t+1,q,2*(n-1));t[0]=q[k];}
       else{memcpy(t,q+1,2*(n-1));t[n-1]=q[0];}
       push(d+fee+copy[q[k]],e,4,0,n,t,multi);
@@ -150,7 +182,7 @@ struct Search {
      for(const auto& a:it->second){
       if(rev && !a.c && n!=r)continue;
       int inc=a.cost+12*(e!=a.e)+headers[a.m]*((e!=a.e||m!=a.m)&&!(m==4&&a.m==4));
-      if(d+inc>limit)continue;
+      if(!bridge&&d+inc>limit)continue;
       if(rev){
        int count=n-r;
        if(a.c){t[0]=a.c;memcpy(t+1,q,2*count);++count;}
@@ -177,13 +209,31 @@ struct Search {
  }
 };
 int main(int argc,char** argv){
- assert(argc==4);
+ assert(argc==4||argc==6);
+ bool weighted=argc==6;
+ if(weighted){
+  ifstream in(argv[4]);
+  assert(in);
+  int index,value,count=0;
+  while(in>>index>>value){
+   assert(0<index && index<65536 && !potential[index] && value && abs(value)<=32);
+   potential[index]=value;
+   ++count;
+  }
+  assert(in.eof() && count==1728);
+  folder=argv[5];
+ }
  int b=stoi(argv[3]);
  assert(0<=b&&b<=2);
- Search f(false,stoi(argv[1]),b);
- f.run();
  Search r(true,stoi(argv[2]),b);
  r.run();
+ Search f(false,stoi(argv[1]),b);
+ if(weighted){
+  assert(r.peak==f.peak);
+  f.bridge=&r;
+  cout<<"Upper charge for an isolated word "<<f.peak<<endl;
+ }
+ f.run();
  U single=0,multi=0;
  int best=1000000;
  for(const auto& z:f.nodes){
@@ -211,5 +261,6 @@ int main(int argc,char** argv){
   }else ++single;
  }
  cout<<"Common keys, single "<<single<<" multiple "<<multi<<endl;
- return multi!=0;
+ if(weighted)cout<<"Multiple-lead contacts across an extra edge "<<f.extra<<endl;
+ return multi!=0||f.extra!=0;
 }

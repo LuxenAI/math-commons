@@ -120,7 +120,7 @@ def copy(row,c,x,band):
     return low,tuple((e,m,d-low) for e,m,d in values if d-low<12+HEADER[m][band])
 
 
-def bounds(band,cap):
+def frontier(band,cap):
     y,edges,tail = graph(band,cap)
     x,first = copy(((0,0,0),),'”',bytes.fromhex('a1b1'),band)
     buckets = [{} for _ in range(cap+1)]
@@ -145,6 +145,11 @@ def bounds(band,cap):
                     new[k] = aligned+step
         row.clear()
     print('Band',band,'states',len(seen),'productive nodes',len(edges),'ends',len(ends))
+    return ends
+
+
+def bounds(band,cap):
+    ends = frontier(band,cap)
     return min(ends),tuple(max(d for y,d in ends.items() if y<=limit)
                            for limit in (cap-37,cap-1,cap))
 
@@ -154,7 +159,7 @@ def verify():
         for e in SET:
             if whole(e,x)==c:
                 assert (e,m) in offers(c,True)[x]
-                assert m!=13 or e not in (15,26)
+                assert e not in (15,26)
     for b,cap,want in [(0,1329,(1094,(-56,-18,20))),
                        (1,1457,(1168,(-64,-22,20))),
                        (2,1513,(1218,(-80,-36,8)))]:

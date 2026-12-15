@@ -22,7 +22,11 @@ The [two-sided cost proof](QUEUE_MEET.md) gives the sharp 1,094-bit
 threshold for differing boundaries and transfers the [price extrema](PAIRED_BITS.md)
 to all starting versions. The [first savings theorem](EARLIEST.md)
 separates the first strict improvement from the first change of
-boundaries for [all reader leads](MULTI_LEAD.md). The [active character bound](ACTIVE_FLOOR.md) improves
+boundaries for [all reader leads](MULTI_LEAD.md). The
+[first version prices](FIRST_VERSION.md) settle the minimum costs of
+actual grid reductions. The [one-character area theorem](ONE_AREA.md)
+settles the sharp ceiling when C++ leads by at most one completed scalar.
+The [active character bound](ACTIVE_FLOOR.md) improves
 the whole-symbol comparison with the expanded optimizer.
 
 Private reconstruction on a fresh workspace. The earlier private history
@@ -58,6 +62,8 @@ python3 multi_lead.py
 python3 one_productive.py
 python3 earliest_dp.py
 python3 earliest.py
+python3 first_version.py
+python3 one_area.py
 python3 active_floor.py
 python3 lead_three.py
 python3 lead_three_exact.py

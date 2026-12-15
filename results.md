@@ -24,6 +24,22 @@ leads. The smallest destinations for a version improvement are 8-L,
 9-M, 12-Q and 14-H. The [9-L](out/earliest/49-L-previous.png) →
 [8-L](out/earliest/49-L-paired.png) pair fills 8-L exactly.
 
+**[First prices that save a whole version](FIRST_VERSION.md)**
+
+At L, M, Q and H the sharp paired minima for an actual grid reduction
+are 1,442, 1,388, 1,559 and 1,515 bits respectively. For example,
+the 85-byte Q input drops from [13-Q](out/first-version/Q-previous.png)
+to [12-Q](out/first-version/Q-paired.png). The previous price of
+1,649 bits exceeds the smaller version's capacity by one.
+
+**[Sharp area limit for one character ahead](ONE_AREA.md)**
+
+With at most one completed C++ character ahead, the best grid
+savings over expanded are 27.07% at L and M, 23.27% at Q and
+26.36% at H. The proof excludes 2,644 better version pairs.
+The [31-H](out/one-area/H-expanded.png) → [26-H](out/one-area/H-paired.png)
+example uses every bit at 26-H.
+
 **[A sharp 1,094-bit threshold](QUEUE_MEET.md)**
 
 Changing character boundaries between these readers needs at least
