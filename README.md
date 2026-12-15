@@ -43,6 +43,7 @@ python3 v10_lower.py
 python3 bridge.py
 python3 narrow_l.py  # includes neutral_l.py and pair_l.py
 python3 narrow_more.py
+python3 widths.py
 python3 v10.py
 python3 v10_shorter.py
 python3 v10_further.py

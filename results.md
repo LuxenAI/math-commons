@@ -14,12 +14,18 @@ by one bit. A [further check](NARROW_MORE.md) raised the M and Q
 lower bounds by 12 bits each. At H, [accounting for both ends](NARROW_HIGH.md)
 raises the lower bound from 326 to 336 bits.
 
+**A [sharp bound on header growth](WIDTHS.md) lifts the M, Q and H
+floors again.** It predicts a rise of at least 120 bits for a test
+message with 24 runs and 12 native-eligible words. The measured rise
+is exactly 120, from 828 to 948. The proof eliminates another three
+possible prices at M and Q and four at H, without changing grid sizes.
+
 | Level | Version 4 capacity | Lower bound | Smallest verified example | Earlier example |
 |---|---:|---:|---:|---:|
 | L | 640 | 641 | 687 | 726 |
-| M | 512 | 525 | 554 | 608 |
-| Q | 384 | 423 | 463 | 494 |
-| H | 288 | 336 | 354 | 363 |
+| M | 512 | 528 | 554 | 608 |
+| Q | 384 | 426 | 463 | 494 |
+| H | 288 | 340 | 354 | 363 |
 
 The [new examples](VER10.md) have different payloads from the earlier
 ones. Each comparison preserves the full text, the concatenated raw

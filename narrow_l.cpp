@@ -49,7 +49,9 @@ struct ByteStart {
     int peak=0;
 
     bool rev=false;
-#ifdef QR_SHORT
+#if defined(QR_EXTRA)
+    static constexpr int lookahead=4, minS=4, reverseCap=10;
+#elif defined(QR_SHORT)
     static constexpr int lookahead=4, minS=4, reverseCap=9;
 #else
     static constexpr int lookahead=7, minS=10, reverseCap=10;
@@ -445,6 +447,9 @@ static string unhex(const string& h) {
 // available only at the reverse end.
 struct Pattern {
     int headers, cells, minimum, words, t, u, d, k, ascii;
+#ifdef QR_WIDTH
+    int full;
+#endif
 };
 struct Tight {
     struct Step {Edge e; int mode;};
@@ -544,9 +549,15 @@ struct Tight {
                 if (!e.x.starts_with(z) || !marked || n<lim.minimum || (j!=lim.headers && e.page))
                     return;
                 if (precise && (e.page<=18 || (e.page>=21 && e.page<=24))) {
-                    // Both endpoint groups are Byte. Only the first can
-                    // have omitted multibyte words. See NARROW_HIGH.md.
+                    // Only a Byte start can omit multibyte Byte words.
+                    // See NARROW_HIGH.md and WIDTHS.md.
+#ifdef QR_WIDTH
+                    if (e.x.size()>z.size()) return;
+                    if ((lim.headers==100 || initialPage==26 || initialPage==28)
+                            && n!=lim.cells) return;
+#else
                     if (e.x.size()>z.size() || n!=lim.cells) return;
+#endif
                     if (lim.words-m>lim.t-extra+lim.u-s.u-bool(common)+1) return;
                     if (initialPage==26 && d==lim.d && extra!=lim.t) return;
                 }
@@ -610,8 +621,12 @@ struct Tight {
             search(v);
         } catch (Candidate&) {
 #ifdef QR_HIGH
-            // Only this family has exact Byte word and excess counts.
+            // Only the flagged families have exact Byte and excess counts.
+#ifdef QR_WIDTH
+            if (v.full) {
+#else
             if (v.headers==100) {
+#endif
                 precise=true;
                 try {search(v);}
                 catch (Candidate&) {throw runtime_error("Unresolved refined interval");}
@@ -660,6 +675,9 @@ int main(int argc, char** argv) {
     Pattern p;
     int total=0;
     while (patterns>>p.headers>>p.cells>>p.minimum>>p.words>>p.t>>p.u>>p.d>>p.k>>p.ascii) {
+#ifdef QR_WIDTH
+        if (!(patterns>>p.full) || (p.full && p.headers!=100 && p.headers!=104)) return 6;
+#endif
         ft.run(p);
         rt.run(p);
         ++total;

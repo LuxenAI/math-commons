@@ -13,9 +13,9 @@ from bridge import lower
 from optimize import capacity
 
 
-def candidates():
-    x,z=capacity(9,'L')+1,capacity(10,'L')
-    for y in range(lower('L'),capacity(4,'L')+1):
+def candidates(level='L', ceiling=capacity(4,'L')):
+    x,z=capacity(9,level)+1,capacity(10,level)
+    for y in range(lower(level),ceiling+1):
         slack=50*y-11*(8*((x+7)//8))-6*(4*x-3*z)-5642
         assert slack<650+min(600,234)
         for mode,header in [(1,14),(2,13)]:
@@ -45,14 +45,14 @@ def candidates():
                                     score=50*y-11*g-6*p-extra
                                     assert score==50*j+24*h+174*t+264*u+90*d
                                     if score>=5642:
-                                        yield y,mode,a,j,h,t,u,d,p
+                                        yield y,mode,a,j,h,t,u,d,p,n-t
 
 
 def verify():
     bound=4*(capacity(9,'L')+1)-3*capacity(10,'L')
     seen=Counter()
     largest=0
-    for y,mode,a,j,h,t,u,d,p in candidates():
+    for y,mode,a,j,h,t,u,d,p,_ in candidates():
         seen[y,mode,a]+=1
         assert mode==1
         # One Byte digit loses five. Otherwise all digits are
