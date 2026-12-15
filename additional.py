@@ -45,7 +45,8 @@ def cases(level, start=None, stop=None, *, ordered=None, profiles=arithmetic,
     for j,h,t,u,d,b,g,s,a,mode in chain.from_iterable(profiles(level,y) for y in prices):
         k = (g-x)//3+u+a
         if mode:
-            assert s<800
+            # Losing a Hanzi opening would leave fewer than 76 bits.
+            assert s<800 or j<92
         # At J=88 a forced C leads to either a reverse unmarked
         # ending or a 76-bit retained interval. See TERMINAL_PRICE.md.
         if few_d and j==88 and d<=2 and b>2*t+2*(d//2)+2*u+2 and b-(t+2)//3<36:

@@ -438,3 +438,45 @@ both directions, verifies both prefix tests and excludes the
 138 GB cases. See `out/replay-Q442.txt`. Replay with
 `python3 expanded_prices.py --case Q 442` after the shared
 prerequisites in [README.md](README.md).
+
+## Arithmetic through 1,612 spare points
+
+The previous unordered-pair enumeration still covers the neutral
+segments. A third requires at least 2,106 points and a pair plus a
+Byte ASCII character needs 1,638. The maximum residual s in the
+following checks is 1,588, below the 1,600 points needed for a
+32-bit header loss.
+
+| Test | Slack | Max s | Max s with neutral | Profiles | Two neutral | Patterns | GB tests |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 655 L | 1,492 | 1,468 | 704 | 14,695 | 56 | 1,399 | 255 |
+| 543 M | 1,540 | 1,516 | 752 | 18,059 | 32 | 1,816 | 281 |
+| 443 Q | 1,612 | 1,588 | 824 | 23,067 | 141 | 2,915 | 127 |
+| 544 M | 1,590 | 1,566 | 802 | 21,795 | 132 | 2,237 | 354 |
+| 656 L | 1,542 | 1,518 | 754 | 17,910 | 128 | 1,735 | 331 |
+
+In every neutral profile with s ≥ 800 the full opening price J
+is below 92. Losing a 16-bit opening would leave R below 76.
+The [previous Hanzi argument](#ascii-and-two-missing-headers)
+therefore still covers every relevant loss. Six exterior joins
+would need 1,584 points. All ten profiles at or above that
+threshold have J = 84 or 96. Neither price can occur in full
+by [the label calculation](SHORT_LABELS.md). The branches for
+lost openings are already retained separately. Neither the GB
+ending test nor the estimate using five joins is used at those J.
+
+Run `python3 endpoint_checks.py` to check the table. It verifies
+the arithmetic only. The proofs for individual prices also need
+the complete searches.
+
+## Excluding 543 bits at M
+
+The general 10-M minimum is at least **544 bits**. This leaves
+ten bits to the [554-bit example](554_M.md). We checked regenerated
+inputs and both directions for each of the 1,816 patterns, both
+Byte prefix checks and all 281 GB cases. One 104-bit pattern
+required a second search with exact counts. It allowed 19 native
+cells, 24 Byte words and zero excess bytes. The forward search
+reported 101,198,199 visits. See `out/replay-M543.txt` and run
+`python3 expanded_prices.py --case M 543` after the prerequisites
+in [README.md](README.md). Subsequent shortcuts can reduce visits.

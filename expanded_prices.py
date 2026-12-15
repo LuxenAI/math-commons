@@ -23,7 +23,7 @@ from prefix76 import verify as check_76
 from round_price import verify as check_round
 from shift_exit import verify as check_shift
 
-FLOORS = dict(additional.FLOORS,L=655,M=543,Q=443,H=350)
+FLOORS = dict(additional.FLOORS,L=655,M=544,Q=443,H=350)
 
 def single_ascii(y,slack):
     for other in range(slack//234+1):
@@ -36,7 +36,7 @@ def single_ascii(y,slack):
                     yield mode,size,other,8*other+header+data,charge
 
 def ascii_parts(y,slack):
-    # Allow pairs of neutral segments. Three or two plus Byte ASCII exceed 1,562.
+    # Allow pairs of neutral segments. Three or two plus Byte ASCII exceed 1,612.
     entries = list(single_ascii(y,slack))
     yield from entries
     if slack>=1404:
@@ -64,7 +64,7 @@ def endpoint_checks():
 def arithmetic(level,y,*,endpoints=False):
     x,z=capacity(9,level)+1,capacity(10,level)
     slack=50*y-11*(8*((x+7)//8))-6*(4*x-3*z)-5642
-    assert slack<=1562 and 4*y-8*((x+7)//8)<IMPLICIT and 8*y<5*x
+    assert slack<=1612 and 4*y-8*((x+7)//8)<IMPLICIT and 8*y<5*x
     counts=Counter()
     for mode,size,other,paid,charge in ascii_parts(y,slack):
         a=size+other
@@ -95,8 +95,8 @@ def arithmetic(level,y,*,endpoints=False):
                             if explicit_required and (a<=4 or (mode==1 and not other)):
                                 if rounded(total,eligible,g,x)<4*x-3*z:continue
                             assert mode!=3 or s<600
-                            assert s<(1563 if extended(level,y) else 1056)
-                            if j in (80,92):
+                            assert s<(1589 if extended(level,y) else 1056)
+                            if j not in (84,96):
                                 assert s<1584
                             counts[("mixed" if mode and other else str(mode)),a>4]+=1
                             yield j,h,t,u,d,b,g,s,a,mode

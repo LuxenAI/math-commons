@@ -89,6 +89,7 @@ python3 swap_price.py
 python3 phase_prices.py
 python3 hs_price.py
 python3 short_labels.py
+python3 endpoint_checks.py
 python3 prefix76.py
 python3 reverse_pairs.py
 python3 before_multi.py
