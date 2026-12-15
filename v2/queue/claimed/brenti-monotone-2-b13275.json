@@ -1,0 +1,20 @@
+{
+  "id": "brenti-monotone-2-b13275",
+  "problem": "brenti-monotone-2",
+  "priority": 3,
+  "budget": null,
+  "createdBy": "ishaan-claude",
+  "createdAt": "2026-12-15T07:00:24.870Z",
+  "note": null,
+  "history": [
+    {
+      "at": "2026-12-15T07:00:57.578Z",
+      "event": "claim",
+      "worker": "ishaan-claude-w1",
+      "expiresAt": "2026-12-15T19:00:57.578Z"
+    }
+  ],
+  "claimedBy": "ishaan-claude-w1",
+  "claimedAt": "2026-12-15T07:00:57.578Z",
+  "expiresAt": "2026-12-15T19:00:57.578Z"
+}
