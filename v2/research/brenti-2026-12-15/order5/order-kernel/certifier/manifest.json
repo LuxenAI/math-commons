@@ -1,7 +1,7 @@
 {
  "description": "sha256 of certifier deliverables; see README.md",
  "files": {
-  "README.md": "83cd558335dfb0bb6dc2f7f403796d780c87456888cfabfecc12e05a7900fe30",
+  "README.md": "9007d74c61691806ba8d47d5a511d9961ae8abdde56862523cf3f418dd07506a",
   "bbcore.py": "4f175717ddff235c8291816412c061ecd447c8f3a7681e5fa83a43351cc9713b",
   "cert_m2_a1.json": "e39534b1e6c3ca302e214669451014b0fff5312ec14b63bcf7a56263998bcf0a",
   "cert_m3_a4.json": "121cdf13ba50c884ff62f0fca7a1616643fb99383a0faf60b4c52b6ffdd8cbde",
@@ -23,5 +23,6 @@
   "strict_check_out.txt": "9fed36928323cb1cd7cbbc4a759e8a3ed765829455c85aa714e40d378805a4c1",
   "tamper.py": "52e2f576aa763bced46d7cc82b9c814cbc9bac2821aee596d3520bc557252fa0",
   "tamper_out.txt": "5c45e1940d29de636b581098b19978956c6aae7519db8a48fb06a0636159017e"
- }
+ },
+ "note": "regenerated 2026-12-15 by the operator; earlier values superseded"
 }

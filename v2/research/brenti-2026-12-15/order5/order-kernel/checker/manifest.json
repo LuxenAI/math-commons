@@ -19,11 +19,11 @@
   "run_id": null
  },
  "files": {
-  "verify.py": "f03cd45751b6efe391bd6adf8022b354bfc9eccbed901a309fdcc823e8bb0836",
-  "VERIFIER.md": "b69dd2420040f7b99ac652eca37b1f2bbe2353d190b256796886a3701ef66265",
-  "verify_out.txt": "2d5811d8b8e3fae51a5eaa4fefa3cd5b598d836cbf835713ffa43ae283e8e41e",
-  "explore33.py": "f2ae5c8b53037f8140294f45c3440436f742101d0565dafa42a86048738cd7d9",
-  "mutate_c7.py": "cb8c1183df7f123f46cceef47a998862a8d7806335db6a51c78b7c4c5b045e0a"
+  "verify.py": "0b71713dc43b828276f4b1831c3e261af679cf77131e96894a3b27cbea7c85af",
+  "VERIFIER.md": "1ab2e94ea5eccc4847b0004c8d2f9b98b72e4df59d092ef511fa1a2bee0a75e7",
+  "verify_out.txt": "d0ec5f4614481b86f023298c41c69453b1bc544816ce8dfbf99b5fe1de67ba35",
+  "explore33.py": "a05f8ffe5bcfe3ef5b4920f3459e1d90c86971ceae0f810c65dc80f5cb9946c5",
+  "mutate_c7.py": "f3291a06f8964a5956e0580668f1bbb4ec17ce8813f741cc7008395b7205a8a6"
  },
  "result": {
   "exit_code": 0,
@@ -33,5 +33,6 @@
    "(4,5)": "pass",
    "(5,7)": "pass"
   }
- }
+ },
+ "note": "regenerated 2026-12-15 by the operator; earlier values superseded"
 }

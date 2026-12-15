@@ -2,12 +2,36 @@
 
 **Decision:** eligible (2026-12-15). No source found proves TP$_5$ (or TP$_4$) of the Eulerian triangle, and none uses the order-kernel B-spline route. `prior_art_conflict = false`.
 
-Two limits on this file:
+Two limits on this file, as first written:
 
-- **Primary statement.** Brenti's text was **not** read verbatim. The only fragments are search snippets (section 1).
-- **L4.** The citations are pinned to theorem numbers only through secondary citations. No page numbers were obtained from a primary source (section 2).
+- **Primary statement.** Brenti's text was **not** read verbatim. The only fragments are search snippets (section 1). *Resolved on 2026-12-15: the primary text is now quoted in `literature/primary-quotes.md`; see the update section below.*
+- **L4.** The citations are pinned to theorem numbers only through secondary citations. No page numbers were obtained from a primary source (section 2). *Still open.*
 
 All paths below are relative to this directory (`order-kernel/`). This session had no shell, so nothing was executed. Every computational statement quoted here comes from an existing log that I only read.
+
+## Update 2026-12-15: primary quotations and new attributions (errata pass)
+
+The operator's errata pass for `MANUSCRIPT.md` added this section. The pass superseded the manuscript with sha256 `1c03926209b3b0b9cbb657f2461e3a9389cbf927570dcaad6e76b4b7258ec630`. Where this section and §1 differ, this section takes precedence. The rest of the file remains the record of the snippet-level pass.
+
+- **Primary text obtained.** `literature/primary-quotes.md` quotes F. Brenti, arXiv:2410.09897v1, and Mao, arXiv:2608.29224v1, verbatim. The quotations come from the PDFs, retrieved from arXiv's public bulk-data mirror; their sha256 values are recorded in that file. `statement_verbatim_found = true`.
+- **Conjecture 2.12, verbatim.** "For n ∈ P and k ∈ N let A(n, k) be the corresponding Eulerian number (so, A(n, k) is the number of permutations in S_n that have k descents). The following conjecture was first put forward in [25, Conj. 6.10]. Conjecture 2.12. The matrix A := (A(n + 1, k))_{n,k∈N} is totally positive." Brenti defines TP as: "all the minors of A have nonnegative determinant".
+- **Index convention: settled.** Descents are counted from 0, so Brenti's matrix is exactly $E$, with no index shift and no extra zero column or row. The two-reading table in §1.3 no longer matters.
+- **Origin: settled.** Brenti's reference [25] is "F. Brenti, Combinatorics and total positivity, J. Combin. Theory Ser. A, 71 (1995), 175–218". The conjecture therefore originates as Conjecture 6.10 of the 1995 JCTA paper. The "1996 Kluwer chapter" reading in §1.2 is withdrawn, together with the manuscript wording recommended there. The 1995 paper itself was not opened.
+- **Mao, Theorem 2.5** (the consecutive-minor criterion) is now quoted verbatim, which supersedes §2(g)'s "I did not read Mao's Theorem 2.5". It is the same statement as the manuscript's C3. Mao notes after the proof that it applies to infinite lower triangular matrices through finite truncations. Mao's Theorem 1.1 and Remark 1.2 are also quoted verbatim. Mao's definitions of "admissible" and of TP$_r$ are not among the quoted passages.
+- **Unchanged.** L4 (§2(a)–(b)) is still pinned only through secondary sources: `l4_pinned = false`.
+
+The manuscript now carries the attributions below. Access codes are as in §2. None of these sources is load-bearing.
+
+| item | source | access |
+|---|---|---|
+| Lemma T: a finite nonnegative sequence whose generating polynomial has only real nonpositive zeros has a totally nonnegative Toeplitz matrix | M. Aissen, I. J. Schoenberg and A. M. Whitney, *On the generating functions of totally positive sequences I*, J. Analyse Math. 2 (1952) 93–103; A. Edrei, *On the generating functions of totally positive sequences II*, J. Analyse Math. 2 (1953) 104–109 | M |
+| Lemma T: real-rootedness of the type-B Eulerian polynomials | F. Brenti, *q-Eulerian polynomials arising from Coxeter groups*, European J. Combin. 15 (1994) 417–441 | M |
+| C3, context: Fekete's criterion (positivity of the minors with consecutive rows and columns gives strict total positivity) | M. Fekete and G. Pólya, *Über ein Problem von Laguerre*, Rend. Circ. Mat. Palermo 34 (1912) 89–120 | M |
+| C3, context: total positivity tests through special families of minors and Neville elimination | M. Gasca and J. M. Peña, *Total positivity and Neville elimination*, Linear Algebra Appl. 165 (1992) 25–44 | M |
+| C3, context: initial minors of the Eulerian triangle | Zhang, PhD thesis, Univ. of Notre Dame, DOI 10.7274/28786115, cited by Mao | S: cited with page numbers in `../../../../../research/brenti-eulerian/strip.md`; not located by the §3 search, not read here |
+| C3 | Mao, arXiv:2608.29224v1, Theorem 2.5 | P (`literature/primary-quotes.md`) |
+| L2 | Curry–Schoenberg 1966 (§2(g)) | B |
+| §3.5 of the manuscript, as historical origin only | Schoenberg–Whitney 1953 (§2(b)) | B + S |
 
 ## 0. Access log (read this first)
 
@@ -30,6 +54,8 @@ After two hosts failed this way, the tool's own guidance said to stop trying fur
 - `www.ams.org`: Schoenberg–Whitney 1953 and de Boor–DeVore 1985.
 
 ## 1. Primary statement
+
+*This section records the snippet-level pass. The 2026-12-15 update above supersedes parts of it: the verbatim statement, the index convention and the origin of Conj. 6.10.*
 
 ### 1.1 Brenti 2024, Conjecture 2.12 (snippet level)
 
@@ -62,7 +88,7 @@ None of these snippets showed which bibliography entry the bracketed numbers ref
 
 **JCTA 1995 itself.** F. Brenti, *Combinatorics and total positivity*, J. Combin. Theory Ser. A 71 (1995) 175–218. This is confirmed bibliographically (Brenti's publication list, MaRDI). Whether it contains a "Conjecture 6.10" was **not** checked.
 
-**Manuscript action.** Cite "Brenti, Conj. 2.12 of PSPUM 110 (2024), originally Conj. 6.10 of [Brenti 1996, Kluwer chapter]". Mark the 1996 attribution "per CDDGS/Deb–Sokal dating; not checked against the primary text", until a session with `sciencedirect.com` or `springer.com` access confirms it.
+**Manuscript action.** Cite "Brenti, Conj. 2.12 of PSPUM 110 (2024), originally Conj. 6.10 of [Brenti 1996, Kluwer chapter]". Mark the 1996 attribution "per CDDGS/Deb–Sokal dating; not checked against the primary text", until a session with `sciencedirect.com` or `springer.com` access confirms it. *(Withdrawn on 2026-12-15. Brenti's own text attributes Conj. 6.10 to JCTA 71 (1995); see the update section.)*
 
 ### 1.3 Does the campaign statement match?
 
@@ -171,7 +197,7 @@ So SW is needed only for $k\ge a_0$ and $n-k\ge a_0$, hence only for $n\ge2a_0$.
 ### (g) Other attributions the manuscript should carry
 
 - **L2 (convolution $M_a*M_b=M_{a+b}$).** H. B. Curry and I. J. Schoenberg, *On Pólya frequency functions IV: the fundamental spline functions and their limits*, J. Analyse Math. **17** (1966) 71–107 (metadata only). Proved in the draft.
-- **C3 (Fekete-type reduction for lower-triangular-supported matrices).** The repository notes `../../../../../research/brenti-eulerian/strip.md` and `order-four.md` apply "Mao's consecutive-minor criterion, Theorem 2.5". Its proof is described there as "Fekete's lemma on the selected column block and then fills gaps". C3 is the same kind of statement and should cite Mao, Thm 2.5 as closely related prior art, after comparing hypotheses. I did not read Mao's Theorem 2.5. Defect D3 stands: C1 + C3 give "sufficient", not "equivalent". `theory/PROOF-DRAFT.md` §3 gives the counterexample `[[1,0,0],[1,1,0],[1,1,1]]`.
+- **C3 (Fekete-type reduction for lower-triangular-supported matrices).** The repository notes `../../../../../research/brenti-eulerian/strip.md` and `order-four.md` apply "Mao's consecutive-minor criterion, Theorem 2.5". Its proof is described there as "Fekete's lemma on the selected column block and then fills gaps". C3 is the same kind of statement and should cite Mao, Thm 2.5 as closely related prior art, after comparing hypotheses. I did not read Mao's Theorem 2.5. *(Superseded on 2026-12-15: Theorem 2.5 is now quoted verbatim and is the same statement as C3; see the update section.)* Defect D3 stands: C1 + C3 give "sufficient", not "equivalent". `theory/PROOF-DRAFT.md` §3 gives the counterexample `[[1,0,0],[1,1,0],[1,1,1]]`.
 - **Bernstein / de Casteljau positivity.** This is proved inline in `certifier/README.md`, so no citation is needed.
 
 ## 3. Prior-resolution search (this session; the earlier screen's 45 queries are in `literature/SCREEN.md`)
@@ -291,7 +317,7 @@ So SW is needed only for $k\ge a_0$ and $n-k\ge a_0$, hence only for $n\ge2a_0$.
 
 ## 6. Search failures (not checked)
 
-- **Full texts.** Brenti 2024 (Conj. 2.12 verbatim), Brenti 1995/1996 (location of Conj. 6.10), Mao 2608.29224 (Thm 2.5, Remark 1.2 and its reference list), Karlin 1968 (Ch. 1 p. 17; Ch. 10 Thm 4.1 page), de Boor 1976 (theorem numbering), de Boor *Practical Guide*, Schumaker, Karlin–Proschan 1960, Wang–Xu–Xu, and Curry–Schoenberg. Reason: the WebFetch hosts are blocked (§0).
+- **Full texts.** *Brenti 2024 and Mao 2608.29224 were read on 2026-12-15 through arXiv's bulk-data mirror, which settles the location of Conj. 6.10 (JCTA 1995); see the update section.* As first recorded: Brenti 2024 (Conj. 2.12 verbatim), Brenti 1995/1996 (location of Conj. 6.10), Mao 2608.29224 (Thm 2.5, Remark 1.2 and its reference list), Karlin 1968 (Ch. 1 p. 17; Ch. 10 Thm 4.1 page), de Boor 1976 (theorem numbering), de Boor *Practical Guide*, Schumaker, Karlin–Proschan 1960, Wang–Xu–Xu, and Curry–Schoenberg. Reason: the WebFetch hosts are blocked (§0).
 - **MathOverflow.** The domain-filtered search was refused by the API, and unrestricted queries returned no MO page.
 - **Zhang 2025 Notre Dame thesis** (DOI 10.7274/28786115). Not located.
 - **Citing literature of Mao 2608.29224.** No citation index was available. The `pith.science` review page and the PR bodies of the ralfanop repository were not read.
