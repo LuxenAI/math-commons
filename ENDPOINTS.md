@@ -623,3 +623,24 @@ Run `python3 endpoint_checks.py` to reproduce these counts, including
 16-bit loss with a neutral separator affects 25, nine and two profiles.
 These are inputs to the exhaustive search, so the table alone establishes
 no new exclusion at these prices.
+
+## Excluding 656 bits at L
+
+The general 10-L minimum is **at least 657 bits**. There are
+24 bits between this floor and the [681-bit construction](681_L.md).
+The proof fixes text, full payload and L within each comparison.
+It imposes no particular prefix or segment order.
+
+At 656 the slack is 1,542. The [arithmetic](endpoint_checks.py)
+leaves 17,910 profiles. Both directions of all 1,735 retained patterns
+passed, followed by the two Byte checks and all 331 GB tests. The
+106th pattern (104 header bits, 20 to 24 native cells, 30 Byte words,
+no Byte excess, two joins and eight d) used 479,317,058 forward
+visits. The last GB case required 67,541,767 prefix visits and
+1,785,013 suffix visits.
+
+See `out/replay-L656.txt`. The original run predates the optional
+free-G and ASCII B/K reductions. The ordered pattern and GB lists
+agree exactly with regeneration. Run
+`python3 expanded_prices.py --case L 656` after the
+[prerequisites](README.md) to repeat with the newer reductions.
