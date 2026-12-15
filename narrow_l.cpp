@@ -918,21 +918,25 @@ struct Tight {
         PairBound terminal;
         terminal.one.fill(PairBound::inf);
         terminal.pairDist.assign(131072,PairBound::inf);
-        // With at most two d, a multibyte terminal spends both.
-        // Charge no words to it and include its zero-d predecessors.
-        auto allow=[&](const string& q) {
-            for(unsigned char a:q) terminal.one[a]=256;
-            if(q.size()==2) {
-                unsigned char a=q[0],b=q[1];
-                terminal.pairDist[PairBound::key(a,b,0)]=256;
-                terminal.pairDist[PairBound::key(b,a,1)]=256;
-            }
+        // The terminal catalogue includes every multibyte lead
+        // at four d, relaxing the remaining word cost to zero.
+        auto allow=[&](const string& q,int d=2) {
+            int price=128*d;
+            for(unsigned char a:q) terminal.one[a]=min(terminal.one[a],price);
+            auto pair=[&](unsigned char i,unsigned char j,int wrap) {
+                int key=PairBound::key(i,j,wrap);
+                terminal.pairDist[key]=min(terminal.pairDist[key],price);
+            };
+            for(size_t i=1;i<q.size();i++) pair(q[i-1],q[i],0);
+            if(q.size()>1) pair(q.back(),q.front(),1);
         };
         if(reverse) {
             allow("\x82"); allow("\xaf"); allow("\xbd");
+            allow("\xaf\xbd\xef",4); allow("\xbd\xbd\xef",4);
         } else {
             allow("\xe4"); allow("\xef"); allow("\xf1");
             allow("\xef\xbd"); allow("\xbd\xef");
+            allow("\xd1",3); allow("\xe5\x88",4); allow("\xef\xbd\xbd\xef",4);
         }
         // Allow the final page to be chosen separately for each pair.
         singleEnd.resize(25);
@@ -1018,10 +1022,10 @@ struct Tight {
         }
 #endif
 #ifdef QR_TWOEND
-        if (lim.ascii==s.ascii && ((s.page>=3 && s.page<=18) ||
-                                (s.page>=21 && s.page<=24))) {
-            bool two=s.headers+24==lim.headers && lim.d-s.d<=2;
-            if (two || (!reverse && s.headers==lim.headers)) {
+        if ((s.page>=3 && s.page<=18) || (s.page>=21 && s.page<=24)) {
+            bool two=s.headers+24==lim.headers && lim.d-s.d<=4;
+            if ((two || (!reverse && s.headers==lim.headers)) &&
+                    (lim.ascii==s.ascii || all_of(r.begin(),r.end(),[](unsigned char a){return a>=128;}))) {
                 if (singleEnd.empty()) buildEnds();
                 if (!(two ? twoEnd:singleEnd)[s.page].allows(
                         r,lim.d-s.d,0,lim.words-s.count)) return;

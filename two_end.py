@@ -39,10 +39,10 @@ int main(int argc,char**) {
 def leads(sign):
     """All multibyte terminal residuals including strict crossings.
 
-    Any shortening already uses two d, forcing zero-d predecessors.
+    Any shortening uses two d. Permit two more earlier units.
     Subtract a complete y from the back of x+q, even if |y|>|q|.
     """
-    terminal=defaultdict(set)
+    terminal=defaultdict(list)
     rules=defaultdict(set)
     for c,words in alphabet():
         if c.isascii():continue
@@ -56,24 +56,29 @@ def leads(sign):
                 if len(x)>len(y):
                     assert d==2
                     for i in range(1,len(x)-len(y)+1):
-                        if x[i:i+len(y)]==y:terminal[p].add(x[:i])
-                if not d:rules[p].add((x,y))
+                        if x[i:i+len(y)]==y:terminal[p].append((x[:i],d))
+                rules[p].add((x,y,d))
     assert set(terminal)=={20,29}
-    result=set()
-    for p,start in terminal.items():
-        seen=set(start); todo=list(seen)
+    expected={
+        1:{29:{'e4':2,'d1':3},20:{'ef':2,'efbd':2,'bdef':2,'f1':2,'efbdbdef':4,'e588':4}},
+        -1:{29:{'82':2},20:{'af':2,'bd':2,'afbdef':4,'bdbdef':4}}}
+    result={}
+    for p,todo in terminal.items():
+        best={}
         while todo:
-            q=todo.pop()
-            for x,y in rules[p]:
-                if len(x)+len(q)>len(y) and (x+q).endswith(y):
-                    r=(x+q)[:-len(y)]
-                    if r not in seen:
-                        seen.add(r);todo.append(r)
-        expected={1:{29:{'e4'},20:{'ef','efbd','bdef','f1'}},
-                  -1:{29:{'82'},20:{'af','bd'}}}
-        assert {q.hex() for q in seen}==expected[sign][p]
-        print('Closure',sign,p,sorted(q.hex() for q in seen))
-        result.update(seen)
+            q,d=todo.pop()
+            if d>=best.get(q,5):
+                continue
+            best[q]=d
+            if q[-1]<128:
+                todo.append((q[-1:]+q[:-1],d))
+            for x,y,k in rules[p]:
+                if d+k<=4 and len(x)+len(q)>len(y) and (x+q).endswith(y):
+                    todo.append(((x+q)[:-len(y)],d+k))
+        assert {q.hex():d for q,d in best.items()}==expected[sign][p]
+        print('Closure',sign,p,sorted((q.hex(),d) for q,d in best.items()))
+        for q,d in best.items():
+            result[q]=min(d,result.get(q,5))
     return result
 
 def check(path,sign,exe,pages):
@@ -90,12 +95,13 @@ def check(path,sign,exe,pages):
     # Any choice of the final page is allowed independently per mark.
     single=[inf]*256
     pairs={}
-    for q in leads(sign):
-        assert len(q)<=2
+    for q,d in leads(sign).items():
         for c in q:
-            single[c]=256
-        if len(q)==2:
-            pairs[q[0],q[1],False]=pairs[q[1],q[0],True]=256
+            single[c]=min(single[c],128*d)
+        if len(q)>1:
+            keys=[(a,b,False) for a,b in zip(q,q[1:])]
+            for key in keys+[(q[-1],q[0],True)]:
+                pairs[key]=min(pairs.get(key,inf),128*d)
     with path.open('rb') as f:
         data=array('i',check_output([exe] if sign==1 else [exe,'reverse'],stdin=f))
     stride=256+131072

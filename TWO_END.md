@@ -3,10 +3,13 @@
 Use a [positive interval](NARROW_L.md) in either scan direction.
 Let D be the active declared single-byte page, q its nonempty queue,
 m the remaining number of non-ASCII Byte words and d the remaining
-base excess. Assume no ASCII rotations remain. The queue may still
-contain low bytes from earlier assignments.
+base excess. Require either that no ASCII rotations remain or
+that every byte of q is high (80–FF hexadecimal). In the latter
+case no first ASCII rotation is possible while the singleton labels
+are active. Their non-ASCII outputs are all high. On a possible
+multibyte ending we allow ASCII rotations unconditionally.
 
-With **24 retained header bits left and d at most two**, the rest
+With **24 retained header bits left and d at most four**, the rest
 consists of zero or more D words and one new assignment. This is
 because changing from D needs a declaration and a data header.
 The cheaper unmarked Latin-1 transition, available only at the
@@ -27,24 +30,35 @@ of x as an extra rule at the same charge, permitting it anywhere
 on C. This relaxes the crossing constraint.
 
 For the other final pages, every shortening consumes two d by
-[the terminal catalogue](LAST_GROUP.md). Hence all predecessors
-on that last assignment have zero d. Try every terminal matching
-y inside x at a positive offset, so the prior queue is the part
-of x before y. From a known queue r, solve q+y = x+r by removing
-y at the right and requiring q to be nonempty. Close the states
-under these zero-d inverse steps, even allowing both modes on
-one page. The complete sets in **scan order**, in hexadecimal,
-are as follows.
+[the terminal catalogue](LAST_GROUP.md). Try every terminal
+matching y inside x at a positive offset, so the prior queue is
+the part of x before y. From a known queue r, solve q+y = x+r
+by removing y at the right and requiring q to be nonempty.
+Allow either mode on the same assignment, and allow a trailing
+low byte to rotate to the front at zero cost. Retain the least
+d per queue and try all predecessors through four d total.
+At equal queue every earlier step available to a higher-cost
+suffix is available to a lower-cost one. Each increase in
+queue length costs two d, so this search is finite.
 
-| Direction | ECI 20 | ECI 29 | ECI 26 or 28 |
-|---|---|---|---|
-| Forward | EF, EF BD, BD EF, F1 | E4 | none |
-| Reverse | AF, BD | 82 | none |
+The table gives all such queues at their minimum d in **scan
+order**, in hexadecimal. No lead is possible on 26 or 28.
+Missing UTF-8 identities cannot open an inverse search on 26
+since they never shorten. Every queue reached is high even
+with free rotations.
 
-Missing UTF-8 identities cost at least one d, so they cannot
-extend a zero-d closure. Give each queue in the table a price
-of 256. This charges the two d while allowing every word on
-the last assignment free of the word count, including Kanji.
+| Direction | d | ECI 20 | ECI 29 |
+|---|---:|---|---|
+| Forward | 2 | EF, EF BD, BD EF, F1 | E4 |
+| Forward | 3 | none | D1 |
+| Forward | 4 | E5 88, EF BD BD EF | none |
+| Reverse | 2 | AF, BD | 82 |
+| Reverse | 3 | none | none |
+| Reverse | 4 | AF BD EF, BD BD EF | none |
+
+Give each queue in the table a price of 128 times its minimum d.
+This charges no word count to the last assignment, allowing
+Kanji as well as Byte data.
 
 ## Before changing assignment
 
