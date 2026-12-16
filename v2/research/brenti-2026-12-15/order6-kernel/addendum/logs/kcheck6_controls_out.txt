@@ -1,0 +1,57 @@
+Tue Dec 15 12:32:57 UTC 2026
+== (v) validation: kcheck6 on the four order-5 certificates (counts must equal checker-c/README.md)
+   cert_m2_a1 (exit 0): summary: m=2 a=1 part=0/1 leaves_in_part=3 (of 3) minors=6 zero_minors=3 splits=0 maxL=0 entry_bits=1 wall=0.1s (informational) | all 6 leaf minors >= 0 exactly (positive 3, zero 3; 1 leaves with all minors zero) | VERIFIED
+   cert_m3_a4 (exit 0): summary: m=3 a=4 part=0/1 leaves_in_part=65 (of 65) minors=7936 zero_minors=4302 splits=4 maxL=2 entry_bits=16 wall=0.1s (informational) | all 7936 leaf minors >= 0 exactly (positive 3634, zero 4302; 8 leaves with all minors zero) | VERIFIED
+   cert_m4_a5 (exit 0): summary: m=4 a=5 part=0/1 leaves_in_part=375 (of 375) minors=686610 zero_minors=387642 splits=17 maxL=2 entry_bits=23 wall=1.1s (informational) | all 686610 leaf minors >= 0 exactly (positive 298968, zero 387642; 55 leaves with all minors zero) | VERIFIED
+   cert_m5_a7 (exit 0): summary: m=5 a=7 part=0/1 leaves_in_part=3068 (of 3068) minors=200121493 zero_minors=113713348 splits=18 maxL=1 entry_bits=30 wall=19.5s (informational) | all 200121493 leaf minors >= 0 exactly (positive 86408145, zero 113713348; 455 leaves with all minors zero) | VERIFIED
+== negative controls
+wrote <tmp>/top_only_m6_a7.json: (m,a)=(6,7), 12376 top patterns, every tree = [-1]
+NEGCTL (a) (m,a)=(6,7) top patterns only: REJECTED as expected | [FAIL] C4.minors: negative leaf minor found (stopping at the first one) | first negative minor: leaf 12 (top 12), intervals [0+0/2^0] [0+0/2^0] [0+0/2^0] [0+0/2^0] [1+0/2^0] [1+0/2^0], J = (8,9,10,11,6,7), det = -24660
+   leafify:0 REJECTED by C4.minors | split node 0 of 41 (top 91, tops[91] = [0,0,0,1,1,1], code position 0) turned into a leaf; 8 subtree codes removed
+   leafify:1 REJECTED by C4.minors | split node 1 of 41 (top 91, tops[91] = [0,0,0,1,1,1], code position 4) turned into a leaf; 4 subtree codes removed
+   leafify:2 REJECTED by C4.minors | split node 2 of 41 (top 455, tops[455] = [0,0,1,1,1,1], code position 0) turned into a leaf; 13 subtree codes removed
+   leafify:3 REJECTED by C4.minors | split node 3 of 41 (top 455, tops[455] = [0,0,1,1,1,1], code position 2) turned into a leaf; 5 subtree codes removed
+   leafify:4 REJECTED by C4.minors | split node 4 of 41 (top 455, tops[455] = [0,0,1,1,1,1], code position 8) turned into a leaf; 5 subtree codes removed
+   leafify:5 REJECTED by C4.minors | split node 5 of 41 (top 1820, tops[1820] = [0,1,1,1,1,1], code position 0) turned into a leaf; 22 subtree codes removed
+   leafify:6 REJECTED by C4.minors | split node 6 of 41 (top 1820, tops[1820] = [0,1,1,1,1,1], code position 1) turned into a leaf; 6 subtree codes removed
+   leafify:7 REJECTED by C4.minors | split node 7 of 41 (top 1820, tops[1820] = [0,1,1,1,1,1], code position 8) turned into a leaf; 14 subtree codes removed
+   leafify:8 REJECTED by C4.minors | split node 8 of 41 (top 1820, tops[1820] = [0,1,1,1,1,1], code position 9) turned into a leaf; 8 subtree codes removed
+   leafify:9 REJECTED by C4.minors | split node 9 of 41 (top 1820, tops[1820] = [0,1,1,1,1,1], code position 11) turned into a leaf; 6 subtree codes removed
+   leafify:10 REJECTED by C4.minors | split node 10 of 41 (top 1821, tops[1821] = [0,1,1,1,1,2], code position 0) turned into a leaf; 7 subtree codes removed
+   leafify:11 REJECTED by C4.minors | split node 11 of 41 (top 1821, tops[1821] = [0,1,1,1,1,2], code position 2) turned into a leaf; 5 subtree codes removed
+   leafify:12 REJECTED by C4.minors | split node 12 of 41 (top 6188, tops[6188] = [1,1,1,1,1,1], code position 0) turned into a leaf; 21 subtree codes removed
+   leafify:13 REJECTED by C4.minors | split node 13 of 41 (top 6188, tops[6188] = [1,1,1,1,1,1], code position 1) turned into a leaf; 7 subtree codes removed
+   leafify:14 REJECTED by C4.minors | split node 14 of 41 (top 6188, tops[6188] = [1,1,1,1,1,1], code position 14) turned into a leaf; 7 subtree codes removed
+   leafify:15 REJECTED by C4.minors | split node 15 of 41 (top 6189, tops[6189] = [1,1,1,1,1,2], code position 0) turned into a leaf; 14 subtree codes removed
+   leafify:16 REJECTED by C4.minors | split node 16 of 41 (top 6189, tops[6189] = [1,1,1,1,1,2], code position 6) turned into a leaf; 8 subtree codes removed
+   leafify:17 REJECTED by C4.minors | split node 17 of 41 (top 6189, tops[6189] = [1,1,1,1,1,2], code position 7) turned into a leaf; 6 subtree codes removed
+   leafify:18 REJECTED by C4.minors | split node 18 of 41 (top 6190, tops[6190] = [1,1,1,1,1,3], code position 0) turned into a leaf; 6 subtree codes removed
+   leafify:19 REJECTED by C4.minors | split node 19 of 41 (top 6191, tops[6191] = [1,1,1,1,1,4], code position 0) turned into a leaf; 6 subtree codes removed
+   leafify:20 REJECTED by C4.minors | split node 20 of 41 (top 6192, tops[6192] = [1,1,1,1,1,5], code position 0) turned into a leaf; 6 subtree codes removed
+   leafify:21 REJECTED by C4.minors | split node 21 of 41 (top 6193, tops[6193] = [1,1,1,1,1,6], code position 0) turned into a leaf; 6 subtree codes removed
+   leafify:22 REJECTED by C4.minors | split node 22 of 41 (top 6194, tops[6194] = [1,1,1,1,1,7], code position 0) turned into a leaf; 6 subtree codes removed
+   leafify:23 REJECTED by C4.minors | split node 23 of 41 (top 6195, tops[6195] = [1,1,1,1,1,8], code position 0) turned into a leaf; 6 subtree codes removed
+   leafify:24 REJECTED by C4.minors | split node 24 of 41 (top 6196, tops[6196] = [1,1,1,1,1,9], code position 0) turned into a leaf; 6 subtree codes removed
+   leafify:25 REJECTED by C4.minors | split node 25 of 41 (top 6197, tops[6197] = [1,1,1,1,1,10], code position 0) turned into a leaf; 6 subtree codes removed
+   leafify:26 REJECTED by C4.minors | split node 26 of 41 (top 6198, tops[6198] = [1,1,1,1,1,11], code position 0) turned into a leaf; 6 subtree codes removed
+   leafify:27 REJECTED by C4.minors | split node 27 of 41 (top 6199, tops[6199] = [1,1,1,1,1,12], code position 0) turned into a leaf; 6 subtree codes removed
+   leafify:28 REJECTED by C4.minors | split node 28 of 41 (top 6200, tops[6200] = [1,1,1,1,2,2], code position 0) turned into a leaf; 5 subtree codes removed
+   leafify:29 REJECTED by C4.minors | split node 29 of 41 (top 6201, tops[6201] = [1,1,1,1,2,3], code position 0) turned into a leaf; 5 subtree codes removed
+   leafify:30 REJECTED by C4.minors | split node 30 of 41 (top 6202, tops[6202] = [1,1,1,1,2,4], code position 0) turned into a leaf; 5 subtree codes removed
+   leafify:31 REJECTED by C4.minors | split node 31 of 41 (top 6203, tops[6203] = [1,1,1,1,2,5], code position 0) turned into a leaf; 5 subtree codes removed
+   leafify:32 REJECTED by C4.minors | split node 32 of 41 (top 6266, tops[6266] = [1,1,1,2,2,2], code position 0) turned into a leaf; 4 subtree codes removed
+   leafify:33 REJECTED by C4.minors | split node 33 of 41 (top 6552, tops[6552] = [1,1,2,2,2,2], code position 0) turned into a leaf; 8 subtree codes removed
+   leafify:34 REJECTED by C4.minors | split node 34 of 41 (top 6552, tops[6552] = [1,1,2,2,2,2], code position 3) turned into a leaf; 5 subtree codes removed
+   leafify:35 REJECTED by C4.minors | split node 35 of 41 (top 7553, tops[7553] = [1,2,2,2,2,2], code position 0) turned into a leaf; 14 subtree codes removed
+   leafify:36 REJECTED by C4.minors | split node 36 of 41 (top 7553, tops[7553] = [1,2,2,2,2,2], code position 1) turned into a leaf; 6 subtree codes removed
+   leafify:37 REJECTED by C4.minors | split node 37 of 41 (top 7553, tops[7553] = [1,2,2,2,2,2], code position 8) turned into a leaf; 6 subtree codes removed
+   leafify:38 REJECTED by C4.minors | split node 38 of 41 (top 10556, tops[10556] = [2,2,2,2,2,2], code position 0) turned into a leaf; 7 subtree codes remove
+   leafify:39 REJECTED by C4.minors | split node 39 of 41 (top 10557, tops[10557] = [2,2,2,2,2,3], code position 0) turned into a leaf; 6 subtree codes remove
+   leafify:40 REJECTED by C4.minors | split node 40 of 41 (top 13559, tops[13559] = [3,3,3,3,3,3], code position 0) turned into a leaf; 7 subtree codes remove
+SWEEP cert_m6_a8: 41 split nodes; leafified copies rejected by C4.minors: 41; not rejected: 0
+NEGCTL (c1) last top removed: REJECTED as expected | [FAIL] C1.tops: only 18563 tops, expected 18564
+NEGCTL (c2) first two tops swapped: REJECTED as expected | [FAIL] C1.tops: top 0 differs from the 0-th nondecreasing tuple
+NEGCTL (c3) extra code in tree[0]: REJECTED as expected | [FAIL] C2.tree: top 0: 1 codes consumed but the list has 2
+Tue Dec 15 12:33:32 UTC 2026
+CONTROLS: all rejected as expected
+exit=0

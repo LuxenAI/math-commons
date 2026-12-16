@@ -1,0 +1,38 @@
+== L0 brute force (n<=6) and L1 (N<=30)
+== (F3) symmetry, (F4) Cox-de Boor at rational points
+== S1 table (17 values) against exact K at staircases
+== S2 table (37 values)
+== D_m(n,k)>0 directly for n+m-1<=36 (cross-check, not the proof)
+== sharpness negatives of section 4.1
+  K_{5,6} value -712877515766401417810146422636982329/493522722915195529168247844466290919411739153734842346320691200000
+== Lemma T determinants, type-B Eulerian numbers
+== window argument: literal K(s^sigma)>0 and G(s^sigma)>0 for chosen sigma (n<=theta+45)
+== top counts and zero-block counts (section 4.2)
+   (2, 1) 3 1
+   (3, 4) 56 8
+   (4, 5) 330 55
+   (5, 7) 3003 455
+  (2,1) tops=3 splits=0 leaves=3 maxL=0 leafminors=6 splitminors=0
+  (2,1) leaves tested=3 minors=6 negative=0 all-zero leaves=1
+  (3,4) tops=56 splits=4 leaves=65 maxL=2 leafminors=7936 splitminors=220
+  (3,4) leaves tested=65 minors=7936 negative=0 all-zero leaves=8
+  (4,5) tops=330 splits=17 leaves=375 maxL=2 leafminors=686610 splitminors=9842
+  (4,5) leaves tested=375 minors=686610 negative=0 all-zero leaves=55
+  (5,7) tops=3003 splits=18 leaves=3068 maxL=1 leafminors=200121493 splitminors=113454
+  (5,7) leaves tested=40 minors=1480677 negative=0 all-zero leaves=2
+== negative control: all-leaf (3,3) certificate has a negative minor
+  negative minors in all-leaf (3,3): 5
+== R1 exact integration (sympy), small cases
+  R1 (2, 1, 0, 0) 1 EQUAL
+  R1 (2, 1, 3, 1) 440 EQUAL
+  R1 (2, 2, 3, 2) 220 EQUAL
+  R1 (3, 4, 3, 0) 1835 EQUAL
+  R1 (3, 4, 4, 2) 7433300 EQUAL
+  R1 (3, 3, 4, 2) 7433300 EQUAL
+  R1 (3, 2, 2, 1) 620 EQUAL
+== C2 three-term identity and transpose, random integer matrices
+== Theorem 1 directly: all minors of order <=5 with indices <=10 (sign pattern)
+  minors checked: 352715
+== C1/C3 counterexample of section 6.3
+TOTAL 557747 checks, 0 failures, 48.6 s
+[exit 0, 49 s]

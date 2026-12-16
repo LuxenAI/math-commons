@@ -1,0 +1,12 @@
+ECT(2,28): OK 56 leaves knots_recorded_ok=True [0.3s]
+ECT(3,27): OK 81 leaves knots_recorded_ok=True [0.8s]
+ECT(4,26): OK 104 leaves knots_recorded_ok=True [1.6s]
+ECT(5,25): OK 125 leaves knots_recorded_ok=True [2.9s]
+ECT(6,24): OK 144 leaves knots_recorded_ok=True [4.5s]
+ECT(7,23): OK 161 leaves knots_recorded_ok=True [6.8s]
+ECT(8,22): OK 176 leaves knots_recorded_ok=True [9.0s]
+ECT(9,21): OK 189 leaves knots_recorded_ok=True [11.8s]
+ECT(10,20): OK 200 leaves knots_recorded_ok=True [14.6s]
+ECT(11,19): OK 210 leaves knots_recorded_ok=True [18.0s]
+VERIFY ECT chain (r=11, theta=19) with order7plus/check_chain.check_ect: ALL ECT ITEMS VERIFIED
+[wall time 70 s]

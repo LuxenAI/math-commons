@@ -1,0 +1,23 @@
+{
+  "status": "pass",
+  "dataSha": "sha256:a4ef146f21a8208197023c8dcb70c13cbb980195a4f2673e9428f46f5bc5f1bf",
+  "checkerSha": "sha256:48c7eee70e6a6e8570e4a440621f14214f83a2c07b551fc38998492516028522",
+  "claimSha": "sha256:908d72900e2475921b580e971e603ef224f1995cdf47e3022d12ee88ae3e6e8a",
+  "authorIdentity": "claude:claude-opus-5-5:dee60879-811b-48cf-b9dd-818bdb5fd701",
+  "checkerIdentity": "claude:claude-opus-5-5:96cf8873-2103-429a-b4f4-ffe80c4f6155",
+  "independence": "same-runtime",
+  "lint": [],
+  "result": {
+    "ok": true,
+    "exitCode": 0,
+    "verdict": {
+      "ok": true,
+      "checked": "E built from descent recurrence for 0<=n,k<=13 (verified vs known rows, zeros above diagonal, row sums (n+1)!, alternating-sum closed form); all 5150782 minors of order 2..5 of (E(a,b))_{0<=a,b<=13} recomputed exactly; every admissible minor (b_s<=a_s) is >0, every inadmissible minor is 0; counts match data for m=2..5; 300 Leibniz spot-checks. Finite check only (indices<=13), not a proof for all indices."
+    },
+    "stdoutTail": "counts: {2: (3185, 5096, 0), 3: (41405, 91091, 0), 4: (273273, 728728, 0), 5: (1002001, 3006003, 0)}\n{\"ok\": true, \"checked\": \"E built from descent recurrence for 0<=n,k<=13 (verified vs known rows, zeros above diagonal, row sums (n+1)!, alternating-sum closed form); all 5150782 minors of order 2..5 of (E(a,b))_{0<=a,b<=13} recomputed exactly; every admissible minor (b_s<=a_s) is >0, every inadmissible minor is 0; counts match data for m=2..5; 300 Leibniz spot-checks. Finite check only (indices<=13), not a proof for all indices.\"}\n",
+    "stderrTail": "",
+    "durationMs": 8680,
+    "timedOut": false
+  },
+  "checkedAt": "2026-12-15T08:07:36.692Z"
+}

@@ -1,0 +1,1 @@
+[OK] onegroup: 18 leaves, 30888 minors, all >= 0 (positive 20586, zero 10302), counts = prod C(13,r_g)  wall 0.3 s

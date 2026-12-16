@@ -1,0 +1,4 @@
+K_{6,7}(4/3,3/2,5/3,11/6,2,13/6) = -1.4284480340915163e-31 <0
+ECT(6,7) fails (Lemma E consistent): True first negative W_k at [(6, 13/8)]
+K_{5,6}(cluster at 1.485, spacing 1/100) = -1.3696400879615275e-34 <0
+ECT(5,6) fails (Lemma E consistent): True first negative W_k at [(5, 59/40)]

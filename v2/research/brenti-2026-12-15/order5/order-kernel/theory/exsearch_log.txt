@@ -1,0 +1,10 @@
+m=3 a=2 N=60000: negatives=746 zeros=21367 time=7.0s first=['911/2000', '3999/4000', '841/800'] K=-7.219e-05
+m=3 a=1 N=60000: negatives=1169 zeros=33682 time=5.3s first=['99/100', '3997/4000', '119/100'] K=-1.404e-03
+m=4 a=3 N=60000: negatives=1491 zeros=21173 time=15.2s first=['3973/4000', '4053/4000', '4133/4000', '4213/4000'] K=-1.536e-13
+m=5 a=4 N=60000: negatives=1316 zeros=20888 time=35.8s first=['1989/1000', '2059/1000', '2129/1000', '2199/1000', '2269/1000'] K=-2.338e-14
+m=3 a=4 N=60000: negatives=0 zeros=12042 time=10.0s
+m=4 a=5 N=60000: negatives=0 zeros=14005 time=19.0s
+m=5 a=7 N=60000: negatives=0 zeros=13448 time=49.8s
+m=5 a=8 N=60000: negatives=0 zeros=12034 time=67.6s
+m=6 a=8 N=30000: negatives=0 zeros=7296 time=46.3s
+m=7 a=11 N=30000: negatives=0 zeros=6479 time=83.0s

@@ -1,0 +1,4 @@
+(m,a)=(5,7) done; cumulative checks=1600 fails=0 nonzero_lhs=1456
+(m,a)=(6,8) done; cumulative checks=4750 fails=0 nonzero_lhs=4231
+(m,a)=(7,11) done; cumulative checks=10350 fails=0 nonzero_lhs=9701
+PLUCKER seed=1215 checks=10350 nonzero_lhs=9701 fails=0

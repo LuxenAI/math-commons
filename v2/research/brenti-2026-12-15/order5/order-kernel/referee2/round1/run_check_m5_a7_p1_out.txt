@@ -1,0 +1,5 @@
+CMD: python3 -I -B certifier/check.py certifier/cert_m5_a7.json --part 1/2
+START: 12:06:31
+OK m=5 a=7 part 1/2: leaves=1529 minors=99949575 max_level=1
+EXIT: 0
+WALL: 128.018504701 s

@@ -1,0 +1,2 @@
+OK m=5 a=7 part 1/2: leaves=1529 minors=99949575 max_level=1
+[exit 0, 89 s]

@@ -1,0 +1,10 @@
+kcheck
+kcheck6
+build/
+__pycache__/
+*.o
+order7plus/leafc
+order7plus/referee/own/tp_window
+order7plus/referee/own/hcensus
+order7plus/verify/census
+order7plus/referee/rerun/verify/census

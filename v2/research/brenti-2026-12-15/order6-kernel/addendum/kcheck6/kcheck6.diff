@@ -1,0 +1,359 @@
+--- ../order5/order-kernel/checker-c/kcheck.c
++++ addendum/kcheck6/kcheck6.c
+@@ -1,4 +1,7 @@
+ /*
++ * kcheck6.c -- kcheck.c of order5/order-kernel/checker-c, adapted mechanically to m = 6 by
++ *              order6-kernel/addendum/kcheck6/make_kcheck6.py (MAXM 6, ENTRY_BITS 62, a (64*NW)-bit
++ *              ring instead of 256 bits, option --part P/NP).  Original header follows.
+  * kcheck.c -- second, independent exact checker for the order-kernel certificates
+  *             certifier/cert_m{2,3,4,5}_a{1,4,5,7}.json  (Theorem A: K_{m,a} >= 0).
+  *
+@@ -24,13 +27,14 @@
+ #include <time.h>
+ #include <gmp.h>
+ 
+-#define MAXM 5          /* largest m supported (Hadamard bound argument below) */
++#define MAXM 6          /* largest m supported (Hadamard bound argument below) */
+ #define QMAX 16         /* B-spline orders 1..QMAX are built */
+ #define CMAX 20         /* unit cells 0..CMAX */
+ #define PMAX 17         /* polynomial coefficient slots, degree <= PMAX-1 */
+ #define MAXDP1 16       /* D+1 <= MAXDP1 */
+ #define LMAX_ALLOWED 30 /* dyadic level limit */
+-#define ENTRY_BITS 48   /* integer Bernstein vector entries must satisfy |x| < 2^48 */
++#define ENTRY_BITS 62   /* integer Bernstein vector entries must satisfy |x| < 2^62 */
++#define NW 6            /* ring Z/2^(64*NW) for the leaf minors */
+ 
+ typedef unsigned __int128 u128;
+ 
+@@ -1078,77 +1082,76 @@
+     for (int i = 0; i < m; i++)
+         for (int j = 0; j <= D; j++)
+             mpq_clear(b[i][j]);
+-    /* Hadamard: |det| <= prod of column norms <= maxnorm^m; need maxnorm^(2m) < 2^510 */
++    /* Hadamard: |det| <= prod of column norms <= maxnorm^m; need maxnorm^(2m) < 2^(2(64 NW - 1)) */
+     mpz_pow_ui(z, g_maxnorm2, (unsigned long)m);
+-    mpz_ui_pow_ui(bound, 2, 510);
++    mpz_ui_pow_ui(bound, 2, (unsigned long)(2 * (64 * NW - 1)));
+     if (mpz_cmp(z, bound) >= 0)
+-        fatal("C4.bound", "Hadamard bound not below 2^255");
++        fatal("C4.bound", "Hadamard bound not below 2^%d", 64 * NW - 1);
+     long hb = (long)(mpz_sizeinbase(z, 2) + 1) / 2;
+     pass("C3.bernstein", "%d distinct leaf intervals; Bernstein coefficients (Taylor composition) agree with "
+          "direct evaluation at 6 rational t per row and with de Casteljau halving of the parent", g_nit);
+     pass("C3.scaling", "every integer vector V^I_j equals mult^I_j * b^I_j exactly with mult^I_j > 0 "
+          "(so sign det[V_J] = sign det[b_J])");
+     pass("C4.bound", "primitive integer vectors, max entry %d bits (< 2^%d); Hadamard bound for every "
+-         "minor <= 2^%ld < 2^255, so arithmetic mod 2^256 is exact", g_entry_bits, ENTRY_BITS, hb);
++         "minor <= 2^%ld < 2^%d, so arithmetic mod 2^%d is exact", g_entry_bits, ENTRY_BITS, hb,
++         64 * NW - 1, 64 * NW);
+     mpz_clears(den, g, z, bound, n2, sq, NULL);
+ }
+ 
+-/* ------------------------------------------- 256-bit two's complement ring */
++/* ------------------------------------- (64*NW)-bit two's complement ring */
+ 
+ typedef struct {
+-    uint64_t w[4];
+-} u256;
++    uint64_t w[NW];
++} uring;
+ 
+-/* acc += sgn * x * a  (mod 2^256), x int64 with |x| < 2^63, sgn = +-1 */
+-static inline void u256_addmul(u256 *acc, const u256 *a, int64_t x, int negate)
++/* acc += sgn * x * a  (mod 2^(64 NW)), x int64 with |x| < 2^63, sgn = +-1 */
++static inline void uring_addmul(uring *acc, const uring *a, int64_t x, int negate)
+ {
+     uint64_t u = (x < 0) ? (uint64_t)(-x) : (uint64_t)x;
+     int neg = (x < 0) ^ negate;
+-    u128 t;
+-    uint64_t p0, p1, p2, p3, c;
+-    t = (u128)a->w[0] * u;
+-    p0 = (uint64_t)t;
+-    c = (uint64_t)(t >> 64);
+-    t = (u128)a->w[1] * u + c;
+-    p1 = (uint64_t)t;
+-    c = (uint64_t)(t >> 64);
+-    t = (u128)a->w[2] * u + c;
+-    p2 = (uint64_t)t;
+-    c = (uint64_t)(t >> 64);
+-    p3 = a->w[3] * u + c;
++    uint64_t p[NW], c = 0;
++    for (int i = 0; i < NW; i++) {
++        u128 t = (u128)a->w[i] * u + c;
++        p[i] = (uint64_t)t;
++        c = (uint64_t)(t >> 64);
++    }
+     if (!neg) {
+-        t = (u128)acc->w[0] + p0;
+-        acc->w[0] = (uint64_t)t;
+-        t = (u128)acc->w[1] + p1 + (uint64_t)(t >> 64);
+-        acc->w[1] = (uint64_t)t;
+-        t = (u128)acc->w[2] + p2 + (uint64_t)(t >> 64);
+-        acc->w[2] = (uint64_t)t;
+-        acc->w[3] = acc->w[3] + p3 + (uint64_t)(t >> 64);
++        uint64_t cy = 0;
++        for (int i = 0; i < NW; i++) {
++            u128 t = (u128)acc->w[i] + p[i] + cy;
++            acc->w[i] = (uint64_t)t;
++            cy = (uint64_t)(t >> 64);
++        }
+     } else {
+-        uint64_t b0 = acc->w[0] < p0;
+-        acc->w[0] -= p0;
+-        u128 s1 = (u128)p1 + b0;
+-        uint64_t b1 = (u128)acc->w[1] < s1;
+-        acc->w[1] = (uint64_t)((u128)acc->w[1] - s1);
+-        u128 s2 = (u128)p2 + b1;
+-        uint64_t b2 = (u128)acc->w[2] < s2;
+-        acc->w[2] = (uint64_t)((u128)acc->w[2] - s2);
+-        acc->w[3] = acc->w[3] - p3 - b2;
++        uint64_t br = 0;
++        for (int i = 0; i < NW; i++) {
++            u128 sb = (u128)p[i] + br;
++            br = (u128)acc->w[i] < sb;
++            acc->w[i] = (uint64_t)((u128)acc->w[i] - sb);
++        }
+     }
+ }
+ 
+-static void u256_to_mpz(mpz_t r, const u256 *a)
++static inline int uring_iszero(const uring *a)
++{
++    uint64_t o = 0;
++    for (int i = 0; i < NW; i++)
++        o |= a->w[i];
++    return o == 0;
++}
++
++static void uring_to_mpz(mpz_t r, const uring *a)
+ {
+-    u256 v = *a;
+-    int neg = (int)(v.w[3] >> 63);
++    uring v = *a;
++    int neg = (int)(v.w[NW - 1] >> 63);
+     if (neg) { /* two's complement negate */
+-        for (int i = 0; i < 4; i++)
++        for (int i = 0; i < NW; i++)
+             v.w[i] = ~v.w[i];
+-        for (int i = 0; i < 4; i++)
++        for (int i = 0; i < NW; i++)
+             if (++v.w[i] != 0)
+                 break;
+     }
+-    mpz_import(r, 4, -1, sizeof(uint64_t), 0, 0, v.w);
++    mpz_import(r, NW, -1, sizeof(uint64_t), 0, 0, v.w);
+     if (neg)
+         mpz_neg(r, r);
+ }
+@@ -1183,17 +1186,17 @@
+ }
+ 
+ /* determinant of the matrix with columns col[0..m-1] (each m entries), by the wedge recursion */
+-static void wedge_det(u256 *out, const int64_t *const *col, int m)
++static void wedge_det(uring *out, const int64_t *const *col, int m)
+ {
+-    static u256 W[MAXM + 1][1 << MAXM];
+-    memset(&W[0][0], 0, sizeof(u256));
++    static uring W[MAXM + 1][1 << MAXM];
++    memset(&W[0][0], 0, sizeof(uring));
+     W[0][0].w[0] = 1;
+     for (int k = 0; k < m; k++)
+         for (int s = 0; s < NMASK[k + 1]; s++) {
+             int S = MASKS[k + 1][s];
+-            u256 acc = {{0, 0, 0, 0}};
++            uring acc = {{0}};
+             for (int q = 0; q < TL[S].nt; q++)
+-                u256_addmul(&acc, &W[k][TL[S].sub[q]], col[k][TL[S].row[q]], TL[S].neg[q]);
++                uring_addmul(&acc, &W[k][TL[S].sub[q]], col[k][TL[S].row[q]], TL[S].neg[q]);
+             W[k + 1][S] = acc;
+         }
+     *out = W[m][(1 << m) - 1];
+@@ -1278,9 +1281,9 @@
+                 memcpy(cols[m - 1], cols[0], sizeof(cols[0]));
+             for (int l = 0; l < m; l++)
+                 cp[l] = cols[l];
+-            u256 w;
++            uring w;
+             wedge_det(&w, cp, m);
+-            u256_to_mpz(d1, &w);
++            uring_to_mpz(d1, &w);
+             for (int i = 0; i < m; i++)
+                 for (int l = 0; l < m; l++)
+                     mpz_set_si(A[i][l], cols[l][i]);
+@@ -1292,9 +1295,9 @@
+             ntest++;
+         }
+     }
+-    pass("selftest.wedge", "256-bit wedge determinant = GMP Bareiss determinant on %d integer matrices "
++    pass("selftest.wedge", "%d-bit wedge determinant = GMP Bareiss determinant on %d integer matrices "
+          "(m=1..%d, entries up to 2^%d-1 in absolute value, incl. extreme and singular cases)",
+-         ntest, MAXM, ENTRY_BITS);
++         64 * NW, ntest, MAXM, ENTRY_BITS);
+     for (int i = 0; i < MAXM; i++)
+         for (int j = 0; j < MAXM; j++)
+             mpz_clear(A[i][j]);
+@@ -1307,21 +1310,22 @@
+ static const itab_t *Lcol[MAXM];
+ static int Lsame[MAXM];
+ static int Lj[MAXM];
+-static u256 LW[MAXM + 1][1 << MAXM];
++static uring LW[MAXM + 1][1 << MAXM];
+ static unsigned long long n_minors, n_zero, n_neg, n_pos, leaf_minors, leaf_nonzero;
+ static unsigned long long xc_stride, xc_count, global_idx;
+ static int stop_first, first_neg_reported;
++static int part_p = 0, part_np = 1, part_leaves = 0;
+ static int cur_leaf;
+ static mpz_t XA[MAXM][MAXM], xd1, xd2;
+ 
+-static void report_negative(const u256 *val)
++static void report_negative(const uring *val)
+ {
+     if (first_neg_reported)
+         return;
+     first_neg_reported = 1;
+     mpz_t z;
+     mpz_init(z);
+-    u256_to_mpz(z, val);
++    uring_to_mpz(z, val);
+     char *s = mpz_get_str(NULL, 10, z);
+     printf("       first negative minor: leaf %d (top %d), intervals", cur_leaf, g_leaves[cur_leaf].top);
+     for (int l = 0; l < Lm; l++) {
+@@ -1336,15 +1340,15 @@
+     mpz_clear(z);
+ }
+ 
+-static void crosscheck_minor(const u256 *val)
++static void crosscheck_minor(const uring *val)
+ {
+     for (int i = 0; i < Lm; i++)
+         for (int l = 0; l < Lm; l++)
+             mpz_set_si(XA[i][l], Lcol[l]->V[Lj[l]][i]);
+     bareiss_det(xd2, XA, Lm);
+-    u256_to_mpz(xd1, val);
++    uring_to_mpz(xd1, val);
+     if (mpz_cmp(xd1, xd2) != 0)
+-        fatal("C4.crosscheck", "leaf %d: 256-bit minor differs from GMP Bareiss minor", cur_leaf);
++        fatal("C4.crosscheck", "leaf %d: ring minor differs from GMP Bareiss minor", cur_leaf);
+     xc_count++;
+ }
+ 
+@@ -1357,16 +1361,16 @@
+         Lj[k] = j;
+         if (k == Lm - 1) {
+             int S = (1 << Lm) - 1;
+-            u256 acc = {{0, 0, 0, 0}};
++            uring acc = {{0}};
+             for (int q = 0; q < TL[S].nt; q++) {
+                 int64_t x = v[TL[S].row[q]];
+                 if (x)
+-                    u256_addmul(&acc, &LW[k][TL[S].sub[q]], x, TL[S].neg[q]);
++                    uring_addmul(&acc, &LW[k][TL[S].sub[q]], x, TL[S].neg[q]);
+             }
+             leaf_minors++;
+-            if ((acc.w[0] | acc.w[1] | acc.w[2] | acc.w[3]) == 0)
++            if (uring_iszero(&acc))
+                 n_zero++;
+-            else if (acc.w[3] >> 63) {
++            else if (acc.w[NW - 1] >> 63) {
+                 n_neg++;
+                 report_negative(&acc);
+                 if (stop_first)
+@@ -1382,11 +1386,11 @@
+         }
+         for (int s = 0; s < NMASK[k + 1]; s++) {
+             int S = MASKS[k + 1][s];
+-            u256 acc = {{0, 0, 0, 0}};
++            uring acc = {{0}};
+             for (int q = 0; q < TL[S].nt; q++) {
+                 int64_t x = v[TL[S].row[q]];
+                 if (x)
+-                    u256_addmul(&acc, &LW[k][TL[S].sub[q]], x, TL[S].neg[q]);
++                    uring_addmul(&acc, &LW[k][TL[S].sub[q]], x, TL[S].neg[q]);
+             }
+             LW[k + 1][S] = acc;
+         }
+@@ -1409,6 +1413,9 @@
+     mpz_t expect, b;
+     mpz_inits(expect, b, NULL);
+     for (int li = 0; li < g_nleaves; li++) {
++        if (g_leaves[li].top % part_np != part_p)
++            continue;
++        part_leaves++;
+         cur_leaf = li;
+         mpz_set_ui(expect, 1);
+         for (int l = 0; l < Lm; l++) {
+@@ -1436,8 +1443,8 @@
+     if (n_neg)
+         fatal("C4.minors", "%llu of %llu leaf minors are NEGATIVE", n_neg, n_minors);
+     pass("C4.minors", "all %llu leaf minors >= 0 exactly (positive %llu, zero %llu; %llu leaves with all minors "
+-         "zero); per-leaf count = prod_g C(D+1,r_g) at all %d leaves", n_minors, n_pos, n_zero, zero_leaves,
+-         g_nleaves);
++         "zero); per-leaf count = prod_g C(D+1,r_g) at all %d leaves of part %d/%d (of %d leaves)", n_minors,
++         n_pos, n_zero, zero_leaves, part_leaves, part_p, part_np, g_nleaves);
+     if (xc_stride)
+         pass("C4.crosscheck", "%llu minors (every %llu-th in sweep order) recomputed by GMP Bareiss "
+              "elimination from the same integer vectors: all equal", xc_count, xc_stride);
+@@ -1585,9 +1592,9 @@
+                 col[l] = g_it[iv[l]].V[J[l]];
+                 mpq_div(term, term, g_it[iv[l]].mult[J[l]]);
+             }
+-            u256 w;
++            uring w;
+             wedge_det(&w, col, m);
+-            u256_to_mpz(dz, &w);
++            uring_to_mpz(dz, &w);
+             mpq_set_z(tmp, dz);
+             mpq_mul(term, term, tmp);
+             mpq_add(rhs, rhs, term);
+@@ -1622,15 +1629,19 @@
+ static void identity_check(const cert *C, int stride)
+ {
+     build_terms(C->m);
+-    int nl = 0;
+-    for (int li = 0; li < g_nleaves; li += stride) {
++    int nl = 0, k = 0;
++    for (int li = 0; li < g_nleaves; li++) {
++        if (g_leaves[li].top % part_np != part_p)
++            continue;
++        if (k++ % stride != 0)
++            continue;
+         identity_check_leaf(C, li, 0);
+         identity_check_leaf(C, li, 1);
+         nl++;
+     }
+     pass("C3.identity", "K(s) = sum_J det[b_J] prod_g det[B^D_{j_k}(t_l)] exactly at 2 points of each of %d "
+-         "leaves (every %d-th; %llu terms; t = (3q+1)/(3r+1) and t = q/(r+1), the latter includes t=0)",
+-         nl, stride, id_terms);
++         "leaves (every %d-th leaf of part %d/%d; %llu terms; t = (3q+1)/(3r+1) and t = q/(r+1), the latter "
++         "includes t=0)", nl, stride, part_p, part_np, id_terms);
+ }
+ 
+ /* -------------------------------------------------------------- JSON writer */
+@@ -1802,6 +1813,13 @@
+         } else if (!strcmp(argv[ai], "--identity-stride") && ai + 1 < argc) {
+             id_stride = atoi(argv[ai + 1]);
+             ai += 2;
++        } else if (!strcmp(argv[ai], "--part") && ai + 1 < argc) {
++            if (sscanf(argv[ai + 1], "%d/%d", &part_p, &part_np) != 2 || part_np < 1 || part_p < 0 ||
++                part_p >= part_np) {
++                printf("bad --part\n");
++                return 2;
++            }
++            ai += 2;
+         } else if (!strcmp(argv[ai], "--stop-first")) {
+             stop_first = 1;
+             ai++;
+@@ -1832,9 +1850,10 @@
+     build_interval_table(&C);
+     identity_check(&C, id_stride > 0 ? id_stride : (C.m <= 4 ? 1 : 31));
+     check_leaves(&C);
+-    printf("summary: m=%d a=%d leaves=%d minors=%llu zero_minors=%llu splits=%lld maxL=%d entry_bits=%d "
+-           "wall=%.1fs (informational)\n",
+-           C.m, C.a, g_nleaves, n_minors, n_zero, g_splits, g_maxL, g_entry_bits, now_s() - t0);
++    printf("summary: m=%d a=%d part=%d/%d leaves_in_part=%d (of %d) minors=%llu zero_minors=%llu splits=%lld "
++           "maxL=%d entry_bits=%d wall=%.1fs (informational)\n",
++           C.m, C.a, part_p, part_np, part_leaves, g_nleaves, n_minors, n_zero, g_splits, g_maxL, g_entry_bits,
++           now_s() - t0);
+     printf("VERIFIED\n");
+     return 0;
+ }

@@ -1,0 +1,5 @@
+CMD: python3 -I -B certifier/check.py certifier/cert_m2_a1.json
+START: 12:06:28
+OK m=2 a=1 part 0/1: leaves=3 minors=6 max_level=0
+EXIT: 0
+WALL: .037945150 s

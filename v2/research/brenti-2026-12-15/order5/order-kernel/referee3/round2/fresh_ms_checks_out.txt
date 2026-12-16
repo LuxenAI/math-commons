@@ -1,0 +1,61 @@
+[   0.0 s] section: Eulerian numbers
+[   0.1 s] section: cardinal B-splines by truncated powers
+[   0.2 s] section: S1 table
+[   0.2 s] section: S2 table
+[   0.2 s] section: Theorem B directly for n+m-1 <= 120
+[   1.2 s] section: Theorem 1 directly: all minors of order <= 5, indices <= 11
+Theorem 1 direct: 925189 minors of order <= 5 with indices <= 11
+[   9.0 s] section: Lemma T and the type-B sequence
+[   9.9 s] section: window argument and case split, literal matrices
+[  12.7 s] section: sharpness values (section 4.1)
+[  12.7 s] section: top and zero-block counts
+[  12.7 s] section: C2 three-term identity on random integer matrices
+[  12.7 s] section: R1 by exact symbolic integration over ordered cells (m <= 3)
+R1 (m,theta,n,k)=(2, 1, 0, 0): D=1, integral side=1
+R1 (m,theta,n,k)=(2, 1, 3, 1): D=440, integral side=440
+R1 (m,theta,n,k)=(2, 2, 4, 3): D=1180, integral side=1180
+R1 (m,theta,n,k)=(3, 4, 3, 0): D=1835, integral side=1835
+R1 (m,theta,n,k)=(3, 4, 3, 3): D=1, integral side=1
+R1 (m,theta,n,k)=(3, 4, 5, 2): D=2173620155, integral side=2173620155
+R1 (m,theta,n,k)=(3, 3, 4, 2): D=7433300, integral side=7433300
+R1 (m,theta,n,k)=(3, 1, 2, 1): D=620, integral side=620
+[ 107.8 s] section: verbatim quotes against literature/primary-quotes.md
+quotes checked: 6
+C2 identity                                        600
+F3 symmetry                                        300
+F4 Cox-de Boor                                     300
+K(s^sigma)>0 and G(s^sigma)>0 literal              1863
+K33 value 1                                        1
+K33 value 2                                        1
+K44 value                                          1
+K56 negative                                       1
+L0 brute force                                     8
+L0 positivity iff 0<=k<=n                          2070
+L1 E=(N+1)! M_{N+2}(k+1)                           455
+Lean E == L0                                       1722
+Lemma 3.1 G_1 in {0,1}                             400
+Lemma T det > 0                                    2325
+Mao thm 2.5 truncation remark matches              1
+PDF sha256 in 1.2 matches primary-quotes           1
+P_q has q-1 distinct negative roots                24
+R1 exact (sympy)                                   8
+S1 17 rows parsed                                  1
+S1 all positive                                    4
+S1 min at theta-1/2 equals prod M(1/2)             4
+S1 table value                                     17
+S2 37 values parsed                                1
+S2 covers exactly n<=theta-2                       1
+S2 table row                                       13
+Theorem 1 direct sign pattern                      925189
+Theorem B direct (n+m-1<=120)                      35705
+V_4 = (1,23,23,1)                                  1
+V_q(h) = 2^(q-1)(q-1)! M_q(h+1/2)                  24
+case sigma in window                               1863
+conjecture block verbatim                          1
+quote verbatim in primary-quotes.md                5
+top count                                          4
+window nonempty                                    1863
+zero-block count                                   4
+TOTAL 974781 checks, 0 failures, 107.8 s
+ALL PASS
+exit=0

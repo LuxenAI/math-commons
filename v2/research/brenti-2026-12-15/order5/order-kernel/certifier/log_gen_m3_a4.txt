@@ -1,0 +1,6 @@
+0 [0, 0, 0] nodes 1 t=0.0
+6 [0, 1, 1] nodes 6 t=0.0
+21 [1, 1, 1] nodes 9 t=0.0
+50 [3, 4, 5] nodes 1 t=0.0
+{'nodes': 69, 'leaves': 65, 'maxL': 2, 'minors': 8156, 'zero_leaves': 8, 'time': 0.010509490966796875}
+    wall .211346860 s

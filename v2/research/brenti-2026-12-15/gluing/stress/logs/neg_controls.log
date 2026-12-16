@@ -1,0 +1,35 @@
+constructed (8,9) from W_7 at x=137/64 in 0.4s
+constructed (8,10) from W_7 at x=143/64 in 0.5s
+constructed (8,11) from W_8 at x=153/64 in 0.9s
+constructed (9,10) from W_7 at x=143/64 in 0.0s
+constructed (9,11) from W_8 at x=153/64 in 0.0s
+constructed (9,12) from W_8 at x=161/64 in 1.0s
+constructed (9,13) from W_9 at x=43/16 in 1.7s
+constructed (9,14) from W_9 at x=181/64 in 1.9s
+constructed (10,11) from W_8 at x=153/64 in 0.0s
+constructed (10,12) from W_8 at x=161/64 in 0.0s
+constructed (10,13) from W_9 at x=43/16 in 0.0s
+constructed (10,14) from W_9 at x=181/64 in 0.0s
+constructed (10,15) from W_10 at x=193/64 in 2.9s
+constructed (10,16) from W_10 at x=201/64 in 3.3s
+(5,6) K<0:True 2nd-eval:True n0=5 N=0 ECT fails at k=[5] e.g. x=95/64
+(6,7) K<0:True 2nd-eval:True n0=6 N=0 ECT fails at k=[6] e.g. x=27/16
+(7,8) K<0:True 2nd-eval:True n0=7 N=0 ECT fails at k=[7] e.g. x=61/32
+(7,9) K<0:True 2nd-eval:True n0=7 N=0 ECT fails at k=[7] e.g. x=137/64
+(7,10) K<0:True 2nd-eval:True n0=7 N=0 ECT fails at k=[7] e.g. x=143/64
+(8,12) K<0:True 2nd-eval:True n0=8 N=0 ECT fails at k=[8] e.g. x=161/64
+(8,9) K<0:True 2nd-eval:True n0=7 N=1 ECT fails at k=[7, 8] e.g. x=137/64
+(8,10) K<0:True 2nd-eval:True n0=7 N=1 ECT fails at k=[7, 8] e.g. x=143/64
+(8,11) K<0:True 2nd-eval:True n0=8 N=0 ECT fails at k=[8] e.g. x=153/64
+(9,10) K<0:True 2nd-eval:True n0=7 N=2 ECT fails at k=[7, 8, 9] e.g. x=143/64
+(9,11) K<0:True 2nd-eval:True n0=8 N=1 ECT fails at k=[8, 9] e.g. x=153/64
+(9,12) K<0:True 2nd-eval:True n0=8 N=1 ECT fails at k=[8, 9] e.g. x=161/64
+(9,13) K<0:True 2nd-eval:True n0=9 N=0 ECT fails at k=[9] e.g. x=43/16
+(9,14) K<0:True 2nd-eval:True n0=9 N=0 ECT fails at k=[9] e.g. x=181/64
+(10,11) K<0:True 2nd-eval:skipped(m=10) n0=8 N=2 ECT fails at k=[8, 9, 10] e.g. x=153/64
+(10,12) K<0:True 2nd-eval:skipped(m=10) n0=8 N=2 ECT fails at k=[8, 9, 10] e.g. x=161/64
+(10,13) K<0:True 2nd-eval:skipped(m=10) n0=9 N=1 ECT fails at k=[9, 10] e.g. x=43/16
+(10,14) K<0:True 2nd-eval:skipped(m=10) n0=9 N=1 ECT fails at k=[9, 10] e.g. x=181/64
+(10,15) K<0:True 2nd-eval:skipped(m=10) n0=10 N=0 ECT fails at k=[10] e.g. x=193/64
+(10,16) K<0:True 2nd-eval:skipped(m=10) n0=10 N=0 ECT fails at k=[10] e.g. x=201/64
+ALL NEGATIVE CONTROLS CONSISTENT: True

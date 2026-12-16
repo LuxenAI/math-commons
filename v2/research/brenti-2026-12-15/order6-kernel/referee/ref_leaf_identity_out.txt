@@ -1,0 +1,13 @@
+  leaf ((3, 1, 1), (3, 1, 1), (3, 1, 1), (3, 1, 1), (3, 1, 1), (3, 1, 1)): K(s) = 1.5558e-35  identity exact  1 s
+  leaf ((6, 0, 0), (6, 0, 0), (6, 0, 0), (6, 0, 0), (6, 0, 0), (6, 0, 0)): K(s) = 2.1413e-28  identity exact  2 s
+  leaf ((0, 0, 0), (0, 0, 0), (0, 0, 0), (0, 0, 0), (0, 0, 0), (0, 0, 0)): K(s) = 2.9751e-108  identity exact  2 s
+  leaf ((8, 0, 0), (8, 0, 0), (8, 0, 0), (8, 0, 0), (8, 0, 0), (8, 0, 0)): K(s) = 0.0000e+00  identity exact  3 s
+  leaf ((3, 0, 1), (3, 0, 1), (3, 0, 1), (3, 0, 1), (3, 0, 1), (3, 0, 1)): K(s) = 2.3346e-37  identity exact  4 s
+  leaf ((7, 0, 0), (7, 0, 0), (7, 0, 0), (7, 0, 0), (7, 0, 0), (7, 0, 0)): K(s) = 3.4807e-26  identity exact  5 s
+  leaf ((1, 0, 0), (3, 0, 0), (3, 0, 0), (3, 0, 0), (3, 0, 0), (3, 0, 0)): K(s) = 5.9415e-32  identity exact  9 s
+  leaf ((7, 0, 0), (11, 0, 0), (11, 0, 0), (11, 0, 0), (11, 0, 0), (11, 0, 0)): K(s) = 0.0000e+00  identity exact  14 s
+  leaf ((0, 0, 1), (1, 1, 1), (1, 1, 1), (1, 1, 1), (1, 1, 1), (1, 1, 1)): K(s) = 9.5178e-56  identity exact  18 s
+  leaf ((1, 1, 1), (1, 1, 1), (1, 1, 1), (1, 1, 1), (1, 1, 1), (3, 0, 0)): K(s) = 2.9218e-40  identity exact  19 s
+  leaf ((0, 0, 0), (12, 0, 0), (12, 0, 0), (12, 0, 0), (12, 0, 0), (12, 0, 0)): K(s) = 0.0000e+00  identity exact  24 s
+  leaf ((2, 0, 0), (12, 0, 0), (12, 0, 0), (12, 0, 0), (12, 0, 0), (12, 0, 0)): K(s) = 0.0000e+00  identity exact  28 s
+[OK] identity: K(s) by direct determinant == Bernstein leaf expansion at 12 random points of 12 random leaves with <= 20000 minors (of 206 such leaves)  wall 28.4 s

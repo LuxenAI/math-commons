@@ -1,0 +1,7 @@
+[PASS] mybs.py
+[PASS] check_leadterm.py
+[PASS] check_gluing.py
+[PASS] check_certs.py
+[PASS] check_consistency.py
+[PASS] check_stress.py
+VERIFY: ALL PASS

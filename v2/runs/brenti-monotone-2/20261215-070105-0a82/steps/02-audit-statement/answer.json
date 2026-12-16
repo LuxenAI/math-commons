@@ -1,0 +1,5 @@
+{
+  "verdict": "pass",
+  "summary": "The Lean statement matches the informal statement exactly, and I found no defects. The definition `E` matches the descent recurrence. Its `n+1, 0` case is correct because the `E(n-1,-1)` term is zero. In the `n+1, k+1` case the coefficient (n+1)-(k+1)+1 is written as `n+1-k`, which is exact whenever it matters. Truncated subtraction only happens when k > n+1, and then it multiplies `E n k = 0`. I ran `#eval` in a scratch file: rows 0 to 6 come out as 1; 1,1; 1,4,1; 1,11,11,1; 1,26,66,26,1; 1,57,302,302,57,1; 1,120,1191,2416,1191,120,1, with zeros for k>n. `solid2 n c` is the integer minor E(n,c)E(n+1,c+1) − E(n,c+1)E(n+1,c). So `solid2 (n+1) c` is exactly the right-hand side of item 2. Claim is the conjunction of both items over all n, c ≥ 0 with non-strict ≤, as the informal statement says. The claim is not vacuous: it has no hypotheses and is not trivially true or false. A brute-force check of both parts for n < 12 and c < 14 returned true. The file contains no sorry, axiom, native_decide, opaque, theorems or imports, and its sha256 matches 7f173991e6ec.",
+  "defects": []
+}

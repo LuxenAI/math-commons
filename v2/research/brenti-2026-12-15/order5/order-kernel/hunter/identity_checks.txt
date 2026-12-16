@@ -1,0 +1,6 @@
+m=3 n=3 k=0 a0=4 p=1: D_m=1835  integral*prefactor=1835.0  rel.err=1.025e-40
+m=3 n=4 k=1 a0=3 p=3: D_m=3744370  integral*prefactor=3744370.0  rel.err=7.3295e-40
+m=3 n=5 k=2 a0=4 p=3: D_m=2173620155  integral*prefactor=2173620155.0  rel.err=2.2683e-40
+m=3 n=6 k=3 a0=6 p=2: D_m=646725948652  integral*prefactor=646725948652.0  rel.err=2.7323e-40
+m=4 n=3 k=0 a0=4 p=1: D_m=1472345  integral*prefactor=1472345.0  rel.err=9.647e-40
+m=4 n=4 k=1 a0=5 p=1: D_m=18984863555  integral*prefactor=18984863555.0  rel.err=1.1427e-39

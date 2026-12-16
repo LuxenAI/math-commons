@@ -1,0 +1,39 @@
+ECT(2,25): OK 50 leaves
+ECT(3,24): OK 72 leaves
+ECT(4,23): OK 92 leaves
+ECT(5,22): OK 110 leaves
+ECT(6,21): OK 126 leaves
+ECT(7,20): OK 140 leaves
+ECT(8,19): OK 152 leaves
+ECT(9,18): OK 162 leaves
+ECT(10,17): OK 170 leaves
+H^(4,23)_2: certificate says PASS; skipped here (see run_leafc.py route F)
+H^(5,22)_2: certificate says PASS; skipped here (see run_leafc.py route F)
+H^(5,22)_3: certificate says PASS; skipped here (see run_leafc.py route F)
+H^(6,21)_2: certificate says PASS; skipped here (see run_leafc.py route F)
+H^(6,21)_3: certificate says PASS; skipped here (see run_leafc.py route F)
+H^(6,21)_4: certificate says PASS; skipped here (see run_leafc.py route F)
+H^(7,20)_2: certificate says PASS; skipped here (see run_leafc.py route F)
+H^(7,20)_3: certificate says PASS; skipped here (see run_leafc.py route F)
+H^(7,20)_4: certificate says PASS; skipped here (see run_leafc.py route F)
+H^(7,20)_5: certificate says PASS; skipped here (see run_leafc.py route F)
+H^(8,19)_2: certificate says PASS; skipped here (see run_leafc.py route F)
+H^(8,19)_3: certificate says PASS; skipped here (see run_leafc.py route F)
+H^(8,19)_4: certificate says PASS; skipped here (see run_leafc.py route F)
+H^(8,19)_5: certificate says PASS; skipped here (see run_leafc.py route F)
+H^(8,19)_6: certificate says PASS; skipped here (see run_leafc.py route F)
+H^(9,18)_2: NOT ATTEMPTED in this certificate; skipped here (see run_leafc.py route F)
+H^(9,18)_3: certificate says PASS; skipped here (see run_leafc.py route F)
+H^(9,18)_4: certificate says PASS; skipped here (see run_leafc.py route F)
+H^(9,18)_5: certificate says PASS; skipped here (see run_leafc.py route F)
+H^(9,18)_6: certificate says PASS; skipped here (see run_leafc.py route F)
+H^(9,18)_7: certificate says PASS; skipped here (see run_leafc.py route F)
+H^(10,17)_2: NOT ATTEMPTED in this certificate; skipped here (see run_leafc.py route F)
+H^(10,17)_3: NOT ATTEMPTED in this certificate; skipped here (see run_leafc.py route F)
+H^(10,17)_4: certificate says PASS; skipped here (see run_leafc.py route F)
+H^(10,17)_5: certificate says PASS; skipped here (see run_leafc.py route F)
+H^(10,17)_6: certificate says PASS; skipped here (see run_leafc.py route F)
+H^(10,17)_7: certificate says PASS; skipped here (see run_leafc.py route F)
+H^(10,17)_8: certificate says PASS; skipped here (see run_leafc.py route F)
+verified here: 9/9 ECT items, 0/28 (C) items
+CHECK chain (10,17): ALL ECT ITEMS VERIFIED; (C) ITEMS NOT CHECKED BY THIS PROGRAM

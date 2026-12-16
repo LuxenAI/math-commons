@@ -1,0 +1,12 @@
+[PASS] E(n,k) equals the descent count of S_{n+1}, n <= 7 
+[PASS] pieces of M_q (q<=24) equal truncated powers (and Cox-de Boor for q<=18) 
+[PASS] L1: E(N,k) = (N+1)! M_{N+2}(k+1) for N < 40 
+[PASS] S2 r=7 theta=11: 385 values D_m(n,k), m<=7, 0<=k<=n<=9, all > 0, equal to stored (min 1, count formula r*th*(th-1)/2 = 385)
+[PASS] S2 r=8 theta=13: 624 values D_m(n,k), m<=8, 0<=k<=n<=11, all > 0, equal to stored (min 1, count formula r*th*(th-1)/2 = 624)
+[PASS] S2 r=9 theta=15: 945 values D_m(n,k), m<=9, 0<=k<=n<=13, all > 0, equal to stored (min 1, count formula r*th*(th-1)/2 = 945)
+[PASS] margin: D_m(n,k) > 0 for m <= 9, 0 <= k <= n <= 30 
+SELFTEST/S2: ALL PASS (0 failures)
+
+real	0m0.460s
+user	0m0.458s
+sys	0m0.000s

@@ -1,0 +1,75 @@
+{
+  "answer": null,
+  "kind": null,
+  "summary": "The order-5 claim is not proved: it depends on one open claim (C9), and no Lean proof was written. I proved a reduction lemma (C3, a Fekete-type induction using a three-term Plücker identity) showing the claim is equivalent to the positivity of the contiguous minors D_m(n,k)=det(E(n+i,k+j)) for m≤5 and 0≤k≤n. Exact computation confirms every such minor is positive for n+m−1≤600. From this, all minors of order ≤5 with row indices ≤600 are nonnegative, and every minor on columns {0,…,m−1} with any rows is positive (C8). Positivity of D_m(n,k) for larger n is still open.",
+  "confidence": 0.9,
+  "claims": [
+    {
+      "id": "C1",
+      "statement": "Every inadmissible minor (some b_s > a_s) of the Eulerian triangle is 0.",
+      "status": "proved",
+      "evidence": "An s×(m−s+1) zero block forces the determinant to vanish (Frobenius–König)."
+    },
+    {
+      "id": "C2",
+      "statement": "Three-term identity [ωil|β][ωj|β'] = [ωij|β][ωl|β'] + [ωjl|β][ωi|β'] for i<j<l, where β' is β minus its first or last element; the transposed form also holds.",
+      "status": "proved",
+      "evidence": "Reduces to the 2×2 Plücker relation on R^m/span(ω-rows); also checked numerically in scripts/ident.py."
+    },
+    {
+      "id": "C3",
+      "statement": "Reduction lemma: for a lower-triangular-supported matrix with positive entries on and below the diagonal, if every admissible contiguous minor of order ≤ r is positive, then every admissible minor of order ≤ r is positive. Step 1 alone covers a fixed consecutive column block.",
+      "status": "proved",
+      "evidence": "Induction on order, then on row dispersion, then on column dispersion, using C1 and C2; the full argument is in PROOF.md."
+    },
+    {
+      "id": "C4",
+      "statement": "D_m(n,k) > 0 for 1≤m≤5, 0≤k≤n, n+m−1≤600.",
+      "status": "computed",
+      "evidence": "Exact big-integer Bareiss elimination in scripts/verify_cert.py; fingerprints are in cert/contiguous_minors_N600.txt."
+    },
+    {
+      "id": "C5",
+      "statement": "Every minor of order ≤5 with all row indices ≤600 is ≥0, and is >0 exactly when it is admissible.",
+      "status": "proved",
+      "evidence": "C1 + C3 applied to the 601×601 truncation, together with C4."
+    },
+    {
+      "id": "C6",
+      "statement": "E(N,j) = Σ_{t=0}^{j} (−1)^t C(N+2,t) (j+1−t)^{N+1}.",
+      "status": "cited",
+      "evidence": "Graham–Knuth–Patashnik, Concrete Mathematics, 2nd ed., eq. (6.38); also checked against the recurrence for N≤40."
+    },
+    {
+      "id": "C7",
+      "statement": "I_m(n) = det(E(n+i,j))_{i,j<m} > 0 for all n ≥ 0 and m ≤ 5.",
+      "status": "proved",
+      "evidence": "The leading term (m!)^{n+1} V_m dominates for n ≥ 602−m (exact ratio bound R<1 in scripts/tail.py); C4 covers smaller n."
+    },
+    {
+      "id": "C8",
+      "statement": "Every minor of order m ≤ 5 with column set {0,…,m−1} is positive, for arbitrary rows.",
+      "status": "proved",
+      "evidence": "Step 1 of C3 combined with C7."
+    },
+    {
+      "id": "C9",
+      "statement": "D_m(n,k) > 0 for all m≤5 and 0≤k≤n with n+m−1 > 600 (equivalent, given C1/C3/C4, to the full order-5 claim).",
+      "status": "open",
+      "evidence": "Not proved. The bulk region, where both k and n−k are large, is unresolved."
+    },
+    {
+      "id": "C10",
+      "statement": "For the truncation 0≤a,b≤13, every minor of order 2–5 is >0 if admissible and =0 otherwise.",
+      "status": "computed",
+      "evidence": "Brute force over all row and column sets in scripts/brute.py; counts in cert/all_minors_N13.txt."
+    },
+    {
+      "id": "C11",
+      "statement": "Heuristic, not used in any proof: with row n written as Π(t+r_i), D_m is a polynomial in the r_i with all coefficients ≥1, checked for small n and m.",
+      "status": "computed",
+      "evidence": "Symbolic check in scripts/coefpos.py for (n,m) ∈ {(2..4,2),(3..5,3),(4..5,4)}."
+    }
+  ],
+  "author": "claude:claude-opus-5-5:dee60879-811b-48cf-b9dd-818bdb5fd701"
+}

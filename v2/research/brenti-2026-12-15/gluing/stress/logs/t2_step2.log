@@ -1,0 +1,5 @@
+(4, 5) {'samples': 150, 'id_fail': 0, 'region_fail': 0, 'sign_fail': 0, 'chain_fail': 0, 'Kneg': 0}
+(5, 7) {'samples': 300, 'id_fail': 0, 'region_fail': 0, 'sign_fail': 0, 'chain_fail': 0, 'Kneg': 0}
+(6, 8) {'samples': 450, 'id_fail': 0, 'region_fail': 0, 'sign_fail': 0, 'chain_fail': 0, 'Kneg': 0}
+(7, 11) {'samples': 530, 'id_fail': 0, 'region_fail': 0, 'sign_fail': 0, 'chain_fail': 0, 'Kneg': 0}
+STEP2 seed 7 {'samples': 530, 'id_fail': 0, 'region_fail': 0, 'sign_fail': 0, 'chain_fail': 0, 'Kneg': 0}

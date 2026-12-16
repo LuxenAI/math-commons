@@ -1,0 +1,13 @@
+H0   PASS : sha256 8af0bc519faa..., m=6 a=8 D=12
+H1   PASS : tops == all 18564 nondecreasing 6-tuples of {0..12}, in order
+H2   PASS : every code list consumed exactly; 18734 leaves, 41 internal nodes, 26 subdivided tops, 29615323530 leaf minors
+H3   PASS : Bernstein form == direct M_{8+i} at 180 (interval, point) pairs, levels 0..3
+N    PASS : (6,7) top (0,0,0,0,1,1) as a leaf: J=(8,9,10,11,6,7) gives -24660; 1 negative minors in total
+H4   PASS : leaf identity (4.1) exact at 4 random points of random small leaves
+H5   PASS : all minors of the 18 one-group leaves: 20586 positive, 10302 zero, 0 negative
+H6   PASS : all minors of 12 random leaves with 20k-130k minors: 539904 positive, 871077 zero, 0 negative
+H7   PASS : 800 random minors at each of the 196 leaves of the subdivided tops: 139546 pos, 17254 zero, 0 neg
+H8   PASS : 250 random minors at each of 1200 random leaves: 133676 pos, 166324 zero, 0 neg
+seed 20261215, wall 56.2 s
+ALL PASS
+exit=0

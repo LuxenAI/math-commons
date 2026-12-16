@@ -1,0 +1,55 @@
+{
+  "description": "Second independent exact checker (C + GMP) for the order-kernel certificates (Theorem A: K_{m,a} >= 0 for (m,a) in {(2,1),(3,4),(4,5),(5,7)}). Paths are relative to order-kernel/.",
+  "verifier": {
+    "path": "checker-c/kcheck.c",
+    "build": "checker-c/build.sh",
+    "command": "checker-c/run_all.sh > checker-c/run_all_out.txt 2>&1",
+    "single_certificate": "checker-c/build.sh && checker-c/kcheck certifier/cert_m5_a7.json",
+    "full_crosscheck": "checker-c/build.sh && checker-c/full_xcheck_m5.sh",
+    "requires": "gcc, GMP (libgmp-dev)",
+    "success": "run_all.sh exits 0 and prints 'RUN_ALL: all four certificates VERIFIED and all negative controls REJECTED'; kcheck prints VERIFIED as its last line and exits 0"
+  },
+  "verdict": "VERIFIED",
+  "counts": {
+    "cert_m2_a1.json": {
+      "leaves": 3,
+      "leaf_minors": 6,
+      "split_nodes": 0,
+      "max_level": 0
+    },
+    "cert_m3_a4.json": {
+      "leaves": 65,
+      "leaf_minors": 7936,
+      "split_nodes": 4,
+      "max_level": 2
+    },
+    "cert_m4_a5.json": {
+      "leaves": 375,
+      "leaf_minors": 686610,
+      "split_nodes": 17,
+      "max_level": 2
+    },
+    "cert_m5_a7.json": {
+      "leaves": 3068,
+      "leaf_minors": 200121493,
+      "split_nodes": 18,
+      "max_level": 1
+    }
+  },
+  "inputs_sha256": {
+    "certifier/cert_m2_a1.json": "e39534b1e6c3ca302e214669451014b0fff5312ec14b63bcf7a56263998bcf0a",
+    "certifier/cert_m3_a4.json": "121cdf13ba50c884ff62f0fca7a1616643fb99383a0faf60b4c52b6ffdd8cbde",
+    "certifier/cert_m4_a5.json": "d013a5aff071fb8fc1700b5200fcbde583b7fcee8397bae09121e6b121add2cf",
+    "certifier/cert_m5_a7.json": "b884546eb8e1798c6376ba8236d8f1effef1c0746008fbba2991ac226b09e9ac"
+  },
+  "files_sha256": {
+    "checker-c/README.md": "d938e6f97e80a8a098e46c1aac25ecdc0803188d9ec31171f8124998295911a3",
+    "checker-c/kcheck.c": "a19d32a9fed3e3fce58d9c7e177aeca37c92e823745a249d5311bae88f155b7b",
+    "checker-c/build.sh": "eb2caa58edc719f13464276962c2925af1e67a7cbfd96bfe7d7a941a57dd0aac",
+    "checker-c/run_all.sh": "d86d4b47503ebac1648e1f7d2afa459d1c6500f938e5aa33998fe65e85f0f104",
+    "checker-c/run_all_out.txt": "e1f869d492e5761f3dee08a8885ce5417f2ec4e33037c94577170e7f28a21b3c",
+    "checker-c/full_xcheck_m5.sh": "4619e4724026f32dfdc682fadab42dd8d95d00d370060497208d933ee3066b11",
+    "checker-c/full_xcheck_m5_out.txt": "3a46ccc63a2778272bde3a0326cc152cfd05b0b7b8c06c19a1bef9603bc86ce9",
+    "checker-c/.gitignore": "633a4e0e5e0c1063f73d51d75a08be0b6bca6fa7c5be56c0a22fd7a8d92a0e24"
+  }
+}

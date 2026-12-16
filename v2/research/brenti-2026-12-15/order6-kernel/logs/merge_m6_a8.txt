@@ -1,0 +1,1 @@
+merged cert_m6_a8.json {"nodes": 18775, "leaves": 18734, "maxL": 2, "leaf_minors": 29615323530, "zero_leaves": 3060, "internal_nodes": 41, "maxR": 5, "leaf_nminors": 29615323530, "leaf_npos_float": 12528819499, "leaf_nneg_float": 0, "leaf_nzero_struct": 16884003979, "leaf_nzero_mod": 198471836, "leaf_npos_mod": 4028216, "leaf_nneg_mod": 0, "leaf_nmodprimes": 540788343}

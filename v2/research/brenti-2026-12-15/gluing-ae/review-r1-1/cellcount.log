@@ -1,0 +1,15 @@
+m=3: items 1, cells 2
+m=4: items 3, cells 10
+m=5: items 6, cells 37
+m=6: items 10, cells 126
+m=7: items 15, cells 422
+m=8: items 21, cells 1422
+m=9: items 28, cells 4853
+m=10: items 36, cells 16786
+m=11: items 45, cells 58775
+m=12: items 55, cells 208000
+formula mismatches: 0
+H^(10,17)_2 cells: 4862
+H^(10,17)_2 (n0=3,N=7): 3432
+H^(10,17)_1 (n0=2,N=8): 4862
+H^(9,15)_2 (n0=3,N=6): 1001

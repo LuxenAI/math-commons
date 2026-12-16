@@ -1,0 +1,109 @@
+# referee rerun: nice python3 -I -B addendum/assembly_checks.py ; start 2026-12-16T04:11:44Z
+e8987b04da6eee933c43aa775da37fb8a629c155be1626ec2118285387c7d3f7  addendum/assembly_checks.py
+assembly_checks.py (order10plus/addendum)
+python 3.13.18; flint yes 0.9.0; use flint: True; chains [10, 11, 12, 13, 14]; gate cap None; direct full census [10]; secondary digests [10, 11]; quick False
+script sha256 e8987b04da6eee933c43aa775da37fb8a629c155be1626ec2118285387c7d3f7
+[PASS] H0 GLUING-AE: gluing-ae/GLUING-AE.md sha256 = fe475b76d66e39a7... (pinned fe475b76d66e39a7...)
+[PASS] H1 SHA256SUMS: 105 rows of order10plus/SHA256SUMS recomputed, 0 mismatches []
+[PASS] H2 r=10: certificates = SHA256SUMS = summary.json files_sha256; summary verdict all_finite_inputs_of_theorem_7_3_certified = True
+[PASS] H3 r=10: certifier verdict lines present (ECT ALL ITEMS PASS; 2nd route ALL ECT ITEMS VERIFIED; gate ALL ITEMS PASS; replay: ALL ITEMS REPLAYED; S1/S2 PASS; threshold candidate 17)
+[PASS] H4 r=10: blind verifier log verify/logs/verify_r10.txt: verify.py 543d4cf3..., certificate hashes = current files, 32 checks, 0 failed, VERIFIED, exit=0
+[PASS] H2 r=11: certificates = SHA256SUMS = summary.json files_sha256; summary verdict all_finite_inputs_of_theorem_7_3_certified = True
+[PASS] H3 r=11: certifier verdict lines present (ECT ALL ITEMS PASS; 2nd route ALL ECT ITEMS VERIFIED; gate ALL ITEMS PASS; replay: ALL ITEMS REPLAYED; S1/S2 PASS; threshold candidate 19)
+[PASS] H4 r=11: blind verifier log verify/logs/verify_r11.txt: verify.py 543d4cf3..., certificate hashes = current files, 32 checks, 0 failed, VERIFIED, exit=0
+[PASS] H2 r=12: certificates = SHA256SUMS = summary.json files_sha256; summary verdict all_finite_inputs_of_theorem_7_3_certified = True
+[PASS] H3 r=12: certifier verdict lines present (ECT ALL ITEMS PASS; 2nd route ALL ECT ITEMS VERIFIED; gate ALL ITEMS PASS; replay: ALL ITEMS REPLAYED; S1/S2 PASS; threshold candidate 22)
+[PASS] H4 r=12: blind verifier log verify/logs/verify_r12.txt: verify.py 543d4cf3..., certificate hashes = current files, 32 checks, 0 failed, VERIFIED, exit=0
+[PASS] H2 r=13: certificates = SHA256SUMS = summary.json files_sha256; summary verdict all_finite_inputs_of_theorem_7_3_certified = True
+[PASS] H3 r=13: certifier verdict lines present (ECT ALL ITEMS PASS; 2nd route ALL ECT ITEMS VERIFIED; gate ALL ITEMS PASS; replay: ALL ITEMS REPLAYED; S1/S2 PASS; threshold candidate 24)
+[PASS] H4 r=13: blind verifier log verify/logs/verify_r13.txt: verify.py 543d4cf3..., certificate hashes = current files, 32 checks, 0 failed, VERIFIED, exit=0
+[PASS] H2 r=14: certificates = SHA256SUMS = summary.json files_sha256; summary verdict all_finite_inputs_of_theorem_7_3_certified = True
+[PASS] H3 r=14: certifier verdict lines present (ECT ALL ITEMS PASS; 2nd route ALL ECT ITEMS VERIFIED; gate ALL ITEMS PASS; replay parts 0/2 and 1/2 partition the 78 items; S1/S2 PASS; threshold candidate 26)
+[PASS] H4 r=14: blind verifier log verify/logs/verify_r14.txt: verify.py 543d4cf3..., certificate hashes = current files, 32 checks, 0 failed, VERIFIED, exit=0
+[PASS] H5 r=10: order7plus/certs/chain_m10_a17_leafc.json (46579e6a...): its 9 ECT items = ECT(mu, 27-mu), mu = 2..10, all pass (Bernstein and Sturm), and on all 1074 pieces have the same degrees and Bernstein codes as certs/ect_r10_t17.json; logs/r10_check_chain_ect_order7plus_cert.log: 9/9 ECT items, ALL ECT ITEMS VERIFIED
+[PASS] P0 Eulerian: E(n,k) = #perms of {1..n+1} with k descents (n <= 7, brute force) = recurrence = explicit sum (n <= 60); E(n,n) = 1; E(n,k) > 0 iff 0 <= k <= n; no index shift
+[PASS] P1 L1: E(N,k) = (N+1)! M_(N+2)(k+1) for N <= 45, -2 <= k <= N+2 (1265 identities)
+[PASS] P2 B-splines: truncated powers = Cox-de Boor at 980 exact points (q <= 41, incl. all integers)
+[PASS] P3 derivatives: M_q^(d)(x) = sum_nu (-1)^nu C(d,nu) M_(q-d)(x-nu) at 300 exact points (d <= q-2; integers included, so the two-sided derivative at knots is the truncated-power formula)
+[PASS] A1 r=10: ECT certificate: item list = ECT(mu, 27-mu), mu = 2..10 (theta = 17 >= r+1), 54 Wronskians k = 1..mu, pieces j = 0..b-1 each once, every piece accepted, degree = k(b-1), preorder codes well formed, 1074 Bernstein leaves (0 piece(s) subdivided), interior knots recorded equal and > 0; problems: []
+[PASS] A2 r=10: own Wronskian evaluator: W_k > 0 at all 1020 interior-knot values, 1074 piece-midpoint values and 0 split-point value(s) [] (sanity; the proof is the Bernstein certificate); bad: []
+[PASS] A3 r=10: threshold: candidate 17, rejected theta' = 11..16, each at the top stage ECT(10,theta'); all 6 witnesses W_k(x) recomputed exactly by the own evaluator: < 0 and equal to the stored value (control: the evaluator sees negative values)
+       (A) checks r=10: 0 s
+[PASS] S2 r=10: all 1360 = r*theta(theta-1)/2 required values D_m(n,k) (m <= 10, 0 <= k <= n <= 15) recomputed (own E, flint): all > 0 and equal to the certificate; bad []
+[PASS] S1 r=10: all 170 = r*theta staircase values K_(m,17)(s^sigma), m <= 10, sigma in Sigma_theta (every sigma of the window) recomputed by the own evaluator: all > 0 and equal to the certificate; at sigma = theta-1/2 equal to prod_l 2^(1-theta-l)/(theta+l-1)!; bad []
+[PASS] S2+ r=10: margin (not a proof step): D_m(n,k) > 0 for m <= 10, 16 <= n <= 25, 0 <= k <= n (2150 values)
+       S checks r=10: 0 s
+[PASS] C1 r=10: gate certificate: item list = {(mu, 27-mu, n0): mu = 3..10, n0 = 2..mu-1}, 36 = C(r-1,2) items; per item cells = ballot formula = own DP count = recorded positive primary values, 0 zero, 0 negative, no fallback, nothing unresolved; total 16786 cells; secondary records in 36 items; problems []
+[PASS] C2 r=10: own evaluator (truncated powers, rows scaled by (q-1)! 64^(q-1), flint fmpz_mat.det): every item; 16786 cells evaluated, every H > 0 at the recipe point; digest_primary reproduced for all 36 fully replayed items [1 s]; bad []
+[PASS] C3 r=10: secondary recipe (sanity, not an input): 16786 cells, every H > 0, digest_secondary reproduced for all 36 items [2 s]; bad []
+[PASS] A1 r=11: ECT certificate: item list = ECT(mu, 30-mu), mu = 2..11 (theta = 19 >= r+1), 65 Wronskians k = 1..mu, pieces j = 0..b-1 each once, every piece accepted, degree = k(b-1), preorder codes well formed, 1446 Bernstein leaves (1 piece(s) subdivided), interior knots recorded equal and > 0; problems: []
+[PASS] A2 r=11: own Wronskian evaluator: W_k > 0 at all 1380 interior-knot values, 1445 piece-midpoint values and 1 split-point value(s) ['7/2'] (sanity; the proof is the Bernstein certificate); bad: []
+[PASS] A3 r=11: threshold: candidate 19, rejected theta' = 12..18, each at the top stage ECT(11,theta'); all 7 witnesses W_k(x) recomputed exactly by the own evaluator: < 0 and equal to the stored value (control: the evaluator sees negative values)
+       (A) checks r=11: 0 s
+[PASS] S2 r=11: all 1881 = r*theta(theta-1)/2 required values D_m(n,k) (m <= 11, 0 <= k <= n <= 17) recomputed (own E, flint): all > 0 and equal to the certificate; bad []
+[PASS] S1 r=11: all 209 = r*theta staircase values K_(m,19)(s^sigma), m <= 11, sigma in Sigma_theta (every sigma of the window) recomputed by the own evaluator: all > 0 and equal to the certificate; at sigma = theta-1/2 equal to prod_l 2^(1-theta-l)/(theta+l-1)!; bad []
+[PASS] S2+ r=11: margin (not a proof step): D_m(n,k) > 0 for m <= 11, 18 <= n <= 27, 0 <= k <= n (2585 values)
+       S checks r=11: 0 s
+[PASS] C1 r=11: gate certificate: item list = {(mu, 30-mu, n0): mu = 3..11, n0 = 2..mu-1}, 45 = C(r-1,2) items; per item cells = ballot formula = own DP count = recorded positive primary values, 0 zero, 0 negative, no fallback, nothing unresolved; total 58775 cells; secondary records in 45 items; problems []
+[PASS] C2 r=11: own evaluator (truncated powers, rows scaled by (q-1)! 64^(q-1), flint fmpz_mat.det): every item; 58775 cells evaluated, every H > 0 at the recipe point; digest_primary reproduced for all 45 fully replayed items [5 s]; bad []
+[PASS] C3 r=11: secondary recipe (sanity, not an input): 58775 cells, every H > 0, digest_secondary reproduced for all 45 items [8 s]; bad []
+[PASS] A1 r=12: ECT certificate: item list = ECT(mu, 34-mu), mu = 2..12 (theta = 22 >= r+1), 77 Wronskians k = 1..mu, pieces j = 0..b-1 each once, every piece accepted, degree = k(b-1), preorder codes well formed, 1969 Bernstein leaves (0 piece(s) subdivided), interior knots recorded equal and > 0; problems: []
+[PASS] A2 r=12: own Wronskian evaluator: W_k > 0 at all 1892 interior-knot values, 1969 piece-midpoint values and 0 split-point value(s) [] (sanity; the proof is the Bernstein certificate); bad: []
+[PASS] A3 r=12: threshold: candidate 22, rejected theta' = 13..21, each at the top stage ECT(12,theta'); all 9 witnesses W_k(x) recomputed exactly by the own evaluator: < 0 and equal to the stored value (control: the evaluator sees negative values)
+       (A) checks r=12: 0 s
+[PASS] S2 r=12: all 2772 = r*theta(theta-1)/2 required values D_m(n,k) (m <= 12, 0 <= k <= n <= 20) recomputed (own E, flint): all > 0 and equal to the certificate; bad []
+[PASS] S1 r=12: all 264 = r*theta staircase values K_(m,22)(s^sigma), m <= 12, sigma in Sigma_theta (every sigma of the window) recomputed by the own evaluator: all > 0 and equal to the certificate; at sigma = theta-1/2 equal to prod_l 2^(1-theta-l)/(theta+l-1)!; bad []
+[PASS] S2+ r=12: margin (not a proof step): D_m(n,k) > 0 for m <= 12, 21 <= n <= 30, 0 <= k <= n (3180 values)
+       S checks r=12: 0 s
+[PASS] C1 r=12: gate certificate: item list = {(mu, 34-mu, n0): mu = 3..12, n0 = 2..mu-1}, 55 = C(r-1,2) items; per item cells = ballot formula = own DP count = recorded positive primary values, 0 zero, 0 negative, no fallback, nothing unresolved; total 208000 cells; secondary records in 55 items; problems []
+[PASS] C2 r=12: own evaluator (truncated powers, rows scaled by (q-1)! 64^(q-1), flint fmpz_mat.det): every item; 208000 cells evaluated, every H > 0 at the recipe point; digest_primary reproduced for all 55 fully replayed items [26 s]; bad []
+[PASS] A1 r=13: ECT certificate: item list = ECT(mu, 37-mu), mu = 2..13 (theta = 24 >= r+1), 90 Wronskians k = 1..mu, pieces j = 0..b-1 each once, every piece accepted, degree = k(b-1), preorder codes well formed, 2512 Bernstein leaves (0 piece(s) subdivided), interior knots recorded equal and > 0; problems: []
+[PASS] A2 r=13: own Wronskian evaluator: W_k > 0 at all 2422 interior-knot values, 2512 piece-midpoint values and 0 split-point value(s) [] (sanity; the proof is the Bernstein certificate); bad: []
+[PASS] A3 r=13: threshold: candidate 24, rejected theta' = 14..23, each at the top stage ECT(13,theta'); all 10 witnesses W_k(x) recomputed exactly by the own evaluator: < 0 and equal to the stored value (control: the evaluator sees negative values)
+       (A) checks r=13: 0 s
+[PASS] S2 r=13: all 3588 = r*theta(theta-1)/2 required values D_m(n,k) (m <= 13, 0 <= k <= n <= 22) recomputed (own E, flint): all > 0 and equal to the certificate; bad []
+[PASS] S1 r=13: all 312 = r*theta staircase values K_(m,24)(s^sigma), m <= 13, sigma in Sigma_theta (every sigma of the window) recomputed by the own evaluator: all > 0 and equal to the certificate; at sigma = theta-1/2 equal to prod_l 2^(1-theta-l)/(theta+l-1)!; bad []
+[PASS] S2+ r=13: margin (not a proof step): D_m(n,k) > 0 for m <= 13, 23 <= n <= 32, 0 <= k <= n (3705 values)
+       S checks r=13: 0 s
+[PASS] C1 r=13: gate certificate: item list = {(mu, 37-mu, n0): mu = 3..13, n0 = 2..mu-1}, 66 = C(r-1,2) items; per item cells = ballot formula = own DP count = recorded positive primary values, 0 zero, 0 negative, no fallback, nothing unresolved; total 742887 cells; secondary records in 66 items; problems []
+[PASS] C2 r=13: own evaluator (truncated powers, rows scaled by (q-1)! 64^(q-1), flint fmpz_mat.det): every item; 742887 cells evaluated, every H > 0 at the recipe point; digest_primary reproduced for all 66 fully replayed items [145 s]; bad []
+[PASS] A1 r=14: ECT certificate: item list = ECT(mu, 40-mu), mu = 2..14 (theta = 26 >= r+1), 104 Wronskians k = 1..mu, pieces j = 0..b-1 each once, every piece accepted, degree = k(b-1), preorder codes well formed, 3146 Bernstein leaves (0 piece(s) subdivided), interior knots recorded equal and > 0; problems: []
+[PASS] A2 r=14: own Wronskian evaluator: W_k > 0 at all 3042 interior-knot values, 3146 piece-midpoint values and 0 split-point value(s) [] (sanity; the proof is the Bernstein certificate); bad: []
+[PASS] A3 r=14: threshold: candidate 26, rejected theta' = 15..25, each at the top stage ECT(14,theta'); all 11 witnesses W_k(x) recomputed exactly by the own evaluator: < 0 and equal to the stored value (control: the evaluator sees negative values)
+       (A) checks r=14: 1 s
+[PASS] S2 r=14: all 4550 = r*theta(theta-1)/2 required values D_m(n,k) (m <= 14, 0 <= k <= n <= 24) recomputed (own E, flint): all > 0 and equal to the certificate; bad []
+[PASS] S1 r=14: all 364 = r*theta staircase values K_(m,26)(s^sigma), m <= 14, sigma in Sigma_theta (every sigma of the window) recomputed by the own evaluator: all > 0 and equal to the certificate; at sigma = theta-1/2 equal to prod_l 2^(1-theta-l)/(theta+l-1)!; bad []
+[PASS] S2+ r=14: margin (not a proof step): D_m(n,k) > 0 for m <= 14, 25 <= n <= 34, 0 <= k <= n (4270 values)
+       S checks r=14: 1 s
+[PASS] C1 r=14: gate certificate: item list = {(mu, 40-mu, n0): mu = 3..14, n0 = 2..mu-1}, 78 = C(r-1,2) items; per item cells = ballot formula = own DP count = recorded positive primary values, 0 zero, 0 negative, no fallback, nothing unresolved; total 2674426 cells; secondary records in 0 items; problems []
+[PASS] C2 r=14: own evaluator (truncated powers, rows scaled by (q-1)! 64^(q-1), flint fmpz_mat.det): every item; 2674426 cells evaluated, every H > 0 at the recipe point; digest_primary reproduced for all 78 fully replayed items [759 s]; bad []
+[PASS] C3 r=14: the r=14 gate certificate records no secondary-point data in any item (as stated in order10plus/README.md section 2.3 and verify/README.md section 3); not an input
+[PASS] W window: 259871 pairs (n,k), theta in [17, 19, 22, 24, 26], theta-1 <= n <= theta+300: sigma = min(k+1,theta)-1/2 in Sigma_theta, h integer, 0 <= h <= p-1, h = 0 iff k <= theta-1, 0 < sigma < theta (so s^sigma in Omega°_(m,theta) and is an S1 point)
+[PASS] G window: G_(p,k)(s^sigma) = det[mu_(h+j-l)] > 0 for m <= r, theta-1 <= n <= theta+21, 0 <= k <= n, chains [10, 11, 12, 13, 14] (45517 cases, 3864 distinct (m,p,h)); identity (3.1) checked directly in 30 cases
+[PASS] T Lemma T: det[mu_(h+j-l)]_(l,j<m) > 0 for m <= 14, p <= 30, 0 <= h <= p-1; = 0 at h = -1 and h = p (controls); 7350 determinants
+[PASS] L4 sanity: 260 random collocation determinants det[M_p(y_l - j_r)] (m = 10..14) and G_(p,k)(s) at random ordered s (m <= 14): none < 0 (113 > 0)
+[PASS] K Omega°: K_(m,theta) > 0 at 360 random exact points of Omega°_(m,theta), m <= r, chains [10, 11, 12, 13, 14] (sanity of G_ae: these points are generic); the identity K_(m,a)(s,t) = M_(a+m-1)(t) K_(m-1,a)(s), t in (a+m-2, a+m-1), of GLUING-AE Lemma 2.3 holds exactly in 330 cases
+[PASS] C2 identities: 200 random Step-1/Step-2 instances of ADDENDUM section 5 on E, m = 10..14, indices <= 40: the three-term identity holds exactly and every factor has the claimed sign
+[PASS] C3 bookkeeping: m = 10..14, every admissible pair of m-subsets of {0..m+2}: 935068 induction steps (every admissible j) and 50 base cases; every admissibility and dispersion claim of the two tables of ADDENDUM section 5 holds [5 s]
+       lemma sanity checks: 10 s
+[PASS] V1 census code: orders rho = 1..7, indices <= rho+4: all 923701 minors from the census code equal direct integer Bareiss determinants, and the census admissibility test equals b_s <= a_s [14 s]
+[PASS] V0 census controls: order 6: a lower-left entry made -(-1)^(rho-1) 10^40 gives 5292 negative admissible minors; an entry put above the diagonal gives 30492 nonzero inadmissible minors (both must be > 0: the census can fail)
+[PASS] C3 census r=10: every 10x10 minor of (E(a,b))_(0<=a,b<=14): 9018009 = C(15,10)^2 minors; 2186184 admissible, all > 0; 6831825 inadmissible, all = 0; 0 violations [6 s]
+[PASS] V2 r=10: 2992 census values (1893 admissible) equal direct determinants (integer Bareiss and flint) [0 s]
+[PASS] V3 r=10: the same census by direct determinants (flint fmpz_mat.det) of all 9018009 minors: 2186184 admissible > 0, 6831825 inadmissible = 0, counts equal to the census [120 s]
+[PASS] C3 census r=11: every 11x11 minor of (E(a,b))_(0<=a,b<=15): 19079424 = C(16,11)^2 minors; 4504864 admissible, all > 0; 14574560 inadmissible, all = 0; 0 violations [11 s]
+[PASS] V2 r=11: 2996 census values (1852 admissible) equal direct determinants (integer Bareiss and flint) [0 s]
+[PASS] C3 census r=12: every 12x12 minor of (E(a,b))_(0<=a,b<=16): 38291344 = C(17,12)^2 minors; 8836464 admissible, all > 0; 29454880 inadmissible, all = 0; 0 violations [22 s]
+[PASS] V2 r=12: 2997 census values (1862 admissible) equal direct determinants (integer Bareiss and flint) [0 s]
+[PASS] C3 census r=13: every 13x13 minor of (E(a,b))_(0<=a,b<=17): 73410624 = C(18,13)^2 minors; 16604784 admissible, all > 0; 56805840 inadmissible, all = 0; 0 violations [40 s]
+[PASS] V2 r=13: 2999 census values (1851 admissible) equal direct determinants (integer Bareiss and flint) [0 s]
+[PASS] C3 census r=14: every 14x14 minor of (E(a,b))_(0<=a,b<=18): 135210384 = C(19,14)^2 minors; 30046752 admissible, all > 0; 105163632 inadmissible, all = 0; 0 violations [72 s]
+[PASS] V2 r=14: 2997 census values (1825 admissible) equal direct determinants (integer Bareiss and flint) [0 s]
+checks: 85, failed: 0, wall time 1251 s
+ASSEMBLY CHECKS: ALL PASS
+
+real	20m50.700s
+user	20m45.782s
+sys	0m0.548s
+exit=0
+end 2026-12-16T04:32:35Z

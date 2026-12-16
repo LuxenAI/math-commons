@@ -1,0 +1,13 @@
+# ref_threshold.py ../certs ; start 2026-12-16T03:41:55Z
+bda96722add472419064d1984c46f1aee351c1ef1e6440092e08b11a4e81a0f3  ref_threshold.py
+[PASS] threshold r=10: rejected theta' = 11..16 (6 witnesses, all at stage mu=[10]); every W_k(x) recomputed exactly, equal and < 0; candidate 17
+[PASS] threshold r=11: rejected theta' = 12..18 (7 witnesses, all at stage mu=[11]); every W_k(x) recomputed exactly, equal and < 0; candidate 19
+[PASS] threshold r=12: rejected theta' = 13..21 (9 witnesses, all at stage mu=[12]); every W_k(x) recomputed exactly, equal and < 0; candidate 22
+[PASS] threshold r=13: rejected theta' = 14..23 (10 witnesses, all at stage mu=[13]); every W_k(x) recomputed exactly, equal and < 0; candidate 24
+[PASS] threshold r=14: rejected theta' = 15..25 (11 witnesses, all at stage mu=[14]); every W_k(x) recomputed exactly, equal and < 0; candidate 26
+REF THRESHOLD: ALL PASS
+
+real	0m0.430s
+user	0m0.414s
+sys	0m0.012s
+exit=0

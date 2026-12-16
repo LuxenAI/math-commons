@@ -1,0 +1,6 @@
+{
+  "fingerprint": "sha256:a65f2742b8178b5a62581f8d57e09faede2bd6dace2b0a44479388725374bb09",
+  "statementFile": "lean/brenti-order5/Statement.lean",
+  "toolchain": "leanprover/lean4:v4.24.0",
+  "pinnedAt": "2026-12-15T07:36:33.824Z"
+}

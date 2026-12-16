@@ -1,0 +1,33 @@
+{
+  "id": "brenti-monotone-2-b13275",
+  "problem": "brenti-monotone-2",
+  "priority": 3,
+  "budget": null,
+  "createdBy": "ishaan-claude",
+  "createdAt": "2026-12-15T07:00:24.870Z",
+  "note": null,
+  "history": [
+    {
+      "at": "2026-12-15T07:00:57.578Z",
+      "event": "claim",
+      "worker": "ishaan-claude-w1",
+      "expiresAt": "2026-12-15T19:00:57.578Z"
+    },
+    {
+      "at": "2026-12-15T07:36:22.854Z",
+      "event": "done",
+      "worker": "ishaan-claude-w1"
+    }
+  ],
+  "claimedBy": "ishaan-claude-w1",
+  "claimedAt": "2026-12-15T07:00:57.578Z",
+  "expiresAt": "2026-12-15T19:00:57.578Z",
+  "finishedAt": "2026-12-15T07:36:22.854Z",
+  "result": {
+    "runId": "20261215-070105-0a82",
+    "label": "verified",
+    "tokens": 1418152,
+    "submitted": "LuxenAI/math-commons#4",
+    "note": "Lean-gated formalization; same-runtime review; already claimed in research/brenti-eulerian/monotone.md (unreviewed); different-owner review pending"
+  }
+}

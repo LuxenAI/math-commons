@@ -1,0 +1,13 @@
+ECT(2,12): OK 24 leaves
+ECT(3,11): OK 33 leaves
+ECT(4,10): OK 40 leaves
+ECT(5,9): OK 45 leaves
+ECT(6,8): OK 49 leaves
+H^(4,10)_2: OK {'leaves': 3, 'minors': 39, 'zero_minors': 14}
+H^(5,9)_2: OK {'leaves': 9, 'minors': 1248, 'zero_minors': 613}
+H^(5,9)_3: OK {'leaves': 4, 'minors': 52, 'zero_minors': 15}
+H^(6,8)_2: OK {'leaves': 28, 'minors': 38038, 'zero_minors': 21148}
+H^(6,8)_3: OK {'leaves': 14, 'minors': 2002, 'zero_minors': 846}
+H^(6,8)_4: OK {'leaves': 5, 'minors': 65, 'zero_minors': 16}
+verified here: 5/5 ECT items, 6/6 (C) items
+CHECK chain (6,8): ALL ITEMS VERIFIED

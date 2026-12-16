@@ -1,0 +1,12 @@
+ECT(2,10) on (0,10): VERIFIED
+ECT(3,9) on (0,9): VERIFIED
+ECT(4,8) on (0,8): VERIFIED
+ECT(5,7) on (0,7): VERIFIED
+H_2(x) for (4,8): VERIFIED
+H_3(x) for (5,7): VERIFIED
+H_2(x1,x2) for (5,7) on 9 cells: VERIFIED
+
+real	0m1.381s
+user	0m1.316s
+sys	0m0.036s
+exit=0

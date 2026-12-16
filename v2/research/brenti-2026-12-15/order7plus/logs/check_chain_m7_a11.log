@@ -1,0 +1,18 @@
+ECT(2,16): OK 32 leaves
+ECT(3,15): OK 45 leaves
+ECT(4,14): OK 56 leaves
+ECT(5,13): OK 65 leaves
+ECT(6,12): OK 72 leaves
+ECT(7,11): OK 77 leaves
+H^(4,14)_2: OK {'leaves': 3, 'minors': 51, 'zero_minors': 18}
+H^(5,13)_2: OK {'leaves': 9, 'minors': 2142, 'zero_minors': 1039}
+H^(5,13)_3: OK {'leaves': 4, 'minors': 68, 'zero_minors': 19}
+H^(6,12)_2: OK {'leaves': 28, 'minors': 85850, 'zero_minors': 47274}
+H^(6,12)_3: OK {'leaves': 14, 'minors': 3434, 'zero_minors': 1412}
+H^(6,12)_4: OK {'leaves': 5, 'minors': 85, 'zero_minors': 20}
+H^(7,11)_2: OK {'leaves': 90, 'minors': 3403179, 'zero_minors': 2001829}
+H^(7,11)_3: OK {'leaves': 48, 'minors': 156468, 'zero_minors': 75967}
+H^(7,11)_4: OK {'leaves': 20, 'minors': 5015, 'zero_minors': 1818}
+H^(7,11)_5: OK {'leaves': 6, 'minors': 102, 'zero_minors': 21}
+verified here: 6/6 ECT items, 10/10 (C) items
+CHECK chain (7,11): ALL ITEMS VERIFIED

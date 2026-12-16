@@ -1,0 +1,27 @@
+[   5.3s] V tables built to p=2000
+[   8.1s] V ok: half-integer table = truncated powers (p<=80); partition of unity and symmetry (p<=2000); E(N,k)=(N+1)!M_{N+2}(k+1) for N<30
+[   8.2s] N negative control (non-integer shifts): negative 3x3 minor found at p=1, x=[4.359375, 4.5, 5.0625], t=[3.890625, 4.203125, 4.40625]
+[   8.4s] T ok: 2074 (m,a0,n,k,sigma) boundary-strip cases, n <= a0+59: literal G triangular, diagonal > 0
+[   8.5s] C p=100 done (2550 Toeplitz checks so far)
+[  10.8s] C p=200 done (10100 Toeplitz checks so far)
+[  20.2s] C p=300 done (22650 Toeplitz checks so far)
+[  46.2s] C p=400 done (40200 Toeplitz checks so far)
+[ 103.5s] C p=500 done (62750 Toeplitz checks so far)
+[ 198.4s] C p=600 done (90300 Toeplitz checks so far)
+[ 346.9s] C p=700 done (122850 Toeplitz checks so far)
+[ 352.3s] C p=1000 done (123350 Toeplitz checks so far)
+[ 368.7s] C p=1500 done (124100 Toeplitz checks so far)
+[ 403.4s] C p=2000 done (125100 Toeplitz checks so far)
+[ 403.4s] C ok: det[M_p(c+j-l)]_{l,j<m} > 0 for m=1..5, every half-integer c in (0,p) (via symmetry), all p<=700 and p in (1000, 1500, 2000): 125100 Toeplitz 5x5 eliminations
+[ 404.0s] A p=10 done: configs 240, minors 823440, negative 0, SW mismatches 0
+[ 405.3s] A p=20 done: configs 480, minors 1646880, negative 0, SW mismatches 0
+[ 407.0s] A p=30 done: configs 720, minors 2470320, negative 0, SW mismatches 0
+[ 409.6s] A p=40 done: configs 960, minors 3293760, negative 0, SW mismatches 0
+[ 413.3s] A p=50 done: configs 1200, minors 4117200, negative 0, SW mismatches 0
+[ 419.4s] A p=60 done: configs 1440, minors 4940640, negative 0, SW mismatches 0
+[ 422.9s] A p=595 done: configs 1448, minors 4948024, negative 0, SW mismatches 0
+[ 427.7s] A p=600 done: configs 1456, minors 4955408, negative 0, SW mismatches 0
+[ 445.9s] A p=1000 done: configs 1464, minors 4962792, negative 0, SW mismatches 0
+[ 445.9s] A ok: 1464 configurations, 4962792 minors (orders 1..7, or 1..6 for p in (595, 600, 1000)); negative 0; SW mismatches 0
+[ 445.9s] OVERALL PASS
+EXIT 0

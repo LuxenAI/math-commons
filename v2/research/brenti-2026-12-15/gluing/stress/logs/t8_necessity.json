@@ -1,0 +1,266 @@
+[
+ {
+  "m": 4,
+  "a": 3,
+  "n0": 3,
+  "N": 1,
+  "samples": 4000,
+  "H_negative_found": false
+ },
+ {
+  "m": 4,
+  "a": 4,
+  "n0": 3,
+  "N": 1,
+  "samples": 4000,
+  "H_negative_found": false
+ },
+ {
+  "m": 5,
+  "a": 4,
+  "n0": 3,
+  "N": 2,
+  "samples": 4000,
+  "H_negative_found": false
+ },
+ {
+  "m": 5,
+  "a": 4,
+  "n0": 4,
+  "N": 1,
+  "samples": 4000,
+  "H_negative_found": false
+ },
+ {
+  "m": 5,
+  "a": 5,
+  "n0": 3,
+  "N": 2,
+  "samples": 4000,
+  "H_negative_found": false
+ },
+ {
+  "m": 5,
+  "a": 5,
+  "n0": 4,
+  "N": 1,
+  "samples": 4000,
+  "H_negative_found": false
+ },
+ {
+  "m": 5,
+  "a": 6,
+  "n0": 3,
+  "N": 2,
+  "samples": 4000,
+  "H_negative_found": false
+ },
+ {
+  "m": 5,
+  "a": 6,
+  "n0": 4,
+  "N": 1,
+  "samples": 4000,
+  "H_negative_found": false
+ },
+ {
+  "m": 6,
+  "a": 5,
+  "n0": 3,
+  "N": 3,
+  "samples": 4000,
+  "H_negative_found": false
+ },
+ {
+  "m": 6,
+  "a": 5,
+  "n0": 4,
+  "N": 2,
+  "samples": 4000,
+  "H_negative_found": false
+ },
+ {
+  "m": 6,
+  "a": 5,
+  "n0": 5,
+  "N": 1,
+  "samples": 4000,
+  "H_negative_found": false
+ },
+ {
+  "m": 6,
+  "a": 6,
+  "n0": 3,
+  "N": 3,
+  "samples": 4000,
+  "H_negative_found": false
+ },
+ {
+  "m": 6,
+  "a": 6,
+  "n0": 4,
+  "N": 2,
+  "samples": 4000,
+  "H_negative_found": false
+ },
+ {
+  "m": 6,
+  "a": 6,
+  "n0": 5,
+  "N": 1,
+  "samples": 4000,
+  "H_negative_found": false
+ },
+ {
+  "m": 6,
+  "a": 7,
+  "n0": 3,
+  "N": 3,
+  "samples": 4000,
+  "H_negative_found": false
+ },
+ {
+  "m": 6,
+  "a": 7,
+  "n0": 4,
+  "N": 2,
+  "samples": 4000,
+  "H_negative_found": false
+ },
+ {
+  "m": 6,
+  "a": 7,
+  "n0": 5,
+  "N": 1,
+  "samples": 4000,
+  "H_negative_found": false
+ },
+ {
+  "m": 7,
+  "a": 6,
+  "n0": 3,
+  "N": 4,
+  "samples": 4000,
+  "H_negative_found": false
+ },
+ {
+  "m": 7,
+  "a": 6,
+  "n0": 4,
+  "N": 3,
+  "samples": 4000,
+  "H_negative_found": false
+ },
+ {
+  "m": 7,
+  "a": 6,
+  "n0": 5,
+  "N": 2,
+  "samples": 4000,
+  "H_negative_found": false
+ },
+ {
+  "m": 7,
+  "a": 6,
+  "n0": 6,
+  "N": 1,
+  "samples": 4000,
+  "H_negative_found": false
+ },
+ {
+  "m": 7,
+  "a": 7,
+  "n0": 3,
+  "N": 4,
+  "samples": 4000,
+  "H_negative_found": false
+ },
+ {
+  "m": 7,
+  "a": 7,
+  "n0": 4,
+  "N": 3,
+  "samples": 4000,
+  "H_negative_found": false
+ },
+ {
+  "m": 7,
+  "a": 7,
+  "n0": 5,
+  "N": 2,
+  "samples": 4000,
+  "H_negative_found": false
+ },
+ {
+  "m": 7,
+  "a": 7,
+  "n0": 6,
+  "N": 1,
+  "samples": 4000,
+  "H_negative_found": false
+ },
+ {
+  "m": 7,
+  "a": 8,
+  "n0": 3,
+  "N": 4,
+  "samples": 4000,
+  "H_negative_found": false
+ },
+ {
+  "m": 7,
+  "a": 8,
+  "n0": 4,
+  "N": 3,
+  "samples": 4000,
+  "H_negative_found": false
+ },
+ {
+  "m": 7,
+  "a": 8,
+  "n0": 5,
+  "N": 2,
+  "samples": 4000,
+  "H_negative_found": false
+ },
+ {
+  "m": 7,
+  "a": 8,
+  "n0": 6,
+  "N": 1,
+  "samples": 4000,
+  "H_negative_found": false
+ },
+ {
+  "m": 7,
+  "a": 10,
+  "n0": 3,
+  "N": 4,
+  "samples": 4000,
+  "H_negative_found": false
+ },
+ {
+  "m": 7,
+  "a": 10,
+  "n0": 4,
+  "N": 3,
+  "samples": 4000,
+  "H_negative_found": false
+ },
+ {
+  "m": 7,
+  "a": 10,
+  "n0": 5,
+  "N": 2,
+  "samples": 4000,
+  "H_negative_found": false
+ },
+ {
+  "m": 7,
+  "a": 10,
+  "n0": 6,
+  "N": 1,
+  "samples": 4000,
+  "H_negative_found": false
+ }
+]

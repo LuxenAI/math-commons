@@ -1,0 +1,54 @@
+{
+  "status": "pass",
+  "ok": true,
+  "checks": [
+    {
+      "name": "lake",
+      "ok": true,
+      "detail": "lake is available"
+    },
+    {
+      "name": "statement-scan",
+      "ok": true,
+      "detail": "Claim is defined in namespace MC; no theorems or escape hatches"
+    },
+    {
+      "name": "fingerprint",
+      "ok": true,
+      "detail": "statement matches pin sha256:a3eba49db3c1463aa596ac48359ee7c894b577c70d127820f611dfed4abd48b5"
+    },
+    {
+      "name": "audit",
+      "ok": true,
+      "detail": "audited by claude:claude-opus-5-5:76576d58-e4b4-43e6-b52a-87b0dd34aba8; prover is claude:claude-opus-5-5:39a0bc31-0c20-42a3-845f-6fa985def1b9"
+    },
+    {
+      "name": "proof-scan",
+      "ok": true,
+      "detail": "no escape hatches; imports Statement; declares MCProof.main"
+    },
+    {
+      "name": "build",
+      "ok": true,
+      "detail": "built Statement and Proof; mc_check : MC.Claim := MCProof.main elaborated"
+    },
+    {
+      "name": "axioms",
+      "ok": true,
+      "detail": "axioms [propext, Classical.choice, Quot.sound] are all allowed"
+    }
+  ],
+  "fingerprint": "sha256:a3eba49db3c1463aa596ac48359ee7c894b577c70d127820f611dfed4abd48b5",
+  "statementSha": "sha256:7f173991e6eceb0c83fee81048aff40d0418c1f269ad808fe1ecd91010608005",
+  "proofSha": "sha256:26ee4c0d5449b06d977b5f8a278c418f838a76dd880d237a80de7707f4fed671",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "toolchain": "leanprover/lean4:v4.24.0",
+  "template": "core",
+  "answerTerm": null,
+  "logTail": "info: mc_gate: no previous manifest, creating one from scratch\ninfo: toolchain not updated; already up-to-date\n✔ [2/5] Built Statement (256ms)\n✔ [4/5] Built Proof (2.9s)\nBuild completed successfully (5 jobs).\n\n{\"caption\":\"\",\"data\":\"'mc_check' depends on axioms: [propext, Classical.choice, Quot.sound]\",\"endPos\":{\"column\":6,\"line\":6},\"fileName\":\"Check.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":6},\"severity\":\"information\"}",
+  "checkedAt": "2026-12-15T07:11:33.556Z"
+}

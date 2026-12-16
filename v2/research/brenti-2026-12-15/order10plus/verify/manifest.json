@@ -1,0 +1,20 @@
+{
+  "claim": "For (r,theta) in {(10,17),(11,19),(12,22),(13,24),(14,26)}, the finite inputs of GLUING-AE Theorem 7.3 hold: (A_mu) = ECT(mu, theta+r-mu) for mu=2..r; (C_ae,mu) for mu=3..r, n0=2..mu-1 (one exact nonzero H value in every cell of D, Lemma 3.4); S2(r,theta). S1 is checked as a cross-check only.",
+  "certificates": [
+    "../certs/ect_r10_t17.json", "../certs/cae_r10_t17.json", "../certs/s1s2_r10_t17.json", "../certs/threshold_r10.json",
+    "../certs/ect_r11_t19.json", "../certs/cae_r11_t19.json", "../certs/s1s2_r11_t19.json", "../certs/threshold_r11.json",
+    "../certs/ect_r12_t22.json", "../certs/cae_r12_t22.json", "../certs/s1s2_r12_t22.json", "../certs/threshold_r12.json",
+    "../certs/ect_r13_t24.json", "../certs/cae_r13_t24.json", "../certs/s1s2_r13_t24.json", "../certs/threshold_r13.json",
+    "../certs/ect_r14_t26.json", "../certs/cae_r14_t26.json", "../certs/s1s2_r14_t26.json", "../certs/threshold_r14.json",
+    "../certs/controls.json"
+  ],
+  "statement": "../../gluing-ae/GLUING-AE.md (sha256 fe475b76d66e39a76bb748d4e139fabbb011ab75a0998004df091007d5e11e5a): Theorem 7.3, Corollary 5.1, Lemmas 3.2-3.4; ../../order7plus/ADDENDUM.md sections 1, 4.1, 4.2; ../../gluing/GLUING.md section 1",
+  "checklist": "VERIFIER.md",
+  "verifier": {
+    "path": "verify.py",
+    "command": ["python3", "-I", "-B", "verify.py", "--chains", "10,11,12,13,14", "--jobs", "1", "--secondary"],
+    "resumable_command": ["bash", "run_resumable.sh", "10", "11", "12", "13", "14"],
+    "run_id": null,
+    "note": "No manifest existed in ../; this file was created by the blind verifier step. The pinned run used run_resumable.sh (one chain per process, logs/verify_r{r}.txt); see README.md."
+  }
+}

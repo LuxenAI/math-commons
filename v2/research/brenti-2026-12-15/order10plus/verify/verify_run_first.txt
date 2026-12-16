@@ -1,0 +1,128 @@
+verify.py sha256 6127f6ad7ce123e34bb4c013edc00f11813bfc3cdaf280e4230387c44d087592
+python 3.13.18; chains [(10, 17), (11, 19), (12, 22), (13, 24), (14, 26)]; jobs 2; secondary True
+       df7a667f11540333e73f4f76aaa4bc327894101e1819017b29c6b14c5131e3a7  certs/controls.json
+       096b31fd3ba3727ac85d31b3426645c3f7cf06bd544a286ca1cb55abc0122185  certs/ect_r10_t17.json
+       7dcb9532b268037f87c2c75d11b7d28e6359d89653cd6759ed63c402186162a9  certs/cae_r10_t17.json
+       e28e9e46c7ec48a087955cbebcf9edaeb6f1183d5d1fd40760892a3506a48fd5  certs/s1s2_r10_t17.json
+       11b8f46fdb59d2cc053b06348c95231b144350241fa074c3f2367a3c92a9bfc9  certs/threshold_r10.json
+       8d9149b0ee44608c240d07c00741fafb7cbe392f6cc80d3ce5260038a0e0509f  certs/ect_r11_t19.json
+       dfaa7c805f30d383e2b9f0010f3f6003c5c61b7184e7e775d027277add6f193e  certs/cae_r11_t19.json
+       99284c986b92b170c1b9c78a5f84f3c4021a869d8e1b52c71ec448e9577f4307  certs/s1s2_r11_t19.json
+       59c07eaa171f2d492ce538757f4a1e7c4812f5df97ae080f465ec375632aceeb  certs/threshold_r11.json
+       e36fb966ffbf26112cc841f743bfa25fc56d2f9b5dd09e3c5d06924c34642f4c  certs/ect_r12_t22.json
+       4f3a5c2f3d7c17533bd79bbefa6c7d9dbb1ee246293574f9d95c3faff4461563  certs/cae_r12_t22.json
+       f0868adc5e555cb2bc73eb17d3f6c6ee94a062fc949c91ecf0995a9d6156b70b  certs/s1s2_r12_t22.json
+       ffe71b5fa6fe6d6335ec430906231f41aa7903c822d0e0ce7f239b30b59d444b  certs/threshold_r12.json
+       b09823067ed980b1f4d6b934c33b581ca7ef73db5fb6915c738b8cec891789ae  certs/ect_r13_t24.json
+       f0f9f5404b40a51091569628846d4e7bf209b649b67d10a718ff3ac6832d826d  certs/cae_r13_t24.json
+       7c2ab2795fd5b8f9fcba9e74e0268b630ed279b6a71bbae0b779ff77ef72d3b0  certs/s1s2_r13_t24.json
+       bc116e203837919a54815e4624334b73deb34dc02661cedd7885b4cfff8c0a75  certs/threshold_r13.json
+       f489e0a3a4ae5e66a699da53aab1375066aba5d18249d34a2944f89dc2c8c045  certs/ect_r14_t26.json
+       24eca8bac78928ef0a43121fe86779c318c3f68aad03fd6a8bd1e5bf9dd321d3  certs/cae_r14_t26.json
+       d193d6a0cf1a5737989bfe4131e600721179f68e2ca708839c1fe5e10f034947  certs/s1s2_r14_t26.json
+       8575317bb8fd73a1022ad5d25f1d542d9851896903837f9014770f928c9a6aa4  certs/threshold_r14.json
+[PASS] I1: 21 certificate files match SHA256SUMS
+[PASS] I2: GLUING-AE.md sha256 = fe475b76d66e39a7
+[PASS] P1: pieces of M_q by repeated integration for q <= 40; (q-1)!*piece integral (820 pieces)
+[PASS] P2: integration pieces == truncated-power expansion: 820 pieces, 0 mismatches
+[PASS] P3: C^{q-2} smoothness at every knot 0..q, q <= 40: 22100 cases, 0 mismatches (order q-1 jumps seen: 858)
+[PASS] P4: pieces == Cox-de Boor == truncated powers at 240 random rational points, 0 bad
+[PASS] A3: 5643 piece polynomials W_k (b in 7..38, k <= 14) recomputed; each validated by n!-divisibility, an extra node and a direct truncated-power evaluation at a random interior point (132s)
+[PASS] A1 r=10: theta=17 >= r+1; ECT item list = (mu, 27-mu), mu=2..10, b >= mu+1
+[PASS] A2-A6 r=10: 9 items, 54 Wronskians, 1074 pieces (degree field = k(b-1), max 160), 1074 Bernstein leaves (0 pieces with subdivision codes), 1020 interior knots equal from both sides and > 0; W_k > 0 on (0,b) for every item
+[PASS] A1 r=11: theta=19 >= r+1; ECT item list = (mu, 30-mu), mu=2..11, b >= mu+1
+[PASS] A2-A6 r=11: 10 items, 65 Wronskians, 1445 pieces (degree field = k(b-1), max 198), 1446 Bernstein leaves (1 pieces with subdivision codes), 1380 interior knots equal from both sides and > 0; W_k > 0 on (0,b) for every item
+[PASS] A1 r=12: theta=22 >= r+1; ECT item list = (mu, 34-mu), mu=2..12, b >= mu+1
+[PASS] A2-A6 r=12: 11 items, 77 Wronskians, 1969 pieces (degree field = k(b-1), max 252), 1969 Bernstein leaves (0 pieces with subdivision codes), 1892 interior knots equal from both sides and > 0; W_k > 0 on (0,b) for every item
+[PASS] A1 r=13: theta=24 >= r+1; ECT item list = (mu, 37-mu), mu=2..13, b >= mu+1
+[PASS] A2-A6 r=13: 12 items, 90 Wronskians, 2512 pieces (degree field = k(b-1), max 299), 2512 Bernstein leaves (0 pieces with subdivision codes), 2422 interior knots equal from both sides and > 0; W_k > 0 on (0,b) for every item
+[PASS] A1 r=14: theta=26 >= r+1; ECT item list = (mu, 40-mu), mu=2..14, b >= mu+1
+[PASS] A2-A6 r=14: 13 items, 104 Wronskians, 3146 pieces (degree field = k(b-1), max 350), 3146 Bernstein leaves (0 pieces with subdivision codes), 3042 interior knots equal from both sides and > 0; W_k > 0 on (0,b) for every item
+[PASS] C-run: gate recomputation: 576 tasks (1860s)
+[PASS] C1 r=10: gate item list = {(mu, 27-mu, n0): mu=3..10, n0=2..mu-1}, 36 = C(r-1,2) items
+[PASS] C2 r=10: 16786 cells enumerated (distinct, strictly lexicographic, all satisfy the cell constraints); per item = DP count of the constraint set = cert cells = cells_formula = C(2N+n0-1,N)-C(2N+n0-1,N-1); total_cells 16786
+[PASS] C4 r=10: every primary recipe point (t_k=(k+1)*floor(64/(g+1))/64 per group) lies strictly inside its cell and in D
+[PASS] C5 r=10: exact H at every primary point: 16786 > 0, 0 zero, 0 negative (two-sided derivatives at b checked)
+[PASS] C6 r=10: certificate counters agree; no fallback points, no unresolved cells, no negative values
+[PASS] C7 r=10: digest_primary reproduced for all 36 items from my exact values (line format of the certificate)
+[PASS] C8 r=10: independent Fraction route (truncated powers, no scaling) equals H on 313 sampled cells
+[PASS] C9 r=10: secondary points: 16786 > 0, 0 zero, 0 negative; counts and digest_secondary reproduced
+[PASS] C-cert r=10: whole gate certificate consistent with recomputation
+[PASS] C1 r=11: gate item list = {(mu, 30-mu, n0): mu=3..11, n0=2..mu-1}, 45 = C(r-1,2) items
+[PASS] C2 r=11: 58775 cells enumerated (distinct, strictly lexicographic, all satisfy the cell constraints); per item = DP count of the constraint set = cert cells = cells_formula = C(2N+n0-1,N)-C(2N+n0-1,N-1); total_cells 58775
+[PASS] C4 r=11: every primary recipe point (t_k=(k+1)*floor(64/(g+1))/64 per group) lies strictly inside its cell and in D
+[PASS] C5 r=11: exact H at every primary point: 58775 > 0, 0 zero, 0 negative (two-sided derivatives at b checked)
+[PASS] C6 r=11: certificate counters agree; no fallback points, no unresolved cells, no negative values
+[PASS] C7 r=11: digest_primary reproduced for all 45 items from my exact values (line format of the certificate)
+[PASS] C8 r=11: independent Fraction route (truncated powers, no scaling) equals H on 400 sampled cells
+[PASS] C9 r=11: secondary points: 58775 > 0, 0 zero, 0 negative; counts and digest_secondary reproduced
+[PASS] C-cert r=11: whole gate certificate consistent with recomputation
+[PASS] C1 r=12: gate item list = {(mu, 34-mu, n0): mu=3..12, n0=2..mu-1}, 55 = C(r-1,2) items
+[PASS] C2 r=12: 208000 cells enumerated (distinct, strictly lexicographic, all satisfy the cell constraints); per item = DP count of the constraint set = cert cells = cells_formula = C(2N+n0-1,N)-C(2N+n0-1,N-1); total_cells 208000
+[PASS] C4 r=12: every primary recipe point (t_k=(k+1)*floor(64/(g+1))/64 per group) lies strictly inside its cell and in D
+[PASS] C5 r=12: exact H at every primary point: 208000 > 0, 0 zero, 0 negative (two-sided derivatives at b checked)
+[PASS] C6 r=12: certificate counters agree; no fallback points, no unresolved cells, no negative values
+[PASS] C7 r=12: digest_primary reproduced for all 55 items from my exact values (line format of the certificate)
+[PASS] C8 r=12: independent Fraction route (truncated powers, no scaling) equals H on 498 sampled cells
+[PASS] C9 r=12: secondary points: 208000 > 0, 0 zero, 0 negative; counts and digest_secondary reproduced
+[PASS] C-cert r=12: whole gate certificate consistent with recomputation
+[PASS] C1 r=13: gate item list = {(mu, 37-mu, n0): mu=3..13, n0=2..mu-1}, 66 = C(r-1,2) items
+[PASS] C2 r=13: 742887 cells enumerated (distinct, strictly lexicographic, all satisfy the cell constraints); per item = DP count of the constraint set = cert cells = cells_formula = C(2N+n0-1,N)-C(2N+n0-1,N-1); total_cells 742887
+[PASS] C4 r=13: every primary recipe point (t_k=(k+1)*floor(64/(g+1))/64 per group) lies strictly inside its cell and in D
+[PASS] C5 r=13: exact H at every primary point: 742887 > 0, 0 zero, 0 negative (two-sided derivatives at b checked)
+[PASS] C6 r=13: certificate counters agree; no fallback points, no unresolved cells, no negative values
+[PASS] C7 r=13: digest_primary reproduced for all 66 items from my exact values (line format of the certificate)
+[PASS] C8 r=13: independent Fraction route (truncated powers, no scaling) equals H on 605 sampled cells
+[PASS] C9 r=13: secondary points: 742887 > 0, 0 zero, 0 negative; counts and digest_secondary reproduced
+[PASS] C-cert r=13: whole gate certificate consistent with recomputation
+[PASS] C1 r=14: gate item list = {(mu, 40-mu, n0): mu=3..14, n0=2..mu-1}, 78 = C(r-1,2) items
+[PASS] C2 r=14: 2674426 cells enumerated (distinct, strictly lexicographic, all satisfy the cell constraints); per item = DP count of the constraint set = cert cells = cells_formula = C(2N+n0-1,N)-C(2N+n0-1,N-1); total_cells 2674426
+[PASS] C4 r=14: every primary recipe point (t_k=(k+1)*floor(64/(g+1))/64 per group) lies strictly inside its cell and in D
+[PASS] C5 r=14: exact H at every primary point: 2674426 > 0, 0 zero, 0 negative (two-sided derivatives at b checked)
+[PASS] C6 r=14: certificate counters agree; no fallback points, no unresolved cells, no negative values
+[PASS] C7 r=14: digest_primary reproduced for all 78 items from my exact values (line format of the certificate)
+[PASS] C8 r=14: independent Fraction route (truncated powers, no scaling) equals H on 721 sampled cells
+[FAIL] C9 r=14: secondary points: 2674426 > 0, 0 zero, 0 negative; counts and digest_secondary reproduced
+[FAIL] C-cert r=14: whole gate certificate consistent with recomputation; FAILURES: ['H^(3,37)_1: secondary points differ or negative', 'H^(3,37)_1: digest_secondary differs from recomputation', 'H^(4,36)_1: secondary points differ or negative', 'H^(4,36)_1: digest_secondary differs from recomputation', 'H^(4,36)_2: secondary points differ or negative']
+[PASS] C3 r=10: cover of D: widened-box test on 101754 cells of small items (point in D <=> c in index set), 2159 random points of D lie in a cell of the index set; 0 bad
+[PASS] C3 r=11: cover of D: widened-box test on 152141 cells of small items (point in D <=> c in index set), 2699 random points of D lie in a cell of the index set; 0 bad
+[PASS] C3 r=12: cover of D: widened-box test on 229660 cells of small items (point in D <=> c in index set), 3296 random points of D lie in a cell of the index set; 0 bad
+[PASS] C3 r=13: cover of D: widened-box test on 268419 cells of small items (point in D <=> c in index set), 3958 random points of D lie in a cell of the index set; 0 bad
+[PASS] C3 r=14: cover of D: widened-box test on 322682 cells of small items (point in D <=> c in index set), 4678 random points of D lie in a cell of the index set; 0 bad
+[PASS] S0: Eulerian numbers: recurrence = explicit sum (n < 40) = descent count (n <= 7); E(n,k) = A(n+1,k)
+[PASS] S2 r=10: D_m(n,k) > 0 for m <= 10, 0 <= k <= n <= 15: 1360 values recomputed (integer Bareiss) and equal to the certificate; Fraction cross-check on a subset; margin n <= 25 positive
+[PASS] S1 r=10: K_{m,17}(s^sigma) > 0 for m <= 10, sigma in Sigma_theta: 170 values equal to the certificate; triangular product at sigma = theta-1/2; Cox-de Boor cross-check on a subset
+[PASS] W r=10: window sigma = min(k+1,theta)-1/2 in Sigma_theta and 0 <= h <= p-1 for theta-1 <= n <= theta+40
+[PASS] S2 r=11: D_m(n,k) > 0 for m <= 11, 0 <= k <= n <= 17: 1881 values recomputed (integer Bareiss) and equal to the certificate; Fraction cross-check on a subset; margin n <= 27 positive
+[PASS] S1 r=11: K_{m,19}(s^sigma) > 0 for m <= 11, sigma in Sigma_theta: 209 values equal to the certificate; triangular product at sigma = theta-1/2; Cox-de Boor cross-check on a subset
+[PASS] W r=11: window sigma = min(k+1,theta)-1/2 in Sigma_theta and 0 <= h <= p-1 for theta-1 <= n <= theta+40
+[PASS] S2 r=12: D_m(n,k) > 0 for m <= 12, 0 <= k <= n <= 20: 2772 values recomputed (integer Bareiss) and equal to the certificate; Fraction cross-check on a subset; margin n <= 30 positive
+[PASS] S1 r=12: K_{m,22}(s^sigma) > 0 for m <= 12, sigma in Sigma_theta: 264 values equal to the certificate; triangular product at sigma = theta-1/2; Cox-de Boor cross-check on a subset
+[PASS] W r=12: window sigma = min(k+1,theta)-1/2 in Sigma_theta and 0 <= h <= p-1 for theta-1 <= n <= theta+40
+[PASS] S2 r=13: D_m(n,k) > 0 for m <= 13, 0 <= k <= n <= 22: 3588 values recomputed (integer Bareiss) and equal to the certificate; Fraction cross-check on a subset; margin n <= 32 positive
+[PASS] S1 r=13: K_{m,24}(s^sigma) > 0 for m <= 13, sigma in Sigma_theta: 312 values equal to the certificate; triangular product at sigma = theta-1/2; Cox-de Boor cross-check on a subset
+[PASS] W r=13: window sigma = min(k+1,theta)-1/2 in Sigma_theta and 0 <= h <= p-1 for theta-1 <= n <= theta+40
+[PASS] S2 r=14: D_m(n,k) > 0 for m <= 14, 0 <= k <= n <= 24: 4550 values recomputed (integer Bareiss) and equal to the certificate; Fraction cross-check on a subset; margin n <= 34 positive
+[PASS] S1 r=14: K_{m,26}(s^sigma) > 0 for m <= 14, sigma in Sigma_theta: 364 values equal to the certificate; triangular product at sigma = theta-1/2; Cox-de Boor cross-check on a subset
+[PASS] W r=14: window sigma = min(k+1,theta)-1/2 in Sigma_theta and 0 <= h <= p-1 for theta-1 <= n <= theta+40
+       S checks 4s
+[PASS] X1 r=10: threshold witnesses: W_k(x) < 0 recomputed exactly (two routes) for every rejected theta' in 11..16; candidate = 17
+[PASS] X1 r=11: threshold witnesses: W_k(x) < 0 recomputed exactly (two routes) for every rejected theta' in 12..18; candidate = 19
+[PASS] X1 r=12: threshold witnesses: W_k(x) < 0 recomputed exactly (two routes) for every rejected theta' in 13..21; candidate = 22
+[PASS] X1 r=13: threshold witnesses: W_k(x) < 0 recomputed exactly (two routes) for every rejected theta' in 14..23; candidate = 24
+[PASS] X1 r=14: threshold witnesses: W_k(x) < 0 recomputed exactly (two routes) for every rejected theta' in 15..25; candidate = 26
+[PASS] N1/N2 (6,7): chain (6,7) rejected: lower ECT items pass; W_k(57/32) < 0 exactly for k in [6] (two routes; = controls.json witness: True); K_{6,7} < 0 at my clustered point (x + l/2^7); doctored pass certificate rejected (4 failures)
+[PASS] N1/N2 (7,10): chain (7,10) rejected: lower ECT items pass; W_k(9/4) < 0 exactly for k in [7] (two routes; = controls.json witness: True); K_{7,10} < 0 at my clustered point (x + l/2^8); doctored pass certificate rejected (4 failures)
+[PASS] N1-gate: gate of chain (6,7) passes on its 10 items / 126 cells, as recorded: the conclusion fails only through (A)
+[PASS] N-rec: recorded control witnesses ECT(8,12) and ECT(5,6) recomputed: W_k(x) < 0 exactly
+[PASS] N3: synthetic gate controls rejected: zero/duplicated derivative column gives H = 0 on every cell, negated column gives H < 0 on every cell (6 controls)
+       N checks 0s
+[PASS] T0: unaltered certificates of r=10 pass the same check functions used below
+[PASS] T1-T3: 16 doctored copies, all rejected: ECT piece deleted=rejected; ECT duplicate j=rejected; ECT degree changed=rejected; ECT knot sign flipped=rejected; ECT Wronskian deleted=rejected; ECT item b changed=rejected; ECT code changed, leaf count stale=rejected; gate digest hex digit=rejected; gate item removed=rejected; gate cell count=rejected; gate recipe changed=rejected; gate fallback injected=rejected; gate negative count=rejected; S2 value +1=rejected; S2 value deleted=rejected; S1 value changed=rejected
+checks: 96, failed: 2, wall time 2008s
+NOT VERIFIED
+
+real	33m27.972s
+user	61m4.699s
+sys	0m0.532s
+exit=1

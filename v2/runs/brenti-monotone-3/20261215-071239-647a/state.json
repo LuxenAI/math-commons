@@ -1,0 +1,396 @@
+{
+  "problem": "brenti-monotone-3",
+  "track": "open",
+  "runId": "20261215-071239-647a",
+  "createdAt": "2026-12-15T07:12:39.626Z",
+  "stage": "done",
+  "status": "done",
+  "routing": {
+    "author": "claude",
+    "reviewer": "claude"
+  },
+  "budget": {
+    "problem": 6000000
+  },
+  "statementSha": "69d4ac9c32feff6f6eed2f348b83329c899a83930adde6ec3890e30accb16403",
+  "steps": [
+    {
+      "n": 1,
+      "stage": "screen",
+      "role": "screen",
+      "runtime": "claude",
+      "model": "claude-sonnet-5-5",
+      "budgetTokens": 600000,
+      "packetTokensEstimate": 634,
+      "dir": "steps/01-screen",
+      "cwd": "screen",
+      "startedAt": "2026-12-15T07:12:39.649Z",
+      "status": "ok",
+      "identity": "claude:claude-sonnet-5-5:3b841ec6-e734-44b9-bd76-70c6f90b4586",
+      "usage": {
+        "inputTokens": 73877,
+        "cacheWriteTokens": 14691,
+        "cacheReadTokens": 98311,
+        "outputTokens": 10673,
+        "totalTokens": 197552,
+        "costUsd": 0.1937039,
+        "model": "claude-sonnet-5-5",
+        "turns": 14,
+        "source": "result.modelUsage"
+      },
+      "detail": null,
+      "finishedAt": "2026-12-15T07:13:42.817Z"
+    },
+    {
+      "n": 2,
+      "stage": "screen",
+      "role": "audit-statement",
+      "runtime": "claude",
+      "model": "claude-opus-5-5",
+      "budgetTokens": 400000,
+      "packetTokensEstimate": 1037,
+      "dir": "steps/02-audit-statement",
+      "cwd": "audit",
+      "startedAt": "2026-12-15T07:13:42.823Z",
+      "status": "ok",
+      "identity": "claude:claude-opus-5-5:e28fad2e-4931-46c8-80ca-286efec4497c",
+      "usage": {
+        "inputTokens": 6,
+        "cacheWriteTokens": 5290,
+        "cacheReadTokens": 31030,
+        "outputTokens": 1626,
+        "totalTokens": 37952,
+        "costUsd": 0.08106999999999999,
+        "model": "claude-opus-5-5",
+        "turns": 4,
+        "source": "result.modelUsage"
+      },
+      "detail": null,
+      "finishedAt": "2026-12-15T07:13:58.825Z"
+    },
+    {
+      "n": 3,
+      "stage": "attack",
+      "role": "attack",
+      "runtime": "claude",
+      "model": "claude-opus-5-5",
+      "budgetTokens": 2500000,
+      "packetTokensEstimate": 875,
+      "dir": "steps/03-attack",
+      "cwd": "work",
+      "startedAt": "2026-12-15T07:13:58.837Z",
+      "status": "over-budget",
+      "identity": "claude:claude-opus-5-5:6a8529fa-19eb-4dfb-ab21-f23225a2357e",
+      "usage": {
+        "inputTokens": 74,
+        "cacheWriteTokens": 136455,
+        "cacheReadTokens": 2495928,
+        "outputTokens": 238,
+        "totalTokens": 2632695,
+        "costUsd": null,
+        "model": "claude-opus-5-5",
+        "turns": 37,
+        "source": "stream"
+      },
+      "detail": "claude stopped at 2632695 tokens, over the 2500000-token budget",
+      "finishedAt": "2026-12-15T07:36:49.865Z"
+    },
+    {
+      "n": 4,
+      "stage": "attack",
+      "role": "attack",
+      "runtime": "claude",
+      "model": "claude-opus-5-5",
+      "budgetTokens": 2500000,
+      "packetTokensEstimate": 875,
+      "dir": "steps/04-attack",
+      "cwd": "work",
+      "startedAt": "2026-12-15T07:37:18.463Z",
+      "status": "ok",
+      "identity": "claude:claude-opus-5-5:6b7110ed-e344-4505-8507-239bf22f7dcb",
+      "usage": {
+        "inputTokens": 14078,
+        "cacheWriteTokens": 53823,
+        "cacheReadTokens": 437539,
+        "outputTokens": 42821,
+        "totalTokens": 548261,
+        "costUsd": 1.371669,
+        "model": "claude-opus-5-5",
+        "turns": 14,
+        "source": "result.modelUsage"
+      },
+      "detail": null,
+      "finishedAt": "2026-12-15T07:44:08.586Z"
+    },
+    {
+      "n": 5,
+      "stage": "verify",
+      "role": "cert-check",
+      "runtime": "claude",
+      "model": "claude-opus-5-5",
+      "budgetTokens": 400000,
+      "packetTokensEstimate": 804,
+      "dir": "steps/05-cert-check",
+      "cwd": "checkers/bspline-V",
+      "startedAt": "2026-12-15T07:44:08.595Z",
+      "status": "ok",
+      "identity": "claude:claude-opus-5-5:f844662c-e71f-4aa6-9884-4705ce46d1bd",
+      "usage": {
+        "inputTokens": 10,
+        "cacheWriteTokens": 27065,
+        "cacheReadTokens": 69220,
+        "outputTokens": 11669,
+        "totalTokens": 107964,
+        "costUsd": 0.46378400000000003,
+        "model": "claude-opus-5-5",
+        "turns": 7,
+        "source": "result.modelUsage"
+      },
+      "detail": null,
+      "finishedAt": "2026-12-15T07:45:45.517Z"
+    },
+    {
+      "n": 6,
+      "stage": "verify",
+      "role": "review",
+      "runtime": "claude",
+      "model": "claude-opus-5-5",
+      "budgetTokens": 800000,
+      "packetTokensEstimate": 5137,
+      "dir": "steps/06-review",
+      "cwd": "review",
+      "startedAt": "2026-12-15T07:45:45.846Z",
+      "status": "ok",
+      "identity": "claude:claude-opus-5-5:2923eca2-d32c-4394-ab26-42ebfa76a59f",
+      "usage": {
+        "inputTokens": 10,
+        "cacheWriteTokens": 20503,
+        "cacheReadTokens": 99482,
+        "outputTokens": 8184,
+        "totalTokens": 128179,
+        "costUsd": 0.34764039999999996,
+        "model": "claude-opus-5-5",
+        "turns": 6,
+        "source": "result.modelUsage"
+      },
+      "detail": null,
+      "finishedAt": "2026-12-15T07:47:08.574Z"
+    }
+  ],
+  "receipts": {
+    "scout": {
+      "statementSha": "69d4ac9c32feff6f6eed2f348b83329c899a83930adde6ec3890e30accb16403",
+      "source": {
+        "url": "https://www.samuelfhopkins.com/OPAC/files/proceedings/brenti.pdf#page=10",
+        "citation": "F. Brenti, total positivity conjectures for the Eulerian triangle, Conjectures 2.12 and 2.13 (OPAC proceedings, p. 10)",
+        "license": "statement paraphrased"
+      },
+      "pinnedAt": "2026-12-15T07:12:39.648Z",
+      "tokens": 0
+    },
+    "screen": {
+      "verdict": "eligible",
+      "summary": "I found no resolution of the size-3 case. Brenti's Conjecture 2.13 appears as an open problem in the OPAC proceedings (Hopkins site) and in \"Some open problems on Coxeter groups and unimodality\" (arXiv 2410.09897). The latter reports only numerical checks, up to index about 44. The nearest result I found is Mao's \"Eulerian triangle is totally positive of order 3\" (arXiv 2608.29224). It proves that all minors of order at most 3 are nonnegative, with strict positivity for admissible ones. That does not imply S(n,c) ≤ S(n+1,c). Nonnegativity of each minor is a different statement from comparing two adjacent minors, which is a polynomial inequality of degree 3 in Eulerian numbers. I also ran a local check with exact integers. For all 0 ≤ n,c < 70 the inequality holds, with no counterexample. Equality occurs only where both minors are 0, for example S(0,c)=S(1,c)=0 for c ≥ 2, because the entries vanish for k>n. One caveat: arxiv.org, OpenAlex and Zenodo were blocked in this environment. Everything I know about arXiv contents comes from search-engine summaries rather than the PDFs. The statement is well-posed and the numerics support it, so I rate it eligible. Because I could not read the Mao paper, a full-text check for a size-3 monotonicity corollary is still worth doing.",
+      "queries": [
+        {
+          "query": "Brenti conjecture Eulerian numbers determinant minors monotonicity total positivity Eulerian triangle",
+          "where": "WebSearch (general web, Scholar-like results)",
+          "finding": "Found arXiv 2410.09897 (open problems on Coxeter groups and unimodality), which lists the monotonicity conjecture as Conjecture 2.13 and says it was checked up to about index 44. Also found Mao's arXiv 2608.29224 (TP of order 3), Gilmore's RISC slides, and arXiv 2507.18959 and 2512.08369 on total positivity of Eulerian-type triangles. No proof of monotonicity."
+        },
+        {
+          "query": "arXiv Eulerian triangle solid minors monotone Brenti Conjecture 2.13 Hankel determinants",
+          "where": "WebSearch (arXiv-targeted)",
+          "finding": "No paper using the term 'solid minors' or proving Conjecture 2.13. Mao's TP3 preprint is the closest, and its summary says it gives nonnegativity of minors of order at most 3, not row-index monotonicity. Brenti's total-positivity conjecture (his Conjecture 6.10) is still described as open."
+        },
+        {
+          "query": "\"Eulerian triangle is totally positive of order 3\"",
+          "where": "WebSearch (exact title)",
+          "finding": "Confirmed the existence of Mao's preprint 2608.29224: the method is a reduction criterion for admissible minors of lower triangular matrices plus real-rootedness of Eulerian polynomials. It cites Zhang's strict positivity of initial minors. It does not address monotonicity. The full text was not readable because arxiv.org is blocked here."
+        },
+        {
+          "query": "mathoverflow Eulerian numbers 3x3 minors determinant nonnegative Brenti total positivity Eulerian triangle",
+          "where": "WebSearch targeting MathOverflow / Math StackExchange",
+          "finding": "No MathOverflow or MSE thread on this monotonicity conjecture. Only arXiv papers on total positivity were returned."
+        },
+        {
+          "query": "Brenti conjecture Eulerian triangle total positivity proof 2026 minors monotone in row index",
+          "where": "WebSearch extended mode (recent results)",
+          "finding": "No claimed proof of monotonicity, from AI or otherwise. The Deb PhD thesis, Chen–Deb–Dyachenko–Gilmore–Sokal and the FPSAC 2021 abstract treat total positivity of the Eulerian triangle as open."
+        },
+        {
+          "query": "GitHub code search for Brenti Eulerian in google-deepmind/formal-conjectures",
+          "where": "GitHub API",
+          "finding": "0 results, so the problem is not in formal-conjectures. teorth/erdosproblems and solved-conjectures are not relevant to this non-Erdős problem. I did not search them in depth."
+        },
+        {
+          "query": "OpenAlex and Zenodo searches for Brenti Eulerian triangle minors",
+          "where": "api.openalex.org, zenodo.org",
+          "finding": "Both hosts are blocked by the session proxy (HTTP 403). These searches were not performed, so machine-assisted claims on Zenodo or Palomar are unchecked."
+        },
+        {
+          "query": "Exact-integer computation of S(n,c) and S(n+1,c) for 0≤n,c<70",
+          "where": "Local Python script",
+          "finding": "0 violations of S(n,c) ≤ S(n+1,c). Sample values: S(n,0) = 1, 23, 235, 1835, 12691, 82523 and S(n,1) = 0, 1, 620, 66900, 3744370, 150052847. Equality only in degenerate zero cases."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.samuelfhopkins.com/OPAC/files/proceedings/brenti.pdf",
+          "title": "Brenti, OPAC open-problems proceedings (source of the conjecture)",
+          "relevance": "Original statement of the problem. I could not fetch it directly because of the proxy."
+        },
+        {
+          "url": "https://arxiv.org/pdf/2410.09897",
+          "title": "Some open problems on Coxeter groups and unimodality",
+          "relevance": "Lists the monotonicity conjecture as Conjecture 2.13, checked only up to about index 44. Known only through search summaries."
+        },
+        {
+          "url": "https://arxiv.org/pdf/2608.29224",
+          "title": "Eulerian triangle is totally positive of order 3 (Mao)",
+          "relevance": "Closest result: TP3 of the Eulerian triangle. It gives nonnegativity of minors, not monotonicity in the row index."
+        },
+        {
+          "url": "https://www.risc.jku.at/conferences/aec2022/slides/gilmore.pdf",
+          "title": "Gilmore et al. slides on coefficientwise total positivity",
+          "relevance": "Shows the Eulerian triangle total-positivity conjecture is open and gives tools such as production matrices."
+        },
+        {
+          "url": "https://arxiv.org/pdf/2507.18959",
+          "title": "Higher-order Stirling cycle and subset triangles: total positivity, continued fractions, real-rootedness",
+          "relevance": "Treats Brenti's conjecture as open in the relevant case. Related methods."
+        },
+        {
+          "url": "https://arxiv.org/pdf/2512.08369",
+          "title": "A unified planar network approach to total positivity of combinatorial matrices",
+          "relevance": "Planar-network technique that might apply to the minors."
+        }
+      ],
+      "priorArt": [
+        "Brenti (1995/96): row polynomials of the Eulerian triangle are real-rooted. He conjectured total positivity (Conjecture 6.10).",
+        "Zhang: strict positivity of a family of initial minors of the Eulerian triangle.",
+        "Chen–Deb–Dyachenko–Gilmore–Sokal (2020–21): coefficientwise total positivity of matrices defined by linear recurrences, including the Eulerian triangle as a special case.",
+        "Mao (arXiv 2608.29224): TP of order 3 for the Eulerian triangle, with a computer-assisted indication of TP4.",
+        "Conjecture 2.13 in arXiv 2410.09897 and the OPAC proceedings: monotonicity of solid minors in the starting row, verified numerically only. Nothing found proving the size-3 case."
+      ],
+      "significance": "The conjecture strengthens total positivity of the Eulerian triangle, a flagship open problem in total positivity and real-rootedness. It is also said to imply a weaker log-concavity-type statement. The size-3 case is a concrete polynomial inequality in Eulerian numbers. Resolving it would be a genuine new theorem and would give evidence and technique for the general conjecture.",
+      "fullOrPartial": "Full resolution of the size-3 statement is realistic, because it is a finite-degree inequality governed by the recurrence. This is the only case asked. The general-size conjecture is out of reach. The boundary cases (c close to n, where entries vanish) need separate handling.",
+      "attacks": [
+        "Recurrence-difference approach. Expand rows n+3 and n+2 of S(n+1,c) with E(n,k)=(k+1)E(n-1,k)+(n-k+1)E(n-1,k-1), so that S(n+1,c)-S(n,c) becomes a sum over minors of E in rows n..n+2 with explicit nonnegative coefficients that are polynomial in n and c. Then prove each term is nonnegative by combining TP2 and TP3 (Mao's result and Brenti's results) with Cauchy–Binet. The recurrence is a product of bidiagonal matrices, so Cauchy–Binet gives a sum of products of nonnegative minors. Make this a Lean proof by induction on n, with c as a free parameter.",
+        "Production-matrix and planar-network route. Write the Eulerian triangle as a product of totally positive bidiagonal factors, as in the Chen–Deb–Dyachenko–Gilmore–Sokal and planar-network (arXiv 2512.08369) frameworks. Then S(n+1,c)-S(n,c) is a difference of path-family counts. Look for an injection from the families counted by S(n,c) into those counted by S(n+1,c), or a Lindström–Gessel–Viennot sign-reversing argument. Equality should occur only in degenerate zero cases.",
+        "Computer-algebra and Lean-friendly route. Eliminate E down to a few free base entries using Desnanot–Jacobi (Dodgson condensation) on the 3×3 solid minor. This reduces the difference to inequalities among 2×2 minors, which have a known positive recurrence. Prove that 2×2 solid minors are monotone in n (the size-2 analogue), then bootstrap to size 3 with a 2-variable polynomial inequality, using nlinarith or Positivstellensatz-style certificates found by SOS search. Check the boundary strip (c ≥ n) separately by a direct vanishing argument."
+      ],
+      "identity": "claude:claude-sonnet-5-5:3b841ec6-e734-44b9-bd76-70c6f90b4586",
+      "at": "2026-12-15T07:13:42.818Z"
+    },
+    "leanPin": {
+      "fingerprint": "sha256:c75d5ad925083a42790dadbef7a2d347450ceebba235397ba6853a25cb925f4a"
+    },
+    "audit": {
+      "verdict": "pass",
+      "fingerprint": "sha256:c75d5ad925083a42790dadbef7a2d347450ceebba235397ba6853a25cb925f4a",
+      "identity": "claude:claude-opus-5-5:e28fad2e-4931-46c8-80ca-286efec4497c",
+      "defects": [],
+      "summary": "MC.Claim matches the informal statement exactly. E follows the descent recurrence. The k=0 case reduces to E(n-1,0) because the E(n-1,-1) term is 0. The coefficient n+1-k is the reindexed (n-k+1). Natural-number subtraction only truncates when k > n+1, and then E n k is 0, so it changes nothing. Running #eval gives the rows (1), (1,1), (1,4,1), (1,11,11,1), (1,26,66,26,1), (1,57,302,302,57,1), (1,120,1191,2416,1191,120,1), with E(n,k)=0 for k>n. det3 is the correct cofactor expansion along the first row, computed over Int. solid3 n c uses rows n..n+2 and columns c..c+2 (for example, solid3 0 0 = 1). Claim quantifies over all n, c ≥ 0 and uses the non-strict inequality solid3 n c ≤ solid3 (n+1) c, as stated. It is not vacuous: it is a real inequality between integer determinants. An #eval check found it holds for n<10, c<12, which fits the conjecture but does not make it trivial. The file has no sorry, axiom, native_decide, opaque, theorems or attributes, and its sha256 matches 24a4bf6da739.",
+      "run": "brenti-monotone-3/20261215-071239-647a",
+      "at": "2026-12-15T07:13:58.828Z"
+    },
+    "peek": {
+      "flagged": false,
+      "matches": []
+    },
+    "certificates": {
+      "bspline-V": {
+        "status": "pass",
+        "dataSha": "sha256:623d74b095c3c2f4826f5e3b431730746467a4bcf20e9a3704782b73c5977db0",
+        "checkerSha": "sha256:3ec489246c47faf9882a61f372b69642c702407f636fd6af09e66bbd704fb699",
+        "claimSha": "sha256:90fce73cb7c144cf09bf1f8c6719765172f384716c0574b2c5c1248e921fc8a1",
+        "authorIdentity": "claude:claude-opus-5-5:6b7110ed-e344-4505-8507-239bf22f7dcb",
+        "checkerIdentity": "claude:claude-opus-5-5:f844662c-e71f-4aa6-9884-4705ce46d1bd",
+        "independence": "same-runtime",
+        "lint": [],
+        "result": {
+          "ok": true,
+          "exitCode": 0,
+          "verdict": {
+            "ok": true,
+            "checked": "theta=1/6; M_3..M_6 local pieces recomputed from B-spline recurrence and matched; 56 cells (all nondecreasing triples in {0..5}^3), 8 with V_a==0 verified exactly; divisor sets = pairs with a_i=a_j and exact division of V_a by prod(u_j-u_i); declared degrees >= actual (48 exact); boxes tile [0,1]^3 (inside, disjoint interiors, volume 1); 55 boxes: tensor Bernstein min recomputed == min_bernstein and >= 0, so Q_a>=0 on [0,1]^3; plus direct check S(n,c)<=S(n+1,c) for 0<=n,c<40"
+          },
+          "stdoutTail": "{\"ok\": true, \"checked\": \"theta=1/6; M_3..M_6 local pieces recomputed from B-spline recurrence and matched; 56 cells (all nondecreasing triples in {0..5}^3), 8 with V_a==0 verified exactly; divisor sets = pairs with a_i=a_j and exact division of V_a by prod(u_j-u_i); declared degrees >= actual (48 exact); boxes tile [0,1]^3 (inside, disjoint interiors, volume 1); 55 boxes: tensor Bernstein min recomputed == min_bernstein and >= 0, so Q_a>=0 on [0,1]^3; plus direct check S(n,c)<=S(n+1,c) for 0<=n,c<40\"}\n",
+          "stderrTail": "",
+          "durationMs": 306,
+          "timedOut": false
+        },
+        "checkedAt": "2026-12-15T07:45:45.837Z"
+      }
+    },
+    "lean": {
+      "status": "missing",
+      "ok": false,
+      "detail": "no Lean proof offered"
+    },
+    "review": {
+      "verdict": "pass",
+      "defects": [
+        {
+          "severity": "minor",
+          "location": "PROOF.md §C6",
+          "text": "The cell counts are inconsistent. '49 of the 56 cells need one box', plus 2 multi-box cells and 7 zero cells, adds up to 58. My recomputation gives 8 identically-zero cells, 46 one-box cells, 2 multi-box cells (4 and 5 boxes), for a total of 56. This does not affect correctness."
+        },
+        {
+          "severity": "minor",
+          "location": "Lean gate",
+          "text": "No Lean proof was provided, so the formal Claim has not been machine-checked. The informal proof plus the exact certificate is complete, but it relies on cited total positivity of B-spline collocation matrices (de Boor 1976 / Karlin 1968), a standard result."
+        },
+        {
+          "severity": "minor",
+          "location": "PROOF.md §C1",
+          "text": "C1 is marked 'cited' and relies on a scratch script from an earlier session. It is a standard identity and I re-verified it, but a two-line induction via the Curry–Schoenberg recurrence would make it self-contained."
+        }
+      ],
+      "summary": "Restatement: the submission claims that for every n,c ≥ 0 the 3×3 solid minor S(n,c)=det(E(n+i,c+j)) of the Eulerian triangle satisfies S(n,c) ≤ S(n+1,c). It actually proves the stronger bound S(n+1,c) ≥ (c+1)(c+2)(c+3)/6 · S(n,c) ≥ 0. This is exactly the problem statement and the pinned Lean Claim: the same E recurrence, the same minor, the same quantifiers. The proof works. It writes Eulerian numbers as cardinal B-spline values, uses the identity yM_q = q(ℓ*M_{q-1}), and applies the basic composition formula (continuous Cauchy–Binet). Together these turn S(n+1,c)−θ_c S(n,c) into an integral of a kernel D times a fixed function V. D ≥ 0 by the standard total positivity of B-spline collocation matrices. V ≥ 0 by an exact Bernstein certificate, which I re-derived independently with my own sympy code. Hand derivation and numeric checks confirm the identity, including the scaling ∏(n+2+i)! and θ_c = x0x1x2/6. The base cases and the induction are correct. No Lean proof was provided; the gate is missing, so this verdict rests on the informal proof.",
+      "checked": [
+        "Statement match: the Lean E recurrence (n+1-k coefficient) equals the problem's (n-k+1) after the index shift; solid3 is the 3x3 minor; Claim is for all n,c, S(n,c) ≤ S(n+1,c). The submission proves exactly this.",
+        "C1: recomputed exactly that E(N,k) = (N+1)! M_{N+2}(k+1) for all N<30, 0≤k≤N, against the problem's recurrence. Both sides are 0 for k>N.",
+        "C2: re-derived the exchangeability argument E[Σφ(Σ)] = qE[U1 φ(Σ)] = q∫φ(ℓ*M_{q-1}), plus the continuity argument for q≥2.",
+        "C3: re-derived the basic composition formula (expand, Fubini, sort into 6 ordered regions). Hypotheses hold: all functions are bounded with compact support, including M_1 when n=2.",
+        "C4: re-derived both halves by hand. Index bookkeeping holds: M_{n+3+i} = M_{n-1}*M_{4+i}, and ℓ*M_{n+1+i} = M_{n-1}*(ℓ*M_{2+i}) with (ℓ*M_{2+i})(t) = tM_{3+i}(t)/(3+i). The factorials combine to ∏(n+2+i)!, and θ_c = x0x1x2/6. Checked numerically (midpoint rule, h=0.04) for n=3,4 and all c≤n: agreement to about 1e-4 relative.",
+        "C5: D = det[M_r(t_k − s_j)] with s_j = x_j − r increasing in j, so D is a collocation determinant of consecutive integer-knot B-splines at increasing points. It is nonnegative by Karlin/de Boor total positivity. The r=1 case (indicator functions) also checked directly: the determinant is 0 or 1.",
+        "C6: the reduction to [0,6]^3 is correct (columns vanish outside the supports). Dividing out (u_j−u_i) for tied cell coordinates is valid by antisymmetry, and that factor is ≥0 on the ordered part. I wrote my own exact check (sympy determinants, exact division, adaptive Bernstein subdivision with Fractions): Q_a ≥ 0 on [0,1]^3 for all 56 cells. 8 cells have V_a ≡ 0, (0,1,1) needs 4 boxes, (1,1,1) needs 5 boxes, and all other cells need 1 box.",
+        "C7: recomputed S(1,0)=23, S(2,0)=235, S(2,1)=620. Also confirmed S(n,c)=0 for c>n and S(n,n)=1.",
+        "C8–C10: the induction and the base cases n=0,1 are correct. θ_c ≥ 1.",
+        "Extra exact check: 0 ≤ S(n,c) ≤ S(n+1,c) and 6S(n+1,c) ≥ (c+1)(c+2)(c+3)S(n,c) hold for all n<150 (the θ_c bound from n=2), all c — no counterexamples.",
+        "Harness receipt: certificate bspline-V passes. The cert and tools files are not in the review directory, so I relied on my own re-derivation instead."
+      ],
+      "boundTo": "8a1812401bb80eb0e05786db547705b40a1f2350839ca196becc369c07f0e3d5",
+      "reviewer": "claude:claude-opus-5-5:2923eca2-d32c-4394-ab26-42ebfa76a59f",
+      "author": "claude:claude-opus-5-5:6b7110ed-e344-4505-8507-239bf22f7dcb",
+      "independence": "same-runtime",
+      "at": "2026-12-15T07:47:08.574Z"
+    }
+  },
+  "label": "unverified",
+  "reasons": [
+    "Lean gate missing",
+    "a step ran over budget"
+  ],
+  "pending": null,
+  "fixture": false,
+  "parkReason": null,
+  "parkedAt": null,
+  "tokens": 3652603,
+  "finishedAt": "2026-12-15T07:47:08.576Z",
+  "resumedAt": "2026-12-15T07:37:18.437Z",
+  "attack": {
+    "step": 4,
+    "identity": "claude:claude-opus-5-5:6b7110ed-e344-4505-8507-239bf22f7dcb",
+    "certificates": [
+      {
+        "name": "bspline-V",
+        "dataFile": "cert/bspline_V.json",
+        "claim": "C6",
+        "format": "JSON object. \"theta\":\"1/6\". \"bspline_pieces_local\": for q in 3..6 and a in 0..q-1, the coefficients (low to high) of u ↦ M_q(a+u), as 'p/q' strings. \"cells\": 56 entries, one per a=(a0≤a1≤a2) in {0..5}^3, each with \"cell\" a; \"divisors\" = all pairs [i,j], i<j, with a_i=a_j; \"zero\" (true iff V_a≡0); \"degrees\" [d0,d1,d2] of Q_a = V_a / ∏(u_j−u_i); \"boxes\" = list of {\"box\":[[lo,hi]x3], \"min_bernstein\"} with rationals as 'p/q'. Here V_a(u)=det[M_{4+i}(a_k+u_k)] − (1/6)det[(a_k+u_k)M_{3+i}(a_k+u_k)/(3+i)]. A checker verifies: exact divisibility; that the boxes tile [0,1]^3; and, after substituting u_k=lo_k+(hi_k−lo_k)v_k and expanding Q_a=Σc_I v^I, that the Bernstein coefficients b_J = Σ_{I≤J} c_I ∏_k C(J_k,I_k)/C(d_k,I_k) have min = min_bernstein ≥ 0. Full description in PROOF.md §C6."
+      }
+    ],
+    "leanProof": null
+  }
+}

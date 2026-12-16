@@ -1,0 +1,19 @@
+OK  manuscript primary-quotes A real (finite or infinite) matrix A := (A_{i,j})_{i,j∈N} is
+OK  manuscript primary-quotes For n ∈ P and k ∈ N let A(n, k) be the corresponding Euleria
+OK  manuscript primary-quotes Conjecture 2.12. The matrix A := (A(n + 1, k))_{n,k∈N} is to
+OK  manuscript primary-quotes It has been checked that (A(n + 1, k))_{0≤n,k≤44} is TP.
+OK  manuscript primary-quotes F. Brenti, Combinatorics and total positivity, J. Combin. Th
+OK  manuscript primary-quotes The Eulerian triangle is totally positive of order 3. Moreov
+OK  manuscript primary-quotes However, because the AI-generated argument has not been inde
+OK  manuscript primary-quotes Let M = [M(n, k)]_{0≤k≤n≤N} be a finite lower triangular mat
+OK  manuscript primary-quotes b2057e1d98f5d0c0c89816bf9d63276e23f99c05fabb21f069f77583861d
+OK ### 1.2 A real (finite or infinite) matrix A := (A_{i,j})_{i,j∈N} is said to b
+OK ### 1.2 For n ∈ P and k ∈ N let A(n, k) be the corresponding Eulerian number (
+OK ### 1.2 F. Brenti, Combinatorics and total positivity, J. Combin. Theory Ser. 
+NOT-IN-PQ ### 1.2 , which had suggested the 1996 Kluwer chapter (`CITATIONS.md` §1.2). T
+NOT-IN-PQ ### 1.2  in Brenti's sense means that every minor is $\ge0$, i.e. totally nonn
+OK ### 6.3 Let M = [M(n, k)]_{0≤k≤n≤N} be a finite lower triangular matrix, and l
+NOT-IN-PQ ### 6.3  is not among the quoted passages. If it is $b_s\le a_s$, as here, the
+NOT-IN-PQ ### 6.3  (round-1 D3).** The run PROOF.md (summary and C9) calls the order-fiv
+OK ### 6.5 However, because the AI-generated argument has not been independently 
+mismatches 4

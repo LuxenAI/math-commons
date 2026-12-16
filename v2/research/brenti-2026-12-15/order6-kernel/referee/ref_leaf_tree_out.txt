@@ -1,0 +1,2 @@
+[OK] tree: all 18564 code lists consumed exactly; leaves=18734, sum of prod C(13,r_g)=29615323530, max level 2
+[OK] cover: for each of the 26 subdivided tops, the leaf regions partition the strictly increasing grid tuples (G=64 points per cell)

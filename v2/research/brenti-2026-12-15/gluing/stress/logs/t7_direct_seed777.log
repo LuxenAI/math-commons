@@ -1,0 +1,4 @@
+5 7 tested 49558 K<=0: 0 {'uniform': 7104, 'clu_a': 7143, 'clu_y': 7097, 'clu_y_x': 7109, 'hug_ub': 7133, 'knots': 6860, 'tiny0': 7112} 15.8 s
+6 8 tested 49515 K<=0: 0 {'uniform': 7091, 'clu_a': 7143, 'clu_y': 7120, 'clu_y_x': 7110, 'hug_ub': 7137, 'knots': 6811, 'tiny0': 7103} 22.7 s
+7 11 tested 49435 K<=0: 0 {'uniform': 7067, 'clu_a': 7143, 'clu_y': 7116, 'clu_y_x': 7124, 'hug_ub': 7123, 'knots': 6777, 'tiny0': 7085} 34.1 s
+8 13 tested 49404 K<=0: 0 {'uniform': 7051, 'clu_a': 7143, 'clu_y': 7121, 'clu_y_x': 7129, 'hug_ub': 7124, 'knots': 6762, 'tiny0': 7074} 59.9 s

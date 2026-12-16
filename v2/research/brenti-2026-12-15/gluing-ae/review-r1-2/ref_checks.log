@@ -1,0 +1,102 @@
+== section A
+[PASS] A1 pieces(definition) = truncated powers: 1131 comparisons, q = 2..27, bad = 0
+[PASS] A2 smoothness: derivatives of order <= q-2 agree at every knot (and = truncated-power formula); order q-1 jumps: 6903 matches, 403 jumps, bad = 0
+[PASS] A3 M_{a+1} at the knot a: orders <= a-1 two-sided, order a jumps (so H uses only k <= n0-2 <= a-4): a = 3..19, bad = 0
+[PASS] A4 sign(H) Fraction elimination = sign(H) integer Bareiss with positive row scaling: 100 points, bad = 0
+== section cells
+[PASS] L3.3-count #C = C(2N+n0-1,N) - C(2N+n0-1,N-1): 85 pairs (n0, N) with n0, N <= 10 and enumeration size <= 6e5 (includes all n0, N <= 7), bad = 0
+[PASS] L3.3-count independent of b: checked
+   m = 5: 6 (C_ae) items (C(m-1,2) = 6), 37 cells; file says 37
+   m = 6: 10 (C_ae) items (C(m-1,2) = 10), 126 cells; file says 126
+   m = 7: 15 (C_ae) items (C(m-1,2) = 15), 422 cells; file says 422
+   m = 8: 21 (C_ae) items (C(m-1,2) = 21), 1422 cells; file says 1422
+   m = 9: 28 (C_ae) items (C(m-1,2) = 28), 4853 cells; file says 4853
+   m = 10: 36 (C_ae) items (C(m-1,2) = 36), 16786 cells; file says 16786
+   m = 11: 45 (C_ae) items (C(m-1,2) = 45), 58775 cells; file says 58775
+   m = 12: 55 (C_ae) items (C(m-1,2) = 55), 208000 cells; file says 208000
+[PASS] S5 cell totals m = 5..11: 5:37, 6:126, 7:422, 8:1422, 9:4853, 10:16786, 11:58775
+[PASS] S5 cell total m = 12 (file prints 208,000): exact count 208000
+[PASS] L3.3(b) D = disjoint union of the C_c (sampling both directions): 50727 random points of D, bad = 0
+[PASS] L3.3(c) H = Hhat_c on every cell and at closure points (items of (4,8),(5,7),(6,8),(7,11), n0 >= 2): 840 points, bad = 0
+== section confluent
+[PASS] L3.2/R3.2' confluent expansion of D(h) = K_{m-1,a+1}(a+hy, x): 51 cases over (4,8),(5,7),(6,8),(7,11),(8,13), all n0 >= 2, two directions y each: no term below h^C(n,2); h^C(n,2) coeff = V(y)H/prod k!; Q(a..a) = H/prod k! for both directions; interpolated D(h0) = direct K_1; failures {'low': 0, 'lead': 0, 'dir': 0, 'direct': 0, 'sign': 0, 'deriv': 0}
+== section census7
+[PASS] census chain_m7_a11.json: (C) item list = strict items (n0 >= 3) of Corollary 5.1 for (7,11): 10 items, expected 10 (= C(7-2,2) = 10)
+[PASS] census (7,11) item H^(4,14)_2, N=1: cells 3 = tops 3: True; cert pass & no failures: True; F = derivative columns at b up to positive row factors: True; our H > 0 at an own point of every cell: True; minors 51, zero 18
+[PASS] census (7,11) item H^(5,13)_2, N=2: cells 9 = tops 9: True; cert pass & no failures: True; F = derivative columns at b up to positive row factors: True; our H > 0 at an own point of every cell: True; minors 2142, zero 1039
+[PASS] census (7,11) item H^(5,13)_3, N=1: cells 4 = tops 4: True; cert pass & no failures: True; F = derivative columns at b up to positive row factors: True; our H > 0 at an own point of every cell: True; minors 68, zero 19
+[PASS] census (7,11) item H^(6,12)_2, N=3: cells 28 = tops 28: True; cert pass & no failures: True; F = derivative columns at b up to positive row factors: True; our H > 0 at an own point of every cell: True; minors 85850, zero 47274
+[PASS] census (7,11) item H^(6,12)_3, N=2: cells 14 = tops 14: True; cert pass & no failures: True; F = derivative columns at b up to positive row factors: True; our H > 0 at an own point of every cell: True; minors 3434, zero 1412
+[PASS] census (7,11) item H^(6,12)_4, N=1: cells 5 = tops 5: True; cert pass & no failures: True; F = derivative columns at b up to positive row factors: True; our H > 0 at an own point of every cell: True; minors 85, zero 20
+[PASS] census (7,11) item H^(7,11)_2, N=4: cells 90 = tops 90: True; cert pass & no failures: True; F = derivative columns at b up to positive row factors: True; our H > 0 at an own point of every cell: True; minors 3403179, zero 2001829
+[PASS] census (7,11) item H^(7,11)_3, N=3: cells 48 = tops 48: True; cert pass & no failures: True; F = derivative columns at b up to positive row factors: True; our H > 0 at an own point of every cell: True; minors 156468, zero 75967
+[PASS] census (7,11) item H^(7,11)_4, N=2: cells 20 = tops 20: True; cert pass & no failures: True; F = derivative columns at b up to positive row factors: True; our H > 0 at an own point of every cell: True; minors 5015, zero 1818
+[PASS] census (7,11) item H^(7,11)_5, N=1: cells 6 = tops 6: True; cert pass & no failures: True; F = derivative columns at b up to positive row factors: True; our H > 0 at an own point of every cell: True; minors 102, zero 21
+[PASS] census (7,11) total leaf minors = 3,656,394 (ADDENDUM 3.4): 3656394
+== section census
+[PASS] census chain_m5_a7.json: (C) item list = strict items (n0 >= 3) of Corollary 5.1 for (5,7): 3 items, expected 3 (= C(5-2,2) = 3)
+[PASS] census (5,7) item H^(4,8)_2, N=1: cells 3 = tops 3: True; cert pass & no failures: True; F = derivative columns at b up to positive row factors: True; our H > 0 at an own point of every cell: True; minors 33, zero 12
+[PASS] census (5,7) item H^(5,7)_2, N=2: cells 9 = tops 9: True; cert pass & no failures: True; F = derivative columns at b up to positive row factors: True; our H > 0 at an own point of every cell: True; minors 891, zero 442
+[PASS] census (5,7) item H^(5,7)_3, N=1: cells 4 = tops 4: True; cert pass & no failures: True; F = derivative columns at b up to positive row factors: True; our H > 0 at an own point of every cell: True; minors 44, zero 13
+[PASS] census chain_m6_a8.json: (C) item list = strict items (n0 >= 3) of Corollary 5.1 for (6,8): 6 items, expected 6 (= C(6-2,2) = 6)
+[PASS] census (6,8) item H^(4,10)_2, N=1: cells 3 = tops 3: True; cert pass & no failures: True; F = derivative columns at b up to positive row factors: True; our H > 0 at an own point of every cell: True; minors 39, zero 14
+[PASS] census (6,8) item H^(5,9)_2, N=2: cells 9 = tops 9: True; cert pass & no failures: True; F = derivative columns at b up to positive row factors: True; our H > 0 at an own point of every cell: True; minors 1248, zero 613
+[PASS] census (6,8) item H^(5,9)_3, N=1: cells 4 = tops 4: True; cert pass & no failures: True; F = derivative columns at b up to positive row factors: True; our H > 0 at an own point of every cell: True; minors 52, zero 15
+[PASS] census (6,8) item H^(6,8)_2, N=3: cells 28 = tops 28: True; cert pass & no failures: True; F = derivative columns at b up to positive row factors: True; our H > 0 at an own point of every cell: True; minors 38038, zero 21148
+[PASS] census (6,8) item H^(6,8)_3, N=2: cells 14 = tops 14: True; cert pass & no failures: True; F = derivative columns at b up to positive row factors: True; our H > 0 at an own point of every cell: True; minors 2002, zero 846
+[PASS] census (6,8) item H^(6,8)_4, N=1: cells 5 = tops 5: True; cert pass & no failures: True; F = derivative columns at b up to positive row factors: True; our H > 0 at an own point of every cell: True; minors 65, zero 16
+[PASS] census chain_m8_a13.json: (C) item list = strict items (n0 >= 3) of Corollary 5.1 for (8,13): 15 items, expected 15 (= C(8-2,2) = 15)
+[PASS] census (8,13) item H^(4,17)_2, N=1: cells 3 = tops 3: True; cert pass & no failures: True; F = derivative columns at b up to positive row factors: True; our H > 0 at an own point of every cell: True; minors 60, zero 21
+[PASS] census (8,13) item H^(5,16)_2, N=2: cells 9 = tops 9: True; cert pass & no failures: True; F = derivative columns at b up to positive row factors: True; our H > 0 at an own point of every cell: True; minors 2970, zero 1432
+[PASS] census (8,13) item H^(5,16)_3, N=1: cells 4 = tops 4: True; cert pass & no failures: True; F = derivative columns at b up to positive row factors: True; our H > 0 at an own point of every cell: True; minors 80, zero 22
+[PASS] census (8,13) item H^(6,15)_2, N=3: cells 28 = tops 28: True; cert pass & no failures: True; F = derivative columns at b up to positive row factors: True; our H > 0 at an own point of every cell: True; minors 140420, zero 76987
+[PASS] census (8,13) item H^(6,15)_3, N=2: cells 14 = tops 14: True; cert pass & no failures: True; F = derivative columns at b up to positive row factors: True; our H > 0 at an own point of every cell: True; minors 4760, zero 1931
+[PASS] census (8,13) item H^(6,15)_4, N=1: cells 5 = tops 5: True; cert pass & no failures: True; F = derivative columns at b up to positive row factors: True; our H > 0 at an own point of every cell: True; minors 100, zero 23
+[PASS] census (8,13) item H^(7,14)_2, N=4: cells 90 = tops 90: True; cert pass & no failures: True; F = derivative columns at b up to positive row factors: True; our H > 0 at an own point of every cell: True; minors 6569835, zero 3852739
+[PASS] census (8,13) item H^(7,14)_3, N=3: cells 48 = tops 48: True; cert pass & no failures: True; F = derivative columns at b up to positive row factors: True; our H > 0 at an own point of every cell: True; minors 255760, zero 122714
+[PASS] census (8,13) item H^(7,14)_4, N=2: cells 20 = tops 20: True; cert pass & no failures: True; F = derivative columns at b up to positive row factors: True; our H > 0 at an own point of every cell: True; minors 6950, zero 2469
+[PASS] census (8,13) item H^(7,14)_5, N=1: cells 6 = tops 6: True; cert pass & no failures: True; F = derivative columns at b up to positive row factors: True; our H > 0 at an own point of every cell: True; minors 120, zero 24
+[PASS] census (8,13) item H^(8,13)_2, N=5: cells 297 = tops 297: True; cert pass & no failures: True; F = derivative columns at b up to positive row factors: True; our H > 0 at an own point of every cell: True; minors 307644012, zero 187769539
+[PASS] census (8,13) item H^(8,13)_3, N=4: cells 165 = tops 165: True; cert pass & no failures: True; F = derivative columns at b up to positive row factors: True; our H > 0 at an own point of every cell: True; minors 13147180, zero 6922553
+[PASS] census (8,13) item H^(8,13)_4, N=3: cells 75 = tops 75: True; cert pass & no failures: True; F = derivative columns at b up to positive row factors: True; our H > 0 at an own point of every cell: True; minors 418700, zero 181062
+[PASS] census (8,13) item H^(8,13)_5, N=2: cells 27 = tops 27: True; cert pass & no failures: True; F = derivative columns at b up to positive row factors: True; our H > 0 at an own point of every cell: True; minors 9540, zero 3046
+[PASS] census (8,13) item H^(8,13)_6, N=1: cells 7 = tops 7: True; cert pass & no failures: True; F = derivative columns at b up to positive row factors: True; our H > 0 at an own point of every cell: True; minors 140, zero 25
+[PASS] census (8,13) total leaf minors = 328200627: 328200627
+== section census10
+[PASS] census (10,17): strict items with a census = all strict items except H^(10,17)_2; tops = own cells; pass, neg = 0: 27 items with census, missing [(10, 17, 3)], bad []
+== section gate67
+[PASS] G1a W_6(M_7..M_12) < 0 at 57/32 and 7/4: signs -1, -1
+   W_1..W_5 at 7/4 signs: [1, 1, 1, 1, 1]
+[PASS] G1b K_{6,7}(witness) < 0, equals the record, witness in Omega_{6,7}: s = ['4/3', '3/2', '5/3', '11/6', '2', '13/6']
+[PASS] G1c-cert chain_m6_a7.json: every item with mu <= 5 passes; ECT(6,7) recorded as failing: items mu<=5: 7, ECT(6,7) pass = False
+[PASS] G1c gate on chain (6,7), own points: H > 0 at a point of every cell: 126 cells, non-positive 0
+== section controls
+[PASS] controls (7,11) n0 >= 3: negated derivative column -> negative values; duplicated column -> H == 0: 10 items: rejected by sign 10, all-zero 10
+== section misc
+[PASS] L2.3 K_{m,a}(s,t) = M_{a+m-1}(t) K_{m-1,a}(s), t in (a+m-2, a+m-1): 59 cases, bad 0
+[PASS] L4.2/4.3 push identity (4.1) with free j satisfying (4.2), memberships, signs (G* pairs): 36 chains, 93 pushes, failures {'id': 0, 'mem': 0, 'sign': 0}
+== section grid
+[PASS] L3.4 remark: recorded first points lie on a product grid in C_c with |S_r| = 1008 (sub-interval per group slot): 23646 points, coordinates off the grid: 0
+== section gate
+[PASS] gate (5,7) own points (denominator 1013, independent seed): 6 items, 37 cells, H > 0 at one point of every cell; exact zeros met 0; negative/unresolved 0; Hhat_c check on bad 0; Fraction cross-check every - bad 0; 0.0 s
+[PASS] gate (6,8) own points (denominator 1013, independent seed): 10 items, 126 cells, H > 0 at one point of every cell; exact zeros met 0; negative/unresolved 0; Hhat_c check on bad 0; Fraction cross-check every - bad 0; 0.2 s
+[PASS] gate (7,11) own points (denominator 1013, independent seed): 15 items, 422 cells, H > 0 at one point of every cell; exact zeros met 0; negative/unresolved 0; Hhat_c check on bad 0; Fraction cross-check every - bad 0; 1.4 s
+[PASS] gate (8,13) own points (denominator 1013, independent seed): 21 items, 1422 cells, H > 0 at one point of every cell; exact zeros met 0; negative/unresolved 0; Hhat_c check on bad 0; Fraction cross-check every - bad 0; 8.1 s
+[PASS] gate (9,15) own points (denominator 1013, independent seed): 28 items, 4853 cells, H > 0 at one point of every cell; exact zeros met 0; negative/unresolved 0; Hhat_c check off bad 0; Fraction cross-check every 10 bad 0; 5.6 s
+== section gate10
+[PASS] gate (10,17) own points (denominator 1013, independent seed): 36 items, 16786 cells, H > 0 at one point of every cell; exact zeros met 0; negative/unresolved 0; Hhat_c check off bad 0; Fraction cross-check every 50 bad 0; 18.2 s
+== section replay
+[PASS] replay (5,7) recorded points with this evaluator: items = Cor 5.1 list: True; 37 points; cells = own enumeration; in D, in cell, H > 0; bad 0
+[PASS] replay (6,8) recorded points with this evaluator: items = Cor 5.1 list: True; 126 points; cells = own enumeration; in D, in cell, H > 0; bad 0
+[PASS] replay (7,11) recorded points with this evaluator: items = Cor 5.1 list: True; 422 points; cells = own enumeration; in D, in cell, H > 0; bad 0
+[PASS] replay (8,13) recorded points with this evaluator: items = Cor 5.1 list: True; 1422 points; cells = own enumeration; in D, in cell, H > 0; bad 0
+[PASS] replay (9,15) recorded points with this evaluator: items = Cor 5.1 list: True; 4853 points; cells = own enumeration; in D, in cell, H > 0; bad 0
+[PASS] replay (10,17) recorded points with this evaluator: items = Cor 5.1 list: True; 16786 points; cells = own enumeration; in D, in cell, H > 0; bad 0
+   replay time 19.6 s
+counts {'m12': 208000, 'gate59': 6860, 'gate10': 16786}
+total time 69.7 s
+REFEREE CHECKS: ALL PASS
+
+real	1m10.085s
+user	1m9.830s
+sys	0m0.047s

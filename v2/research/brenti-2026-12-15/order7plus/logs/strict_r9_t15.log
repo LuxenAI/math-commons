@@ -1,0 +1,1 @@
+STRICT r=9 theta=15: S2 all > 0 for m<=9, n<=23 (2700 minors): True; S1 all > 0: True; S1 at sigma = theta-1/2 equals the diagonal product: True; window: True; PASS=True

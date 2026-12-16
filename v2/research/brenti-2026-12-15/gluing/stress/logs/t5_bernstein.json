@@ -1,0 +1,296 @@
+[
+ {
+  "chain": [
+   5,
+   7
+  ],
+  "item": "ECT W_2 of M_7..M_8 on (0,7)",
+  "bernstein_ok": true,
+  "leaves": 7
+ },
+ {
+  "chain": [
+   5,
+   7
+  ],
+  "item": "ECT W_3 of M_7..M_9 on (0,7)",
+  "bernstein_ok": true,
+  "leaves": 7
+ },
+ {
+  "chain": [
+   5,
+   7
+  ],
+  "item": "ECT W_4 of M_7..M_10 on (0,7)",
+  "bernstein_ok": true,
+  "leaves": 7
+ },
+ {
+  "chain": [
+   5,
+   7
+  ],
+  "item": "ECT W_5 of M_7..M_11 on (0,7)",
+  "bernstein_ok": true,
+  "leaves": 7
+ },
+ {
+  "chain": [
+   5,
+   7
+  ],
+  "item": "(C) H_3 at level (5,7), x in (a',a'+4) non-integer",
+  "bernstein_ok": true,
+  "leaves": 4,
+  "knot_values_float": {
+   "8": 3.9871000323083645e-09,
+   "9": 2.0181958032608506e-10,
+   "10": 2.122344498529651e-13
+  }
+ },
+ {
+  "chain": [
+   5,
+   7
+  ],
+  "item": "ECT W_2 of M_8..M_9 on (0,8)",
+  "bernstein_ok": true,
+  "leaves": 8
+ },
+ {
+  "chain": [
+   5,
+   7
+  ],
+  "item": "ECT W_3 of M_8..M_10 on (0,8)",
+  "bernstein_ok": true,
+  "leaves": 8
+ },
+ {
+  "chain": [
+   5,
+   7
+  ],
+  "item": "ECT W_4 of M_8..M_11 on (0,8)",
+  "bernstein_ok": true,
+  "leaves": 8
+ },
+ {
+  "chain": [
+   5,
+   7
+  ],
+  "item": "(C) H_2 at level (4,8), x in (a',a'+3) non-integer",
+  "bernstein_ok": true,
+  "leaves": 3,
+  "knot_values_float": {
+   "9": 2.982939370158827e-11,
+   "10": 3.393971549475242e-14
+  }
+ },
+ {
+  "chain": [
+   5,
+   7
+  ],
+  "item": "ECT W_2 of M_9..M_10 on (0,9)",
+  "bernstein_ok": true,
+  "leaves": 9
+ },
+ {
+  "chain": [
+   5,
+   7
+  ],
+  "item": "ECT W_3 of M_9..M_11 on (0,9)",
+  "bernstein_ok": true,
+  "leaves": 9
+ },
+ {
+  "chain": [
+   5,
+   7
+  ],
+  "item": "ECT W_2 of M_10..M_11 on (0,10)",
+  "bernstein_ok": true,
+  "leaves": 10
+ },
+ {
+  "chain": [
+   6,
+   8
+  ],
+  "item": "ECT W_2 of M_8..M_9 on (0,8)",
+  "bernstein_ok": true,
+  "leaves": 8
+ },
+ {
+  "chain": [
+   6,
+   8
+  ],
+  "item": "ECT W_3 of M_8..M_10 on (0,8)",
+  "bernstein_ok": true,
+  "leaves": 8
+ },
+ {
+  "chain": [
+   6,
+   8
+  ],
+  "item": "ECT W_4 of M_8..M_11 on (0,8)",
+  "bernstein_ok": true,
+  "leaves": 8
+ },
+ {
+  "chain": [
+   6,
+   8
+  ],
+  "item": "ECT W_5 of M_8..M_12 on (0,8)",
+  "bernstein_ok": true,
+  "leaves": 8
+ },
+ {
+  "chain": [
+   6,
+   8
+  ],
+  "item": "ECT W_6 of M_8..M_13 on (0,8)",
+  "bernstein_ok": true,
+  "leaves": 9
+ },
+ {
+  "chain": [
+   6,
+   8
+  ],
+  "item": "(C) H_4 at level (6,8), x in (a',a'+5) non-integer",
+  "bernstein_ok": true,
+  "leaves": 5,
+  "knot_values_float": {
+   "9": 1.3310633901176551e-11,
+   "10": 3.003415272298485e-12,
+   "11": 3.6953235328425484e-14,
+   "12": 9.223145187311293e-18
+  }
+ },
+ {
+  "chain": [
+   6,
+   8
+  ],
+  "item": "ECT W_2 of M_9..M_10 on (0,9)",
+  "bernstein_ok": true,
+  "leaves": 9
+ },
+ {
+  "chain": [
+   6,
+   8
+  ],
+  "item": "ECT W_3 of M_9..M_11 on (0,9)",
+  "bernstein_ok": true,
+  "leaves": 9
+ },
+ {
+  "chain": [
+   6,
+   8
+  ],
+  "item": "ECT W_4 of M_9..M_12 on (0,9)",
+  "bernstein_ok": true,
+  "leaves": 9
+ },
+ {
+  "chain": [
+   6,
+   8
+  ],
+  "item": "ECT W_5 of M_9..M_13 on (0,9)",
+  "bernstein_ok": true,
+  "leaves": 9
+ },
+ {
+  "chain": [
+   6,
+   8
+  ],
+  "item": "(C) H_3 at level (5,9), x in (a',a'+4) non-integer",
+  "bernstein_ok": true,
+  "leaves": 4,
+  "knot_values_float": {
+   "10": 4.302787454486509e-14,
+   "11": 7.390679030138292e-16,
+   "12": 1.8681141359686276e-19
+  }
+ },
+ {
+  "chain": [
+   6,
+   8
+  ],
+  "item": "ECT W_2 of M_10..M_11 on (0,10)",
+  "bernstein_ok": true,
+  "leaves": 10
+ },
+ {
+  "chain": [
+   6,
+   8
+  ],
+  "item": "ECT W_3 of M_10..M_12 on (0,10)",
+  "bernstein_ok": true,
+  "leaves": 10
+ },
+ {
+  "chain": [
+   6,
+   8
+  ],
+  "item": "ECT W_4 of M_10..M_13 on (0,10)",
+  "bernstein_ok": true,
+  "leaves": 10
+ },
+ {
+  "chain": [
+   6,
+   8
+  ],
+  "item": "(C) H_2 at level (4,10), x in (a',a'+3) non-integer",
+  "bernstein_ok": true,
+  "leaves": 3,
+  "knot_values_float": {
+   "11": 5.001544322830512e-16,
+   "12": 1.3300007040164847e-19
+  }
+ },
+ {
+  "chain": [
+   6,
+   8
+  ],
+  "item": "ECT W_2 of M_11..M_12 on (0,11)",
+  "bernstein_ok": true,
+  "leaves": 11
+ },
+ {
+  "chain": [
+   6,
+   8
+  ],
+  "item": "ECT W_3 of M_11..M_13 on (0,11)",
+  "bernstein_ok": true,
+  "leaves": 11
+ },
+ {
+  "chain": [
+   6,
+   8
+  ],
+  "item": "ECT W_2 of M_12..M_13 on (0,12)",
+  "bernstein_ok": true,
+  "leaves": 12
+ }
+]

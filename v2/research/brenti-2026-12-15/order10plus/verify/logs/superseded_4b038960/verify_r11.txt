@@ -1,0 +1,48 @@
+verify.py sha256 4b038960feb9d894d0af0c1c002655135efa4a4b2ef7337448cba6c64f36aab9
+python 3.13.18; chains [(11, 19)]; jobs 1; secondary True
+       df7a667f11540333e73f4f76aaa4bc327894101e1819017b29c6b14c5131e3a7  certs/controls.json
+       8d9149b0ee44608c240d07c00741fafb7cbe392f6cc80d3ce5260038a0e0509f  certs/ect_r11_t19.json
+       dfaa7c805f30d383e2b9f0010f3f6003c5c61b7184e7e775d027277add6f193e  certs/cae_r11_t19.json
+       99284c986b92b170c1b9c78a5f84f3c4021a869d8e1b52c71ec448e9577f4307  certs/s1s2_r11_t19.json
+       59c07eaa171f2d492ce538757f4a1e7c4812f5df97ae080f465ec375632aceeb  certs/threshold_r11.json
+[PASS] I1: 5 certificate files match SHA256SUMS
+[PASS] I2: GLUING-AE.md sha256 = fe475b76d66e39a7
+[PASS] P1: pieces of M_q by repeated integration for q <= 40; (q-1)!*piece integral (820 pieces)
+[PASS] P2: integration pieces == truncated-power expansion: 820 pieces, 0 mismatches
+[PASS] P3: C^{q-2} smoothness at every knot 0..q, q <= 40: 22100 cases, 0 mismatches (order q-1 jumps seen: 858)
+[PASS] P4: pieces == Cox-de Boor == truncated powers at 240 random rational points, 0 bad
+[PASS] A3: 1883 piece polynomials W_k (b in 7..28, k <= 11) recomputed; each validated by n!-divisibility, an extra node and a direct truncated-power evaluation at a random interior point (20s)
+[PASS] A1 r=11: theta=19 >= r+1; ECT item list = (mu, 30-mu), mu=2..11, b >= mu+1
+[PASS] A2-A6 r=11: 10 items, 65 Wronskians, 1445 pieces (degree field = k(b-1), max 198), 1446 Bernstein leaves (1 pieces with subdivision codes), 1380 interior knots equal from both sides and > 0; W_k > 0 on (0,b) for every item
+[PASS] C-run: gate recomputation: 106 tasks (27s)
+[PASS] C1 r=11: gate item list = {(mu, 30-mu, n0): mu=3..11, n0=2..mu-1}, 45 = C(r-1,2) items
+[PASS] C2 r=11: 58775 cells enumerated (distinct, strictly lexicographic, all satisfy the cell constraints); per item = DP count of the constraint set = cert cells = cells_formula = C(2N+n0-1,N)-C(2N+n0-1,N-1); total_cells 58775
+[PASS] C4 r=11: every primary recipe point (t_k=(k+1)*floor(64/(g+1))/64 per group) lies strictly inside its cell and in D
+[PASS] C5 r=11: exact H at every primary point: 58775 > 0, 0 zero, 0 negative (two-sided derivatives at b checked)
+[PASS] C6 r=11: certificate counters agree; no fallback points, no unresolved cells, no negative values
+[PASS] C7 r=11: digest_primary reproduced for all 45 items from my exact values (line format of the certificate)
+[PASS] C8 r=11: independent Fraction route (truncated powers, no scaling) equals H on 400 sampled cells
+[PASS] C9 r=11: secondary points (sanity, not an input): recomputed 58775 > 0, 0 zero, 0 negative; counts and digest_secondary reproduced for the 45 items that record them; 0 items record no secondary data
+[PASS] C-cert r=11: whole gate certificate consistent with recomputation
+[PASS] C3 r=11: cover of D: widened-box test on 152141 cells of small items (point in D <=> c in index set), 2699 random points of D lie in a cell of the index set; 0 bad
+[PASS] S0: Eulerian numbers: recurrence = explicit sum (n < 40) = descent count (n <= 7); E(n,k) = A(n+1,k)
+[PASS] S2 r=11: D_m(n,k) > 0 for m <= 11, 0 <= k <= n <= 17: 1881 values recomputed (integer Bareiss) and equal to the certificate; Fraction cross-check on a subset; margin n <= 27 positive
+[PASS] S1 r=11: K_{m,19}(s^sigma) > 0 for m <= 11, sigma in Sigma_theta: 209 values equal to the certificate; triangular product at sigma = theta-1/2; Cox-de Boor cross-check on a subset
+[PASS] W r=11: window sigma = min(k+1,theta)-1/2 in Sigma_theta and 0 <= h <= p-1 for theta-1 <= n <= theta+40
+       S checks 0s
+[PASS] X1 r=11: threshold witnesses: W_k(x) < 0 recomputed exactly (two routes) for every rejected theta' in 12..18; candidate = 19
+[PASS] N1/N2 (6,7): chain (6,7) rejected: lower ECT items pass; W_k(57/32) < 0 exactly for k in [6] (two routes; = controls.json witness: True); K_{6,7} < 0 at my clustered point (x + l/2^7); doctored pass certificate rejected (4 failures)
+[PASS] N1/N2 (7,10): chain (7,10) rejected: lower ECT items pass; W_k(9/4) < 0 exactly for k in [7] (two routes; = controls.json witness: True); K_{7,10} < 0 at my clustered point (x + l/2^8); doctored pass certificate rejected (4 failures)
+[PASS] N1-gate: gate of chain (6,7) passes on its 10 items / 126 cells, as recorded: the conclusion fails only through (A)
+[PASS] N-rec: recorded control witnesses ECT(8,12) and ECT(5,6) recomputed: W_k(x) < 0 exactly
+[PASS] N3: synthetic gate controls rejected: zero/duplicated derivative column gives H = 0 on every cell, negated column gives H < 0 on every cell (6 controls)
+       N checks 0s
+[PASS] T0: unaltered certificates of r=11 pass the same check functions used below
+[PASS] T1-T3: 18 doctored copies, all rejected: ECT piece deleted=rejected; ECT duplicate j=rejected; ECT degree changed=rejected; ECT knot sign flipped=rejected; ECT Wronskian deleted=rejected; ECT item b changed=rejected; ECT code changed, leaf count stale=rejected; gate digest hex digit=rejected; gate item removed=rejected; gate cell count=rejected; gate recipe changed=rejected; gate fallback injected=rejected; gate negative count=rejected; S2 value +1=rejected; S2 value deleted=rejected; S1 value changed=rejected; gate secondary record half removed=rejected; gate secondary count changed=rejected
+checks: 32, failed: 0, wall time 53s
+VERIFIED
+
+real	0m53.039s
+user	0m52.711s
+sys	0m0.028s
+exit=0

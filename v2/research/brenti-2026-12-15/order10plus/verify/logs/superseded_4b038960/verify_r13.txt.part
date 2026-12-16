@@ -1,0 +1,13 @@
+verify.py sha256 4b038960feb9d894d0af0c1c002655135efa4a4b2ef7337448cba6c64f36aab9
+python 3.13.18; chains [(13, 24)]; jobs 1; secondary True
+       df7a667f11540333e73f4f76aaa4bc327894101e1819017b29c6b14c5131e3a7  certs/controls.json
+       b09823067ed980b1f4d6b934c33b581ca7ef73db5fb6915c738b8cec891789ae  certs/ect_r13_t24.json
+       f0f9f5404b40a51091569628846d4e7bf209b649b67d10a718ff3ac6832d826d  certs/cae_r13_t24.json
+       7c2ab2795fd5b8f9fcba9e74e0268b630ed279b6a71bbae0b779ff77ef72d3b0  certs/s1s2_r13_t24.json
+       bc116e203837919a54815e4624334b73deb34dc02661cedd7885b4cfff8c0a75  certs/threshold_r13.json
+[PASS] I1: 5 certificate files match SHA256SUMS
+[PASS] I2: GLUING-AE.md sha256 = fe475b76d66e39a7
+[PASS] P1: pieces of M_q by repeated integration for q <= 40; (q-1)!*piece integral (820 pieces)
+[PASS] P2: integration pieces == truncated-power expansion: 820 pieces, 0 mismatches
+[PASS] P3: C^{q-2} smoothness at every knot 0..q, q <= 40: 22100 cases, 0 mismatches (order q-1 jumps seen: 858)
+[PASS] P4: pieces == Cox-de Boor == truncated powers at 240 random rational points, 0 bad

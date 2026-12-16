@@ -1,0 +1,4 @@
+S2 r=9 theta=15: 945 required values (n <= 13) all > 0: True; margin 1755 values (14 <= n <= 23) all > 0: True
+S1 r=9 theta=15: 135 staircase values all > 0: True; sigma = theta-1/2 equals prod_l M_(theta+l)(1/2): True
+S1S2 (r=9, theta=15): S2 PASS, margin PASS, S1 cross-check PASS, window True -> certs/s1s2_r9_t15.json [0.4s]
+[wall time 1 s]

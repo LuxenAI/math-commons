@@ -1,0 +1,2 @@
+p=2: negative 3x3 minor at x=[-18, 86, 103]/256, t=[-222, -122, 9]/256 (scaled det -42500)
+p=3: negative 3x3 minor at x=[328, 371, 433]/256, t=[87, 146, 241]/256 (scaled det -1281700541808)

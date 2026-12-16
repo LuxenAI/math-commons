@@ -1,0 +1,6 @@
+[PASS] L0: Eulerian recurrence = brute-force descent count for n <= 6; E(n,k) = 0 for k > n
+[PASS] S2(10,17): 1360 values D_m(n,k), 1 <= m <= 10, 0 <= k <= n <= 15: all > 0 = True; integer Bareiss = Fraction elimination on all m <= 6 and on 109 values with m >= 7 (mismatches 0)
+[PASS] S2 overlap: values with m <= 9, n <= 13 equal those stored in order7plus/certs/strict_r9_t15.json (945 compared, 0 mismatches)
+[PASS] S1(10,17) cross-check: 170 staircase values K_{m,17}(sigma..sigma+m-1), m <= 10: all > 0 = True; at sigma = 33/2 equal to prod_l M_{17+l}(1/2) = True (not needed under GLUING-AE section 7.2)
+time 0.5 s
+EXPLORE R10: ALL PASS

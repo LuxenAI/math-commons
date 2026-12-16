@@ -1,0 +1,18 @@
+routes: ['leafcF', 'leafcP', 'python']
+H^(4,17)_2: routes ['leafcF', 'leafcP', 'python']: tops equal True, totals (60, 21) equal True, all PASS True, per-top equal True
+H^(5,16)_2: routes ['leafcF', 'leafcP', 'python']: tops equal True, totals (2970, 1432) equal True, all PASS True, per-top equal True
+H^(5,16)_3: routes ['leafcF', 'leafcP', 'python']: tops equal True, totals (80, 22) equal True, all PASS True, per-top equal True
+H^(6,15)_2: routes ['leafcF', 'leafcP', 'python']: tops equal True, totals (140420, 76987) equal True, all PASS True, per-top equal True
+H^(6,15)_3: routes ['leafcF', 'leafcP', 'python']: tops equal True, totals (4760, 1931) equal True, all PASS True, per-top equal True
+H^(6,15)_4: routes ['leafcF', 'leafcP', 'python']: tops equal True, totals (100, 23) equal True, all PASS True, per-top equal True
+H^(7,14)_2: routes ['leafcF', 'leafcP', 'python']: tops equal True, totals (6569835, 3852739) equal True, all PASS True, per-top equal True
+H^(7,14)_3: routes ['leafcF', 'leafcP', 'python']: tops equal True, totals (255760, 122714) equal True, all PASS True, per-top equal True
+H^(7,14)_4: routes ['leafcF', 'leafcP', 'python']: tops equal True, totals (6950, 2469) equal True, all PASS True, per-top equal True
+H^(7,14)_5: routes ['leafcF', 'leafcP', 'python']: tops equal True, totals (120, 24) equal True, all PASS True, per-top equal True
+H^(8,13)_2: routes ['leafcF', 'leafcP', 'python']: tops equal True, totals (307644012, 187769539) equal True, all PASS True, per-top equal True
+H^(8,13)_3: routes ['leafcF', 'leafcP', 'python']: tops equal True, totals (13147180, 6922553) equal True, all PASS True, per-top equal True
+H^(8,13)_4: routes ['leafcF', 'leafcP', 'python']: tops equal True, totals (418700, 181062) equal True, all PASS True, per-top equal True
+H^(8,13)_5: routes ['leafcF', 'leafcP', 'python']: tops equal True, totals (9540, 3046) equal True, all PASS True, per-top equal True
+H^(8,13)_6: routes ['leafcF', 'leafcP', 'python']: tops equal True, totals (140, 25) equal True, all PASS True, per-top equal True
+15 items compared
+COMPARE: CONSISTENT

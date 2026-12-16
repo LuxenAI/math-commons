@@ -1,0 +1,13 @@
+renamed u256 occurrences: 18
+wrote kcheck6.c
+==> ../logs/kcheck6_m6_a8_part0.txt <==
+summary: m=6 a=8 part=0/2 leaves_in_part=9365 (of 18734) minors=14795512290 zero_minors=8532604109 splits=41 maxL=2 entry_bits=45 wall=986.0s (informational)
+VERIFIED
+exit=0
+Tue Dec 15 12:23:31 UTC 2026
+
+==> ../logs/kcheck6_m6_a8_part1.txt <==
+summary: m=6 a=8 part=1/2 leaves_in_part=9369 (of 18734) minors=14819811240 zero_minors=8549871706 splits=41 maxL=2 entry_bits=45 wall=994.2s (informational)
+VERIFIED
+exit=0
+Tue Dec 15 12:23:39 UTC 2026

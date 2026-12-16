@@ -1,0 +1,7 @@
+(5,6) W_5(95/64) sympy=-1.435405e-14 matches=True
+   K witness sympy=-1.444467e-30 matches=True
+(6,7) W_6(27/16) sympy=-1.636144e-19 matches=True
+   K witness sympy=-1.428448e-31 matches=True
+(7,8) W_7(61/32) sympy=-1.163825e-26 matches=True
+(7,9) W_7(137/64) sympy=-3.628267e-29 matches=True
+(7,10) W_7(143/64) sympy=-3.049878e-34 matches=True

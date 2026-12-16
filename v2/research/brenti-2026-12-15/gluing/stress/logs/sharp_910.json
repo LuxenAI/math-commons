@@ -1,0 +1,348 @@
+[
+ {
+  "m": 9,
+  "a": 14,
+  "grid": "j+i/32, i=1..31, plus knots 1..13",
+  "items": [
+   {
+    "k": 2,
+    "points": 447,
+    "nonpositive": 0,
+    "examples": [],
+    "min_ratio_float": 0.3311551789445275,
+    "argmin": "149/32"
+   },
+   {
+    "k": 3,
+    "points": 447,
+    "nonpositive": 0,
+    "examples": [],
+    "min_ratio_float": 0.06403720280668342,
+    "argmin": "77/16"
+   },
+   {
+    "k": 4,
+    "points": 447,
+    "nonpositive": 0,
+    "examples": [],
+    "min_ratio_float": 0.00968264868194199,
+    "argmin": "159/32"
+   },
+   {
+    "k": 5,
+    "points": 447,
+    "nonpositive": 0,
+    "examples": [],
+    "min_ratio_float": 0.0013767814458675353,
+    "argmin": "41/8"
+   },
+   {
+    "k": 6,
+    "points": 447,
+    "nonpositive": 0,
+    "examples": [],
+    "min_ratio_float": 0.0002093815781029937,
+    "argmin": "21/4"
+   },
+   {
+    "k": 7,
+    "points": 447,
+    "nonpositive": 0,
+    "examples": [],
+    "min_ratio_float": 3.749320590476512e-05,
+    "argmin": "173/32"
+   },
+   {
+    "k": 8,
+    "points": 447,
+    "nonpositive": 0,
+    "examples": [],
+    "min_ratio_float": 8.532618694133368e-06,
+    "argmin": "11/2"
+   },
+   {
+    "k": 9,
+    "points": 447,
+    "nonpositive": 5,
+    "examples": [
+     [
+      "89/32",
+      -1.3801073676072574e-66
+     ],
+     [
+      "45/16",
+      -1.967806305507975e-65
+     ],
+     [
+      "91/32",
+      -9.680001145501675e-65
+     ],
+     [
+      "23/8",
+      -3.289750184902237e-64
+     ],
+     [
+      "93/32",
+      -6.940388089916868e-64
+     ]
+    ],
+    "min_ratio_float": -0.022617879631301428,
+    "argmin": "45/16"
+   }
+  ],
+  "seconds": 0.6
+ },
+ {
+  "m": 9,
+  "a": 15,
+  "grid": "j+i/32, i=1..31, plus knots 1..14",
+  "items": [
+   {
+    "k": 2,
+    "points": 479,
+    "nonpositive": 0,
+    "examples": [],
+    "min_ratio_float": 0.3104402202488851,
+    "argmin": "159/32"
+   },
+   {
+    "k": 3,
+    "points": 479,
+    "nonpositive": 0,
+    "examples": [],
+    "min_ratio_float": 0.053156767653399294,
+    "argmin": "41/8"
+   },
+   {
+    "k": 4,
+    "points": 479,
+    "nonpositive": 0,
+    "examples": [],
+    "min_ratio_float": 0.006764065608887504,
+    "argmin": "169/32"
+   },
+   {
+    "k": 5,
+    "points": 479,
+    "nonpositive": 0,
+    "examples": [],
+    "min_ratio_float": 0.0007731795053753125,
+    "argmin": "87/16"
+   },
+   {
+    "k": 6,
+    "points": 479,
+    "nonpositive": 0,
+    "examples": [],
+    "min_ratio_float": 9.069399606198592e-05,
+    "argmin": "179/32"
+   },
+   {
+    "k": 7,
+    "points": 479,
+    "nonpositive": 0,
+    "examples": [],
+    "min_ratio_float": 1.2056913059484327e-05,
+    "argmin": "183/32"
+   },
+   {
+    "k": 8,
+    "points": 479,
+    "nonpositive": 0,
+    "examples": [],
+    "min_ratio_float": 1.9626308101893722e-06,
+    "argmin": "189/32"
+   },
+   {
+    "k": 9,
+    "points": 479,
+    "nonpositive": 0,
+    "examples": [],
+    "min_ratio_float": 4.152572004014012e-07,
+    "argmin": "195/32"
+   }
+  ],
+  "seconds": 0.6
+ },
+ {
+  "m": 10,
+  "a": 16,
+  "grid": "j+i/32, i=1..31, plus knots 1..15",
+  "items": [
+   {
+    "k": 2,
+    "points": 511,
+    "nonpositive": 0,
+    "examples": [],
+    "min_ratio_float": 0.29216393903937804,
+    "argmin": "169/32"
+   },
+   {
+    "k": 3,
+    "points": 511,
+    "nonpositive": 0,
+    "examples": [],
+    "min_ratio_float": 0.044608646491827796,
+    "argmin": "87/16"
+   },
+   {
+    "k": 4,
+    "points": 511,
+    "nonpositive": 0,
+    "examples": [],
+    "min_ratio_float": 0.00482217025182667,
+    "argmin": "179/32"
+   },
+   {
+    "k": 5,
+    "points": 511,
+    "nonpositive": 0,
+    "examples": [],
+    "min_ratio_float": 0.00044817236171530413,
+    "argmin": "23/4"
+   },
+   {
+    "k": 6,
+    "points": 511,
+    "nonpositive": 0,
+    "examples": [],
+    "min_ratio_float": 4.106566586440759e-05,
+    "argmin": "189/32"
+   },
+   {
+    "k": 7,
+    "points": 511,
+    "nonpositive": 0,
+    "examples": [],
+    "min_ratio_float": 4.1093141942848125e-06,
+    "argmin": "97/16"
+   },
+   {
+    "k": 8,
+    "points": 511,
+    "nonpositive": 0,
+    "examples": [],
+    "min_ratio_float": 4.860880974465928e-07,
+    "argmin": "199/32"
+   },
+   {
+    "k": 9,
+    "points": 511,
+    "nonpositive": 0,
+    "examples": [],
+    "min_ratio_float": 7.226539954916634e-08,
+    "argmin": "203/32"
+   },
+   {
+    "k": 10,
+    "points": 511,
+    "nonpositive": 6,
+    "examples": [
+     [
+      "99/32",
+      -2.6777979566855753e-86
+     ],
+     [
+      "25/8",
+      -8.50159916979215e-85
+     ],
+     [
+      "101/32",
+      -5.659841198672664e-84
+     ],
+     [
+      "51/16",
+      -2.6768710503252376e-83
+     ],
+     [
+      "103/32",
+      -9.626763713926609e-83
+     ]
+    ],
+    "min_ratio_float": -0.005470498798445428,
+    "argmin": "25/8"
+   }
+  ],
+  "seconds": 0.9
+ },
+ {
+  "m": 10,
+  "a": 17,
+  "grid": "j+i/32, i=1..31, plus knots 1..16",
+  "items": [
+   {
+    "k": 2,
+    "points": 543,
+    "nonpositive": 0,
+    "examples": [],
+    "min_ratio_float": 0.27591887357782685,
+    "argmin": "45/8"
+   },
+   {
+    "k": 3,
+    "points": 543,
+    "nonpositive": 0,
+    "examples": [],
+    "min_ratio_float": 0.037799082972501424,
+    "argmin": "185/32"
+   },
+   {
+    "k": 4,
+    "points": 543,
+    "nonpositive": 0,
+    "examples": [],
+    "min_ratio_float": 0.0035005536965112757,
+    "argmin": "95/16"
+   },
+   {
+    "k": 5,
+    "points": 543,
+    "nonpositive": 0,
+    "examples": [],
+    "min_ratio_float": 0.00026725672647303283,
+    "argmin": "195/32"
+   },
+   {
+    "k": 6,
+    "points": 543,
+    "nonpositive": 0,
+    "examples": [],
+    "min_ratio_float": 1.935723024641607e-05,
+    "argmin": "199/32"
+   },
+   {
+    "k": 7,
+    "points": 543,
+    "nonpositive": 0,
+    "examples": [],
+    "min_ratio_float": 1.4778405690392656e-06,
+    "argmin": "51/8"
+   },
+   {
+    "k": 8,
+    "points": 543,
+    "nonpositive": 0,
+    "examples": [],
+    "min_ratio_float": 1.2912283246895432e-07,
+    "argmin": "209/32"
+   },
+   {
+    "k": 9,
+    "points": 543,
+    "nonpositive": 0,
+    "examples": [],
+    "min_ratio_float": 1.379010553999559e-08,
+    "argmin": "213/32"
+   },
+   {
+    "k": 10,
+    "points": 543,
+    "nonpositive": 0,
+    "examples": [],
+    "min_ratio_float": 1.900182471980242e-09,
+    "argmin": "217/32"
+   }
+  ],
+  "seconds": 1.0
+ }
+]

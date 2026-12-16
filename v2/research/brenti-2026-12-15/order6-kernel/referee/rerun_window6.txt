@@ -1,0 +1,20 @@
+[OK] L1: E(N,k) = (N+1)! M_{N+2}(k+1) for 0<=N<=30, -2<=k<=N+2 (620 exact comparisons; truncated-power M)
+[OK] L2: int M_{8+i}(s) M_p(x-s) ds = M_{8+i+p}(x) exactly for i<=5, 1<=p<=12, all integer x (1440 identities); with L1 this is E(n+i,k+j) = (n+i+1)! int M_{8+i}(s) M_p(k+1+j-s) ds
+[OK] S1: K_{1,8}(sigma+l, l<1) > 0 for sigma = 1/2..15/2; min 1.5501e-06 at sigma = 1/2
+[OK] S1: K_{2,8}(sigma+l, l<2) > 0 for sigma = 1/2..15/2; min 1.5018e-13 at sigma = 15/2
+[OK] S1: K_{3,8}(sigma+l, l<3) > 0 for sigma = 1/2..15/2; min 8.0829e-22 at sigma = 15/2
+[OK] S1: K_{4,8}(sigma+l, l<4) > 0 for sigma = 1/2..15/2; min 2.1752e-31 at sigma = 15/2
+[OK] S1: K_{5,8}(sigma+l, l<5) > 0 for sigma = 1/2..15/2; min 2.6608e-42 at sigma = 15/2
+[OK] S1: K_{6,8}(sigma+l, l<6) > 0 for sigma = 1/2..15/2; min 1.3562e-54 at sigma = 15/2
+[OK] S1: the 8 exact values K_{6,8}(sigma+l) agree with ../logs/strict_check6_out.txt (computed there by Cox-de Boor pieces)
+[OK] S1-tri: at sigma = 15/2 the matrix [M_{8+i}(sigma+l)] is triangular and K_{m,8} = prod_l 2^-(7+l)/(7+l)! for m = 1..6 (K_{6,8} = 1/737359976432916945401117829876660625056202752000000000)
+[OK] W: for m=1..6, 7<=n<=68, 0<=k<=n (14322 (m,n,k) cases, 1953 distinct (p, k+1-sigma)): p>=1, sigma in S1 set, k+1-p < sigma < k+1, all diagonal collocation entries > 0, collocation det > 0
+[OK] S2: D_1(n,k) > 0 for 0<=k<=n<=68 (2415 values; needed only n <= 6)
+[OK] S2: D_2(n,k) > 0 for 0<=k<=n<=68 (2415 values; needed only n <= 6)
+[OK] S2: D_3(n,k) > 0 for 0<=k<=n<=68 (2415 values; needed only n <= 6)
+[OK] S2: D_4(n,k) > 0 for 0<=k<=n<=68 (2415 values; needed only n <= 6)
+[OK] S2: D_5(n,k) > 0 for 0<=k<=n<=68 (2415 values; needed only n <= 6)
+[OK] S2: D_6(n,k) > 0 for 0<=k<=n<=68 (2415 values; needed only n <= 6)
+[OK] S2: the 28 needed values D_6(n,k), n <= 6, agree with ../logs/strict_check6_out.txt
+ALL ADDENDUM WINDOW CHECKS PASSED (a0=8, m<=6)  wall 35.1 s
+exit=0

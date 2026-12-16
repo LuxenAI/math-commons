@@ -1,0 +1,97 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "answer",
+    "summary",
+    "confidence",
+    "claims",
+    "certificates",
+    "leanProofFile"
+  ],
+  "properties": {
+    "answer": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Benchmark: the final answer written in the problem's answer kind, e.g. \"120\", \"{1,2,3}\", \"3/4\", \"true\". Open track: null."
+    },
+    "summary": {
+      "type": "string",
+      "description": "Two or three sentences: the result and how it was obtained."
+    },
+    "confidence": {
+      "type": "number",
+      "description": "0 to 1"
+    },
+    "claims": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "statement",
+          "status",
+          "evidence"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "statement": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "proved",
+              "computed",
+              "cited",
+              "assumed",
+              "open"
+            ]
+          },
+          "evidence": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "certificates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "dataFile",
+          "claim",
+          "format"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "dataFile": {
+            "type": "string"
+          },
+          "claim": {
+            "type": "string"
+          },
+          "format": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "leanProofFile": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Path relative to the working directory, normally lean/Proof.lean, or null"
+    }
+  }
+}

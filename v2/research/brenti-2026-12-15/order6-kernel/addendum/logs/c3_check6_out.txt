@@ -1,0 +1,12 @@
+[OK] B m=2: 2366 admissible pairs in {0..12}, 78 base cases (= all D_2(n,k), 0<=k<=n<=11), 9009 induction steps checked (step 1: 1001, step 2: 8008; N1 admissible in 6006)
+[OK] B m=3: 26026 admissible pairs in {0..12}, 66 base cases (= all D_3(n,k), 0<=k<=n<=10), 125983 induction steps checked (step 1: 4004, step 2: 121979; N1 admissible in 72358)
+[OK] B m=4: 143143 admissible pairs in {0..12}, 55 base cases (= all D_4(n,k), 0<=k<=n<=9), 742885 induction steps checked (step 1: 9009, step 2: 733876; N1 admissible in 383955)
+[OK] B m=5: 429429 admissible pairs in {0..12}, 45 base cases (= all D_5(n,k), 0<=k<=n<=8), 2210650 induction steps checked (step 1: 13728, step 2: 2196922; N1 admissible in 1041560)
+[OK] B m=6: 736164 admissible pairs in {0..12}, 36 base cases (= all D_6(n,k), 0<=k<=n<=7), 3575635 induction steps checked (step 1: 15015, step 2: 3560620; N1 admissible in 1536220)
+[OK] B: every denominator is an admissible minor of order m-1; P1, P2 admissible; P1/N1 have smaller dispersion (1337128 pairs, 6664162 steps)
+[OK] I m=2: 2000 random (alpha,beta,j) with indices <= 40 (step 1: 1000, step 2: 1000): identity exact for E and for a random integer matrix; den, P1, P2, [alpha|beta] > 0; N1, N2 >= 0
+[OK] I m=3: 2000 random (alpha,beta,j) with indices <= 40 (step 1: 1000, step 2: 1000): identity exact for E and for a random integer matrix; den, P1, P2, [alpha|beta] > 0; N1, N2 >= 0
+[OK] I m=4: 2000 random (alpha,beta,j) with indices <= 40 (step 1: 1000, step 2: 1000): identity exact for E and for a random integer matrix; den, P1, P2, [alpha|beta] > 0; N1, N2 >= 0
+[OK] I m=5: 2000 random (alpha,beta,j) with indices <= 40 (step 1: 1000, step 2: 1000): identity exact for E and for a random integer matrix; den, P1, P2, [alpha|beta] > 0; N1, N2 >= 0
+[OK] I m=6: 2000 random (alpha,beta,j) with indices <= 40 (step 1: 1000, step 2: 1000): identity exact for E and for a random integer matrix; den, P1, P2, [alpha|beta] > 0; N1, N2 >= 0
+ALL C3 CHECKS PASSED (r=6)  wall 67.1 s

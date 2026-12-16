@@ -1,0 +1,87 @@
+{
+  "verdict": "eligible",
+  "summary": "Brenti's 1996 conjecture (the Eulerian triangle is totally nonnegative) is still open. The best result I found is Mao's arXiv 2608.29224, which proves TP3 and reports symbolic checks for TP4. The search snippets say the author does not count the TP4 evidence as a proof because it was not independently verified. I found no TP4 or TP5 proof, no tracker entry, and no machine-assisted claim. The problem is well posed, and my brute-force check agrees with the conjecture at order 5. It covers all index tuples a_i and b_j, so it needs a uniform argument. My search and reading were limited. Several arXiv and OPAC fetches failed through the proxy, so I read the sources through search-engine summaries and did not read the full texts. I could not search MathOverflow, Math StackExchange, erdosproblems.com, teorth/erdosproblems, formal-conjectures or Palomar directly. Zenodo coverage came only from one general web search. 'No resolution found' therefore means no hit in the web searches I ran. The TP4 status in particular rests on search summaries and is unverified.",
+  "queries": [
+    {
+      "query": "Brenti conjecture Eulerian triangle totally positive minors",
+      "where": "Web search (Google Scholar/OpenAlex not directly accessible; general web search surfacing arXiv)",
+      "finding": "Conjecture is open. Found Mao arXiv 2608.29224 (TP3), Chen–Deb–Dyachenko–Gilmore–Sokal arXiv 2012.03629 (cites the conjecture and checks a generalization numerically up to 13x13), arXiv 2507.18959 (calls it unproven, even for r=1), and arXiv 2512.08369 (planar networks)."
+    },
+    {
+      "query": "Eulerian triangle total positivity order 4 OR \"order five\" OR \"TP5\" minors proof arXiv 2026",
+      "where": "Web search targeting arXiv",
+      "finding": "Only Mao 2608.29224. It reduces TP4 to 126 order-4 minors that pass symbolic checks, but the summary says the AI-generated argument was not independently verified by hand, so it is not claimed as a proof. No TP5 result found."
+    },
+    {
+      "query": "mathoverflow Eulerian numbers triangle totally positive Brenti conjecture all minors nonnegative",
+      "where": "Web search aimed at MathOverflow",
+      "finding": "No MathOverflow thread surfaced. Results were arXiv papers and slides only (Gilmore slides at risc.jku.at list it as a conjecture)."
+    },
+    {
+      "query": "math.stackexchange Eulerian numbers matrix totally nonnegative minors determinant",
+      "where": "Web search aimed at Math StackExchange",
+      "finding": "No Math StackExchange thread surfaced. Found arXiv 2610.00966 (a related multiset Eulerian-Narayana matrix, using bidiagonal factorization and Cauchy–Binet) and general TP surveys."
+    },
+    {
+      "query": "Eulerian triangle totally positive Zenodo OR Palomar OR \"formal-conjectures\" Brenti conjecture proof",
+      "where": "Web search (Zenodo/Palomar/formal-conjectures)",
+      "finding": "Nothing found on Zenodo, Palomar or formal-conjectures. The search tool did not directly query those sites or the erdosproblems and teorth trackers, which are also not relevant to this Brenti problem. I did not check the 1337isnot1337/solved-conjectures lists."
+    },
+    {
+      "query": "fetch arxiv.org/abs/2608.29224, arxiv.org/pdf/2608.29224, arxiv.org/html/2512.08369v1, samuelfhopkins.com brenti.pdf",
+      "where": "Direct fetch",
+      "finding": "All failed with 'proxy refused the connection', so I could not read these sources in full and relied on search snippets."
+    },
+    {
+      "query": "Local brute-force check: all 5x5 minors of E(a,b) with rows and columns in 0..10 (213,444 minors, exact rational arithmetic)",
+      "where": "Local Python",
+      "finding": "No negative minors (0 negative, 152,460 zero). This is consistent with the conjecture, and many zeros come from the lower-triangular zero pattern."
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://arxiv.org/pdf/2608.29224",
+      "title": "Mao, Eulerian triangle is totally positive of order 3",
+      "relevance": "Most relevant: TP3 proof and TP4 symbolic evidence, not claimed as proof. Seen only via search summaries because the direct fetch failed."
+    },
+    {
+      "url": "https://arxiv.org/pdf/2012.03629",
+      "title": "Chen, Deb, Dyachenko, Gilmore, Sokal, total positivity of reversed Stirling / generalized Eulerian triangles",
+      "relevance": "States the conjecture is open and gives a six-parameter generalization, checked up to 13x13, with a proved special case."
+    },
+    {
+      "url": "https://arxiv.org/pdf/2507.18959",
+      "title": "Higher-order Stirling cycle and subset triangles: total positivity, continued fractions, real-rootedness",
+      "relevance": "2025 paper describing the Brenti conjecture as unproven, even for r=1."
+    },
+    {
+      "url": "https://arxiv.org/pdf/2512.08369",
+      "title": "A unified planar network approach to total positivity of combinatorial matrices and real-rootedness",
+      "relevance": "Notes the Eulerian triangle is hard, with related results for reversed Stirling triangles. This is a possible toolkit and I did not read it in full."
+    },
+    {
+      "url": "https://www.risc.jku.at/conferences/aec2022/slides/gilmore.pdf",
+      "title": "Gilmore AEC 2022 slides",
+      "relevance": "Lists the Brenti conjecture as open in 2022."
+    },
+    {
+      "url": "https://arxiv.org/pdf/2610.00966",
+      "title": "Zeros and interlacing for multiset Eulerian-Narayana polynomials",
+      "relevance": "Related total-nonnegativity technique (bidiagonal factorization, Cauchy–Binet) for a different matrix."
+    }
+  ],
+  "priorArt": [
+    "Brenti 1996, Conjecture 2.12/6.10: the Eulerian triangle is totally positive (open)",
+    "Mao, arXiv 2608.29224: TP3 proved, TP4 reduced to 126 order-4 minors with symbolic checks, not independently verified",
+    "Chen–Deb–Dyachenko–Gilmore–Sokal, arXiv 2012.03629: generalized coefficientwise TP conjecture, with a special case proved",
+    "Zhang: strict positivity of a family of initial minors of the Eulerian triangle",
+    "Planar-network and bidiagonal-factorization TP methods (arXiv 2512.08369, 2610.00966) applied to related triangles"
+  ],
+  "significance": "The conjecture is a long-standing problem in total positivity and Eulerian polynomial theory. The Eulerian numbers are the coefficients of real-rooted polynomials, and TP of the triangle would imply a hierarchy of log-concavity and interlacing results. Order 5 would be a new partial result beyond what the literature reports. It would also be useful evidence for or against a uniform method. No planar network or factorization proof is known for the Eulerian triangle itself, and that is why the conjecture has stayed open.",
+  "fullOrPartial": "Only a partial resolution is realistic. Order 5 is a bounded-size slice of Brenti's conjecture, but it covers all index tuples. It needs a reduction (such as Mao's admissible-minor criterion) to finitely many minor families, or a symbolic polynomial-positivity argument for each family. A full proof of the conjecture is unlikely in this step. Even TP4 appears to lack an independently verified proof, so TP4 may need proving first or alongside.",
+  "attacks": [
+    "Reduce to initial or admissible minors using Mao's reduction criterion and Fomin–Zelevinsky or Gasca–Peña type criteria, so that only finitely many families of order-5 minors remain. Then prove each family positive as a polynomial inequality in the index parameters, verified symbolically and in Lean, using the closed form E(n,k)=sum_j (-1)^j C(n+1,j)(k+1-j)^n.",
+    "Use a Lindström–Gessel–Viennot or planar-network construction. The recurrence E(n,k)=(k+1)E(n-1,k)+(n-k+1)E(n-1,k-1) is a weighted path recursion with row-dependent weights, so try to factor the triangle as a product of bidiagonal totally nonnegative matrices, as in the Stirling and reversed-Stirling cases. Then apply Cauchy–Binet. Even a partial factorization could cover order 5.",
+    "Use the real-rootedness and interlacing of the Eulerian polynomials A_n(x). Write the order-5 minors as Wronskian-like or Hankel-type determinants of sequences with Pólya-frequency properties, for example via the Brenti/Brändén PF-sequence and compatibility-of-polynomials machinery, and extend Mao's TP3 argument to order 4 and then 5 using computer algebra to find the needed sign certificates."
+  ]
+}

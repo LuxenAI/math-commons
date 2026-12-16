@@ -1,0 +1,2055 @@
+{
+ "item1_plucker": "PLUCKER seed=1215 checks=10350 nonzero_lhs=9701 fails=0",
+ "item2_step2": "STEP2 seed 7 {'samples': 530, 'id_fail': 0, 'region_fail': 0, 'sign_fail': 0, 'chain_fail': 0, 'Kneg': 0}",
+ "item2_step4": "STEP4 seed 5 {'samples': 1304, 'by_n0': {3: 258, 2: 386, 1: 540, 4: 113, 5: 39, 6: 13, 7: 1}, 'id_fail': 0, 'region_fail': 0, 'sign_fail': 0, 'C_region_fail': 0}",
+ "item3_leadterm": "LEADTERM seed 3 cases 59 fails 0",
+ "chains_1d_exact": {
+  "3,4": [
+   {
+    "level": [
+     3,
+     4
+    ],
+    "ECT_ok": true,
+    "ECT_fail_k": [],
+    "C_N1_ok": true,
+    "C_confluent_ok": true
+   },
+   {
+    "level": [
+     2,
+     5
+    ],
+    "ECT_ok": true,
+    "ECT_fail_k": [],
+    "C_N1_ok": true,
+    "C_confluent_ok": true
+   }
+  ],
+  "4,5": [
+   {
+    "level": [
+     4,
+     5
+    ],
+    "ECT_ok": true,
+    "ECT_fail_k": [],
+    "C_N1_ok": true,
+    "C_confluent_ok": true
+   },
+   {
+    "level": [
+     3,
+     6
+    ],
+    "ECT_ok": true,
+    "ECT_fail_k": [],
+    "C_N1_ok": true,
+    "C_confluent_ok": true
+   },
+   {
+    "level": [
+     2,
+     7
+    ],
+    "ECT_ok": true,
+    "ECT_fail_k": [],
+    "C_N1_ok": true,
+    "C_confluent_ok": true
+   }
+  ],
+  "5,6": [
+   {
+    "level": [
+     5,
+     6
+    ],
+    "ECT_ok": false,
+    "ECT_fail_k": [
+     5
+    ],
+    "C_N1_ok": true,
+    "C_confluent_ok": true
+   },
+   {
+    "level": [
+     4,
+     7
+    ],
+    "ECT_ok": true,
+    "ECT_fail_k": [],
+    "C_N1_ok": true,
+    "C_confluent_ok": true
+   },
+   {
+    "level": [
+     3,
+     8
+    ],
+    "ECT_ok": true,
+    "ECT_fail_k": [],
+    "C_N1_ok": true,
+    "C_confluent_ok": true
+   },
+   {
+    "level": [
+     2,
+     9
+    ],
+    "ECT_ok": true,
+    "ECT_fail_k": [],
+    "C_N1_ok": true,
+    "C_confluent_ok": true
+   }
+  ],
+  "5,7": [
+   {
+    "level": [
+     5,
+     7
+    ],
+    "ECT_ok": true,
+    "ECT_fail_k": [],
+    "C_N1_ok": true,
+    "C_confluent_ok": true
+   },
+   {
+    "level": [
+     4,
+     8
+    ],
+    "ECT_ok": true,
+    "ECT_fail_k": [],
+    "C_N1_ok": true,
+    "C_confluent_ok": true
+   },
+   {
+    "level": [
+     3,
+     9
+    ],
+    "ECT_ok": true,
+    "ECT_fail_k": [],
+    "C_N1_ok": true,
+    "C_confluent_ok": true
+   },
+   {
+    "level": [
+     2,
+     10
+    ],
+    "ECT_ok": true,
+    "ECT_fail_k": [],
+    "C_N1_ok": true,
+    "C_confluent_ok": true
+   }
+  ],
+  "6,7": [
+   {
+    "level": [
+     6,
+     7
+    ],
+    "ECT_ok": false,
+    "ECT_fail_k": [
+     6
+    ],
+    "C_N1_ok": true,
+    "C_confluent_ok": true
+   },
+   {
+    "level": [
+     5,
+     8
+    ],
+    "ECT_ok": true,
+    "ECT_fail_k": [],
+    "C_N1_ok": true,
+    "C_confluent_ok": true
+   },
+   {
+    "level": [
+     4,
+     9
+    ],
+    "ECT_ok": true,
+    "ECT_fail_k": [],
+    "C_N1_ok": true,
+    "C_confluent_ok": true
+   },
+   {
+    "level": [
+     3,
+     10
+    ],
+    "ECT_ok": true,
+    "ECT_fail_k": [],
+    "C_N1_ok": true,
+    "C_confluent_ok": true
+   },
+   {
+    "level": [
+     2,
+     11
+    ],
+    "ECT_ok": true,
+    "ECT_fail_k": [],
+    "C_N1_ok": true,
+    "C_confluent_ok": true
+   }
+  ],
+  "6,8": [
+   {
+    "level": [
+     6,
+     8
+    ],
+    "ECT_ok": true,
+    "ECT_fail_k": [],
+    "C_N1_ok": true,
+    "C_confluent_ok": true
+   },
+   {
+    "level": [
+     5,
+     9
+    ],
+    "ECT_ok": true,
+    "ECT_fail_k": [],
+    "C_N1_ok": true,
+    "C_confluent_ok": true
+   },
+   {
+    "level": [
+     4,
+     10
+    ],
+    "ECT_ok": true,
+    "ECT_fail_k": [],
+    "C_N1_ok": true,
+    "C_confluent_ok": true
+   },
+   {
+    "level": [
+     3,
+     11
+    ],
+    "ECT_ok": true,
+    "ECT_fail_k": [],
+    "C_N1_ok": true,
+    "C_confluent_ok": true
+   },
+   {
+    "level": [
+     2,
+     12
+    ],
+    "ECT_ok": true,
+    "ECT_fail_k": [],
+    "C_N1_ok": true,
+    "C_confluent_ok": true
+   }
+  ],
+  "7,8": [
+   {
+    "level": [
+     7,
+     8
+    ],
+    "ECT_ok": false,
+    "ECT_fail_k": [
+     7
+    ],
+    "C_N1_ok": true,
+    "C_confluent_ok": true
+   },
+   {
+    "level": [
+     6,
+     9
+    ],
+    "ECT_ok": true,
+    "ECT_fail_k": [],
+    "C_N1_ok": true,
+    "C_confluent_ok": true
+   },
+   {
+    "level": [
+     5,
+     10
+    ],
+    "ECT_ok": true,
+    "ECT_fail_k": [],
+    "C_N1_ok": true,
+    "C_confluent_ok": true
+   },
+   {
+    "level": [
+     4,
+     11
+    ],
+    "ECT_ok": true,
+    "ECT_fail_k": [],
+    "C_N1_ok": true,
+    "C_confluent_ok": true
+   },
+   {
+    "level": [
+     3,
+     12
+    ],
+    "ECT_ok": true,
+    "ECT_fail_k": [],
+    "C_N1_ok": true,
+    "C_confluent_ok": true
+   },
+   {
+    "level": [
+     2,
+     13
+    ],
+    "ECT_ok": true,
+    "ECT_fail_k": [],
+    "C_N1_ok": true,
+    "C_confluent_ok": true
+   }
+  ],
+  "7,9": [
+   {
+    "level": [
+     7,
+     9
+    ],
+    "ECT_ok": false,
+    "ECT_fail_k": [
+     7
+    ],
+    "C_N1_ok": true,
+    "C_confluent_ok": true
+   },
+   {
+    "level": [
+     6,
+     10
+    ],
+    "ECT_ok": true,
+    "ECT_fail_k": [],
+    "C_N1_ok": true,
+    "C_confluent_ok": true
+   },
+   {
+    "level": [
+     5,
+     11
+    ],
+    "ECT_ok": true,
+    "ECT_fail_k": [],
+    "C_N1_ok": true,
+    "C_confluent_ok": true
+   },
+   {
+    "level": [
+     4,
+     12
+    ],
+    "ECT_ok": true,
+    "ECT_fail_k": [],
+    "C_N1_ok": true,
+    "C_confluent_ok": true
+   },
+   {
+    "level": [
+     3,
+     13
+    ],
+    "ECT_ok": true,
+    "ECT_fail_k": [],
+    "C_N1_ok": true,
+    "C_confluent_ok": true
+   },
+   {
+    "level": [
+     2,
+     14
+    ],
+    "ECT_ok": true,
+    "ECT_fail_k": [],
+    "C_N1_ok": true,
+    "C_confluent_ok": true
+   }
+  ],
+  "7,10": [
+   {
+    "level": [
+     7,
+     10
+    ],
+    "ECT_ok": false,
+    "ECT_fail_k": [
+     7
+    ],
+    "C_N1_ok": true,
+    "C_confluent_ok": true
+   },
+   {
+    "level": [
+     6,
+     11
+    ],
+    "ECT_ok": true,
+    "ECT_fail_k": [],
+    "C_N1_ok": true,
+    "C_confluent_ok": true
+   },
+   {
+    "level": [
+     5,
+     12
+    ],
+    "ECT_ok": true,
+    "ECT_fail_k": [],
+    "C_N1_ok": true,
+    "C_confluent_ok": true
+   },
+   {
+    "level": [
+     4,
+     13
+    ],
+    "ECT_ok": true,
+    "ECT_fail_k": [],
+    "C_N1_ok": true,
+    "C_confluent_ok": true
+   },
+   {
+    "level": [
+     3,
+     14
+    ],
+    "ECT_ok": true,
+    "ECT_fail_k": [],
+    "C_N1_ok": true,
+    "C_confluent_ok": true
+   },
+   {
+    "level": [
+     2,
+     15
+    ],
+    "ECT_ok": true,
+    "ECT_fail_k": [],
+    "C_N1_ok": true,
+    "C_confluent_ok": true
+   }
+  ],
+  "7,11": [
+   {
+    "level": [
+     7,
+     11
+    ],
+    "ECT_ok": true,
+    "ECT_fail_k": [],
+    "C_N1_ok": true,
+    "C_confluent_ok": true
+   },
+   {
+    "level": [
+     6,
+     12
+    ],
+    "ECT_ok": true,
+    "ECT_fail_k": [],
+    "C_N1_ok": true,
+    "C_confluent_ok": true
+   },
+   {
+    "level": [
+     5,
+     13
+    ],
+    "ECT_ok": true,
+    "ECT_fail_k": [],
+    "C_N1_ok": true,
+    "C_confluent_ok": true
+   },
+   {
+    "level": [
+     4,
+     14
+    ],
+    "ECT_ok": true,
+    "ECT_fail_k": [],
+    "C_N1_ok": true,
+    "C_confluent_ok": true
+   },
+   {
+    "level": [
+     3,
+     15
+    ],
+    "ECT_ok": true,
+    "ECT_fail_k": [],
+    "C_N1_ok": true,
+    "C_confluent_ok": true
+   },
+   {
+    "level": [
+     2,
+     16
+    ],
+    "ECT_ok": true,
+    "ECT_fail_k": [],
+    "C_N1_ok": true,
+    "C_confluent_ok": true
+   }
+  ],
+  "8,9": [
+   {
+    "level": [
+     8,
+     9
+    ],
+    "ECT_ok": false,
+    "ECT_fail_k": [
+     7,
+     8
+    ],
+    "C_N1_ok": true,
+    "C_confluent_ok": true
+   },
+   {
+    "level": [
+     7,
+     10
+    ],
+    "ECT_ok": false,
+    "ECT_fail_k": [
+     7
+    ],
+    "C_N1_ok": true,
+    "C_confluent_ok": true
+   },
+   {
+    "level": [
+     6,
+     11
+    ],
+    "ECT_ok": true,
+    "ECT_fail_k": [],
+    "C_N1_ok": true,
+    "C_confluent_ok": true
+   },
+   {
+    "level": [
+     5,
+     12
+    ],
+    "ECT_ok": true,
+    "ECT_fail_k": [],
+    "C_N1_ok": true,
+    "C_confluent_ok": true
+   },
+   {
+    "level": [
+     4,
+     13
+    ],
+    "ECT_ok": true,
+    "ECT_fail_k": [],
+    "C_N1_ok": true,
+    "C_confluent_ok": true
+   },
+   {
+    "level": [
+     3,
+     14
+    ],
+    "ECT_ok": true,
+    "ECT_fail_k": [],
+    "C_N1_ok": true,
+    "C_confluent_ok": true
+   },
+   {
+    "level": [
+     2,
+     15
+    ],
+    "ECT_ok": true,
+    "ECT_fail_k": [],
+    "C_N1_ok": true,
+    "C_confluent_ok": true
+   }
+  ],
+  "8,10": [
+   {
+    "level": [
+     8,
+     10
+    ],
+    "ECT_ok": false,
+    "ECT_fail_k": [
+     7,
+     8
+    ],
+    "C_N1_ok": true,
+    "C_confluent_ok": true
+   },
+   {
+    "level": [
+     7,
+     11
+    ],
+    "ECT_ok": true,
+    "ECT_fail_k": [],
+    "C_N1_ok": true,
+    "C_confluent_ok": true
+   },
+   {
+    "level": [
+     6,
+     12
+    ],
+    "ECT_ok": true,
+    "ECT_fail_k": [],
+    "C_N1_ok": true,
+    "C_confluent_ok": true
+   },
+   {
+    "level": [
+     5,
+     13
+    ],
+    "ECT_ok": true,
+    "ECT_fail_k": [],
+    "C_N1_ok": true,
+    "C_confluent_ok": true
+   },
+   {
+    "level": [
+     4,
+     14
+    ],
+    "ECT_ok": true,
+    "ECT_fail_k": [],
+    "C_N1_ok": true,
+    "C_confluent_ok": true
+   },
+   {
+    "level": [
+     3,
+     15
+    ],
+    "ECT_ok": true,
+    "ECT_fail_k": [],
+    "C_N1_ok": true,
+    "C_confluent_ok": true
+   },
+   {
+    "level": [
+     2,
+     16
+    ],
+    "ECT_ok": true,
+    "ECT_fail_k": [],
+    "C_N1_ok": true,
+    "C_confluent_ok": true
+   }
+  ],
+  "8,11": [
+   {
+    "level": [
+     8,
+     11
+    ],
+    "ECT_ok": false,
+    "ECT_fail_k": [
+     8
+    ],
+    "C_N1_ok": true,
+    "C_confluent_ok": true
+   },
+   {
+    "level": [
+     7,
+     12
+    ],
+    "ECT_ok": true,
+    "ECT_fail_k": [],
+    "C_N1_ok": true,
+    "C_confluent_ok": true
+   },
+   {
+    "level": [
+     6,
+     13
+    ],
+    "ECT_ok": true,
+    "ECT_fail_k": [],
+    "C_N1_ok": true,
+    "C_confluent_ok": true
+   },
+   {
+    "level": [
+     5,
+     14
+    ],
+    "ECT_ok": true,
+    "ECT_fail_k": [],
+    "C_N1_ok": true,
+    "C_confluent_ok": true
+   },
+   {
+    "level": [
+     4,
+     15
+    ],
+    "ECT_ok": true,
+    "ECT_fail_k": [],
+    "C_N1_ok": true,
+    "C_confluent_ok": true
+   },
+   {
+    "level": [
+     3,
+     16
+    ],
+    "ECT_ok": true,
+    "ECT_fail_k": [],
+    "C_N1_ok": true,
+    "C_confluent_ok": true
+   },
+   {
+    "level": [
+     2,
+     17
+    ],
+    "ECT_ok": true,
+    "ECT_fail_k": [],
+    "C_N1_ok": true,
+    "C_confluent_ok": true
+   }
+  ],
+  "8,12": [
+   {
+    "level": [
+     8,
+     12
+    ],
+    "ECT_ok": false,
+    "ECT_fail_k": [
+     8
+    ],
+    "C_N1_ok": true,
+    "C_confluent_ok": true
+   },
+   {
+    "level": [
+     7,
+     13
+    ],
+    "ECT_ok": true,
+    "ECT_fail_k": [],
+    "C_N1_ok": true,
+    "C_confluent_ok": true
+   },
+   {
+    "level": [
+     6,
+     14
+    ],
+    "ECT_ok": true,
+    "ECT_fail_k": [],
+    "C_N1_ok": true,
+    "C_confluent_ok": true
+   },
+   {
+    "level": [
+     5,
+     15
+    ],
+    "ECT_ok": true,
+    "ECT_fail_k": [],
+    "C_N1_ok": true,
+    "C_confluent_ok": true
+   },
+   {
+    "level": [
+     4,
+     16
+    ],
+    "ECT_ok": true,
+    "ECT_fail_k": [],
+    "C_N1_ok": true,
+    "C_confluent_ok": true
+   },
+   {
+    "level": [
+     3,
+     17
+    ],
+    "ECT_ok": true,
+    "ECT_fail_k": [],
+    "C_N1_ok": true,
+    "C_confluent_ok": true
+   },
+   {
+    "level": [
+     2,
+     18
+    ],
+    "ECT_ok": true,
+    "ECT_fail_k": [],
+    "C_N1_ok": true,
+    "C_confluent_ok": true
+   }
+  ],
+  "8,13": [
+   {
+    "level": [
+     8,
+     13
+    ],
+    "ECT_ok": true,
+    "ECT_fail_k": [],
+    "C_N1_ok": true,
+    "C_confluent_ok": true
+   },
+   {
+    "level": [
+     7,
+     14
+    ],
+    "ECT_ok": true,
+    "ECT_fail_k": [],
+    "C_N1_ok": true,
+    "C_confluent_ok": true
+   },
+   {
+    "level": [
+     6,
+     15
+    ],
+    "ECT_ok": true,
+    "ECT_fail_k": [],
+    "C_N1_ok": true,
+    "C_confluent_ok": true
+   },
+   {
+    "level": [
+     5,
+     16
+    ],
+    "ECT_ok": true,
+    "ECT_fail_k": [],
+    "C_N1_ok": true,
+    "C_confluent_ok": true
+   },
+   {
+    "level": [
+     4,
+     17
+    ],
+    "ECT_ok": true,
+    "ECT_fail_k": [],
+    "C_N1_ok": true,
+    "C_confluent_ok": true
+   },
+   {
+    "level": [
+     3,
+     18
+    ],
+    "ECT_ok": true,
+    "ECT_fail_k": [],
+    "C_N1_ok": true,
+    "C_confluent_ok": true
+   },
+   {
+    "level": [
+     2,
+     19
+    ],
+    "ECT_ok": true,
+    "ECT_fail_k": [],
+    "C_N1_ok": true,
+    "C_confluent_ok": true
+   }
+  ]
+ },
+ "item4_negative_controls": [
+  {
+   "m": 5,
+   "a": 6,
+   "source": "hunter/witnesses_final.json",
+   "K_negative": true,
+   "n0": 5,
+   "N": 0,
+   "failing": [
+    [
+     5,
+     "95/64",
+     -1.4354048919143136e-14
+    ]
+   ]
+  },
+  {
+   "m": 6,
+   "a": 7,
+   "source": "hunter/witnesses_final.json",
+   "K_negative": true,
+   "n0": 6,
+   "N": 0,
+   "failing": [
+    [
+     6,
+     "27/16",
+     -1.6361436941245112e-19
+    ]
+   ]
+  },
+  {
+   "m": 7,
+   "a": 8,
+   "source": "hunter/witnesses_final.json",
+   "K_negative": true,
+   "n0": 7,
+   "N": 0,
+   "failing": [
+    [
+     7,
+     "61/32",
+     -1.1638252281696869e-26
+    ]
+   ]
+  },
+  {
+   "m": 7,
+   "a": 9,
+   "source": "hunter/witnesses_final.json",
+   "K_negative": true,
+   "n0": 7,
+   "N": 0,
+   "failing": [
+    [
+     7,
+     "137/64",
+     -3.62826692211191e-29
+    ]
+   ]
+  },
+  {
+   "m": 7,
+   "a": 10,
+   "source": "hunter/witnesses_final.json",
+   "K_negative": true,
+   "n0": 7,
+   "N": 0,
+   "failing": [
+    [
+     7,
+     "143/64",
+     -3.049878014270256e-34
+    ]
+   ]
+  },
+  {
+   "m": 8,
+   "a": 12,
+   "source": "theory/counterex.txt",
+   "K_negative": true,
+   "n0": 8,
+   "N": 0,
+   "failing": [
+    [
+     8,
+     "161/64",
+     -2.4077685598634995e-48
+    ]
+   ]
+  },
+  {
+   "m": 8,
+   "a": 9,
+   "source": "constructed here: cluster of 7 points at x=137/64 spacing h=1/100, closure (i) to m=8",
+   "K_negative": true,
+   "n0": 7,
+   "N": 1,
+   "failing": [
+    [
+     7,
+     "137/64",
+     -3.62826692211191e-29
+    ],
+    [
+     8,
+     "85/64",
+     -8.109748465258658e-51
+    ]
+   ]
+  },
+  {
+   "m": 8,
+   "a": 10,
+   "source": "constructed here: cluster of 7 points at x=143/64 spacing h=1/100, closure (i) to m=8",
+   "K_negative": true,
+   "n0": 7,
+   "N": 1,
+   "failing": [
+    [
+     7,
+     "143/64",
+     -3.049878014270256e-34
+    ],
+    [
+     8,
+     "147/64",
+     -1.0891461633573166e-38
+    ]
+   ]
+  },
+  {
+   "m": 8,
+   "a": 11,
+   "source": "constructed here: cluster of 8 points at x=153/64 spacing h=1/100, closure (i) to m=8",
+   "K_negative": true,
+   "n0": 8,
+   "N": 0,
+   "failing": [
+    [
+     8,
+     "153/64",
+     -1.540525774157702e-43
+    ]
+   ]
+  },
+  {
+   "m": 9,
+   "a": 10,
+   "source": "constructed here: cluster of 7 points at x=143/64 spacing h=1/100, closure (i) to m=9",
+   "K_negative": true,
+   "n0": 7,
+   "N": 2,
+   "failing": [
+    [
+     7,
+     "143/64",
+     -3.049878014270256e-34
+    ],
+    [
+     8,
+     "147/64",
+     -1.0891461633573166e-38
+    ],
+    [
+     9,
+     "23/16",
+     -3.8671504617639104e-62
+    ]
+   ]
+  },
+  {
+   "m": 9,
+   "a": 11,
+   "source": "constructed here: cluster of 8 points at x=153/64 spacing h=1/100, closure (i) to m=9",
+   "K_negative": true,
+   "n0": 8,
+   "N": 1,
+   "failing": [
+    [
+     8,
+     "153/64",
+     -1.540525774157702e-43
+    ],
+    [
+     9,
+     "215/64",
+     -4.155835101750282e-36
+    ]
+   ]
+  },
+  {
+   "m": 9,
+   "a": 12,
+   "source": "constructed here: cluster of 8 points at x=161/64 spacing h=1/100, closure (i) to m=9",
+   "K_negative": true,
+   "n0": 8,
+   "N": 1,
+   "failing": [
+    [
+     8,
+     "161/64",
+     -2.4077685598634995e-48
+    ],
+    [
+     9,
+     "83/32",
+     -1.0831984379195337e-54
+    ]
+   ]
+  },
+  {
+   "m": 9,
+   "a": 13,
+   "source": "constructed here: cluster of 9 points at x=43/16 spacing h=1/100, closure (i) to m=9",
+   "K_negative": true,
+   "n0": 9,
+   "N": 0,
+   "failing": [
+    [
+     9,
+     "43/16",
+     -3.8583678479925624e-60
+    ]
+   ]
+  },
+  {
+   "m": 9,
+   "a": 14,
+   "source": "constructed here: cluster of 9 points at x=181/64 spacing h=1/100, closure (i) to m=9",
+   "K_negative": true,
+   "n0": 9,
+   "N": 0,
+   "failing": [
+    [
+     9,
+     "181/64",
+     -4.613899540582072e-65
+    ]
+   ]
+  },
+  {
+   "m": 10,
+   "a": 11,
+   "source": "constructed here: cluster of 8 points at x=153/64 spacing h=1/100, closure (i) to m=10",
+   "K_negative": true,
+   "n0": 8,
+   "N": 2,
+   "failing": [
+    [
+     8,
+     "153/64",
+     -1.540525774157702e-43
+    ],
+    [
+     9,
+     "215/64",
+     -4.155835101750282e-36
+    ],
+    [
+     10,
+     "99/64",
+     -1.4041199493959613e-77
+    ]
+   ]
+  },
+  {
+   "m": 10,
+   "a": 12,
+   "source": "constructed here: cluster of 8 points at x=161/64 spacing h=1/100, closure (i) to m=10",
+   "K_negative": true,
+   "n0": 8,
+   "N": 2,
+   "failing": [
+    [
+     8,
+     "161/64",
+     -2.4077685598634995e-48
+    ],
+    [
+     9,
+     "83/32",
+     -1.0831984379195337e-54
+    ],
+    [
+     10,
+     "57/16",
+     -3.0700699476143823e-46
+    ]
+   ]
+  },
+  {
+   "m": 10,
+   "a": 13,
+   "source": "constructed here: cluster of 9 points at x=43/16 spacing h=1/100, closure (i) to m=10",
+   "K_negative": true,
+   "n0": 9,
+   "N": 1,
+   "failing": [
+    [
+     9,
+     "43/16",
+     -3.8583678479925624e-60
+    ],
+    [
+     10,
+     "117/32",
+     -1.0972665880270144e-51
+    ]
+   ]
+  },
+  {
+   "m": 10,
+   "a": 14,
+   "source": "constructed here: cluster of 9 points at x=181/64 spacing h=1/100, closure (i) to m=10",
+   "K_negative": true,
+   "n0": 9,
+   "N": 1,
+   "failing": [
+    [
+     9,
+     "181/64",
+     -4.613899540582072e-65
+    ],
+    [
+     10,
+     "187/64",
+     -1.2188608583866914e-72
+    ]
+   ]
+  },
+  {
+   "m": 10,
+   "a": 15,
+   "source": "constructed here: cluster of 10 points at x=193/64 spacing h=1/500, closure (i) to m=10",
+   "K_negative": true,
+   "n0": 10,
+   "N": 0,
+   "failing": [
+    [
+     10,
+     "193/64",
+     -1.2586319099253378e-78
+    ]
+   ]
+  },
+  {
+   "m": 10,
+   "a": 16,
+   "source": "constructed here: cluster of 10 points at x=201/64 spacing h=1/100, closure (i) to m=10",
+   "K_negative": true,
+   "n0": 10,
+   "N": 0,
+   "failing": [
+    [
+     10,
+     "201/64",
+     -2.3258527201431003e-84
+    ]
+   ]
+  }
+ ],
+ "item4_all_consistent": true,
+ "C_multivariable_sampling": {
+  "[5, 7] n0=3": {
+   "seed": 20261215,
+   "samples": 20000,
+   "nonpositive": 0
+  },
+  "[6, 8] n0=3": {
+   "seed": 20261215,
+   "samples": 20000,
+   "nonpositive": 0
+  },
+  "[6, 8] n0=4": {
+   "seed": 20261215,
+   "samples": 20000,
+   "nonpositive": 0
+  },
+  "[5, 9] n0=3": {
+   "seed": 20261215,
+   "samples": 20000,
+   "nonpositive": 0
+  },
+  "[7, 11] n0=3": {
+   "seed": 99,
+   "samples": 20000,
+   "nonpositive": 0
+  },
+  "[7, 11] n0=4": {
+   "seed": 99,
+   "samples": 20000,
+   "nonpositive": 0
+  },
+  "[7, 11] n0=5": {
+   "seed": 99,
+   "samples": 20000,
+   "nonpositive": 0
+  },
+  "[6, 12] n0=3": {
+   "seed": 99,
+   "samples": 20000,
+   "nonpositive": 0
+  },
+  "[6, 12] n0=4": {
+   "seed": 99,
+   "samples": 20000,
+   "nonpositive": 0
+  },
+  "[5, 13] n0=3": {
+   "seed": 99,
+   "samples": 20000,
+   "nonpositive": 0
+  },
+  "[8, 13] n0=3": {
+   "seed": 99,
+   "samples": 20000,
+   "nonpositive": 0
+  },
+  "[8, 13] n0=4": {
+   "seed": 99,
+   "samples": 20000,
+   "nonpositive": 0
+  },
+  "[8, 13] n0=5": {
+   "seed": 99,
+   "samples": 20000,
+   "nonpositive": 0
+  },
+  "[8, 13] n0=6": {
+   "seed": 99,
+   "samples": 20000,
+   "nonpositive": 0
+  },
+  "[7, 14] n0=3": {
+   "seed": 99,
+   "samples": 20000,
+   "nonpositive": 0
+  },
+  "[7, 14] n0=4": {
+   "seed": 99,
+   "samples": 20000,
+   "nonpositive": 0
+  },
+  "[7, 14] n0=5": {
+   "seed": 99,
+   "samples": 20000,
+   "nonpositive": 0
+  },
+  "[6, 15] n0=3": {
+   "seed": 99,
+   "samples": 20000,
+   "nonpositive": 0
+  },
+  "[6, 15] n0=4": {
+   "seed": 99,
+   "samples": 20000,
+   "nonpositive": 0
+  },
+  "[5, 16] n0=3": {
+   "seed": 99,
+   "samples": 20000,
+   "nonpositive": 0
+  }
+ },
+ "C_faces_and_lattice": {
+  "[5, 7] n0=3": {
+   "face_samples": 6000,
+   "face_nonpositive": 0,
+   "lattice_points": 7632,
+   "lattice_step": "1/32",
+   "lattice_nonpositive": 0
+  },
+  "[6, 8] n0=3": {
+   "face_samples": 12000,
+   "face_nonpositive": 0,
+   "lattice_points": 8648,
+   "lattice_step": "1/8",
+   "lattice_nonpositive": 0
+  },
+  "[6, 8] n0=4": {
+   "face_samples": 6000,
+   "face_nonpositive": 0,
+   "lattice_points": 12224,
+   "lattice_step": "1/32",
+   "lattice_nonpositive": 0
+  },
+  "[5, 9] n0=3": {
+   "face_samples": 6000,
+   "face_nonpositive": 0,
+   "lattice_points": 7632,
+   "lattice_step": "1/32",
+   "lattice_nonpositive": 0
+  },
+  "[7, 11] n0=3": {
+   "face_samples": 24000,
+   "face_nonpositive": 0,
+   "lattice_points": 8775,
+   "lattice_step": "1/4",
+   "lattice_nonpositive": 0
+  },
+  "[7, 11] n0=4": {
+   "face_samples": 12000,
+   "face_nonpositive": 0,
+   "lattice_points": 15840,
+   "lattice_step": "1/8",
+   "lattice_nonpositive": 0
+  },
+  "[7, 11] n0=5": {
+   "face_samples": 6000,
+   "face_nonpositive": 0,
+   "lattice_points": 17840,
+   "lattice_step": "1/32",
+   "lattice_nonpositive": 0
+  },
+  "[6, 12] n0=3": {
+   "face_samples": 12000,
+   "face_nonpositive": 0,
+   "lattice_points": 8648,
+   "lattice_step": "1/8",
+   "lattice_nonpositive": 0
+  },
+  "[6, 12] n0=4": {
+   "face_samples": 6000,
+   "face_nonpositive": 0,
+   "lattice_points": 12224,
+   "lattice_step": "1/32",
+   "lattice_nonpositive": 0
+  },
+  "[5, 13] n0=3": {
+   "face_samples": 6000,
+   "face_nonpositive": 0,
+   "lattice_points": 7632,
+   "lattice_step": "1/32",
+   "lattice_nonpositive": 0
+  },
+  "[8, 13] n0=3": {
+   "face_samples": 32000,
+   "face_nonpositive": 0,
+   "lattice_points": 1638,
+   "lattice_step": "1/2",
+   "lattice_nonpositive": 0
+  },
+  "[8, 13] n0=4": {
+   "face_samples": 16000,
+   "face_nonpositive": 0,
+   "lattice_points": 17980,
+   "lattice_step": "1/4",
+   "lattice_nonpositive": 0
+  },
+  "[8, 13] n0=5": {
+   "face_samples": 8000,
+   "face_nonpositive": 0,
+   "lattice_points": 26040,
+   "lattice_step": "1/8",
+   "lattice_nonpositive": 0
+  },
+  "[8, 13] n0=6": {
+   "face_samples": 4000,
+   "face_nonpositive": 0,
+   "lattice_points": 24480,
+   "lattice_step": "1/32",
+   "lattice_nonpositive": 0
+  },
+  "[7, 14] n0=3": {
+   "face_samples": 16000,
+   "face_nonpositive": 0,
+   "lattice_points": 8775,
+   "lattice_step": "1/4",
+   "lattice_nonpositive": 0
+  },
+  "[7, 14] n0=4": {
+   "face_samples": 8000,
+   "face_nonpositive": 0,
+   "lattice_points": 15840,
+   "lattice_step": "1/8",
+   "lattice_nonpositive": 0
+  },
+  "[7, 14] n0=5": {
+   "face_samples": 4000,
+   "face_nonpositive": 0,
+   "lattice_points": 17840,
+   "lattice_step": "1/32",
+   "lattice_nonpositive": 0
+  },
+  "[6, 15] n0=3": {
+   "face_samples": 8000,
+   "face_nonpositive": 0,
+   "lattice_points": 8648,
+   "lattice_step": "1/8",
+   "lattice_nonpositive": 0
+  },
+  "[6, 15] n0=4": {
+   "face_samples": 4000,
+   "face_nonpositive": 0,
+   "lattice_points": 12224,
+   "lattice_step": "1/32",
+   "lattice_nonpositive": 0
+  },
+  "[5, 16] n0=3": {
+   "face_samples": 4000,
+   "face_nonpositive": 0,
+   "lattice_points": 7632,
+   "lattice_step": "1/32",
+   "lattice_nonpositive": 0
+  }
+ },
+ "bernstein_1d_crosscheck": {
+  "5,7": {
+   "items": 12,
+   "all_ok": true
+  },
+  "6,8": {
+   "items": 18,
+   "all_ok": true
+  },
+  "7,11": {
+   "items": 25,
+   "all_ok": true
+  },
+  "8,13": {
+   "items": 33,
+   "all_ok": true
+  }
+ },
+ "direct_conclusion_sampling": [
+  {
+   "m": 5,
+   "a": 7,
+   "seed": 424242,
+   "tested_in_omega_open": 13863,
+   "K_nonpositive": 0
+  },
+  {
+   "m": 6,
+   "a": 8,
+   "seed": 424242,
+   "tested_in_omega_open": 13859,
+   "K_nonpositive": 0
+  },
+  {
+   "m": 7,
+   "a": 11,
+   "seed": 424242,
+   "tested_in_omega_open": 13859,
+   "K_nonpositive": 0
+  },
+  {
+   "m": 8,
+   "a": 13,
+   "seed": 424242,
+   "tested_in_omega_open": 13813,
+   "K_nonpositive": 0
+  },
+  {
+   "m": 5,
+   "a": 7,
+   "seed": 777,
+   "tested_in_omega_open": 49558,
+   "K_nonpositive": 0
+  },
+  {
+   "m": 6,
+   "a": 8,
+   "seed": 777,
+   "tested_in_omega_open": 49515,
+   "K_nonpositive": 0
+  },
+  {
+   "m": 7,
+   "a": 11,
+   "seed": 777,
+   "tested_in_omega_open": 49435,
+   "K_nonpositive": 0
+  },
+  {
+   "m": 8,
+   "a": 13,
+   "seed": 777,
+   "tested_in_omega_open": 49404,
+   "K_nonpositive": 0
+  }
+ ],
+ "top_wronskian_margin": [
+  {
+   "m": 5,
+   "a": 6,
+   "min_rho": -0.09390026730325376,
+   "argmin_x": "95/64"
+  },
+  {
+   "m": 5,
+   "a": 7,
+   "min_rho": 0.27773632251460156,
+   "argmin_x": "319/128"
+  },
+  {
+   "m": 6,
+   "a": 7,
+   "min_rho": -3.4594043180646343,
+   "argmin_x": "215/128"
+  },
+  {
+   "m": 6,
+   "a": 8,
+   "min_rho": 0.1027868784601404,
+   "argmin_x": "879/256"
+  },
+  {
+   "m": 7,
+   "a": 10,
+   "min_rho": -0.029103403999440357,
+   "argmin_x": "571/256"
+  },
+  {
+   "m": 7,
+   "a": 11,
+   "min_rho": 0.0017561159365006725,
+   "argmin_x": "1177/256"
+  },
+  {
+   "m": 8,
+   "a": 12,
+   "min_rho": -0.05925318544599484,
+   "argmin_x": "161/64"
+  },
+  {
+   "m": 8,
+   "a": 13,
+   "min_rho": 3.9145263542509266e-05,
+   "argmin_x": "331/64"
+  }
+ ],
+ "sharp_m9_m10_grid": [
+  {
+   "m": 9,
+   "a": 14,
+   "grid": "j+i/32, i=1..31, plus knots 1..13",
+   "by_k": [
+    [
+     2,
+     0,
+     0.3311551789445275
+    ],
+    [
+     3,
+     0,
+     0.06403720280668342
+    ],
+    [
+     4,
+     0,
+     0.00968264868194199
+    ],
+    [
+     5,
+     0,
+     0.0013767814458675353
+    ],
+    [
+     6,
+     0,
+     0.0002093815781029937
+    ],
+    [
+     7,
+     0,
+     3.749320590476512e-05
+    ],
+    [
+     8,
+     0,
+     8.532618694133368e-06
+    ],
+    [
+     9,
+     5,
+     -0.022617879631301428
+    ]
+   ]
+  },
+  {
+   "m": 9,
+   "a": 15,
+   "grid": "j+i/32, i=1..31, plus knots 1..14",
+   "by_k": [
+    [
+     2,
+     0,
+     0.3104402202488851
+    ],
+    [
+     3,
+     0,
+     0.053156767653399294
+    ],
+    [
+     4,
+     0,
+     0.006764065608887504
+    ],
+    [
+     5,
+     0,
+     0.0007731795053753125
+    ],
+    [
+     6,
+     0,
+     9.069399606198592e-05
+    ],
+    [
+     7,
+     0,
+     1.2056913059484327e-05
+    ],
+    [
+     8,
+     0,
+     1.9626308101893722e-06
+    ],
+    [
+     9,
+     0,
+     4.152572004014012e-07
+    ]
+   ]
+  },
+  {
+   "m": 10,
+   "a": 16,
+   "grid": "j+i/32, i=1..31, plus knots 1..15",
+   "by_k": [
+    [
+     2,
+     0,
+     0.29216393903937804
+    ],
+    [
+     3,
+     0,
+     0.044608646491827796
+    ],
+    [
+     4,
+     0,
+     0.00482217025182667
+    ],
+    [
+     5,
+     0,
+     0.00044817236171530413
+    ],
+    [
+     6,
+     0,
+     4.106566586440759e-05
+    ],
+    [
+     7,
+     0,
+     4.1093141942848125e-06
+    ],
+    [
+     8,
+     0,
+     4.860880974465928e-07
+    ],
+    [
+     9,
+     0,
+     7.226539954916634e-08
+    ],
+    [
+     10,
+     6,
+     -0.005470498798445428
+    ]
+   ]
+  },
+  {
+   "m": 10,
+   "a": 17,
+   "grid": "j+i/32, i=1..31, plus knots 1..16",
+   "by_k": [
+    [
+     2,
+     0,
+     0.27591887357782685
+    ],
+    [
+     3,
+     0,
+     0.037799082972501424
+    ],
+    [
+     4,
+     0,
+     0.0035005536965112757
+    ],
+    [
+     5,
+     0,
+     0.00026725672647303283
+    ],
+    [
+     6,
+     0,
+     1.935723024641607e-05
+    ],
+    [
+     7,
+     0,
+     1.4778405690392656e-06
+    ],
+    [
+     8,
+     0,
+     1.2912283246895432e-07
+    ],
+    [
+     9,
+     0,
+     1.379010553999559e-08
+    ],
+    [
+     10,
+     0,
+     1.900182471980242e-09
+    ]
+   ]
+  }
+ ],
+ "necessity_H_search_negative_levels": [
+  [
+   4,
+   3,
+   3,
+   4000,
+   false
+  ],
+  [
+   4,
+   4,
+   3,
+   4000,
+   false
+  ],
+  [
+   5,
+   4,
+   3,
+   4000,
+   false
+  ],
+  [
+   5,
+   4,
+   4,
+   4000,
+   false
+  ],
+  [
+   5,
+   5,
+   3,
+   4000,
+   false
+  ],
+  [
+   5,
+   5,
+   4,
+   4000,
+   false
+  ],
+  [
+   5,
+   6,
+   3,
+   4000,
+   false
+  ],
+  [
+   5,
+   6,
+   4,
+   4000,
+   false
+  ],
+  [
+   6,
+   5,
+   3,
+   4000,
+   false
+  ],
+  [
+   6,
+   5,
+   4,
+   4000,
+   false
+  ],
+  [
+   6,
+   5,
+   5,
+   4000,
+   false
+  ],
+  [
+   6,
+   6,
+   3,
+   4000,
+   false
+  ],
+  [
+   6,
+   6,
+   4,
+   4000,
+   false
+  ],
+  [
+   6,
+   6,
+   5,
+   4000,
+   false
+  ],
+  [
+   6,
+   7,
+   3,
+   4000,
+   false
+  ],
+  [
+   6,
+   7,
+   4,
+   4000,
+   false
+  ],
+  [
+   6,
+   7,
+   5,
+   4000,
+   false
+  ],
+  [
+   7,
+   6,
+   3,
+   4000,
+   false
+  ],
+  [
+   7,
+   6,
+   4,
+   4000,
+   false
+  ],
+  [
+   7,
+   6,
+   5,
+   4000,
+   false
+  ],
+  [
+   7,
+   6,
+   6,
+   4000,
+   false
+  ],
+  [
+   7,
+   7,
+   3,
+   4000,
+   false
+  ],
+  [
+   7,
+   7,
+   4,
+   4000,
+   false
+  ],
+  [
+   7,
+   7,
+   5,
+   4000,
+   false
+  ],
+  [
+   7,
+   7,
+   6,
+   4000,
+   false
+  ],
+  [
+   7,
+   8,
+   3,
+   4000,
+   false
+  ],
+  [
+   7,
+   8,
+   4,
+   4000,
+   false
+  ],
+  [
+   7,
+   8,
+   5,
+   4000,
+   false
+  ],
+  [
+   7,
+   8,
+   6,
+   4000,
+   false
+  ],
+  [
+   7,
+   10,
+   3,
+   4000,
+   false
+  ],
+  [
+   7,
+   10,
+   4,
+   4000,
+   false
+  ],
+  [
+   7,
+   10,
+   5,
+   4000,
+   false
+  ],
+  [
+   7,
+   10,
+   6,
+   4000,
+   false
+  ]
+ ],
+ "sympy_crosscheck": [
+  "(5,6) W_5(95/64) sympy=-1.435405e-14 matches=True",
+  "   K witness sympy=-1.444467e-30 matches=True",
+  "(6,7) W_6(27/16) sympy=-1.636144e-19 matches=True",
+  "   K witness sympy=-1.428448e-31 matches=True",
+  "(7,8) W_7(61/32) sympy=-1.163825e-26 matches=True",
+  "(7,9) W_7(137/64) sympy=-3.628267e-29 matches=True",
+  "(7,10) W_7(143/64) sympy=-3.049878e-34 matches=True"
+ ]
+}

@@ -1,0 +1,24 @@
+# ref_ect.py ../certs 14 26 --value-samples 2 ; start 2026-12-16T03:41:55Z
+ad286d9b7d6fcc9dbcbfefbd887c62020f677925e8479b27a54413895946e5a4  ref_ect.py
+[PASS] items r=14: ECT item list = (mu, theta+r-mu), mu=2..14; pass flags
+[PASS] ECT(2,38): W_1..W_2 > 0 on (0,38): 76 pieces, Bernstein leaves and knots  [0s]
+[PASS] ECT(3,37): W_1..W_3 > 0 on (0,37): 111 pieces, Bernstein leaves and knots  [0s]
+[PASS] ECT(4,36): W_1..W_4 > 0 on (0,36): 144 pieces, Bernstein leaves and knots  [0s]
+[PASS] ECT(5,35): W_1..W_5 > 0 on (0,35): 175 pieces, Bernstein leaves and knots  [1s]
+[PASS] ECT(6,34): W_1..W_6 > 0 on (0,34): 204 pieces, Bernstein leaves and knots  [2s]
+[PASS] ECT(7,33): W_1..W_7 > 0 on (0,33): 231 pieces, Bernstein leaves and knots  [3s]
+[PASS] ECT(8,32): W_1..W_8 > 0 on (0,32): 256 pieces, Bernstein leaves and knots  [5s]
+[PASS] ECT(9,31): W_1..W_9 > 0 on (0,31): 279 pieces, Bernstein leaves and knots  [10s]
+[PASS] ECT(10,30): W_1..W_10 > 0 on (0,30): 300 pieces, Bernstein leaves and knots  [16s]
+[PASS] ECT(11,29): W_1..W_11 > 0 on (0,29): 319 pieces, Bernstein leaves and knots  [25s]
+[PASS] ECT(12,28): W_1..W_12 > 0 on (0,28): 336 pieces, Bernstein leaves and knots  [38s]
+[PASS] ECT(13,27): W_1..W_13 > 0 on (0,27): 351 pieces, Bernstein leaves and knots  [54s]
+[PASS] ECT(14,26): W_1..W_14 > 0 on (0,26): 364 pieces, Bernstein leaves and knots  [75s]
+[PASS] codes r=14: every tree code and leaf count equals the certificate
+summary r=14: 104 Wronskians, 3146 leaves, 0 split points, 3042 knot values, 88 direct values
+REF ECT r=14: ALL PASS (75s)
+
+real	1m14.727s
+user	1m14.347s
+sys	0m0.048s
+exit=0

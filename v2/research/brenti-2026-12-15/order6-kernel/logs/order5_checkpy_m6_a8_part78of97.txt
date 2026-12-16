@@ -1,0 +1,2 @@
+OK m=6 a=8 part 78/97: leaves=202 minors=300779947 max_level=2
+wall 751 s

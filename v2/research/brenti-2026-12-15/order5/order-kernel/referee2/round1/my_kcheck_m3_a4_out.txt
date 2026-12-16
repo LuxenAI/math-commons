@@ -1,0 +1,7 @@
+CMD: python3 -I -B referee2/round1/my_kcheck.py certifier/cert_m3_a4.json
+START: 12:10:26
+selftests: descents n<=7, L1 N<=15 (k=-2..N+2), pieces q<=13 OK
+m=3 a=4 part 0/1: {'leaves': 65, 'minors': 7936, 'zero': 4302, 'allzero': 8, 'maxL': 2, 'splits': 4, 'neg': 0, 'spot': 260, 'ident': 0}
+RESULT PASS
+EXIT: 0
+WALL: .441757975 s

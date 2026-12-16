@@ -1,0 +1,8 @@
+CMD: python3 -I -B referee2/round1/my_kcheck.py referee2/round1/negctl_m5_a7_leafify.json --part 0/2
+START: 12:13:28
+selftests: descents n<=7, L1 N<=15 (k=-2..N+2), pieces q<=13 OK
+NEGATIVE at ((0, 0, 0), (1, 0, 0), (1, 0, 0), (1, 0, 0), (1, 0, 0))
+m=5 a=7 part 0/2: {'leaves': 1530, 'minors': 100014618, 'zero': 56812022, 'allzero': 230, 'maxL': 1, 'splits': 7, 'neg': 11, 'spot': 6120, 'ident': 0}
+RESULT FAIL
+EXIT: 0
+WALL: 55.261844300 s

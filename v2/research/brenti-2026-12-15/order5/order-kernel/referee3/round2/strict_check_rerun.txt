@@ -1,0 +1,18 @@
+T1 ok: E(N,k) = (N+1)! M_{N+2}(k+1) for N <= 25
+S1 ok: m=1 a0=1: K(sigma+l) > 0 at sigma = 1/2..1/2; min value 1
+S2 ok: D_1(n,k) > 0 for 0<=k<=n<=60 (needed: n <= -1)
+T2 ok: m=1: collocation det > 0 at chosen points for p<=40 (820 cases)
+S1 ok: m=2 a0=1: K(sigma+l) > 0 at sigma = 1/2..1/2; min value 1/2
+S2 ok: D_2(n,k) > 0 for 0<=k<=n<=60 (needed: n <= -1)
+T2 ok: m=2: collocation det > 0 at chosen points for p<=40 (820 cases)
+S1 ok: m=3 a0=4: K(sigma+l) > 0 at sigma = 1/2..7/2; min value 1/70778880
+S2 ok: D_3(n,k) > 0 for 0<=k<=n<=60 (needed: n <= 2)
+T2 ok: m=3: collocation det > 0 at chosen points for p<=40 (940 cases)
+S1 ok: m=4 a0=5: K(sigma+l) > 0 at sigma = 1/2..9/2; min value 1/43834436222976000
+S2 ok: D_4(n,k) > 0 for 0<=k<=n<=60 (needed: n <= 3)
+T2 ok: m=4: collocation det > 0 at chosen points for p<=40 (980 cases)
+S1 ok: m=5 a0=7: K(sigma+l) > 0 at sigma = 1/2..13/2; min value 1/211840722338223087420130197504000000
+S2 ok: D_5(n,k) > 0 for 0<=k<=n<=60 (needed: n <= 5)
+T2 ok: m=5: collocation det > 0 at chosen points for p<=40 (1060 cases)
+ALL STRICT CHECKS PASSED
+[exit 0, 4 s]

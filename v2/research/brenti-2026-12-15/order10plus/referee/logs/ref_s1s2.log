@@ -1,0 +1,48 @@
+# ref_s1s2.py ../certs ; start 2026-12-16T03:41:42Z
+9f48b6ab42524ff234c9d503eea21152b79a8f0ab82e9d3e0fa414834f143d4e  ref_s1s2.py
+[PASS] P0: E(n,k) = descent count (n<=7) = alternating sum = L0 recurrence (n<=60); E(n,0)=E(n,n)=1; >0 on 0<=k<=n
+[PASS] P1: L1: E(N,k) = (N+1)! M_{N+2}(k+1) for N<30, -2<=k<=N+2
+[PASS] P2: truncated powers = Cox-de Boor at x in Z/4, q<30
+[PASS] meta r=10: r, theta, pass flags
+[PASS] S2 keys r=10: m = 1..r present
+[PASS] S2 r=10: 1360 values D_m(n,k), m<=10, 0<=k<=n<=15, recomputed (own E, flint det): all > 0, all equal to certificate
+[PASS] S2+ r=10: margin theta-1<=n<=theta+8: 2150 values all > 0 (count = certificate S2_count_margin)
+[PASS] S1 keys r=10: m = 1..r present
+[PASS] S1 r=10: 170 values K_(m,17)(s^sigma), m<=10, sigma in Sigma_theta: all > 0, equal to certificate; 12 also by Cox-de Boor + Fraction elimination; triangular product at sigma=theta-1/2
+[PASS] W r=10: sigma = min(k+1,theta)-1/2 in Sigma_theta, h integer in [0,p-1], h=0 iff k<=theta-1, theta-1<=n<=theta+200
+[PASS] meta r=11: r, theta, pass flags
+[PASS] S2 keys r=11: m = 1..r present
+[PASS] S2 r=11: 1881 values D_m(n,k), m<=11, 0<=k<=n<=17, recomputed (own E, flint det): all > 0, all equal to certificate
+[PASS] S2+ r=11: margin theta-1<=n<=theta+8: 2585 values all > 0 (count = certificate S2_count_margin)
+[PASS] S1 keys r=11: m = 1..r present
+[PASS] S1 r=11: 209 values K_(m,19)(s^sigma), m<=11, sigma in Sigma_theta: all > 0, equal to certificate; 12 also by Cox-de Boor + Fraction elimination; triangular product at sigma=theta-1/2
+[PASS] W r=11: sigma = min(k+1,theta)-1/2 in Sigma_theta, h integer in [0,p-1], h=0 iff k<=theta-1, theta-1<=n<=theta+200
+[PASS] meta r=12: r, theta, pass flags
+[PASS] S2 keys r=12: m = 1..r present
+[PASS] S2 r=12: 2772 values D_m(n,k), m<=12, 0<=k<=n<=20, recomputed (own E, flint det): all > 0, all equal to certificate
+[PASS] S2+ r=12: margin theta-1<=n<=theta+8: 3180 values all > 0 (count = certificate S2_count_margin)
+[PASS] S1 keys r=12: m = 1..r present
+[PASS] S1 r=12: 264 values K_(m,22)(s^sigma), m<=12, sigma in Sigma_theta: all > 0, equal to certificate; 20 also by Cox-de Boor + Fraction elimination; triangular product at sigma=theta-1/2
+[PASS] W r=12: sigma = min(k+1,theta)-1/2 in Sigma_theta, h integer in [0,p-1], h=0 iff k<=theta-1, theta-1<=n<=theta+200
+[PASS] meta r=13: r, theta, pass flags
+[PASS] S2 keys r=13: m = 1..r present
+[PASS] S2 r=13: 3588 values D_m(n,k), m<=13, 0<=k<=n<=22, recomputed (own E, flint det): all > 0, all equal to certificate
+[PASS] S2+ r=13: margin theta-1<=n<=theta+8: 3705 values all > 0 (count = certificate S2_count_margin)
+[PASS] S1 keys r=13: m = 1..r present
+[PASS] S1 r=13: 312 values K_(m,24)(s^sigma), m<=13, sigma in Sigma_theta: all > 0, equal to certificate; 20 also by Cox-de Boor + Fraction elimination; triangular product at sigma=theta-1/2
+[PASS] W r=13: sigma = min(k+1,theta)-1/2 in Sigma_theta, h integer in [0,p-1], h=0 iff k<=theta-1, theta-1<=n<=theta+200
+[PASS] meta r=14: r, theta, pass flags
+[PASS] S2 keys r=14: m = 1..r present
+[PASS] S2 r=14: 4550 values D_m(n,k), m<=14, 0<=k<=n<=24, recomputed (own E, flint det): all > 0, all equal to certificate
+[PASS] S2+ r=14: margin theta-1<=n<=theta+8: 4270 values all > 0 (count = certificate S2_count_margin)
+[PASS] S1 keys r=14: m = 1..r present
+[PASS] S1 r=14: 364 values K_(m,26)(s^sigma), m<=14, sigma in Sigma_theta: all > 0, equal to certificate; 364 also by Cox-de Boor + Fraction elimination; triangular product at sigma=theta-1/2
+[PASS] W r=14: sigma = min(k+1,theta)-1/2 in Sigma_theta, h integer in [0,p-1], h=0 iff k<=theta-1, theta-1<=n<=theta+200
+[PASS] LemmaT: 1875 Toeplitz determinants (p<=25, m in {1,2,5,9,14}): > 0 for 0<=h<=p-1, = 0 at h=-1 and h=p
+[PASS] (3.1)+window: 144 cases: G_(p,k)(s^sigma) from the definition = Toeplitz form, and > 0
+REF S1S2: ALL PASS
+
+real	0m13.010s
+user	0m12.847s
+sys	0m0.016s
+exit=0

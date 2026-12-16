@@ -1,0 +1,6 @@
+{
+  "fingerprint": "sha256:c75d5ad925083a42790dadbef7a2d347450ceebba235397ba6853a25cb925f4a",
+  "statementFile": "lean/brenti-monotone-3/Statement.lean",
+  "toolchain": "leanprover/lean4:v4.24.0",
+  "pinnedAt": "2026-12-15T07:13:42.821Z"
+}

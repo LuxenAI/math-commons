@@ -1,0 +1,44 @@
+{
+ "seed": 1,
+ "nsamp_per_item": 300,
+ "items": [
+  {
+   "level": [
+    5,
+    7
+   ],
+   "n0": 3,
+   "N": 2,
+   "samples": 300,
+   "per_mode": {
+    "uniform": 43,
+    "cube": 43,
+    "cluster": 43,
+    "partial": 43,
+    "hug_a": 43,
+    "hug_ub": 43,
+    "hug_knot": 42
+   },
+   "nonpositive_found": 0,
+   "nonpositive_examples": [],
+   "best_interior_log10_hadamard_ratio": [
+    -13.964994942137102,
+    [
+     "10116651/1018081",
+     "9991/1000"
+    ]
+   ],
+   "optimiser_endpoints_exact": [
+    {
+     "float_ratio": -9.570353587081416e-25,
+     "x": [
+      "6527164127/932452008",
+      "2392165051/341549749"
+     ],
+     "H_exact_sign": 1
+    }
+   ],
+   "seconds": 0.2
+  }
+ ]
+}

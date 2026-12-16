@@ -1,0 +1,12 @@
+order 1, indices 0..15: 256 minors (136 admissible, 120 inadmissible); violations 0
+checksum (sum of all order-1 minors) 22324392524313
+order 2, indices 0..15: 14400 minors (5440 admissible, 8960 inadmissible); violations 0
+checksum (sum of all order-2 minors) 7200562991063743670906452
+order 3, indices 0..15: 313600 minors (95200 admissible, 218400 inadmissible); violations 0
+checksum (sum of all order-3 minors) 57255817018473675206821825479983143
+order 4, indices 0..15: 3312400 minors (866320 admissible, 2446080 inadmissible); violations 0
+checksum (sum of all order-4 minors) 15597130457051421836582257675797324130101977
+order 5, indices 0..15: 19079424 minors (4504864 admissible, 14574560 inadmissible); violations 0
+checksum (sum of all order-5 minors) 188137057669020086265010970872308941152978084411672
+order 6, indices 0..15: 64128064 minors (14158144 admissible, 49969920 inadmissible); violations 0
+checksum (sum of all order-6 minors) 125619798177987583347162832019581003386006997658941091642

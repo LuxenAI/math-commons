@@ -1,0 +1,13 @@
+X1 ECT (7,11) vs order7plus/chain_m7_a11.json: SAME degrees, codes, leaves
+X1 ECT (8,13) vs order7plus/chain_m8_a13.json: SAME degrees, codes, leaves
+X1 ECT (9,15) vs order7plus/chain_m9_a15_leafc.json: SAME degrees, codes, leaves
+X1 ECT (10,17) vs order7plus/chain_m10_a17_leafc.json: SAME degrees, codes, leaves
+X2 S2/S1 (7,11) vs order7plus/strict_r7_t11.json: S2 equal True, S1 equal True
+X2 S2/S1 (8,13) vs order7plus/strict_r8_t13.json: S2 equal True, S1 equal True
+X2 S2/S1 (9,15) vs order7plus/strict_r9_t15.json: S2 equal True, S1 equal True
+X3 gate evaluator at GLUING-AE points, chain (7,11) [cae_points_m5-9.json]: 422 points, cells identical, all H > 0
+X3 gate evaluator at GLUING-AE points, chain (8,13) [cae_points_m5-9.json]: 1422 points, cells identical, all H > 0
+X3 gate evaluator at GLUING-AE points, chain (9,15) [cae_points_m5-9.json]: 4853 points, cells identical, all H > 0
+X3 gate evaluator at GLUING-AE points, chain (10,17) [cae_points_m10_a17.json]: 16786 points, cells identical, all H > 0
+CROSSCHECK: ALL CONSISTENT
+[wall time 9 s]

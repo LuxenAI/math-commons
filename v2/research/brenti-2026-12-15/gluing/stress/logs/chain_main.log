@@ -1,0 +1,86 @@
+chain (6,7)
+  (6,7) level (6,7): ECT_ok=False [fail k: [6]] C_1d_ok=True C_confluent_ok=True [fail n0: []]
+  (6,7) level (5,8): ECT_ok=True [fail k: []] C_1d_ok=True C_confluent_ok=True [fail n0: []]
+  (6,7) level (4,9): ECT_ok=True [fail k: []] C_1d_ok=True C_confluent_ok=True [fail n0: []]
+  (6,7) level (3,10): ECT_ok=True [fail k: []] C_1d_ok=True C_confluent_ok=True [fail n0: []]
+  (6,7) level (2,11): ECT_ok=True [fail k: []] C_1d_ok=True C_confluent_ok=True [fail n0: []]
+  -> all 1-D hypotheses ok: False; confluent reductions ok: True; 1.9s
+chain (7,8)
+  (7,8) level (7,8): ECT_ok=False [fail k: [7]] C_1d_ok=True C_confluent_ok=True [fail n0: []]
+  (7,8) level (6,9): ECT_ok=True [fail k: []] C_1d_ok=True C_confluent_ok=True [fail n0: []]
+  (7,8) level (5,10): ECT_ok=True [fail k: []] C_1d_ok=True C_confluent_ok=True [fail n0: []]
+  (7,8) level (4,11): ECT_ok=True [fail k: []] C_1d_ok=True C_confluent_ok=True [fail n0: []]
+  (7,8) level (3,12): ECT_ok=True [fail k: []] C_1d_ok=True C_confluent_ok=True [fail n0: []]
+  (7,8) level (2,13): ECT_ok=True [fail k: []] C_1d_ok=True C_confluent_ok=True [fail n0: []]
+  -> all 1-D hypotheses ok: False; confluent reductions ok: True; 16.6s
+chain (7,9)
+  (7,9) level (7,9): ECT_ok=False [fail k: [7]] C_1d_ok=True C_confluent_ok=True [fail n0: []]
+  (7,9) level (6,10): ECT_ok=True [fail k: []] C_1d_ok=True C_confluent_ok=True [fail n0: []]
+  (7,9) level (5,11): ECT_ok=True [fail k: []] C_1d_ok=True C_confluent_ok=True [fail n0: []]
+  (7,9) level (4,12): ECT_ok=True [fail k: []] C_1d_ok=True C_confluent_ok=True [fail n0: []]
+  (7,9) level (3,13): ECT_ok=True [fail k: []] C_1d_ok=True C_confluent_ok=True [fail n0: []]
+  (7,9) level (2,14): ECT_ok=True [fail k: []] C_1d_ok=True C_confluent_ok=True [fail n0: []]
+  -> all 1-D hypotheses ok: False; confluent reductions ok: True; 28.0s
+chain (7,10)
+  (7,10) level (7,10): ECT_ok=False [fail k: [7]] C_1d_ok=True C_confluent_ok=True [fail n0: []]
+  (7,10) level (6,11): ECT_ok=True [fail k: []] C_1d_ok=True C_confluent_ok=True [fail n0: []]
+  (7,10) level (5,12): ECT_ok=True [fail k: []] C_1d_ok=True C_confluent_ok=True [fail n0: []]
+  (7,10) level (4,13): ECT_ok=True [fail k: []] C_1d_ok=True C_confluent_ok=True [fail n0: []]
+  (7,10) level (3,14): ECT_ok=True [fail k: []] C_1d_ok=True C_confluent_ok=True [fail n0: []]
+  (7,10) level (2,15): ECT_ok=True [fail k: []] C_1d_ok=True C_confluent_ok=True [fail n0: []]
+  -> all 1-D hypotheses ok: False; confluent reductions ok: True; 62.7s
+chain (6,8)
+  (6,8) level (6,8): ECT_ok=True [fail k: []] C_1d_ok=True C_confluent_ok=True [fail n0: []]
+  (6,8) level (5,9): ECT_ok=True [fail k: []] C_1d_ok=True C_confluent_ok=True [fail n0: []]
+  (6,8) level (4,10): ECT_ok=True [fail k: []] C_1d_ok=True C_confluent_ok=True [fail n0: []]
+  (6,8) level (3,11): ECT_ok=True [fail k: []] C_1d_ok=True C_confluent_ok=True [fail n0: []]
+  (6,8) level (2,12): ECT_ok=True [fail k: []] C_1d_ok=True C_confluent_ok=True [fail n0: []]
+  -> all 1-D hypotheses ok: True; confluent reductions ok: True; 0.2s
+chain (7,11)
+  (7,11) level (7,11): ECT_ok=True [fail k: []] C_1d_ok=True C_confluent_ok=True [fail n0: []]
+  (7,11) level (6,12): ECT_ok=True [fail k: []] C_1d_ok=True C_confluent_ok=True [fail n0: []]
+  (7,11) level (5,13): ECT_ok=True [fail k: []] C_1d_ok=True C_confluent_ok=True [fail n0: []]
+  (7,11) level (4,14): ECT_ok=True [fail k: []] C_1d_ok=True C_confluent_ok=True [fail n0: []]
+  (7,11) level (3,15): ECT_ok=True [fail k: []] C_1d_ok=True C_confluent_ok=True [fail n0: []]
+  (7,11) level (2,16): ECT_ok=True [fail k: []] C_1d_ok=True C_confluent_ok=True [fail n0: []]
+  -> all 1-D hypotheses ok: True; confluent reductions ok: True; 123.5s
+chain (8,9)
+  (8,9) level (8,9): ECT_ok=False [fail k: [7, 8]] C_1d_ok=True C_confluent_ok=True [fail n0: []]
+  (8,9) level (7,10): ECT_ok=False [fail k: [7]] C_1d_ok=True C_confluent_ok=True [fail n0: []]
+  (8,9) level (6,11): ECT_ok=True [fail k: []] C_1d_ok=True C_confluent_ok=True [fail n0: []]
+  (8,9) level (5,12): ECT_ok=True [fail k: []] C_1d_ok=True C_confluent_ok=True [fail n0: []]
+  (8,9) level (4,13): ECT_ok=True [fail k: []] C_1d_ok=True C_confluent_ok=True [fail n0: []]
+  (8,9) level (3,14): ECT_ok=True [fail k: []] C_1d_ok=True C_confluent_ok=True [fail n0: []]
+  (8,9) level (2,15): ECT_ok=True [fail k: []] C_1d_ok=True C_confluent_ok=True [fail n0: []]
+  -> all 1-D hypotheses ok: False; confluent reductions ok: True; 39.2s
+chain (8,10)
+  (8,10) level (8,10): ECT_ok=False [fail k: [7, 8]] C_1d_ok=True C_confluent_ok=True [fail n0: []]
+  (8,10) level (7,11): ECT_ok=True [fail k: []] C_1d_ok=True C_confluent_ok=True [fail n0: []]
+  (8,10) level (6,12): ECT_ok=True [fail k: []] C_1d_ok=True C_confluent_ok=True [fail n0: []]
+  (8,10) level (5,13): ECT_ok=True [fail k: []] C_1d_ok=True C_confluent_ok=True [fail n0: []]
+  (8,10) level (4,14): ECT_ok=True [fail k: []] C_1d_ok=True C_confluent_ok=True [fail n0: []]
+  (8,10) level (3,15): ECT_ok=True [fail k: []] C_1d_ok=True C_confluent_ok=True [fail n0: []]
+  (8,10) level (2,16): ECT_ok=True [fail k: []] C_1d_ok=True C_confluent_ok=True [fail n0: []]
+  -> all 1-D hypotheses ok: False; confluent reductions ok: True; 70.3s
+chain (8,11)
+  (8,11) level (8,11): ECT_ok=False [fail k: [8]] C_1d_ok=True C_confluent_ok=True [fail n0: []]
+  (8,11) level (7,12): ECT_ok=True [fail k: []] C_1d_ok=True C_confluent_ok=True [fail n0: []]
+  (8,11) level (6,13): ECT_ok=True [fail k: []] C_1d_ok=True C_confluent_ok=True [fail n0: []]
+  (8,11) level (5,14): ECT_ok=True [fail k: []] C_1d_ok=True C_confluent_ok=True [fail n0: []]
+  (8,11) level (4,15): ECT_ok=True [fail k: []] C_1d_ok=True C_confluent_ok=True [fail n0: []]
+  (8,11) level (3,16): ECT_ok=True [fail k: []] C_1d_ok=True C_confluent_ok=True [fail n0: []]
+  (8,11) level (2,17): ECT_ok=True [fail k: []] C_1d_ok=True C_confluent_ok=True [fail n0: []]
+  -> all 1-D hypotheses ok: False; confluent reductions ok: True; 329.3s
+chain (8,12)
+  (8,12) level (8,12): ECT_ok=False [fail k: [8]] C_1d_ok=True C_confluent_ok=True [fail n0: []]
+  (8,12) level (7,13): ECT_ok=True [fail k: []] C_1d_ok=True C_confluent_ok=True [fail n0: []]
+  (8,12) level (6,14): ECT_ok=True [fail k: []] C_1d_ok=True C_confluent_ok=True [fail n0: []]
+  (8,12) level (5,15): ECT_ok=True [fail k: []] C_1d_ok=True C_confluent_ok=True [fail n0: []]
+  (8,12) level (4,16): ECT_ok=True [fail k: []] C_1d_ok=True C_confluent_ok=True [fail n0: []]
+  (8,12) level (3,17): ECT_ok=True [fail k: []] C_1d_ok=True C_confluent_ok=True [fail n0: []]
+  (8,12) level (2,18): ECT_ok=True [fail k: []] C_1d_ok=True C_confluent_ok=True [fail n0: []]
+  -> all 1-D hypotheses ok: False; confluent reductions ok: True; 439.0s
+chain (8,13)
+  (8,13) level (8,13): ECT_ok=True [fail k: []] C_1d_ok=True C_confluent_ok=True [fail n0: []]
+  (8,13) level (7,14): ECT_ok=True [fail k: []] C_1d_ok=True C_confluent_ok=True [fail n0: []]
+  (8,13) level (6,15): ECT_ok=True [fail k: []] C_1d_ok=True C_confluent_ok=True [fail n0: []]

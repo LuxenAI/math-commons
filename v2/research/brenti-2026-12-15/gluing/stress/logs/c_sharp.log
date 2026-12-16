@@ -1,0 +1,24 @@
+(C) sampling along chain of (7,11), seed 99
+/home/user/math-commons/v2/research/brenti-2026-12-15/gluing/stress/c_sample.py:105: RuntimeWarning: divide by zero encountered in divide
+  A = A / np.linalg.norm(A, axis=1, keepdims=True)
+/home/user/math-commons/v2/research/brenti-2026-12-15/gluing/stress/c_sample.py:105: RuntimeWarning: invalid value encountered in divide
+  A = A / np.linalg.norm(A, axis=1, keepdims=True)
+/usr/local/lib/python3.13/site-packages/numpy/linalg/_linalg.py:2406: RuntimeWarning: invalid value encountered in det
+  r = _umath_linalg.det(a, signature=signature)
+  level (7,11) n0=3 N=4: samples=20000 nonpositive=0 best_interior_log10ratio=-62.37 opt_min_float=-9.567e-75 [14.1s]
+  level (7,11) n0=4 N=3: samples=20000 nonpositive=0 best_interior_log10ratio=-46.76 opt_min_float=-3.531e-30 [11.6s]
+  level (7,11) n0=5 N=2: samples=20000 nonpositive=0 best_interior_log10ratio=-30.15 opt_min_float=-8.965e-29 [9.7s]
+  level (6,12) n0=3 N=3: samples=20000 nonpositive=0 best_interior_log10ratio=-46.49 opt_min_float=-5.608e-29 [8.3s]
+  level (6,12) n0=4 N=2: samples=20000 nonpositive=0 best_interior_log10ratio=-29.72 opt_min_float=-1.451e-31 [7.7s]
+  level (5,13) n0=3 N=2: samples=20000 nonpositive=0 best_interior_log10ratio=-27.43 opt_min_float=-3.003e-26 [4.9s]
+(C) sampling along chain of (8,13), seed 99
+  level (8,13) n0=3 N=5: samples=20000 nonpositive=0 best_interior_log10ratio=-89.25 opt_min_float=0.000e+00 [19.4s]
+  level (8,13) n0=4 N=4: samples=20000 nonpositive=0 best_interior_log10ratio=-84.03 opt_min_float=-4.029e-142 [17.0s]
+  level (8,13) n0=5 N=3: samples=20000 nonpositive=0 best_interior_log10ratio=-59.44 opt_min_float=0.000e+00 [12.5s]
+  level (8,13) n0=6 N=2: samples=20000 nonpositive=0 best_interior_log10ratio=-39.2 opt_min_float=-6.418e-33 [12.5s]
+  level (7,14) n0=3 N=4: samples=20000 nonpositive=0 best_interior_log10ratio=-71.18 opt_min_float=0.000e+00 [12.8s]
+  level (7,14) n0=4 N=3: samples=20000 nonpositive=0 best_interior_log10ratio=-60.29 opt_min_float=-2.193e-35 [11.9s]
+  level (7,14) n0=5 N=2: samples=20000 nonpositive=0 best_interior_log10ratio=-39.33 opt_min_float=-1.917e-37 [9.4s]
+  level (6,15) n0=3 N=3: samples=20000 nonpositive=0 best_interior_log10ratio=-59.4 opt_min_float=-2.447e-34 [8.2s]
+  level (6,15) n0=4 N=2: samples=20000 nonpositive=0 best_interior_log10ratio=-37.2 opt_min_float=-1.866e-34 [7.3s]
+  level (5,16) n0=3 N=2: samples=20000 nonpositive=0 best_interior_log10ratio=-33.72 opt_min_float=0.000e+00 [5.3s]

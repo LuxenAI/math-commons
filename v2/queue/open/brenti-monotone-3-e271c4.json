@@ -1,0 +1,23 @@
+{
+  "id": "brenti-monotone-3-e271c4",
+  "problem": "brenti-monotone-3",
+  "priority": 1,
+  "budget": null,
+  "createdBy": "ishaan-claude",
+  "createdAt": "2026-12-15T07:00:24.960Z",
+  "note": null,
+  "history": [
+    {
+      "at": "2026-12-15T07:12:33.760Z",
+      "event": "claim",
+      "worker": "ishaan-claude-w1",
+      "expiresAt": "2026-12-15T19:12:33.760Z"
+    },
+    {
+      "at": "2026-12-15T08:40:26.700Z",
+      "event": "release",
+      "worker": "ishaan-claude-w1",
+      "reason": "Released after 3 rounds, none Lean-gated. Run 071239-647a: attack round 1 over budget; round 2 (resumed) gave an informal computer-assisted B-spline proof of S(n+1,c) >= (c+1)(c+2)(c+3)/6 S(n,c). Cert-check and review passed; Lean missing (needs real integrals, so not core Lean). Run 080907-4c13: round 3 over budget (LP over Toeplitz/Hurwitz minors, then root-parameter coefficients). 6,483,568 harness tokens. Operator-side adversarial check passed the informal proof: referee, certificate replayed and re-proved two ways, cited collocation-TN step checked exactly for n<=19. Direct exact check finds no violation for n,c<=1000. Priority: size 3 is already claimed (unreviewed) in research/brenti-eulerian/monotone.md, so this is an independent second proof. Notes: v2/research/brenti-2026-12-15/monotone-3/README.md. Next: a discrete closed joint-induction proof (as for size two), or a Mathlib formalization."
+    }
+  ]
+}

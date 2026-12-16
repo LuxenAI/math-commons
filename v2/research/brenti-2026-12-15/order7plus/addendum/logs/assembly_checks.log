@@ -1,0 +1,35 @@
+assembly_checks.py: exact checks for ADDENDUM.md (orders 7, 8, 9)
+[PASS] P0 L0: recurrence = brute-force descent count of permutations of [n+1], n <= 7
+[PASS] P1 L1: E(N,k) = (N+1)! M_{N+2}(k+1) for N <= 40, -2 <= k <= N+2 (truncated powers)
+[PASS] P2 splines: truncated powers = Cox-de Boor for q <= 24 at 114 rational points
+[PASS] S2 r=7 theta=11: 385 values D_m(n,k), m <= 7, 0 <= k <= n <= 9: all > 0 True; equal to certs/strict_r7_t11.json S2_required_values True
+[PASS] S2 r=8 theta=13: 624 values D_m(n,k), m <= 8, 0 <= k <= n <= 11: all > 0 True; equal to certs/strict_r8_t13.json S2_required_values True
+[PASS] S2 r=9 theta=15: 945 values D_m(n,k), m <= 9, 0 <= k <= n <= 13: all > 0 True; equal to certs/strict_r9_t15.json S2_required_values True
+[PASS] S2+ margin: D_m(n,k) > 0 for m <= 9, 0 <= k <= n <= 45 (9729 values; overlaps the R1 range, not a proof step)
+[PASS] S1 r=7 theta=11: 77 staircase values: all > 0 True; equal to stored S1_values True; value at sigma = theta-1/2 equals prod_l 2^(1-theta-l)/(theta+l-1)! True; Cox-de Boor agrees True
+[PASS] S1 r=8 theta=13: 104 staircase values: all > 0 True; equal to stored S1_values True; value at sigma = theta-1/2 equals prod_l 2^(1-theta-l)/(theta+l-1)! True; Cox-de Boor agrees True
+[PASS] S1 r=9 theta=15: 135 staircase values: all > 0 True; equal to stored S1_values True; value at sigma = theta-1/2 equals prod_l 2^(1-theta-l)/(theta+l-1)! True; Cox-de Boor agrees True
+[PASS] W window theta=11: 48773 cases theta-1 <= n <= theta+300, 0 <= k <= n: sigma in Sigma_theta, h integer, 0 <= h <= p-1, h = 0 iff k <= theta-1: True; every staircase lies in Omega°_(m,theta), m <= 7: True
+[PASS] W window theta=13: 49377 cases theta-1 <= n <= theta+300, 0 <= k <= n: sigma in Sigma_theta, h integer, 0 <= h <= p-1, h = 0 iff k <= theta-1: True; every staircase lies in Omega°_(m,theta), m <= 8: True
+[PASS] W window theta=15: 49981 cases theta-1 <= n <= theta+300, 0 <= k <= n: sigma in Sigma_theta, h integer, 0 <= h <= p-1, h = 0 iff k <= theta-1: True; every staircase lies in Omega°_(m,theta), m <= 9: True
+[PASS] G window theta=11: G_(p,k)(s^sigma) > 0 and = det[mu_(h+j-l)] for m <= 7, theta-1 <= n <= theta+21, all k (3542 cases)
+[PASS] G window theta=13: G_(p,k)(s^sigma) > 0 and = det[mu_(h+j-l)] for m <= 8, theta-1 <= n <= theta+21, all k (4416 cases)
+[PASS] G window theta=15: G_(p,k)(s^sigma) > 0 and = det[mu_(h+j-l)] for m <= 9, theta-1 <= n <= theta+21, all k (5382 cases)
+[PASS] T Lemma T: det[mu_(h+j-l)]_(l,j<m) > 0 for m <= 9, p <= 30, 0 <= h <= p-1 (4185 determinants): True; = 0 for h = -1 and h = p (controls): True
+[PASS] L4 TN: det[M_p(y_l - j_r)] >= 0 for 900 random cases, m in {7,8,9}, p <= 12 (100 positive)
+[PASS] L4 R6.4: G_(p,k)(s) = det[M_p(y'_l - j'_r)] >= 0 (Remark 6.4) in 240 random cases, m in {7,8,9}
+[PASS] K Omega° theta=11: K_(m,theta) > 0 at 210 random exact points of Omega°_(m,theta), m <= 7 (sanity): True; K_(m+1,theta)(s,t) = M_(theta+m)(t) K_(m,theta)(s) for t in (theta+m-1, theta+m): True
+[PASS] K Omega° theta=13: K_(m,theta) > 0 at 234 random exact points of Omega°_(m,theta), m <= 8 (sanity): True; K_(m+1,theta)(s,t) = M_(theta+m)(t) K_(m,theta)(s) for t in (theta+m-1, theta+m): True
+[PASS] K Omega° theta=15: K_(m,theta) > 0 at 258 random exact points of Omega°_(m,theta), m <= 9 (sanity): True; K_(m+1,theta)(s,t) = M_(theta+m)(t) K_(m,theta)(s) for t in (theta+m-1, theta+m): True
+[PASS] K controls: 17 recorded witnesses K_(6,a<=7), K_(7,a<=10) recomputed: all < 0 and equal to the recorded values: True
+[PASS] CH chain r=7: certs/chain_m7_a11.json: target, stages b(mu) = 11+7-mu, item lists = Corollary 5.1 (6 ECT, 10 = C(5,2) Hermite): True; ECT records and 320 interior-knot values W_k(j) > 0 recomputed over 27 Wronskians: True; F columns, cells of D, single-leaf trees and 40 sample values H > 0: True
+[PASS] CH chain r=8: certs/chain_m8_a13.json: target, stages b(mu) = 13+8-mu, item lists = Corollary 5.1 (7 ECT, 15 = C(6,2) Hermite): True; ECT records and 497 interior-knot values W_k(j) > 0 recomputed over 35 Wronskians: True; F columns, cells of D, single-leaf trees and 60 sample values H > 0: True
+[PASS] CH chain r=9: certs/chain_m9_a15_leafc.json: target, stages b(mu) = 15+9-mu, item lists = Corollary 5.1 (8 ECT, 21 = C(7,2) Hermite): True; ECT records and 728 interior-knot values W_k(j) > 0 recomputed over 44 Wronskians: True; F columns, cells of D, single-leaf trees and 84 sample values H > 0: True
+[PASS] CH census r=9 F: certs/leafc_m9_a15_F.json: 21 items, 2799 cells, 35897324911 leaf minors; every cell neg = 0, pos > 0; cells = cells of D; per-item totals and zero counts = route P in the chain certificate: True
+[PASS] CH controls: W_6 of ECT(6,7) < 0 at 57/32 and 7/4; W_7 of ECT(7,10) < 0 at 9/4; W_8 of ECT(8,12) < 0 at 165/64
+[PASS] C3 bookkeeping: m = 2..9, all admissible pairs of m-subsets of {0..10}: 747020 induction steps (every admissible choice of j) and 216 base cases; every denominator and strictly used factor is admissible, every order-m factor has smaller dispersion
+[PASS] C2 identities: 900 random Step-1/Step-2 instances of C2 on E, m in {7,8,9}, indices <= 40: identity exact, [alpha|beta] > 0 and denominator > 0
+[PASS] C3 census: every minor of order 7, 8, 9 of (E(a,b))_(0<=a,b<=11) (python-flint fmpz_mat.det): admissible > 0, inadmissible = 0; (admissible, inadmissible) counts {7: (169884, 457380), 8: (70785, 174240), 9: (15730, 32670)}
+[PASS] C3 sample: random minors of order 7..9 with indices <= 60: 564 admissible, all > 0; 786 inadmissible, all = 0
+checks run: 32, failed: 0  (wall time 20 s)
+ASSEMBLY CHECKS: ALL PASS

@@ -1,0 +1,9 @@
+order 7, indices 0..13: 11778624 minors (2760615 admissible, 9018009 inadmissible); violations 0
+checksum (sum of all order-7 minors) 12903514032169129832913940629178806621147745860
+exit 0 (3 s)
+order 8, indices 0..14: 41409225 minors (9202050 admissible, 32207175 inadmissible); violations 0
+checksum (sum of all order-8 minors) 105758444300572867379761143624530963469732130061806234306
+exit 0 (9 s)
+order 9, indices 0..15: 130873600 minors (27810640 admissible, 103062960 inadmissible); violations 0
+checksum (sum of all order-9 minors) 8072410116646032384090919515150270868166403796260645014550221821934
+exit 0 (34 s)

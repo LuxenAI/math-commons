@@ -1,0 +1,13 @@
+{
+ "name": "order-kernel-negative",
+ "claim": "Each entry (m,a,s,K) of certificate.json['witnesses'] satisfies: s is a strictly increasing list of m nonnegative rationals and det[M_{a+i}(s_l)]_{0<=i,l<m} = K < 0 exactly. Hence the order-kernel hypothesis 'K_{m,a0}>=0 on 0<=s_0<...<s_{m-1}' FAILS for every listed (m,a0); the Cauchy-Binet route cannot be run with those a0. This does NOT bear on D_m(n,k)>=0 itself (the route is only a sufficient condition).",
+ "format": "certificate.json: object with 'statement_refuted', 'headline', 'witnesses'. Each witness: {'m': int, 'a': int, 's': [m strings 'p/q' or 'p' (exact rationals, strictly increasing)], 'K': exact rational string 'p/q' (negative), 'K_approx': float, 'how_found': provenance string}. Rows are indexed i=0..m-1 with order a+i; columns l=0..m-1 are the points s_l.",
+ "conventions": {
+  "M_q": "cardinal B-spline of order q (degree q-1), knots 0,1,...,q, integral 1: M_q(x) = (1/(q-1)!) * sum_{j=0}^{q} (-1)^j C(q,j) (x-j)_+^{q-1} for q>=2; M_1 = indicator of [0,1) (so M_1(1)=0).",
+  "M1_robustness": "witnesses with a=1 avoid the knot x=1 (values 1000001/1000000 etc. used), so they do not depend on the half-open convention for M_1; for a>=2 all M_q are continuous.",
+  "matrix": "K_{m,a}(s) = det[ M_{a+i}(s_l) ]_{i,l=0..m-1}, rows = orders a..a+m-1, columns = increasing points."
+ },
+ "coverage_of_witness_list": "one witness for every (m,a) with 2<=m<=7, 1<=a<=m+3 at which a negative was found: m=3:a=1..3; m=4:a=1..4; m=5:a=1..6; m=6:a=1..7; m=7:a=1..10. No witness exists in this list for (2,1..5),(3,4..6),(4,5..7),(5,7..8),(6,8..9) (no negative found there; that is NOT a proof of nonnegativity).",
+ "generator": "order-kernel/hunter/cert_build.py (sources: wfast.py exact Wronskian sign analysis, search.py float search + confirm.py exact rounding, block-factorisation propagation), finalised by an inline script writing witnesses_final.json; every K was recomputed by two independent exact evaluators (bsk.K_exact piecewise-polynomial + Fraction Gaussian elimination, and tpcheck.K_tp truncated-power formula + sympy Bareiss det) and they agree.",
+ "verifier": "not included (to be written by a separate run)."
+}

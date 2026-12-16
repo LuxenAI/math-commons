@@ -1,0 +1,37 @@
+{
+  "verdict": "fail",
+  "defects": [
+    {
+      "severity": "blocking",
+      "location": "ANSWER.json C9 / PROOF.md §C9",
+      "text": "The main result depends on C9 (D_m(n,k)>0 for all m≤5 and 0≤k≤n with n+m−1>600), which is marked open. The cases with row indices above 600 and column indices away from 0 are not proved, so the order-five claim does not follow."
+    },
+    {
+      "severity": "blocking",
+      "location": "Lean gate",
+      "text": "No Lean proof of MC.Claim was submitted (gate: missing), so the formal statement is not settled."
+    },
+    {
+      "severity": "minor",
+      "location": "PROOF.md §C4/C7, scripts/",
+      "text": "The scripts named as evidence (verify_cert.py, tail.py, ident.py, brute.py, coefpos.py) are not among the files under review. This review therefore relies on the harness certificate receipts for C4 and C10, and cannot independently confirm the exact ratio values in C7."
+    }
+  ],
+  "summary": "The submission sets out to show that every 5×5 minor det(E(a_i,b_j)) of the Eulerian triangle, for strictly increasing rows and columns, is nonnegative. It does not prove this, and it says so itself. It proves three partial results: (1) a Fekete-type reduction showing the claim is equivalent to the positivity of the contiguous minors D_m(n,k) for m≤5; (2) the claim when every row index is at most 600, which rests on a computation; and (3) the claim for minors on columns {0,…,m−1} with arbitrary rows. The main theorem depends on C9 (D_m(n,k)>0 when n+m−1>600), which is marked open. There is also no Lean proof. The problem statement is read correctly and the partial lemmas I checked hold up, but the stated result does not follow.",
+  "checked": [
+    "Restated the claim and compared it with the problem. The quantifiers over increasing a_i and b_j and the nonnegativity conclusion match, and the bounded and partial results are honestly labelled as partial.",
+    "Pinned Lean statement: E's recurrence (n+1,k+1) ↦ (k+2)E(n,k+1)+(n+1−k)E(n,k) matches the informal recurrence after reindexing, and det is Laplace expansion. No Lean proof was submitted (gate: missing).",
+    "C1: when b_s>a_s, the minor has an s×(m−s+1) zero block with s+(m−s+1)>m, so it vanishes. Correct.",
+    "C3 Step 1: checked that each auxiliary minor (the denominator [ωj|β'], [ωl|β'], [ωi|β'], [ωjl|β], [ωij|β]) is admissible where claimed and has smaller dispersion where claimed. The argument holds.",
+    "C2: the reduction to the 2×2 Plücker relation on the quotient by span(W) is plausible. I did not recheck the signs in detail.",
+    "Recomputed independently: rows 3 and 4 of the triangle, D_3(4,1)=3744370=2·5·7·149·359, and a brute-force check of all 5×5 minors with indices ≤11 (627,264 minors). None was negative, every admissible minor was positive, and every inadmissible minor was zero.",
+    "C7 sketch: the dominant term (m!)^{n+1}V_m and the ratio bound R(n) are structurally reasonable. I did not rerun tail.py because the scripts are not in the working directory.",
+    "Harness receipts: the contiguous-minors-N600 and all-minors-N13 certificates pass. They support C4 and C10 only.",
+    "C9 is marked open and the main claim depends on it."
+  ],
+  "boundTo": "56ba6fe50ffffdf35b57dd97c0d7df12e48a3e20a1a799f6eddb6072103bf2e5",
+  "reviewer": "claude:claude-opus-5-5:145d0bd1-3b6f-47d0-b318-0ad2186d375f",
+  "author": "claude:claude-opus-5-5:dee60879-811b-48cf-b9dd-818bdb5fd701",
+  "independence": "same-runtime",
+  "at": "2026-12-15T08:08:35.913Z"
+}

@@ -1,0 +1,4 @@
+m=5 a=7: W<0 on nowhere  [W==0 on 4 intervals]
+m=5 a=8: W<0 on nowhere  [W==0 on 4 intervals]
+
+[exited with code 0]

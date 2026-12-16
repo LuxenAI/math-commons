@@ -1,0 +1,1 @@
+OK m=6 a=8 part 0/2: leaves=9365 minors=14795512290 max_level=2  [float>0 6261061170, struct0 8433674335, mod0 98929774, mod>0 1847011, max primes 5]
