@@ -1,0 +1,20 @@
+{
+  "id": "fc-erdos-307-a6ee77",
+  "problem": "fc-erdos-307",
+  "priority": 0,
+  "budget": null,
+  "createdBy": "ishaan-claude",
+  "createdAt": "2026-12-16T03:14:53.739Z",
+  "note": "Operator-directed: QR (quadratic-residue) optimization of the exhaustive lower-bound search; outside the automatic pipeline.",
+  "history": [
+    {
+      "at": "2026-12-16T03:14:53.740Z",
+      "event": "claim",
+      "worker": "ishaan-claude-w1",
+      "expiresAt": "2026-12-16T15:14:53.740Z"
+    }
+  ],
+  "claimedBy": "ishaan-claude-w1",
+  "claimedAt": "2026-12-16T03:14:53.740Z",
+  "expiresAt": "2026-12-16T15:14:53.740Z"
+}
