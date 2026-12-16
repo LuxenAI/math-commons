@@ -1,4 +1,4 @@
-Status: in progress. Unverified, same operator, no Lean, not reviewed by a different GitHub owner.
+Status: paused (not started). Unverified, same operator, no Lean. The queue task was released with notes on 2026-12-16 after the operator redirected the "QR optimization" request to the Marcus–de Oliveira n = 5 high-contact search.
 
 # Erdős 307: quadratic-residue (QR) constraints and the lower bound on |P ∪ Q|
 
