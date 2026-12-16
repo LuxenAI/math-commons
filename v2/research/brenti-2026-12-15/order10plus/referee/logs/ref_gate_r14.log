@@ -70,3 +70,23 @@
   H^(13,27)_11: cells 12 (ballot 12), evaluated 12, nonpositive 0, digest equal  [267s]
   H^(14,26)_1: cells 742900 (ballot 742900), evaluated 742900, nonpositive 0, digest equal  [646s]
   H^(14,26)_2: cells 534888 (ballot 534888), evaluated 534888, nonpositive 0, digest equal  [903s]
+  H^(14,26)_3: cells 326876 (ballot 326876), evaluated 326876, nonpositive 0, digest equal  [1057s]
+  H^(14,26)_4: cells 177650 (ballot 177650), evaluated 177650, nonpositive 0, digest equal  [1139s]
+  H^(14,26)_5: cells 87210 (ballot 87210), evaluated 87210, nonpositive 0, digest equal  [1178s]
+  H^(14,26)_6: cells 38760 (ballot 38760), evaluated 38760, nonpositive 0, digest equal  [1196s]
+  H^(14,26)_7: cells 15504 (ballot 15504), evaluated 15504, nonpositive 0, digest equal  [1203s]
+  H^(14,26)_8: cells 5508 (ballot 5508), evaluated 5508, nonpositive 0, digest equal  [1205s]
+  H^(14,26)_9: cells 1700 (ballot 1700), evaluated 1700, nonpositive 0, digest equal  [1206s]
+  H^(14,26)_10: cells 440 (ballot 440), evaluated 440, nonpositive 0, digest equal  [1206s]
+  H^(14,26)_11: cells 90 (ballot 90), evaluated 90, nonpositive 0, digest equal  [1206s]
+  H^(14,26)_12: cells 13 (ballot 13), evaluated 13, nonpositive 0, digest equal  [1206s]
+[PASS] cells r=14: own enumeration: 2674426 cells (certificate 2674426); per item = ballot formula = certificate
+[PASS] H r=14: H exact at the primary point of 2674426 cells: all > 0
+[PASS] digest r=14: digest_primary reproduced for 78/78 fully evaluated items (W field = '64')
+[PASS] fraction route r=14: 809 cells: Cox-de Boor/derivative-formula/Fraction elimination H equals flint route
+REF GATE r=14: ALL PASS  (1206s)
+
+real	20m6.527s
+user	19m49.787s
+sys	0m6.911s
+exit=0

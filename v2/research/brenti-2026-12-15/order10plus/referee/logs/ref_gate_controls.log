@@ -1,0 +1,7 @@
+# ref_gate_controls.py ; start 2026-12-16T04:11:40Z
+1904a31dae4050b6a6ab8e355d4482b8ffee47fd7d1f42a83bddec2899734839  ref_gate_controls.py
+[PASS] controls on H^(10,17)_2: negated derivative column gives H < 0 on 200/200 cells; duplicated column gives H = 0 on 200/200
+[PASS] digest of H^(3,24)_1 changes when one value is perturbed by 1e-60
+[PASS] chain (6,7): 10 gate items, 126 cells, H > 0 at 126 primary points (as GLUING-AE section 4.7 / G1c records)
+REF GATE CONTROLS: ALL PASS
+exit=0
