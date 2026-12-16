@@ -1,0 +1,10 @@
+   group maps built (28800 elements, 4.8s)
+== S1 facet orbits of Q5 ==
+PASS [EXACT] dim L = rank of the 126 squared-minor/constant vectors = 42 (expected 42)
+PASS [EXACT] 16 facet forms: gap f = rhs - lhs >= 0 on all 120 permutations, min 0
+PASS [EXACT] zero-set sizes 84,74,43,74,76,59,74 (A-G) and 54,58,59,64,66,66,68,72,74 (N1-N9)
+PASS [EXACT] orbit sizes under the group of order 28,800 match the tables (total 190980 non-minor facets)
+PASS [EXACT] each rebuilt facet lies in the orbit of the stored zero set (facets_n5.json, decompose.json)
+PASS [EXACT] facet certificate: the zero set of each form has affine rank 40 (homogenized rank 41)
+PASS [EXACT] z(a,b) lies in L tensor C: appending Re z or Im z to the 126 spanning vectors keeps rank 42 (3 Gaussian-integer spectra), so X lies in L_C
+PASS [EXACT] all 200 hexagon alternating sums vanish on L, so the hexagon filter is implied by p in L, p >= 0

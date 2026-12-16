@@ -1,0 +1,23 @@
+== H1-H3 Haar unitaries (QR) and Gaussian spectra ==
+   trial 0: hull vertices 9, min_theta Gamma float 0.00789136830063803, 60-digit 0.0078913683006380310828, grid(float) 0.00789136961463452
+   trial 1: hull vertices 11, min_theta Gamma float 0.00696492997126382, 60-digit 0.0069649299712638251052, grid(float) 0.00696497890696304
+   trial 2: hull vertices 10, min_theta Gamma float 0.00712206918920714, 60-digit 0.0071220691892071439473, grid(float) 0.00712207671104195
+   trial 3: hull vertices 9, min_theta Gamma float 0.00771836122035403, 60-digit 0.0077183612203540290883, grid(float) 0.00771838271210226
+   trial 4: hull vertices 11, min_theta Gamma float 0.00715364654050511, 60-digit 0.0071536465405051138306, grid(float) 0.00715369460802086
+   trial 5: hull vertices 8, min_theta Gamma float 0.00736400755276201, 60-digit 0.0073640075527620099028, grid(float) 0.00736404173292421
+PASS [HP60] rebuilt U is unitary to 60 digits (max defect 1.34e-61)
+PASS [HP60] det(D_a + U D_b U*) = sum_s mu_s z_s to 4.66e-62 relative (6 trials)
+PASS [HP60] float Gamma at the edge direction agrees with the 60-digit value (max difference 2.60e-18; U moves by ~1e-16 in the rebuild)
+PASS [NUMERIC] Lemma M: on 20,000 directions, min Gamma is never below the hull-edge minimum (6 trials)
+PASS [HP60] Lemma M at 60 digits: 2,000 directions never beat the hull-edge minimum
+PASS [NUMERIC] QR sampling with and without the diagonal phase fix gives the same mu(U) (to 1e-13)
+== H4 exact vs 60 digits ==
+PASS [EXACT] exact Gamma = 0.00842427959019871 equals the 60-digit value to 1.22e-63
+== H5 near a contact permutation matrix ==
+   eps = 1e-09: float Gamma -8.12e-19, -8.12e-19, -8.12e-19, -8.12e-19, -8.12e-19 | 60 digits 1.85e-18, 1.79e-18, 1.83e-18, 1.83e-18, 1.79e-18
+   eps = 1e-08: float Gamma +1.87e-17, -1.62e-18, +4.87e-18, +4.87e-18, -1.62e-18 | 60 digits 8.29e-18, 2.41e-18, 6.04e-18, 6.04e-18, 2.41e-18
+   eps = 1e-07: float Gamma +6.50e-16, +6.58e-17, +4.30e-16, +4.30e-16, +6.58e-17 | 60 digits 6.52e-16, 6.39e-17, 4.28e-16, 4.28e-16, 6.39e-17
+PASS [HP60] tau in T, U = P_tau expm(eps K): 60-digit Gamma > 0 and O(eps^2); 7 of 15 float values are negative (rounding noise)
+== H6 fake outside point ==
+PASS [HP60] d moved 1e-6 |e| outside an edge: min Gamma float -1.177e-08, 60 digits -1.17669e-8
+== summary: 9 PASS, 0 FAIL, 10.1s ==
