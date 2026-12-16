@@ -1,0 +1,10 @@
+[PASS] r=10: window {0..14}: 9018009 pairs, admissible 2186184, inadmissible 6831825 (addendum: 2186184)
+[PASS] r=11: window {0..15}: 19079424 pairs, admissible 4504864, inadmissible 14574560 (addendum: 4504864)
+[PASS] r=12: window {0..16}: 38291344 pairs, admissible 8836464, inadmissible 29454880 (addendum: 8836464)
+[PASS] r=13: window {0..17}: 73410624 pairs, admissible 16604784, inadmissible 56805840 (addendum: 16604784)
+[PASS] r=14: window {0..18}: 135210384 pairs, admissible 30046752, inadmissible 105163632 (addendum: 30046752)
+[PASS] rho=8: window {0..11}: DP admissible 70785 = direct census 70785
+[PASS] rho=9: window {0..12}: DP admissible 143143 = direct census 143143
+[PASS] rho=10: window {0..13}: DP admissible 273273 = direct census 273273
+[PASS] rho=11: window {0..14}: DP admissible 496860 = direct census 496860
+CENSUS COUNTS: ALL PASS

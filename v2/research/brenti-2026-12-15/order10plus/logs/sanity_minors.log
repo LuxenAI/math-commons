@@ -1,0 +1,2 @@
+SANITY minors of E, orders <= 14: 2438 admissible (all > 0 required), 1762 inadmissible (all = 0 required), rows <= 60; 12054 contiguous D_m(n,k) (m <= 14, n <= 40, all > 0 required): OK
+[wall time 1 s]

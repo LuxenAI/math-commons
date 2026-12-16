@@ -1,0 +1,50 @@
+[PASS] chain (7, 11) item H^(4,14)_2: cells 3 minors 51 zero 18 neg 0 min pos/cell 1; certificate stats minors 51 zero 18; per-cell census files: F:agree P:agree
+[PASS] chain (7, 11) item H^(5,13)_2: cells 9 minors 2142 zero 1039 neg 0 min pos/cell 2; certificate stats minors 2142 zero 1039; per-cell census files: F:agree P:agree
+[PASS] chain (7, 11) item H^(5,13)_3: cells 4 minors 68 zero 19 neg 0 min pos/cell 1; certificate stats minors 68 zero 19; per-cell census files: F:agree P:agree
+[PASS] chain (7, 11) item H^(6,12)_2: cells 28 minors 85850 zero 47274 neg 0 min pos/cell 6; certificate stats minors 85850 zero 47274; per-cell census files: F:agree P:agree
+[PASS] chain (7, 11) item H^(6,12)_3: cells 14 minors 3434 zero 1412 neg 0 min pos/cell 2; certificate stats minors 3434 zero 1412; per-cell census files: F:agree P:agree
+[PASS] chain (7, 11) item H^(6,12)_4: cells 5 minors 85 zero 20 neg 0 min pos/cell 1; certificate stats minors 85 zero 20; per-cell census files: F:agree P:agree
+[PASS] chain (7, 11) item H^(7,11)_2: cells 90 minors 3403179 zero 2001829 neg 0 min pos/cell 24; certificate stats minors 3403179 zero 2001829; per-cell census files: F:agree P:agree
+[PASS] chain (7, 11) item H^(7,11)_3: cells 48 minors 156468 zero 75967 neg 0 min pos/cell 6; certificate stats minors 156468 zero 75967; per-cell census files: F:agree P:agree
+[PASS] chain (7, 11) item H^(7,11)_4: cells 20 minors 5015 zero 1818 neg 0 min pos/cell 2; certificate stats minors 5015 zero 1818; per-cell census files: F:agree P:agree
+[PASS] chain (7, 11) item H^(7,11)_5: cells 6 minors 102 zero 21 neg 0 min pos/cell 1; certificate stats minors 102 zero 21; per-cell census files: F:agree P:agree
+    chain (7, 11): 10 (C) items, 3656394 leaf minors in total, items match Corollary 5.1 list: True
+[PASS] chain (8, 13) item H^(4,17)_2: cells 3 minors 60 zero 21 neg 0 min pos/cell 1; certificate stats minors 60 zero 21; per-cell census files: F:agree P:agree
+[PASS] chain (8, 13) item H^(5,16)_2: cells 9 minors 2970 zero 1432 neg 0 min pos/cell 2; certificate stats minors 2970 zero 1432; per-cell census files: F:agree P:agree
+[PASS] chain (8, 13) item H^(5,16)_3: cells 4 minors 80 zero 22 neg 0 min pos/cell 1; certificate stats minors 80 zero 22; per-cell census files: F:agree P:agree
+[PASS] chain (8, 13) item H^(6,15)_2: cells 28 minors 140420 zero 76987 neg 0 min pos/cell 6; certificate stats minors 140420 zero 76987; per-cell census files: F:agree P:agree
+[PASS] chain (8, 13) item H^(6,15)_3: cells 14 minors 4760 zero 1931 neg 0 min pos/cell 2; certificate stats minors 4760 zero 1931; per-cell census files: F:agree P:agree
+[PASS] chain (8, 13) item H^(6,15)_4: cells 5 minors 100 zero 23 neg 0 min pos/cell 1; certificate stats minors 100 zero 23; per-cell census files: F:agree P:agree
+[PASS] chain (8, 13) item H^(7,14)_2: cells 90 minors 6569835 zero 3852739 neg 0 min pos/cell 24; certificate stats minors 6569835 zero 3852739; per-cell census files: F:agree P:agree
+[PASS] chain (8, 13) item H^(7,14)_3: cells 48 minors 255760 zero 122714 neg 0 min pos/cell 6; certificate stats minors 255760 zero 122714; per-cell census files: F:agree P:agree
+[PASS] chain (8, 13) item H^(7,14)_4: cells 20 minors 6950 zero 2469 neg 0 min pos/cell 2; certificate stats minors 6950 zero 2469; per-cell census files: F:agree P:agree
+[PASS] chain (8, 13) item H^(7,14)_5: cells 6 minors 120 zero 24 neg 0 min pos/cell 1; certificate stats minors 120 zero 24; per-cell census files: F:agree P:agree
+[PASS] chain (8, 13) item H^(8,13)_2: cells 297 minors 307644012 zero 187769539 neg 0 min pos/cell 120; certificate stats minors 307644012 zero 187769539; per-cell census files: F:agree P:agree
+[PASS] chain (8, 13) item H^(8,13)_3: cells 165 minors 13147180 zero 6922553 neg 0 min pos/cell 24; certificate stats minors 13147180 zero 6922553; per-cell census files: F:agree P:agree
+[PASS] chain (8, 13) item H^(8,13)_4: cells 75 minors 418700 zero 181062 neg 0 min pos/cell 6; certificate stats minors 418700 zero 181062; per-cell census files: F:agree P:agree
+[PASS] chain (8, 13) item H^(8,13)_5: cells 27 minors 9540 zero 3046 neg 0 min pos/cell 2; certificate stats minors 9540 zero 3046; per-cell census files: F:agree P:agree
+[PASS] chain (8, 13) item H^(8,13)_6: cells 7 minors 140 zero 25 neg 0 min pos/cell 1; certificate stats minors 140 zero 25; per-cell census files: F:agree P:agree
+    chain (8, 13): 15 (C) items, 328200627 leaf minors in total, items match Corollary 5.1 list: True
+[PASS] chain (9, 15) item H^(4,20)_2: cells 3 minors 69 zero 24 neg 0 min pos/cell 1; certificate stats minors 69 zero 24; per-cell census files: F:agree
+[PASS] chain (9, 15) item H^(5,19)_2: cells 9 minors 3933 zero 1888 neg 0 min pos/cell 2; certificate stats minors 3933 zero 1888; per-cell census files: F:agree
+[PASS] chain (9, 15) item H^(5,19)_3: cells 4 minors 92 zero 25 neg 0 min pos/cell 1; certificate stats minors 92 zero 25; per-cell census files: F:agree
+[PASS] chain (9, 15) item H^(6,18)_2: cells 28 minors 214268 zero 117113 neg 0 min pos/cell 6; certificate stats minors 214268 zero 117113; per-cell census files: F:agree
+[PASS] chain (9, 15) item H^(6,18)_3: cells 14 minors 6302 zero 2531 neg 0 min pos/cell 2; certificate stats minors 6302 zero 2531; per-cell census files: F:agree
+[PASS] chain (9, 15) item H^(6,18)_4: cells 5 minors 115 zero 26 neg 0 min pos/cell 1; certificate stats minors 115 zero 26; per-cell census files: F:agree
+[PASS] chain (9, 15) item H^(7,17)_2: cells 90 minors 11556120 zero 6763075 neg 0 min pos/cell 24; certificate stats minors 11556120 zero 6763075; per-cell census files: F:agree
+[PASS] chain (9, 15) item H^(7,17)_3: cells 48 minors 390080 zero 185535 neg 0 min pos/cell 6; certificate stats minors 390080 zero 185535; per-cell census files: F:agree
+[PASS] chain (9, 15) item H^(7,17)_4: cells 20 minors 9200 zero 3219 neg 0 min pos/cell 2; certificate stats minors 9200 zero 3219; per-cell census files: F:agree
+[PASS] chain (9, 15) item H^(7,17)_5: cells 6 minors 138 zero 27 neg 0 min pos/cell 1; certificate stats minors 138 zero 27; per-cell census files: F:agree
+[PASS] chain (9, 15) item H^(8,16)_2: cells 297 minors 623937951 zero 380391674 neg 0 min pos/cell 120; certificate stats minors 623937951 zero 380391674; per-cell census files: F:agree
+[PASS] chain (9, 15) item H^(8,16)_3: cells 165 minors 23108813 zero 12074216 neg 0 min pos/cell 24; certificate stats minors 23108813 zero 12074216; per-cell census files: F:agree
+[PASS] chain (9, 15) item H^(8,16)_4: cells 75 minors 638365 zero 272266 neg 0 min pos/cell 6; certificate stats minors 638365 zero 272266; per-cell census files: F:agree
+[PASS] chain (9, 15) item H^(8,16)_5: cells 27 minors 12627 zero 3952 neg 0 min pos/cell 2; certificate stats minors 12627 zero 3952; per-cell census files: F:agree
+[PASS] chain (9, 15) item H^(8,16)_6: cells 7 minors 161 zero 28 neg 0 min pos/cell 1; certificate stats minors 161 zero 28; per-cell census files: F:agree
+[PASS] chain (9, 15) item H^(9,15)_2: cells 1001 minors 33854410079 zero 21189035910 neg 0 min pos/cell 720; certificate stats minors 33854410079 zero 21189035910; per-cell census files: F:agree
+[PASS] chain (9, 15) item H^(9,15)_3: cells 572 minors 1340768716 zero 743148627 neg 0 min pos/cell 120; certificate stats minors 1340768716 zero 743148627; per-cell census files: F:agree
+[PASS] chain (9, 15) item H^(9,15)_4: cells 275 minors 41279825 zero 19726600 neg 0 min pos/cell 24; certificate stats minors 41279825 zero 19726600; per-cell census files: F:agree
+[PASS] chain (9, 15) item H^(9,15)_5: cells 110 minors 971290 zero 378825 neg 0 min pos/cell 6; certificate stats minors 971290 zero 378825; per-cell census files: F:agree
+[PASS] chain (9, 15) item H^(9,15)_6: cells 35 minors 16583 zero 4730 neg 0 min pos/cell 2; certificate stats minors 16583 zero 4730; per-cell census files: F:agree
+[PASS] chain (9, 15) item H^(9,15)_7: cells 8 minors 184 zero 29 neg 0 min pos/cell 1; certificate stats minors 184 zero 29; per-cell census files: F:agree
+    chain (9, 15): 21 (C) items, 35897324911 leaf minors in total, items match Corollary 5.1 list: True
+COMBINED OWN CENSUS: ALL PASS (0 failures)

@@ -1,0 +1,3 @@
+control base H^(6,12)_2: minors 85850 zero 47274 pos 38576 neg 0
+control F column negated: neg 38576 (expected = base pos 38576) -> REJECTED
+control gamma^[13,14]_7 negated: neg 2022 -> REJECTED

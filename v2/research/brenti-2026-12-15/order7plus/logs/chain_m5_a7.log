@@ -1,0 +1,8 @@
+(A) ECT(2,10): PASS leaves=20 bad=[] [0.0s]
+(A) ECT(3,9): PASS leaves=27 bad=[] [0.0s]
+(A) ECT(4,8): PASS leaves=32 bad=[] [0.0s]
+(A) ECT(5,7): PASS leaves=35 bad=[] [0.0s]
+(C) H^(4,8)_2, N=1: PASS tops=3 stats={'leaves': 3, 'minors': 33, 'zero_minors': 12, 'split_nodes': 0, 'maxlevel': 0} samples<=0: 0/40 fail=[] [0.0s]
+(C) H^(5,7)_2, N=2: PASS tops=9 stats={'leaves': 9, 'minors': 891, 'zero_minors': 442, 'split_nodes': 0, 'maxlevel': 0} samples<=0: 0/40 fail=[] [0.0s]
+(C) H^(5,7)_3, N=1: PASS tops=4 stats={'leaves': 4, 'minors': 44, 'zero_minors': 13, 'split_nodes': 0, 'maxlevel': 0} samples<=0: 0/40 fail=[] [0.0s]
+CHAIN (5,7): ALL HYPOTHESES CERTIFIED -> certs/chain_m5_a7.json [0s]

@@ -1,0 +1,5 @@
+[PASS] (a) Lemma T at m = 7,8,9, p <= 20: 630 determinants > 0; controls h = -1, p give 0
+[PASS] (b) G_{p,k}(s) >= 0 at 300 random exact ordered points, m in {7,8,9}, p <= 9
+[PASS] (c) G_{p,k}(s^sigma) = det[mu_{h+j-l}] > 0 at the window choice, 1482 cases
+[PASS] (d) window: sigma in Sigma_theta, h integer, 0 <= h <= p-1, h = 0 iff k <= theta-1
+OWN G CHECK: ALL PASS (0 failures)

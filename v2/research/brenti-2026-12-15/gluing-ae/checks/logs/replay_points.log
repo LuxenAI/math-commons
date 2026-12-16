@@ -1,0 +1,12 @@
+[PASS] replay chain (5,7): items = Corollary 5.1_ae list: True; 6 items, 37 cells, every recorded point in D and in its cell with H > 0 (Fractions): True
+[PASS] replay chain (6,8): items = Corollary 5.1_ae list: True; 10 items, 126 cells, every recorded point in D and in its cell with H > 0 (Fractions): True
+[PASS] replay chain (7,11): items = Corollary 5.1_ae list: True; 15 items, 422 cells, every recorded point in D and in its cell with H > 0 (Fractions): True
+[PASS] replay chain (8,13): items = Corollary 5.1_ae list: True; 21 items, 1422 cells, every recorded point in D and in its cell with H > 0 (Fractions): True
+[PASS] replay chain (9,15): items = Corollary 5.1_ae list: True; 28 items, 4853 cells, every recorded point in D and in its cell with H > 0 (Fractions): True
+[PASS] replay chain (10,17): items = Corollary 5.1_ae list: True; 36 items, 16786 cells, every recorded point in D and in its cell with H > 0 (Fractions): True
+time 117.9 s
+REPLAY: ALL PASS
+
+real	1m57.963s
+user	1m57.139s
+sys	0m0.016s

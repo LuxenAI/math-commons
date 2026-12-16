@@ -1,0 +1,15 @@
+# ref_misc.py ; start 2026-12-16T03:44:15Z
+473866c34699d69211d574d7bb39affc0bda24e038bc72dc9fddd3bdebbabc29  ref_misc.py
+[PASS] L4 sample: 300 values G_(p,k)(s) at random ordered points with denominators 8 (p<=11, m<=14): none < 0 (9 > 0)
+[PASS] S_ae identity: 40 cases: K_(m,theta)(s,t) = M_(theta+m-1)(t) K_(m-1,theta)(s) exactly, t in (theta+m-2, theta+m-1)
+[PASS] K generic: 90 random points of Omega_(m,theta) (r=10,12,14): K > 0 (sanity only; G_ae says nothing at a fixed point)
+[PASS] census rho=8: every 8x8 minor of (E(a,b))_(0<=a,b<=11) by direct flint det: 245025 minors, 70785 admissible all > 0, 174240 inadmissible all = 0 [2s]
+[PASS] census rho=9: every 9x9 minor of (E(a,b))_(0<=a,b<=12) by direct flint det: 511225 minors, 143143 admissible all > 0, 368082 inadmissible all = 0 [5s]
+[PASS] census rho=10: every 10x10 minor of (E(a,b))_(0<=a,b<=13) by direct flint det: 1002001 minors, 273273 admissible all > 0, 728728 inadmissible all = 0 [12s]
+[PASS] census rho=11: every 11x11 minor of (E(a,b))_(0<=a,b<=14) by direct flint det: 1863225 minors, 496860 admissible all > 0, 1366365 inadmissible all = 0 [28s]
+REF MISC: ALL PASS
+
+real	0m50.251s
+user	0m49.877s
+sys	0m0.012s
+exit=0

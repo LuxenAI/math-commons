@@ -1,0 +1,8 @@
+witness (6,7): ['4/3', '3/2', '5/3', '11/6', '2', '13/6'] K = -263466591261208422452131/1844425453172130743527810942933614915832145510400000000 K<0: True equals record: True in Omega_{6,7}: True
+W_6 of ECT(6,7) at 57/32 = -44039342748598197080202058230410380692905405375604441236713/56387007038749199024006695973446753141054929917682320007433903606333440000000 <0: True
+W_6 of ECT(6,7) at 7/4 = -570418313894571029097624599/938281754853799961572283466914878980096000000 <0: True
+(C_ae) item H^(6,7)_1: cells 42, zero values 0, negative values 0
+(C_ae) item H^(6,7)_2: cells 28, zero values 0, negative values 0
+(C_ae) item H^(6,7)_3: cells 14, zero values 0, negative values 0
+(C_ae) item H^(6,7)_4: cells 5, zero values 0, negative values 0
+G1 REFEREE: PASS

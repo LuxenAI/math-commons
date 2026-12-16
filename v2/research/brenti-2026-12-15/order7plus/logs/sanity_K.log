@@ -1,0 +1,21 @@
+witness K_{6,1} < 0 recomputed: True
+witness K_{6,2} < 0 recomputed: True
+witness K_{6,3} < 0 recomputed: True
+witness K_{6,4} < 0 recomputed: True
+witness K_{6,5} < 0 recomputed: True
+witness K_{6,6} < 0 recomputed: True
+witness K_{6,7} < 0 recomputed: True
+witness K_{7,1} < 0 recomputed: True
+witness K_{7,2} < 0 recomputed: True
+witness K_{7,3} < 0 recomputed: True
+witness K_{7,4} < 0 recomputed: True
+witness K_{7,5} < 0 recomputed: True
+witness K_{7,6} < 0 recomputed: True
+witness K_{7,7} < 0 recomputed: True
+witness K_{7,8} < 0 recomputed: True
+witness K_{7,9} < 0 recomputed: True
+witness K_{7,10} < 0 recomputed: True
+K_{7,11} at 300 exact Omega° points (generic and clustered): K <= 0 at 0
+K_{8,13} at 300 exact Omega° points (generic and clustered): K <= 0 at 0
+K_{9,15} at 300 exact Omega° points (generic and clustered): K <= 0 at 0
+SANITY: OK

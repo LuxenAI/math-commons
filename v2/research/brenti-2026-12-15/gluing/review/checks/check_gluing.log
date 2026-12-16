@@ -1,0 +1,6 @@
+Part A: 1920 pushing chains, 2<=m<=9, m+1<=a<=m+6: all region memberships OK
+Part B: (m,a)=(3,9) 200 chains with exact values (n0 histogram {1: 108, 2: 92}): OK
+Part B: (m,a)=(4,8) 200 chains with exact values (n0 histogram {1: 71, 2: 71, 3: 58}): OK
+Part B: (m,a)=(5,7) 200 chains with exact values (n0 histogram {1: 58, 2: 57, 3: 41, 4: 44}): OK
+Part C: Plucker identity exact on 300 random integer matrices (random deleted row, random positions): OK
+exit 0

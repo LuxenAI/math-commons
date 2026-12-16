@@ -1,0 +1,3 @@
+[PASS] H^(8,16)_2: Python full route 297 cells, 623937951 minors, 0 negative, min positive per cell 120; agrees with census.c --exact: True; agrees with leafc_m9_a15_F.json: True (Python 651 s, C 17 s)
+[PASS] H^(9,15)_3: Python full route 572 cells, 1340768716 minors, 0 negative, min positive per cell 120; agrees with census.c --exact: True; agrees with leafc_m9_a15_F.json: True (Python 1683 s, C 49 s)
+EXTRA CROSS-CHECK OK

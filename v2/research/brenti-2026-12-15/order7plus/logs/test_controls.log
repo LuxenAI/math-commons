@@ -1,0 +1,14 @@
+E1 ECT(6,7): behaves first exact negative (k, piece, x) = (6, 1, '57/32')
+E1 ECT(7,10): behaves first exact negative (k, piece, x) = (7, 2, '9/4')
+E1 ECT(8,12): behaves first exact negative (k, piece, x) = (8, 2, '165/64')
+E1 ECT(5,6): behaves first exact negative (k, piece, x) = (5, 1, '95/64')
+H1 flipped H^(5,7)_2: behaves failure status neg
+H2 synthetic sign-changing kernel: behaves exact negative at ['61/6', '31/3'], value -1
+C1a leafc flipped item: behaves counts [55, 0, 55, 0, 0, 0, 0, 0]
+C1b leafc synthetic: behaves counts [3, 0, 1, 2, 2, 0, 0, 0]
+K1a checker on doctored ECT(6,7) (pass flag flipped): behaves malformed certificate (IndexError)
+K1b checker on doctored ECT(6,7) (all pieces claimed as single leaves): behaves W_6 piece 1 leaf rejected
+K2a checker on missing top cell: behaves 
+K2b checker on truncated tree: behaves 
+K3 checker census with negated F column: behaves 
+CONTROLS: ALL BEHAVE

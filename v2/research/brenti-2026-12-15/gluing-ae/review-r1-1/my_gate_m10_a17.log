@@ -1,0 +1,5 @@
+self-test (Cox-de Boor vs truncated powers; difference-derivative vs truncated-power derivative): bad = 0
+chain (10,17): item list matches Corollary 5.1 (a.e.): True; items 36
+chain (10,17): 16786 cells evaluated, failures 0
+total cells: 16786
+MY GATE REPLAY: ALL PASS

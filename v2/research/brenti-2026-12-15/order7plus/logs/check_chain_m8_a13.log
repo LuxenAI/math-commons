@@ -1,0 +1,24 @@
+ECT(2,19): OK 38 leaves
+ECT(3,18): OK 54 leaves
+ECT(4,17): OK 68 leaves
+ECT(5,16): OK 80 leaves
+ECT(6,15): OK 90 leaves
+ECT(7,14): OK 98 leaves
+ECT(8,13): OK 104 leaves
+H^(4,17)_2: OK {'leaves': 3, 'minors': 60, 'zero_minors': 21}
+H^(5,16)_2: OK {'leaves': 9, 'minors': 2970, 'zero_minors': 1432}
+H^(5,16)_3: OK {'leaves': 4, 'minors': 80, 'zero_minors': 22}
+H^(6,15)_2: OK {'leaves': 28, 'minors': 140420, 'zero_minors': 76987}
+H^(6,15)_3: OK {'leaves': 14, 'minors': 4760, 'zero_minors': 1931}
+H^(6,15)_4: OK {'leaves': 5, 'minors': 100, 'zero_minors': 23}
+H^(7,14)_2: OK {'leaves': 90, 'minors': 6569835, 'zero_minors': 3852739}
+H^(7,14)_3: OK {'leaves': 48, 'minors': 255760, 'zero_minors': 122714}
+H^(7,14)_4: OK {'leaves': 20, 'minors': 6950, 'zero_minors': 2469}
+H^(7,14)_5: OK {'leaves': 6, 'minors': 120, 'zero_minors': 24}
+H^(8,13)_2: OK {'leaves': 297, 'minors': 307644012, 'zero_minors': 187769539}
+H^(8,13)_3: OK {'leaves': 165, 'minors': 13147180, 'zero_minors': 6922553}
+H^(8,13)_4: OK {'leaves': 75, 'minors': 418700, 'zero_minors': 181062}
+H^(8,13)_5: OK {'leaves': 27, 'minors': 9540, 'zero_minors': 3046}
+H^(8,13)_6: OK {'leaves': 7, 'minors': 140, 'zero_minors': 25}
+verified here: 7/7 ECT items, 15/15 (C) items
+CHECK chain (8,13): ALL ITEMS VERIFIED

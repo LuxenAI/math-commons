@@ -1,0 +1,3 @@
+level (8,13): ECT_ok=True [fail k: []] C_1d_ok=True C_confluent_ok=True [663.4s]
+level (7,14): ECT_ok=True [fail k: []] C_1d_ok=True C_confluent_ok=True [476.9s]
+level (6,15): ECT_ok=True [fail k: []] C_1d_ok=True C_confluent_ok=True [290.4s]

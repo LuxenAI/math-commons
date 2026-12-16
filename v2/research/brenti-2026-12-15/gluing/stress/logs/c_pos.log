@@ -1,0 +1,12 @@
+(C) sampling along chain of (5,7), seed 20261215
+  level (5,7) n0=3 N=2: samples=20000 nonpositive=0 best_interior_log10ratio=-14.82 opt_min_float=-4.975e-21 [4.1s]
+(C) sampling along chain of (6,8), seed 20261215
+/home/user/math-commons/v2/research/brenti-2026-12-15/gluing/stress/c_sample.py:105: RuntimeWarning: divide by zero encountered in divide
+  A = A / np.linalg.norm(A, axis=1, keepdims=True)
+/home/user/math-commons/v2/research/brenti-2026-12-15/gluing/stress/c_sample.py:105: RuntimeWarning: invalid value encountered in divide
+  A = A / np.linalg.norm(A, axis=1, keepdims=True)
+/usr/local/lib/python3.13/site-packages/numpy/linalg/_linalg.py:2406: RuntimeWarning: invalid value encountered in det
+  r = _umath_linalg.det(a, signature=signature)
+  level (6,8) n0=3 N=3: samples=20000 nonpositive=0 best_interior_log10ratio=-31.53 opt_min_float=-1.850e-24 [9.5s]
+  level (6,8) n0=4 N=2: samples=20000 nonpositive=0 best_interior_log10ratio=-19.37 opt_min_float=-1.513e-23 [6.1s]
+  level (5,9) n0=3 N=2: samples=20000 nonpositive=0 best_interior_log10ratio=-19.05 opt_min_float=-2.268e-22 [4.5s]

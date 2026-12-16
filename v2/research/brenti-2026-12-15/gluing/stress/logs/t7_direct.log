@@ -1,0 +1,4 @@
+5 7 tested 13863 K<=0: 0 {'uniform': 1992, 'clu_a': 2000, 'clu_y': 1993, 'clu_y_x': 1989, 'hug_ub': 1998, 'knots': 1898, 'tiny0': 1993} 3.5 s
+6 8 tested 13859 K<=0: 0 {'uniform': 1989, 'clu_a': 2000, 'clu_y': 1992, 'clu_y_x': 1988, 'hug_ub': 1996, 'knots': 1908, 'tiny0': 1986} 4.6 s
+7 11 tested 13859 K<=0: 0 {'uniform': 1986, 'clu_a': 2000, 'clu_y': 1993, 'clu_y_x': 1994, 'hug_ub': 1998, 'knots': 1904, 'tiny0': 1984} 9.4 s
+8 13 tested 13813 K<=0: 0 {'uniform': 1969, 'clu_a': 2000, 'clu_y': 1995, 'clu_y_x': 1998, 'hug_ub': 1992, 'knots': 1874, 'tiny0': 1985} 15.1 s

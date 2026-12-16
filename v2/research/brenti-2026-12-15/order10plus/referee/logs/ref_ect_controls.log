@@ -1,0 +1,13 @@
+# ref_ect_controls.py ; start 2026-12-16T03:41:55Z
+3f28ab551a609e3ddc672a9ed996d7a3366722b81c86f55b2f39e7c3c54230f3  ref_ect_controls.py
+[PASS] control ECT(6,7): rejected pieces [(6, 1)]; W_6(57/32) = -7.810e-19 < 0 (two routes equal: True)
+[PASS] control ECT(7,10): rejected pieces [(7, 2)]; W_7(9/4) = -3.673e-34 < 0 (two routes equal: True)
+[PASS] control ECT(5,8) (lower stage of a control chain) accepted
+[PASS] control ECT(4,9) (lower stage of a control chain) accepted
+[PASS] control ECT(6,11) (lower stage of a control chain) accepted
+REF ECT CONTROLS: ALL PASS
+
+real	0m0.107s
+user	0m0.106s
+sys	0m0.000s
+exit=0

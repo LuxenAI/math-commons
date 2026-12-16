@@ -1,0 +1,69 @@
+# ref_gate.py ../certs 12 22 --fraction-sample 20 ; start 2026-12-16T03:45:18Z
+13c296ac8f09811bf442addbd56fe02a957e62068673acc5dc81d059a598bdbf  ref_gate.py
+[PASS] items r=12: item list = Corollary 5.1 chain (mu=3..12, b=theta+r-mu, n0=2..mu-1): 55 items = C(r-1,2)
+[PASS] cert flags r=12: pass flags, no zero/negative/fallback/unresolved recorded
+  H^(3,31)_1: cells 2 (ballot 2), evaluated 2, nonpositive 0, digest equal  [0s]
+  H^(4,30)_1: cells 5 (ballot 5), evaluated 5, nonpositive 0, digest equal  [0s]
+  H^(4,30)_2: cells 3 (ballot 3), evaluated 3, nonpositive 0, digest equal  [0s]
+  H^(5,29)_1: cells 14 (ballot 14), evaluated 14, nonpositive 0, digest equal  [0s]
+  H^(5,29)_2: cells 9 (ballot 9), evaluated 9, nonpositive 0, digest equal  [0s]
+  H^(5,29)_3: cells 4 (ballot 4), evaluated 4, nonpositive 0, digest equal  [0s]
+  H^(6,28)_1: cells 42 (ballot 42), evaluated 42, nonpositive 0, digest equal  [0s]
+  H^(6,28)_2: cells 28 (ballot 28), evaluated 28, nonpositive 0, digest equal  [0s]
+  H^(6,28)_3: cells 14 (ballot 14), evaluated 14, nonpositive 0, digest equal  [0s]
+  H^(6,28)_4: cells 5 (ballot 5), evaluated 5, nonpositive 0, digest equal  [0s]
+  H^(7,27)_1: cells 132 (ballot 132), evaluated 132, nonpositive 0, digest equal  [0s]
+  H^(7,27)_2: cells 90 (ballot 90), evaluated 90, nonpositive 0, digest equal  [0s]
+  H^(7,27)_3: cells 48 (ballot 48), evaluated 48, nonpositive 0, digest equal  [0s]
+  H^(7,27)_4: cells 20 (ballot 20), evaluated 20, nonpositive 0, digest equal  [0s]
+  H^(7,27)_5: cells 6 (ballot 6), evaluated 6, nonpositive 0, digest equal  [0s]
+  H^(8,26)_1: cells 429 (ballot 429), evaluated 429, nonpositive 0, digest equal  [0s]
+  H^(8,26)_2: cells 297 (ballot 297), evaluated 297, nonpositive 0, digest equal  [0s]
+  H^(8,26)_3: cells 165 (ballot 165), evaluated 165, nonpositive 0, digest equal  [0s]
+  H^(8,26)_4: cells 75 (ballot 75), evaluated 75, nonpositive 0, digest equal  [0s]
+  H^(8,26)_5: cells 27 (ballot 27), evaluated 27, nonpositive 0, digest equal  [0s]
+  H^(8,26)_6: cells 7 (ballot 7), evaluated 7, nonpositive 0, digest equal  [0s]
+  H^(9,25)_1: cells 1430 (ballot 1430), evaluated 1430, nonpositive 0, digest equal  [1s]
+  H^(9,25)_2: cells 1001 (ballot 1001), evaluated 1001, nonpositive 0, digest equal  [1s]
+  H^(9,25)_3: cells 572 (ballot 572), evaluated 572, nonpositive 0, digest equal  [1s]
+  H^(9,25)_4: cells 275 (ballot 275), evaluated 275, nonpositive 0, digest equal  [1s]
+  H^(9,25)_5: cells 110 (ballot 110), evaluated 110, nonpositive 0, digest equal  [1s]
+  H^(9,25)_6: cells 35 (ballot 35), evaluated 35, nonpositive 0, digest equal  [1s]
+  H^(9,25)_7: cells 8 (ballot 8), evaluated 8, nonpositive 0, digest equal  [1s]
+  H^(10,24)_1: cells 4862 (ballot 4862), evaluated 4862, nonpositive 0, digest equal  [2s]
+  H^(10,24)_2: cells 3432 (ballot 3432), evaluated 3432, nonpositive 0, digest equal  [2s]
+  H^(10,24)_3: cells 2002 (ballot 2002), evaluated 2002, nonpositive 0, digest equal  [3s]
+  H^(10,24)_4: cells 1001 (ballot 1001), evaluated 1001, nonpositive 0, digest equal  [3s]
+  H^(10,24)_5: cells 429 (ballot 429), evaluated 429, nonpositive 0, digest equal  [3s]
+  H^(10,24)_6: cells 154 (ballot 154), evaluated 154, nonpositive 0, digest equal  [3s]
+  H^(10,24)_7: cells 44 (ballot 44), evaluated 44, nonpositive 0, digest equal  [3s]
+  H^(10,24)_8: cells 9 (ballot 9), evaluated 9, nonpositive 0, digest equal  [3s]
+  H^(11,23)_1: cells 16796 (ballot 16796), evaluated 16796, nonpositive 0, digest equal  [7s]
+  H^(11,23)_2: cells 11934 (ballot 11934), evaluated 11934, nonpositive 0, digest equal  [9s]
+  H^(11,23)_3: cells 7072 (ballot 7072), evaluated 7072, nonpositive 0, digest equal  [11s]
+  H^(11,23)_4: cells 3640 (ballot 3640), evaluated 3640, nonpositive 0, digest equal  [11s]
+  H^(11,23)_5: cells 1638 (ballot 1638), evaluated 1638, nonpositive 0, digest equal  [12s]
+  H^(11,23)_6: cells 637 (ballot 637), evaluated 637, nonpositive 0, digest equal  [12s]
+  H^(11,23)_7: cells 208 (ballot 208), evaluated 208, nonpositive 0, digest equal  [12s]
+  H^(11,23)_8: cells 54 (ballot 54), evaluated 54, nonpositive 0, digest equal  [12s]
+  H^(11,23)_9: cells 10 (ballot 10), evaluated 10, nonpositive 0, digest equal  [12s]
+  H^(12,22)_1: cells 58786 (ballot 58786), evaluated 58786, nonpositive 0, digest equal  [27s]
+  H^(12,22)_2: cells 41990 (ballot 41990), evaluated 41990, nonpositive 0, digest equal  [37s]
+  H^(12,22)_3: cells 25194 (ballot 25194), evaluated 25194, nonpositive 0, digest equal  [43s]
+  H^(12,22)_4: cells 13260 (ballot 13260), evaluated 13260, nonpositive 0, digest equal  [46s]
+  H^(12,22)_5: cells 6188 (ballot 6188), evaluated 6188, nonpositive 0, digest equal  [47s]
+  H^(12,22)_6: cells 2548 (ballot 2548), evaluated 2548, nonpositive 0, digest equal  [48s]
+  H^(12,22)_7: cells 910 (ballot 910), evaluated 910, nonpositive 0, digest equal  [48s]
+  H^(12,22)_8: cells 273 (ballot 273), evaluated 273, nonpositive 0, digest equal  [48s]
+  H^(12,22)_9: cells 65 (ballot 65), evaluated 65, nonpositive 0, digest equal  [48s]
+  H^(12,22)_10: cells 11 (ballot 11), evaluated 11, nonpositive 0, digest equal  [49s]
+[PASS] cells r=12: own enumeration: 208000 cells (certificate 208000); per item = ballot formula = certificate
+[PASS] H r=12: H exact at the primary point of 208000 cells: all > 0
+[PASS] digest r=12: digest_primary reproduced for 55/55 fully evaluated items (W field = '64')
+[PASS] fraction route r=12: 927 cells: Cox-de Boor/derivative-formula/Fraction elimination H equals flint route
+REF GATE r=12: ALL PASS  (49s)
+
+real	0m48.562s
+user	0m48.037s
+sys	0m0.204s
+exit=0

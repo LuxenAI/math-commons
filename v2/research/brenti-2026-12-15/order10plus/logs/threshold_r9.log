@@ -1,0 +1,8 @@
+theta=10: REJECTED: ECT(9,10) fails, W_7(9/4) < 0 exactly [0.1s]
+theta=11: REJECTED: ECT(9,11) fails, W_8(5/2) < 0 exactly [0.1s]
+theta=12: REJECTED: ECT(9,12) fails, W_8(165/64) < 0 exactly [0.1s]
+theta=13: REJECTED: ECT(9,13) fails, W_9(181/64) < 0 exactly [0.2s]
+theta=14: REJECTED: ECT(9,14) fails, W_9(93/32) < 0 exactly [0.2s]
+theta=15: candidate (no sampled failure in any stage mu = 2..9) [0.8s]
+THRESHOLD r=9: candidate theta = 15; every theta in [10, 14] rejected with an exact failing Wronskian value -> certs/threshold_r9.json [1.6s]
+[wall time 2 s]

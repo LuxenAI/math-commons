@@ -1,0 +1,28 @@
+== B-spline pieces: truncated power vs Cox-de Boor, smoothness, end pieces, Eulerian link
+  done
+== (A) ECT(mu,b) for (5,7),(4,8),(3,9),(2,10): W_k>0 on each open piece (Sturm) and at each knot
+  ECT(5,7) checked: 5 Wronskians x 7 pieces + 6 knots
+  ECT(4,8) checked: 4 Wronskians x 8 pieces + 7 knots
+  ECT(3,9) checked: 3 Wronskians x 9 pieces + 8 knots
+  ECT(2,10) checked: 2 Wronskians x 10 pieces + 9 knots
+== (C) one-variable Hermite items H_2^(4,8) on (8,11)\Z and H_3^(5,7) on (7,11)\Z
+  H_2^(4,8) checked on pieces [8, 9, 10]
+  H_3^(5,7) checked on pieces [7, 8, 9, 10]
+== (C) two-variable Hermite item H_2^(5,7) on its cells (own tensor Bernstein; diagonal cells via divided difference)
+  cell (7,7): certified (1 boxes)
+  cell (7,8): certified (1 boxes)
+  cell (7,9): certified (1 boxes)
+  cell (7,10): certified (1 boxes)
+  cell (8,8): certified (1 boxes)
+  cell (8,9): certified (1 boxes)
+  cell (8,10): certified (1 boxes)
+  cell (9,9): certified (1 boxes)
+  cell (9,10): certified (1 boxes)
+== Lemma 4.2: six-bracket Plucker identity and memberships at random exact configurations
+  84 configurations checked
+== Lemma 4.6: exact h-expansion of the cluster determinant vs h^e S(tau) H(x)/((a-1)! prod k!)
+  16 cluster expansions checked (incl. (5,6), where a = m+1)
+== G*(5,7) spot check: exact K_{5,7} at random points of Omega° (incl. integer below-points)
+  400 points, K<=0 at 0
+
+MY_CHECK: ALL OK

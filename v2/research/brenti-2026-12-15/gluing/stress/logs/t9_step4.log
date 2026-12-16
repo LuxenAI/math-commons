@@ -1,0 +1,6 @@
+(4, 5) {'samples': 269, 'by_n0': {3: 53, 2: 93, 1: 123, 4: 31}, 'id_fail': 0, 'region_fail': 0, 'sign_fail': 0, 'C_region_fail': 0}
+(5, 7) {'samples': 560, 'by_n0': {3: 113, 2: 188, 1: 247, 4: 43, 5: 9}, 'id_fail': 0, 'region_fail': 0, 'sign_fail': 0, 'C_region_fail': 0}
+(6, 8) {'samples': 855, 'by_n0': {3: 161, 2: 282, 1: 368, 4: 68, 5: 16, 6: 5}, 'id_fail': 0, 'region_fail': 0, 'sign_fail': 0, 'C_region_fail': 0}
+(7, 11) {'samples': 1154, 'by_n0': {3: 223, 2: 351, 1: 491, 4: 97, 5: 30, 6: 7, 7: 1}, 'id_fail': 0, 'region_fail': 0, 'sign_fail': 0, 'C_region_fail': 0}
+(8, 13) {'samples': 1304, 'by_n0': {3: 258, 2: 386, 1: 540, 4: 113, 5: 39, 6: 13, 7: 1}, 'id_fail': 0, 'region_fail': 0, 'sign_fail': 0, 'C_region_fail': 0}
+STEP4 seed 5 {'samples': 1304, 'by_n0': {3: 258, 2: 386, 1: 540, 4: 113, 5: 39, 6: 13, 7: 1}, 'id_fail': 0, 'region_fail': 0, 'sign_fail': 0, 'C_region_fail': 0}

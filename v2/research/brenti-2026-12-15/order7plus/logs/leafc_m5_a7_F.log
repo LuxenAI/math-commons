@@ -1,0 +1,4 @@
+[F] H^(5,7)_2 N=2: PASS {'leaves': 9, 'minors': 891, 'zero_minors': 442, 'neg': 0, 'fallback': 2, 'fallback_zero': 2, 'pruned_zero': 85} [0.0s]
+[F] H^(5,7)_3 N=1: PASS {'leaves': 4, 'minors': 44, 'zero_minors': 13, 'neg': 0, 'fallback': 3, 'fallback_zero': 3, 'pruned_zero': 0} [0.0s]
+[F] H^(4,8)_2 N=1: PASS {'leaves': 3, 'minors': 33, 'zero_minors': 12, 'neg': 0, 'fallback': 2, 'fallback_zero': 2, 'pruned_zero': 0} [0.0s]
+LEAFC route F (5,7): ALL (C) ITEMS PASS [0s]

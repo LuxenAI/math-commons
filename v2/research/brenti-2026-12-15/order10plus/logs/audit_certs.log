@@ -1,0 +1,12 @@
+AUDIT (r=7, theta=11): COMPLETE; threshold: 3 rejections recomputed by check_chain primitives, all at the top stage True, x in [141/64, 177/64]; ECT: 6 items, 27 W, 347 leaves; C_ae: 15 items, 422 cells, secondary yes; S2: 385 values = explicit-formula route; S1: 77 values
+AUDIT (r=8, theta=13): COMPLETE; threshold: 4 rejections recomputed by check_chain primitives, all at the top stage True, x in [141/64, 165/64]; ECT: 7 items, 35 W, 532 leaves; C_ae: 21 items, 1422 cells, secondary yes; S2: 624 values = explicit-formula route; S1: 104 values
+AUDIT (r=9, theta=15): COMPLETE; threshold: 5 rejections recomputed by check_chain primitives, all at the top stage True, x in [9/4, 93/32]; ECT: 8 items, 44 W, 772 leaves; C_ae: 28 items, 4853 cells, secondary yes; S2: 945 values = explicit-formula route; S1: 135 values
+AUDIT (r=10, theta=17): COMPLETE; threshold: 6 rejections recomputed by check_chain primitives, all at the top stage True, x in [5/2, 13/4]; ECT: 9 items, 54 W, 1074 leaves; C_ae: 36 items, 16786 cells, secondary yes; S2: 1360 values = explicit-formula route; S1: 170 values
+AUDIT (r=11, theta=19): COMPLETE; threshold: 7 rejections recomputed by check_chain primitives, all at the top stage True, x in [165/64, 115/32]; ECT: 10 items, 65 W, 1446 leaves; C_ae: 45 items, 58775 cells, secondary yes; S2: 1881 values = explicit-formula route; S1: 209 values
+AUDIT (r=12, theta=22): COMPLETE; threshold: 9 rejections recomputed by check_chain primitives, all at the top stage True, x in [181/64, 255/64]; ECT: 11 items, 77 W, 1969 leaves; C_ae: 55 items, 208000 cells, secondary yes; S2: 2772 values = explicit-formula route; S1: 264 values
+AUDIT (r=13, theta=24): COMPLETE; threshold: 10 rejections recomputed by check_chain primitives, all at the top stage True, x in [93/32, 139/32]; ECT: 12 items, 90 W, 2512 leaves; C_ae: 66 items, 742887 cells, secondary yes; S2: 3588 values = explicit-formula route; S1: 312 values
+AUDIT (r=14, theta=26): COMPLETE; threshold: 11 rejections recomputed by check_chain primitives, all at the top stage True, x in [101/32, 299/64]; ECT: 13 items, 104 W, 3146 leaves; C_ae: 78 items, 2674426 cells, secondary no; S2: 4550 values = explicit-formula route; S1: 364 values
+AUDIT controls.json: all controls rejected as required (14 controls)
+X5 Bareiss leading minors == Laplace expansion on every piece of ECT(7,11), ECT(8,13): True
+AUDIT: ALL CERTIFICATES COMPLETE AND CONSISTENT
+[wall time 13 s]

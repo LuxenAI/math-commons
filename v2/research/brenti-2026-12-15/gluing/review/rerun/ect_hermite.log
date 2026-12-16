@@ -1,0 +1,22 @@
+k=1 a=7: W_k > 0 on (0,7) certified (7 Bernstein leaves)
+k=2 a=7: W_k > 0 on (0,7) certified (7 Bernstein leaves)
+k=3 a=7: W_k > 0 on (0,7) certified (7 Bernstein leaves)
+k=4 a=7: W_k > 0 on (0,7) certified (7 Bernstein leaves)
+k=5 a=7: W_k > 0 on (0,7) certified (7 Bernstein leaves)
+ECT on (0,a): CERTIFIED
+k=1 a=8: W_k > 0 on (0,8) certified (8 Bernstein leaves)
+k=2 a=8: W_k > 0 on (0,8) certified (8 Bernstein leaves)
+k=3 a=8: W_k > 0 on (0,8) certified (8 Bernstein leaves)
+k=4 a=8: W_k > 0 on (0,8) certified (8 Bernstein leaves)
+ECT on (0,a): CERTIFIED
+k=1 a=9: W_k > 0 on (0,9) certified (9 Bernstein leaves)
+k=2 a=9: W_k > 0 on (0,9) certified (9 Bernstein leaves)
+k=3 a=9: W_k > 0 on (0,9) certified (9 Bernstein leaves)
+ECT on (0,a): CERTIFIED
+k=1 a=10: W_k > 0 on (0,10) certified (10 Bernstein leaves)
+k=2 a=10: W_k > 0 on (0,10) certified (10 Bernstein leaves)
+ECT on (0,a): CERTIFIED
+(m,a)=(5,7) H_3(x), x in (7,11): ALL pieces Bernstein>=0
+(m,a)=(5,7) H_2(x1,x2): 9 cells certified, 0 not: []
+(m,a)=(4,8) H_2(x), x in (8,11): ALL pieces Bernstein>=0
+(m,a)=(4,8) H_1(x1,x2): 5 cells certified, 0 not: []

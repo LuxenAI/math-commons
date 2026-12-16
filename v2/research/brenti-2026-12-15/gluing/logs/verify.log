@@ -1,0 +1,11 @@
+[PASS] ECT(5,7) [author, Bernstein]  (0 s)
+[PASS] ECT(4,8) [author, Bernstein]  (0 s)
+[PASS] ECT(3,9) [author, Bernstein]  (0 s)
+[PASS] ECT(2,10) [author, Bernstein]  (0 s)
+[PASS] H_3^(5,7), H_2^(5,7) [author, Bernstein]  (0 s)
+[PASS] H_2^(4,8) [author, Bernstein]  (0 s)
+[PASS] all Theorem-1 inputs [author, independent sympy Bernstein]  (1 s)
+[PASS] four ECTs [author, independent Sturm]  (2 s)
+[PASS] all Theorem-1 inputs [referee, independent code]  (36 s)
+[PASS] GLUING.md formula checks  (66 s)
+GLUING VERIFY: ALL PASS

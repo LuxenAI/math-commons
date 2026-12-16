@@ -1,0 +1,7 @@
+[P] H^(6,8)_2 N=3: PASS {'leaves': 28, 'minors': 38038, 'zero_minors': 21148, 'neg': 0, 'fallback': 129, 'fallback_zero': 129, 'pruned_zero': 3813} [0.0s]
+[P] H^(6,8)_3 N=2: PASS {'leaves': 14, 'minors': 2002, 'zero_minors': 846, 'neg': 0, 'fallback': 3, 'fallback_zero': 3, 'pruned_zero': 189} [0.0s]
+[P] H^(6,8)_4 N=1: PASS {'leaves': 5, 'minors': 65, 'zero_minors': 16, 'neg': 0, 'fallback': 0, 'fallback_zero': 0, 'pruned_zero': 0} [0.0s]
+[P] H^(5,9)_2 N=2: PASS {'leaves': 9, 'minors': 1248, 'zero_minors': 613, 'neg': 0, 'fallback': 2, 'fallback_zero': 2, 'pruned_zero': 101} [0.0s]
+[P] H^(5,9)_3 N=1: PASS {'leaves': 4, 'minors': 52, 'zero_minors': 15, 'neg': 0, 'fallback': 0, 'fallback_zero': 0, 'pruned_zero': 0} [0.0s]
+[P] H^(4,10)_2 N=1: PASS {'leaves': 3, 'minors': 39, 'zero_minors': 14, 'neg': 0, 'fallback': 0, 'fallback_zero': 0, 'pruned_zero': 0} [0.0s]
+LEAFC route P (6,8): ALL (C) ITEMS PASS [0s]

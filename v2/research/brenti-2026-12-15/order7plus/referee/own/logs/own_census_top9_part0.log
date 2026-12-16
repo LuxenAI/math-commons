@@ -1,0 +1,4 @@
+    (partial run: 501 of 1001 cells; certificate has 1001 cells, equal cell sets: True)
+[PASS] (9,15) H^(9,15)_2 n0=3 N=6: sample of 501 cells, minors 16973004491, zero 10624841020, pos 6348163471, neg 0, min pos/cell 720; per-cell vs certificate census F:agree (740 s)
+OWN CENSUS ['9,15', '--only', '9,3', '--part', '0/2']: ALL PASS (0 failures)
+exit 0 (740 s)

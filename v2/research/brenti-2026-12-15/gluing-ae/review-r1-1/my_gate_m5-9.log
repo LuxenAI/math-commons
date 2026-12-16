@@ -1,0 +1,13 @@
+self-test (Cox-de Boor vs truncated powers; difference-derivative vs truncated-power derivative): bad = 0
+chain (5,7): item list matches Corollary 5.1 (a.e.): True; items 6
+chain (5,7): 37 cells evaluated, failures 0
+chain (6,8): item list matches Corollary 5.1 (a.e.): True; items 10
+chain (6,8): 126 cells evaluated, failures 0
+chain (7,11): item list matches Corollary 5.1 (a.e.): True; items 15
+chain (7,11): 422 cells evaluated, failures 0
+chain (8,13): item list matches Corollary 5.1 (a.e.): True; items 21
+chain (8,13): 1422 cells evaluated, failures 0
+chain (9,15): item list matches Corollary 5.1 (a.e.): True; items 28
+chain (9,15): 4853 cells evaluated, failures 0
+total cells: 6860
+MY GATE REPLAY: ALL PASS

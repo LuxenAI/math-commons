@@ -1,0 +1,30 @@
+routes: ['leafcF', 'leafcP', 'leafcP(chain)']
+H^(4,23)_2: routes ['leafcF', 'leafcP(chain)']: tops equal True, totals (78, 27) equal True, all PASS True, per-top equal True
+H^(5,22)_2: routes ['leafcF', 'leafcP(chain)']: tops equal True, totals (5031, 2407) equal True, all PASS True, per-top equal True
+H^(5,22)_3: routes ['leafcF', 'leafcP(chain)']: tops equal True, totals (104, 28) equal True, all PASS True, per-top equal True
+H^(6,21)_2: routes ['leafcF', 'leafcP(chain)']: tops equal True, totals (310310, 169218) equal True, all PASS True, per-top equal True
+H^(6,21)_3: routes ['leafcF', 'leafcP(chain)']: tops equal True, totals (8060, 3212) equal True, all PASS True, per-top equal True
+H^(6,21)_4: routes ['leafcF', 'leafcP(chain)']: tops equal True, totals (130, 29) equal True, all PASS True, per-top equal True
+H^(7,20)_2: routes ['leafcF', 'leafcP(chain)']: tops equal True, totals (18953415, 11076358) equal True, all PASS True, per-top equal True
+H^(7,20)_3: routes ['leafcF', 'leafcP(chain)']: tops equal True, totals (564720, 266806) equal True, all PASS True, per-top equal True
+H^(7,20)_4: routes ['leafcF', 'leafcP(chain)']: tops equal True, totals (11765, 4068) equal True, all PASS True, per-top equal True
+H^(7,20)_5: routes ['leafcF', 'leafcP(chain)']: tops equal True, totals (156, 30) equal True, all PASS True, per-top equal True
+H^(8,19)_2: routes ['leafcF', 'leafcP(chain)']: tops equal True, totals (1159137486, 706202130) equal True, all PASS True, per-top equal True
+H^(8,19)_3: routes ['leafcF', 'leafcP(chain)']: tops equal True, totals (37880310, 19676330) equal True, all PASS True, per-top equal True
+H^(8,19)_4: routes ['leafcF', 'leafcP(chain)']: tops equal True, totals (923910, 389849) equal True, all PASS True, per-top equal True
+H^(8,19)_5: routes ['leafcF', 'leafcP(chain)']: tops equal True, totals (16146, 4975) equal True, all PASS True, per-top equal True
+H^(8,19)_6: routes ['leafcF', 'leafcP(chain)']: tops equal True, totals (182, 31) equal True, all PASS True, per-top equal True
+H^(9,18)_2: only in route leafcP (PASS True); not compared
+H^(9,18)_3: routes ['leafcF', 'leafcP(chain)']: tops equal True, totals (2489062576, 1372468650) equal True, all PASS True, per-top equal True
+H^(9,18)_4: routes ['leafcF', 'leafcP(chain)']: tops equal True, totals (67637570, 32004966) equal True, all PASS True, per-top equal True
+H^(9,18)_5: routes ['leafcF', 'leafcP(chain)']: tops equal True, totals (1405456, 540298) equal True, all PASS True, per-top equal True
+H^(9,18)_6: routes ['leafcF', 'leafcP(chain)']: tops equal True, totals (21203, 5933) equal True, all PASS True, per-top equal True
+H^(9,18)_7: routes ['leafcF', 'leafcP(chain)']: tops equal True, totals (208, 32) equal True, all PASS True, per-top equal True
+H^(10,17)_3: only in route leafcP (PASS True); not compared
+H^(10,17)_4: routes ['leafcF', 'leafcP(chain)']: tops equal True, totals (4762715776, 2427090925) equal True, all PASS True, per-top equal True
+H^(10,17)_5: routes ['leafcF', 'leafcP(chain)']: tops equal True, totals (111626151, 48886972) equal True, all PASS True, per-top equal True
+H^(10,17)_6: routes ['leafcF', 'leafcP(chain)']: tops equal True, totals (2026934, 720104) equal True, all PASS True, per-top equal True
+H^(10,17)_7: routes ['leafcF', 'leafcP(chain)']: tops equal True, totals (26936, 6942) equal True, all PASS True, per-top equal True
+H^(10,17)_8: routes ['leafcF', 'leafcP(chain)']: tops equal True, totals (234, 33) equal True, all PASS True, per-top equal True
+25 items compared
+COMPARE: CONSISTENT

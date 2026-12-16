@@ -1,0 +1,1 @@
+[P] H^(10,17)_3 N=6: merged 2 cell parts: PASS {'leaves': 2002, 'minors': 161932336384, 'zero_minors': 92982515696, 'neg': 0, 'fallback': 358647211, 'fallback_zero': 358437433, 'pruned_zero': 13638260608}

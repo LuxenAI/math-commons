@@ -1,0 +1,9 @@
+routes: ['leafcF', 'leafcP', 'python']
+H^(4,10)_2: routes ['leafcF', 'leafcP', 'python']: tops equal True, totals (39, 14) equal True, all PASS True, per-top equal True
+H^(5,9)_2: routes ['leafcF', 'leafcP', 'python']: tops equal True, totals (1248, 613) equal True, all PASS True, per-top equal True
+H^(5,9)_3: routes ['leafcF', 'leafcP', 'python']: tops equal True, totals (52, 15) equal True, all PASS True, per-top equal True
+H^(6,8)_2: routes ['leafcF', 'leafcP', 'python']: tops equal True, totals (38038, 21148) equal True, all PASS True, per-top equal True
+H^(6,8)_3: routes ['leafcF', 'leafcP', 'python']: tops equal True, totals (2002, 846) equal True, all PASS True, per-top equal True
+H^(6,8)_4: routes ['leafcF', 'leafcP', 'python']: tops equal True, totals (65, 16) equal True, all PASS True, per-top equal True
+6 items compared
+COMPARE: CONSISTENT

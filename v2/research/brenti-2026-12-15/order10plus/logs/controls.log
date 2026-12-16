@@ -1,0 +1,17 @@
+E chain (6,7): REJECTED (as required) {'top_item': 'ECT(6,7)', 'first_witness': {'x': '57/32', 'W_k(x)': '-44039342748598197080202058230410380692905405375604441236713/56387007038749199024006695973446753141054929917682320007433903606333440000000', 'sign': -1, 'independent_evaluator_agrees': True}, 'failing_items': ['ECT(6,7)'], 'lower_items_pass': True}
+E chain (7,10): REJECTED (as required) {'top_item': 'ECT(7,10)', 'first_witness': {'x': '9/4', 'W_k(x)': '-4718611326925608047204696543056471222264234232449433/12846053944675991212525191168529307264503548007316385558139863107125641216000000000000', 'sign': -1, 'independent_evaluator_agrees': True}, 'failing_items': ['ECT(7,10)'], 'lower_items_pass': True}
+E chain (8,12): REJECTED (as required) {'top_item': 'ECT(8,12)', 'first_witness': {'x': '165/64', 'W_k(x)': '-78876062300791500840272071364946817459540776197733917656463583744839076570419294830292123926502677733970397079571529322197332544365483558372301851365802390080451218399837569442519720891/5992524698892962804068172853327882420568305128117095954530744602342464968381741481784859914344663353624981059329493904736459735563901683984501921508460342236829601764585511312581845338211698531349131038281441141063680000000000000000', 'sign': -1, 'independent_evaluator_agrees': True}, 'failing_items': ['ECT(8,12)'], 'lower_items_pass': True}
+E item ECT(5,6): REJECTED (as required) {'first_witness': {'x': '95/64', 'W_k(x)': '-5665250686301044490521122017528207042523767203/394679627902454704547122923875505093833179521739401461760000', 'sign': -1, 'independent_evaluator_agrees': True}}
+G gate on the (C_ae) items of chain (6,7): pass=True items=10 cells=126 (expected: pass; (6,7) is rejected through (A) only)
+G dupcol H^(5,7)_1: REJECTED (as required) {'cells': 14, 'unresolved': 14, 'negative': 0}
+G negcol H^(5,7)_1: REJECTED (as required) {'cells': 14, 'negative_values': 14, 'primary_positive': 0}
+G dupcol H^(6,8)_2: REJECTED (as required) {'cells': 28, 'unresolved': 28, 'negative': 0}
+G negcol H^(6,8)_2: REJECTED (as required) {'cells': 28, 'negative_values': 28, 'primary_positive': 0}
+G dupcol H^(7,11)_3: REJECTED (as required) {'cells': 48, 'unresolved': 48, 'negative': 0}
+G negcol H^(7,11)_3: REJECTED (as required) {'cells': 48, 'negative_values': 48, 'primary_positive': 0}
+V doctored ECT(6,7) (pass flag flipped): REJECTED (as required) {'checker_output_last_line': 'VERIFY ECT chain (r=6, theta=7) with order7plus/check_chain.check_ect: NOT VERIFIED'}
+V missing stage in a (6,8) certificate: REJECTED (as required) {'unaltered_certificate_verified': True, 'altered': "('assertion', 'item list differs from (A_mu), mu = 2..r')"}
+R altered digest (chain (7,11)): REJECTED (as required) {'unaltered_replayed': True}
+R item removed (chain (7,11)): REJECTED (as required) {'result': "('assertion', 'item list differs from Corollary 5.1')"}
+CONTROLS: ALL BEHAVE (14 controls) -> certs/controls.json
+[wall time 1 s]

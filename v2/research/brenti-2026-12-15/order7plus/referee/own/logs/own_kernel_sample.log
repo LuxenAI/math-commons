@@ -1,0 +1,6 @@
+[PASS] (7,11): K_{m,11} > 0 at 600 exact points of Omega° (m <= 7; uniform and cluster)
+[PASS] (8,13): K_{m,13} > 0 at 660 exact points of Omega° (m <= 8; uniform and cluster)
+[PASS] (9,15): K_{m,15} > 0 at 720 exact points of Omega° (m <= 9; uniform and cluster)
+[INFO: none found] control: K_{7,10} < 0 found at None
+OWN KERNEL SAMPLE: ALL PASS (0 failures)
+exit 0 (20 s)

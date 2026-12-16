@@ -1,0 +1,26 @@
+7,11 ALL 1-D ITEMS POSITIVE BY BERNSTEIN: True
+    {'chain': [7, 11], 'item': 'ECT W_2 of M_11..M_12 on (0,11)', 'bernstein_ok': True, 'leaves': 11}
+    {'chain': [7, 11], 'item': 'ECT W_3 of M_11..M_13 on (0,11)', 'bernstein_ok': True, 'leaves': 11}
+    {'chain': [7, 11], 'item': 'ECT W_4 of M_11..M_14 on (0,11)', 'bernstein_ok': True, 'leaves': 11}
+    {'chain': [7, 11], 'item': 'ECT W_5 of M_11..M_15 on (0,11)', 'bernstein_ok': True, 'leaves': 11}
+    {'chain': [7, 11], 'item': 'ECT W_6 of M_11..M_16 on (0,11)', 'bernstein_ok': True, 'leaves': 11}
+    {'chain': [7, 11], 'item': 'ECT W_7 of M_11..M_17 on (0,11)', 'bernstein_ok': True, 'leaves': 11}
+    {'chain': [7, 11], 'item': "(C) H_5 at level (7,11), x in (a',a'+6) non-integer", 'bernstein_ok': True, 'leaves': 6, 'knot_values_float': {12: 5.5868157695838565e-21, 13: 1.9176787734779472e-21, 14: 4.3050994911916755e-23, 15: 7.625975942562957e-26, 16: 1.1666761179252937e-30}}
+    {'chain': [7, 11], 'item': 'ECT W_2 of M_12..M_13 on (0,12)', 'bernstein_ok': True, 'leaves': 12}
+    {'chain': [7, 11], 'item': 'ECT W_3 of M_12..M_14 on (0,12)', 'bernstein_ok': True, 'leaves': 12}
+    {'chain': [7, 11], 'item': 'ECT W_4 of M_12..M_15 on (0,12)', 'bernstein_ok': True, 'leaves': 12}
+    {'chain': [7, 11], 'item': 'ECT W_5 of M_12..M_16 on (0,12)', 'bernstein_ok': True, 'leaves': 12}
+    {'chain': [7, 11], 'item': 'ECT W_6 of M_12..M_17 on (0,12)', 'bernstein_ok': True, 'leaves': 12}
+    {'chain': [7, 11], 'item': "(C) H_4 at level (6,12), x in (a',a'+5) non-integer", 'bernstein_ok': True, 'leaves': 5, 'knot_values_float': {13: 5.625444670803846e-24, 14: 2.24213572067203e-25, 15: 4.270178891038755e-28, 16: 6.540896930451982e-33}}
+    {'chain': [7, 11], 'item': 'ECT W_2 of M_13..M_14 on (0,13)', 'bernstein_ok': True, 'leaves': 13}
+    {'chain': [7, 11], 'item': 'ECT W_3 of M_13..M_15 on (0,13)', 'bernstein_ok': True, 'leaves': 13}
+    {'chain': [7, 11], 'item': 'ECT W_4 of M_13..M_16 on (0,13)', 'bernstein_ok': True, 'leaves': 13}
+    {'chain': [7, 11], 'item': 'ECT W_5 of M_13..M_17 on (0,13)', 'bernstein_ok': True, 'leaves': 13}
+    {'chain': [7, 11], 'item': "(C) H_3 at level (5,13), x in (a',a'+4) non-integer", 'bernstein_ok': True, 'leaves': 4, 'knot_values_float': {14: 3.7872635699206485e-26, 15: 9.11869653809406e-29, 16: 1.4016269071864095e-33}}
+    {'chain': [7, 11], 'item': 'ECT W_2 of M_14..M_15 on (0,14)', 'bernstein_ok': True, 'leaves': 14}
+    {'chain': [7, 11], 'item': 'ECT W_3 of M_14..M_16 on (0,14)', 'bernstein_ok': True, 'leaves': 14}
+    {'chain': [7, 11], 'item': 'ECT W_4 of M_14..M_17 on (0,14)', 'bernstein_ok': True, 'leaves': 14}
+    {'chain': [7, 11], 'item': "(C) H_2 at level (4,14), x in (a',a'+3) non-integer", 'bernstein_ok': True, 'leaves': 3, 'knot_values_float': {15: 5.69746699055682e-27, 16: 8.930347481387654e-32}}
+    {'chain': [7, 11], 'item': 'ECT W_2 of M_15..M_16 on (0,15)', 'bernstein_ok': True, 'leaves': 15}
+    {'chain': [7, 11], 'item': 'ECT W_3 of M_15..M_17 on (0,15)', 'bernstein_ok': True, 'leaves': 15}
+    {'chain': [7, 11], 'item': 'ECT W_2 of M_16..M_17 on (0,16)', 'bernstein_ok': True, 'leaves': 16}
