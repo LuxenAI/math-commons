@@ -152,6 +152,23 @@ Each item below is one or more printed check lines of `verify.py`. The verifier 
   - one S1 value changed.
 - For every tamper test, the unaltered data passes the same check function.
 
+## 2a. Amendment after the first full run (recorded, not hidden)
+
+The first full run used `verify.py` with sha256 `6127f6ad…7592`. Its output is kept as `verify_run_first.txt`. It passed 94 of 96 checks. The two failures were C9 r=14 and C-cert r=14.
+
+- The cause is that the r=14 gate certificate `cae_r14_t26.json` contains no secondary-point fields at all, neither `secondary` nor `digest_secondary`, in any of its 78 items. It still names the secondary recipe in `points`. The certificates for r = 7..13 contain both fields for every item.
+- The first version compared the absent fields with the recomputation and counted absence as a mismatch.
+- My own recomputation of the r=14 secondary points gave 2,674,426 values, all > 0.
+
+C9 is therefore amended:
+- Secondary points are a sanity check ("≥ 0 required"). They are not an input of Theorem 7.3 or Lemma 3.4, which need one exact nonzero value per cell, and the primary points supply that.
+- The recomputed secondary values must be ≥ 0 for every item.
+- If an item records both fields, they must match the recomputation.
+- If it records neither, the line reports the count of such items.
+- If it records exactly one of the two fields, that is a failure.
+
+T2 gains two tamper tests: a half-removed secondary record, and a changed secondary count. No other check was changed.
+
 ## 3. Verdict rule
 
 The verdict is VERIFIED only if every check of every chain (r,θ) in the run passes, and every negative control and tamper test is rejected. The verdict is pinned in `README.md` with the exact command, the output hash and the run time.

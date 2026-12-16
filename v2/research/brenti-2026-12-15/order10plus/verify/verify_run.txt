@@ -1,0 +1,40 @@
+verify.py sha256 4b038960feb9d894d0af0c1c002655135efa4a4b2ef7337448cba6c64f36aab9
+python 3.13.18; chains [(10, 17), (11, 19), (12, 22), (13, 24), (14, 26)]; jobs 2; secondary True
+       df7a667f11540333e73f4f76aaa4bc327894101e1819017b29c6b14c5131e3a7  certs/controls.json
+       096b31fd3ba3727ac85d31b3426645c3f7cf06bd544a286ca1cb55abc0122185  certs/ect_r10_t17.json
+       7dcb9532b268037f87c2c75d11b7d28e6359d89653cd6759ed63c402186162a9  certs/cae_r10_t17.json
+       e28e9e46c7ec48a087955cbebcf9edaeb6f1183d5d1fd40760892a3506a48fd5  certs/s1s2_r10_t17.json
+       11b8f46fdb59d2cc053b06348c95231b144350241fa074c3f2367a3c92a9bfc9  certs/threshold_r10.json
+       8d9149b0ee44608c240d07c00741fafb7cbe392f6cc80d3ce5260038a0e0509f  certs/ect_r11_t19.json
+       dfaa7c805f30d383e2b9f0010f3f6003c5c61b7184e7e775d027277add6f193e  certs/cae_r11_t19.json
+       99284c986b92b170c1b9c78a5f84f3c4021a869d8e1b52c71ec448e9577f4307  certs/s1s2_r11_t19.json
+       59c07eaa171f2d492ce538757f4a1e7c4812f5df97ae080f465ec375632aceeb  certs/threshold_r11.json
+       e36fb966ffbf26112cc841f743bfa25fc56d2f9b5dd09e3c5d06924c34642f4c  certs/ect_r12_t22.json
+       4f3a5c2f3d7c17533bd79bbefa6c7d9dbb1ee246293574f9d95c3faff4461563  certs/cae_r12_t22.json
+       f0868adc5e555cb2bc73eb17d3f6c6ee94a062fc949c91ecf0995a9d6156b70b  certs/s1s2_r12_t22.json
+       ffe71b5fa6fe6d6335ec430906231f41aa7903c822d0e0ce7f239b30b59d444b  certs/threshold_r12.json
+       b09823067ed980b1f4d6b934c33b581ca7ef73db5fb6915c738b8cec891789ae  certs/ect_r13_t24.json
+       f0f9f5404b40a51091569628846d4e7bf209b649b67d10a718ff3ac6832d826d  certs/cae_r13_t24.json
+       7c2ab2795fd5b8f9fcba9e74e0268b630ed279b6a71bbae0b779ff77ef72d3b0  certs/s1s2_r13_t24.json
+       bc116e203837919a54815e4624334b73deb34dc02661cedd7885b4cfff8c0a75  certs/threshold_r13.json
+       f489e0a3a4ae5e66a699da53aab1375066aba5d18249d34a2944f89dc2c8c045  certs/ect_r14_t26.json
+       24eca8bac78928ef0a43121fe86779c318c3f68aad03fd6a8bd1e5bf9dd321d3  certs/cae_r14_t26.json
+       d193d6a0cf1a5737989bfe4131e600721179f68e2ca708839c1fe5e10f034947  certs/s1s2_r14_t26.json
+       8575317bb8fd73a1022ad5d25f1d542d9851896903837f9014770f928c9a6aa4  certs/threshold_r14.json
+[PASS] I1: 21 certificate files match SHA256SUMS
+[PASS] I2: GLUING-AE.md sha256 = fe475b76d66e39a7
+[PASS] P1: pieces of M_q by repeated integration for q <= 40; (q-1)!*piece integral (820 pieces)
+[PASS] P2: integration pieces == truncated-power expansion: 820 pieces, 0 mismatches
+[PASS] P3: C^{q-2} smoothness at every knot 0..q, q <= 40: 22100 cases, 0 mismatches (order q-1 jumps seen: 858)
+[PASS] P4: pieces == Cox-de Boor == truncated powers at 240 random rational points, 0 bad
+[PASS] A3: 5643 piece polynomials W_k (b in 7..38, k <= 14) recomputed; each validated by n!-divisibility, an extra node and a direct truncated-power evaluation at a random interior point (124s)
+[PASS] A1 r=10: theta=17 >= r+1; ECT item list = (mu, 27-mu), mu=2..10, b >= mu+1
+[PASS] A2-A6 r=10: 9 items, 54 Wronskians, 1074 pieces (degree field = k(b-1), max 160), 1074 Bernstein leaves (0 pieces with subdivision codes), 1020 interior knots equal from both sides and > 0; W_k > 0 on (0,b) for every item
+[PASS] A1 r=11: theta=19 >= r+1; ECT item list = (mu, 30-mu), mu=2..11, b >= mu+1
+[PASS] A2-A6 r=11: 10 items, 65 Wronskians, 1445 pieces (degree field = k(b-1), max 198), 1446 Bernstein leaves (1 pieces with subdivision codes), 1380 interior knots equal from both sides and > 0; W_k > 0 on (0,b) for every item
+[PASS] A1 r=12: theta=22 >= r+1; ECT item list = (mu, 34-mu), mu=2..12, b >= mu+1
+[PASS] A2-A6 r=12: 11 items, 77 Wronskians, 1969 pieces (degree field = k(b-1), max 252), 1969 Bernstein leaves (0 pieces with subdivision codes), 1892 interior knots equal from both sides and > 0; W_k > 0 on (0,b) for every item
+[PASS] A1 r=13: theta=24 >= r+1; ECT item list = (mu, 37-mu), mu=2..13, b >= mu+1
+[PASS] A2-A6 r=13: 12 items, 90 Wronskians, 2512 pieces (degree field = k(b-1), max 299), 2512 Bernstein leaves (0 pieces with subdivision codes), 2422 interior knots equal from both sides and > 0; W_k > 0 on (0,b) for every item
+[PASS] A1 r=14: theta=26 >= r+1; ECT item list = (mu, 40-mu), mu=2..14, b >= mu+1
+[PASS] A2-A6 r=14: 13 items, 104 Wronskians, 3146 pieces (degree field = k(b-1), max 350), 3146 Bernstein leaves (0 pieces with subdivision codes), 3042 interior knots equal from both sides and > 0; W_k > 0 on (0,b) for every item

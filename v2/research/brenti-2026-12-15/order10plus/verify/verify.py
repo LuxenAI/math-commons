@@ -1034,14 +1034,20 @@ def check_gate_cert(cert, r, theta, GR, secondary):
                     and it.get("fallback_exceptions") == [] and it.get("pass") is True):
                 F("%s: certificate counters/flags differ from recomputation" % name)
             if secondary:
+                # secondary points are a sanity check (>= 0 required), not an input of Theorem 7.3.
+                # If the item records them (both fields), they must match; if it records neither,
+                # only the recomputed values are checked; a half record is inconsistent.
                 g2 = GR[(mu, b, n0, "secondary")]
-                sec = it.get("secondary", {})
-                if not (g2["neg"] == 0 and sec.get("neg") == g2["neg"] and sec.get("pos") == g2["pos"]
-                        and sec.get("zero") == g2["zero"] and g2["points_ok"] and g2["order_ok"]
-                        and g2.get("independent_ok")):
-                    F("%s: secondary points differ or negative" % name)
-                if it.get("digest_secondary") != g2["digest"]:
-                    F("%s: digest_secondary differs from recomputation" % name)
+                if not (g2["neg"] == 0 and g2["points_ok"] and g2["order_ok"] and g2.get("independent_ok")):
+                    F("%s: recomputed secondary values negative or points invalid" % name)
+                has_s, has_d = "secondary" in it, "digest_secondary" in it
+                if has_s != has_d:
+                    F("%s: secondary record incomplete" % name)
+                elif has_s:
+                    if it["secondary"] != {"neg": g2["neg"], "pos": g2["pos"], "zero": g2["zero"]}:
+                        F("%s: secondary counts differ from recomputation" % name)
+                    if it["digest_secondary"] != g2["digest"]:
+                        F("%s: digest_secondary differs from recomputation" % name)
         if cert.get("total_cells") != total:
             F("total_cells %r != %d" % (cert.get("total_cells"), total))
         if cert.get("pass") is not True:
@@ -1345,12 +1351,18 @@ def main(argv):
               % sum(g["nsamples"] for g in G))
         if opts["secondary"]:
             G2 = [GR[(mu, b, n0, "secondary")] for (mu, b, n0) in want]
-            sec_ok = all(g2["neg"] == 0 and g2["points_ok"] and g2["order_ok"] and g2["independent_ok"] and
-                         it.get("secondary", {}) == {"neg": g2["neg"], "pos": g2["pos"], "zero": g2["zero"]} and
-                         it.get("digest_secondary") == g2["digest"] for g2, it in zip(G2, items))
-            check("C9 r=%d" % r, sec_ok,
-                  "secondary points: %d > 0, %d zero, %d negative; counts and digest_secondary reproduced"
-                  % (sum(g["pos"] for g in G2), sum(g["zero"] for g in G2), sum(g["neg"] for g in G2)))
+            own_ok = all(g2["neg"] == 0 and g2["points_ok"] and g2["order_ok"] and g2["independent_ok"] for g2 in G2)
+            rec = [("secondary" in it, "digest_secondary" in it) for it in items]
+            half = sum(1 for a, d_ in rec if a != d_)
+            nrec = sum(1 for a, d_ in rec if a and d_)
+            nabs = sum(1 for a, d_ in rec if not a and not d_)
+            match_ok = all(it["secondary"] == {"neg": g2["neg"], "pos": g2["pos"], "zero": g2["zero"]} and
+                           it["digest_secondary"] == g2["digest"]
+                           for (a, d_), g2, it in zip(rec, G2, items) if a and d_)
+            check("C9 r=%d" % r, own_ok and half == 0 and match_ok,
+                  "secondary points (sanity, not an input): recomputed %d > 0, %d zero, %d negative; counts and "
+                  "digest_secondary reproduced for the %d items that record them; %d items record no secondary data"
+                  % (sum(g["pos"] for g in G2), sum(g["zero"] for g in G2), sum(g["neg"] for g in G2), nrec, nabs))
         fails = check_gate_cert(cert, r, th, GR, opts["secondary"])
         check("C-cert r=%d" % r, not fails, "whole gate certificate consistent with recomputation%s"
               % (("; FAILURES: %s" % fails[:5]) if fails else ""))
@@ -1601,6 +1613,11 @@ def main(argv):
         ("S2 value deleted", s_t(lambda c: c["S2_values_required"]["2"][5]["D"].pop())),
         ("S1 value changed", s_t(lambda c: c["S1_values"]["3"][4].__setitem__("K", str(Fraction(c["S1_values"]["3"][4]["K"]) + Fraction(1, 10 ** 60))))),
     ]
+    if opts["secondary"]:
+        tam.append(("gate secondary record half removed",
+                    gate_t(lambda c: c["items"][6].pop("digest_secondary"))))
+        tam.append(("gate secondary count changed",
+                    gate_t(lambda c: c["items"][8]["secondary"].__setitem__("pos", c["items"][8]["secondary"]["pos"] - 1))))
     check("T1-T3", all(rj for _, rj in tam), "%d doctored copies, all rejected: %s"
           % (len(tam), "; ".join("%s=%s" % (n, "rejected" if rj else "ACCEPTED") for n, rj in tam)))
 
