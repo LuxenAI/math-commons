@@ -1,0 +1,2 @@
+[P] H^(10,17)_2 N=7: PASS {'leaves': 95, 'minors': 118171216930, 'zero_minors': 74206356441, 'neg': 0, 'fallback': 327558432, 'fallback_zero': 327503429, 'pruned_zero': 8006360778} [6397.7s]
+LEAFC route P (10,17): ALL (C) ITEMS PASS [6398s]
