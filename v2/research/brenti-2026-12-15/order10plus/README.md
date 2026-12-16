@@ -1,10 +1,18 @@
 Status: unverified, computer-assisted, same operator, no Lean, not reviewed by a different GitHub owner. Nothing
-was committed or pushed (the operator commits).
+was committed or pushed by the certifier (the operator commits).
 
 # Finite inputs of the a.e. chain and of the TP_r assembly, r = 10..14 (validated at r = 7, 8, 9)
 
-Directory `order10plus/`. Paths are relative to this directory. Date: 2026-12-15. Nothing outside this directory
-was written.
+Directory `order10plus/`. Paths are relative to this directory. Dates: 2026-12-15/16 (UTC). Nothing outside this
+directory was written.
+
+**Two sessions.** The certifier ran in a first session that was cut off by a container restart at about 23:50 UTC on
+2026-12-15 (all processes killed). A second session of the same operator resumed it from the surviving files: it read
+every script, re-ran the validation (r = 7, 8, 9, the negative controls) and the full pipeline for r = 10, 11, re-ran
+the r = 12 replay (the run in flight at the restart; its log was incomplete), re-ran the threshold search, the ECT
+certifier and S1/S2 for r = 12, 13, 14 and the r = 12 gate to check determinism, added the certificate audit
+`audit_certs.py` (§2.6), and finished this README, `run_all.sh` and `SHA256SUMS`. Every certificate of the first
+session was reproduced byte for byte where it was re-run (§3). No certificate changed.
 
 ## 0. Result
 
@@ -33,22 +41,27 @@ input class was decided by one program and re-decided by a second exact route (s
 | 13 | 24 | 14–23 | 12 / 90 / 2,512 (0) | verified | 66 / 742,887 | 742,887 > 0, 0 zero, 0 negative; secondary 742,887 > 0 | replayed (bareiss) | 3,588 | n ≤ 32: 3,705 | 312 | **all certified** |
 | 14 | 26 | 15–25 | 13 / 104 / 3,146 (0) | verified | 78 / 2,674,426 | 2,674,426 > 0, 0 zero, 0 negative; secondary not computed | replayed (bareiss; 2 parts; gate run without secondary points) | 4,550 | n ≤ 34: 4,270 | 364 | **all certified** |
 
-"verdict" = every finite input of GLUING-AE Theorem 7.3 for (r,θ) is certified by the programs here.
-r = 7, 8, 9 (θ = 11, 13, 15) are the validation runs required before extending (section 3); r = 10 reuses θ = 17 and
+"verdict" = every finite input of GLUING-AE Theorem 7.3 for (r,θ) is certified by the programs here
+(`certs/summary.json`, field `all_finite_inputs_of_theorem_7_3_certified`; `logs/summarize.log`). The certificate
+audit (§2.6, `logs/audit_certs.log`) finds every certificate complete, in canonical form and consistent with this table.
+r = 7, 8, 9 (θ = 11, 13, 15) are the validation runs required before extending (section 3); r = 10 uses θ = 17 and
 re-verifies the ECT items of `../order7plus/certs/chain_m10_a17_leafc.json` with `../order7plus/check_chain.py`.
 
 **Thresholds.** For each r the chosen θ is the smallest θ ≥ r+1 for which every ECT(μ, θ+r−μ), μ = 2..r, holds: every
 smaller θ′ ≥ r+1 is rejected by an exact rational point x and an exact value W_k(x) < 0 of a Wronskian of ECT(r, θ′),
-recomputed by an independent evaluator (`certs/threshold_r{r}.json`), and θ itself is certified. The thresholds are
+recomputed by an independent evaluator (`certs/threshold_r{r}.json`) and by a third route (§2.6), and θ itself is
+certified. The thresholds are
 
   θ(7..14) = 11, 13, 15, 17, 19, **22**, 24, 26.
 
-The pattern θ = 2r−3 of r = 7..11 breaks at r = 12 (ECT(12,21) fails: W_12(255/64) < 0).
+The pattern θ = 2r−3 of r = 7..11 breaks at r = 12 (ECT(12,21) fails: W_12(255/64) < 0). Every rejection is at the
+top stage μ = r, with x in [141/64, 299/64] ⊂ (2, 5); often by a Wronskian W_k with k < r, which is then the failure
+of ECT(k, θ′) already (e.g. ECT(14,15) fails through W_10(101/32) < 0, the witness of ECT(10,15)).
 
 **No negative value anywhere.** No cell of any (C_ae) item at any r had a zero or a negative value of H at its
 primary point, so no fallback point was needed, and for r ≤ 13 every secondary point (one more per cell) was also
-> 0 (r = 14: secondary points not computed). A negative value would have contradicted
-GLUING-AE Lemma 3.2 and would have been reported as a failure of the inputs.
+> 0 (r = 14: secondary points not computed). A negative value would have contradicted GLUING-AE Lemma 3.2 and would
+have been reported as a failure of the inputs.
 
 **Conditional consequence (candidate; not claimed).** If GLUING-AE Theorem 7.3 and the r-independent results it rests
 on (section 4) are correct, and the computations here are correct, then E is TP_r with the exact sign pattern for every
@@ -65,7 +78,8 @@ As in GLUING §1 and ADDENDUM §1 (`../order7plus/ADDENDUM.md`, sha256 `5276a8cb
 - **H^{(μ,b)}_{n0−1}(x)** = det[U_1(b), U_1′(b), …, U_1^{(n0−2)}(b), U_1(x_1), …, U_1(x_N)], U_1 = (M_{b+1}, …, M_{b+μ−1}),
   N = μ − n0 (two-sided derivatives at b). **D^{(μ,b)}_{n0}** = {b < x_1 < … < x_N : x_r ∉ Z, x_r < b + n0 + r − 1}.
 - **Cells** (GLUING-AE Lemma 3.3): c ∈ Z^N with b ≤ c_1 ≤ … ≤ c_N and c_r ≤ b + n0 + r − 2;
-  C_c = {c_r < x_r < c_r + 1, x_r < x_{r+1} when c_r = c_{r+1}}. On the closure of C_c, H equals the polynomial Ĥ_c built
+  C_c = {c_r < x_r < c_r + 1, x_r < x_{r+1} when c_r = c_{r+1}}, a product of open simplices, one per group of equal
+  c_r; the C_c are exactly the connected components of D. On the closure of C_c, H equals the polynomial Ĥ_c built
   from the pieces of U_1 on [c_r, c_r+1] (Lemma 3.3(c)). By Lemma 3.4, one exact value H(p) ≠ 0 at a point p ∈ C_c
   certifies (C_ae) for that cell.
 - **Chain items.** (A_μ) for μ = 2..r: r(r+1)/2 − 1 Wronskians. (C_ae,μ) for μ = 3..r, n0 = 2..μ−1: C(r−1,2) items.
@@ -86,22 +100,21 @@ piece polynomials of §2.2 evaluated in `fmpq`. At the first sampled W_k(x) ≤ 
 independent evaluator `ectc.W_indep` (Cox–de Boor values, the derivative formula
 M_q^{(r)}(x) = Σ_ν (−1)^ν C(r,ν) M_{q−r}(x−ν), Fraction Gaussian elimination), which must confirm it; θ is then
 rejected — this is an exact proof that ECT(μ, b(μ)) fails. The first θ with no sampled failure in any stage is the
-candidate, and it is then certified (§2.2). Sampling is not a positivity proof; it only proposes θ. In every case the
-failing item was the top stage ECT(r, θ′) and the failing point lies in (2, 5).
+candidate, and it is then certified (§2.2). Sampling is not a positivity proof; it only proposes θ.
 
 ### 2.2 (A_μ): ECT certificates (`ectc.py`, `chain_ect.py`) and second route (`verify_ect.py`)
 
 **Certifier.** For each piece [j, j+1] of (0,b), with t = x − j, the integer polynomials
 S_k(t) = ∏_{i<k}(b+i−1)! · W_k(j+t), k = 1..μ, are the leading principal minors of the μ×μ matrix
 [d^r/dt^r ((b+i−1)! M_{b+i}(j+t))]_{r,i}, computed for all k at once by fraction-free Bareiss elimination over Z[t]
-without pivoting (every division checked exact; Laplace expansion would be the fallback for a vanishing pivot, which
-never occurred). Each S_k is certified on [0,1) by integer Bernstein coefficients (degree n = deg S_k, coefficient
-reversal and one Taylor shift) on a dyadic tree: a leaf [l, r) is accepted iff all coefficients are ≥ 0 and one is
-> 0 (so S_k > 0 on (l, r)), and, when x = j + l is a point of (0,b), the first coefficient — a positive multiple of
-W_k(j+l) — is > 0. At every interior knot x = j the exact values from the two adjacent pieces must be equal and > 0
-(W_k is continuous because b ≥ μ+1). The leaves of all pieces partition (0,b), so W_k > 0 on (0,b). Bareiss leading
-minors were checked against Laplace expansion on sample pieces during development, and the resulting degrees and split
-codes equal those of `../order7plus` (cross-check X1, §3).
+without pivoting (every division checked exact; if a pivot vanished identically, Laplace expansion would be used
+instead — either way the minors are exact). Each S_k is certified on [0,1) by integer Bernstein coefficients
+(degree n = deg S_k, coefficient reversal and one Taylor shift) on a dyadic tree: a leaf [l, r) is accepted iff all
+coefficients are ≥ 0 and one is > 0 (so S_k > 0 on (l, r)), and, when x = j + l is a point of (0,b), the first
+coefficient — a positive multiple of W_k(j+l) — is > 0. At every interior knot x = j the exact values from the two
+adjacent pieces must be equal and > 0 (W_k is continuous because b ≥ μ+1). The leaves of all pieces partition (0,b),
+so W_k > 0 on (0,b). The Bareiss leading minors equal Laplace expansion on every piece of ECT(7,11) and ECT(8,13)
+(check X5, §2.6), and the resulting degrees and split codes equal those of `../order7plus` (cross-check X1, §2.5).
 
 **Second route.** `verify_ect.py` imports `../order7plus/check_chain.py` unchanged (sha256 `5434ee0c…a372`) and runs its
 `check_ect` on every item. That checker rebuilds the pieces by Cox–de Boor over Q[t], each W_k separately by Bareiss
@@ -127,10 +140,11 @@ x = c + t_k with t_k = (k+1)·⌊64/(g+1)⌋/64, k = 0..g−1, which lies in C_c
 (order q = b+1+i) is scaled by (q−1)!·64^{q−1} > 0, so that the derivative columns are piece^{(k)}(0)·64^{q−1}
 (two-sided: equal to the left piece's derivative at t = 1, checked for every row and k) and the point columns are
 64^{q−1}·piece(q, c_r)(u_r/64), all integers; the determinant is flint `fmpz_mat.det`, and H(p) = det/∏ scales is
-recorded as a reduced fraction in a per-item sha256 digest of the lines `c|u|W|H`. The rule for an exact zero
-(not needed: none occurred) is up to 20 pseudo-random fallback points with denominator 4096, recorded explicitly. A
-secondary point t_k = ((k+1)·⌊1000/(g+1)⌋ + 3)/1024 is also evaluated in every cell for r ≤ 13, as a sanity check (H ≥ 0 is
-required by GLUING-AE Lemma 3.2; it is not part of the gate).
+recorded as a reduced fraction in a per-item sha256 digest of the lines `c|u|W|H`, together with the counts of
+positive, zero and negative values. The rule for an exact zero (not needed: none occurred) is up to 20 pseudo-random
+fallback points with denominator 4096, recorded explicitly. A secondary point
+t_k = ((k+1)·⌊1000/(g+1)⌋ + 3)/1024 is also evaluated in every cell for r ≤ 13, as a sanity check (H ≥ 0 is required
+by GLUING-AE Lemma 3.2; it is not part of the gate).
 
 **Replay.** `cae_replay.py` rebuilds the item list from Corollary 5.1, re-enumerates the cells differently
 (`itertools.combinations_with_replacement` plus the bound filter), rebuilds the points from the stated rules, computes
@@ -155,7 +169,7 @@ n ≥ θ−1 of ADDENDUM §4.1 and is not a proof step). S1 is computed by trunc
 Cox–de Boor with Fraction elimination (must agree); at σ = θ−1/2 it must equal ∏_l M_{θ+l}(1/2). The window index
 facts of ADDENDUM §4.1 step 3 are re-checked for θ−1 ≤ n ≤ θ+300 as a guard against index slips.
 
-### 2.5 Controls (`controls.py`) and cross-checks (`crosscheck.py`)
+### 2.5 Controls (`controls.py`) and cross-checks (`crosscheck.py`, `sanity_minors.py`)
 
 | control | expected | observed |
 |---|---|---|
@@ -170,9 +184,10 @@ facts of ADDENDUM §4.1 step 3 are re-checked for θ−1 ≤ n ≤ θ+300 as a g
 | second ECT route on a (6,8) certificate with a missing stage | reject | rejected (item list) |
 | replay on a (7,11) gate certificate with one altered digest / one item removed | reject | rejected / rejected (item list) |
 
-The witnesses 57/32, 9/4 and 165/64 are the ones recorded in `../order7plus/README.md` §4.
+The witnesses 57/32, 9/4 and 165/64 are the ones recorded in `../order7plus/README.md` §4. The controls were run in
+both sessions with the same result (`certs/controls.json` reproduced byte for byte; `logs/controls.log`).
 
-Cross-checks (not proof steps; `logs/crosscheck.log`, `logs/controls.log` for the controls):
+Cross-checks (not proof steps; `logs/crosscheck.log`, `logs/sanity_minors.log`):
 - **X1.** Our ECT certificates for (7,11), (8,13), (9,15), (10,17) have the same piece degrees, leaves and Bernstein
   split codes as the ECT items of `../order7plus/certs/chain_m7_a11.json`, `chain_m8_a13.json`,
   `chain_m9_a15_leafc.json`, `chain_m10_a17_leafc.json` (produced there by `ect.py` with Laplace expansion).
@@ -181,17 +196,47 @@ Cross-checks (not proof steps; `logs/crosscheck.log`, `logs/controls.log` for th
   (10,17) (`../gluing-ae/checks/logs/cae_points_m5-9.json`, `cae_points_m10_a17.json`): every recorded point lies in its
   cell, every H > 0, and the recorded cell sets equal ours. This is an independent re-run of the (10,17) gate asked for
   in GLUING-AE §9, open issue 4, with a separate evaluator.
-- **X4 (sanity of the conclusion, `sanity_minors.py 14 300 60 40`, `logs/sanity_minors.log`).** 300 deterministic
-  pseudo-random minors of E for each order ρ ≤ 14 with rows ≤ 60 (2,438 admissible, 1,762 inadmissible) and all
-  12,054 contiguous D_m(n,k) with m ≤ 14, n ≤ 40, computed exactly by flint: every admissible minor is > 0, every
-  inadmissible one is 0, every D_m(n,k) is > 0. Samples only; consistent with the conditional consequence of §0.
+- **X4 (sanity of the conclusion, `sanity_minors.py 14 300 60 40`).** 300 deterministic pseudo-random minors of E for
+  each order ρ ≤ 14 with rows ≤ 60 (2,438 admissible, 1,762 inadmissible) and all 12,054 contiguous D_m(n,k) with
+  m ≤ 14, n ≤ 40, computed exactly by flint: every admissible minor is > 0, every inadmissible one is 0, every D_m(n,k)
+  is > 0. Samples only; consistent with the conditional consequence of §0.
 
-## 3. Validation
+### 2.6 Certificate audit (`audit_certs.py`, resumed session)
 
-The pipeline was run first on (7,11), (8,13), (9,15), then on (10,17); all inputs pass (table of §0), the thresholds
-come out as θ = 11, 13, 15, 17 (the Wronskian thresholds used by ADDENDUM and GLUING-AE), and the cross-checks X1–X3
-agree with the earlier, separately written programs. The ECT step rejects the controls (6,7), (7,10) and (8,12) at the
-known exact points (§2.5).
+Written when the certifier was resumed, to check that the surviving certificates are complete and say what this README
+says (`logs/audit_certs.log`: "ALL CERTIFICATES COMPLETE AND CONSISTENT" for r = 7..14). For each chain:
+- **form:** every certificate is canonical JSON (sorted keys, compact separators, trailing newline: re-serialising
+  reproduces the file byte for byte) and has no timing field;
+- **threshold:** the rejected θ′ are exactly r+1..θ−1, each with an exact W_k(x) ≤ 0 at the top stage, and every
+  rejection value is recomputed by a third route — the primitives of `../order7plus/check_chain.py` (Cox–de Boor pieces
+  over Q[t], Bareiss over Q[t]) — and is equal;
+- **(A_μ):** item list ECT(μ, θ+r−μ), μ = 2..r; Wronskians k = 1..μ; pieces j = 0..b−1; every piece accepted, leaf
+  counts equal to the codes, interior knots equal and > 0;
+- **(C_ae,μ):** item list of Corollary 5.1; per item cells = formula = positive primary values, no zero, no negative,
+  no fallback, nothing unresolved, digests present; secondary counts all positive where present;
+- **S2/S1:** all r·θ(θ−1)/2 required values stored and > 0, and each recomputed by a third route — E from the explicit
+  formula A(n,k) = Σ_{j≤k} (−1)^j C(n+1,j)(k+1−j)^n and Fraction Gaussian elimination — and equal; all r·θ S1 values
+  stored and > 0;
+- **X5:** `bsp.bareiss_leading_minors` equals `bsp.laplace_det` for every k on every piece of ECT(7,11) and ECT(8,13);
+  `certs/controls.json` records all 14 controls as rejected.
+
+## 3. Validation and determinism
+
+**Validation.** The pipeline was run first on (7,11), (8,13), (9,15), then on (10,17); all inputs pass (table of §0),
+the thresholds come out as θ = 11, 13, 15, 17 (the Wronskian thresholds used by ADDENDUM and GLUING-AE), and the
+cross-checks X1–X3 agree with the earlier, separately written programs. The ECT step rejects the controls (6,7), (7,10)
+and (8,12) at the known exact points (§2.5). After the restart the resumed session re-ran all of this (`run_chain.sh`
+for r = 7, 8, 9, 10, 11, `controls.py`, the r = 10 `check_chain.py` step, `crosscheck.py`, `sanity_minors.py`) with
+the same results; the current logs for these steps are from that re-run.
+
+**Determinism.** Certificates contain no timings and are written with sorted keys. In the resumed session the
+following re-runs reproduced the first session's certificates byte for byte: all certificates of r = 7..11
+(threshold, ECT, gate, S1/S2) and `certs/controls.json`; for r = 12, 13, 14 the threshold search and S1/S2 (in place) and
+`chain_ect.py` (written to a scratch file and compared with `cmp`); for r = 12 the gate `cae.py 12 22` (scratch file,
+`cmp`). The r = 13 and r = 14 gates were not re-run (8 and 14 minutes); their content is reproduced line by line by the
+replay (every `c|u|W|H` line rebuilt by a different evaluator and the digests compared), and `cae.py` has no source of
+nondeterminism (the fallback generator is seeded by the item and cell and was never used). `certs/summary.json` was
+regenerated and is unchanged.
 
 ## 4. Dependencies of the conditional consequence, per r
 
@@ -218,18 +263,21 @@ same for all r.
 | 7 | 11 | `certs/ect_r7_t11.json` (`ectc.py`); second route `verify_ect.py` | `certs/cae_r7_t11.json` (`cae.py`); replay `cae_replay.py` | `certs/s1s2_r7_t11.json` (`s1s2.py`) |
 | 8 | 13 | `certs/ect_r8_t13.json` (`ectc.py`); second route `verify_ect.py` | `certs/cae_r8_t13.json` (`cae.py`); replay `cae_replay.py` | `certs/s1s2_r8_t13.json` (`s1s2.py`) |
 | 9 | 15 | `certs/ect_r9_t15.json` (`ectc.py`); second route `verify_ect.py` | `certs/cae_r9_t15.json` (`cae.py`); replay `cae_replay.py` | `certs/s1s2_r9_t15.json` (`s1s2.py`) |
-| 10 | 17 | `certs/ect_r10_t17.json` (`ectc.py`); second route `verify_ect.py` | `certs/cae_r10_t17.json` (`cae.py`); replay `cae_replay.py` | `certs/s1s2_r10_t17.json` (`s1s2.py`) |
+| 10 | 17 | `certs/ect_r10_t17.json` (`ectc.py`); second route `verify_ect.py`; also the order7plus certificate re-verified by `check_chain.py` | `certs/cae_r10_t17.json` (`cae.py`); replay `cae_replay.py` | `certs/s1s2_r10_t17.json` (`s1s2.py`) |
 | 11 | 19 | `certs/ect_r11_t19.json` (`ectc.py`); second route `verify_ect.py` | `certs/cae_r11_t19.json` (`cae.py`); replay `cae_replay.py` | `certs/s1s2_r11_t19.json` (`s1s2.py`) |
 | 12 | 22 | `certs/ect_r12_t22.json` (`ectc.py`); second route `verify_ect.py` | `certs/cae_r12_t22.json` (`cae.py`); replay `cae_replay.py` | `certs/s1s2_r12_t22.json` (`s1s2.py`) |
 | 13 | 24 | `certs/ect_r13_t24.json` (`ectc.py`); second route `verify_ect.py` | `certs/cae_r13_t24.json` (`cae.py`); replay `cae_replay.py` | `certs/s1s2_r13_t24.json` (`s1s2.py`) |
-| 14 | 26 | `certs/ect_r14_t26.json` (`ectc.py`); second route `verify_ect.py` | `certs/cae_r14_t26.json` (`cae.py`); replay `cae_replay.py` (2 parts) | `certs/s1s2_r14_t26.json` (`s1s2.py`) |
+| 14 | 26 | `certs/ect_r14_t26.json` (`ectc.py`); second route `verify_ect.py` | `certs/cae_r14_t26.json` (`cae.py`, primary points only); replay `cae_replay.py` (2 parts) | `certs/s1s2_r14_t26.json` (`s1s2.py`) |
 
 For (A_μ) and (C_ae,μ) the certificate was produced by the first program named and re-decided by the second. S2 is
-decided inside `s1s2.py` by two determinant routes (flint and pure-Python Bareiss) that must agree; for r = 7, 8, 9
-its values equal those of `../order7plus` (X2). The logs are `logs/threshold_r{r}.log` and
-`logs/{ect,verify_ect,cae,cae_replay,s1s2}_r{r}_t{θ}.log` (r = 14: `cae_replay_r14_t26_part{0,1}of2.log`). `certs/summary.json` records the sha256 of every
-certificate and the per-r verdict. Software trusted: Python 3.13.18, python-flint 0.9.0 (FLINT), numpy 2.5.3 (only
-inside `check_chain.py`).
+decided inside `s1s2.py` by two determinant routes (flint and pure-Python Bareiss) that must agree, and re-derived by
+`audit_certs.py` from the explicit Eulerian formula (§2.6); for r = 7, 8, 9 its values equal those of `../order7plus`
+(X2). The minimality of θ (not an input of Theorem 7.3, only the choice of the chain) rests on the exact rejection
+values in `certs/threshold_r{r}.json`, each computed by two evaluators in `threshold.py` and by a third in
+`audit_certs.py`. The logs are `logs/threshold_r{r}.log` and `logs/{ect,verify_ect,cae,cae_replay,s1s2}_r{r}_t{θ}.log`
+(r = 14: `cae_replay_r14_t26_part{0,1}of2.log`). `certs/summary.json` records the sha256 of every certificate and the
+per-r verdict. Software trusted: Python 3.13.18, python-flint 0.9.0 (FLINT), numpy 2.5.3 (only inside
+`check_chain.py`).
 
 Not used on this route: the Hermite census, Lemma H, `leafc.c` and `verify/census.c` of `../order7plus`; Lemma S and
 S1 as inputs; the strict census of H^(10,17)_2.
@@ -237,30 +285,37 @@ S1 as inputs; the strict census of H^(10,17)_2.
 ## 5. Costs
 
 Single-process wall times on the shared machine (4 cores, three of them busy with a nice-19 background census; at most
-two of these processes ran at a time). From `logs/` (the line `[wall time … s]` at the end of each log).
+two of these processes ran at a time), from the line `[wall time … s]` at the end of each current log.
 
 | r | θ | threshold | ECT certify | ECT 2nd route | gate | replay | S1/S2 | total |
 |---|---|---|---|---|---|---|---|---|
-| 7 | 11 | < 1 s | < 1 s | 2 s | < 1 s | < 1 s | 1 s | 3 s |
-| 8 | 13 | 1 s | < 1 s | 6 s | < 1 s | < 1 s | 1 s | 8 s |
-| 9 | 15 | 2 s | 1 s | 16 s | 1 s | 1 s | 1 s | 22 s |
-| 10 | 17 | 6 s | 3 s | 39 s | 3 s | 9 s | 1 s | 61 s |
-| 11 | 19 | 14 s | 7 s | 91 s | 17 s | 56 s | 2 s | 3.1 min |
-| 12 | 22 | 42 s | 18 s | 4.0 min | 89 s | 6.2 min | 1 s | 12.8 min |
-| 13 | 24 | 92 s | 37 s | 8.3 min | 8.2 min | 37.4 min | 3 s | 56.2 min |
-| 14 | 26 | 3.1 min | 73 s | 16.4 min | 13.9 min | 34.2 min + 34.7 min | 5 s | 103.7 min |
+| 7 | 11 | < 1 s | < 1 s | 2 s | < 1 s | < 1 s | < 1 s | 2 s |
+| 8 | 13 | 1 s | < 1 s | 5 s | < 1 s | 1 s | < 1 s | 7 s |
+| 9 | 15 | 2 s | < 1 s | 13 s | < 1 s | 1 s | 1 s | 17 s |
+| 10 | 17 | 5 s | 2 s | 30 s | 2 s | 7 s | 1 s | 47 s |
+| 11 | 19 | 12 s | 5 s | 70 s | 13 s | 44 s | 1 s | 2.4 min |
+| 12 | 22 | 32 s | 18 s | 4.0 min | 89 s | 4.9 min | 2 s | 11.2 min |
+| 13 | 24 | 72 s | 37 s | 8.4 min | 8.2 min | 37.4 min | 2 s | 55.9 min |
+| 14 | 26 | 2.5 min | 73 s | 16.4 min | 13.9 min | 34.3 min + 34.7 min | 4 s | 103.0 min |
 
-For r ≤ 13 the gate and the replay evaluate two points per cell; for r = 14 one (primary points only, §2.3), and
-the r = 14 replay is the sum of its two parts. Other recorded steps: `../order7plus/check_chain.py` on the order7plus
-(10,17) certificate 39 s; controls 2 s; cross-checks X1–X3 11 s; X4 1 s; summary < 1 s.
+Origin of these logs: the first session produced the ECT certifier, ECT second-route and gate logs of r = 12, 13, 14
+and the replay logs of r = 13, 14; the resumed session produced all logs of r ≤ 11, the threshold and S1/S2 logs of
+r = 12, 13, 14, and the r = 12 replay log. For r ≤ 13 the gate and the replay evaluate two points per cell; for
+r = 14 one (§2.3), and the r = 14 replay is the sum of its two parts. Other steps: `../order7plus/check_chain.py` on
+the order7plus (10,17) certificate 30 s; controls 1 s; cross-checks X1–X3 9 s; X4 1 s; audit 13 s; summary < 1 s.
+The current logs sum to 10,474 s ≈ 2.9 h.
 
-Total compute of the recorded runs: 10,691 s ≈ 2.97 h (sum of the table and the other steps). Development runs
-(scratch copies, timing probes, threshold exploration, earlier runs of the controls and cross-checks) added about
-50 min, of which about 38 min were the two runs cut off by the launcher and re-run (§6); about 3.8 h in all, within
-the task's budget of about 4 h. Cost growth per order: the gate's cell count grows by about 3.6× (58,775; 208,000;
-742,887; 2,674,426; 9,694,830; 35,357,654 for r = 11..16) and each cell's determinant gains one row; the ECT second
-route (`check_chain.py`, rational arithmetic) is the costliest ECT step and grows by about 2–2.6× per order (39 s,
-91 s, 240 s, 501 s, 985 s for r = 10..14).
+**Compute used.** First session (as recorded in its own draft of this README, not re-measured): 10,691 s of recorded
+runs plus about 50 min of development runs, about 3.8 h of process time (elapsed about 2 h 45 min, up to two
+processes at a time); in addition the r = 12 replay that was in flight at the restart (about 2 min, killed). Resumed
+session: r = 12 replay 291 s; validation and r = 10, 11 re-runs 249 s; determinism re-runs for r = 12..14 429 s;
+cross-checks, audit and summary about 30 s; about 17 min of process time in all (elapsed 23:53–00:07 UTC). Total
+about 4.1 h of process time, at the task's budget of about 4 h, so no further order was started.
+
+**Cost growth per order.** The gate's cell count grows by about 3.6× (58,775; 208,000; 742,887; 2,674,426; 9,694,830;
+35,357,654 for r = 11..16) and each cell's determinant gains one row; the ECT second route (`check_chain.py`, rational
+arithmetic) is the costliest ECT step and grows by about 2–2.6× per order (30 s, 70 s, 240 s, 501 s, 985 s for
+r = 10..14).
 
 ## 6. What was not done
 
@@ -269,18 +324,26 @@ route (`check_chain.py`, rational arithmetic) is the costliest ECT step and grow
   from the measured rates (per cell, the primary-only Bareiss replay took 0.85, 1.20 and 1.68 ms for 11×11, 12×12
   and 13×13 determinants, about ×1.4 per order; the flint gate 0.33 ms for 13×13): gate (primary points) about 1 h,
   replay about 5.7 h, ECT second route about 35 min, threshold search about 7 min; about 7.5 h on one core for the
-  chain. The replay exceeds the task's 2 h per-step limit, and the total compute budget (about 4 h) was used up by
-  r ≤ 14, so the extension stopped at r = 14. Only θ(15) ≥ 26 is known: ECT(15,b) contains the conditions of
-  ECT(14,b), which fail for 15 ≤ b ≤ 25 by the r = 14 rejection witnesses. The pattern 22, 24, 26 suggests
-  θ(15) = 28; this was not computed.
+  chain. This exceeds both the 1-hour limit for a further order and the 2-hour per-step limit (the replay), and the
+  total budget was used by r ≤ 14, so the extension stopped at r = 14. Only θ(15) ≥ 26 is known: ECT(15,b) contains
+  the conditions of ECT(14,b), which fail for 16 ≤ b ≤ 25 by the r = 14 rejection witnesses (all at the top stage).
+  The pattern 22, 24, 26 suggests θ(15) = 28; this was not computed.
 - **Secondary points at r = 14.** The gate and the replay of r = 14 evaluated only the primary point of each cell (one
   exact H > 0 per cell is what GLUING-AE Lemma 3.4 needs). The second sample point per cell, a sanity check of
   H ≥ 0 (GLUING-AE Lemma 3.2), was computed for r ≤ 13 only.
-- **Lost runs.** Two background runs were cut off by a 30-minute limit of the session's process launcher and re-run from
-  scratch: a first r = 14 gate with secondary points (about 27 min, no certificate written; its log was overwritten by
-  the re-run) and the first r = 13 replay (about 11 min). In addition, the r = 14 replay part 1/2 was started twice by
-  mistake; both copies were stopped after about 20 s, their shared log was deleted, and one copy was re-run. This CPU
-  time is included in the development total of section 5; nothing these runs produced is used.
+- **Not re-run after the restart:** the r = 13 and r = 14 gates and replays and the ECT second route of r = 12..14
+  (about 2.6 h together). Their logs are complete ("ALL ITEMS PASS", "ALL ITEMS REPLAYED", "ALL ECT ITEMS VERIFIED"),
+  the replays were produced by the current `cae_replay.py` (identified by its final-line format "… of … items"), and the
+  certificates they checked are unchanged (byte-identical to the operator's snapshot commit `7114c65` and, where re-run,
+  reproduced). The replay logs do not record the certificate's sha256; the link is the file name plus the per-item
+  digests, which a different certificate would not match.
+- **Lost runs.** First session: two background runs were cut off by a 30-minute limit of the session's process launcher
+  and re-run from scratch (a first r = 14 gate with secondary points, about 27 min, no certificate written; the first
+  r = 13 replay, about 11 min), and the r = 14 replay part 1/2 was started twice by mistake (both copies stopped after
+  about 20 s, the log deleted, one copy re-run). The container restart at about 23:50 UTC killed a second r = 12
+  replay about 2 min in (judging from the log times, the first session was re-running the r ≤ 12 replays with the final
+  `cae_replay.py`: the r = 7..11 replay logs had been rewritten at 23:48); its partial log was replaced when the resumed
+  session re-ran the r = 12 replay in full. Nothing these lost runs produced is used.
 - **No Sturm-sequence route** for the ECT pieces (the second method of `../order7plus/ect.py`); the second ECT route is
   `check_chain.py` instead.
 - **Not used and not re-run:** the Hermite census, Lemma H and the strict census of H^(10,17)_2 (nothing here
@@ -288,20 +351,22 @@ route (`check_chain.py`, rational arithmetic) is the costliest ECT step and grow
 - **No proof review.** The r-independent theorems (GLUING-AE and the results it rests on, section 4) were taken as
   reviewed inputs and were not re-derived. No referee from a different GitHub owner has looked at anything here.
 - **No Lean** formalisation of any statement.
-- **No commit or push.**
+- **No commit or push** by the certifier.
 
 ## 7. Status boundary
 
-- **Same operator.** Every program and run here comes from one operator's session. The "second routes" are independent
-  programs in the sense of sharing no evaluation code (§2.2, §2.3), not independent people.
-  `check_chain.py` was written in an earlier session of the same operator.
+- **Same operator.** Every program and run here comes from two sessions of one operator (the first cut off by a
+  container restart, the second resuming it). The "second routes" are independent programs in the sense of sharing no
+  evaluation code (§2.2, §2.3, §2.6), not independent people. `check_chain.py` was written in an earlier session of
+  the same operator.
 - **No review.** Nothing here has been reviewed by anyone, including a different GitHub owner. GLUING-AE and its inputs
   carry their own (same-operator) review status.
 - **No Lean.** There is no formalisation of any statement here.
 - **What is claimed.** Only the computational statements of §0: for each listed (r,θ), the programs here decide every
   finite input of GLUING-AE Theorem 7.3 as true, with the evidence in `certs/` and `logs/`. TP_r for r ≥ 10 is a
   conditional candidate, not a claim.
-- **Git.** Nothing was committed or pushed.
+- **Git.** The certifier committed and pushed nothing. The operator committed snapshots `784e8d6` (work in progress)
+  and `7114c65` (at the restart).
 
 ## 8. Files, provenance, reproduction
 
@@ -318,29 +383,35 @@ route (`check_chain.py`, rational arithmetic) is the costliest ECT step and grow
 | `controls.py` | negative controls → `certs/controls.json` |
 | `crosscheck.py` | cross-checks X1–X3 against `../order7plus` and `../gluing-ae` |
 | `sanity_minors.py` | cross-check X4: sampled minors of E of order ≤ 14 (not a proof step) |
+| `audit_certs.py` | certificate audit (§2.6): completeness, canonical form, third routes for threshold witnesses and S2, X5 |
 | `summarize.py` | per-r verdicts and certificate hashes → `certs/summary.json` |
 | `run_chain.sh` | the full pipeline for one chain |
-| `run_all.sh` | full reproduction |
-| `SHA256SUMS` | sha256 of every code, certificate and log file |
+| `run_all.sh` | full reproduction, ending with a comparison of certificates and code against `SHA256SUMS` |
+| `SHA256SUMS` | sha256 of every code, certificate and log file (and of this README) |
 
-Certificates are deterministic (sorted keys, no timings); re-running `chain_ect.py 9 15` and `cae.py 10 17`
-reproduced them byte for byte. Timings appear only in `logs/`.
+**Provenance.** All code in this directory was written by this certifier task. The first session wrote every script
+except `audit_certs.py`; the resumed session read them in full before re-running them, wrote `audit_certs.py`, and
+changed only `run_all.sh` (audit step, final comparison with `SHA256SUMS`) and this README.
+`../order7plus/check_chain.py` is imported unchanged by `verify_ect.py` and `audit_certs.py` (read in full before use;
+`audit_certs.py` uses only its primitives `piece`, `pdiff`, `peval`, `bareiss_det`). The methods of
+`bsp.py`/`ectc.py` (truncated-power pieces, integer Bernstein coefficients by reversal and Taylor shift, the dyadic tree
+with preorder codes) follow `../order7plus/core.py` and `ect.py`, which were read but not imported or copied; the
+certificate format of an ECT item is the one `check_ect` reads. Sturm sequences (the second method inside `ect.py`) are
+not used. The gate and the replay follow the definitions of GLUING-AE; `../gluing-ae/checks/` was not imported (its
+recorded points are only read by `crosscheck.py`).
 
-**Provenance.** All code in this directory was written in this session. `../order7plus/check_chain.py` is imported
-unchanged by `verify_ect.py` (read in full before use). The methods of `bsp.py`/`ectc.py` (truncated-power pieces,
-integer Bernstein coefficients by reversal and Taylor shift, the dyadic tree with preorder codes) follow
-`../order7plus/core.py` and `ect.py`, which were read but not imported or copied; the certificate format of an ECT
-item is the one `check_ect` reads. Sturm sequences (the second method inside `ect.py`) are not used; the second route
-is `check_chain.py` instead. The gate and the replay follow the definitions of GLUING-AE; `../gluing-ae/checks/` was
-not imported (its recorded points are only read by `crosscheck.py`).
-
-**Reproduction.** `sh run_all.sh` (about 3.0 h on one core), then `sha256sum -c SHA256SUMS`. One chain:
-`sh run_chain.sh r θ [bareiss|flint]`.
+**Reproduction.** `sh run_all.sh` (about 3 h on one core); it overwrites `certs/` and `logs/` and ends by checking the
+certificates and the code against `SHA256SUMS` (log lines are excluded there because they contain wall times). One
+chain: `sh run_chain.sh r θ [bareiss|flint]`. `SHA256SUMS` was written by
+`sha256sum $(ls *.py *.sh README.md certs/*.json logs/*.log | sort) > SHA256SUMS`; check with `sha256sum -c SHA256SUMS`.
+The repository's `.gitignore` excludes `*.log`, so the files in `logs/` (listed in `SHA256SUMS`) are not committed unless
+added with `git add -f`.
 
 **Environment.** Python 3.13.18, python-flint 0.9.0, numpy 2.5.3, Linux x86-64; runs under `nice` with
-`ulimit -v 4000000`; repository HEAD `6793c5a3e647b000b603ff1744e133ee59563d81`.
+`ulimit -v 4000000`; repository HEAD `6793c5a3e647b000b603ff1744e133ee59563d81` when the first session started and
+`7114c65c88ed56a4a58a1233f82c780b3aa05376` (operator's snapshot at the restart) when the resumed session started.
 
-**Inputs read, not modified.**
+**Inputs read, not modified** (sha256 re-checked in the resumed session).
 
 | file | sha256 |
 |---|---|
