@@ -8,3 +8,63 @@ PASS [EXACT] each rebuilt facet lies in the orbit of the stored zero set (facets
 PASS [EXACT] facet certificate: the zero set of each form has affine rank 40 (homogenized rank 41)
 PASS [EXACT] z(a,b) lies in L tensor C: appending Re z or Im z to the 126 spanning vectors keeps rank 42 (3 Gaussian-integer spectra), so X lies in L_C
 PASS [EXACT] all 200 hexagon alternating sums vanish on L, so the hexagon filter is implied by p in L, p >= 0
+== S2 failing facets: minimum over U(5) and exact witnesses ==
+   A  : min over U(5) of <mu,f>/<1,f> = +1.606210e-10  (integer form: +0.00000); exact value at the rational witness +1.606210e-10
+   B  : min over U(5) of <mu,f>/<1,f> = -1.405044e-03  (integer form: -0.06744); exact value at the rational witness -1.405044e-03
+   C  : min over U(5) of <mu,f>/<1,f> = -7.452863e-04  (integer form: -0.08943); exact value at the rational witness -7.452863e-04
+   D  : min over U(5) of <mu,f>/<1,f> = -1.581055e-03  (integer form: -0.07589); exact value at the rational witness -1.581055e-03
+   E  : min over U(5) of <mu,f>/<1,f> = -1.405046e-03  (integer form: -0.06744); exact value at the rational witness -1.405046e-03
+   F  : min over U(5) of <mu,f>/<1,f> = -9.366963e-04  (integer form: -0.06744); exact value at the rational witness -9.366963e-04
+   G  : min over U(5) of <mu,f>/<1,f> = -1.405039e-03  (integer form: -0.06744); exact value at the rational witness -1.405039e-03
+   N1 : min over U(5) of <mu,f>/<1,f> = -1.248912e-03  (integer form: -0.13488); exact value at the rational witness -1.248912e-03
+   N2 : min over U(5) of <mu,f>/<1,f> = -6.223486e-04  (integer form: -0.05228); exact value at the rational witness -6.223486e-04
+   N3 : min over U(5) of <mu,f>/<1,f> = -9.366953e-04  (integer form: -0.06744); exact value at the rational witness -9.366953e-04
+   N4 : min over U(5) of <mu,f>/<1,f> = -1.124035e-03  (integer form: -0.06744); exact value at the rational witness -1.124035e-03
+   N5 : min over U(5) of <mu,f>/<1,f> = -1.124033e-03  (integer form: -0.06744); exact value at the rational witness -1.124033e-03
+   N6 : min over U(5) of <mu,f>/<1,f> = -1.124035e-03  (integer form: -0.06744); exact value at the rational witness -1.124035e-03
+   N7 : min over U(5) of <mu,f>/<1,f> = -1.124029e-03  (integer form: -0.06744); exact value at the rational witness -1.124029e-03
+   N8 : min over U(5) of <mu,f>/<1,f> = +1.845751e-09  (integer form: +0.00000); exact value at the rational witness +1.845751e-09
+   N9 : min over U(5) of <mu,f>/<1,f> = -1.405046e-03  (integer form: -0.06744); exact value at the rational witness -1.405046e-03
+PASS [EXACT] 14 orbits (B-G, N1-N7, N9) fail on U(5): each has an exactly unitary Gaussian-rational U with an exactly computed negative value
+PASS [NUMERIC] orbits A (proved valid, physical-a) and N8: no negative value found (> -1e-9)
+== S3 LP filters rho(U), rho_T(U) ==
+   400 Haar U: rho < -1e-9 for 62 (15.5%); min rho -6.335e-04; median 3.265e-05
+PASS [NUMERIC] rho(O* + 1) = -1.827942e-03 < 0 (Drury: m(O*) is outside Q4, so m(O* + 1) is outside Q5)
+PASS [NUMERIC] a fraction 0.155 of Haar U(5) has m(U) outside Q5; for the others d_U(a,b) is in the hull for all spectra (Lemma 1 + Q5), so they need no spectral search
+PASS [NUMERIC] Gamma >= rho_T(x)(U) at 60 random configurations (min difference 2.288e-03)
+== S4 random 8-sets ==
+   A  : 100.00% of 20000 random 8-sets lie on a facet of this orbit
+   B  : 100.00% of 20000 random 8-sets lie on a facet of this orbit
+   C  :  28.95% of 20000 random 8-sets lie on a facet of this orbit
+   D  : 100.00% of 20000 random 8-sets lie on a facet of this orbit
+   E  : 100.00% of 20000 random 8-sets lie on a facet of this orbit
+   F  :  99.00% of 20000 random 8-sets lie on a facet of this orbit
+   G  : 100.00% of 20000 random 8-sets lie on a facet of this orbit
+   N1 :  99.34% of 20000 random 8-sets lie on a facet of this orbit
+   N2 :  99.41% of 20000 random 8-sets lie on a facet of this orbit
+   N3 :  99.94% of 20000 random 8-sets lie on a facet of this orbit
+   N4 :  99.56% of 20000 random 8-sets lie on a facet of this orbit
+   N5 :  99.98% of 20000 random 8-sets lie on a facet of this orbit
+   N6 : 100.00% of 20000 random 8-sets lie on a facet of this orbit
+   N7 :  99.93% of 20000 random 8-sets lie on a facet of this orbit
+   N8 :  99.98% of 20000 random 8-sets lie on a facet of this orbit
+   N9 :  99.99% of 20000 random 8-sets lie on a facet of this orbit
+   any failing orbit: 100.00%; only A/N8 among known: 0.00%; on no known non-minor facet: 0.00%
+PASS [EXACT] all 20000 random 8-sets lie on an orbit-A facet (strata README: all 200,000)
+   LP face closure |cl(T)| over 300 random 8-sets: 8: 261, 10: 5, 11: 23, 12: 8, 13: 3
+   affinely independent (homogenized rank 8) among 3,000 random 8-sets: 100.00%
+   census 8-sets (strata/census_n5.json, 5 sets): (|cl(T)|, rank_h(T)) = [(19, 8), (19, 8), (20, 8), (36, 8), (31, 8)]
+PASS [NUMERIC] face closure computed for 300 random 8-sets: 87.0% are face-closed
+PASS [NUMERIC] 10 random 8-subsets of the face {s(0) = 0}: the LP closure stays inside that 24-vertex face
+PASS [EXACT/NUMERIC] 5 vertices of a hexagon force the 6th: it lies in the affine closure (exact) and the LP closure; a hexagon has homogenized rank 5
+== S5 8-contact points in homogeneous coordinates: count by rank, not by permutations ==
+   tuples: (|T(x)|, rank_h T(x), rank of the Lambda-conditions on T_x X, real rank of dPhi on the contact
+            tangent space, min chordal separation, S = every other product behind the line)
+   (i) 8 smallest, 20 converged: [(24, 14, 2, 14, '4e-17', '-'), (8, 7, 5, 11, '3e-16', 'S'), (10, 9, 5, 10, '3e-08', 'S'), (8, 8, 4, 12, '6e-09', '-'), (16, 14, 6, 9, '4e-16', 'S'), (18, 15, 5, 10, '2e-16', 'S'), (12, 12, 7, 9, '1e-16', '-'), (12, 10, 4, 11, '4e-16', 'S'), (18, 15, 5, 10, '4e-14', 'S'), (8, 8, 5, 11, '1e-16', '-'), (12, 12, 7, 9, '2e-16', 'S'), (12, 10, 5, 10, '3e-15', 'S'), (10, 9, 6, 10, '1e-15', 'S'), (24, 14, 2, 14, '9e-17', '-'), (8, 8, 5, 11, '5e-17', 'S'), (24, 14, 2, 14, '3e-14', '-'), (8, 8, 5, 11, '3e-14', 'S'), (12, 10, 4, 11, '4e-16', 'S'), (26, 16, 4, 12, '4e-15', '-'), (12, 12, 7, 9, '2e-16', 'S')]
+   (ii) affinely independent, no transposition neighbours, 20 converged: [(8, 8, 8, 9, '4e-02', '-'), (8, 8, 7, 9, '1e-01', '-'), (8, 8, 8, 9, '2e-01', '-'), (50, 29, 4, 11, '1e-15', '-'), (8, 8, 8, 9, '3e-02', '-'), (8, 8, 8, 9, '8e-02', '-'), (8, 8, 8, 9, '9e-02', '-'), (24, 20, 6, 9, '4e-16', '-'), (27, 17, 5, 11, '8e-17', '-'), (8, 8, 8, 9, '3e-02', '-'), (8, 8, 8, 9, '7e-02', '-'), (8, 8, 8, 9, '1e-01', '-'), (8, 8, 8, 9, '2e-02', '-'), (8, 8, 8, 9, '7e-02', '-'), (8, 8, 8, 9, '2e-02', '-'), (42, 23, 3, 12, '4e-15', 'S'), (27, 17, 5, 11, '4e-17', '-'), (8, 8, 8, 9, '2e-02', '-'), (30, 20, 6, 10, '9e-17', '-'), (44, 25, 5, 10, '3e-17', '-')]
+PASS [NUMERIC] rank dPhi = 16 at all 40 points (dim_C X = 8)
+PASS [NUMERIC] rank of the Lambda-conditions on T_x X <= min(rank_h T(x), 8) at every point (Corollary R)
+PASS [NUMERIC] 12 of 13 nondegenerate points with exactly 8 equal real parts are rigid to first order, with a 9-dimensional real contact tangent image (8 normalized + 1 radial)
+PASS [NUMERIC] all 13 supporting points reached by projecting the 8 smallest products are degenerate (collision or zero factor, chordal separation < 1e-6) and not rigid, although |T(x)| >= 8: the sink a search must guard against
+   supporting nondegenerate 8-contact points found here: 0 (realizability is left to the search)
+== summary: 21 PASS, 0 FAIL, 76.0s ==

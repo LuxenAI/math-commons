@@ -1,0 +1,16 @@
+float: min_theta Gamma = 0.00665617238465
+float at the dyadic spectra (2^-12): min_theta Gamma = 0.00665607463339
+== P1/P2 exact rebuild ==
+PASS [EXACT] k = 16: Cayley rebuild exactly unitary over Q(i); largest integer in U has 52 digits
+PASS [EXACT] k = 16: det(D_a + U D_b U*) = sum_s mu_s z_s exactly
+PASS [EXACT] k = 16: exact min over 7 hull edges of Gamma = 0.00665607704175 (float at the same spectra 0.00665607463339, diff 2.41e-09), |T| = 2
+PASS [EXACT] k = 30: Cayley rebuild exactly unitary over Q(i); largest integer in U has 94 digits
+PASS [EXACT] k = 30: det(D_a + U D_b U*) = sum_s mu_s z_s exactly
+PASS [EXACT] k = 30: exact min over 7 hull edges of Gamma = 0.0066560746335 (float at the same spectra 0.00665607463339, diff 1.04e-13), |T| = 2
+== P3 check_cert.py (optimizer-search) ==
+PASS [EXACT] check_cert.py refuses the inside instance (exit 1) and reports gap = -N exactly: FAIL: no strict separation: gap = -2863649586356035402540089896770102243690638117750500434
+PASS [EXACT] P5: tampered U refused by check_cert.py: FAIL: U is not unitary (entry 0,0)
+== P4 certificates/verify.py (reviewed finite verifier) ==
+PASS [EXACT] k = 16 witness (52-digit integers): membership inside, determinant equals exact d: True, exact min Gamma >= 0: True
+PASS [EXACT] k = 30 witness (94-digit integers) is outside verify.py's 64-digit input limit (exit 2); use check_cert.py or the spec_lib exact test at that resolution
+== summary: 10 PASS, 0 FAIL, 0.3s ==
