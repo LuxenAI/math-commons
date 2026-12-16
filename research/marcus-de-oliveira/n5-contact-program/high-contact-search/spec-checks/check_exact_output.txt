@@ -1,0 +1,55 @@
+== X1 Lemma 1 at exact Cayley unitaries ==
+PASS [EXACT] seed 0: U U* = U* U = I
+PASS [EXACT] seed 0: |det U[K,J]|^2 = sum_(s(K)=J) lambda_s for all 252 pairs (imaginary parts cancel)
+PASS [EXACT] seed 0: sum mu = 1
+PASS [EXACT] seed 0: M(mu)_ij = |U_ij|^2
+PASS [EXACT] seed 0: |mu_s| <= 1 (33 of 120 negative)
+PASS [EXACT] seed 0, generic spectra: det(D_a + U D_b U*) = sum mu z = sum lambda z
+PASS [EXACT] seed 0, repeated spectra: det(D_a + U D_b U*) = sum mu z = sum lambda z
+PASS [EXACT] seed 0, zero-factor spectra: det(D_a + U D_b U*) = sum mu z = sum lambda z
+PASS [EXACT] seed 1: U U* = U* U = I
+PASS [EXACT] seed 1: |det U[K,J]|^2 = sum_(s(K)=J) lambda_s for all 252 pairs (imaginary parts cancel)
+PASS [EXACT] seed 1: sum mu = 1
+PASS [EXACT] seed 1: M(mu)_ij = |U_ij|^2
+PASS [EXACT] seed 1: |mu_s| <= 1 (38 of 120 negative)
+PASS [EXACT] seed 1, generic spectra: det(D_a + U D_b U*) = sum mu z = sum lambda z
+PASS [EXACT] seed 1, repeated spectra: det(D_a + U D_b U*) = sum mu z = sum lambda z
+PASS [EXACT] seed 1, zero-factor spectra: det(D_a + U D_b U*) = sum mu z = sum lambda z
+PASS [EXACT] seed 2: U U* = U* U = I
+PASS [EXACT] seed 2: |det U[K,J]|^2 = sum_(s(K)=J) lambda_s for all 252 pairs (imaginary parts cancel)
+PASS [EXACT] seed 2: sum mu = 1
+PASS [EXACT] seed 2: M(mu)_ij = |U_ij|^2
+PASS [EXACT] seed 2: |mu_s| <= 1 (48 of 120 negative)
+PASS [EXACT] seed 2, generic spectra: det(D_a + U D_b U*) = sum mu z = sum lambda z
+PASS [EXACT] seed 2, repeated spectra: det(D_a + U D_b U*) = sum mu z = sum lambda z
+PASS [EXACT] seed 2, zero-factor spectra: det(D_a + U D_b U*) = sum mu z = sum lambda z
+== X2 permutation matrices ==
+PASS [EXACT] generic: mu(P_t) = delta_t for all 120 t
+PASS [EXACT] generic: d_(P_t) = z_t for all 120 t
+PASS [EXACT] generic: Gamma(P_t) = p_t / S >= 0, and Gamma(P_t) = 0 exactly for the 1 t in the contact set T
+PASS [EXACT] four equal a: mu(P_t) = delta_t for all 120 t
+PASS [EXACT] four equal a: d_(P_t) = z_t for all 120 t
+PASS [EXACT] four equal a: Gamma(P_t) = p_t / S >= 0, and Gamma(P_t) = 0 exactly for the 24 t in the contact set T
+== X3 invariances ==
+   reference configuration: Gamma = 0.00877344, |T| = 1
+PASS [EXACT] group action on (U, a, b): z' = z o g, mu' = mu o g, d' = d, N and S unchanged (11 elements: 8 generators, the swap, 2 composites)
+PASS [EXACT] each tested index map belongs to the group of order 28,800 used for 8-set orbits
+PASS [EXACT] translation (a + c, b - c): every z_s and d unchanged
+PASS [EXACT] scaling (t a, t b), theta' = theta conj(t)^5: z' = t^5 z, d' = t^5 d, (N, S) -> |t|^10 (N, S)
+PASS [EXACT] Moebius a' = g(a), -b' = g(-b), g in SL2(Q(i)): z' = c z, d' = c d with the same U, c = 1/(prod(ga a_i + de) prod(de - ga b_j)); Gamma unchanged with theta' = theta conj(c)
+PASS [EXACT] diagonal phases U -> D1 U D2 (Pythagorean phases): mu and d unchanged
+PASS [EXACT] complex conjugation of (U, a, b, theta): z' = conj z, d' = conj d, N and S unchanged
+PASS [EXACT] theta -> 7/3 theta: Gamma unchanged (Gamma is homogeneous of degree 0 in theta)
+== X4 degenerate strata with many contacts ==
+PASS [EXACT] a = (c,c,c,c,a4): z_s = y_(s(4)) with y_k = (a4 + b_k) prod_(j != k)(c + b_j)
+PASS [EXACT] a = (c,c,c,c,a4): Gamma = sum_k |U_4k|^2 P_k / (24 sum_k P_k) >= 0 and |T| = 24 x #argmin (3 unitaries x 4 directions; Gamma in [0.005448, 0.01181])
+PASS [EXACT] zero factor a_0 = b_0 = 0, other factors in |arg| < pi/10: T = {s : s(0) = 0} (24 contacts at 0) for theta = 1, and Gamma >= 0 at 3 unitaries (values 0.00969, 0.009315, 0.00524)
+== X5 the group and Burnside counts ==
+PASS [EXACT] n = 4: group order 1152, faithful (1152 distinct maps); orbits of 6-sets = 214 (strata README: 214)
+PASS [EXACT] n = 5: group order 28800, faithful (28800 distinct maps on S5)
+PASS [EXACT] n = 5: orbits of 8-subsets of S5 = 29342815 (Burnside, exact); C(120,8) = 840261910995; C(120,8)/28800 = 29175760.8
+   n = 5: orbits of k-subsets, k = 1..8: 1: 1, 2: 6, 3: 36, 4: 494, 5: 7762, 6: 133816, 7: 2099444, 8: 29342815
+== X6 fake controls ==
+PASS [EXACT] a point 1/1000 beyond the supporting line is detected: N = -0.00125 < 0
+PASS [EXACT] Cayley of a non-skew-Hermitian K is rejected by the exact unitarity test
+== summary: 46 PASS, 0 FAIL, 9.2s ==
