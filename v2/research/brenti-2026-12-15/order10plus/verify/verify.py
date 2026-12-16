@@ -1573,20 +1573,50 @@ def main(argv):
                not check_s1s2_cert(s120, r0, th0, EU))
     check("T0", base_ok, "unaltered certificates of r=%d pass the same check functions used below" % r0)
 
+    # A doctoring that cannot be applied to this chain's certificate counts as NOT rejected (the
+    # tamper test fails); it never aborts the run.
     def ect_t(fn):
         c = copy.deepcopy(ect0)
-        fn(c)
+        try:
+            fn(c)
+        except Exception:
+            return False
         return bool(check_ect_cert(c, r0, th0, WR, full_cache)[0])
 
     def gate_t(fn):
         c = copy.deepcopy(cae0)
-        fn(c)
+        try:
+            fn(c)
+        except Exception:
+            return False
         return bool(check_gate_cert(c, r0, th0, GR, opts["secondary"]))
 
     def s_t(fn):
         c = copy.deepcopy(s120)
-        fn(c)
+        try:
+            fn(c)
+        except Exception:
+            return False
         return bool(check_s1s2_cert(c, r0, th0, EU))
+
+    # secondary doctorings, adapted to certificates that record no secondary data (r = 14):
+    # a half record is created by removing one of the two fields, or by injecting only one;
+    # a wrong count is created by decrementing it, or by injecting both fields with a wrong count.
+    def _sec_half(c):
+        it = c["items"][6]
+        if "digest_secondary" in it:
+            it.pop("digest_secondary")
+        else:
+            it["digest_secondary"] = "0" * 64
+
+    def _sec_count(c):
+        it = c["items"][8]
+        if "secondary" in it:
+            it["secondary"]["pos"] -= 1
+        else:
+            g2 = GR[(it["mu"], it["b"], it["n0"], "secondary")]
+            it["secondary"] = {"neg": g2["neg"], "pos": g2["pos"] - 1, "zero": g2["zero"]}
+            it["digest_secondary"] = g2["digest"]
 
     def _flip_hex(s):
         return s[:-1] + ("0" if s[-1] != "0" else "1")
@@ -1614,10 +1644,8 @@ def main(argv):
         ("S1 value changed", s_t(lambda c: c["S1_values"]["3"][4].__setitem__("K", str(Fraction(c["S1_values"]["3"][4]["K"]) + Fraction(1, 10 ** 60))))),
     ]
     if opts["secondary"]:
-        tam.append(("gate secondary record half removed",
-                    gate_t(lambda c: c["items"][6].pop("digest_secondary"))))
-        tam.append(("gate secondary count changed",
-                    gate_t(lambda c: c["items"][8]["secondary"].__setitem__("pos", c["items"][8]["secondary"]["pos"] - 1))))
+        tam.append(("gate secondary record made half", gate_t(_sec_half)))
+        tam.append(("gate secondary count wrong", gate_t(_sec_count)))
     check("T1-T3", all(rj for _, rj in tam), "%d doctored copies, all rejected: %s"
           % (len(tam), "; ".join("%s=%s" % (n, "rejected" if rj else "ACCEPTED") for n, rj in tam)))
 

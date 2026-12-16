@@ -1,0 +1,18 @@
+verify.py sha256 543d4cf3011e74031009378bf9e2858e3e4d6bf1b8957277c9d519fe901ef129
+start 2026-12-16T03:22:20Z
+verify.py sha256 543d4cf3011e74031009378bf9e2858e3e4d6bf1b8957277c9d519fe901ef129
+python 3.13.18; chains [(14, 26)]; jobs 1; secondary True
+       df7a667f11540333e73f4f76aaa4bc327894101e1819017b29c6b14c5131e3a7  certs/controls.json
+       f489e0a3a4ae5e66a699da53aab1375066aba5d18249d34a2944f89dc2c8c045  certs/ect_r14_t26.json
+       24eca8bac78928ef0a43121fe86779c318c3f68aad03fd6a8bd1e5bf9dd321d3  certs/cae_r14_t26.json
+       d193d6a0cf1a5737989bfe4131e600721179f68e2ca708839c1fe5e10f034947  certs/s1s2_r14_t26.json
+       8575317bb8fd73a1022ad5d25f1d542d9851896903837f9014770f928c9a6aa4  certs/threshold_r14.json
+[PASS] I1: 5 certificate files match SHA256SUMS
+[PASS] I2: GLUING-AE.md sha256 = fe475b76d66e39a7
+[PASS] P1: pieces of M_q by repeated integration for q <= 40; (q-1)!*piece integral (820 pieces)
+[PASS] P2: integration pieces == truncated-power expansion: 820 pieces, 0 mismatches
+[PASS] P3: C^{q-2} smoothness at every knot 0..q, q <= 40: 22100 cases, 0 mismatches (order q-1 jumps seen: 858)
+[PASS] P4: pieces == Cox-de Boor == truncated powers at 240 random rational points, 0 bad
+[PASS] A3: 3584 piece polynomials W_k (b in 7..38, k <= 14) recomputed; each validated by n!-divisibility, an extra node and a direct truncated-power evaluation at a random interior point (225s)
+[PASS] A1 r=14: theta=26 >= r+1; ECT item list = (mu, 40-mu), mu=2..14, b >= mu+1
+[PASS] A2-A6 r=14: 13 items, 104 Wronskians, 3146 pieces (degree field = k(b-1), max 350), 3146 Bernstein leaves (0 pieces with subdivision codes), 3042 interior knots equal from both sides and > 0; W_k > 0 on (0,b) for every item

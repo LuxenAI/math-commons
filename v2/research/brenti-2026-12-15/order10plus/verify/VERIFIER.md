@@ -169,6 +169,38 @@ C9 is therefore amended:
 
 T2 gains two tamper tests: a half-removed secondary record, and a changed secondary count. No other check was changed.
 
+## 2b. Resumption after a container restart (procedure only; recorded, not hidden)
+
+The second full run, with the amended `verify.py` (sha256 `4b038960…6aab9`), was killed by a container restart at about
+01:20 UTC on 2026-12-16. It had then printed passing lines up to A2-A6 r=14 and was inside the gate recomputation. Its
+partial output is kept as `verify_run.txt`. It is not a verdict.
+
+A resumed session re-read this checklist against GLUING-AE.md (sha256 re-checked), ADDENDUM §§1, 4.1–4.2 and GLUING §1.
+It also read `verify.py` in full before reusing it. No change to any check or to `verify.py` was needed or made.
+
+Restarts recur, so the run is split into resumable pieces. `run_resumable.sh` runs `verify.py --chains R --jobs 1
+--secondary` once per chain, each in its own process with its own log `logs/verify_r{R}.txt`. A chain whose log is
+complete, and was produced by the same `verify.py` hash, is skipped. At most two such processes run at once.
+
+Each per-chain run repeats I, P, the controls N and the tamper tests T. T0–T3 then use that chain's own certificates,
+so every chain gets its own tamper tests. The verdict rule of §3 applies to the union of the five logs.
+
+**Tamper-harness fix.** In per-chain mode, T runs on r=14's own gate certificate, which records no secondary data (§2a).
+The two secondary doctorings of `4b038960…` assumed the fields exist. They would have raised KeyError and ended the
+r=14 run without a verdict. This was found by reading the code before the r=14 run reached T, so no run actually
+crashed. The first lanes were stopped. Their logs are kept in `logs/superseded_4b038960/`: r=10, 11 and 12 complete
+and VERIFIED, r=13 and r=14 partial.
+
+`verify.py` was changed in the tamper section only:
+- A doctoring that cannot be applied counts as "not rejected", so T1–T3 fails; it no longer aborts the run.
+- A "half record" removes one secondary field, or injects only one if neither exists.
+- A "wrong count" decrements the recorded count, or injects both fields with a wrong count.
+
+No check of the certificates was changed. Before the rerun, the new harness was exercised on a scratch copy of the r=10
+certificates with every secondary field removed. I1 rejected the copy (hash mismatch), C9 reported 36 items without
+secondary data, all 18 doctored copies were rejected, and the run ended NOT VERIFIED without crashing. All five chains
+were then rerun with the fixed `verify.py`, so every log of the pinned verdict carries the same hash.
+
 ## 3. Verdict rule
 
 The verdict is VERIFIED only if every check of every chain (r,θ) in the run passes, and every negative control and tamper test is rejected. The verdict is pinned in `README.md` with the exact command, the output hash and the run time.
