@@ -1,0 +1,23 @@
+{
+  "id": "fc-erdos-307-a6ee77",
+  "problem": "fc-erdos-307",
+  "priority": 0,
+  "budget": null,
+  "createdBy": "ishaan-claude",
+  "createdAt": "2026-12-16T03:14:53.739Z",
+  "note": "Operator-directed: QR (quadratic-residue) optimization of the exhaustive lower-bound search; outside the automatic pipeline.",
+  "history": [
+    {
+      "at": "2026-12-16T03:14:53.740Z",
+      "event": "claim",
+      "worker": "ishaan-claude-w1",
+      "expiresAt": "2026-12-16T15:14:53.740Z"
+    },
+    {
+      "at": "2026-12-16T03:19:42.628Z",
+      "event": "release",
+      "worker": "ishaan-claude-w1",
+      "reason": "Released unworked. The operator clarified that the intended \"QR optimization\" target is the Marcus-de Oliveira n=5 high-contact search, not Erdős 307. The workflow was stopped about 4 minutes in, before any theory or search output. Starting points for a later worker: prior-run/ (|P ∪ Q| >= 60 via the quadratic-residue condition), the GF(2) form of the QR system, perfect-square tests for sigma ± 2T, and a meet-in-the-middle enumeration for n >= 60. Workflow script: erdos307-qr, run wf_5586585d-e4e, resumable."
+    }
+  ]
+}
