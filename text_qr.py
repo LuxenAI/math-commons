@@ -6,7 +6,8 @@ from pathlib import Path
 from subprocess import CalledProcessError
 
 import emit
-from guess import admissible, agrees
+from guess import admissible
+from guess_state import START, accepts, extend, prune, restrict, suffixes
 from mappings import clean
 from text_classes import classes, minimum
 from optimize import HEADER, Plan, capacity, offers, pack, switches
@@ -58,14 +59,19 @@ def choices(c,page,extra):
 
 def route(text,band,root,refine=False):
     """Implicit charset, or explicit assignments with a Latin-1 prefix."""
-    row = {(root,0,0,b'',b''):(0,None)}
+    refine = refine and root!=-26
+    if refine:
+        windows = suffixes(text,root,choices)
+    row = {(root,0,0,START,START):(0,None)}
     for c in text:
+        if refine:
+            spans,groups,sign = windows.pop()
         leaders = {}
         nxt = {}
         for (page,mode,r,span,group),(cost,link) in row.items():
             # Every explicit change opens a new segment. Guess state
             # disappears at that point, after checking the prefix.
-            if refine and page<0 and mode==4 and not agrees(span,min(page,-3)):
+            if refine and page<0 and mode==4 and not accepts(span,min(page,-3)):
                 extra = 0
             else:
                 extra = switches(leaders,0,page,cost) if page>=-2 else 0
@@ -76,28 +82,33 @@ def route(text,band,root,refine=False):
                 for new in ((False,True) if split else (opening,)):
                     if new and m==4 and c=='\ufeff' and abs(e)==26:
                         continue
-                    if refine and new and page<0 and mode==4 and not agrees(span,min(page,-3)):
+                    if refine and new and page<0 and mode==4 and not accepts(span,min(page,-3)):
                         continue
                     body,phase = pack(m,0 if new else r,len(x))
                     total = cost+body+12*changed+HEADER[m][band]*new
-                    local = history = b''
+                    local = history = START
                     if refine and e<0:
-                        history = group
                         if m==4:
-                            local = x if new else span+x
-                            if e!=-2:
-                                history += x
+                            local = restrict(extend(START if new else span,x),spans,sign)
+                            if local is None:
+                                continue
+                        if e!=-2:
+                            history = restrict(extend(group,x) if m==4 else group,groups,sign)
+                            if history is None:
+                                continue
                     key = e,m,phase,local,history
                     if key not in nxt or total<nxt[key][0]:
                         nxt[key] = total,(link,e,m,new,x)
         if not nxt:
             return None
+        if refine:
+            prune(nxt)
         row = nxt
     finals = []
     for (e,m,_,span,group),(cost,node) in row.items():
         if e==-2:
             continue
-        if refine and e<0 and (not agrees(group,e) or m==4 and not agrees(span,e)):
+        if refine and e<0 and (not accepts(group,e) or m==4 and not accepts(span,e)):
             continue
         finals.append((cost,node))
     if finals:

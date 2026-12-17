@@ -60,9 +60,9 @@ UTF-8. A fourth permits explicit changes after an optional Latin-1
 prefix. The declared option uses only the Latin-1 and fourth routes.
 
 Each route first ignores reader guesses. If the minimum fails its
-guess, a second pass keeps the open Byte string and aggregate Byte
-history, with splits between adjacent Byte runs allowed. This
-refinement can be expensive on long ambiguous inputs. Try the
+guess, a [second pass](GUESS_STATE.md) keeps parser states for the open
+Byte run and the aggregate of all Byte data. It allows splits
+between adjacent Byte runs without storing every possible history. Try the
 resulting candidates in ascending price order. The two pinned
 readers must recover the text and correction level. C++ must also
 recover the encoder's chosen bytes.

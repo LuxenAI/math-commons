@@ -92,8 +92,9 @@ extra cost below.
 | Latin-1 then UTF-8 | B + 12 + 8h | c = 0 |
 | Two declared Byte encodings | B + 24 + 8h | Always |
 
-With all high words in UTF-8 Byte the first row is exact. When
-a native header is paid, each of the h words costs at least 13.
+With all high words in UTF-8 Byte the first row is exact. If
+no other Byte encoding is used and a native header is paid, each
+of the h words costs at least 13.
 In the declared setting a native identity cannot be on 26.
 Two declarations are necessary. For h ≥ 2 the native header and
 five extra bits per word pay at least B. At h = 1 the all-UTF-8
