@@ -18,6 +18,10 @@ The earlier [paired search](paired.py) also finds the same wide prices
 on the six cycle controls. The results here certify the optimum outside
 that search's spelling tables. They do not establish historical priority.
 
+The [current implementation](NATIVE_SPEED.md) computes all three
+widths in one pass. It matched the older single-width solver on
+1,014 full plans, including every segment choice.
+
 ## Why the state suffices
 
 The [reverse proof](CORE_NATIVE_ALIGN.md) fixes every declared JS

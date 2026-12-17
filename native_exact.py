@@ -1,5 +1,5 @@
 """Exact declared plans on all mixed native inputs, with unrestricted lead."""
-from functools import cache
+from functools import cache, lru_cache
 from itertools import groupby
 
 from block_floor import step
@@ -68,7 +68,76 @@ def shortest(text,data,band,*,aligned=False):
     return Plan(bits,segments)
 
 
+@lru_cache(maxsize=8192)
+def _choices(word,prefix,mode,first):
+    # Only the first complete C++ character is fixed by this cache key.
+    # Empty emissions and unfinished UTF-8 prefixes are still possible.
+    entries = []
+    for e,delta,r in readings(word,prefix):
+        if delta and delta[0]!=first:
+            continue
+        for m in ((13,4) if mode==13 and e==29 else (mode,)):
+            pay = 16 if m==4 else 13
+            h0,h1,h2 = HEADER[m]
+            entries.append((e,m,len(delta),delta[1:],r,pay,h0,h1,h2))
+    return tuple(entries)
+
+
 def declared(text,data):
-    result = tuple(shortest(text,data,b) for b in range(3))
-    assert all(result) or not any(result)
-    return result if result[0] else None
+    """Traverse each reachable edge once. Preserve all three independent tie orders."""
+    # A label holds three prices, three parent references and its assignment
+    # and mode. Reachability and the order of first insertions ignore prices.
+    frontier = {(0,b'',0,0):(0,0,0)}
+    n = len(text)
+    for i,(mode,_,w) in enumerate(data,1):
+        nxt = {}
+        for (j,prefix,last,old),parent in frontier.items():
+            first = text[j] if j<n else ''
+            for e,m,size,second,r,pay,h0,h1,h2 in _choices(w,prefix,mode,first):
+                k = j+size
+                if k<i or (second and not text.startswith(second,j+1)):
+                    continue
+                if r and (k==n or not text[k].encode().startswith(r)):
+                    continue
+                if e==last and m==old:
+                    a,b,c = parent[0]+pay,parent[1]+pay,parent[2]+pay
+                else:
+                    z = pay if e==last else pay+12
+                    a,b,c = parent[0]+z+h0,parent[1]+z+h1,parent[2]+z+h2
+                key = k,r,e,m
+                prior = nxt.get(key)
+                if prior is None:
+                    nxt[key] = [a,b,c,parent,parent,parent,e,m]
+                else:
+                    if a<prior[0]:
+                        prior[0],prior[3] = a,parent
+                    if b<prior[1]:
+                        prior[1],prior[4] = b,parent
+                    if c<prior[2]:
+                        prior[2],prior[5] = c,parent
+        if not nxt:
+            return None
+        frontier = nxt
+
+    ends = [p for (k,r,e,m),p in frontier.items() if k==len(data) and not r]
+    if not ends:
+        return None
+
+    def result(band):
+        p = min(ends,key=lambda t:t[band])
+        value = p[band]
+        chunks = []
+        e,m = 0,0
+        run = []
+        for _,_,word in reversed(data):
+            if e!=p[6] or m!=p[7]:
+                if run:
+                    chunks.append((e,m,b''.join(reversed(run))))
+                e,m = p[6],p[7]
+                run = []
+            run.append(word)
+            p = p[3+band]
+        if run:
+            chunks.append((e,m,b''.join(reversed(run))))
+        return Plan(value,tuple(reversed(chunks)))
+    return tuple(result(b) for b in range(3))
