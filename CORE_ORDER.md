@@ -47,8 +47,10 @@ path. Other steps cost one scalar or one to two bytes as checked in
 **Ordered pruning rule.** Suppose the current queue is q and h units
 remain to reach the cut. At most h entries can be removed from the
 front. Appended entries always go behind the survivors, including on
-the rotation step. The suffix of q after dropping its first h entries
-must therefore be a prefix of some reverse queue. This also holds for
+the rotation step. For some k from zero to h, the suffix
+of q after dropping k entries must therefore be a prefix of some reverse
+queue. A two-byte edge can spend two units while removing only one entry.
+Testing only k = h could miss an earlier survivor. This also holds for
 a partially read C++ character. An empty suffix always passes.
 The test uses complete queue prefixes with multiplicity and order.
 
@@ -94,6 +96,15 @@ self-loops omitted above cannot set a new flag.
 |---|---:|---:|---:|---:|---:|
 | Approach | 11 | 11 | 2,441 | 581 | 0 |
 | Bridge | 25 | 26 | 3,993,378 | 3,522,103 | 0 |
+
+The flagged search uses a tighter test because each step consumes
+exactly one front entry. If a shortest qualifying path reaches the
+forward step budget, choose the cut exactly there. All h remaining
+steps to the cut then occur. If the whole path is shorter, cut at
+its end, where only one entry remains. In that case any queue of
+length greater than h before the cut is impossible, since fewer than
+h removals remain. This justifies testing only k = h for the flagged
+unit-step searches, including the peak-three check in the bit proof.
 
 The opening and terminal words have lead at most one. The event starts
 and ends with a one-scalar lead. A larger lead must therefore occur in

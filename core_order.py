@@ -35,7 +35,11 @@ def distances(g, starts, limit, reverse, scalars, prefixes=None):
                     continue
                 # Each charged step removes at most the oldest entry.
                 # Entries that must survive stay at the front in order.
-                if prefixes is not None and state[2][remaining:] not in prefixes:
+                # A two-byte edge can use both units on just one removal.
+                # Test every possible number of removals, including zero.
+                q = state[2]
+                if (prefixes is not None and len(q)>remaining and
+                        not any(q[k:] in prefixes for k in range(remaining+1))):
                     continue
                 v = key(*state)
                 if v not in costs:
