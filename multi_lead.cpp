@@ -33,7 +33,7 @@ struct Label{ U next; W d; B e,m; };
 struct Event{ U id,record; };
 static constexpr U NIL=~U(0);
 static int potential[65536+1131]{};
-static bool pressure=false;
+static bool pressure=false,nonpackedQ=false;
 static bool openings=false,overhead=false,spread=false,deficit=false,joint=false;
 // The body values 3, 5 and 8 permit a one-byte spelling.
 // Otherwise charge two bytes, even for longer Byte words.
@@ -88,6 +88,12 @@ struct Search {
    headers[2]=8;headers[4]=0;headers[8]=7;headers[13]=11;
    for(auto& b:copy)b=b>=16?8:0;
   }
+  if(nonpackedQ){
+   // PREFIX_Q_MULTI.md. Pay half a Byte header at each change to
+   // or from Byte and a surcharge on continued native segments.
+   fee=24;
+   for(auto& b:copy)b=max(B(8),b);
+  }
   // Include synthetic copies. The potential change of a rotation is zero.
   peak=12+max(headers[2]+1+6,headers[4]+32);
   for(B value:copy)assert(value<=16);
@@ -108,6 +114,7 @@ struct Search {
   }
   Edge a;U count=0;
   while(file.read((char*)&a,sizeof a)){
+   ++count;
    int change=potential[a.s]+potential[a.t]-potential[a.c];
    if(pressure){
     assert(a.p<=1130&&a.r<=1130);
@@ -116,6 +123,10 @@ struct Search {
      assert(a.cost==8||a.cost==16);
      a.cost-=8;
     }
+   }
+   if(nonpackedQ){
+    if(a.m==2)continue;
+    a.cost=a.m==8?3:a.m==13?11:2*a.cost;
    }
    int price=int(a.cost)+change;
    assert(price>=0 && price<=255);
@@ -141,9 +152,9 @@ struct Search {
    peak=max(peak,12+headers[a.m]+int(a.m==2)+body+change);
    L key=rev?code(a.r,a.s,a.t):code(a.p,a.c);
    edges[key].push_back(a);
-   ++count;
   }
   assert(count==1203932);
+  if(nonpackedQ)peak=32+24+20;
   if(metric==Difference)peak=1;
   if(deficit)peak=3;
   if(spread||joint)peak=fee+*max_element(headers,headers+16)+(joint?42:24);
@@ -185,6 +196,7 @@ struct Search {
  inline bool beats(Label u,int d,int e,int m,bool multi)const{
   if(multi && !(u.m&128))return false;
   int mode=u.m&127;
+  if(nonpackedQ)return u.d+24*(u.e!=e)+43*(mode!=m)<=d;
   return u.d+fee*(u.e!=e)+headers[m]*(u.e!=e||mode!=m)<=d;
  }
  void push(int d,int e,int m,W p,int n,const W *q,bool multi){
@@ -242,6 +254,11 @@ struct Search {
     q[0]=u'豈';push(fee+headers[8]+headers[13]+3*body,26,8,0,1,q,false);
     q[0]=u'姣';push(fee+headers[8]+2*headers[13]+3*body,26,13,0,1,q,false);
    }else{q[0]=u'±';push(fee+headers[13]+body,15,13,0,1,q,false);}
+  }else if(nonpackedQ){
+   if(rev){
+    q[0]=u'豈';push(64,26,8,0,1,q,false);
+    q[0]=u'姣';push(49,26,13,0,1,q,false);
+   }else{q[0]=u'±';push(35,15,13,0,1,q,false);}
   }else if(pressure){
    if(rev){
     q[0]=u'豈';push(69-potential[q[0]],26,8,0,1,q,false);
@@ -272,9 +289,10 @@ struct Search {
     if(n)memcpy(q,chars.data()+z.begin,2*n);
     // A copying Byte or packed move rotates once. The assignment of
     // the preceding retained edge carries across all such moves.
-    if(!p&&n>=2){
+    if(!p && (n>=2 || (nonpackedQ && n && m!=4))){
      int k=rev?n-1:0;
      int header=m==4?0:min(headers[2],headers[4]);
+     if(nonpackedQ)header=copy[q[k]]+20*(m!=4);
      if(bridge||d+header+copy[q[k]]<=limit){
       if(rev){memcpy(t+1,q,2*(n-1));t[0]=q[k];}
       else{memcpy(t,q+1,2*(n-1));t[n-1]=q[0];}
@@ -286,6 +304,10 @@ struct Search {
      for(const auto& a:it->second){
       if(rev && !a.c && n!=r)continue;
       int inc=a.cost+fee*(e!=a.e)+headers[a.m]*((e!=a.e||m!=a.m)&&!(m==4&&a.m==4));
+      if(nonpackedQ){
+       int again=m!=a.m?0:m==8?23:m==13?15:0;
+       inc=a.cost+(e!=a.e?24:again)+20*((m==4)!=(a.m==4));
+      }
       if(!bridge&&d+inc>limit)continue;
       if(rev){
        int count=n-r;
@@ -374,7 +396,9 @@ int main(int argc,char** argv){
   else assert(false);
   folder=argv[4];
  }
- bool weighted=argc==6 && !spread && !deficit && !joint;
+ nonpackedQ=argc==6 && string(argv[4])=="nonpacked-q";
+ if(nonpackedQ)folder=argv[5];
+ bool weighted=argc==6 && !spread && !deficit && !joint && !nonpackedQ;
  pressure=weighted && string(argv[3])=="pressure";
  if(weighted){
   ifstream in(argv[4]);
@@ -398,7 +422,7 @@ int main(int argc,char** argv){
  Search r(true,stoi(argv[2]),b);
  r.run();
  Search f(false,stoi(argv[1]),b);
- if(metric==Difference||weighted||spread||deficit||joint||flagLead==4||string(argv[3])=="weighted-cut"){
+ if(metric==Difference||nonpackedQ||weighted||spread||deficit||joint||flagLead==4||string(argv[3])=="weighted-cut"){
   assert(r.peak==f.peak);
   f.bridge=&r;
   cout<<"Upper charge for an isolated word "<<f.peak<<endl;
@@ -436,6 +460,6 @@ int main(int argc,char** argv){
  cout<<"Common keys, single "<<single<<" multiple "<<multi<<endl;
 #endif
  if(capLead)return 0;
- if(metric==Difference||weighted||spread||deficit||joint||flagLead==4||string(argv[3])=="weighted-cut")cout<<"Multiple-lead contacts across an extra edge "<<f.extra<<endl;
+ if(metric==Difference||nonpackedQ||weighted||spread||deficit||joint||flagLead==4||string(argv[3])=="weighted-cut")cout<<"Multiple-lead contacts across an extra edge "<<f.extra<<endl;
  return multi!=0||f.extra!=0;
 }

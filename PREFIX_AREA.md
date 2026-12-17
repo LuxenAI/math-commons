@@ -16,7 +16,10 @@ fixed for each comparison.
 | H | 28 → 26 | 12.018509% | 12.018509% |
 
 At Q only 28 → 26 could improve the displayed example. This
-uncertainty does not affect the global maximum. The result uses
+uncertainty does not affect the global maximum. The
+[one-lead proof](PREFIX_Q.md) and [unpacked proof](PREFIX_Q_MULTI.md)
+restrict a possible improvement to an interval containing both
+a lead of at least two and a packed capital letter. The result uses
 minimum version in each grammar under the clean alphabet, spelling
 tables and [pinned reader contract](GAP_SAVINGS.md). A rejected
 rendering cannot raise a grammar price. The [witness checks](check_prefixed.py)
