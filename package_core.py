@@ -12,6 +12,7 @@ FILES = """
 CORE_WORD_BOUNDS.md core_word_bounds.py core_word_bounds.cpp core_word_examples.py core_word_plans.txt
 CORE_NATIVE.md core_native.py
 CORE_CYCLE.md core_cycle.py core_cycle_seed.txt core_cycle_bound.py core_cycle_prior.py
+CORE_SUFFIX.md core_suffix.py core_suffix.txt
 CORE_EURO_SHORT.md core_euro_short.py core_euro_fits.tsv core_template83.txt
 CORE_IMPLICIT.md core_euro_all.py core_implicit.py core_guess.js test_core_implicit.py
 CORE_SPINE.md core_spine.py
@@ -50,9 +51,9 @@ package.json package-lock.json requirements.txt read.js PROJECTION.md
 
 def pack(target):
     files = [ROOT/name for name in FILES]
-    for folder in ('core','core-gap','core-rates','core-lengths','core-family','core-bits','core-peak','core-scale','core-double','core-three','core-triple-length','core-triple-price','core-triple-curve','core-triple-fill','core-three-raw','core-triple-weight','core-triple-all','core-triple-151','core-triple-short','core-triple-caps','core-native','core-cycle','core-implicit','core-euro-short','core-word-examples','core-spine','core-spine-two','extra-words','core-byte-join','core-euro','core-four','core-four-price','core-four-all','core-four-curve','core-four-fits'):
+    for folder in ('core','core-gap','core-rates','core-lengths','core-family','core-bits','core-peak','core-scale','core-double','core-three','core-triple-length','core-triple-price','core-triple-curve','core-triple-fill','core-three-raw','core-triple-weight','core-triple-all','core-triple-151','core-triple-short','core-triple-caps','core-native','core-cycle','core-suffix','core-implicit','core-euro-short','core-word-examples','core-spine','core-spine-two','extra-words','core-byte-join','core-euro','core-four','core-four-price','core-four-all','core-four-curve','core-four-fits'):
         files.extend(sorted((ROOT/'out'/folder).glob('*')))
-    for name in ('core','core-order','core-bytes','core-gap','core-rates','core-lengths','core-family','core-bits','core-peak','core-scale','core-double','core-three','core-three-middle','core-three-outer','core-three-example','core-triple-length','core-triple-price','core-triple-curve','core-triple-fill','core-three-raw','core-triple-weight','core-triple-all','core-triple-151','core-triple-short','core-triple-caps','core-triple-gallery','core-java','reader-cores','reader-peaks','reader-curve','reader-raw','reader-implicit','core-word-bounds','core-cycle','core-cycle-bound','core-cycle-prior','core-euro-all','core-triple-bytes','core-spine-bytes','core-native','core-implicit','core-euro-short','core-word-examples','core-spine','core-spine-two','extra-words','core-byte-join','core-euro','core-four','core-four-price','core-four-all','core-four-curve'):
+    for name in ('core','core-order','core-bytes','core-gap','core-rates','core-lengths','core-family','core-bits','core-peak','core-scale','core-double','core-three','core-three-middle','core-three-outer','core-three-example','core-triple-length','core-triple-price','core-triple-curve','core-triple-fill','core-three-raw','core-triple-weight','core-triple-all','core-triple-151','core-triple-short','core-triple-caps','core-triple-gallery','core-java','reader-cores','reader-peaks','reader-curve','reader-raw','reader-implicit','core-word-bounds','core-cycle','core-cycle-bound','core-cycle-prior','core-suffix','core-euro-all','core-triple-bytes','core-spine-bytes','core-native','core-implicit','core-euro-short','core-word-examples','core-spine','core-spine-two','extra-words','core-byte-join','core-euro','core-four','core-four-price','core-four-all','core-four-curve'):
         files.append(ROOT/f'out/replay-{name}.txt')
     assert len(set(files))==len(files)
     with ZipFile(target,'w',compression=ZIP_DEFLATED,compresslevel=9) as z:
@@ -87,7 +88,7 @@ def build(target):
                              ('word_bounds','core-word-bounds'),('word_examples','core-word-examples'),
                              ('euro_short','core-euro-short'),
                              ('euro_all','core-euro-all'),('implicit','core-implicit'),
-                             ('cycle','core-cycle'),('cycle_bound','core-cycle-bound'),
+                             ('cycle','core-cycle'),('cycle_bound','core-cycle-bound'),('suffix','core-suffix'),
                              ('spine_bytes','core-spine-bytes'),('euro','core-euro'),('native','core-native'),
                              ('four','core-four'),('four_price','core-four-price'),
                              ('four_all','core-four-all'),('four_curve','core-four-curve')]:

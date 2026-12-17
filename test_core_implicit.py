@@ -98,3 +98,17 @@ class TestEuroShort(TestCase):
                 first(t,r[:-1]+b'X',level)
             with self.assertRaises(ValueError):
                 first('X'+t[1:],r,level)
+
+    def test_suffix(self):
+        from core_suffix import CASES, OUT as end, sample
+        for e,(m,v,u) in CASES.items():
+            t,r,a,z = sample(m,1)
+            self.assertEqual(load(end/f'{e}-{m}.txt'),(t,r))
+            k,plan,png = first(t,r,e)
+            self.assertEqual((k,plan.segments),(u,z))
+            self.assertEqual(png,(end/f'{e}-{m}-new.png').read_bytes())
+            self.assertGreater(len(stream(v-1,a)),capacity(v-1,e))
+            self.assertLessEqual(len(stream(v,a)),capacity(v,e))
+            self.assertGreater(plan.bits,capacity(u-1,e))
+            with self.assertRaises(ValueError):
+                first(t,r[:-1]+b'X',e)

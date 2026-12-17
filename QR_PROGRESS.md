@@ -1,6 +1,6 @@
 # 39-L to 20-L with identical text and bytes
 
-[Compare 19 verified pairs offline](out/qr-reductions.html)
+[Compare 23 verified pairs offline](out/qr-reductions.html)
 
 The same [984-byte synthetic input](out/core-cycle/L-411.txt) at
 level L shrinks from [173 × 173](out/core-cycle/L-411-old.png) to
@@ -13,14 +13,16 @@ returned all 984 bytes.
 A repeated sequence forces frequent switches with explicit declarations.
 Automatic detection lets the same characters share one Hanzi segment.
 The [area proof](CORE_CYCLE.md) bounds every qualifying prefix over a
-7,115-character alphabet with the specified suffixes. These are sharp
-limits in that family.
+7,115-character alphabet. A [new 80-character ending](CORE_SUFFIX.md)
+improves three levels. Each row below is sharp for its family and uses
+a separate input.
 
 | Level | Best version change | Area saved |
 |---|---|---:|
 | L | 39 → 20 | 68.56% |
-| M | 38 → 20 | 67.06% |
-| Q and H | 37 → 20 | 65.44% |
+| M | 37 → 19 | 68.23% |
+| Q | 38 → 20 | 67.06% |
+| H | 39 → 21 | 65.92% |
 
 Separately, only [ten character and byte disagreements](CORE_WORD_BOUNDS.md)
 fit 20-H in the declared core model with at most two characters of

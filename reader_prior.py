@@ -68,7 +68,7 @@ def fixed_family():
 
 def cases():
     if 'implicit' in sys.argv[1:]:
-        for path in sorted(Path('out/core-implicit').glob('*.png'))+sorted(Path('out/core-cycle').glob('*.png')):
+        for path in sorted(Path('out/core-implicit').glob('*.png')) + sorted(Path('out/core-cycle').glob('*.png')) + sorted(Path('out/core-suffix').glob('*.png')):
             name = path.stem.rsplit('-',1)[0]
             t,h = (path.parent/(name+'.txt')).read_text(encoding='utf8').splitlines()
             yield path,t,bytes.fromhex(h),name[0]
@@ -178,7 +178,7 @@ def cases():
 
 def image_count():
     if 'implicit' in sys.argv[1:]:
-        return 38
+        return 46
     if 'raw' in sys.argv[1:]:
         return 50
     if 'curve' in sys.argv[1:]:
@@ -303,7 +303,7 @@ if __name__=='__main__':
         elif 'peaks' in sys.argv[1:]:
             print('Testing 62 peak-two and peak-three images',flush=True)
         elif 'implicit' in sys.argv[1:]:
-            print('Testing 19 pairs with and without explicit declarations',flush=True)
+            print('Testing 23 pairs with and without explicit declarations',flush=True)
         elif 'cores' in sys.argv[1:]:
             print('Testing 12 isolated block examples',flush=True)
         elif 'parallel' in sys.argv[1:]:

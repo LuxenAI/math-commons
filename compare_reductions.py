@@ -18,6 +18,10 @@ def cases():
                       ('M',285,38,15967,5243),('Q',171,37,10837,3761)]:
         yield (f'core-cycle/{e}-{n}','','-old','-new',v,20,e,a,b,
                'With explicit character-set declarations, the readers force frequent switches. Automatic detection lets the opening characters share a single Hanzi segment. Other readers returned different text.')
+    for e,m,v,u,a,b in [('M',270,37,19,15334,5006),('Q',183,38,20,11419,3875),
+                        ('H',133,39,21,9169,3225),('L',410,39,20,21634,6826)]:
+        yield (f'core-suffix/{e}-{m}','','-old','-new',v,u,e,a,b,
+               'An 80-character ending forces frequent changes under explicit declarations. Automatic detection leaves the opening Hanzi run intact. The two pinned readers recover both versions.')
     for e,v,u,a,b in [('L',13,8,2974,1519),('H',20,14,2890,1538),('Q',18,12,2942,1575),('M',15,10,2924,1570)]:
         yield (f'core-implicit/{e}-{v}-{u}','','-old','-new',v,u,e,a,b,
                'The first plan requires explicit character-set declarations. The smaller plan relies on automatic detection in the two tested readers. Other readers returned different text.')
@@ -65,7 +69,7 @@ def build():
 <details><summary>Inspect the shared input · {len(text)} Unicode scalars and {len(raw)} bytes</summary>
 Text<code dir="auto">{escape(text)}</code>Raw bytes in hexadecimal<code>{h}</code>
 SHA-256 of the bytes<code>{sha256(raw).hexdigest()}</code></details></article>""")
-    assert len(items)==19
+    assert len(items)==23
     head = HEAD.replace('Nine bits for one version','Fixed-input reductions').replace('303px','370px')
     PAGE.write_text(head+'\n'.join(styles)+"""
 }
@@ -76,13 +80,13 @@ fieldset{margin:0}.cards figure{min-width:0}.frame{width:min(100%,370px)}
 <h1>How many bits save a version?</h1>
 <p>Choose a pair to compare two encodings of the same input at the same error correction level.
 Each button shows the version change, correction level and bits saved.</p></header>
-<form><fieldset><legend>Nineteen synthetic examples</legend>"""+''.join(buttons)+
+<form><fieldset><legend>Twenty-three synthetic examples</legend>"""+''.join(buttons)+
         '</fieldset></form>'+''.join(items)+"""
 <footer>Both images in each pair passed zxing-cpp 2.3.0 Plain with exact bytes and
 @zxing/library 0.23.0 on Node 24.22.3. Other readers may disagree.
 Area excludes the white quiet zone. Open this file in a current browser to switch examples.</footer>
 </main></body></html>""",encoding='utf8')
-    print('Verified all 38 images',sha256(PAGE.read_bytes()).hexdigest())
+    print('Verified all 46 images',sha256(PAGE.read_bytes()).hexdigest())
 
 
 if __name__=='__main__':

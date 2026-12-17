@@ -3,7 +3,8 @@
 ## Latest results in this kit
 
 The [area proof](CORE_CYCLE.md) gives the sharp 39-L to 20-L example
-and a direct encoder command. See the [shortest euro inputs](CORE_EURO_SHORT.md),
+and a direct encoder command. A [different suffix](CORE_SUFFIX.md)
+improves the M, Q and H savings. See the [shortest euro inputs](CORE_EURO_SHORT.md),
 [automatic detection](CORE_IMPLICIT.md), [ten sharp bit bounds](CORE_WORD_BOUNDS.md)
 and [native-mode costs](CORE_NATIVE.md) for the other proofs.
 

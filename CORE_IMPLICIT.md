@@ -81,8 +81,8 @@ includes all 15 version transitions and one rendered pair per transition.
 
 ## Reader controls and replay
 
-Every one of the 38 PNGs across these 15 pairs and the four
-[cycle pairs](CORE_CYCLE.md) passed zxing-cpp 2.3.0 Plain with exact
+All 46 PNGs across these 15 pairs, the four [cycle pairs](CORE_CYCLE.md)
+and four [new suffix pairs](CORE_SUFFIX.md) passed zxing-cpp 2.3.0 Plain with exact
 bytes and @zxing/library 0.23.0 on Node 24.22.3 with matching text
 and correction level. The [additional checks](out/replay-reader-implicit.txt)
 gave the following results. Java and @nuintun received sampled module
@@ -90,9 +90,9 @@ matrices. These are digital checks without camera distortion.
 
 | Reader | Declared text and level | Automatic text and level |
 |---|---:|---:|
-| zxing-cpp 2.2.0, 3.0.0 and 3.2.2, each with exact bytes | 19/19 | 19/19 |
-| ZXing Java 2.3.0 and 3.5.3, each | 0/19 | 0/19 |
-| @nuintun/qrcode 5.1.0 | 19/19 | 0/19 |
+| zxing-cpp 2.2.0, 3.0.0 and 3.2.2, each with exact bytes | 23/23 | 23/23 |
+| ZXing Java 2.3.0 and 3.5.3, each | 0/23 | 0/23 |
+| @nuintun/qrcode 5.1.0 | 23/23 | 0/23 |
 
 Use the [pinned setup](CORE_ORDER.md#replay). Run the optional
 reader controls with CPython 3.12 on x86-64 Linux and Java after
@@ -104,6 +104,7 @@ hash-pinned public packages.
     python3 -B core_euro_all.py
     python3 -B core_implicit.py
     python3 -B core_cycle.py
+    python3 -B core_suffix.py
     python3 -B core_encode.py out/core-implicit/L-13-8.txt result.png --level L
     python3 -B -m unittest test_core_implicit
     python3 -B reader_prior.py fetch
