@@ -1,4 +1,4 @@
-"""Build a self-contained comparison of all 97 strict input-length minima."""
+"""Build a self-contained comparison of attained grid, input length and bit cost."""
 from csv import DictReader
 from hashlib import sha256
 from zipfile import ZipFile
@@ -72,15 +72,20 @@ def sample(archive,key,kind,level,v,u,n,x,y):
 <a download="{kind}-{key}.txt" href="{uri(content,'text/plain;charset=utf-8')}">Text and bytes</a></div></figure>"""
 
 
-def verify():
+def verify(extended=False):
+    if extended:
+        page,data,cost = OUT/'native-open-lengths.html',OUT/'native-open-length.csv',OUT/'native-prices.csv'
+        archives = OUT/'native-examples.zip',OUT/'native-open-length.zip'
+    else:
+        page,data,cost,archives = PAGE,DATA,COST,ARCHIVES
     if not __debug__:
         raise RuntimeError('Enable assertions')
-    with COST.open(encoding='ascii') as f:
+    with cost.open(encoding='ascii') as f:
         prices = {r['level']+'-'+r['aligned_version']:r for r in DictReader(f)}
-    with DATA.open(encoding='ascii') as f:
+    with data.open(encoding='ascii') as f:
         records = list(DictReader(f))
     controls,panels,style = [],[],[]
-    with ZipFile(ARCHIVES[0]) as low,ZipFile(ARCHIVES[1]) as short:
+    with ZipFile(archives[0]) as low,ZipFile(archives[1]) as short:
         for e in 'LMQH':
             buttons = []
             for r in records:
@@ -92,9 +97,9 @@ def verify():
                 key = f'{e}-{v}'
                 earlier = prices[key]
                 a = int(earlier['aligned_bits'])
-                assert (u,old,bits)==tuple(int(earlier[k]) for k in ('minimum_version','cells','minimum_bits'))
+                assert (u,old,bits)==tuple(int(earlier[k]) for k in ('minimum_version','input_cells' if extended else 'cells','minimum_bits'))
                 assert n<=old and bits<=y<=capacity(u,e)
-                checked = ' checked' if key=='L-40' else ''
+                checked = ' checked' if key==('L-39' if extended else 'L-40') else ''
                 buttons.append(f'<label><input type="radio" name="pick" id="{key}"{checked} '
                                f'aria-label="{v}-{e} to {u}-{e}, minimum {n} characters">{v}</label>')
                 style.append(f'main:has(#{key}:checked) .p-{key}'+'{display:block}')
@@ -102,6 +107,9 @@ def verify():
                 second = sample(short,key,'short',e,v,u,n,x,y)
                 detail = (f'The shorter input needs {y-bits} more bits and saves {2*(old-n)} raw bytes.'
                           if n<old else 'One input achieves both minima.')
+                if extended:
+                    detail += (' The length minimum holds at any reader lead.' if r['length_lead_cap']=='any'
+                               else ' The length proof allows a lead of up to three characters.')
                 panels.append(f"""<section class="p-{key}"><article>
 <div><small>Versions</small><b>{v}-{e} → {u}-{e}</b></div>
 <div><small>Fewer characters</small><b>{old-n}</b></div>
@@ -110,25 +118,36 @@ def verify():
 <aside>{detail} Both optimized grids measure {17+4*u} × {17+4*u} modules before the quiet zone.
 Each pair preserves the text, raw bytes and level. The two inputs can differ.</aside></section>""")
             controls.append(f'<div><h3>Correction {e}</h3><div class="row">{"".join(buttons)}</div></div>')
-    assert len(panels)==97
+    size = 102 if extended else 97
+    assert len(panels)==size
+    more = sum(int(r['minimum_bits_at_minimum_cells'])>int(r['minimum_bits_any_length']) for r in records)
+    label = 'Full native comparison' if extended else 'Strict comparison'
+    alphabet = ('13,977 eligible two-byte Kanji and Hanzi cells, including the middle dot' if extended else
+                '13,976 eligible two-byte Kanji and Hanzi cells, excluding the middle dot')
+    lead = 'three' if extended else 'two'
+    caution = 'The Java controls replace the middle dot with U+30FB. ' if extended else ''
+
     doc = f"""<!doctype html><html lang="en"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>QR input length and bit cost</title><style>{STYLE}{''.join(style)}</style>
-<main><header><strong>QR Model 2 · Strict comparison</strong>
-<a download="{DATA.name}" href="{uri(DATA.read_bytes(),'text/csv')}">Download 97 rows</a></header>
+<main><header><strong>QR Model 2 · {label}</strong>
+<a download="{data.name}" href="{uri(data.read_bytes(),'text/csv')}">Download {size} rows</a></header>
 <h1>How short can the input be?</h1>
-<p>Each starting version has a smallest reachable grid. In 93 of 97 cases,
+<p>Each starting version has a smallest reachable grid. In {more} of {size} cases,
 the shortest input that reaches it costs more bits. Choose a starting version to compare the two minima.</p>
 <div class="layout"><nav>{''.join(controls)}<p>Only starts that allow a smaller grid appear here.</p></nav>
 <div>{''.join(panels)}</div></div>
-<footer>These constructed examples use 13,976 eligible two-byte Kanji and Hanzi cells, excluding the middle dot.
+<footer>These constructed examples use {alphabet}.
 Both encodings declare character sets. The aligned plan requires agreement at each character.
-The alternative allows zxing-cpp to complete up to two characters ahead of JavaScript before final agreement.
-Bits exclude padding. Select any QR image to save the original PNG.</footer></main></html>"""
-    PAGE.write_text(doc,encoding='utf8')
+The alternative allows zxing-cpp to complete up to {lead} characters ahead of JavaScript before final agreement.
+{caution}Bits exclude padding. Select any QR image to save the original PNG.</footer></main></html>"""
+    page.write_text(doc,encoding='utf8')
     print('Paired comparisons',len(panels),'images',doc.count('<img '),
-          'downloads',doc.count('download='),sha256(PAGE.read_bytes()).hexdigest())
+          'downloads',doc.count('download='),sha256(page.read_bytes()).hexdigest())
 
 
 if __name__=='__main__':
-    verify()
+    from argparse import ArgumentParser
+    parser = ArgumentParser(description=__doc__)
+    parser.add_argument('--extended',action='store_true',help='Include the middle dot')
+    verify(**vars(parser.parse_args()))

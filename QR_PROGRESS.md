@@ -2,7 +2,7 @@
 
 [Explore all 160 starts](out/native-prices.html) · [320 PNGs and their inputs](out/native-examples.zip) · [Table](out/native-prices.csv) · [Compare 89 reductions](out/qr-reductions.html)
 
-**All 160 minimum versions and 143 minimum bit counts are proved**
+**All 160 minimum versions and all 160 minimum bit counts are proved**
 in the model below, even when one reader can get arbitrarily far ahead.
 The [proof](NATIVE_RECORDS.md) checks 3,120 smaller destinations.
 
@@ -19,21 +19,26 @@ settles every higher grid too. Exactly 102 of the 160 starts allow
 a smaller grid. A 40-L start can reach 26-L and the lowest possible
 price there is **10,475 bits**.
 
-The [unrestricted table](out/native-records.csv) leaves 17 price
-gaps, all between 1 and 13 bits. At 39-L the table has a different
-504-cell example reaching 25-L in 10,124 bits. The lower bound is
-10,123. The 505-cell example above shows the same grid reduction.
-The [explorer](out/native-prices.html) marks open prices in violet.
+The [new search](NATIVE_FLAG.md) checked 484,010,715 labels and
+closed the final 17 gaps. At 39-L the minimum is **10,124 bits** at
+25-L. At 39-M it is **8,206 bits** at 26-M. Requiring the 40-L
+aligned price to exceed 39-L by exactly one bit raises the minimum
+at 26-L from 10,475 to **10,497 bits**.
 
-At 39-M the [new floor](NATIVE_TRANSFER_COUNTS.md) is **8,205 bits**,
-one bit short of the example. [Counting ties](NATIVE_TIES.md) proves
-exactly how many inputs win in 79 of the 102 reductions without a
-lead limit. At 35-Q and 35-H the shortest winner saves two characters
-at the same minimum price. [Get all 233 entries](out/native-ties.zip)
-including 23 cases with a lead limit. At 40-M only one input reaches 8,774 bits
-at 27-M. It contains 179 middle dots. At 40-H the unique winner
-contains 90. Both Java controls replace every one of these dots.
-[Download all eight winning inputs](out/native-winners.zip).
+[Compare the 102 shortest inputs and cheapest encodings](out/native-open-lengths.html)
+or [download the 204 new images and inputs](out/native-open-length.zip).
+At a three-character lead the [two independent length searches](NATIVE_OPEN_LENGTH.md)
+agree on all 102 reductions. Of these, 96 have shorter examples,
+saving 641 characters in total. At 39-L the shortest input uses
+498 characters and 10,196 bits. The cheapest input has 504 characters.
+Each comparison preserves the exact text, bytes and level within its
+pair. Only the choice of example changes.
+
+[Counting ties](NATIVE_TIES.md) gives exact counts at unrestricted
+lead for 98 reductions, including 50 with a unique winner.
+[All 233 entries](out/native-ties.zip) include four cases where the
+count still depends on a lead limit. The two Java builds change
+the middle dot on these examples.
 
 A [separate proof](NATIVE_ABSOLUTE.md) gives the cheapest possible
 shift at all three count widths. The first actual fit needs **2,200
@@ -94,6 +99,14 @@ rules out six-version savings at Q and H. At 40-Q the 34-Q capacity
 is 9,848 bits and the floor is **9,849**. Only eight six-version
 candidates remain, all at L or M. The strict table proves 74 minimum
 versions and 58 prices without limiting the lead.
+
+The [endpoint bound](NATIVE_STRICT_ENDPOINTS.md) proves that a
+six-version reduction would require a single shift. At 38-L it
+must span 470–558 cells. A [separate lower bound](NATIVE_STRICT_REPEATS.md)
+proves that with a three-character lead every strict reduction
+needs eight adjacent pairs in the same mode. Exactly eight allow
+at most three versions saved. This extends 64 length minima to lead
+three.
 
 ## Scope
 

@@ -8,6 +8,8 @@ cells**. The attaining example costs 22,508 bits when aligned and
 18,440 bits when shifted. The [535-cell example](NATIVE_STRICT_FIVE.md)
 at lead four saves five versions in one fewer cell, from 39-L to 34-L.
 The length bound proved here applies only through lead two.
+A [separate repeat count](NATIVE_STRICT_REPEATS.md) extends 64 of
+the 97 row minima to lead three.
 
 For each of the [97 starts allowing a reduction](NATIVE_STRICT_PEAK.md)
 at this lead, fix the smallest destination. Minimize cell count, then

@@ -94,7 +94,7 @@ def verify(target,left,*,both=False,wide=False):
         right,flags = native_bands.thresholds(target,left,255)
     else:
         right,flags = thresholds(target,left,wide)
-    if wide:
+    if wide or target==7482:
         flags.extend(['-DINDEX_CUT','-DCUT_PROGRESS'])
     with TemporaryDirectory() as tmp:
         exe = Path(tmp)/'flag'

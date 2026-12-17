@@ -75,13 +75,15 @@ def solve(targets):
     return results
 
 
-def verify_input(e,v,u,walk,X,Y,archive):
+def verify_input(e,v,u,walk,X,Y,archive,*,strict=True):
     text = ''.join(c for c,_,_,_ in walk)
     raw = b''.join(w for _,_,_,w in walk)
     data = list(cells(text,raw))
-    assert '·' not in text and data==[(m,c,w) for c,_,m,w in walk]
+    cap = 2 if strict else 3
+    assert not strict or '·' not in text
+    assert data==[(m,c,w) for c,_,m,w in walk]
     queue,peak = follow(walk)
-    assert not queue and 0<peak<=2
+    assert not queue and 0<peak<=cap
     proposed = [(a,m,b''.join(t[3] for t in part))
                 for (a,m),part in groupby(walk,key=lambda t:t[1:3])]
     assert len(stream(u,proposed))==Y
@@ -96,7 +98,7 @@ def verify_input(e,v,u,walk,X,Y,archive):
             assert plans[band_of(v-1)].bits==X and route_peak(text,raw,p)==0
             actual = p.bits
         else:
-            assert p.bits==Y and 0<route_peak(text,raw,p)<=2
+            assert p.bits==Y and 0<route_peak(text,raw,p)<=cap
         save(archive,stem+'-'+label+'.png',render(text,raw,e,k,p.segments))
         save(archive,stem+'-'+label+'.segments',
              ''.join(f'{a} {m} {w.hex()}\n' for a,m,w in p.segments))

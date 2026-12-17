@@ -3,9 +3,9 @@
 [All 102 reductions](out/native-ties.csv) · [233 examples with both symbols and segment lists](out/native-ties.zip) · [Forward enumeration](out/replay-native-ties.txt) · [Reverse count](out/replay-native-ties-audit.txt)
 
 In the [declared native model](NATIVE_RECORDS.md), 102 of 160 starting
-version and level pairs admit a smaller symbol. For **79** of these
+version and level pairs admit a smaller symbol. For **98** of these
 we can now count the winning inputs without limiting reader lead.
-**42** of those 79 have just one winner. For 22 more the count holds
+**50** of those 98 have just one winner. For three more the count holds
 through a lead of four completed characters. At 13-L it holds through
 a lead of three. The CSV specifies the scope for each count.
 
@@ -41,14 +41,13 @@ The score bY − aX cannot exceed b × y − a × k, using the coefficients belo
 | Aligned widths | Competing widths | a | b | Minimum shift score | Highest tie ceiling | Starts | Any lead |
 |---|---|---:|---:|---:|---:|---:|---:|
 | Middle | Middle | 18 | 43 | 62,129 | 63,705 | 50 | 49 |
-| Wide | Middle | 2 | 5 | 7,263 | 7,454 | 45 | 26 |
+| Wide | Middle | 2 | 5 | 7,263 | 7,454 | 45 | 45 |
 | Wide | Wide | 11 | 27 | 41,360 | 42,156 | 7 | 4 |
 
 The [unrestricted cuts](NATIVE_FLAG.md) put a shift inside 629 residual
 states whenever one of its three scores is strictly below 63,663,
-7,301 or 42,113 respectively. For wide to middle comparisons the
-[transfer bound](NATIVE_TRANSFER.md) also bounds the middle to middle
-score of the same path. This gives coverage in 26 of those 45 rows.
+7,482 or 42,113 respectively. The new 7,482 cutoff covers all
+45 wide-to-middle rows, even when the minimum is tied.
 
 For the remaining rows, the [middle-width search](NATIVE_MIDDLE.md)
 covers scores below 64,000 at lead three. The [wide-start check](NATIVE_CUT_FOUR.md)

@@ -90,7 +90,12 @@ void extend(const Prices& other,bool reverse,int limit,D& d) {
 }
 
 void test(int l,int r) {
+#ifdef LENGTH_CUT
+    const int lg=l+r==2074?25:27;
+    Prices f(lg,true),b(lg,true);
+#else
     Prices f(24,true),b(24,true);
+#endif
     window(f,false,l);
     window(b,true,r);
     int low=inf;
@@ -112,13 +117,25 @@ void test(int l,int r) {
 }
 
 int main(int argc,char**argv) {
+#ifdef LENGTH_CUT
+    assert(argc==2&&(string(argv[1])=="2074"||string(argv[1])=="2444"));
+#else
     assert(argc==2&&(string(argv[1])=="1"||string(argv[1])=="2"||string(argv[1])=="middle"));
     bool wide=string(argv[1])=="2";
     bool middle=string(argv[1])=="middle";
+#endif
     read();
     start=initial_tags|code(177);
     for(int i=1;i<65536;i++)if(dense[i])inv[dense[i]]=i;
     assert(!inv[0]);
+#ifdef LENGTH_CUT
+    alphaX=betaY=1;
+    shrink=aligned_shrink=2;
+    opener=25;
+    potential();
+    if(string(argv[1])=="2074")test(775,1299);
+    else test(961,1483);
+#else
     alphaX=middle?18:(wide?11:2);
     betaY=middle?43:(wide?27:5);
     shrink=wide?0:2;
@@ -128,4 +145,5 @@ int main(int argc,char**argv) {
     if(middle)test(24100,39900);
     else if(wide)test(16200,26230);
     else test(2850,4640);
+#endif
 }

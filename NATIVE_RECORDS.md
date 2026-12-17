@@ -1,9 +1,12 @@
-# Maximum area savings at all four correction levels
+# Exact grid and bit minima at all 160 starts
 
 [All 160 starting points](out/native-records.csv) · [Images and inputs](out/native-examples.zip) · [Reproducible table](native_records.py)
 
-In the declared native model, **no amount of reader lead can improve
-these area or version records**. A reader lead counts how many more
+For every starting version and correction level in the declared
+native model the **minimum grid and the minimum bit count at that
+grid** are now proved without limiting reader lead. Among all inputs
+that need the starting version when aligned, first choose the smallest
+competing version and then the smallest price there. A reader lead counts how many more
 Unicode characters the C++ reader has completed than JavaScript at a
 cell boundary. The four records are attainable with a lead of three.
 
@@ -45,13 +48,13 @@ For every isolated shift the following bounds are sharp at any lead.
     A = 43M − 18Xmid ≥ 62,129
 
 Here Xmid is the aligned price at middle widths.
-The [coverage proofs](NATIVE_FLAG.md) put every shift with D < 7,301,
+The [coverage proofs](NATIVE_FLAG.md) put every shift with D < 7,482,
 E < 42,113 or A < 63,663 inside a graph with at most three queued characters.
 The same [two walks](NATIVE_SCORE.md) attain the D and E score minima.
 
 A stronger test applies to **any strict improvement** over the
 best version or the price at that version from the lead-four tables.
-Such a proposal requires D ≥ 7,301, E ≥ 42,113 and A ≥ 63,663. Indeed the
+Such a proposal requires D ≥ 7,482, E ≥ 42,113 and A ≥ 63,663. Indeed the
 [carry argument](NATIVE_CARRY.md) adds scores across shifts and
 intervening aligned intervals. Their scores are nonnegative. The
 ends prevent merging competing segments and pricing aligned pieces
@@ -99,7 +102,7 @@ r ≥ max(1, ceil((k − 13n)/30)). The wide price is at least k + 2r.
 Replace k by k + 2r, using this lower bound on r. Reject r > n. Larger n can
 only relax these tests. Always reject k > 45n. Finally require
 
-    5m − 2k ≥ 7,301
+    5m − 2k ≥ 7,482
     27y − 11k ≥ 42,113   for a wide destination.
 
 The [independent inverse test](test_native_records.py) starts with the
@@ -113,16 +116,16 @@ A version at or above an attained one is always allowed.
 
 | Proposed move | x | Bit floor for improvement | Capacity | Miss |
 |---|---:|---:|---:|---:|
-| 40-L → 25-L | 22,497 | 10,459 | 10,208 | 251 |
-| 40-M → 26-M | 17,729 | 8,553 | 8,496 | 57 |
-| 37-Q → 25-Q | 10,833 | 5,794 | 5,744 | 50 |
-| 37-H → 26-H | 8,433 | 4,834 | 4,768 | 66 |
+| 40-L → 25-L | 22,497 | 10,496 | 10,208 | 288 |
+| 40-M → 26-M | 17,729 | 8,589 | 8,496 | 93 |
+| 37-Q → 25-Q | 10,833 | 5,830 | 5,744 | 86 |
+| 37-H → 26-H | 8,433 | 4,870 | 4,768 | 102 |
 | 38-H → 27-H | 8,769 | 5,133 | 5,024 | 109 |
-| 29-L → 19-L | 12,249 | 6,361 | 6,360 | 1 |
+| 29-L → 19-L | 12,249 | 6,397 | 6,360 | 37 |
 
 ## Settling all 160 minimum versions
 
-The first two scores leave 727 smaller destinations out of 3,120.
+The first two scores leave 718 smaller destinations out of 3,120.
 Apply the third score A to attempts at a middle destination. For
 starts through version 27 we have Xmid ≥ x. Thus A ≤ 43y − 18x.
 Even at one bit below the best known price the largest possible
@@ -152,23 +155,33 @@ requires a shift outside the covered graph, costing at least 63,663.
 Even one aligned cell outside costs at least 25 × 39 = 975 more.
 Another shift costs at least 62,129. The whole input must therefore
 be a single shift with Hanzi at both ends. This replaces 18 in the
-bound on r by 30. For 39-M it raises the bit floor from 8,204 to
-8,205. The [separate count check](out/replay-native-transfer-counts.txt)
+bound on r by 30. Under the earlier cutoff D ≥ 7,301,
+this raised the 39-M floor from 8,204 to 8,205. The [separate count check](out/replay-native-transfer-counts.txt)
 finds the same exclusion.
 
 This leaves **717** possible smaller destinations. For each of the
 160 starts, the lowest surviving version equals the attained one.
 The best area and version reductions at each correction level
-therefore follow by comparing the table rows. Of the higher starts,
-28 of 45 prices at middle destinations and all seven at wide
-destinations are proved optimal. The [winning input count](NATIVE_TIES.md)
-is also exact without a lead limit in 79 of the 102 reductions.
+therefore follow by comparing the table rows.
 
-The [table](out/native-records.csv) now has **143 exact bit minima**.
-The 17 other prices lie within 1 to 13 bits of their lower bounds.
-These are minima over eligible inputs at the specified starting
-version and correction level. At 40-L, 10,475 bits at 26-L is
-optimal. At 39-L, only 10,123 and 10,124 bits remain at 25-L.
+## All 160 prices and an exact overflow
+
+The [independent arithmetic](NATIVE_TRANSFER.md) gives D ≤ 7,451
+for a cheaper middle-width proposal from a wide start. This is
+strictly below 7,482. A cheaper wide proposal has E ≤ 42,112.
+Thus all 45 middle and seven wide prices at high starts are exact.
+Together with the 108 earlier results, [all 160 prices](out/native-records.csv)
+are optimal. At 39-L the minimum is 10,124 bits at 25-L. At 39-M
+it is 8,206 bits at 26-M. The [winning input count](NATIVE_TIES.md)
+is exact at unrestricted lead in 98 of the 102 reductions.
+
+The 40-L minimum is 10,475 bits at 26-L. Impose the additional
+constraint X = 22,497, exactly one bit above the capacity of 39-L.
+The [525-cell example](out/native-cut/prices.csv) reaches 10,497.
+A cheaper middle fit must have odd price at most 10,495 since X is
+odd. Then D ≤ 5 × 10,495 − 2 × 22,497 = 7,481. The cutoff puts
+every shift of that proposal inside the [earlier search](NATIVE_CUT.md).
+It follows that **10,497 is exact** even with unlimited lead.
 
 ## Replay
 
@@ -178,7 +191,7 @@ tables for low](NATIVE_MIDDLE_FOUR.md) and [high](NATIVE_CUT_FOUR.md)
 starts for the input prices. The last command checks the generated
 selector as well as the arithmetic.
 
-    PYTHONPATH=.deps:. python3 -B native_flag.py 7301 623
+    PYTHONPATH=.deps:. python3 -B native_flag.py 7482 638
     PYTHONPATH=.deps:. python3 -B native_flag.py --wide 42113 672
     PYTHONPATH=.deps:. python3 -B native_flag.py --both 63663 646
     PYTHONPATH=.deps:. python3 -B native_transfer_runs.py

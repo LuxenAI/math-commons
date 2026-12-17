@@ -6,6 +6,9 @@ text, raw C++ bytes and correction level. These are sufficient
 **strict coverage targets**, conditional on unrestricted
 [coverage](NATIVE_COVER.md) through the indicated thresholds.
 
+The [full searches](NATIVE_FLAG.md) now certify D below 7,482 and E
+below 42,113. Together they meet all four targets in this table.
+
 For middle-width proposals, use either D or A. The rightmost A
 column in the comparison below uses the additional shift test proved
 here. Wide proposals require E as well. The [53 rows](out/native-cut/prices.csv)

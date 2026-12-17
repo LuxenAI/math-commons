@@ -7,11 +7,17 @@ grid savings across all four correction levels. They are **54.26%
 at L, 52.07% at M, 48.74% at Q and 44.40% at H**. The corresponding
 maximum version drops are 14, 13, 12 and 11. The [table](out/native-prices.html)
 shows the bounds for all 160 starts and [320 verified images](NATIVE_EXAMPLES.md).
-Without any limit on reader lead, **all 160 minimum versions**
-and **143 minimum bit counts** are proved. Each remaining price
-is within 13 bits of its lower bound. The [middle-width proof](NATIVE_BANDS.md)
-settles every price for starts 1–27. [Winning inputs](NATIVE_TIES.md)
-are counted at unrestricted lead for 79 of 102 reductions. The [cheapest shift](NATIVE_ABSOLUTE.md)
+Without any limit on reader lead, **all 160 minimum versions
+and all 160 minimum bit counts** are proved. The [final cut](NATIVE_FLAG.md)
+also establishes the exact 10,497-bit price for one bit of aligned
+overflow beyond 39-L. [Winning inputs](NATIVE_TIES.md) are counted
+at unrestricted lead for 98 of 102 reductions.
+
+[Compare the shortest inputs with the minimum-bit examples](out/native-open-lengths.html).
+At lead three, [96 of the 102 reductions](NATIVE_OPEN_LENGTH.md)
+can be made with shorter inputs. The 498-character 39-L → 25-L
+example uses 10,196 bits. The 504-character example uses 10,124.
+The [cheapest shift](NATIVE_ABSOLUTE.md)
 requires 2,200 bits in an actual symbol, eight more than 10-L holds.
 
 With up to four completed characters of reader lead, [versions
@@ -46,6 +52,11 @@ characters for a five-version drop at this lead. All 194 new images
 passed eight reader builds. Even with unlimited lead, [a six-version
 drop is impossible at Q and H](NATIVE_STRICT_GRID.md). Eight
 six-version candidates remain at L and M.
+
+The [repeat bound](NATIVE_STRICT_REPEATS.md) extends 64 of the
+length minima to lead three. The [endpoint proof](NATIVE_STRICT_ENDPOINTS.md)
+bounds the length of the unique shift required for each remaining
+six-version candidate.
 
 ## Earlier constructions
 

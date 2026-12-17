@@ -84,6 +84,10 @@ template<class Fun> void visit(const T& rules,U u,bool rev,Fun fn){
   if(e&&next==3&&a)next=a;
   int isolated=z.a?45:41;
   int cost=betaY*(isolated-shrink)-alphaX*(isolated-aligned_shrink)-merge(a,e,z.a,z.e);
+#ifdef LENGTH_CUT
+  // B = 25n + Ymid - Xmid. The isolated length term has no join rebate.
+  cost+=25;
+#endif
   U v0=words(z.out);
   U v=rev?tail<<14|v0:tail|(v0<<(14*len(tail)));
   // A full queue with a pending prefix is impossible. Starting one
@@ -140,7 +144,11 @@ void potential(){
   visit(G,u,false,[&](U v,int w){assert(h.at(v)<=z+w);});
  }
  cout<<"potential "<<low<<" "<<h.size()<<endl;
+#ifdef LENGTH_CUT
+ assert(low==101 && h.at(root)==opener && h.size()==33117);
+#else
  assert(low==(aligned_shrink?3775:(shrink?441:2512)) && h.at(root)==opener && h.size()==(four?718503:33117));
+#endif
 }
 
 // Exact frontier. Hash collisions are resolved by full-key comparison.

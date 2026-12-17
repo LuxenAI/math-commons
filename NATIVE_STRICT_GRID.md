@@ -20,6 +20,11 @@ The proposed destination in each case is six versions lower.
 | 39-Q → 33-Q | 9,385 | 9,368 | 17 |
 | 40-Q → 34-Q | 9,849 | 9,848 | 1 |
 
+A [further endpoint check](NATIVE_STRICT_ENDPOINTS.md) raises
+43 intermediate floors and proves that all eight remaining
+six-version moves would require exactly one shift. At 38-L and
+38-M at most 29 characters can lie outside that shift.
+
 The last four exclusions use the stronger W bound. The floors
 are necessary prices. Their attainment is unknown. The maximum
 possible M area saving is **28.60%** at 28-M → 23-M.

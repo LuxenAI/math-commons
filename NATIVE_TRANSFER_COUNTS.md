@@ -1,5 +1,8 @@
 # Isolating the final wide-to-middle QR shifts
 
+This intermediate check uses the earlier cutoff of 7,301. The
+[stronger certificate](NATIVE_FLAG.md) later resolves all 17 rows.
+
 For the [declared two-reader comparison](NATIVE_CUT_FOUR.md) on 13,977
 eligible cells, the 39-M to 26-M interval narrows to **8,205–8,206 bits**.
 This follows from the existing unrestricted shift coverage and the

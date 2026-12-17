@@ -102,6 +102,27 @@ wide inequality.
 
     PYTHONPATH=.deps:. python3 -B native_flag.py 7301 623
 
+## Closing the remaining 17 bit counts
+
+A [second wide-to-middle run](out/replay-native-coverage-prices.txt)
+raises the strict cutoff to **7,482**. It splits 888 × 7,482 at
+2,832,720 and 3,811,296. The search visits 261,915,536 forward
+labels and 222,095,179 reverse labels. The largest observed leads
+are 12 and 11. No long crossing matches any of the 304,767,786
+distinct forward fingerprints. Of 438 short comparisons, 60
+meet below the threshold, all with clear outside flags. The minimum
+joined score is still 888 × 7,263. Every shift below 7,482 stays
+inside the 629 covered residuals. Exactly 591 occur on such paths.
+
+This exceeds the [required cutoff](NATIVE_TRANSFER.md) of 7,452
+for all ordinary wide-to-middle price improvements and reaches
+the 7,482 needed for the one-bit overflow test. Even ties in all
+45 ordinary wide-to-middle rows have score at most 7,454.
+The [new table](NATIVE_RECORDS.md) combines this certificate with
+the other widths.
+
+    PYTHONPATH=.deps:. python3 -B native_flag.py 7482 638
+
 ## Exact unrestricted wide score
 
 The [wide proof](out/replay-native-coverage-wide.txt) splits

@@ -15,7 +15,7 @@ OVERHEAD = 12*RUNS+14*SEGMENTS+8
 MINIMUM = 67
 SHIFT_OVERHEAD = 1355
 MIDDLE = 7263  # Sharp for a single shift at any lead.
-COVER = 7301  # All cheaper shifts stay in the previously optimized graph.
+COVER = 7482  # All cheaper shifts stay in the previously optimized graph.
 WIDE = 41360
 WIDE_COVER = 42113
 OUT = Path(__file__).resolve().parent/'out/native-records.csv'
@@ -111,27 +111,34 @@ def analyze(rows,middle_bound=COVER,wide_bound=WIDE_COVER):
               'version drop ceiling',max(v-a for _,v,a in ceilings))
     assert len(answers)==160 and total==3120
     if (middle_bound,wide_bound)==(COVER,WIDE_COVER):
-        assert (left,solved,exact)==(717,160,143)
+        assert (left,solved,exact)==(717,160,160)
         assert all(u==a for _,_,a,u,*_ in answers)
     print('Surviving smaller destinations',left,'of',total)
     print('Exact versions',solved,'exact prices',exact)
     remaining = [(v,e,low,y) for e,v,a,u,low,y in answers if low!=y]
     print('Remaining bit intervals',remaining)
     if (middle_bound,wide_bound)==(COVER,WIDE_COVER):
-        assert len(remaining)==17 and max(y-low for _,_,low,y in remaining)==13
-        assert all(v>=28 for v,e,low,y in remaining)
+        assert not remaining
     return answers
 
 
 def verify():
     from native_score import LIMIT
     assert (RUNS,SEGMENTS,OVERHEAD)==(31,32,828)
-    assert LIMIT==COVER and COVER>MIDDLE
+    assert MIDDLE<LIMIT<COVER and COVER==7482
     assert (EXACT,SHIFT_OVERHEAD)==(63663,1355)
     print('Thresholds for strict improvements D A E',COVER,EXACT,WIDE_COVER)
     print('Lower bounds on declarations, segments and middle overhead',RUNS,SEGMENTS,OVERHEAD)
     rows = load()
     answers = analyze(rows)
+    # Price a prescribed one-bit overflow beyond 39-L. Requiring
+    # X=22497 also forces the middle competing price to be odd.
+    x = capacity(39,'L')+1
+    y = 10497
+    d = transfer(x,y-1,one=True)[0]
+    assert (x,d)==(22497,COVER-1)
+    assert y<=capacity(26,'L') and y>capacity(25,'L')
+    print('Exact one-bit overflow 40-L to 26-L',x,y,'cheaper D ceiling',d)
     with OUT.open('w',encoding='ascii',newline='') as out:
         csv = writer(out,lineterminator='\n')
         csv.writerow(('level','aligned_version','version_floor','attained_version',

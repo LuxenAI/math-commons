@@ -30,17 +30,25 @@ class Links(HTMLParser):
 
 class LengthAtlas(TestCase):
     def test_all_pairs(self):
-        doc = PAGE.read_text(encoding='utf8')
+        self.check_atlas(PAGE,DATA,ARCHIVES,'L-40',97)
+
+    def test_extended_pairs(self):
+        out = PAGE.parent
+        self.check_atlas(out/'native-open-lengths.html',out/'native-open-length.csv',
+                         (out/'native-examples.zip',out/'native-open-length.zip'),'L-39',102)
+
+    def check_atlas(self,page,data_path,archives,default,total):
+        doc = page.read_text(encoding='utf8')
         view = Links()
         view.feed(doc)
-        self.assertEqual(view.selected,['L-40'])
-        with DATA.open(encoding='ascii') as f:
+        self.assertEqual(view.selected,[default])
+        with data_path.open(encoding='ascii') as f:
             keys = {r['level']+'-'+r['aligned_version'] for r in DictReader(f)}
         self.assertEqual(view.menus,keys)
-        self.assertEqual(len(keys),97)
-        self.assertEqual(view.downloads.pop(DATA.name),DATA.read_bytes())
+        self.assertEqual(len(keys),total)
+        self.assertEqual(view.downloads.pop(data_path.name),data_path.read_bytes())
         images = []
-        for kind,path in zip(('bits','short'),ARCHIVES):
+        for kind,path in zip(('bits','short'),archives):
             with ZipFile(path) as z:
                 for key in keys:
                     self.assertIn(f'main:has(#{key}:checked) .p-{key}'+'{display:block}',doc)
@@ -52,5 +60,5 @@ class LengthAtlas(TestCase):
                         if name.endswith('.png'):
                             images.append(data)
         self.assertEqual(view.downloads,{})
-        self.assertEqual(len(images),388)
+        self.assertEqual(len(images),4*total)
         self.assertCountEqual(view.images,images)

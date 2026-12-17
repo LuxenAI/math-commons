@@ -8,12 +8,15 @@ from native_winners import FILES
 from reader_prior import packages
 
 
-def verify(ties=False):
+def verify(ties=False,length=False):
     if not __debug__:
         raise RuntimeError('Enable assertions')
     packages(False)
     archive = FILES.with_name('native-ties.zip') if ties else FILES
     expected = 466 if ties else 16
+    if length:
+        assert not ties
+        archive,expected = FILES.with_name('native-open-length.zip'),204
     with TemporaryDirectory() as tmp, ZipFile(archive) as z:
         folder = Path(tmp)
         images = []
@@ -22,11 +25,11 @@ def verify(ties=False):
                 dest = folder/name
                 dest.write_bytes(z.read(name))
                 text,h = z.read(name.rsplit('-',1)[0]+'.txt').decode('utf8').splitlines()
-                assert '·' in text and '・' not in text
+                assert (length or '·' in text) and '・' not in text
                 images.append((name[0],dest,text,bytes.fromhex(h)))
         assert len(images)==expected
         dots = sum(t.count('·') for _,_,t,_ in images)
-        assert ties or dots==1762
+        assert length or ties or dots==1762
         seen = set()
         for name,results in readers(folder,images):
             changes = byte_checks = 0
@@ -47,5 +50,7 @@ def verify(ties=False):
 if __name__=='__main__':
     from argparse import ArgumentParser
     parser = ArgumentParser(description=__doc__)
-    parser.add_argument('--ties',action='store_true',help='Replay all 102 reduced starts')
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument('--length',action='store_true',help='Check all 102 shortest pairs')
+    group.add_argument('--ties',action='store_true',help='Replay all 102 reduced starts')
     verify(**vars(parser.parse_args()))

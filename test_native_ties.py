@@ -15,7 +15,7 @@ class Ties(TestCase):
         with DATA.open(encoding='ascii') as f:
             rows = list(DictReader(f))
         self.assertEqual(len(rows),102)
-        self.assertEqual(Counter(r['lead_cap'] for r in rows),{'any':79,'3':1,'4':22})
+        self.assertEqual(Counter(r['lead_cap'] for r in rows),{'any':98,'3':1,'4':3})
         self.assertEqual(Counter(int(r['winning_inputs']) for r in rows),{1:52,2:21,3:2,4:14,5:9,8:4})
         distinct = set()
         smaller = []

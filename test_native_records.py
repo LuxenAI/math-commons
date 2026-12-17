@@ -56,7 +56,7 @@ class TestRecords(TestCase):
 
 
     def test_isolation(self):
-        self.assertEqual(band_floor(39,'M',price(39,'M',False)),8205)
+        self.assertEqual(band_floor(39,'M',price(39,'M',False,7301)),8205)
         self.assertEqual(8204+8*16818-373*379-30,1351)
         self.assertLess(1351,SHIFT_OVERHEAD)
 
@@ -97,8 +97,7 @@ class TestRecords(TestCase):
                 self.assertEqual(possible,d>=a,(e,v,d))
                 left += possible
             self.assertEqual(a,u)
-            if v<=27 or u>=27:
-                self.assertEqual(low,y)
+            self.assertEqual(low,y)
         self.assertEqual((total,left),(3120,717))
 
     def test_selector_proof_lines(self):
@@ -109,9 +108,9 @@ class TestRecords(TestCase):
         page = PAGE.read_text(encoding='utf8')
         self.assertEqual(len(limits),160)
         self.assertNotIn('orange underline',page)
-        self.assertIn('violet underline',page)
-        self.assertEqual(page.count('<div class="proof grid">'),17)
-        self.assertEqual(page.count('<div class="proof bits">'),143)
+        self.assertNotIn('violet underline',page)
+        self.assertEqual(page.count('<div class="proof grid">'),0)
+        self.assertEqual(page.count('<div class="proof bits">'),160)
         for e,v,a,u,low,y in bounds:
             self.assertEqual(limits[e,v],(a,low))
             state,line = proof_line(a,u,low,y,e)
@@ -120,6 +119,6 @@ class TestRecords(TestCase):
             self.assertIn(f'<strong>No lead limit</strong> {line}</div>',page)
 
     def test_critical_exclusions(self):
-        for e,v,d,miss in [('L',40,25,251),('M',40,26,57),('Q',37,25,50),
-                           ('H',37,26,66),('H',38,27,109),('L',29,19,1)]:
+        for e,v,d,miss in [('L',40,25,288),('M',40,26,93),('Q',37,25,86),
+                           ('H',37,26,102),('H',38,27,109),('L',29,19,37)]:
             self.assertEqual(price(v,e,d>=27),capacity(d,e)+miss)
