@@ -1,4 +1,4 @@
-"""Decoder controls on 50 saved QR images. Public downloads are a separate step."""
+"""Decoder controls on 60 saved QR images. Public downloads are a separate step."""
 from base64 import b64decode
 from hashlib import sha256
 from pathlib import Path
@@ -65,6 +65,15 @@ def cases():
             for path in (previous,paired):
                 yield path,t,bytes.fromhex(r),level
 
+    pairs = sorted(Path('out/prefixed').glob('[0-9]*-previous.png'))
+    assert len(pairs)==5
+    for previous in pairs:
+        path = previous.with_name(previous.name.replace('-previous','-prefixed'))
+        t,r = path.with_suffix('.txt').read_text().splitlines()[:2]
+        assert previous.with_suffix('.txt').read_text().splitlines()[:2]==[t,r]
+        for image in (previous,path):
+            yield image,t,bytes.fromhex(r),previous.name.split('-')[1]
+
 
 def cpp(wheel):
     # Run each native extension in a fresh interpreter on CPython 3.12 x86-64 Linux.
@@ -83,7 +92,7 @@ def cpp(wheel):
                                  text_mode=z.TextMode.Plain,is_pure=True)
             assert out and out.valid and (out.text,out.bytes,out.ec_level)==(t,r,level),path
             hits += 1
-        assert hits==50
+        assert hits==60
         print(wheel.name,hits,'text, level and bytes',flush=True)
 
 
@@ -107,12 +116,12 @@ def modules(path):
 
 
 def grids():
-    cases50 = list(cases())
-    assert len(cases50)==50
-    data = ''.join(modules(p)+'\n' for p,_,_,_ in cases50).encode()
+    images = list(cases())
+    assert len(images)==60
+    data = ''.join(modules(p)+'\n' for p,_,_,_ in images).encode()
     def check(name,cmd):
         lines = check_output(cmd,input=data).splitlines()
-        for (path,t,_,level),line in zip(cases50,lines,strict=True):
+        for (path,t,_,level),line in zip(images,lines,strict=True):
             e,value = line.split()
             assert e.decode()==level and b64decode(value).decode()==t,path
         print(name,len(lines),'text and level',flush=True)
@@ -132,7 +141,7 @@ if __name__=='__main__':
     fetch = sys.argv[1:]==['fetch']
     packages(fetch)
     if len(sys.argv)==1:
-        print('Testing 18 lead pairs and seven two-version pairs',flush=True)
+        print('Testing 18 lead pairs, seven two-version pairs and five prefix pairs',flush=True)
         grids()
         for name in PACKAGES:
             if name.endswith('.whl'):

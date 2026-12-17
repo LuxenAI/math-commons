@@ -1,5 +1,16 @@
 # Smaller QR symbols with fixed bytes
 
+**[Two versions smaller with the same 293 bytes](PREFIXED.md)**
+
+On a synthetic H example, the new prefix option shrinks the grid
+from [129 × 129](out/prefixed/26-H-previous.png) to
+[121 × 121](out/prefixed/26-H-prefixed.png), saving 12.02% of the
+modules. It saves 12 bits at a fixed count width, enough here to
+drop two versions. Four more examples each save one version, with
+14.52% less area at L. All ten images passed the two pinned readers
+and six further decoder versions. The tests preserve text, raw
+bytes and error correction within each pair.
+
 **[Exactly 316 inputs hit the 1,449-bit minimum](TWO_PRICE.md)**
 
 Through 1,448 bits a two-version drop is impossible. At 1,449 bits
@@ -14,8 +25,8 @@ The minimum scalar counts are 51, 45, 49 and 53 at L, M, Q and H.
 The independent byte minima are 97, 87, 95 and 101. For example,
 the 53-scalar H pair goes from [18-H](out/two-lengths/53-H-previous.png)
 to [16-H](out/two-lengths/53-H-paired.png), saving 264 bits.
-[Six further decoder versions](PRIOR.md#decoder-history-and-50-image-test)
-read all 50 symbols in the extended test.
+[Six further decoder versions](PRIOR.md#decoder-history-and-60-image-test)
+read all 60 symbols in the extended test.
 
 **[When can a two-character lead save bits?](GAP_MULTI.md)**
 

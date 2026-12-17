@@ -33,6 +33,11 @@ def js_options(c):
 
 def declared(text,raw,band):
     """Least price in the declared submodel. Keep the C++ byte cursor ahead."""
+    return _search(text,raw,band)
+
+
+def _search(text,raw,band,starts=None):
+    """Search from the original root or from completed undeclared prefixes."""
     if not text or not isinstance(raw,bytes) or not all(map(clean,text)) or '\ufffd' in text:
         raise ValueError('Expected clean, nonempty Unicode without U+FFFD and prescribed bytes')
     if band not in range(3):
@@ -59,8 +64,17 @@ def declared(text,raw,band):
 
     # p: JS byte cursor, q: end of last actual or prepaid C++ word,
     # i: C++ scalar cursor, e: assignment, last: mode, r: packing phase.
-    row = {(0,0,0,0,0,0):(0,None)}
+    if starts is None:
+        row = {(0,0,0,0,0,0):(0,None)}
+        last_start = 0
+    else:
+        row = {}
+        last_start = max(starts,default=0)
     for j,c in enumerate(text):
+        if starts is not None and j in starts:
+            # An entire aligned prefix was charged by the prefix solver.
+            # Its first explicit declaration always starts a new segment.
+            row[j,j,j,0,0,0] = starts[j]
         nxt = {}
         leaders = {}
         byte,universal = js_options(c)
@@ -69,7 +83,7 @@ def declared(text,raw,band):
             if p == q:
                 options = pages(q,i)
                 # An ASCII-only leading segment needs no declaration.
-                if prev==0 and c.isascii() and 3 in options:
+                if starts is None and prev==0 and c.isascii() and 3 in options:
                     options = (*options,0)
                 if len(options)>1:
                     extra = switches(leaders,(p,i),prev,cost)
@@ -102,7 +116,7 @@ def declared(text,raw,band):
                     if state not in nxt or total<nxt[state][0]:
                         node = (link,p,e,m) if opening else link
                         nxt[state] = total,node
-        if not nxt:
+        if not nxt and j>=last_start:
             return None
         row = nxt
     finals = [item for (p,q,i,e,_,_),item in row.items()
@@ -167,6 +181,10 @@ def can_improve(text,raw,band,base,ceiling):
 
 def first(text,raw,level):
     """Check the old optimizer and the declared search in ascending bands."""
+    return _first(text,raw,level)
+
+
+def _first(text,raw,level,alternative=None):
     rejected = None
     for band,(lo,hi) in enumerate(((1,9),(10,26),(27,40))):
         base = solve(text,raw,band)
@@ -175,6 +193,10 @@ def first(text,raw,level):
             ceiling = min(ceiling,base.bits-1)
         fresh = declared(text,raw,band) if can_improve(text,raw,band,base,ceiling) else None
         choices = [p for p in (base,fresh) if p]
+        if alternative is not None:
+            extra = alternative(text,raw,band,ceiling)
+            if extra is not None:
+                choices.append(extra)
         for plan in sorted(choices,key=lambda p:p.bits):
             if plan.bits>capacity(hi,level):
                 continue
@@ -186,7 +208,7 @@ def first(text,raw,level):
             except (CalledProcessError,ValueError) as error:
                 # Actual reader acceptance takes precedence over a table
                 # candidate. The original verified route may still fit.
-                if plan is base:
+                if plan is base and alternative is None:
                     raise
                 rejected = error
                 continue

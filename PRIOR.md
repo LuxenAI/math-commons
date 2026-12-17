@@ -310,7 +310,7 @@ for the bounds in [GAP_SAVINGS.md](GAP_SAVINGS.md) or
 [GAP_TWO.md](GAP_TWO.md). These proofs depend on the two named
 reader versions, their spelling tables and the specified grammars.
 
-## Decoder history and 50-image test
+## Decoder history and 60-image test
 
 The decoder behavior underlying these constructions has public
 precedents. In [ZXing Java core 2.3.0](https://repo.maven.apache.org/maven2/com/google/zxing/core/2.3.0/core-2.3.0-sources.jar)
@@ -325,8 +325,9 @@ assignment and ignore later implicit changes. This permits a
 single decoding block to cross a mode boundary.
 
 The [reader replay](reader_prior.py) uses both images from each
-of 18 [lead comparisons](GAP_MULTI.md) and seven
-[two-version comparisons](TWO_LENGTHS.md). All 50 symbols gave
+of 18 [lead comparisons](GAP_MULTI.md), seven
+[two-version comparisons](TWO_LENGTHS.md) and five [prefix
+comparisons](PREFIXED.md). All 60 symbols gave
 the intended Unicode and correction level in ZXing Java 2.3.0
 and 3.5.3, @nuintun/qrcode 5.1.0 and zxing-cpp 2.2.0, 3.0.0 and
 3.2.2. The three C++ versions also returned the exact raw bytes.
