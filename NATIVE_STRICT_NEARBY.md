@@ -10,7 +10,7 @@ most four. Other paths, even with the same lead limit, remain open.
 | Aligned start | Smallest version | Minimum competing bits | Cells attaining that price |
 |---|---|---:|---:|
 | 33-L | 29-L | 12,994 | 398 |
-| 34-L | 30-L | 13,760 | 423 |
+| 34-L | 30-L | 13,679 | 423 |
 | 35-L | 31-L | 14,386 | 446 |
 | 36-L | 32-L | 15,066 | 466 |
 | 37-L | 33-L | 15,826 | 494 |

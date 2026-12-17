@@ -41,6 +41,9 @@ def joint(e,v,u,N,y,deficit=True):
             # Aligned Kanji runs must be separated. Middle overhead is
             # at least 14k + 18(k-1) + 12*31 for k such runs.
             kmax = min((r+1)//2,slack//4,(m-13*n-354)//32)
+            # Use the optimistic m before trying individual counts.
+            # B - 14k = 12n + M - 30r - 10k.
+            kmax = min(kmax,(12*n+m-30*r-1375+5*n//4440)//10)
             for k in range(kmax,0,-1):
                 if deficit and 30*(n-r)+4*k<270:
                     break
@@ -75,6 +78,10 @@ def joint(e,v,u,N,y,deficit=True):
                     if M+8*z<373*r+18+SHIFT_OVERHEAD:
                         continue
                     if 5*M-2*z<COVER or 43*M-18*p<EXACT or 27*(M+2*s)-11*z<WIDE_COVER:
+                        continue
+                    # Any shift earns 14 units of credit per aligned Kanji run.
+                    # At fixed n,p,k the test gets easier as M increases.
+                    if 4440*(25*n+M-p-14*k)+5*n<4440*1375:
                         continue
                     best = max(best,25*n+M-p)
     return best
@@ -143,7 +150,7 @@ def verify(gain=2074):
     if not gain:
         assert exact==(6,269,15,6)
     elif gain==2074:
-        assert exact==(63,641,66,58)
+        assert exact==(64,651,68,60)
         BOUNDS.write_bytes(data)
 
 

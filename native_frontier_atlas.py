@@ -77,8 +77,8 @@ def collect():
         assert len(archive.namelist())==5*total
     assert (len(cases),total,sum(len(r['prices']) for r in cases.values()))==(102,659,743)
     assert not limits
-    assert sum(row['length']==row['points'][0]['n'] for row in cases.values())==63
-    assert sum(lo==hi for row in cases.values() for lo,hi in zip(row['lower'],row['prices']))==641
+    assert sum(row['length']==row['points'][0]['n'] for row in cases.values())==64
+    assert sum(lo==hi for row in cases.values() for lo,hi in zip(row['lower'],row['prices']))==651
     return cases
 
 
@@ -153,7 +153,7 @@ footer{font-size:13px;color:var(--muted);margin-top:14px}
 <p>The 102 starting cases cover all reductions in this declared QR Model 2 comparison. Inputs use 13,977 shared native Kanji and Hanzi cells, each with one Unicode character and two prescribed bytes. Both plans explicitly declare their character sets. Grid area excludes the quiet zone.</p>
 <p>Within each pair, the text, raw C++ bytes and error correction level stay fixed. Different points may use different inputs. The aligned readers agree at every cell. In the optimized plan C++ can finish up to three characters ahead of JavaScript, and the final text agrees.</p>
 <p>The pinned readers are zxing-cpp 2.3.0 Plain and @zxing/library 0.23.0. Both Java controls replace · (U+00B7) with ・ (U+30FB). These synthetic examples depend on reader behavior.</p></details>
-<p>Lower bounds allow unlimited reader lead. The upper value comes from the example shown. For 641 of the 743 character limits the two agree. <a download="native-frontier-bounds.csv" href="data:text/csv;base64,BOUND_DATA">Download the proof intervals ↓</a></p>
+<p>Lower bounds allow unlimited reader lead. The upper value comes from the example shown. For 651 of the 743 character limits the two agree. <a download="native-frontier-bounds.csv" href="data:text/csv;base64,BOUND_DATA">Download the proof intervals ↓</a></p>
 <footer>102 starting cases · 743 character limits · 659 distinct choices · 63 shortest lengths proved at any lead</footer>
 </main>
 <script type="application/json" id="data">JSON_DATA</script>

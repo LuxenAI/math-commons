@@ -110,7 +110,7 @@ also settles the price at that length. For unrestricted lead we
 use the [three score cutoffs](NATIVE_FLAG.md) and the [B cutoff](NATIVE_GAIN.md)
 of 2,074. If these simple ceilings do not suffice, we also test
 the [joint count relaxation](NATIVE_FRONTIER_COUNTS.md). These checks
-prove 63 shortest lengths, including 62 joint results at any lead.
+prove 64 shortest lengths, including 63 joint results at any lead.
 Historical priority is unverified.
 
 ## Replay

@@ -53,13 +53,13 @@ def validate(data):
     return prices
 
 
-def profiles(prices,limit):
+def profiles(prices,limit,cap=10):
     """Rows (length, repeats, Hanzi minus Kanji runs, minimum M, minimum W)."""
     # A boundary value of zero is the endpoint of the shift itself,
     # 1 a Hanzi exterior and 2 a Kanji exterior. Add cells on either side.
     layer = {}
     for n in range(1,limit+1):
-        for d in range(8,11):
+        for d in range(8,cap+1):
             if (n,d) in prices:
                 layer[d,0,0] = prices[n,d]
         following = {}
@@ -71,7 +71,7 @@ def profiles(prices,limit):
             for last,other in ((a,b),(b,a)):
                 for new in (1,2):
                     repeats = d+((last or 1)==new)
-                    if repeats>10:
+                    if repeats>cap:
                         continue
                     # Reversing the order of the two exterior labels in the
                     # key preserves all future prices. The shift stays fixed.
@@ -90,7 +90,7 @@ def aligned(n,d,delta,v):
     return a*n-(a-13)*d+2*delta
 
 
-def compare(items):
+def compare(items,cap=10):
     with (OUT/'native-strict-length.csv').open(encoding='ascii') as f:
         starts = list(DictReader(f))
     assert len(starts)==97
@@ -101,16 +101,16 @@ def compare(items):
                                             'minimum_cells','minimum_bits_at_minimum_cells'))
         x,y = capacity(v-1,e)+1,capacity(u,e)
         a = 43 if v>=28 else 41
-        floor11 = (x+11*(a-13)-2+a-1)//a
+        outside = (x+(cap+1)*(a-13)-2+a-1)//a
         trials = [(n,w if u>=27 else m,d)
                   for n,d,t,m,w in items if n<=k and aligned(n,d,t,v-1)>=x]
         top = min(((n,b) for n,b,d in trials if b<=y),default=(k+1,0))
-        lo = min(top[0],floor11)
+        lo = min(top[0],outside)
         assert lo<=k
-        if lo==k and k<floor11:
+        if lo==k and k<outside:
             assert top==(k,p)
         miss = min((b-y for n,b,d in trials if n<k),default=None)
-        results.append((e,v,u,k,lo,p,k<floor11,miss))
+        results.append((e,v,u,k,lo,p,k<outside,miss))
     return results
 
 

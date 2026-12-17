@@ -18,7 +18,7 @@ possible input for each reduction. Beyond its last limit the
 attained, so the answer stays constant.
 
 The [unrestricted B proof](NATIVE_GAIN.md) and [counting argument](NATIVE_FRONTIER_COUNTS.md)
-settle 641 of the 743 prices at any lead. The chart shows the
+settle 651 of the 743 prices at any lead. The chart shows the
 unrestricted interval for each selected limit and has a download
 of all 845 bounds. Every listed limit at 39-L is exact.
 

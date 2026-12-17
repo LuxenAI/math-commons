@@ -27,11 +27,11 @@ The [sharp saving bound](NATIVE_GAIN.md) gives at most **25n − 1,967
 bits** saved at middle widths on a shifted input of n cells. A search
 over 561,139,971 labels shows the shortest version savings at L, M,
 Q and H take 82, 84, 83 and 84 cells respectively at any reader lead.
-It also [settles 641 of 743 prices](NATIVE_FRONTIER_COUNTS.md) and 63
+It also [settles 651 of 743 prices](NATIVE_FRONTIER_COUNTS.md) and 64
 shortest lengths without a lead restriction. For the stricter alphabet
-[70 length minima](NATIVE_STRICT_TEN.md) are proved through lead three.
+[77 length minima](NATIVE_STRICT_DEEPER.md) are proved through lead three.
 
-The [new search](NATIVE_FLAG.md) checked 484,010,715 labels and
+The [coverage search](NATIVE_FLAG.md) checked 484,010,715 labels and
 closed the final 17 gaps. At 39-L the minimum is **10,124 bits** at
 25-L. At 39-M it is **8,206 bits** at 26-M. Requiring the 40-L
 aligned price to exceed 39-L by exactly one bit raises the minimum
@@ -47,10 +47,9 @@ Each comparison preserves the exact text, bytes and level within its
 pair. Only the choice of example changes.
 
 [Counting ties](NATIVE_TIES.md) gives exact counts at unrestricted
-lead for 101 reductions, including 52 with a unique winner.
-[All 233 entries](out/native-ties.zip) include one case where the
-count still depends on a lead limit. The two Java builds change
-the middle dot on these examples.
+lead for all 102 reductions, including 52 with a unique winner.
+The [last case](NATIVE_TIE_DISCOUNT.md) has eight inputs at 13-L.
+The two Java builds change the middle dot on [all 233 entries](out/native-ties.zip).
 
 A [separate proof](NATIVE_ABSOLUTE.md) gives the cheapest possible
 shift at all three count widths. The first actual fit needs **2,200
@@ -78,6 +77,12 @@ The same [12-cell cycle](NATIVE_NARROW.md) reaches all six formal
 rate bounds. Those bounds concern repeated walks before size limits.
 
 ## Without the middle dot
+
+The [equality census](NATIVE_STRICT_SUM.md) finds exactly 29 minimal
+examples that shrink a grid at the sharp bound of 101 characters plus
+repeated-mode pairs [at any reader lead](NATIVE_SUM_GLOBAL.md). Each moves from 19-Q to 18-Q. The [additional
+price bounds](NATIVE_STRICT_DEEPER.md) hold through twelve repeated
+pairs and three completed characters of lead.
 
 [39-L](out/native-strict-five/L-39-aligned.png) →
 [34-L](out/native-strict-five/L-39-best.png) cuts **21,624 bits to

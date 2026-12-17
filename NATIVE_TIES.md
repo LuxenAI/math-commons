@@ -3,11 +3,11 @@
 [All 102 reductions](out/native-ties.csv) · [233 examples with both symbols and segment lists](out/native-ties.zip) · [Forward enumeration](out/replay-native-ties.txt) · [Reverse count](out/replay-native-ties-audit.txt)
 
 In the [declared native model](NATIVE_RECORDS.md), 102 of 160 starting
-version and level pairs admit a smaller symbol. For **101** of these
-we can now count the winning inputs without limiting reader lead.
-**52** have just one winner. The eight winners reported for
-13-L hold at a lead of at most three. The CSV specifies the
-scope for each count.
+version and level pairs admit a smaller symbol. We can count the
+winning inputs at **all 102** reductions without limiting reader lead.
+**52** have just one winner. The [last case](NATIVE_TIE_DISCOUNT.md)
+was 13-L → 12-L. Eight inputs attain 2,721 bits, all at 91 cells.
+The 233 entries across all levels correspond to 220 distinct inputs.
 
 | Start | Destination | Previous cells | Fewest cells at minimum price | Aligned bits on shorter input | Minimum bits | Winning inputs |
 |---|---|---:|---:|---:|---:|---:|
@@ -24,7 +24,7 @@ different inputs and 233 row and input pairs.
 
 | Number of winning inputs | 1 | 2 | 3 | 4 | 5 | 8 |
 |---|---:|---:|---:|---:|---:|---:|
-| Starts at the indicated lead limits | 52 | 21 | 2 | 14 | 9 | 4 |
+| Starts at any lead | 52 | 21 | 2 | 14 | 9 | 4 |
 
 ## Why the search covers ties
 
@@ -40,7 +40,7 @@ The score bY − aX cannot exceed b × y − a × k, using the coefficients belo
 
 | Aligned widths | Competing widths | a | b | Minimum shift score | Highest tie ceiling | Starts | Any lead |
 |---|---|---:|---:|---:|---:|---:|---:|
-| Middle | Middle | 18 | 43 | 62,129 | 63,705 | 50 | 49 |
+| Middle | Middle | 18 | 43 | 62,129 | 63,705 | 50 | 50 |
 | Wide | Middle | 2 | 5 | 7,263 | 7,454 | 45 | 45 |
 | Wide | Wide | 11 | 27 | 41,360 | 42,156 | 7 | 7 |
 
@@ -50,7 +50,8 @@ states whenever one of its three scores is strictly below 63,663,
 45 wide-to-middle rows, even when the minimum is tied.
 
 The [extended wide check](out/replay-native-flag-ties.txt) covers
-all seven wide-to-wide counts. For 13-L the [middle-width search](NATIVE_MIDDLE.md)
+all seven wide-to-wide counts. For 13-L a [separate cut](NATIVE_TIE_DISCOUNT.md)
+excludes higher lead at 2,721 bits. The [middle-width search](NATIVE_MIDDLE.md)
 covers scores below 64,000 at lead three. Its residuals are a subset
 of the 629 checked states.
 

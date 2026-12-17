@@ -4,6 +4,7 @@ from unittest import TestCase,main
 
 from native_frontier_counts import bounds,joint
 from optimize import capacity
+from native_frontier_formula import floor,length,bounds as direct
 from native_frontier_counts_audit import inverse,possible,proposals
 
 
@@ -21,7 +22,7 @@ class Inverse(TestCase):
             conditional[kind] += score<2074
         self.assertEqual(total,{'length':102,'price':743})
         self.assertEqual(plain,{'length':6,'price':269})
-        self.assertEqual(conditional,{'length':63,'price':641})
+        self.assertEqual(conditional,{'length':64,'price':651})
 
     def test_boundaries(self):
         for threshold in (0,2074):
@@ -32,6 +33,24 @@ class Inverse(TestCase):
                 if low<high:
                     self.assertGreaterEqual(inverse(e,v,u,n,y),threshold,(kind,e,v,u,low))
                 self.assertEqual(low==high,score<threshold)
+
+    def test_direct(self):
+        # Test all limits, including budgets away from the frontier.
+        for kind,e,v,u,limit,lo,hi in direct():
+            if kind!='length':
+                continue
+            self.assertEqual(min(hi,length(e,v,u,capacity(u,e))),lo)
+            previous = float('inf')
+            for n in range(67,888):
+                p = floor(e,v,u,n)
+                self.assertLessEqual(p,previous)
+                if p!=float('inf'):
+                    self.assertGreater(length(e,v,u,p-1),n)
+                    self.assertLessEqual(length(e,v,u,p),n)
+                previous = p
+        self.assertEqual(length('M',14,13,2672),84)
+        self.assertEqual(floor('M',14,13,83),2673)
+        self.assertEqual(length('M',14,13,0),888)
 
     def test_elimination(self):
         # A direct s,j,e loop checks every m through a wide budget,

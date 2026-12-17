@@ -60,7 +60,7 @@ class OpenLength(TestCase):
                 scopes[scope(a,e,v,u,n-1,capacity(u,e)),joint] += 1
         self.assertEqual(no_dot,{'L-13','M-15','Q-18'})
         self.assertEqual((saved,improved),(641,96))
-        self.assertEqual(scopes,{('any','any'):62,('any','3'):1,('3','3'):39})
+        self.assertEqual(scopes,{('any','any'):63,('any','3'):1,('3','3'):38})
 
     def test_ceiling_arithmetic(self):
         # Sweep possible wide aligned prices, and for wide competitors

@@ -10,7 +10,7 @@
 #error Compile with assertions enabled
 #endif
 using namespace std;
-constexpr int inf=1000000, cap=10;
+constexpr int inf=1000000;
 struct Edge {int u,v,repeat,wide;};
 struct Step {int u,v,middle,wide;};
 
@@ -39,7 +39,11 @@ int main(){
     ios::sync_with_stdio(false);
     int n,end,length;
     assert(cin>>n>>end>>length);
-    assert(n==867504 && end>0 && end<n && length==1819);
+    // The independently generated lead-two graph starts at nine
+    // repeats. Replay twelve layers on that graph as a cross-check.
+    const bool two=n==130521;
+    const int cap=two?12:10, first=two?9:8;
+    assert((two || n==867504) && end>0 && end<n && length==(two?769:1819));
     int u,v,d,w;
     vector<Edge> edges;
     while(cin>>u){
@@ -48,9 +52,9 @@ int main(){
         assert(w==13 || w==29 || w==33 || w==41 || w==45);
         edges.push_back({u,v,d,w});
     }
-    assert(cin.eof() && edges.size()==2555458);
+    assert(cin.eof() && edges.size()==(two?378347:2555458));
     auto f=distances(n,0,edges,false),g=distances(n,end,edges,true);
-    assert(f[end]==8 && g[0]==8);
+    assert(f[end]==first && g[0]==first);
     // At u retain only repeat counts in [f[u],cap-g[u]].
     vector<int> base(n);
     int states=0;
@@ -67,7 +71,7 @@ int main(){
         // shorter at middle widths, including one without a new ECI.
         steps.push_back({a,b,e.wide-2*(e.wide>13),e.wide});
     }
-    assert(states==946109 && steps.size()==1782833 && base[0]==0);
+    assert(states==(two?6074:946109) && steps.size()==(two?14691:1782833) && base[0]==0);
     vector<int> M(states,inf),W=M,nextM=M,nextW=M;
     M[0]=W[0]=0;
     for(int t=1;t<=length;t++){
@@ -77,7 +81,7 @@ int main(){
             nextM[e.v]=min(nextM[e.v],M[e.u]+e.middle);
             nextW[e.v]=min(nextW[e.v],W[e.u]+e.wide);
         }
-        for(int j=8;j<=cap;j++){
+        for(int j=first;j<=cap;j++){
             int k=base[end]+j;
             assert((nextM[k]==inf)==(nextW[k]==inf));
             if(nextM[k]==inf)continue;

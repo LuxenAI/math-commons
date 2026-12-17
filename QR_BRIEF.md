@@ -6,7 +6,9 @@
 per side before the quiet zone. That is the largest reduction in
 this two-reader model. The [grid and bit minima](NATIVE_RECORDS.md)
 are proved for all 160 starting versions and correction levels.
-Exactly 102 allow a smaller grid.
+Exactly 102 allow a smaller grid. The [winner counts](NATIVE_TIES.md)
+are complete for all 102. In 52 cases just one input achieves the
+lowest price. At 13-L exactly eight inputs reach 12-L at 2,721 bits.
 
 For 39-L → 25-L the shortest input is **498 characters**. Each
 entry below is optimal even if one reader gets arbitrarily far
@@ -30,15 +32,32 @@ that save a version are 82 characters at L, 84 at M, 83 at Q and
 
 Two searches agree on all 743 tested character limits when the
 reader lead is at most three completed characters. The
-[unrestricted proof](NATIVE_FRONTIER_COUNTS.md) settles 641 of
-those prices and 63 of the 102 shortest lengths. The other
+[unrestricted proof](NATIVE_FRONTIER_COUNTS.md) settles 651 of
+those prices and 64 of the 102 shortest lengths. The other
 lengths are within six characters of the known inputs. At 40-L
 the shortest input reaching 26-L is between 507 and 512 characters.
+
+A [direct formula](NATIVE_FRONTIER_FORMULA.md) reproduces all 845
+lower endpoints. It uses a [bound on Kanji runs](NATIVE_KANJI_CREDIT.md)
+that settles 33-M → 23-M at 292 characters and 6,562 bits.
+
+## Without the middle dot
+
+In the smaller alphabet a [sharp length bound](NATIVE_STRICT_SUM.md)
+holds [without limiting reader lead](NATIVE_SUM_GLOBAL.md). The number of characters
+plus the number of adjacent pairs in the same native mode must be at
+least 101 for a shift. Exactly 29 of 447,676,416 texts attaining 101
+allow a smaller symbol. All go from 19-Q to 18-Q, saving six bits
+and 8.42% of grid area. [Download all 29 pairs](out/native-strict-sum.zip).
+
+At lead three the [price search](NATIVE_STRICT_DEEPER.md) now proves
+77 of 97 shortest lengths. A 230-character example attains two lower
+bounds, 7,846 bits at 25-M and 8,290 bits at 32-Q.
 
 ## Scope
 
 Use one Model 2 symbol, explicit character-set declarations and
 13,977 eligible native cells. The readers are zxing-cpp 2.3.0
 Plain and @zxing/library 0.23.0. Both Java controls change the
-middle dot. The [no-dot study](NATIVE_STRICT_TEN.md) covers a
+middle dot. The [no-dot study](NATIVE_STRICT_DEEPER.md) covers a
 smaller alphabet. General QR text and historical priority remain open.

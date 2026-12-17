@@ -67,6 +67,10 @@ def targets(rows,i,j,a,b,floor):
         if i==1:
             assert top<64000
             scope = 'any' if top<EXACT else '3'
+            if (e,v)==('L',13):
+                # Length-sensitive proof in native_tie_discount.py only for this tie.
+                assert (x,u,y,top)==(2961,12,2721,63705)
+                scope = 'any'
         elif j==1:
             d,t = middle(x,y,overhead=SHIFT_OVERHEAD)
             assert d==top and top<7490
