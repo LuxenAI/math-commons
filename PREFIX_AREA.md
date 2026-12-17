@@ -19,7 +19,8 @@ At Q only 28 → 26 could improve the displayed example. This
 uncertainty does not affect the global maximum. The
 [one-lead proof](PREFIX_Q.md) and [unpacked proof](PREFIX_Q_MULTI.md)
 restrict a possible improvement to an interval containing both
-a lead of at least two and a packed capital letter. The result uses
+a lead of at least two and a packed capital letter. The
+[packed proof](PREFIX_Q_PACKED.md) raises the necessary lead to four. The result uses
 minimum version in each grammar under the clean alphabet, spelling
 tables and [pinned reader contract](GAP_SAVINGS.md). A rejected
 rendering cannot raise a grammar price. The [witness checks](check_prefixed.py)

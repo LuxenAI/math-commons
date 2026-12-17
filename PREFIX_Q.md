@@ -6,7 +6,10 @@ of JavaScript. Thus **11.258139%** is the sharp Q area reduction
 under that restriction using the [prefix option](PREFIX_AREA.md).
 A [second exclusion](PREFIX_Q_MULTI.md) shows that any
 remaining counterexample must include a greater lead and a
-packed capital letter in the same disagreement interval. Use the same
+packed capital letter in the same disagreement interval. A
+[third exclusion](PREFIX_Q_PACKED.md) requires exactly one interval,
+a peak lead of four or more, at least 33 non-Byte segments there
+and at least two packed capitals on assignment 25. Use the same
 fixed text, bytes, correction level and prices
 as in the area result.
 

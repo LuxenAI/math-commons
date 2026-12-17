@@ -33,7 +33,8 @@ struct Label{ U next; W d; B e,m; };
 struct Event{ U id,record; };
 static constexpr U NIL=~U(0);
 static int potential[65536+1131]{};
-static bool pressure=false,nonpackedQ=false;
+static bool pressure=false,nonpackedQ=false,packedQ=false;
+static int pairBudget=970,packedCap=3; // PREFIX_Q_PACKED.md
 static bool openings=false,overhead=false,spread=false,deficit=false,joint=false;
 // The body values 3, 5 and 8 permit a one-byte spelling.
 // Otherwise charge two bytes, even for longer Byte words.
@@ -67,7 +68,7 @@ struct Search {
  bool rev;
  int limit,band,headers[16]{},fee;
  U visits=0;
- Search(bool reverse,int cap,int j):hashTable(1<<18,NIL),buckets(cap+1),rev(reverse),limit(cap),band(j){
+ Search(bool reverse,int cap,int j):hashTable(1<<18,NIL),buckets((packedQ?pairBudget:cap)+1),rev(reverse),limit(cap),band(j){
   headers[4]=band?20:12;
   headers[2]=13+2*band;
   headers[13]=16+2*band;
@@ -127,6 +128,11 @@ struct Search {
    if(nonpackedQ){
     if(a.m==2)continue;
     a.cost=a.m==8?3:a.m==13?11:2*a.cost;
+   }
+   if(packedQ){
+    if((a.c && a.c<64)||(!a.c && a.m==2))continue;
+    assert((!a.s||a.s>=64)&&(!a.t||a.t>=64));
+    a.cost=a.m==2||a.m==8?0:a.m==13?4:a.cost-3;
    }
    int price=int(a.cost)+change;
    assert(price>=0 && price<=255);
@@ -196,6 +202,10 @@ struct Search {
  inline bool beats(Label u,int d,int e,int m,bool multi)const{
   if(multi && !(u.m&128))return false;
   int mode=u.m&127;
+  if(packedQ){
+   int credit=12*(u.e!=e)+20*(mode!=m)+3*(m==2 && (mode!=m||u.e!=e));
+   return u.d+credit<=d;
+  }
   if(nonpackedQ)return u.d+24*(u.e!=e)+43*(mode!=m)<=d;
   return u.d+fee*(u.e!=e)+headers[m]*(u.e!=e||mode!=m)<=d;
  }
@@ -207,9 +217,22 @@ struct Search {
   // Detect any unfinished C++ prefix in the setup to ·⊥.
   multi|=p!=0;
 #else
-  multi|=n>=flagLead;
+  multi|=packedQ ? m==2 : n>=flagLead;
 #endif
-  if(d>limit){
+  if(packedQ){
+   if((packedCap&&n>packedCap)||d>pairBudget)return;
+   if(d>limit){
+    if(!bridge)return;
+    U k=bridge->hashTable[bridge->slot(p,n,q)];
+    if(k==NIL)return;
+    bool ok=false;
+    for(U j=bridge->nodes[k].chain;j!=NIL;j=bridge->labels[j].next){
+     Label a=bridge->labels[j];
+     if((multi||(a.m&128)) && d+a.d<=pairBudget){ok=true;break;}
+    }
+    if(!ok)return;
+   }
+  }else if(d>limit){
    // One extra successor at every forward node covers the entire
    // crossing word, even when its adjusted charge equals the peak.
    if(bridge){
@@ -254,6 +277,11 @@ struct Search {
     q[0]=u'豈';push(fee+headers[8]+headers[13]+3*body,26,8,0,1,q,false);
     q[0]=u'姣';push(fee+headers[8]+2*headers[13]+3*body,26,13,0,1,q,false);
    }else{q[0]=u'±';push(fee+headers[13]+body,15,13,0,1,q,false);}
+  }else if(packedQ){
+   if(rev){
+    q[0]=u'豈';push(35,26,8,0,1,q,false);
+    q[0]=u'姣';push(29,26,13,0,1,q,false);
+   }else{q[0]=u'±';push(19,15,13,0,1,q,false);}
   }else if(nonpackedQ){
    if(rev){
     q[0]=u'豈';push(64,26,8,0,1,q,false);
@@ -269,7 +297,7 @@ struct Search {
    q[0]=u'姣';push((openings||overhead)?fee+headers[8]+2*headers[13]:95+6*band-potential[q[0]],26,13,0,1,q,false);
   }else{q[0]=u'±';push((openings||overhead)?fee+headers[13]:41+2*band+potential[q[0]],15,13,0,1,q,false);}
 #endif
-  for(int d=0;d<=limit;++d){
+  for(int d=0;d<=(packedQ?pairBudget:limit);++d){
    auto& todo=buckets[d];
    while(!todo.empty()){
     auto [id,h]=todo.front();todo.pop_front();
@@ -289,7 +317,18 @@ struct Search {
     if(n)memcpy(q,chars.data()+z.begin,2*n);
     // A copying Byte or packed move rotates once. The assignment of
     // the preceding retained edge carries across all such moves.
-    if(!p && (n>=2 || (nonpackedQ && n && m!=4))){
+    if(!p && n && packedQ){
+     int k=rev?n-1:0;
+     if(rev){memcpy(t+1,q,2*(n-1));t[0]=q[k];}
+     else{memcpy(t,q+1,2*(n-1));t[n-1]=q[0];}
+     push(d+max(8,int(copy[q[k]]))-3*(m==2)+10*(m!=4),e,4,0,n,t,multi);
+     if(copy[q[k]]<8){
+      // Either keep the last retained assignment or pay a declaration
+      // at this copy and forget it. 0 denotes the latter case.
+      push(d+(m==2?5:0)+10*(m==4),e,2,0,n,t,multi);
+      push(d+(m==2?9:12)+10*(m==4),0,2,0,n,t,multi);
+     }
+    }else if(!p && (n>=2 || (nonpackedQ && n && m!=4))){
      int k=rev?n-1:0;
      int header=m==4?0:min(headers[2],headers[4]);
      if(nonpackedQ)header=copy[q[k]]+20*(m!=4);
@@ -307,6 +346,13 @@ struct Search {
       if(nonpackedQ){
        int again=m!=a.m?0:m==8?23:m==13?15:0;
        inc=a.cost+(e!=a.e?24:again)+20*((m==4)!=(a.m==4));
+      }
+      if(packedQ){
+       int again=m!=a.m?0:m==8?10:m==13?6:m==2?8:0;
+       inc=a.cost+3*(a.m!=2)-3*(m==2);
+       inc+=(e && e!=a.e)?12:again;
+       inc+=10*((m==4)!=(a.m==4));
+       assert(inc>=0);
       }
       if(!bridge&&d+inc>limit)continue;
       if(rev){
@@ -352,7 +398,40 @@ struct Search {
   }
  }
 };
+// Recover every possible key under pairBudget. Keep the first forward
+// pass only until the reverse extension is complete.
+void packedKeys(int left,int right){
+ assert(left+right+1==pairBudget);
+ Search r(true,right,0);
+ {
+  Search start(false,left,0);
+  start.run();
+  r.bridge=&start;
+  r.run();
+  r.bridge=nullptr;
+ }
+ Search f(false,0,0);
+ f.bridge=&r;
+ f.run();
+ ofstream out(folder+"/packed-keys.txt");
+ for(auto z:f.nodes){
+  out<<z.p;
+  for(int k=0;k<z.n;++k)out<<" "<<f.chars[z.begin+k];
+  out<<"\n";
+ }
+ out.close();
+ assert(out);
+}
 int main(int argc,char** argv){
+ if(argc==6 && string(argv[4])=="packed-q"){
+  packedQ=true;
+  packedCap=stoi(argv[3]);
+  assert(packedCap==0||packedCap==3);
+  if(!packedCap)pairBudget=706;
+  folder=argv[5];
+  packedKeys(stoi(argv[1]),stoi(argv[2]));
+  return 0;
+ }
  assert(argc==4||argc==5||argc==6||argc==7);
  if(argc==7){
   string unit=argv[3];
