@@ -14,6 +14,16 @@ PAGE = OUT/'qr-reductions.html'
 
 
 def cases():
+    for e,n,v,a,b in [('L',411,39,21637,6881),('H',118,37,8452,3072),
+                      ('M',285,38,15967,5243),('Q',171,37,10837,3761)]:
+        yield (f'core-cycle/{e}-{n}','','-old','-new',v,20,e,a,b,
+               'With explicit character-set declarations, the readers force frequent switches. Automatic detection lets the opening characters share a single Hanzi segment. Other readers returned different text.')
+    for e,v,u,a,b in [('L',13,8,2974,1519),('H',20,14,2890,1538),('Q',18,12,2942,1575),('M',15,10,2924,1570)]:
+        yield (f'core-implicit/{e}-{v}-{u}','','-old','-new',v,u,e,a,b,
+               'The first plan requires explicit character-set declarations. The smaller plan relies on automatic detection in the two tested readers. Other readers returned different text.')
+    yield 'core-word-examples/a2e3','','-before','',20,19,'H',2729,2720,'Switching 憊 to Kanji turns a one-bit overflow into eight spare bits.'
+    yield 'core-word-examples/ed98','','-before','',21,20,'H',3086,3075,'Switching 鉉 to Byte avoids opening a Kanji segment.'
+    yield 'core-native/11-L-55','','-native','-best',12,11,'L',2614,2559,'Five words join Byte runs. The first plan requires native modes wherever available in the table.'
     yield 'core-byte-join/11-L','','-0','-3',12,11,'L',2625,2592,'Three Kanji words join neighboring Byte segments.'
     yield 'core-euro/3176','','-kanji','-byte',19,18,'Q',3187,3176,'The word 帑 joins a neighboring Byte segment.'
     yield 'core-four-curve/171','','-byte','-kanji',20,19,'H',2737,2728,'The isolated ∥ word changes from Byte to Kanji.'
@@ -30,7 +40,7 @@ def build():
         assert capacity(v-1,e)<a<=capacity(v,e) and capacity(u-1,e)<b<=capacity(u,e)
         sides = (17+4*v,17+4*u)
         saving = 100*(1-(sides[1]/sides[0])**2)
-        scale = 2 if v==40 else 3
+        scale = 2 if v>=27 else 3
         figures = []
         for label,ext,k,d in [('Before',old,v,a),('Optimized',new,u,b)]:
             path = OUT/(stem+ext+'.png')
@@ -55,7 +65,7 @@ def build():
 <details><summary>Inspect the shared input · {len(text)} Unicode scalars and {len(raw)} bytes</summary>
 Text<code dir="auto">{escape(text)}</code>Raw bytes in hexadecimal<code>{h}</code>
 SHA-256 of the bytes<code>{sha256(raw).hexdigest()}</code></details></article>""")
-    assert len(items)==8
+    assert len(items)==19
     head = HEAD.replace('Nine bits for one version','Fixed-input reductions').replace('303px','370px')
     PAGE.write_text(head+'\n'.join(styles)+"""
 }
@@ -66,13 +76,13 @@ fieldset{margin:0}.cards figure{min-width:0}.frame{width:min(100%,370px)}
 <h1>How many bits save a version?</h1>
 <p>Choose a pair to compare two encodings of the same input at the same error correction level.
 Each button shows the version change, correction level and bits saved.</p></header>
-<form><fieldset><legend>Eight synthetic examples</legend>"""+''.join(buttons)+
+<form><fieldset><legend>Nineteen synthetic examples</legend>"""+''.join(buttons)+
         '</fieldset></form>'+''.join(items)+"""
 <footer>Both images in each pair passed zxing-cpp 2.3.0 Plain with exact bytes and
 @zxing/library 0.23.0 on Node 24.22.3. Other readers may disagree.
 Area excludes the white quiet zone. Open this file in a current browser to switch examples.</footer>
 </main></body></html>""",encoding='utf8')
-    print('Verified all 16 images',sha256(PAGE.read_bytes()).hexdigest())
+    print('Verified all 38 images',sha256(PAGE.read_bytes()).hexdigest())
 
 
 if __name__=='__main__':

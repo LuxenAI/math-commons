@@ -10,6 +10,7 @@ from zipfile import ZipFile, ZIP_DEFLATED
 ROOT = Path(__file__).resolve().parent
 FILES = """
 parallel_seam.py parallel_seam.json PARALLEL_SEAM.md
+parallel_shape.py parallel_shape.json PARALLEL_SHAPE.md
 parallel_weights.py parallel_weights.json PARALLEL_WEIGHTS.md
 parallel_example.py parallel_bound.py parallel_connector.py parallel_case.json
 parallel_word.py parallel_reference.py test_parallel_word.py
@@ -58,7 +59,7 @@ def build(target):
             log = run(name)
             assert log==(ROOT/f'out/replay-parallel-{label}.txt').read_text()
         checks = [('full',('--base','--images','out/parallel-full'))]
-        checks.extend((name,()) for name in ('nine','ten','reverse','low','eleven','limit','seed','seam','weights','counts'))
+        checks.extend((name,()) for name in ('nine','ten','reverse','low','eleven','limit','seed','seam','shape','weights','counts'))
         for label,args in checks:
             log = run(f'parallel_{label}.py',*args)
             assert log==(ROOT/f'out/replay-parallel-{label}.txt').read_text()

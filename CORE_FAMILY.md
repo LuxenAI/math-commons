@@ -1,5 +1,14 @@
 # Two required reader disagreements on 940,145 fixed inputs
 
+## Latest results in this kit
+
+The [area proof](CORE_CYCLE.md) gives the sharp 39-L to 20-L example
+and a direct encoder command. See the [shortest euro inputs](CORE_EURO_SHORT.md),
+[automatic detection](CORE_IMPLICIT.md), [ten sharp bit bounds](CORE_WORD_BOUNDS.md)
+and [native-mode costs](CORE_NATIVE.md) for the other proofs.
+
+## Two isolated changes
+
 For the [126-byte example](out/core-family/input.txt), switching both
 isolated `81 61` words from Byte to Kanji saves **18 bits**. In two
 separate comparisons the saving removes a full version. Each comparison

@@ -1,10 +1,11 @@
-"""Direct encoder for the certified 64-, 78-, 79-, 84- and 86-scalar QR families."""
+"""Direct encoder for certified QR core families."""
 from functools import cache, lru_cache
 from itertools import groupby, product
 from pathlib import Path
 
 from emit import render, stream
-from optimize import HEADER, Plan, capacity
+from guess import agrees
+from optimize import HEADER, Plan, capacity, offers
 
 
 def parse_rows(lines):
@@ -60,6 +61,8 @@ def exact_fits():
 
 @lru_cache(128)
 def layout(text):
+    if len(text)==83:
+        return read_product('core_template83.txt').get(text)
     if len(text)==79:
         return shortest_layouts(2).get(text)
     if len(text)==78:
@@ -121,7 +124,46 @@ def adjacent(before,left,right,after,band):
     return tuple((raw,path) for raw,(_,path) in best.items())
 
 
-def solve(text,raw,band):
+@cache
+def implicit_modes(c,w):
+    return tuple(sorted({m for e,m in offers(c,True).get(w,()) if e in (-20,-1)}))
+
+
+@cache
+def implicit_run(row,band):
+    """A run of Hanzi words or a run of reversible Shift JIS units."""
+    if row[0][1]==(13,):
+        return Plan(HEADER[13][band]+13*len(row),((0,13,b''.join(w for w,_ in row)),))
+    dp = [(0,())]+[None]*len(row)
+    for i in range(len(row)):
+        if dp[i] is None:
+            continue
+        price,path = dp[i]
+        w = b''
+        native = True
+        for j in range(i,len(row)):
+            raw,modes = row[j]
+            w += raw
+            native = native and 8 in modes
+            for m,payload,valid in ((4,8*len(w),agrees(w,-20)),(8,13*(j-i+1),native)):
+                if valid:
+                    cand = price+HEADER[m][band]+payload,path+((0,m,w),)
+                    if dp[j+1] is None or cand<dp[j+1]:
+                        dp[j+1] = cand
+    return Plan(*dp[-1]) if dp[-1] is not None else None
+
+
+def implicit(words,band):
+    if not all(modes for w,modes in words):
+        return None
+    groups = groupby(words,key=lambda x:x[1]==(13,))
+    parts = [implicit_run(tuple(run),band) for _,run in groups]
+    if not all(parts):
+        return None
+    return Plan(sum(p.bits for p in parts),tuple(s for p in parts for s in p.segments))
+
+
+def solve(text,raw,band,*,declared_only=False):
     """Return an optimal plan or None outside the certified families."""
     if band not in (0,1,2) or not isinstance(raw,bytes):
         raise ValueError('Expected prescribed bytes and a count-width band from 0 to 2')
@@ -159,6 +201,11 @@ def solve(text,raw,band):
             return None
     if pos!=len(raw):
         return None
+    if len(text)==83 and not declared_only:
+        words = [(w,implicit_modes(c,w)) for c,_,_,w in path]
+        route = implicit(words,band)
+        if route and agrees(b''.join(w for _,m,w in route.segments if m==4),-20):
+            return route
     segs = tuple((e,m,b''.join(x[-1] for x in words))
                  for (e,m),words in groupby(path,key=lambda z:z[1:3]))
     bits = 0
@@ -170,10 +217,18 @@ def solve(text,raw,band):
 
 
 def first(text,raw,level):
+    if 87<=len(text)<=538:
+        from core_cycle import encode
+        return encode(text,raw,level)
     plan = solve(text,raw,1)
     if plan is None:
-        raise ValueError('Outside the certified 64-, 78-, 79-, 84- and 86-scalar families')
-    v = next(i for i in range(10,27) if capacity(i,level)>=plan.bits)
+        raise ValueError('Outside the certified QR families')
+    lo,hi = 10,26
+    if len(text)==83 and plan.segments[0][0]==0:
+        narrow = solve(text,raw,0)
+        if narrow.bits<=capacity(9,level):
+            plan,lo,hi = narrow,1,9
+    v = next(i for i in range(lo,hi+1) if capacity(i,level)>=plan.bits)
     if len(stream(v,plan.segments))!=plan.bits:
         raise ArithmeticError('Price mismatch')
     return v,plan,render(text,raw,level,v,plan.segments)

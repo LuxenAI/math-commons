@@ -67,6 +67,12 @@ def fixed_family():
 
 
 def cases():
+    if 'implicit' in sys.argv[1:]:
+        for path in sorted(Path('out/core-implicit').glob('*.png'))+sorted(Path('out/core-cycle').glob('*.png')):
+            name = path.stem.rsplit('-',1)[0]
+            t,h = (path.parent/(name+'.txt')).read_text(encoding='utf8').splitlines()
+            yield path,t,bytes.fromhex(h),name[0]
+        return
     if 'raw' in sys.argv[1:]:
         for folder in ('core-triple-151','core-triple-all','core-triple-caps'):
             for path in sorted((Path('out')/folder).glob('*.png')):
@@ -171,6 +177,8 @@ def cases():
 
 
 def image_count():
+    if 'implicit' in sys.argv[1:]:
+        return 38
     if 'raw' in sys.argv[1:]:
         return 50
     if 'curve' in sys.argv[1:]:
@@ -266,6 +274,8 @@ def grids():
             expected = [p.stem for p,_,_,_ in images]
         if sys.argv[1:2] in (['cores'],['peaks'],['curve'],['raw']) and name.startswith('java-'):
             expected = [p.stem for p,_,_,_ in images]
+        if sys.argv[1:]==['implicit']:
+            expected = [p.stem for p,_,_,_ in images if name.startswith('java-') or p.stem.endswith('-new')]
         assert bad==expected,(name,bad)
         print(name,len(lines)-len(bad),'of',len(images),'text and level',flush=True)
     for name in ('java-2.3.0.jar','java-3.5.3.jar'):
@@ -283,7 +293,7 @@ if __name__=='__main__':
         raise RuntimeError('Enable assertions')
     fetch = sys.argv[1:]==['fetch']
     packages(fetch)
-    if sys.argv[1:] in ([],['cores'],['peaks'],['curve'],['raw'],['text'],['declared'],['parallel'],['nine'],['ten'],['low'],['eleven'],['limit'],['seed'],['seam']):
+    if sys.argv[1:] in ([],['implicit'],['cores'],['peaks'],['curve'],['raw'],['text'],['declared'],['parallel'],['nine'],['ten'],['low'],['eleven'],['limit'],['seed'],['seam']):
         if sys.argv[1:2] in (['nine'],['ten'],['low'],['eleven'],['limit'],['seed'],['seam']):
             print('Testing fixed inputs for',sys.argv[1],flush=True)
         elif 'raw' in sys.argv[1:]:
@@ -292,6 +302,8 @@ if __name__=='__main__':
             print('Testing 30 length optima and 72 boundary images',flush=True)
         elif 'peaks' in sys.argv[1:]:
             print('Testing 62 peak-two and peak-three images',flush=True)
+        elif 'implicit' in sys.argv[1:]:
+            print('Testing 19 pairs with and without explicit declarations',flush=True)
         elif 'cores' in sys.argv[1:]:
             print('Testing 12 isolated block examples',flush=True)
         elif 'parallel' in sys.argv[1:]:

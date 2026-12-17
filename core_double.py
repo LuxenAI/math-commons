@@ -7,6 +7,7 @@ from emit import render, stream
 from optimize import capacity
 from parallel_reverse import backward, offer, prepare, segments
 from projection import js
+from source_eci import single
 
 OUT = Path(__file__).resolve().parent/'out'/'core-double'
 EVENT = (20,4,b'\x81a')
@@ -36,12 +37,28 @@ def specimen(n,mask,band=1):
     return plan(rows)
 
 
+def implicit_possible(t,r):
+    """Allow C++ to choose one of its guesses or native pages per scalar."""
+    live = {0}
+    for c in t:
+        live = {j for i in live for j in range(i+1,min(len(r),i+4)+1)
+                if any(single(e,r[i:j])==c for e in (3,20,26,29,32))}
+        if not live:
+            return False
+    return len(r) in live
+
+
 def prices(t,r,blocks,valid,*,marked=None):
     """Minimize over all parsed segments, tracking the chosen Kanji positions."""
+    assert js(t,r)['implicit'] is None or not implicit_possible(t,r)
+    return declared_prices(t,r,blocks,valid,marked=marked)
+
+
+def declared_prices(t,r,blocks,valid,*,marked=None):
+    """Only the explicit ECI branch. Callers check implicit alternatives separately."""
     assert ord(t[0])!=r[0]
-    assert js(t,r)['implicit'] is None
     signs = [i for i,c in enumerate(t) if c=='∥'] if marked is None else marked
-    assert len(signs)==len(set(signs))<=3 and all(0<=i<len(t) for i in signs)
+    assert len(signs)==len(set(signs))<=5 and all(0<=i<len(t) for i in signs)
     states = [{} for _ in range(len(r)+1)]
     states[-1][len(t),len(t),0] = (0,0,0)
     for j in range(len(r),0,-1):

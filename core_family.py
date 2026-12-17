@@ -93,13 +93,17 @@ def assignments(w):
     return dict(result)
 
 
-def blocks(rows,*,guess_limit=None):
+def blocks(rows,*,guess_limit=None,declared_only=False):
     # A raw node (i,r) has the remaining bytes r of the previous choice
     # to read before the next choice at position i. It carries no constraint
     # on the number of scalars either competing decoder has completed.
     words = [sorted({w for c,e,m,w in row}) for row in rows]+[[]]
     t = ''.join(row[0][0] for row in rows)
-    if guess_limit is None:
+    if declared_only:
+        # A separate no-ECI proof covers this branch. A declaration
+        # before any data is still required on the explicit branch.
+        assert guess_limit is None and ord(t[0]) not in {w[0] for w in words[0]}
+    elif guess_limit is None:
         initial(rows,t)
 
     @cache
