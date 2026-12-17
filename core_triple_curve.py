@@ -183,7 +183,7 @@ class Programs:
         return best
 
 
-def audit(words):
+def audit(words,peak=3):
     text,raw,segs = plan(words)
     assert valid(text) and len(text)==len(words)
     assert all(m in (4,8,13) and e in SET for _,e,m,w in words)
@@ -208,7 +208,7 @@ def audit(words):
             lead.append(len(done)-len(lead)-1)
             assert p or lead[-1] or len(lead)==len(text)
         assert not p and done==before+whole(e,b''.join(w for _,_,_,w in block))
-    assert done==text and marked and min(lead)==0 and max(lead)==3
+    assert done==text and marked and min(lead)==0 and max(lead)==peak
     costs = tuple(len(stream(v,segs)) for v in (9,10,27))
     return text,raw,segs,costs
 

@@ -1,4 +1,4 @@
-"""Direct encoder for the certified 64-, 78- and 84-scalar QR families."""
+"""Direct encoder for the certified 64-, 78-, 79-, 84- and 86-scalar QR families."""
 from functools import cache, lru_cache
 from itertools import groupby, product
 from pathlib import Path
@@ -26,8 +26,9 @@ def table(length=64):
 
 
 @cache
-def shortest_layouts():
-    data = Path(__file__).with_name('core_template78.txt').read_text(encoding='utf8')
+def shortest_layouts(peak=3):
+    name = {2:'core_template79.txt',3:'core_template78.txt',4:'core_template4.txt'}[peak]
+    data = Path(__file__).with_name(name).read_text(encoding='utf8')
     labels,*parts = data.strip().split('\n\n')
     words = parse_rows(labels)
     result = {}
@@ -38,14 +39,33 @@ def shortest_layouts():
     return result
 
 
+@cache
+def exact_fits():
+    """One verified optimum per input at the shortest peak-four 19-H length."""
+    data = Path(__file__).with_name('core_template86.txt').read_text(encoding='utf8')
+    labels,indices = data.strip().split('\n\n')
+    words = parse_rows(labels)
+    result = {}
+    for line in indices.splitlines():
+        rows = tuple(words[k] for k in line.split())
+        text = ''.join(v[0][0] for v in rows)
+        raw = b''.join(v[0][-1] for v in rows)
+        result[text,raw] = rows
+    return result
+
+
 @lru_cache(128)
 def layout(text):
+    if len(text)==79:
+        return shortest_layouts(2).get(text)
     if len(text)==78:
         return shortest_layouts().get(text)
     if len(text)==84:
         data = table(84)
         rows = tuple(data[str(i)] for i in range(84))
-        return rows if all(row[0][0]==c for row,c in zip(rows,text,strict=True)) else None
+        if all(row[0][0]==c for row,c in zip(rows,text,strict=True)):
+            return rows
+        return shortest_layouts(4).get(text)
     if len(text)!=64 or ''.join(c for c,_ in groupby(text[20:48:2]))!='÷≤●∵◆↑∥‖′':
         return None
     rows = []
@@ -99,7 +119,7 @@ def solve(text,raw,band):
     """Return an optimal plan or None outside the certified families."""
     if band not in (0,1,2) or not isinstance(raw,bytes):
         raise ValueError('Expected prescribed bytes and a count-width band from 0 to 2')
-    rows = layout(text)
+    rows = exact_fits().get((text,raw)) if len(text)==86 else layout(text)
     if rows is None:
         return None
     pos = 0
@@ -146,7 +166,7 @@ def solve(text,raw,band):
 def first(text,raw,level):
     plan = solve(text,raw,1)
     if plan is None:
-        raise ValueError('Outside the certified 64-, 78- and 84-scalar families')
+        raise ValueError('Outside the certified 64-, 78-, 79-, 84- and 86-scalar families')
     v = next(i for i in range(10,27) if capacity(i,level)>=plan.bits)
     if len(stream(v,plan.segments))!=plan.bits:
         raise ArithmeticError('Price mismatch')

@@ -9,6 +9,14 @@ from zipfile import ZipFile, ZIP_DEFLATED
 
 ROOT = Path(__file__).resolve().parent
 FILES = """
+CORE_SPINE.md core_spine.py
+CORE_SPINE_TWO.md core_spine_two.py core_template79.txt
+EXTRA_WORDS.md extra_words.py extra_words.txt extra_79.txt extra_words_check.py test_extra_words.py
+CORE_BYTE_JOIN.md core_byte_join.py test_core_byte_join.py
+CORE_FOUR.md core_four.py core_four.cpp core_four.txt
+CORE_FOUR_PRICE.md core_four_price.py core_four_price.cpp
+CORE_FOUR_ALL.md core_four_all.py core_template4.txt test_core_four.py
+CORE_FOUR_CURVE.md core_four_curve.py core_four_fits.py core_template86.txt
 CORE_TRIPLE_SHORT.md core_triple_short.py core_template78.txt
 CORE_TRIPLE_151.md core_triple_151.py CORE_TRIPLE_ALL.md core_triple_all.py
 CORE_TRIPLE_BYTES.md core_triple_bytes.py core_triple_bytes.cpp
@@ -36,9 +44,9 @@ package.json package-lock.json requirements.txt read.js PROJECTION.md
 
 def pack(target):
     files = [ROOT/name for name in FILES]
-    for folder in ('core','core-gap','core-rates','core-lengths','core-family','core-bits','core-peak','core-scale','core-double','core-three','core-triple-length','core-triple-price','core-triple-curve','core-triple-fill','core-three-raw','core-triple-weight','core-triple-all','core-triple-151','core-triple-short','core-triple-caps'):
+    for folder in ('core','core-gap','core-rates','core-lengths','core-family','core-bits','core-peak','core-scale','core-double','core-three','core-triple-length','core-triple-price','core-triple-curve','core-triple-fill','core-three-raw','core-triple-weight','core-triple-all','core-triple-151','core-triple-short','core-triple-caps','core-spine','core-spine-two','extra-words','core-byte-join','core-four','core-four-price','core-four-all','core-four-curve','core-four-fits'):
         files.extend(sorted((ROOT/'out'/folder).glob('*')))
-    for name in ('core','core-order','core-bytes','core-gap','core-rates','core-lengths','core-family','core-bits','core-peak','core-scale','core-double','core-three','core-three-middle','core-three-outer','core-three-example','core-triple-length','core-triple-price','core-triple-curve','core-triple-fill','core-three-raw','core-triple-weight','core-triple-all','core-triple-151','core-triple-short','core-triple-caps','core-triple-gallery','core-java','reader-cores','reader-peaks','reader-curve','reader-raw','core-triple-bytes'):
+    for name in ('core','core-order','core-bytes','core-gap','core-rates','core-lengths','core-family','core-bits','core-peak','core-scale','core-double','core-three','core-three-middle','core-three-outer','core-three-example','core-triple-length','core-triple-price','core-triple-curve','core-triple-fill','core-three-raw','core-triple-weight','core-triple-all','core-triple-151','core-triple-short','core-triple-caps','core-triple-gallery','core-java','reader-cores','reader-peaks','reader-curve','reader-raw','core-triple-bytes','core-spine','core-spine-two','extra-words','core-byte-join','core-four','core-four-price','core-four-all','core-four-curve'):
         files.append(ROOT/f'out/replay-{name}.txt')
     with ZipFile(target,'w',compression=ZIP_DEFLATED,compresslevel=9) as z:
         z.write(ROOT/'CORE_FAMILY.md','README.md')
@@ -67,13 +75,18 @@ def build(target):
                              ('triple_fill','core-triple-fill'),('three_raw','core-three-raw'),
                              ('triple_gallery','core-triple-gallery'),('triple_weight','core-triple-weight'),
                              ('triple_bytes','core-triple-bytes'),('triple_151','core-triple-151'),
-                             ('triple_short','core-triple-short'),('triple_caps','core-triple-caps'),('triple_all','core-triple-all')]:
+                             ('triple_short','core-triple-short'),('triple_caps','core-triple-caps'),('triple_all','core-triple-all'),
+                             ('spine','core-spine'),('spine_two','core-spine-two'),('byte_join','core-byte-join'),
+                             ('four','core-four'),('four_price','core-four-price'),
+                             ('four_all','core-four-all'),('four_curve','core-four-curve')]:
             log = check_output([sys.executable,'-B',f'core_{script}.py'],cwd=tmp,env=env)
             assert log==z.read(f'out/replay-{label}.txt')
             print('Replayed',label,flush=True)
-        check_output([sys.executable,'-B','-m','unittest','test_core_encode','test_core_double','test_core_triple'],cwd=tmp,env=env)
+        log = check_output([sys.executable,'-B','extra_words_check.py'],cwd=tmp,env=env)
+        assert log==z.read('out/replay-extra-words.txt')
+        check_output([sys.executable,'-B','-m','unittest','test_extra_words','test_core_byte_join','test_core_encode','test_core_double','test_core_triple','test_core_four'],cwd=tmp,env=env)
         for name in z.namelist():
-            if name.startswith('out/core'):
+            if name.startswith(('out/core','out/extra-words')):
                 assert (work/name).read_bytes()==z.read(name)
         assert (work/'out/qr-comparison.html').read_bytes()==z.read('out/qr-comparison.html')
         print('Matched every output and all PNG files')

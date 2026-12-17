@@ -36,11 +36,12 @@ def specimen(n,mask,band=1):
     return plan(rows)
 
 
-def prices(t,r,blocks,valid):
-    """Minimize over all parsed segments, tracking one or two native positions."""
-    assert t.count('∥') in (1,2) and ord(t[0])!=r[0]
+def prices(t,r,blocks,valid,*,marked=None):
+    """Minimize over all parsed segments, tracking the chosen Kanji positions."""
+    assert ord(t[0])!=r[0]
     assert js(t,r)['implicit'] is None
-    signs = [i for i,c in enumerate(t) if c=='∥']
+    signs = [i for i,c in enumerate(t) if c=='∥'] if marked is None else marked
+    assert len(signs)==len(set(signs))<=3 and all(0<=i<len(t) for i in signs)
     states = [{} for _ in range(len(r)+1)]
     states[-1][len(t),len(t),0] = (0,0,0)
     for j in range(len(r),0,-1):

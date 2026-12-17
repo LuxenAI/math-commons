@@ -99,7 +99,12 @@ def _search(text,raw,band,starts=None,*,spellings=None):
             for e in options:
                 changed = e != prev
                 word = byte.get(e or 3) if e or c.isascii() else None
-                modes = universal+((4,word),) if word else universal
+                if isinstance(word,tuple):
+                    # A reader may accept several byte sequences for a
+                    # scalar on the same page. Try each at this offset.
+                    modes = universal+tuple((4,x) for x in word)
+                else:
+                    modes = universal+((4,word),) if word else universal
                 for m,x in modes:
                     end = p+len(x)
                     if end>limit or not raw.startswith(x,p):

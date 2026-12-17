@@ -21,6 +21,22 @@ modes. The [existing opt-in encoder](parallel_word.py) already allows both
 Kanji choices. The [direct encoder](core_encode.py) uses a small table
 to recognize this family and price each choice locally.
 
+Three [Kanji-to-Byte joins](CORE_BYTE_JOIN.md) now save **33 bits**
+on 18,558,309 fixed pairs. Of these, 8,125,386 drop a version at
+one or more levels. The [expanded encoder](EXTRA_WORDS.md) covers
+954 more spellings. The [79-scalar minimum](CORE_SPINE_TWO.md)
+forces the same spelling of 魲 at the same position on all 1,860
+shortest texts.
+
+At a [peak of four](CORE_FOUR.md), 84 scalars are necessary and
+sufficient. The [minimum price at that length](CORE_FOUR_PRICE.md)
+is 2,760 bits at middle widths. The [first 19-H fit](CORE_FOUR_CURVE.md)
+requires 86 scalars. The encoder covers all 18 pairs at that
+threshold and [284,338,080,000 fixed pairs](CORE_FOUR_ALL.md) at 84
+scalars. A separate [subsequence result](CORE_SPINE.md) proves
+that 44 ordered scalar and byte pairs are mandatory at lead one
+when any word lacks an aligned spelling.
+
 With peak lead three and the same isolated sign as in the
 [declared model](CORE.md), the [minimum raw length](CORE_TRIPLE_BYTES.md)
 is **151 bytes**. All [162 pairs at equality](CORE_TRIPLE_151.md)

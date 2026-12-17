@@ -1,61 +1,47 @@
-# Smaller QR codes and four sharp bounds
+# Smaller QR codes with the text and bytes fixed
 
-A [new 828-byte test input](out/parallel-seam/yen-input.txt) drops
-from [40-L](out/parallel-seam/yen-old.png) to
-[29-L](out/parallel-seam/yen-new.png), saving **43.54%** of grid
-area. The text, raw bytes and correction level stay fixed within
-the comparison. The cost falls from 22,512 to **12,597 bits**.
-Both parsing directions prove the minimum under the reader contract.
-The previous input needed 12,605 bits. The new input is still **349
-bits above 28-L**. See the [construction](PARALLEL_SEAM.md).
+On a [153-byte synthetic input](out/core-byte-join/11-L.txt), merging
+three Kanji words into adjacent Byte segments cuts **2,625 bits to
+2,592**. The QR grid drops from [12-L](out/core-byte-join/11-L-0.png)
+to [11-L](out/core-byte-join/11-L-3.png), saving **11.93%** of its area
+before the quiet zone. This compares the best plan requiring those
+three Kanji choices with the optimum. Across [18,558,309 fixed pairs](CORE_BYTE_JOIN.md),
+8,125,386 save a version at one or more correction levels.
 
-## What the new encoder can do
+## What the bounds prove
 
-For [one 78-character input](out/core-triple-short/L-0.txt), changing
-one word from Byte to Kanji reduces 2,601 bits to 2,592. This fills
-[11-L](out/core-triple-short/L-0-kanji.png) exactly and shrinks the
-[12-L grid](out/core-triple-short/L-0-byte.png) by **11.93%**. The
-same input drops from 17-Q to 16-Q. The [direct encoder](core_encode.py)
-now covers all [2,592 shortest pairs](CORE_TRIPLE_SHORT.md) in this
-family. At least one level improves for 450 of them.
+The [expanded optimizer](EXTRA_WORDS.md) adds 954 spellings. In a
+[declared clean BMP core](CORE.md) where C++ stays at most two
+completed characters ahead of JS, suppose a JS word other than ∥
+with bytes `81 61` lacks an aligned spelling. Then the core needs
+at least [79 characters](CORE_SPINE_TWO.md).
+Every shortest case forces 魲 as `EE E3` at position 32.
 
-For a [separate fixed 84-character text](CORE_TRIPLE_ALL.md), the
-whole-block parser proves optimality for **257,298,363** byte strings.
-Of those, **32,498,414** save a version at one or more levels.
+Separately, require an isolated ECI 20 `81 61` block at lead one.
+A peak of three requires [151 raw bytes](CORE_TRIPLE_BYTES.md).
+With peak four, [19-H first fits](CORE_FOUR_CURVE.md) at 86 characters.
+At that length, 170 bytes misses by one bit and 171 fills the grid
+exactly. Switching one word shrinks [20-H](out/core-four-curve/171-byte.png)
+to [19-H](out/core-four-curve/171-kanji.png).
 
-## Scope of the lower bounds
+The [828-byte example](PARALLEL_SEAM.md) still drops from 40-L to
+29-L, saving **43.54%**. Its proven 12,597-bit minimum is 349 above
+28-L.
 
-One [declared clean BMP core](CORE.md) must contain the isolated
-ECI 20 block `81 61` when C++ has completed one more character than
-JS. They must agree on the final text. With the largest such lead
-exactly three, the [minimum is 151 raw bytes](CORE_TRIPLE_BYTES.md).
-All **162** equality cases have exactly 78 characters. Exact fills
-at 11-L, 13-M and 16-Q require at least 151, 151 and 152 bytes.
-The [price table](CORE_TRIPLE_CAPS.md) proves all eight steps under
-byte limits. An 18-H fit requires 165 bytes.
-
-Separately, a [character-count proof](PARALLEL_WEIGHTS.md) certifies
-the optimum on 52 large inputs. The smallest maximum absolute weight
-that works for all 52 is nine. The proof checks 87 paths using integers.
-
-These are synthetic examples and model-specific results. Both
-zxing-cpp 2.3.0 Plain including byte recovery and @zxing/library
-0.23.0 under Node 24.22.3 passed. Two Java ZXing versions disagreed
-on the small examples and rejected the large ones. Camera performance
-and [historical priority](PRIOR.md) remain unverified.
+All comparisons preserve the text, C++ bytes and correction level
+with zxing-cpp 2.3.0 Plain and @zxing/library 0.23.0 on Node 24.22.3.
+Other readers can disagree. Camera reliability and [historical priority](PRIOR.md)
+remain unverified.
 
 ## Replay
 
-Use the [pinned setup](CORE_ORDER.md#replay) and a C++17 compiler.
-The core proof kit covers the first four commands. Use the fixed-input
-kit or complete archive for the final two.
+With the [pinned setup](CORE_ORDER.md#replay), run these in the core
+kit or full archive.
 
 ```sh
 export PYTHONPATH=.deps:.
-python3 -B core_encode.py out/core-triple-short/L-0.txt result.png --level L
-python3 -B core_triple_bytes.py
-python3 -B core_triple_short.py
-python3 -B core_triple_caps.py
-python3 -B parallel_seam.py
-python3 -B parallel_weights.py
+python3 -B core_spine_two.py
+python3 -B core_byte_join.py
+python3 -B core_encode.py out/core-byte-join/11-L.txt result.png --level L
+python3 -B core_four_curve.py
 ```

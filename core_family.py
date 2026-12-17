@@ -93,13 +93,14 @@ def assignments(w):
     return dict(result)
 
 
-def blocks(rows):
+def blocks(rows,*,guess_limit=None):
     # A raw node (i,r) has the remaining bytes r of the previous choice
     # to read before the next choice at position i. It carries no constraint
     # on the number of scalars either competing decoder has completed.
     words = [sorted({w for c,e,m,w in row}) for row in rows]+[[]]
     t = ''.join(row[0][0] for row in rows)
-    initial(rows,t)
+    if guess_limit is None:
+        initial(rows,t)
 
     @cache
     def prefixes(node,n):
@@ -111,6 +112,18 @@ def blocks(rows):
             if n>1:
                 out.extend((u,w[:1]+v) for u,v in prefixes(child,n-1))
         return out
+
+    if guess_limit is not None:
+        # For texts whose initial bytes allow a longer apparent no-ECI
+        # prefix, carry every possible raw node until even this relaxation dies.
+        assert ord(t[0]) not in {w[0] for w in words[0]}
+        guessed = {START}
+        for i,c in enumerate(t):
+            guessed = {u for v in guessed for u,w in prefixes(v,4)
+                       if any(single(e,w)==c for e in (3,20,26,29,32))}
+            if not guessed:
+                break
+        assert not guessed and i==guess_limit
 
     prev = []
     live = {START}
