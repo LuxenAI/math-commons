@@ -2,7 +2,7 @@
 
 [One-page update](QR_BRIEF.md) · [Explore 659 length and price choices](out/native-frontier.html) · [How the two searches agree](NATIVE_FRONTIER.md) · [All 1,318 PNGs and inputs](out/native-frontier.zip)
 
-[Unrestricted lower bounds](NATIVE_FRONTIER_COUNTS.md) · [Download 845 intervals](out/native-frontier-bounds.csv)
+[Why 40-L needs at least 507 cells](NATIVE_DEFICIT.md) · [Unrestricted lower bounds](NATIVE_FRONTIER_COUNTS.md) · [Download 845 intervals](out/native-frontier-bounds.csv)
 
 [Explore all 160 starts](out/native-prices.html) · [320 PNGs and their inputs](out/native-examples.zip) · [Table](out/native-prices.csv) · [Compare 89 reductions](out/qr-reductions.html)
 

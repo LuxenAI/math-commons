@@ -79,6 +79,21 @@ struct Layer {
         return id;
     }
 };
+#ifdef NATIVE_DEFICIT
+// 20 is Kanji, 29 and 30 are forced Hanzi pages, 31 is undecided.
+// The opener is Hanzi, so it contributes zero to both charges.
+int merged_cost,kanji_cost;
+int opener(){return 0;}
+int charge(C from,C& to){
+    int i=from&63,j=to&63;
+    if(!i || (i==20)!=(j==20) || (i!=j && i!=31 && j!=31))
+        return j==20?kanji_cost:0;
+    // A compatible cell extends the aligned segment. A newly forced
+    // page resolves an undecided segment in either direction of search.
+    if(j==31)to=(to&~63)|i;
+    return merged_cost;
+}
+#else
 // The optional third command-line argument switches to a charge of
 // one per assignment run plus this much per within-mode split.
 int split_price=-1;
@@ -91,6 +106,7 @@ int charge(C a,C b){
     if(split_price>=0) return change*(1+split_price*same);
     return 91*same+258*change+((a&1)?387:301)*(same&&change);
 }
+#endif
 template<class Visit>
 void next(const Queue& u,bool rev,Visit f){
     int p=u.prefix(), n=u.n;
@@ -122,7 +138,11 @@ void next(const Queue& u,bool rev,Visit f){
 }
 // Forward hashes may only cause a false meeting, never hide one.
 vector<U> cut;
+#ifdef NATIVE_DEFICIT
+vector<U> possible(1U<<18);
+#else
 vector<U> possible(1U<<22);
+#endif
 bool overlaps(U key) {
     if (!(possible[(key>>6)&(possible.size()-1)] & (U(1)<<(key&63)))) return false;
     return binary_search(cut.begin(),cut.end(),key);
@@ -144,7 +164,11 @@ void reach(bool reverse,int bound){
             ++processed; largest=max(largest,q.n);
             if(!reverse)assert(q.n || q.prefix());
             else assert(!overlaps(hashq(q)));
+#ifdef NATIVE_DEFICIT
+            next(q,reverse,[&](Queue& v){
+#else
             next(q,reverse,[&](const Queue& v){
+#endif
                 int cost=d+charge(q.tag,v.tag);
                 if(cost<bound) {
                     I key=layer.relax(v,hashq(v),cost);
@@ -160,6 +184,19 @@ void reach(bool reverse,int bound){
 }
 int main(int argc,char**argv){
     ios::sync_with_stdio(false);
+#ifdef NATIVE_DEFICIT
+    assert(argc==5);
+    merged_cost=stoi(argv[3]);kanji_cost=stoi(argv[4]);
+    assert(merged_cost>=kanji_cost && kanji_cost>=0 && merged_cost<65535);
+    int p,r,s,count=0;C c,x,y;
+    while(cin>>p>>c>>r>>x>>y>>s){
+        assert(p<369 && r<369 && (s==20 || (s>=29 && s<=31)));
+        ++count;
+        forward_rules[rulekey(p,c)].push_back({x,y,C(r*64+s)});
+        reverse_rules[rulekey(r,x,y)].push_back({c,0,C(p*64+s)});
+    }
+    assert(count==128035 && cin.eof());
+#else
     int p,r,e,m,count=0;C c,x,y;
     while(cin>>p>>c>>r>>x>>y>>e>>m){
         assert(p<369 && r<369 && e>=1 && e<=30 && (m==8||m==13));
@@ -172,6 +209,7 @@ int main(int argc,char**argv){
         split_price=stoi(argv[3]);
         assert(split_price>=0 && split_price<65535);
     }
+#endif
     int a=stoi(argv[1]),b=stoi(argv[2]);
     assert(a>opener() && b>0 && max(a,b)<65535);
     reach(false,a);

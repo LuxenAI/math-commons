@@ -9,6 +9,7 @@ from zipfile import ZipFile, ZIP_DEFLATED
 
 ROOT = Path(__file__).resolve().parent
 FILES = """
+NATIVE_DEFICIT.md native_deficit.py test_native_deficit.py
 NATIVE_FRONTIER_COUNTS.md native_frontier_counts.py native_frontier_counts_audit.py
 test_native_frontier_counts_audit.py out/native-frontier-bounds.csv
 QR_BRIEF.md NATIVE_FRONTIER.md native_frontier.py native_frontier_audit.py
@@ -180,6 +181,7 @@ NATIVE_CHECKS = {
     'native-open-length':'native_open_length',
     'native-open-length-audit':'native_open_length_audit',
     'native-open-length-atlas':'native_length_atlas --extended',
+    'native-deficit':'native_deficit',
     'native-frontier-counts':'native_frontier_counts',
     'native-frontier-conditional':'native_frontier_counts --gain 2074',
     'native-frontier-counts-audit':'native_frontier_counts_audit',
@@ -284,7 +286,7 @@ def build(target):
         replay_native(work,env,z)
         log = check_output([sys.executable,'-B','extra_words_check.py'],cwd=tmp,env=env)
         assert log==z.read('out/replay-extra-words.txt')
-        check_output([sys.executable,'-B','-m','unittest','test_native_absolute','test_native_run_floor','test_native_transfer','test_native_strict_grid','test_native_strict_peak','test_native_strict_atlas','test_native_strict_five','test_native_winners','test_native_strict_endpoints','test_native_frontier_counts_audit','test_native_frontier','test_native_frontier_atlas','test_native_open_length','test_native_strict_repeats','test_native_ties','test_native_transfer_counts','test_native_strict_length','test_native_length_atlas','test_native_records','test_native_score','test_native_speed','test_native_four_prices','test_native_fast','test_native_carry','test_native_context','test_native_caps','test_native_four','test_native_short','test_native_peak','test_hanzi','test_native_pair','test_core_implicit','test_extra_words','test_core_euro','test_core_byte_join','test_core_encode','test_core_double','test_core_triple','test_core_four'],cwd=tmp,env=env)
+        check_output([sys.executable,'-B','-m','unittest','test_native_absolute','test_native_run_floor','test_native_transfer','test_native_strict_grid','test_native_strict_peak','test_native_strict_atlas','test_native_strict_five','test_native_winners','test_native_strict_endpoints','test_native_deficit','test_native_frontier_counts_audit','test_native_frontier','test_native_frontier_atlas','test_native_open_length','test_native_strict_repeats','test_native_ties','test_native_transfer_counts','test_native_strict_length','test_native_length_atlas','test_native_records','test_native_score','test_native_speed','test_native_four_prices','test_native_fast','test_native_carry','test_native_context','test_native_caps','test_native_four','test_native_short','test_native_peak','test_hanzi','test_native_pair','test_core_implicit','test_extra_words','test_core_euro','test_core_byte_join','test_core_encode','test_core_double','test_core_triple','test_core_four'],cwd=tmp,env=env)
         for name in z.namelist():
             if name.startswith(('out/hanzi','out/native-','out/core','out/extra-words')):
                 assert (work/name).read_bytes()==z.read(name)

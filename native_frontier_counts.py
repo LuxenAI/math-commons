@@ -18,7 +18,7 @@ def ceil(x,y):
 
 
 @cache
-def joint(e,v,u,N,y):
+def joint(e,v,u,N,y,deficit=True):
     """Return maximum relaxed B at most N cells and y bits, or -1 if empty."""
     x = capacity(v-1,e)+1
     best = -1
@@ -33,7 +33,7 @@ def joint(e,v,u,N,y):
             continue
         if 25*n+m-x+(2*n if v>=28 else 0)<=best:
             break
-        for r in range(n,2,-1):
+        for r in range(n-2*deficit,2,-1):
             base = 13*n+32*r
             slack = base-x-(2*r if v<28 else 0)
             if slack<4:
@@ -42,6 +42,8 @@ def joint(e,v,u,N,y):
             # at least 14k + 18(k-1) + 12*31 for k such runs.
             kmax = min((r+1)//2,slack//4,(m-13*n-354)//32)
             for k in range(kmax,0,-1):
+                if deficit and 30*(n-r)+4*k<270:
+                    break
                 z = base-4*k
                 p = z-2*r
                 if 25*n+m-p<=best or 5*m-2*z<COVER or 43*m-18*p<EXACT:
@@ -89,18 +91,18 @@ def boundary(low,high,possible):
     return low
 
 
-def bounds(gain):
+def bounds(gain,deficit=True):
     with DATA.open(encoding='ascii') as f:
         for row in DictReader(f):
             e = row['level']
             v,u,n = (int(row[k]) for k in ('aligned_version','minimum_version','minimum_cells'))
             prices = list(map(int,row['prices_by_limit'].split()))
             y = capacity(u,e)
-            length = boundary(67,n,lambda size:joint(e,v,u,size,y)>=gain)
-            yield 'length',e,v,u,0,length,n,joint(e,v,u,n-1,y)
+            length = boundary(67,n,lambda size:joint(e,v,u,size,y,deficit)>=gain)
+            yield 'length',e,v,u,0,length,n,joint(e,v,u,n-1,y,deficit)
             for size,price in enumerate(prices,n):
-                low = boundary(prices[-1],price,lambda q:joint(e,v,u,size,q)>=gain)
-                yield 'bits',e,v,u,size,low,price,joint(e,v,u,size,price-1)
+                low = boundary(prices[-1],price,lambda q:joint(e,v,u,size,q,deficit)>=gain)
+                yield 'bits',e,v,u,size,low,price,joint(e,v,u,size,price-1,deficit)
 
 
 def verify(gain=0):
@@ -133,6 +135,10 @@ def verify(gain=0):
     print('Exact lengths, prices, curves over listed limits, curves including length',*exact)
     print('Largest length and price gaps',max(length),max(price))
     print('Sum of price gaps',sum(r[0] for r in price))
+    prior = {(e,v):lo for kind,e,v,u,size,lo,hi,score in bounds(gain,False) if kind=='length'}
+    raised = [lo-prior[key] for gap,key,lo,hi in length]
+    assert min(raised)>=0
+    print('Floors raised by the aligned deficit, total cells',sum(bool(q) for q in raised),sum(raised))
     data = buf.getvalue().encode('ascii')
     print('SHA256',sha256(data).hexdigest())
     if not gain:

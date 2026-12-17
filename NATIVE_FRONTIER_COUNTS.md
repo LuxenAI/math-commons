@@ -70,11 +70,18 @@ k + a Kanji segments and s − h declarations. Then
 Require P ≥ x for v ≤ 27, Z ≥ x otherwise. Require M ≤ y for
 u ≤ 26, W ≤ y otherwise. In addition,
 
-    3 ≤ r ≤ n,    k ≥ 1,    r ≥ 2k − 1,    32 ≤ s ≤ n
+    3 ≤ r ≤ n − 2,    k ≥ 1,    r ≥ 2k − 1,    32 ≤ s ≤ n
+    30(n − r) + 4k ≥ 270
     1 ≤ h ≤ min(2k, s − 31)
     0 ≤ a ≤ min(n − r, s − k − max(2,k − 1))
     M ≥ max(2,200, 13n + 828, 13n + 14s + 380, 13n + 32k + 354)
     M + 8Z ≥ 373r + 18 + 1,355.
+
+The [deficit proof](NATIVE_DEFICIT.md) requires at least two aligned
+merges and P ≤ 43n − 270. Equivalently r ≥ ceil((Z + 270 − 43n)/2).
+Since 45n − Z is divisible by four, Z ≤ 45n − 276 follows as well.
+These constraints raise 92 unrestricted length floors. The [replay](out/replay-native-frontier-counts.txt)
+reruns the calculation with both switched off for comparison.
 
 The [forced ending](NATIVE_RUN_FLOOR.md) contains 比亥 on assignment
 26. This switches from Kanji to Hanzi without a new declaration.

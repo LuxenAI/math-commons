@@ -54,7 +54,7 @@ def inverse(level,v,u,limit,budget):
     answer = -1
     for n in range(limit,66,-1):
         # A shorter length cannot improve these upper bounds.
-        if 45*n-4<x or (25+2*(v>27))*n+budget-x<=answer:
+        if 45*n-276<x or (25+2*(v>27))*n+budget-x<=answer:
             break
         p = 13*n
         w = None if u<=26 else budget-(budget-n)%4
@@ -64,13 +64,14 @@ def inverse(level,v,u,limit,budget):
         if high<2200 or smax<32:
             continue
         # Wide aligned price z is n modulo four. D and E give ceilings.
-        zmax = min(45*n-4,(5*high-7482)//2,(27*(high+2*smax)-42113)//11)
+        zmax = min(45*n-276,(5*high-7482)//2,(27*(high+2*smax)-42113)//11)
         if w is not None:
             zmax = min(zmax,(27*w-42113)//11)
         for z in range(x+(n-x)%4,zmax+1,4):
             # 1<=k<=(r+1)/2, A>=63663 and the overhead bound.
             lo = max(3,(z-p+4+31)//32,(63663-43*high+18*z+35)//36)
-            hi = min(n,(z-p+2)//30,(high+8*z-1373)//373)
+            lo = max(lo,(z+270-43*n+1)//2)
+            hi = min(n-2,(z-p+2)//30,(high+8*z-1373)//373)
             if v<=27:
                 hi = min(hi,(z-x)//2)
             # When z increases by four, hi can increase by at most two.
