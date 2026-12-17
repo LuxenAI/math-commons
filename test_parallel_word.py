@@ -74,3 +74,21 @@ class WholeBlockBounds(TestCase):
         for mode,valid,bad in [(8,'8161','817f'),(13,'a1fc','abfc')]:
             self.assertTrue(cpp_native(mode,bytes.fromhex(valid)))
             self.assertFalse(cpp_native(mode,bytes.fromhex(bad)))
+
+
+class CountCertificate(TestCase):
+    def test_charge_cancels_at_equal_counts(self):
+        from parallel_counts import minimum,follow
+        vertices = (0,0),(1,1),(2,2)
+        a,b,c = vertices
+        edges = [(a,b,12,{'u':1,'v':-1}), (b,c,15,{'v':1,'u':-1}),
+                 (a,c,20,{'u':1,'v':-1})]
+        self.assertEqual(minimum(edges,c,{}),20)
+        self.assertEqual(minimum(edges,c,{'u':12}),27)
+        total,diff = follow(edges,c,[0,1])
+        self.assertEqual(total,27)
+        self.assertFalse(any(diff.values()))
+        with self.assertRaises(AssertionError):
+            follow(edges,c,[1])
+        with self.assertRaises(AssertionError):
+            follow(edges,c,[0])

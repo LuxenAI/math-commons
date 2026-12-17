@@ -11,9 +11,10 @@ ROOT = Path(__file__).resolve().parent
 FILES = """
 parallel_example.py parallel_bound.py parallel_connector.py parallel_case.json
 parallel_word.py parallel_reference.py test_parallel_word.py
+parallel_low.py parallel_low.json parallel_counts.py parallel_counts.json
 parallel_ten.py parallel_ten.json parallel_reverse.py parallel_reverse.js
 parallel_nine.py parallel_nine.json parallel_full.py js_floor.js joint_floor.js
-PARALLEL_WORD.md PARALLEL_TEN.md PROJECTION.md
+PARALLEL_WORD.md PARALLEL_TEN.md PARALLEL_COUNTS.md PROJECTION.md PRIOR.md TEXT_BOUNDS.md
 emit.py optimize.py paired.py prefixed.py projection.py mappings.py
 length_bound.py free_floor.py source_eci.py guess.py reader_prior.py ReaderCheck.java
 package.json package-lock.json requirements.txt read.js TEXT_QR.md
@@ -22,12 +23,12 @@ package.json package-lock.json requirements.txt read.js TEXT_QR.md
 
 def build(target):
     files = [ROOT/name for name in FILES]
-    for subdir in ('parallel-word','parallel-nine','parallel-ten','parallel-full'):
+    for subdir in ('parallel-word','parallel-nine','parallel-ten','parallel-low','parallel-full'):
         files.extend(p for p in (ROOT/'out'/subdir).rglob('*') if p.is_file())
-    files.extend(ROOT/f'out/replay-reader-{tag}.txt' for tag in ('nine','ten'))
+    files.extend(ROOT/f'out/replay-reader-{tag}.txt' for tag in ('nine','ten','low'))
     files.extend((ROOT/'out').glob('replay-*parallel*.txt'))
     with ZipFile(target,'w',compression=ZIP_DEFLATED,compresslevel=9) as z:
-        z.write(ROOT/'PARALLEL_TEN.md','README.md')
+        z.write(ROOT/'PARALLEL_COUNTS.md','README.md')
         for p in files:
             z.write(p,p.relative_to(ROOT))
     with TemporaryDirectory() as tmp, ZipFile(target) as z:
@@ -45,11 +46,15 @@ def build(target):
         for name,label in [('parallel_example.py','word'),('parallel_connector.py','connector')]:
             log = run(name)
             assert log==(ROOT/f'out/replay-parallel-{label}.txt').read_text()
-        for label,args in [('full',('--base','--images','out/parallel-full')),('nine',()),('ten',()),('reverse',())]:
+        checks = [('full',('--base','--images','out/parallel-full'))]
+        checks.extend((name,()) for name in ('nine','ten','reverse','low','counts'))
+        for label,args in checks:
             log = run(f'parallel_{label}.py',*args)
             assert log==(ROOT/f'out/replay-parallel-{label}.txt').read_text()
         run('parallel_word.py','out/parallel-ten/fill-input.txt','best.png','--level','L')
         assert (folder/'best.png').read_bytes()==z.read('out/parallel-ten/fill-new.png')
+        run('parallel_word.py','out/parallel-low/best-input.txt','small.png','--level','L')
+        assert (folder/'small.png').read_bytes()==z.read('out/parallel-low/best-new.png')
         for name in z.namelist():
             if name.startswith('out/parallel-'):
                 assert (folder/name).read_bytes()==z.read(name)

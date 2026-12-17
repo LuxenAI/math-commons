@@ -34,15 +34,19 @@ NATIVE = {m:native(m) for m in (8,13)}
 
 def prefix(t,r):
     assert t[0]=='ط' and r[:2]==b'\xd8\xb7'
-    assert r[2:4] in (b'\xb7\xc7',b'\xb7\xb7')
-    assert t[1] not in ('非','贩')
+    if r[2]!=0xb7:
+        # No short C++ contradiction is assumed for the unpumped inputs.
+        from projection import js
+        assert js(t,r)['implicit'] is None
+        return
+    assert r[2:4] in NATIVE[13]
     assert r[0]>127 and r[:2] not in NATIVE[8]
     assert single(32,r[:2])=='胤'
     # The unknown Byte fallback is common to every unmarked Byte segment.
     ok = [(p,n) for p in (3,20,26) for n in range(1,5) if single(p,r[:n])==t[0]]
     assert ok==[(26,2)]
     assert r[2]>127 and r[2:4] not in NATIVE[8]
-    assert single(32,r[2:4]) in ('非','贩')
+    assert single(32,r[2:4]) and single(32,r[2:4])!=t[1]
     assert all(single(26,r[2:2+n])!=t[1] for n in range(1,5))
     assert single(3,r[:1])=='Ø'
 

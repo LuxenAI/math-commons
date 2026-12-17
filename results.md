@@ -1,5 +1,9 @@
 # Smaller QR symbols
 
+The [character-count proof](PARALLEL_COUNTS.md) certifies 23 exact
+prices with one set of weights. The latest [820-byte example](out/parallel-low/best-input.txt)
+uses 13,353 bits on a [30-L grid](out/parallel-low/best-new.png).
+
 **[Ten versions smaller with fixed text and bytes](PARALLEL_TEN.md)**
 
 On a synthetic 810-byte input the opt-in encoder moves from
