@@ -6,9 +6,19 @@ An [824-byte synthetic input](out/parallel-limit/fill-input.txt)
 moves from [40-L](out/parallel-limit/fill-old.png) to
 [29-L](out/parallel-limit/fill-new.png), saving **43.54%** of grid
 area. It meets the [sharp 9,449-bit threshold](PARALLEL_LIMIT.md)
-with both text and raw bytes fixed. A separate [829-byte example](PARALLEL_SEED.md)
-takes 12,605 bits, 357 above 28-L. Both pinned readers pass, while
+with both text and raw bytes fixed. A separate [828-byte example](PARALLEL_SEAM.md)
+takes 12,597 bits, 349 above 28-L. The [count certificate](PARALLEL_WEIGHTS.md)
+proves 52 exact prices using weights of magnitude at most nine. Both pinned readers pass, while
 two Java versions reject both encodings.
+
+With peak lead three and the same isolated sign as in the
+[declared model](CORE.md), the [minimum raw length](CORE_TRIPLE_BYTES.md)
+is **151 bytes**. All [162 pairs at equality](CORE_TRIPLE_151.md)
+have 78 scalars. One drops from 12-L to 11-L and from 17-Q to 16-Q.
+The [complete price table](CORE_TRIPLE_CAPS.md) covers every byte limit.
+The [direct encoder](core_encode.py) also handles [all 2,592 pairs
+at 78 scalars](CORE_TRIPLE_SHORT.md). There are exact fills at 11-L,
+13-M and 16-Q in 151, 151 and 152 bytes respectively.
 
 For a [declared core](CORE.md) with the isolated ∥ event and a peak
 lead of exactly three, **18-H needs at least 84 scalars and 165
@@ -27,7 +37,10 @@ versions](CORE_THREE.md) are 11-L, 13-M, 16-Q and 18-H.
 four levels and saves one version in [36 comparisons](out/qr-comparison.html).
 [The direct encoder](CORE_THREE_RAW.md) covers all 257,298,363 raw
 strings for that text in the declared model. Of these, 108 strings
-of length 165 fit 18-H, including 54 exact fills.
+of length 165 fit 18-H, including 54 exact fills. A [whole-block
+proof](CORE_TRIPLE_ALL.md) verifies all these fixed-input minima
+under the two-reader contract. Exactly 32,498,414 of the pairs save
+a version at one or more levels.
 
 The [length formula](CORE_SCALE.md) gives exact peak-two prices and
 maximum scalar counts across all 160 capacities. [Six fixed inputs](CORE_DOUBLE.md)

@@ -17,7 +17,7 @@ from source_eci import single
 PAIR = b'\x81a'
 LETTERS = '÷≤●∵◆↑∥‖′'
 COPIES = (6,2,4,4,4,4,3,2,4)
-START, STOP = (0,b''), (64,b'')
+START = (0,b'')
 
 
 def expand(layout):
@@ -124,12 +124,13 @@ def blocks(rows):
         live = {u for v,u,e,w in edges}
         prev.append(edges)
     prefixes.cache_clear()
-    assert STOP in live
+    stop = (len(t),b'')
+    assert stop in live
     # Keep only extendible scalar paths, and concatenate every possible
     # nonempty constant-assignment block starting at the current node.
-    graph = [None]*64
-    back = {STOP:[]}
-    for p in reversed(range(64)):
+    graph = [None]*len(t)
+    back = {stop:[]}
+    for p in reversed(range(len(t))):
         row = defaultdict(list)
         for v,u,e,w in prev[p]:
             if u not in back:
@@ -140,7 +141,7 @@ def blocks(rows):
     return t,graph
 
 
-def parser(graphs):
+def parser(graphs,expected=(231,10)):
     # Replay every candidate JS segment through the actual QR bit parser.
     cases = set()
     for t,graph in graphs:
@@ -149,7 +150,7 @@ def parser(graphs):
                 for e,u,k,w in edges:
                     assert whole(e,w)==t[p:k]
                     cases.add((e,w))
-    assert len(cases)==231 and max(len(w) for e,w in cases)==10
+    assert (len(cases),max(len(w) for e,w in cases))==expected
     valid = prepare({(e,w):('',w,{(len(w),1):[(0,0,e)]}) for e,w in cases})
 
     @cache
@@ -170,13 +171,14 @@ def parser(graphs):
     return parse,valid
 
 
-def cover(rows,t,graph,parse):
+def cover(rows,t,graph,parse,marked=None,expected_nodes=60):
     # Work backward with C++ scalar position p, raw node v and JS
     # position start. Preserve all choices, including splits within words.
-    live = [defaultdict(set) for _ in range(65)]
-    live[-1][STOP].add(64)
+    stop = (len(t),b'')
+    live = [defaultdict(set) for _ in range(len(t)+1)]
+    live[-1][stop].add(len(t))
     ways = defaultdict(list)
-    for p in reversed(range(64)):
+    for p in reversed(range(len(t))):
         for v,edges in graph[p].items():
             for e,u,k,w in edges:
                 for path,s in parse(e,w):
@@ -188,16 +190,20 @@ def cover(rows,t,graph,parse):
     # Now inspect all and only choices reachable from the true start.
     todo = [(0,START,0)]
     seen = set()
-    marked = {8:1,t.rindex('∥'):2}
+    if marked is None:
+        marked = {8:1,t.rindex('∥'):2}
+    assert all(t[i]=='∥' for i in marked)
+    count = 0
     while todo:
         key = todo.pop()
         if key in seen:
             continue
         seen.add(key)
         p,v,start = key
-        if p==64:
+        if p==len(t):
             continue
         for k,u,end,e,path in ways[key]:
+            count += 1
             todo.append((k,u,end))
             assert v==(start,b'') and u==(end,b'')
             for i,lead in marked.items():
@@ -215,7 +221,8 @@ def cover(rows,t,graph,parse):
                 assert w in data
                 q += len(s)
             assert q==end
-    assert (64,STOP,64) in seen and len(seen)==60
+    assert (len(t),stop,len(t)) in seen and len(seen)==expected_nodes
+    return count
 
 
 def attain(rows,t,valid):
@@ -240,7 +247,7 @@ def attain(rows,t,valid):
                 nxt.add((e,m,(run if a==e else b'')+w,
                          (part if (a,h)==(e,m) else b'')+w,i,s))
         active = nxt
-    assert active=={(0,0,b'',b'',64,64)}
+    assert active=={(0,0,b'',b'',len(t),len(t))}
 
 
 @cache
@@ -276,8 +283,8 @@ def local(before,row,after):
     return tuple(out)
 
 
-def histogram(rows):
-    # Factor the price at the five copies and both mandatory events.
+def histogram(rows,variables=7):
+    # Factor the price at the independent variable positions.
     # Keep one middle-band attaining plan per bucket to render examples.
     base = (0,0,0)
     fixed = 0
@@ -286,12 +293,13 @@ def histogram(rows):
     for i,row in enumerate(rows):
         prev = rows[i-1] if i else (root,)
         if len(row)>1:
+            assert len(prev)==len(rows[i+1])==1
             choices.append((i,local(prev[0],row,rows[i+1][0])))
         else:
             fixed += len(row[0][-1])
             if len(prev)==1:
                 base = plus(base,step(prev[0],row[0]))
-    assert len(choices)==7
+    assert len(choices)==variables
     data = {(fixed,base):(1,())}
     for i,options in choices:
         nxt = {}

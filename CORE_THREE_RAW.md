@@ -26,6 +26,10 @@ The lowest middle-width price increases from 2,429 to 2,498 bits.
 | 167 | 2,444 | 2,453 | 7,134 | 3,749 |
 | 168 | 2,429 | 2,438 | 9,757 | 5,297 |
 
+The [whole-block proof](CORE_TRIPLE_ALL.md) extends fixed-input
+optimality to all 257,298,363 pairs even with arbitrary segment and
+declaration boundaries under the two-reader contract.
+
 ## Three fixed byte strings
 
 Each row keeps the same text and raw bytes when changing ∥. The

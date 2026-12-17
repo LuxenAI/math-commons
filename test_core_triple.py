@@ -1,4 +1,6 @@
 """Fast checks of the 84-scalar witness and byte/bit tradeoff."""
+from csv import DictReader
+from hashlib import sha256
 import unittest
 
 import core_encode
@@ -73,6 +75,69 @@ class TripleTest(unittest.TestCase):
             for b in range(3):
                 reference = _search(text,raw,b,spellings=spellings)
                 self.assertEqual(core_encode.solve(text,raw,b).bits,reference.bits)
+
+    def test_minimum_raw(self):
+        from core_triple_151 import DIGEST,OUT
+        data = (OUT/'pairs.tsv').read_bytes()
+        self.assertEqual(sha256(data).hexdigest(),DIGEST)
+        rows = [s.split('\t') for s in data.decode().splitlines()]
+        self.assertEqual(len(rows),162)
+        self.assertEqual(len({(t,h) for t,h,*_ in rows}),162)
+        self.assertEqual({(len(t),len(bytes.fromhex(h))) for t,h,*_ in rows},{(78,151)})
+        self.assertEqual(sum(int(d)==capacity(11,'L') for t,h,a,d,b in rows),8)
+
+    def test_shortest_pairs(self):
+        from core_triple_short import OUT
+        from paired import _search
+        from parallel_word import spellings
+        with (OUT/'prices.csv').open(encoding='utf8') as f:
+            rows = list(DictReader(f))
+        self.assertEqual(len(rows),2592)
+        self.assertEqual(len({row['text'] for row in rows}),60)
+        for row in rows:
+            t,r = row['text'],bytes.fromhex(row['raw_hex'])
+            for b,key in enumerate(('narrow','middle','wide')):
+                self.assertEqual(core_encode.solve(t,r,b).bits,int(row[key]))
+            self.assertEqual(_search(t,r,1,spellings=spellings).bits,int(row['middle']))
+        self.assertIsNone(core_encode.solve(t,r[:-1],0))
+        self.assertIsNone(core_encode.solve(t,r+b'!',1))
+        self.assertIsNone(core_encode.solve(t[:-1]+'!',r,2))
+
+    def test_shortest_fills(self):
+        from core_triple_short import OUT
+        for level,v,n in [('L',11,151),('M',13,151),('Q',16,152)]:
+            text,h = (OUT/f'{level}-0.txt').read_text(encoding='utf8').splitlines()
+            raw = bytes.fromhex(h)
+            qr,plan,image = core_encode.first(text,raw,level)
+            self.assertEqual((qr,plan.bits,len(raw)),(v,capacity(v,level),n))
+            self.assertEqual(image,(OUT/f'{level}-0-kanji.png').read_bytes())
+
+    def test_raw_limits(self):
+        from core_triple_caps import OUT,STEPS
+        with (OUT/'caps.csv').open() as f:
+            rows = list(DictReader(f))
+        self.assertEqual([int(r['byte_cap']) for r in rows],list(range(151,175)))
+        for row in rows:
+            r = int(row['byte_cap'])
+            least = min(int(row[f'n{n}']) for n in range(78,90) if row[f'n{n}'])
+            self.assertEqual(least,STEPS[max(x for x in STEPS if x<=r)])
+            self.assertLessEqual(least,int(row['other_floor']))
+            self.assertEqual(least,int(row['minimum_bits']))
+
+    def test_complete_family(self):
+        from core_triple_all import OUT
+        total = saved = 0
+        with (OUT/'prices.csv').open() as f:
+            for row in DictReader(f):
+                n,d = int(row['inputs']),int(row['middle'])
+                total += n
+                if any(d<=cap<d+9 for cap in (2592,2672,2600,2504,2728)):
+                    saved += n
+        self.assertEqual((total,saved),(257298363,32498414))
+        for stem in ['11-L','13-M','16-Q','18-H','19-H']:
+            text,h = (OUT/(stem+'.txt')).read_text(encoding='utf8').splitlines()
+            self.assertEqual(core_encode.solve(text,bytes.fromhex(h),1).bits,
+                             capacity(int(stem[:2]),stem[-1]))
 
     def test_weighted_equality(self):
         t,r,d,_ = self.pair()

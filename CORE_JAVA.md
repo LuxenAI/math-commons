@@ -8,6 +8,9 @@ runtime. The same conclusion holds with Java ZXing 2.3.0 instead.
 This follows from the first nine characters and applies at every
 version and correction level under the assumptions of that proof.
 
+The [84-scalar family](CORE_TRIPLE_ALL.md) forces exactly the same
+prefix. The proof below also covers its 257,298,363 fixed inputs.
+
 ## Proof
 
 The [path coverage check](core_family.py) forces the following words

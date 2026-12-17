@@ -21,6 +21,15 @@ modes. The [existing opt-in encoder](parallel_word.py) already allows both
 Kanji choices. The [direct encoder](core_encode.py) uses a small table
 to recognize this family and price each choice locally.
 
+With peak lead three and the same isolated sign as in the
+[declared model](CORE.md), the [minimum raw length](CORE_TRIPLE_BYTES.md)
+is **151 bytes**. All [162 pairs at equality](CORE_TRIPLE_151.md)
+have 78 scalars. One drops from 12-L to 11-L and from 17-Q to 16-Q.
+The [complete price table](CORE_TRIPLE_CAPS.md) covers every byte limit.
+The [direct encoder](core_encode.py) also handles [all 2,592 pairs
+at 78 scalars](CORE_TRIPLE_SHORT.md). There are exact fills at 11-L,
+13-M and 16-Q in 151, 151 and 152 bytes respectively.
+
 For a [declared core](CORE.md) with the isolated ∥ event and a peak
 lead of exactly three, **18-H needs at least 84 scalars and 165
 raw bytes**. The [same example](out/core-three-raw/least-kanji.png)
@@ -38,7 +47,10 @@ versions](CORE_THREE.md) are 11-L, 13-M, 16-Q and 18-H.
 four levels and saves one version in [36 comparisons](out/qr-comparison.html).
 [The direct encoder](CORE_THREE_RAW.md) covers all 257,298,363 raw
 strings for that text in the declared model. Of these, 108 strings
-of length 165 fit 18-H, including 54 exact fills.
+of length 165 fit 18-H, including 54 exact fills. A [whole-block
+proof](CORE_TRIPLE_ALL.md) verifies all these fixed-input minima
+under the two-reader contract. Exactly 32,498,414 of the pairs save
+a version at one or more levels.
 
 The [length formula](CORE_SCALE.md) gives exact peak-two prices and
 maximum scalar counts across all 160 capacities. [Six fixed inputs](CORE_DOUBLE.md)

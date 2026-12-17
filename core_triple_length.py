@@ -34,7 +34,7 @@ def explicit_pairs(graph):
     return sorted(pairs)
 
 
-def search(lib,g,forward,reverse,lg,approach):
+def search(lib,g,forward,reverse,lg,approach,*,bytes_only=False):
     errors = []
 
     @Supply
@@ -85,6 +85,8 @@ def search(lib,g,forward,reverse,lg,approach):
         raise errors[0]
     if d<0:
         raise RuntimeError('State table capacity exceeded')
+    if bytes_only:
+        return d,out[0]
     if d==INF:
         print('No flagged meeting through',forward+reverse,'steps',flush=True)
         return None

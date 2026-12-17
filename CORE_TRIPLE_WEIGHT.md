@@ -37,8 +37,8 @@ inputs. An 18-H symbol holds 2,504 data bits.
 
 Allowing a 166th byte saves 27 bits, and a 167th saves another 27.
 The next byte saves 15 bits. No additional improvement is possible
-until the limit reaches 174. The 164-byte row states a lower bound
-only. The [unrestricted price proof](CORE_THREE.md) supplies the
+until the limit reaches 174. The [extended calculation](CORE_TRIPLE_CAPS.md)
+sharpens the 164-byte row to exactly 2,549 bits. The [unrestricted price proof](CORE_THREE.md) supplies the
 2,419-bit floor and also excludes 17-H.
 
 Switching an isolated marked Byte word to Kanji preserves the text,

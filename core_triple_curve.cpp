@@ -1,4 +1,4 @@
-// Recover all routes up to ten steps longer than the shortest bridge.
+// Recover all routes up to eleven steps longer than the shortest bridge.
 #include "core_triple_length.cpp"
 
 using Send = void (*)(U32,U32,U32,U32,U32,U32,U32,U32);
@@ -43,7 +43,7 @@ extern "C" void callback(Send f) { report = f; }
 extern "C" int curve(int forward, int reverse, int lg, int approach, Supply supply,
                      const U32* pairs, int count, U32* out) {
     assert(!approach && forward==39 && report);
-    assert((reverse==36 && lg==25) || (reverse==37 && lg==26));
+    assert((reverse==36 && lg==25) || ((reverse==37 || reverse==38) && lg==26));
     Search x(lg,supply,pairs,count);
     std::unordered_set<U64> contacts[2], lhs, rhs;
     x.contacts = contacts;

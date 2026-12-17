@@ -29,7 +29,7 @@ TARGET = (0,b'','∥')
 
 
 def bridges(g,extra=0):
-    assert extra in (0,1)
+    assert extra in (0,1,2)
     rows = defaultdict(set)
     Report = ct.CFUNCTYPE(None,*([ct.c_uint32]*8))
     errors = []
@@ -50,16 +50,16 @@ def bridges(g,extra=0):
         lib.callback.restype = None
         lib.callback(report)
         assert search(lib,g,24,22,22,True) is None
-        path = search(SimpleNamespace(length=lib.curve),g,LEFT,RIGHT+extra,25+extra,False)
+        path = search(SimpleNamespace(length=lib.curve),g,LEFT,RIGHT+extra,25+int(extra>0),False)
     if errors:
         raise errors[0]
-    assert len(path)==67 and len(rows[1,0])==(475,659)[extra]
+    assert len(path)==67 and len(rows[1,0])==(475,659,913)[extra]
     print('Compatible cuts',len(rows[1,0]),'layered edges including cuts',sum(map(len,rows.values())))
     return rows
 
 
 def approaches(g,extra=0):
-    assert extra in (0,1)
+    assert extra in (0,1,2)
     # One opening, one event, at least 66 bridge words and the last three.
     limit = 16+extra
     distance = {TARGET:0}
