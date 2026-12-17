@@ -7,11 +7,13 @@ from reader_prior import packages
 
 
 def images():
-    for group in ('hanzi','native-pair','native-cycle','native-exact','native-peak','native-limit','native-dot','native-short','native-period'):
+    for group in ('hanzi','native-pair','native-cycle','native-exact','native-peak','native-limit','native-dot','native-short','native-period','native-tuned','native-tuned-short','native-even','native-four-short'):
         root = Path('out')/group
         for path in sorted(root.glob('*.png')):
             key = path.stem.rsplit('-',1)[0]
             level = {'name':'H','city':'Q','wish':'H'}.get(key,key[0])
+            if group in ('native-tuned','native-tuned-short','native-even','native-four-short'):
+                level,key = 'L','input'
             if group=='native-period':
                 level = 'L'
             if group=='native-exact':
@@ -25,7 +27,7 @@ def images():
 def check():
     packages(False)
     inputs = list(images())
-    assert len(inputs)==94 and sum('·' in t for _,_,t,_ in inputs)==44
+    assert len(inputs)==102 and sum('·' in t for _,_,t,_ in inputs)==44
     with TemporaryDirectory() as tmp:
         for name,rows in readers(Path(tmp),inputs):
             exact = 0
@@ -39,6 +41,7 @@ def check():
                   (' and bytes matched' if name.endswith('.whl') else ''))
     print('Every reader passed both 一路平安 images and all ten mixed native and twelve declared cycle images.')
     print('Every reader passed all twelve native-peak images, both 85-cell controls and all four native-period images.')
+    print('Every reader passed all three lead-four pairs and both 81-cell controls.')
     print('Both Java readers returned U+30FB for U+00B7 on 44 images, including all sixteen native-short images.')
     print('Both Java readers changed €膀 on all eight forced-shift images.')
 

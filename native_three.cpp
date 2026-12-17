@@ -1,4 +1,4 @@
-// Potential certificates on the projected three-scalar queue.
+// Potential certificates on the projected three- and four-scalar queues.
 #include <algorithm>
 #include <cassert>
 #include <cstdint>
@@ -9,9 +9,14 @@
 using namespace std;
 
 using Key = uint64_t;
+#ifndef QUEUE_LIMIT
+#define QUEUE_LIMIT 3
+#endif
+static_assert(QUEUE_LIMIT==3 || QUEUE_LIMIT==4);
+constexpr int BITS=8*QUEUE_LIMIT;
 struct Rule { int prefix, text, page, mode, aligned; };
 struct Edge { int target, x, y; bool x_rebate, y_rebate; };
-vector<Rule> rules[3][16];
+vector<Rule> rules[3][17];
 unordered_map<Key,int> indices;
 vector<Key> nodes;
 vector<int> terminals;
@@ -30,20 +35,21 @@ void build() {
         int p,c;
         Rule z;
         cin >> p >> c >> z.prefix >> z.text >> z.page >> z.mode >> z.aligned;
-        assert(cin && p>=0 && p<3 && c>=0 && c<16);
+        assert(cin && p>=0 && p<3 && c>=0 && c<17);
         assert((z.mode==8)==(z.aligned==20));
         rules[p][c].push_back(z);
     }
-    // Bytes from low to high: three queue entries, prefix, aligned
+    // Bytes from low to high: queue entries, prefix, aligned
     // label, shifted page. Aligned 31 is undecided Hanzi, 32 is a
     // just-opened Hanzi run on 29. Opener ” is dual on 29 and 30.
-    index_of(start | (Key(31)<<32) | (Key(15)<<40));
+    index_of(start | (Key(31)<<(BITS+8)) | (Key(15)<<(BITS+16)));
     for (size_t i=0; i<nodes.size(); ++i) {
         const Key u=nodes[i];
-        int q=u&0xffffff, p=(u>>24)&255, a=(u>>32)&255, e=u>>40;
+        Key q=u&((Key(1)<<BITS)-1);
+        int p=(u>>BITS)&255, a=(u>>(BITS+8))&255, e=u>>(BITS+16);
         const bool pending=a==32;
         if (pending) a=29;
-        int tail=q>>8, shift=tail>=256 ? 16 : tail ? 8 : 0;
+        int tail=q>>8, shift=tail>=65536 ? 24 : tail>=256 ? 16 : tail ? 8 : 0;
         graph.emplace_back();
         if (!q && !p) {
             terminals.push_back(i);
@@ -51,7 +57,7 @@ void build() {
         }
         for (auto z : rules[p][q&255]) {
             Key v=tail | (Key(z.text)<<shift);
-            if (v>>24) continue;
+            if (v>>BITS) continue;
             int next=z.aligned;
             if (next==31 && a!=20) next=a;
             const bool change=(next!=a && !(a==31 && next!=20));
@@ -59,14 +65,16 @@ void build() {
             const int x=13+change*(z.mode==8 ? 28 : 32);
             const int y=13+(z.page!=e)*12+segment*(z.mode==8 ? 16 : 20);
             if (change && next==29) next=32;
-            int j=index_of(v | (Key(z.prefix)<<24) | (Key(next)<<32) | (Key(z.page)<<40));
+            int j=index_of(v | (Key(z.prefix)<<BITS) | (Key(next)<<(BITS+8)) | (Key(z.page)<<(BITS+16)));
             graph[i].push_back({j,x,y,pending && change,
                                 segment && z.page==29 && z.mode==13});
         }
     }
     size_t total=0;
     for (auto& row : graph) total+=row.size();
-    assert(graph.size()==51791 && total==1270096 && terminals.size()==2);
+    assert(terminals.size()==2);
+    if (QUEUE_LIMIT==3) assert(graph.size()==51791 && total==1270096);
+    else assert(graph.size()==1102095 && total==20986973);
     cout << graph.size() << " states " << total << " edges " << terminals.size() << " terminals\n";
 }
 

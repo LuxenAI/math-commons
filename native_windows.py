@@ -1,4 +1,4 @@
-"""Exact windows around a projected native shift with completed lead <= 3."""
+"""Exact windows around a projected native shift with completed lead <= 3 or 4."""
 from fractions import Fraction
 from io import StringIO
 from pathlib import Path
@@ -6,18 +6,18 @@ from subprocess import check_output, run
 from tempfile import TemporaryDirectory
 
 from native_limit import pages, table
-from native_three import partition
+from native_three import partition, four_classes
 from native_short import LONG
 from optimize import capacity
 
 ROOT = Path(__file__).resolve().parent
 
 
-def payload():
+def payload(lead=3):
     # Same partition as native_three.py. Its quality affects search size
     # only. The C++ checker builds the projection from the exact rules.
     local = list(table())
-    symbol,prefix,_ = partition(local)
+    symbol,prefix,_ = (partition if lead==3 else four_classes)(local)
     result = StringIO()
     print(len(local),file=result)
     for p,c,r,t,e,m,w in local:
@@ -30,11 +30,11 @@ def payload():
     return result.getvalue()
 
 
-def check():
-    data = payload()
+def check(lead=3):
+    data = payload(lead)
     with TemporaryDirectory() as tmp:
         exe = Path(tmp)/'windows'
-        run(['g++','-O3','-std=c++17',ROOT/'native_windows.cpp','-o',exe],check=True)
+        run(['g++','-O3','-std=c++17',f'-DQUEUE_LIMIT={lead}',ROOT/'native_windows.cpp','-o',exe],check=True)
         print(check_output([exe],text=True,input=data),end='')
 
 

@@ -8,9 +8,13 @@ from native_limit import witness
 from native_short import samples
 from native_period import data as period
 from paired import declared
+from pathlib import Path
 
 
 def cases():
+    for tag in ('native-tuned','native-tuned-short','native-even','native-four-short'):
+        text,h = (Path(__file__).resolve().parent/'out'/tag/'input.txt').read_text(encoding='utf8').splitlines()
+        yield tag,text,bytes.fromhex(h)
     for length,count in [(18,24),(78,4)]:
         pre,loop,end = period(length)
         table = pre+loop*count+end

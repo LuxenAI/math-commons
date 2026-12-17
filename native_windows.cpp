@@ -1,4 +1,9 @@
-// Weighted exact windows for lead-three native shifts. See NATIVE_WINDOWS.md.
+// Weighted exact windows. See NATIVE_WINDOWS.md and NATIVE_FOUR.md.
+#ifndef QUEUE_LIMIT
+#define QUEUE_LIMIT 3
+#endif
+static_assert(QUEUE_LIMIT==3 || QUEUE_LIMIT==4);
+constexpr bool four=QUEUE_LIMIT==4;
 #include <tuple>
 #include <cstdint>
 #include <set>
@@ -14,14 +19,23 @@ using U=uint64_t;
 // W = beta * Y - alpha * X. X is always priced at wide widths.
 int alphaX, betaY, shrink, opener;
 
-// Queue bits 0..47, UTF-8 prefix ID 48..56, shifted page 57..61,
-// aligned class 62..63. The first queued character occupies bits 0..15.
-const U HALF=(1ULL<<48)-1, QSIZE=(1ULL<<57)-1;
-int fc[65536],pp[512];
+// Four 14-bit symbols, or three such symbols and a pending UTF-8 prefix.
+// Pending flag at bit 56, page and aligned label in bits 57..63.
+const U QSIZE=(1ULL<<57)-1, LOW=(1ULL<<42)-1, ID=16383;
+U words(U key){return key & ((key>>56)&1 ? LOW : QSIZE);}
+U pre(U key){return key&QSIZE&~words(key);}
+U pending(U p){return p? (U(1)<<56)|(p<<42) : 0;}
+int fc[65536],pp[512],dense[65536];
+int count_ids=0;
+U code(int c){
+    if(c && !dense[c]) dense[c]=++count_ids;
+    return dense[c];
+}
 U project(U key){
- U ret=(key&~QSIZE)|(U(pp[(key>>48)&511])<<48);
- for(int pos=0;pos<48;pos+=16)ret|=U(fc[(key>>pos)&65535])<<pos;
- return ret;
+    U ret=(key&~QSIZE)|pending(pp[(pre(key)>>42)&511]);
+    U q=words(key);
+    for(int pos=0;pos<56;pos+=14)ret|=U(fc[(q>>pos)&ID])<<pos;
+    return ret;
 }
 // A: 0 K, 1 H29, 2 H30, 3 undecided
 int A(U key){return key>>62;}
@@ -45,50 +59,58 @@ void read(){
    assert(cin && p<512 && r<512 && c<65536 && t<(1ULL<<32));
    assert(e>0 && e<32 && (a==20 || a==29 || a==30 || a==31));
    a=a==20?0:a-28;
-   U u=p<<48|c,v=r<<48|t;
+   assert(!r || t<65536);
+   assert(!p || t<65536);
+   assert(p || c);
+   U src=code(c), first=code(t&65535), second=code(t>>16);
+   U u=pending(p)|src,v=pending(r)|first|(second<<14);
    F[u].push_back({v,e,a});
    R[v].push_back({u,e,a});
  }
- for(auto&x:fc)cin>>x;
+ assert(count_ids==10404 && count_ids<ID);
+ for(int i=0;i<65536;i++){int x;cin>>x;if(dense[i])fc[dense[i]]=x;}
  for(auto&x:pp)cin>>x;
  assert(cin && !fc[0] && !pp[0]);
  for(auto &[key,row]:F)for(auto z:row)abstract_rules.emplace(project(key),project(z.out),z.e,z.a);
- assert(abstract_rules.size()==1514);
+ assert(abstract_rules.size()==(four?1635:1514));
  for(auto [u,v,e,a]:abstract_rules)G[u].push_back({v,e,a});
 }
-int len(U q){return q>>32?3:q>>16?2:q?1:0;}
+int len(U q){return q>>42?4:q>>28?3:q>>14?2:q?1:0;}
 template<class Fun> void visit(const T& rules,U u,bool rev,Fun fn){
- U q=u&HALF,p=u&QSIZE&~HALF;int e=E(u),a=A(u);
+ U q=words(u),p=pre(u);int e=E(u),a=A(u);
  auto go=[&](U tail,Rule z){
   int next=z.a;
   if(e&&next==3&&a)next=a;
   int isolated=z.a?45:41;
   int cost=betaY*(isolated-shrink)-alphaX*isolated-merge(a,e,z.a,z.e);
-  U v0=z.out&HALF;
-  U v=rev?tail<<16|v0:tail|(v0<<(16*len(tail)));
-  fn(v|(z.out&~HALF)|tags(next,z.e),cost);
+  U v0=words(z.out);
+  U v=rev?tail<<14|v0:tail|(v0<<(14*len(tail)));
+  // A full queue with a pending prefix is impossible. Starting one
+  // consumes a cell with no output and continuing gives at most one.
+  if(pre(z.out) && (v>>42))return;
+  fn(v|pre(z.out)|tags(next,z.e),cost);
  };
  if(!rev){
-  U tail=q>>16;
-  auto it=rules.find(p|(q&65535));
-  if(it!=rules.end())for(auto z:it->second)if(len(tail)+len(z.out&HALF)<=3)go(tail,z);
+  U tail=q>>14;
+  auto it=rules.find(p|(q&ID));
+  if(it!=rules.end())for(auto z:it->second)if(len(tail)+len(words(z.out))<=QUEUE_LIMIT)go(tail,z);
  }else{
   // Strip a possible output suffix, restoring the consumed head.
   // An empty-queue rule demands that the whole old queue was empty.
-  for(int rem=0;rem<=min(2,len(q));rem++){
-   U key=p|(q>>(16*rem));
+  for(int rem=0;rem<=min(QUEUE_LIMIT-1,len(q));rem++){
+   U key=p|(q>>(14*rem));
    auto it=rules.find(key);
    if(it==rules.end())continue;
    for(auto z:it->second){
-    if(!(z.out&HALF)&&rem)continue;
-    go(q&((1ULL<<(16*rem))-1),z);
+    if(!(words(z.out))&&rem)continue;
+    go(q&((1ULL<<(14*rem))-1),z);
    }
   }
  }
 }
 using D=unordered_map<U,int>;
 const int inf=100000000;
-const U start=0xb1|(U(15)<<57)|(U(3)<<62);
+U start; const U initial_tags=(U(15)<<57)|(U(3)<<62);
 using Joins=unordered_map<U,vector<pair<U,int>>>;
 D h,cache;
 Joins at;
@@ -117,7 +139,7 @@ void potential(){
   visit(G,u,false,[&](U v,int w){assert(h.at(v)<=z+w);});
  }
  cout<<"potential "<<low<<" "<<h.size()<<endl;
- assert(low==(shrink?441:2512) && h.size()==33117 && h.at(root)==opener);
+ assert(low==(shrink?441:2512) && h.at(root)==opener && h.size()==(four?718503:33117));
 }
 
 // Exact frontier. Hash collisions are resolved by full-key comparison.
@@ -163,12 +185,12 @@ struct Prices {
 };
 
 void run(int l,int r){
-    Prices cut(22);
+    Prices cut(four?24:22);
     vector<pair<U,int>> suffix;
     for(int reverse=0;reverse<2;++reverse){
         U root=reverse?0:start;
         int initial=reverse?0:opener;
-        Prices d(23);
+        Prices d(four?(reverse?25:24):23);
         deque<size_t> todo{d.relax(root,initial,false)};
         vector<bool> active(d.keys.size());
         auto process=[&](size_t i,bool checking){
@@ -180,7 +202,7 @@ void run(int l,int r){
                         return;
                     }
                     if(y-h.at(project(v))>=l){
-                        cut.relax(v,y,checking);
+                        cut.relax(four?(v&QSIZE):v,y,checking);
                         return;
                     }
                 }else if(y+H(project(v))>=r) return;
@@ -200,9 +222,19 @@ void run(int l,int r){
         assert(d.weights[d.slot(root)]<=initial);
         for(size_t i=0;i<d.keys.size();++i) if(d.weights[i]!=inf) process(i,true);
         cout<<(reverse?"Suffix":"Prefix")<<" labels "<<d.count<<endl;
-        if(reverse) suffix=d.ordered();
+        if(!reverse) continue;
+        if(four){
+            // For this bound the cut queues and suffix queues are disjoint,
+            // even when we forget both boundary labels and all prices.
+            for(size_t i=0;i<d.keys.size();++i) if(d.weights[i]!=inf)
+                assert(cut.weights[cut.slot(d.keys[i]&QSIZE)]==inf);
+        }else suffix=d.ordered();
     }
     cout<<"Forward cut labels "<<cut.count<<endl;
+    if(four){
+        cout<<"Disjoint exact cuts, 5Y - 2X >= "<<l+r<<endl;
+        return;
+    }
     // Merge sorted lists on the exact prefix and the entire waiting queue.
     size_t i=0;
     int best=inf;
@@ -220,7 +252,9 @@ void run(int l,int r){
 
 int main(){
     read();
+    start=initial_tags|code(177);
     for(bool wide:{false,true}){
+        if(four && wide) break;
         alphaX=wide?11:2;
         betaY=wide?27:5;
         shrink=wide?0:2;
@@ -229,7 +263,8 @@ int main(){
         cache.clear();
         at.clear();
         potential();
-        if(wide) run(15300,23900);
+        if(four) run(2210,3840);
+        else if(wide) run(15300,23900);
         else run(2720,4340);
     }
 }

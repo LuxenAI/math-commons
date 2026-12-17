@@ -1,4 +1,4 @@
-"""Sharp cycle slopes for mixed native declared shifts with lead at most three."""
+"""Sharp cycle slopes for mixed native declared shifts with lead at most three or four."""
 from collections import defaultdict
 from fractions import Fraction
 from pathlib import Path
@@ -58,22 +58,31 @@ def partition(local):
     return symbol,prefix,max(ranks.values())
 
 
-def reduce_table(local):
-    symbol,prefix,highest = partition(local)
+def four_classes(local):
+    original,prefix,highest = partition(local)
+    def symbol(c):
+        if c in (ord('”'),ord('ˇ')):
+            return 13
+        return 16 if c==ord('…') else original(c)
+    return symbol,prefix,highest
+
+
+def reduce_table(local,lead=3):
+    symbol,prefix,highest = (partition if lead==3 else four_classes)(local)
     rows = set()
     for p,c,r,t,e,m,w in local:
         choices = pages(m,w)
         a = 31 if len(choices)>1 else choices[0]
         output = symbol(t&65535) | (symbol(t>>16)<<8)
         rows.add((prefix(p),symbol(c),prefix(r),output,e,m,a))
-    assert len(rows)==1514 and pages(13,bytes.fromhex('a1b1'))==(29,30)
+    assert len(rows)=={3:1514,4:1635}[lead] and pages(13,bytes.fromhex('a1b1'))==(29,30)
     print('Projected rules',len(rows),'rank maximum',highest)
     return symbol(ord('±')),sorted(rows)
 
 
-def verify():
+def verify(lead=3):
     structure()
-    start,rows = reduce_table(list(table()))
+    start,rows = reduce_table(list(table()),lead)
     data = f'{start} {len(rows)}\n'
     data += ''.join(' '.join(map(str,row))+'\n' for row in rows)
     for (i,j),(a,b,c) in RULES.items():
@@ -82,7 +91,7 @@ def verify():
         data += f'{i} {j} {a} {b} {c}\n'
     with TemporaryDirectory() as tmp:
         exe = Path(tmp)/'three'
-        run(['g++','-O3','-std=c++17',ROOT/'native_three.cpp','-o',exe],check=True)
+        run(['g++','-O3','-std=c++17',f'-DQUEUE_LIMIT={lead}',ROOT/'native_three.cpp','-o',exe],check=True)
         print(check_output([exe],text=True,input=data),end='')
 
 

@@ -2,6 +2,20 @@
 
 ## Latest results in this kit
 
+The [new 40-L to 35-L example](NATIVE_TUNED.md) saves **4,240
+bits** and passes eight reader builds. With both plans declaring
+character sets, standard aligned native pages permit at most a
+[six-version drop](NATIVE_UNBOUNDED.md) even with unrestricted
+reader lead. The [shortest shift](NATIVE_MINIMUM.md) takes 67
+cells. The [period construction](NATIVE_EVEN.md) extends to
+[arbitrary lead](NATIVE_LIFT.md) under formal pricing.
+
+Including the middle dot, a lead of up to four characters still
+gives at most [54.26% less grid area at L](NATIVE_FOUR.md).
+The [shortest version savings](NATIVE_FOUR83.md) require 82,
+84, 83 and 84 cells at L, M, Q and H. Both Java builds change
+the middle dot in these inputs.
+
 With explicit declarations, a [three-character lead](NATIVE_SHORT.md)
 first reduces a version at **82 cells**. The [general proof](NATIVE_WINDOWS.md) gives
 sharp area savings of **54.26% at L**, **52.07% at M**,
