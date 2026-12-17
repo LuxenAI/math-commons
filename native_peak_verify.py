@@ -5,9 +5,18 @@ from native_peak import EXAMPLES, frame
 from native_exact import shortest
 from native_pair import cells
 from native_limit import witness
+from native_short import samples
+from native_period import data as period
+from paired import declared
 
 
 def cases():
+    for length,count in [(18,24),(78,4)]:
+        pre,loop,end = period(length)
+        table = pre+loop*count+end
+        yield f'period-{length}',''.join(c for c,e,m,w in table),b''.join(w for c,e,m,w in table)
+    for tag,_,_,_,_,_,t,r in samples():
+        yield tag,t,r
     for e,n,turn,*_ in SAMPLES:
         data = rows(n,turn)
         yield e+'-dot',''.join(c for c,_,_,_ in data),b''.join(w for *_,w in data)
@@ -24,7 +33,9 @@ def check():
         exact = tuple(map(min,zip(*(p for p,_ in scores.values()),strict=True)))
         seq = list(cells(t,r))
         assert exact==tuple(shortest(t,seq,b).bits for b in range(3))
-        print(tag,'confirmed',exact)
+        prior = tuple(declared(t,r,b).bits for b in range(3))
+        assert prior==exact
+        print(tag,'confirmed',exact,'earlier paired solver',prior)
 
 
 if __name__=='__main__':

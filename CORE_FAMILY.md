@@ -2,6 +2,14 @@
 
 ## Latest results in this kit
 
+With explicit declarations, a [three-character lead](NATIVE_SHORT.md)
+first reduces a version at **82 cells**. The [general proof](NATIVE_WINDOWS.md) gives
+sharp area savings of **54.26% at L**, **52.07% at M**,
+**48.74% at Q** and **44.40% at H**. Both Java builds change the
+middle dots. See the [cycle bound](NATIVE_THREE.md) and the
+[78-cell cycle](NATIVE_PERIOD.md) that avoids the middle dot and
+passes all eight builds.
+
 The [two-character lead proof](NATIVE_PEAK.md) gives **28-L to 24-L**
 with explicit declarations. All eight tested builds agree. The
 [shortest such version saving](NATIVE_LIMIT.md) uses 85 cells. With a

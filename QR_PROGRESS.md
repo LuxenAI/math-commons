@@ -1,26 +1,32 @@
-# A sharp QR limit and a larger reduction beyond it
+# How small can a declared QR code get?
 
-[Compare 56 verified pairs offline](out/qr-reductions.html)
+[Compare 66 pairs offline](out/qr-reductions.html) · [Replay the proof](NATIVE_WINDOWS.md)
 
-Every comparison here keeps the Unicode text, C++ bytes, error correction
-and explicit character-set declarations. The baseline requires both
-readers to finish each character at the same byte. The smaller symbol
-allows C++ to read ahead before the readers agree again.
+An [82-character example](out/native-short/L-first.txt) crosses a QR
+capacity boundary by four bits. The aligned reading needs 2,596 bits.
+Letting C++ finish up to three characters ahead of JavaScript cuts
+that to 2,574, fitting version 11-L. This is the
+[shortest possible version saving](NATIVE_SHORT.md) under these rules.
 
-**Two characters ahead.** A [576-byte input](out/native-peak/L-area.txt)
-drops from 28-L to 24-L, saving **23.27%** of grid area. The
-[proof](NATIVE_PEAK.md) rules out larger L savings over all 13,977
-eligible native character and byte pairs at that limit. A separate
-case goes from 40-L to 35-L. The [shortest version saving](NATIVE_LIMIT.md)
-takes 85 cells. All three comparisons passed eight reader builds.
+The largest examples give the following **provable maxima**. Each
+row uses its own synthetic input. Within each pair the Unicode text,
+raw C++ bytes and correction level stay fixed. Both plans declare
+character sets. The baseline requires every character boundary to
+agree. Grid area excludes quiet zones.
 
-**Three characters ahead.** A [1,012-byte input](out/native-dot/L-input.txt)
-drops from 39-L to 25-L, saving **54.26%**. Each twelve-character repeat
-needs two assignment changes instead of twelve. This result is sharp
-for the [two tested templates](NATIVE_DOT.md). Both Java builds change
-the middle dot in both symbols. The pinned C++ and JavaScript readers
-recover the exact text.
+| Level | Versions | Less area |
+|---|---|---:|
+| [L](out/native-short/L-loop.txt) | 39 → 25 | 54.26% |
+| [M](out/native-short/M-loop.txt) | 38 → 25 | 52.07% |
+| [Q](out/native-short/Q-loop.txt) | 38 → 26 | 48.74% |
+| [H](out/native-short/H-loop.txt) | 39 → 28 | 44.40% |
 
-The lower bounds apply to synthetic inputs under the specified decoder
-contract. Area excludes quiet zones. Historical priority remains unverified.
-The [earlier automatic-mode comparison](HANZI.md) uses a different rule.
+The proof covers 13,977 eligible Kanji and Hanzi cells. It excludes
+all 2,044 better candidate pairs at a lead of at most three.
+[Both Java builds](out/replay-hanzi-readers.txt) change · to ・.
+All eight builds agree on the [28-L to 24-L example](NATIVE_PEAK.md)
+and the [78-cell repeat](NATIVE_PERIOD.md).
+
+[Three computations](out/replay-native-peak-verify.txt) agreed on
+66 prices. Historical priority and the optimum with larger leads
+remain open.
