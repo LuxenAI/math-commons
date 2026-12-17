@@ -10,8 +10,8 @@ from joint_floor import whole
 from queue_cost import read
 
 
-def flagged(g, starts, limit, reverse, prefixes=None):
-    # The last byte records whether a queue of length at least two
+def flagged(g, starts, limit, reverse, prefixes=None, peak=2):
+    # The last byte records whether a queue of length at least peak
     # occurred on this particular half of a path.
     row = {key(0,b'',s)+b'\0' for s in starts}
     seen = set()
@@ -29,19 +29,19 @@ def flagged(g, starts, limit, reverse, prefixes=None):
                 queue = state[2]
                 if prefixes is not None and len(queue)>left and queue[left:] not in prefixes:
                     continue
-                flag = b'\1' if z[-1] or len(queue)>1 else b'\0'
+                flag = b'\1' if z[-1] or len(queue)>=peak else b'\0'
                 nxt.add(key(*state)+flag)
         row = nxt
 
 
-def exclude(g, source, target, left, right, counts):
-    back = flagged(g,target,right,True)
+def exclude(g, source, target, left, right, counts, peak=2):
+    back = flagged(g,target,right,True,peak=peak)
     g.suffix.cache_clear()
     prefixes = set()
     for k in back:
         q = decode(k[:-1])[2]
         prefixes.update(q[:i] for i in range(len(q)+1))
-    front = flagged(g,source,left,False,prefixes)
+    front = flagged(g,source,left,False,prefixes,peak=peak)
     assert (len(front),len(back),len(prefixes))==counts
     for k in front:
         assert k[:-1]+b'\1' not in back

@@ -30,8 +30,8 @@ were derived here. Historical priority remains unverified.
 
 Both images pass zxing-cpp 2.3.0 Plain and @zxing/library 0.23.0 under
 Node 24.22.3. C++ also returns every prescribed byte. The second
-row certifies a minimum character count. Its bit count and version
-are achievable examples.
+row certifies a minimum character count. The [bit proof](CORE_RATES.md)
+also establishes exact minimum versions at that length.
 
 ## Keeping queue order in the proof
 

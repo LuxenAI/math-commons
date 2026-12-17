@@ -26,7 +26,7 @@ def js(rows):
     return zip(rows,out,strict=True)
 
 
-def labels():
+def labels(copies=None):
     # Enumerate the JS cells including the full Hanzi row ranges in joint_floor.js.
     req = [(8,0,bytes((a,b))) for a in (*range(0x81,0xa0),*range(0xe0,0xec))
            for b in range(0x40,0xfd) if b!=127 and (a,b)<=(0xeb,0xbf)]
@@ -54,6 +54,8 @@ def labels():
             shifted.add((c,w))
         t = whole(e,w)
         if t==c:
+            if copies is not None:
+                copies[c].add((c,e,4,w))
             assert copyable(c,w)
         elif valid(t):
             assert len(t)==1 and len(w)==2
