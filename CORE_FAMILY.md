@@ -21,6 +21,11 @@ modes. The [existing opt-in encoder](parallel_word.py) already allows both
 Kanji choices. The [direct encoder](core_encode.py) uses a small table
 to recognize this family and price each choice locally.
 
+Two [length-independent byte bounds](CORE_SPINE_BYTES.md) force
+153 or 154 bytes at a lead of at most two, depending on which
+character and byte pairs qualify. The 154-byte case yields five
+texts and 1,712,421 fixed inputs that shrink from 19-Q to 18-Q.
+
 Three [Kanji-to-Byte joins](CORE_BYTE_JOIN.md) now save **33 bits**
 on 18,558,309 fixed pairs. Of these, 8,125,386 drop a version at
 one or more levels. The [expanded encoder](EXTRA_WORDS.md) covers

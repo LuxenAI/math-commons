@@ -1,5 +1,7 @@
 # Smaller QR codes with the text and bytes fixed
 
+[Compare eight verified reductions offline](out/qr-reductions.html)
+
 On a [153-byte synthetic input](out/core-byte-join/11-L.txt), merging
 three Kanji words into adjacent Byte segments cuts **2,625 bits to
 2,592**. The QR grid drops from [12-L](out/core-byte-join/11-L-0.png)
@@ -12,10 +14,13 @@ three Kanji choices with the optimum. Across [18,558,309 fixed pairs](CORE_BYTE_
 
 The [expanded optimizer](EXTRA_WORDS.md) adds 954 spellings. In a
 [declared clean BMP core](CORE.md) where C++ stays at most two
-completed characters ahead of JS, suppose a JS word other than ∥
-with bytes `81 61` lacks an aligned spelling. Then the core needs
-at least [79 characters](CORE_SPINE_TWO.md).
-Every shortest case forces 魲 as `EE E3` at position 32.
+completed characters ahead of JS, look for a character and byte pair
+with no aligned spelling. Excluding the pair (∥, `81 61`) from that
+test requires at least [79 characters](CORE_SPINE_TWO.md) and **153 bytes**.
+If (魲, `EE E3`) also cannot qualify, the [minimum is 154 bytes](CORE_SPINE_BYTES.md).
+Both byte bounds hold at any text length. The latter gives
+1,712,421 inputs that shrink from [19-Q](out/core-euro/3176-kanji.png)
+to [18-Q](out/core-euro/3176-byte.png).
 
 Separately, require an isolated ECI 20 `81 61` block at lead one.
 A peak of three requires [151 raw bytes](CORE_TRIPLE_BYTES.md).
@@ -24,8 +29,8 @@ At that length, 170 bytes misses by one bit and 171 fills the grid
 exactly. Switching one word shrinks [20-H](out/core-four-curve/171-byte.png)
 to [19-H](out/core-four-curve/171-kanji.png).
 
-The [828-byte example](PARALLEL_SEAM.md) still drops from 40-L to
-29-L, saving **43.54%**. Its proven 12,597-bit minimum is 349 above
+The [828-byte example](PARALLEL_SEAM.md) drops from the earlier
+optimizer’s 40-L to 29-L, saving **43.54%**. Its proven 12,597-bit minimum is 349 above
 28-L.
 
 All comparisons preserve the text, C++ bytes and correction level
@@ -40,6 +45,8 @@ kit or full archive.
 
 ```sh
 export PYTHONPATH=.deps:.
+python3 -B core_spine_bytes.py
+python3 -B core_euro.py
 python3 -B core_spine_two.py
 python3 -B core_byte_join.py
 python3 -B core_encode.py out/core-byte-join/11-L.txt result.png --level L

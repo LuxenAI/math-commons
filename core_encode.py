@@ -27,7 +27,11 @@ def table(length=64):
 
 @cache
 def shortest_layouts(peak=3):
-    name = {2:'core_template79.txt',3:'core_template78.txt',4:'core_template4.txt'}[peak]
+    return read_product({2:'core_template79.txt',3:'core_template78.txt',4:'core_template4.txt'}[peak])
+
+
+@cache
+def read_product(name):
     data = Path(__file__).with_name(name).read_text(encoding='utf8')
     labels,*parts = data.strip().split('\n\n')
     words = parse_rows(labels)
@@ -61,6 +65,8 @@ def layout(text):
     if len(text)==78:
         return shortest_layouts().get(text)
     if len(text)==84:
+        if text[33]=='€':
+            return read_product('core_template_euro.txt').get(text)
         data = table(84)
         rows = tuple(data[str(i)] for i in range(84))
         if all(row[0][0]==c for row,c in zip(rows,text,strict=True)):

@@ -1,6 +1,6 @@
 # QR optimization lab
 
-[Short research update](QR_PROGRESS.md) · [Compare QR images](out/qr-comparison.html)
+[Short research update](QR_PROGRESS.md) · [Compare eight reductions](out/qr-reductions.html) · [Nine-bit cases](out/qr-comparison.html)
 
 An [824-byte synthetic input](out/parallel-limit/fill-input.txt)
 moves from [40-L](out/parallel-limit/fill-old.png) to
@@ -10,6 +10,11 @@ with both text and raw bytes fixed. A separate [828-byte example](PARALLEL_SEAM.
 takes 12,597 bits, 349 above 28-L. The [count certificate](PARALLEL_WEIGHTS.md)
 proves 52 exact prices using weights of magnitude at most nine. Both pinned
 readers pass. Two Java versions reject both encodings.
+
+Two [length-independent byte bounds](CORE_SPINE_BYTES.md) force
+153 or 154 bytes at a lead of at most two, depending on which
+character and byte pairs qualify. The 154-byte case yields five
+texts and 1,712,421 fixed inputs that shrink from 19-Q to 18-Q.
 
 Three [Kanji-to-Byte joins](CORE_BYTE_JOIN.md) now save **33 bits**
 on 18,558,309 fixed pairs. Of these, 8,125,386 drop a version at

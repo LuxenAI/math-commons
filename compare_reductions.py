@@ -1,0 +1,81 @@
+"""Create an offline viewer of the fixed-input grid reductions."""
+from base64 import b64encode
+from hashlib import sha256
+from html import escape
+from pathlib import Path
+
+from core_triple_gallery import HEAD
+from emit import BORDER, verify
+from optimize import capacity
+
+
+OUT = Path(__file__).resolve().parent/'out'
+PAGE = OUT/'qr-reductions.html'
+
+
+def cases():
+    yield 'core-byte-join/11-L','','-0','-3',12,11,'L',2625,2592,'Three Kanji words join neighboring Byte segments.'
+    yield 'core-euro/3176','','-kanji','-byte',19,18,'Q',3187,3176,'The word 帑 joins a neighboring Byte segment.'
+    yield 'core-four-curve/171','','-byte','-kanji',20,19,'H',2737,2728,'The isolated ∥ word changes from Byte to Kanji.'
+    yield 'parallel-seam/yen','-input','-old','-new',40,29,'L',22512,12597,'Allowing the reader-specific ∥ spelling changes the best segmentation of the entire input.'
+    for v,e,d in ((13,'M',2672),(16,'Q',2600),(18,'H',2504),(19,'H',2718)):
+        yield f'core-byte-join/{v}-{e}','','-0','-3',v+1,v,e,d+33,d,'Three Kanji words join neighboring Byte segments.'
+
+
+def build():
+    styles,buttons,items = [],[],[]
+    for i,(stem,inp,old,new,v,u,e,a,b,desc) in enumerate(cases()):
+        text,h = (OUT/(stem+inp+'.txt')).read_text(encoding='utf8').split('\n')[:2]
+        raw = bytes.fromhex(h)
+        assert capacity(v-1,e)<a<=capacity(v,e) and capacity(u-1,e)<b<=capacity(u,e)
+        sides = (17+4*v,17+4*u)
+        saving = 100*(1-(sides[1]/sides[0])**2)
+        scale = 2 if v==40 else 3
+        figures = []
+        for label,ext,k,d in [('Before',old,v,a),('Optimized',new,u,b)]:
+            path = OUT/(stem+ext+'.png')
+            png = path.read_bytes()
+            verify(png,text,raw,e,k)
+            uri = 'data:image/png;base64,'+b64encode(png).decode()
+            side = 17+4*k
+            width = (side+2*BORDER)*scale
+            figures.append(f'<figure><span class="k">{label}</span>'
+                           f'<div class="frame"><img src="{uri}" style="width:{width/3.7:.7f}%" '
+                           f'alt="Version {k}, correction {e}"></div>'
+                           f'<figcaption><b>{k}-{e} · {side} × {side}</b>{d:,} bits · '
+                           f'<a href="{uri}" download="{path.name}">Save PNG</a></figcaption></figure>')
+        checked = ' checked' if not i else ''
+        buttons.append(f'<label><input type="radio" id="case{i}" name="case"{checked}>'
+                       f'<span>{v} → {u} {e} · {a-b:,} bits</span></label>')
+        styles.append(f'main:has(#case{i}:checked) .case{i}'+'{display:block}')
+        first = ' H0' if i==0 else ''
+        items.append(f"""<article class="case{i}{first}">
+<div class="summary"><b>{saving:.2f}% less grid area</b><span>{b:,} of {capacity(u,e):,} bits in {u}-{e}</span></div>
+<p>{desc}</p><div class="cards">{''.join(figures)}</div>
+<details><summary>Inspect the shared input · {len(text)} Unicode scalars and {len(raw)} bytes</summary>
+Text<code dir="auto">{escape(text)}</code>Raw bytes in hexadecimal<code>{h}</code>
+SHA-256 of the bytes<code>{sha256(raw).hexdigest()}</code></details></article>""")
+    assert len(items)==8
+    head = HEAD.replace('Nine bits for one version','Fixed-input reductions').replace('303px','370px')
+    PAGE.write_text(head+'\n'.join(styles)+"""
+}
+label span{width:auto;padding:0 11px;font-size:14px}
+fieldset{margin:0}.cards figure{min-width:0}.frame{width:min(100%,370px)}
+</style></head><body><main>
+<header><small>QR Model 2 &nbsp; / &nbsp; Verified pairs</small>
+<h1>How many bits save a version?</h1>
+<p>Choose a pair to compare two encodings of the same input at the same error correction level.
+Each button shows the version change, correction level and bits saved.</p></header>
+<form><fieldset><legend>Eight synthetic examples</legend>"""+''.join(buttons)+
+        '</fieldset></form>'+''.join(items)+"""
+<footer>Both images in each pair passed zxing-cpp 2.3.0 Plain with exact bytes and
+@zxing/library 0.23.0 on Node 24.22.3. Other readers may disagree.
+Area excludes the white quiet zone. Open this file in a current browser to switch examples.</footer>
+</main></body></html>""",encoding='utf8')
+    print('Verified all 16 images',sha256(PAGE.read_bytes()).hexdigest())
+
+
+if __name__=='__main__':
+    if not __debug__:
+        raise RuntimeError('Enable assertions')
+    build()

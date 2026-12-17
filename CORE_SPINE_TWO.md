@@ -15,7 +15,8 @@ retains `E3`. JS consumes 魲, so the new queue is ﾎ瑁.
 At this shortest length, the separate minima are **153 raw bytes**
 and **2,331, 2,487 and 2,586 unpadded standalone bits** at the three
 QR width bands. These minima range over all inputs in the stated
-class at length 79. They leave longer cores and higher leads open.
+class at length 79. The [byte proof](CORE_SPINE_BYTES.md) extends the 153-byte bound
+to all lengths. Higher leads remain open.
 
 | Verified input | Bytes | V1–9 bits | V10–26 bits | V27–40 bits |
 |---|---:|---:|---:|---:|

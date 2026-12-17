@@ -18,12 +18,12 @@ AFTER = (20,b'\xe3','ﾎ瑁')
 LAST = [('豈',26,8,b'\xe6\xaf'),('比',26,8,b'\x94\xe4'),('亥',26,13,b'\xba\xa5')]
 
 
-def marker(g):
+def marker(g,excluded=frozenset({(MARK[0],MARK[3])})):
     @lru_cache(200000)
     def options(a,p,front):
         return frozenset((e if r else 0,r,t)
                          for c,e,m,w,t,r in g.choices(a,p,front)
-                         if (c,w)!=(MARK[0],MARK[3]) and not copyable(c,w))
+                         if (c,w) not in excluded and not copyable(c,w))
 
     def marked(u,v):
         # If any parallel label qualifies, record this transition as marked.
