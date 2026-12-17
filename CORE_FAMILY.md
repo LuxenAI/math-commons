@@ -21,6 +21,11 @@ modes. The [existing opt-in encoder](parallel_word.py) already allows both
 Kanji choices. The [direct encoder](core_encode.py) uses a small table
 to recognize this family and price each choice locally.
 
+At [peak lead exactly three](CORE_THREE.md), the minimum versions
+are **11-L, 13-M, 16-Q and 18-H**. A single 2,419-bit witness
+attains all four. A different witness fills 11-L exactly and saves
+one version at both L and Q with one isolated Kanji switch.
+
 The [length formula](CORE_SCALE.md) gives exact peak-two prices and
 maximum scalar counts across all 160 capacities. [Six fixed inputs](CORE_DOUBLE.md)
 show one-version savings at all four correction levels by switching

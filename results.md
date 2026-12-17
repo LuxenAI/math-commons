@@ -8,6 +8,11 @@ with both text and raw bytes fixed. A separate [823-byte example](PARALLEL_SEED.
 takes 12,617 bits, 369 above 28-L. Both pinned readers pass, while
 two Java versions reject both encodings.
 
+At [peak lead exactly three](CORE_THREE.md), the minimum versions
+are **11-L, 13-M, 16-Q and 18-H**. A single 2,419-bit witness
+attains all four. A different witness fills 11-L exactly and saves
+one version at both L and Q with one isolated Kanji switch.
+
 The [length formula](CORE_SCALE.md) gives exact peak-two prices and
 maximum scalar counts across all 160 capacities. [Six fixed inputs](CORE_DOUBLE.md)
 show one-version savings at all four correction levels by switching

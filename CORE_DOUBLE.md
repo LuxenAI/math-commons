@@ -87,6 +87,18 @@ increases the maximum by two scalars in 112 cases. At 11-M it rises
 from 65 to 66. All other 47 capacities are too small even at length 64.
 The checker serializes a witness for each of the 339 feasible maxima.
 
+## Reader compatibility
+
+The [offline controls](out/replay-reader-peaks.txt) cover 62 PNGs
+from the length, two-sign and three-character experiments. In addition
+to both pinned readers, all passed @nuintun/qrcode 5.1.0 and zxing-cpp
+2.2.0, 3.0.0 and 3.2.2. The three C++ controls also matched the bytes.
+Java ZXing 2.3.0 and 3.5.3 consistently read ‖ (U+2016) at every
+intended ∥ (U+2225) in both modes. These are clean image tests. They
+give no assurance of camera performance or compatibility with arbitrary
+scanners. For the optional controls run `python3 -B reader_prior.py fetch`
+to obtain the pinned packages, then `python3 -B reader_prior.py peaks`.
+
 ## Replay
 
 Use the [pinned dependencies](CORE_ORDER.md#replay) and run
