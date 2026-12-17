@@ -9,6 +9,7 @@ from zipfile import ZIP_DEFLATED,ZipFile
 
 from native_atlas import load,OUT
 from native_cover import candidate
+from native_frontier_counts import joint as max_gain
 from native_dot import pieces
 from native_length_cut import CUTOFF,DATA as STATES,ROOT
 from native_limit import pages,table
@@ -122,12 +123,12 @@ def ceilings(e,v,u,n,budget):
             27*budget-11*wide if u>=27 else None)
 
 
-def scope(upper):
+def scope(upper,e,v,u,n,y):
     gain,a,d,w = upper
     assert gain<CUTOFF
-    if a<EXACT or d<COVER or (w is not None and w<WIDE_COVER):
+    if gain<2074 or a<EXACT or d<COVER or (w is not None and w<WIDE_COVER):
         return 'any'
-    return '3'
+    return 'any' if max_gain(e,v,u,n,y)<2074 else '3'
 
 
 def verify():
@@ -160,8 +161,8 @@ def verify():
             assert n<=old and Y>=bits and (n<old or Y==bits)
             less = ceilings(e,v,u,n-1,capacity(u,e))
             cheap = ceilings(e,v,u,n,Y-1)
-            length = scope(less)
-            joint = 'any' if length==scope(cheap)=='any' else '3'
+            length = scope(less,e,v,u,n-1,capacity(u,e))
+            joint = 'any' if length==scope(cheap,e,v,u,n,Y-1)=='any' else '3'
             scopes[length,joint] += 1
             if all(c!="·" for c,*_ in walk):
                 print("No middle dot",e,v,n,Y)

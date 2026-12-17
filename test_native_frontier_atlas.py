@@ -6,7 +6,7 @@ from subprocess import check_output
 from unittest import TestCase
 from zipfile import ZipFile
 
-from native_frontier_atlas import DATA, FILES, PAGE
+from native_frontier_atlas import BOUNDS, DATA, FILES, PAGE
 from optimize import capacity
 
 # Exercise the actual embedded program using just the DOM calls it makes.
@@ -49,6 +49,9 @@ for(const b of buttons){
       assert(p.n<=n);
       assert.equal(get('price').textContent,y.toLocaleString('en-US'));
       assert.equal(get('budget').textContent,n);
+      assert.equal(get('scope').textContent.includes('exact at any'),item.lower[offset]===y);
+      assert.equal(get('scope').textContent.includes('also proved'),item.length===item.points[0].n);
+      assert(get('rows').innerHTML.includes(item.lower[offset].toLocaleString('en-US')));
       assert(!chart.innerHTML.includes('NaN'));
       assert.equal(chart.innerHTML.split('<circle ').length-1,item.prices.length);
       for(const [el,attr,suffix] of [['input','input','.txt'],['aPNG','aligned','-aligned.png'],['bPNG','best','-best.png']]){
@@ -72,6 +75,8 @@ class FrontierAtlas(TestCase):
         data = loads(page.split('id="data">')[1].split('</script>')[0])
         table = b64decode(page.split('data:text/csv;base64,')[1].split('"')[0])
         self.assertEqual(table,DATA.read_bytes())
+        proof = b64decode(page.split('data:text/csv;base64,')[2].split('"')[0])
+        self.assertEqual(proof,BOUNDS.read_bytes())
         controls = 0
         with ZipFile(FILES) as z,DATA.open(encoding='ascii') as f:
             for row in DictReader(f):

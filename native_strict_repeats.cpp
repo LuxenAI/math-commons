@@ -141,7 +141,7 @@ struct Labels {
         return keys[i]?int(dist[i]):-1;
     }
     bool add(Key key,int d){
-        assert(key && d>=0 && d<=6);
+        assert(key && d>=0 && d<=8);
         auto i=slot(key);
         if(keys[i])return false;
         assert(++count*10<keys.size()*7);
@@ -159,7 +159,7 @@ void explore(bool reverse,int cap,Labels& seen,const Labels* other){
         for(int cost=0;cost<=int(d<cap);cost++)for(size_t i=0;i<cur.size();i++){
             Key u=cur[i];
             if(!cost && other && other->get(u)>=0){
-                assert(limit==3 && d==6 && other->get(u)==1);
+                assert(limit==3 && (cap==8 || (d==6 && other->get(u)==1)));
                 cuts.push_back(u);
             }
             assert(reverse || (u&mask));
@@ -195,10 +195,59 @@ void restore(const Labels& side,bool reverse){
     }
     cout<<"Recovered "<<(reverse?"suffix":"prefix")<<" labels "<<seen.size()<<"\n";
 }
+// For each meeting find all prefixes/suffixes of cost within the
+// respective limit. Revisit if a new route raises a remaining budget.
+void recover(const Labels& side, bool rev, int cap){
+    unordered_map<Key,int> budgets;
+    vector<Key> todo;
+    for(auto u:cuts)if(side.get(u)<=cap){
+        budgets[u]=cap; todo.push_back(u);
+    }
+    for(size_t t=0;t<todo.size();t++){
+        Key u=todo[t]; int rem=budgets.at(u);
+        cover.insert(u&mask);
+        if(mode(u)==3)continue;
+        transitions(u,!rev,[&](Key step){
+            if(mode(step)!=mode(u))return;
+            for(int m:{1,2,3}){
+                Key v=(step&mask)|(Key(m)<<56);
+                int d=side.get(v), allowance=rem-(mode(u)==m);
+                if(d<0 || d>allowance)continue;
+                if(!budgets.count(v)||budgets.at(v)<allowance){
+                    budgets[v]=allowance;
+                    todo.push_back(v);
+                }
+            }
+        });
+    }
+    cout<<"Recovered "<<(rev?"suffix":"prefix")<<" labels "<<budgets.size()<<endl;
+}
+void through_ten(const char* path){
+    limit=3;
+    Labels left(23),right(27);
+    explore(false,1,left,nullptr);
+    explore(true,8,right,&left);
+    cout<<"Lead three, prefix "<<left.count<<" suffix "<<right.count<<" meetings "<<cuts.size()<<endl;
+    assert(left.count==3127072 && right.count==54209885 && cuts.size()==3135);
+    recover(left,false,1);recover(right,true,8);
+    cout<<"Cover "<<cover.size()<<endl;
+    vector<Key> all(cover.begin(),cover.end());
+    sort(all.begin(),all.end());
+    ofstream f(path);
+    for(Key u:all){
+        Key q=queue_of(u);
+        f<<prefix(u);
+        while(q){f<<" "<<original[q&lo];q>>=14;}
+        f<<"\n";
+    }
+    f.close();assert(f);
+}
+
 int main(int argc,char**argv){
-    assert(argc==2);
+    assert(argc==2 || (argc==3 && string(argv[2])=="ten"));
     ios::sync_with_stdio(false);
     prepare();
+    if(argc==3){through_ten(argv[1]);return 0;}
     limit=4;
     {
         Labels left(10),right(22);

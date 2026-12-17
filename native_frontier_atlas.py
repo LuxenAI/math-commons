@@ -8,6 +8,7 @@ from zipfile import ZipFile
 
 from emit import BORDER, BOX, stream
 from native_atlas import OUT
+from native_frontier_counts import BOUNDS
 from optimize import capacity
 
 DATA = OUT/'native-frontier.csv'
@@ -46,6 +47,10 @@ def entry(archive,key,n,e,v,u,bits):
 
 def collect():
     cases = {}
+    with BOUNDS.open(encoding='ascii') as src:
+        limits = {(r['level'],int(r['aligned_version']),int(r['cell_limit'] or 0)):
+                  (int(r['lower_bound']),int(r['attained'])) for r in DictReader(src)}
+    assert len(limits)==845
     with DATA.open(encoding='ascii') as f, ZipFile(FILES) as archive:
         for row in DictReader(f):
             e = row['level']
@@ -55,16 +60,25 @@ def collect():
             prices = list(map(int,row['prices_by_limit'].split()))
             assert key not in cases and 10<=u<v<=40
             assert prices==sorted(prices,reverse=True) and len(prices)==last-first+1
+            length,known = limits.pop((e,v,0))
+            assert length<=known==first
+            lower = []
             points = []
             for i,bits in enumerate(prices):
+                floor,hi = limits.pop((e,v,first+i))
+                assert floor<=hi==bits
+                lower.append(floor)
                 if not i or bits<prices[i-1]:
                     n = first+i
                     points.append(entry(archive,f'{key}-{n}',n,e,v,u,bits))
             assert points[-1]['bits']==prices[-1]
-            cases[key] = dict(e=e,v=v,u=u,limit=capacity(u,e),prices=prices,points=points)
+            cases[key] = dict(e=e,v=v,u=u,limit=capacity(u,e),prices=prices,points=points,lower=lower,length=length)
         total = sum(len(r['points']) for r in cases.values())
         assert len(archive.namelist())==5*total
     assert (len(cases),total,sum(len(r['prices']) for r in cases.values()))==(102,659,743)
+    assert not limits
+    assert sum(row['length']==row['points'][0]['n'] for row in cases.values())==63
+    assert sum(lo==hi for row in cases.values() for lo,hi in zip(row['lower'],row['prices']))==641
     return cases
 
 
@@ -99,7 +113,7 @@ strong{font-weight:680}output{font-weight:700;letter-spacing:-.045em;font-size:c
 img{display:block;image-rendering:pixelated;max-width:100%;height:auto}.pair a{color:var(--lime);font-size:13px}
 figcaption{font-size:13px;line-height:1.7;margin-top:9px}figcaption strong{display:block;font-size:16px}
 #result .bottom{border-top:1px solid #47635e;padding-top:14px;margin-top:auto}#result .bottom a{color:var(--lime);font-size:14px}
-#result p{font-size:14px}#gridNote{margin-top:5px}details{font-size:14px;padding:12px 3px;border-bottom:1px solid var(--stroke)}
+#scope{border-top:1px solid var(--stroke);padding-top:10px;font-size:14px;color:var(--green)}#result p{font-size:14px}#gridNote{margin-top:5px}details{font-size:14px;padding:12px 3px;border-bottom:1px solid var(--stroke)}
 summary{cursor:pointer;font-weight:660}details p{margin:10px 0 3px;max-width:900px}table{border-collapse:collapse;width:100%;margin:10px 0}
 td,th{text-align:right;border-bottom:1px solid var(--stroke);padding:7px}th:first-child,td:first-child{text-align:left}tr.active{background:var(--wash)}
 footer{font-size:13px;color:var(--muted);margin-top:14px}
@@ -124,7 +138,7 @@ footer{font-size:13px;color:var(--muted);margin-top:14px}
 <svg id="chart" role="img" aria-label="Minimum bits by allowed characters. Tap a point or use the slider."></svg>
 <input type="range" id="range" min="0" step="1">
 <div class="line"><button id="first">Shortest input</button><button id="last">Fewest bits</button></div>
-<p id="hint"></p></section>
+<p id="hint"></p><p id="scope" aria-live="polite"></p></section>
 <section class="panel" id="result" aria-label="Selected QR pair">
 <div class="line"><div><span class="eyebrow">Versions</span><h2 id="move"></h2></div>
 <div class="right"><span class="eyebrow">Less grid area</span><output id="area"></output></div></div>
@@ -134,12 +148,13 @@ footer{font-size:13px;color:var(--muted);margin-top:14px}
 <figcaption>Optimized<strong id="bBits"></strong><span id="bSize"></span> · <a id="bPNG">PNG ↓</a></figcaption></figure></div>
 <div class="bottom"><div class="line"><strong id="actual"></strong><a id="input">Text and bytes ↓</a></div><p id="gridNote"></p></div>
 </section></div>
-<details><summary>All limits for this QR</summary><table><thead><tr><th>Allowed</th><th>Used</th><th>Bits</th><th>Spare bits</th></tr></thead><tbody id="rows"></tbody></table></details>
+<details><summary>All limits for this QR</summary><table><thead><tr><th>Allowed</th><th>Used</th><th>Bits</th><th>Lower bound</th><th>Spare</th></tr></thead><tbody id="rows"></tbody></table></details>
 <details><summary>What the comparison measures</summary>
 <p>The 102 starting cases cover all reductions in this declared QR Model 2 comparison. Inputs use 13,977 shared native Kanji and Hanzi cells, each with one Unicode character and two prescribed bytes. Both plans explicitly declare their character sets. Grid area excludes the quiet zone.</p>
 <p>Within each pair, the text, raw C++ bytes and error correction level stay fixed. Different points may use different inputs. The aligned readers agree at every cell. In the optimized plan C++ can finish up to three characters ahead of JavaScript, and the final text agrees.</p>
 <p>The pinned readers are zxing-cpp 2.3.0 Plain and @zxing/library 0.23.0. Both Java controls replace · (U+00B7) with ・ (U+30FB). These synthetic examples depend on reader behavior.</p></details>
-<footer>102 starting cases · 743 character limits · 659 distinct choices · Reader lead up to three</footer>
+<p>Lower bounds allow unlimited reader lead. The upper value comes from the example shown. For 641 of the 743 character limits the two agree. <a download="native-frontier-bounds.csv" href="data:text/csv;base64,BOUND_DATA">Download the proof intervals ↓</a></p>
+<footer>102 starting cases · 743 character limits · 659 distinct choices · 63 shortest lengths proved at any lead</footer>
 </main>
 <script type="application/json" id="data">JSON_DATA</script>
 <script>
@@ -189,6 +204,11 @@ function select(n){
     else hint='Compared with the shortest input, this saves '+bits(earliest.bits-p.bits)+' and uses '+(p.n-earliest.n)+' extra character'+(p.n-earliest.n===1?'':'s')+'.';
   }
   put('hint',hint);
+  const lower=row.lower[index],priceProof=lower===p.bits?'The bit count is exact at any reader lead.':
+    'With unlimited lead, the minimum is between '+fmt(lower)+' and '+bits(p.bits)+'.';
+  const lengthProof=row.length===earliest.n?'The shortest length is also proved at '+earliest.n+'.':
+    'The shortest length at unlimited lead lies between '+row.length+' and '+earliest.n+'.';
+  put('scope',priceProof+' '+lengthProof);
   get('first').setAttribute('aria-pressed',String(n===earliest.n));
   get('last').setAttribute('aria-pressed',String(p===last));
   image(p,'aligned','left','aPNG',17+4*row.v);
@@ -197,7 +217,7 @@ function select(n){
   get('input').href='data:text/plain;charset=utf-8;base64,'+p.input;
   get('rows').innerHTML=row.prices.map((bits,i)=>{
     const cap=earliest.n+i;
-    return '<tr class="'+(cap===n?'active':'')+'"><td>'+cap+'</td><td>'+point(cap).n+'</td><td>'+fmt(bits)+'</td><td>'+fmt(row.limit-bits)+'</td></tr>';
+    return '<tr class="'+(cap===n?'active':'')+'"><td>'+cap+'</td><td>'+point(cap).n+'</td><td>'+fmt(bits)+'</td><td>'+fmt(row.lower[i])+'</td><td>'+fmt(row.limit-bits)+'</td></tr>';
   }).join('');
   draw();
 }
@@ -243,10 +263,11 @@ def verify():
         raise RuntimeError('Enable assertions')
     cases = collect()
     page = HTML.replace('CSV_DATA',encoded(DATA.read_bytes())).replace(
+        'BOUND_DATA',encoded(BOUNDS.read_bytes())).replace(
         'JSON_DATA',dumps(cases,sort_keys=True,separators=(',',':')))
     PAGE.write_text(page,encoding='utf8')
     print('Frontiers',len(cases),'limits',743,'choices',659,'images',1318,
-          'downloads',1978,sha256(PAGE.read_bytes()).hexdigest())
+          'downloads',1979,sha256(PAGE.read_bytes()).hexdigest())
 
 
 if __name__=='__main__':

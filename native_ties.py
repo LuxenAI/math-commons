@@ -13,7 +13,7 @@ from native_exact import shortest
 from native_limit import table
 from native_pair import cells
 from native_peak import route_peak
-from native_records import COVER,WIDE_COVER,SHIFT_OVERHEAD
+from native_records import COVER,SHIFT_OVERHEAD
 from native_residue import potentials,transitions
 from native_short import OPENER,start,step
 from native_transfer import middle,wide
@@ -50,6 +50,9 @@ def graph(raw,i,j):
     return net,end,x0,y0
 
 
+WIDE_TIES = 42157  # Strict E cutoff from native_flag.py --wide 42157 672
+
+
 def targets(rows,i,j,a,b,floor):
     filters = defaultdict(list)
     scopes = {}
@@ -70,7 +73,7 @@ def targets(rows,i,j,a,b,floor):
             scope = 'any' if d<COVER or t<EXACT else '4'
         else:
             assert top==wide(x,y) and top<42430
-            scope = 'any' if top<WIDE_COVER else '4'
+            scope = 'any' if top<WIDE_TIES else '4'
         scopes[key] = scope
         # Two exterior runs or two shifts are too costly. Allow a single
         # run on either side, charging no aligned boundary loss.

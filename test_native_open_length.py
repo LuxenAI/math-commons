@@ -55,12 +55,12 @@ class OpenLength(TestCase):
                 b = ceilings(e,v,u,n,Y-1)
                 self.assertEqual((a[0],b[0]),(int(r['shorter_B_ceiling']),int(r['cheaper_B_ceiling'])))
                 self.assertLessEqual(max(a[0],b[0]),2400)
-                joint = 'any' if scope(a)==scope(b)=='any' else '3'
-                self.assertEqual((scope(a),joint),(r['length_lead_cap'],r['joint_lead_cap']))
-                scopes[scope(a),joint] += 1
+                joint = 'any' if scope(a,e,v,u,n-1,capacity(u,e))==scope(b,e,v,u,n,Y-1)=='any' else '3'
+                self.assertEqual((scope(a,e,v,u,n-1,capacity(u,e)),joint),(r['length_lead_cap'],r['joint_lead_cap']))
+                scopes[scope(a,e,v,u,n-1,capacity(u,e)),joint] += 1
         self.assertEqual(no_dot,{'L-13','M-15','Q-18'})
         self.assertEqual((saved,improved),(641,96))
-        self.assertEqual(scopes,{('any','any'):6,('3','3'):96})
+        self.assertEqual(scopes,{('any','any'):62,('any','3'):1,('3','3'):39})
 
     def test_ceiling_arithmetic(self):
         # Sweep possible wide aligned prices, and for wide competitors

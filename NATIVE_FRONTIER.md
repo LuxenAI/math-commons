@@ -17,6 +17,11 @@ possible input for each reduction. Beyond its last limit the
 [unrestricted bit minimum](NATIVE_RECORDS.md) has already been
 attained, so the answer stays constant.
 
+The [unrestricted B proof](NATIVE_GAIN.md) and [counting argument](NATIVE_FRONTIER_COUNTS.md)
+settle 641 of the 743 prices at any lead. The chart shows the
+unrestricted interval for each selected limit and has a download
+of all 845 bounds. Every listed limit at 39-L is exact.
+
 ## One extra character can change the best price
 
 At 39-L the smallest grid is 25-L, whose capacity is 10,208 bits.

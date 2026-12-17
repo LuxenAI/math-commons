@@ -1,5 +1,8 @@
 # A version saving in 82 cells
 
+The [unrestricted search](NATIVE_GAIN.md) extends the four first
+savings below to arbitrary reader lead on the full alphabet.
+
 With two readers allowed to finish up to **three characters apart**,
 the shortest version saving needs **82 cells**. The first savings for
 Q, M and H need 83, 84 and 84 respectively. Without the middle dot

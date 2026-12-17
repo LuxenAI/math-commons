@@ -1,32 +1,44 @@
 # How small can the QR grid get?
 
-[Explore the tradeoffs](out/native-frontier.html) · [Proof of the grid and bit minima](NATIVE_RECORDS.md) · [Download 659 examples](out/native-frontier.zip)
+[Interactive chart](out/native-frontier.html) · [Lower bounds](out/native-frontier-bounds.csv) · [659 paired examples](out/native-frontier.zip)
 
-We proved the smallest reachable grid and its minimum bit count
-for **all 160 starting versions and correction levels** in a
-two-reader model. Exactly 102 allow a smaller grid. The best
-area saving is **54.26%**, from 39-L to 25-L. That changes the
-side length from 173 modules to 117 before the quiet zone.
+**39-L → 25-L saves 54.26% of grid area**, from 173 to 117 modules
+per side before the quiet zone. That is the largest reduction in
+this two-reader model. The [grid and bit minima](NATIVE_RECORDS.md)
+are proved for all 160 starting versions and correction levels.
+Exactly 102 allow a smaller grid.
 
-For 39-L → 25-L, a 504-character example achieves the minimum of
-10,124 bits. A 503-character input needs only one extra bit.
-The shortest input at a three-character reader lead takes 498
-characters and 10,196 bits. These are different inputs. Each
-example preserves the text, raw C++ bytes and correction level
-when it changes encoding.
+For 39-L → 25-L the shortest input is **498 characters**. Each
+entry below is optimal even if one reader gets arbitrarily far
+ahead. These can be different inputs. Each comparison preserves
+Unicode text, raw C++ bytes and correction level between encodings.
 
-Two searches checked all 743 character limits between the shortest
-and minimum-bit examples. They agree on 659 distinct choices. These
-length comparisons allow the C++ reader to get three completed
-characters ahead of JavaScript. The grid and bit minima above hold
-even with unlimited lead.
-A [new bound](NATIVE_DEFICIT.md) puts the shortest input reaching 26-L
-from 40-L between 507 and 512 characters.
-A separate [counting proof](NATIVE_FRONTIER_COUNTS.md) settles 269
-of the 743 prices and six shortest lengths with unlimited lead.
+| Character limit | Minimum bits | Spare bits |
+|---:|---:|---:|
+| 498 | 10,196 | 12 |
+| 501 or 502 | 10,157 | 51 |
+| 503 | 10,125 | 83 |
+| 504 or more | 10,124 | 84 |
 
-The proof covers one Model 2 symbol, explicit character-set
-declarations and 13,977 eligible native cells. It does not establish
-a minimum for arbitrary QR content. Both Java controls change the
-middle dot. See [examples without it](out/native-lengths.html).
-Historical priority is unverified.
+## What the new bound proves
+
+For a shifted input of n characters at middle count widths, the
+saving is [at most 25n − 1,967 bits](NATIVE_GAIN.md). A verified
+89-character example saves exactly 258 bits. The shortest inputs
+that save a version are 82 characters at L, 84 at M, 83 at Q and
+84 at H. The proof checked 561,139,971 search labels.
+
+Two searches agree on all 743 tested character limits when the
+reader lead is at most three completed characters. The
+[unrestricted proof](NATIVE_FRONTIER_COUNTS.md) settles 641 of
+those prices and 63 of the 102 shortest lengths. The other
+lengths are within six characters of the known inputs. At 40-L
+the shortest input reaching 26-L is between 507 and 512 characters.
+
+## Scope
+
+Use one Model 2 symbol, explicit character-set declarations and
+13,977 eligible native cells. The readers are zxing-cpp 2.3.0
+Plain and @zxing/library 0.23.0. Both Java controls change the
+middle dot. The [no-dot study](NATIVE_STRICT_TEN.md) covers a
+smaller alphabet. General QR text and historical priority remain open.

@@ -105,12 +105,11 @@ def bounds(gain,deficit=True):
                 yield 'bits',e,v,u,size,low,price,joint(e,v,u,size,price-1,deficit)
 
 
-def verify(gain=0):
+def verify(gain=2074):
     if not __debug__:
         raise RuntimeError('Enable assertions')
     assert gain>=0 and (COVER,EXACT,WIDE_COVER,SHIFT_OVERHEAD)==(7482,63663,42113,1355)
-    if gain:
-        print('Conditional on unrestricted coverage below B',gain)
+    print('Certified strict B cutoff' if gain else 'Baseline ignoring B coverage',gain)
     buf = StringIO()
     out = writer(buf,lineterminator='\n')
     out.writerow(('measure','level','aligned_version','minimum_version','cell_limit',
@@ -143,12 +142,12 @@ def verify(gain=0):
     print('SHA256',sha256(data).hexdigest())
     if not gain:
         assert exact==(6,269,15,6)
-        BOUNDS.write_bytes(data)
     elif gain==2074:
         assert exact==(63,641,66,58)
+        BOUNDS.write_bytes(data)
 
 
 if __name__=='__main__':
     parser = ArgumentParser(description=__doc__)
-    parser.add_argument('--gain',type=int,default=0,help='Test a hypothetical strict B cutoff')
+    parser.add_argument('--gain',type=int,default=2074,choices=(0,2074),help='Use 0 to reproduce the previous bound')
     verify(**vars(parser.parse_args()))

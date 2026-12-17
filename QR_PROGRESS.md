@@ -23,6 +23,14 @@ settles every higher grid too. Exactly 102 of the 160 starts allow
 a smaller grid. A 40-L start can reach 26-L and the lowest possible
 price there is **10,475 bits**.
 
+The [sharp saving bound](NATIVE_GAIN.md) gives at most **25n − 1,967
+bits** saved at middle widths on a shifted input of n cells. A search
+over 561,139,971 labels shows the shortest version savings at L, M,
+Q and H take 82, 84, 83 and 84 cells respectively at any reader lead.
+It also [settles 641 of 743 prices](NATIVE_FRONTIER_COUNTS.md) and 63
+shortest lengths without a lead restriction. For the stricter alphabet
+[70 length minima](NATIVE_STRICT_TEN.md) are proved through lead three.
+
 The [new search](NATIVE_FLAG.md) checked 484,010,715 labels and
 closed the final 17 gaps. At 39-L the minimum is **10,124 bits** at
 25-L. At 39-M it is **8,206 bits** at 26-M. Requiring the 40-L
@@ -39,8 +47,8 @@ Each comparison preserves the exact text, bytes and level within its
 pair. Only the choice of example changes.
 
 [Counting ties](NATIVE_TIES.md) gives exact counts at unrestricted
-lead for 98 reductions, including 50 with a unique winner.
-[All 233 entries](out/native-ties.zip) include four cases where the
+lead for 101 reductions, including 52 with a unique winner.
+[All 233 entries](out/native-ties.zip) include one case where the
 count still depends on a lead limit. The two Java builds change
 the middle dot on these examples.
 

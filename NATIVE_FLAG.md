@@ -162,3 +162,16 @@ table](NATIVE_RECORDS.md) through version 27 and gives further
 restrictions on the higher starts.
 
     PYTHONPATH=.deps:. python3 -B native_flag.py --both 63663 646
+
+## Covering every wide-to-wide tie
+
+The [larger run](out/replay-native-flag-ties.txt) raises the strict
+E cutoff to 42,157. It checks 235,435,760 forward and 123,865,861
+reverse labels. No long reverse residual matches any of the
+280,234,771 crossing fingerprints. All 15 of the 268 short joins
+below the cutoff pass the history test. The least score remains
+41,360. There are 313 residuals below the new cutoff. Since the
+largest [tie ceiling](NATIVE_TIES.md) is 42,156, this also covers
+the winning inputs from 37-H, 39-H and 40-Q at any lead.
+
+    PYTHONPATH=.deps:. python3 -B native_flag.py --wide 42157 672

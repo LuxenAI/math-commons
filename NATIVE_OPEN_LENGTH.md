@@ -107,12 +107,11 @@ repriced at all three count widths and checked in both readers.
 
 The CSV distinguishes a length proof from a joint proof, which
 also settles the price at that length. For unrestricted lead we
-also test the [unrestricted cutoffs](NATIVE_FLAG.md) on
-43m − 18p, 5m − 2z and, for a wide destination, 27y − 11z.
-When any ceiling is strictly below the respective cutoff, all
-shifts lie in the earlier 629 residuals, a subset of this graph.
-Otherwise the length claim is limited to lead three. Historical
-priority is unverified.
+use the [three score cutoffs](NATIVE_FLAG.md) and the [B cutoff](NATIVE_GAIN.md)
+of 2,074. If these simple ceilings do not suffice, we also test
+the [joint count relaxation](NATIVE_FRONTIER_COUNTS.md). These checks
+prove 63 shortest lengths, including 62 joint results at any lead.
+Historical priority is unverified.
 
 ## Replay
 

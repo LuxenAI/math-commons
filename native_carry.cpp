@@ -1,5 +1,6 @@
 // Exact cut search with a stateful symbol price, on both ends of a native shift.
 #include <algorithm>
+#include <array>
 #include <cassert>
 #include <cstdint>
 #include <cstring>
@@ -291,6 +292,9 @@ void load_candidate(const char* path){
     cout<<"Candidate residuals "<<candidate.size()<<endl;
 }
 bool contained(const Q& q){
+#ifdef GAIN_COVER
+    return q.n<=3;
+#else
     if(q.n>3)return false;
     U x=U(q.p)<<48;
     for(int j=0;j<q.n;j++){
@@ -300,6 +304,7 @@ bool contained(const Q& q){
     U h=mix(x);
     return (member_filter[(h>>6)&255]&(U(1)<<(h&63))) &&
            binary_search(candidate.begin(),candidate.end(),x);
+#endif
 }
 #endif
 void check_contact(const Q& q,D suffix){
@@ -363,6 +368,38 @@ bool overlap(U h){
     return (possible[(h>>6)&(possible.size()-1)]&(1ULL<<(h&63))) && binary_search(cut.begin(),cut.end(),h);
 }
 #endif
+
+#ifdef GAIN_COVER
+// Lower bound the omitted join correction using the next cell and
+// every possible suffix label after its Hanzi page is resolved.
+using Row = array<I,4*K>;
+unordered_map<U,Row> outgoing;
+void prepare_outgoing() {
+ for(const auto& item:rules[0]){
+   auto& row=outgoing[item.first]; row.fill(0xffffffff);
+   bool seen[K]={};
+   for(auto a:item.second)for(int rest=0;rest<K;rest++){
+     I s=update_label[rest][a.k];
+     if(seen[s])continue;
+     seen[s]=true;
+     for(int j=1;j<K;j++)for(int f=0;f<4;f++){
+       if(L[j][f]==-999999999)continue;
+       D inc=L[j][f]-weight[0][s]+weight[j][s]-H[s][f];
+       assert(inc>=0 && inc<4294967295LL);
+       auto& entry=row[4*j+f];
+       entry=min<I>(entry,inc);
+     }
+   }
+ }
+}
+D lower_join(const Q& q){
+    auto it=outgoing.find(key(q.p,q.n?q.a[0]:0));
+    if(it==outgoing.end())return 0;
+    I inc=it->second[4*q.k+2*q.i+q.out()];
+    assert(inc<0xffffffff);
+    return inc;
+}
+#endif
 void reach(bool rev,D threshold){
     Store store;
     D limit=threshold-(rev?last_cost:0);
@@ -408,6 +445,9 @@ void reach(bool rev,D threshold){
                 assert(w>=0);
                 D cost=price+w;
                 D window=limit+(rev?-1:1)*bias(v);
+#ifdef GAIN_COVER
+                if(!rev)window-=lower_join(v);
+#endif
                 if(rev){
                     if(cost>=window || !possible_past(v))return;
                 }else if(!possible_future(v))return;
@@ -436,9 +476,15 @@ void reach(bool rev,D threshold){
 int main(int argc,char**argv){
     ios::sync_with_stdio(false);
 #ifdef COVER
+#ifdef GAIN_COVER
+    assert(argc==5 && string(argv[4])=="joins");
+    joins=true;
+    cout<<"Mark any lead above three"<<endl;
+#else
     assert(argc==6 && string(argv[4])=="joins");
     joins=true;
     load_candidate(argv[5]);
+#endif
 #else
     assert(argc==3 || argc==4 || argc==5);
     if(argc==5){
@@ -469,6 +515,9 @@ int main(int argc,char**argv){
 #ifdef TRIM_RIGHT
     static_assert(TRIM_RIGHT>0 && TRIM_RIGHT<PRICE_SCALE);
     target-=TRIM_RIGHT;
+#endif
+#ifdef GAIN_COVER
+    prepare_outgoing();
 #endif
     reach(false,stoll(argv[1])*PRICE_SCALE);
     if(joins){

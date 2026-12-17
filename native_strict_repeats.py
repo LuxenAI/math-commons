@@ -38,17 +38,17 @@ def strict():
             yield p,c,r,x,y,(z,e,m,w)
 
 
-def cover(rows):
+def cover(rows,*,ten=False):
     with TemporaryDirectory() as temp:
         temp = Path(temp)
         program,states = temp/'cut',temp/'residuals'
         run(['g++','-O3','-std=c++17',ROOT/'native_strict_repeats.cpp','-o',program],check=True)
         data = ''.join(f'{p} {c} {r} {x} {y} {e} {m}\n'
                        for p,c,r,x,y,(_,e,m,_) in rows)
-        log = check_output([program,states],text=True,input=data)
+        log = check_output([program,states]+(['ten'] if ten else []),text=True,input=data)
         print(log,end='')
         found = {tuple(map(int,line.split())) for line in states.read_text().splitlines()}
-        assert len(found)==17477 and (0,177) in found and (0,) in found
+        assert len(found)==(296571 if ten else 17477) and (0,177) in found and (0,) in found
         return found
 
 
@@ -68,7 +68,8 @@ def graph(rows,allowed):
             if v in allowed:
                 adj[q].append((v,cell))
         adj[q].sort()
-    assert not adj[(0,)] and sum(map(len,adj.values()))==50852
+    ten = len(allowed)==296571
+    assert not adj[(0,)] and (ten or sum(map(len,adj.values()))==50852)
     states = [((-1,),0,0)]
     index = {states[0]:0}
     edges = []
@@ -84,7 +85,8 @@ def graph(rows,allowed):
                 states.append(key)
             y = 13+12*(a!=e)+(16+4*(m==13))*((a,b)!=(e,m))
             edges.append((u,index[key],int(b==m),y,cell))
-    assert len(states)==50853 and len(edges)==149626 and len(ends)==1
+    assert len(ends)==1
+    assert (len(states),len(edges))==((867504,2555458) if ten else (50853,149626))
     return len(states),ends[0],edges
 
 

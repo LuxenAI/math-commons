@@ -9,7 +9,8 @@ cells**. The attaining example costs 22,508 bits when aligned and
 at lead four saves five versions in one fewer cell, from 39-L to 34-L.
 The length bound proved here applies only through lead two.
 A [separate repeat count](NATIVE_STRICT_REPEATS.md) extends 64 of
-the 97 row minima to lead three.
+the 97 row minima to lead three. A [ten-repeat proof](NATIVE_STRICT_TEN.md)
+raises that to 70 lengths and also settles 65 prices at those lengths.
 
 For each of the [97 starts allowing a reduction](NATIVE_STRICT_PEAK.md)
 at this lead, fix the smallest destination. Minimize cell count, then

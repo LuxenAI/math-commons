@@ -106,7 +106,7 @@ def verify():
         digest.update(f'{value}\n'.encode('ascii'))
     for kind,values in results.items():
         print(kind,'checks',len(values),'largest B',max(values),
-              'exact',sum(t<0 for t in values),'conditional at 2074',sum(t<2074 for t in values))
+              'exact',sum(t<0 for t in values),'with proved B cutoff 2074',sum(t<2074 for t in values))
     print('Proposal scores SHA256',digest.hexdigest())
     assert digest.hexdigest()=='acc349b2c80b7e5aaa12da19efe3602f9c2993fbff9ed1a56dbd2aa7d7567a0f'
 

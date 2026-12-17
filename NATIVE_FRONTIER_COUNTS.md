@@ -3,8 +3,8 @@
 [Bounds for 845 questions](out/native-frontier-bounds.csv) · [Forward calculation](out/replay-native-frontier-counts.txt) · [Examples](out/native-frontier.zip)
 
 With **no limit on reader lead**, the integer tests below prove
-**269 of 743** minimum bit counts and **6 of 102** shortest lengths.
-In 15 reductions every price at the listed limits is exact. Six of
+**641 of 743** minimum bit counts and **63 of 102** shortest lengths.
+In 66 reductions every price at the listed limits is exact. 58 of
 these also have a proved first feasible length. For example, reaching
 28-H from 39-H takes at least 227 characters. At that limit it costs
 at least 5,287 bits. Allowing 228 characters lowers the exact minimum
@@ -20,13 +20,13 @@ the fewest cells that reach the minimum destination.
 | Reduction | Cell limit | Lower bound in bits | Attained bits |
 |---|---:|---:|---:|
 | 12-L → 11-L | 82 | 2,574 | 2,574 |
-| 34-L → 23-L | 379 | 8,125 | 8,745 |
-| 39-L → 25-L | 498 | 10,144 | 10,196 |
+| 34-L → 23-L | 379 | 8,423 | 8,745 |
+| 39-L → 25-L | 498 | 10,196 | 10,196 |
 | 39-L → 25-L | 503 | 10,125 | 10,125 |
 | 39-L → 25-L | 504 | 10,124 | 10,124 |
 
 The attained values come from the [lead-three frontier](NATIVE_FRONTIER.md).
-A gap leaves an open question. In particular, the 620-bit gap at
+A gap leaves an open question. In particular, the 322-bit gap at
 34-L is an upper bound on any further saving at that limit. Historical
 priority for this derivation is unverified.
 
@@ -80,7 +80,7 @@ u ≤ 26, W ≤ y otherwise. In addition,
 The [deficit proof](NATIVE_DEFICIT.md) requires at least two aligned
 merges and P ≤ 43n − 270. Equivalently r ≥ ceil((Z + 270 − 43n)/2).
 Since 45n − Z is divisible by four, Z ≤ 45n − 276 follows as well.
-These constraints raise 92 unrestricted length floors. The [replay](out/replay-native-frontier-counts.txt)
+These constraints raise 92 length floors before the B test and eight after it. The [replay](out/replay-native-frontier-counts.txt)
 reruns the calculation with both switched off for comparison.
 
 The [forced ending](NATIVE_RUN_FLOOR.md) contains 比亥 on assignment
@@ -120,17 +120,23 @@ attained value, whichever comes first. The last price in each row
 already has an [unrestricted proof](NATIVE_RECORDS.md) and is a valid
 starting lower bound. A surviving integer tuple need not be readable.
 
-The optional [sensitivity calculation](out/replay-native-frontier-conditional.txt)
-asks what would follow if all shifts with B below 2,074 stayed at
-lead three. It requires B ≥ 2,074 in a competing improvement.
-Superadditivity follows as for D, with B ≥ 25 per aligned cell.
-That calculation alone does not certify its premise. The main CSV
-uses only the three proved cutoffs above.
+The [unrestricted B search](NATIVE_GAIN.md) proved every shift below
+2,074 stays within lead three. By superadditivity of B, a strict
+improvement needs B ≥ 2,074 for the whole plan. This gives the
+reported bounds. At 39-L the exact prices from 498 through 504 cells
+are 10,196, 10,183, 10,170, 10,157, 10,157, 10,125 and 10,124 bits.
+At 40-L the interval for 512 cells is 10,760–10,888 bits.
+
+The [baseline](out/replay-native-frontier-baseline.txt) uses only D,
+A and E for coverage. It proves 269 prices and six lengths. Adding
+B reduces the sum of the 743 interval widths from 52,493 to 5,073
+bits. Each interval is a separate optimization. The sum measures
+remaining uncertainty across the table.
 
 With the [pinned dependencies](CORE_ORDER.md#replay) run
 
     PYTHONPATH=.deps:. python3 -B native_frontier_counts.py
-    PYTHONPATH=.deps:. python3 -B native_frontier_counts.py --gain 2074
+    PYTHONPATH=.deps:. python3 -B native_frontier_counts.py --gain 0
 
 ## Independent inverse sweep
 
