@@ -110,8 +110,10 @@ def verify(extended=False):
     if extended:
         from parallel_eleven import TARGETS
         families['eleven'] = TARGETS
+        from parallel_limit import TARGETS as LIMIT
+        families['limit'] = LIMIT
         filename = 'parallel_extended.json'
-        expected = (31,184,30,27,5520,30)
+        expected = (31,184,42,27,5520,30)
     else:
         filename = 'parallel_counts.json'
         expected = (30,174,25,25,2958,17)

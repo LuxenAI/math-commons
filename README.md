@@ -1,9 +1,17 @@
 # QR optimization lab
 
-The [eleven-version reduction](PARALLEL_ELEVEN.md) takes a synthetic
-820-byte input from [40-L](out/parallel-eleven/light-old.png) to
-[29-L](out/parallel-eleven/light-new.png). The new grid uses 43.54%
-less area. A shared lower bound certifies exact bit prices for 30 inputs.
+An [824-byte synthetic input](out/parallel-limit/fill-input.txt)
+moves from [40-L](out/parallel-limit/fill-old.png) to
+[29-L](out/parallel-limit/fill-new.png), saving **43.54%** of grid
+area. It meets the [sharp 9,449-bit threshold](PARALLEL_LIMIT.md)
+with both text and raw bytes fixed. A separate [822-byte example](out/parallel-limit/short-input.txt)
+takes 12,805 bits, 557 above 28-L. Both pinned readers pass, while
+two Java versions reject both encodings.
+
+The [central alignment bound](CORE.md) proves why the isolated
+parallel-sign change needs at least 49 Unicode scalars in the declared
+word model. The [shared certificate](PARALLEL_ELEVEN.md) now verifies
+42 exact prices. Use the [replay instructions](PARALLEL_LIMIT.md#replay).
 
 **[Ten versions smaller with fixed text and bytes](PARALLEL_TEN.md)**
 

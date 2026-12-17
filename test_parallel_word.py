@@ -110,3 +110,23 @@ class CountCertificate(TestCase):
                 self.assertEqual(byte-kanji,7)
         self.assertEqual(TARGETS['six'][3],capacity(29,'L')+1)
         self.assertEqual(TARGETS['light'][4],capacity(29,'L')-30)
+
+    def test_exact_transition_window(self):
+        from optimize import capacity
+        from parallel_nine import example
+        from parallel_limit import TARGETS
+        top = capacity(29,'L')
+        threshold = capacity(39,'L')+1
+        self.assertEqual(threshold-top,9449)
+        keys = ['fill',*[f'window{i}' for i in range(1,7)],'boundary']
+        for spare,tag in enumerate(keys):
+            n,size,old,byte,kanji = TARGETS[tag]
+            with self.subTest(tag=tag):
+                t,r = example(tag,'parallel_limit.json')
+                self.assertEqual((len(t),len(r)),(n,size))
+                self.assertEqual((old,kanji),(threshold,top-spare))
+                self.assertEqual(byte-kanji,7)
+                self.assertEqual(byte>top,spare<7)
+        t,r = example('earlier','parallel_limit.json')
+        self.assertEqual(example('digits','parallel_limit.json'),(t+'314159',r+b'314159'))
+        self.assertEqual(TARGETS['short'][4]-capacity(28,'L'),557)
