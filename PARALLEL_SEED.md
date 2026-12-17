@@ -1,17 +1,17 @@
-# A 12,617-bit example and a 369-bit gap to version 28-L
+# A 12,605-bit example and a 357-bit gap to version 28-L
 
-The [678-scalar input](out/parallel-seed/lift-input.txt) requires
-[40-L](out/parallel-seed/lift-old.png) with the earlier optimizer
-and [29-L](out/parallel-seed/lift-new.png) with the opt-in optimizer.
-Both readers return the same text and level, and zxing-cpp returns
-exactly the same 823 bytes. The grid shrinks from 177 × 177 to
-133 × 133, saving **43.54%** of its area before the quiet zone.
+The [685-scalar input](out/parallel-seed/splice-input.txt) requires
+[40-L](out/parallel-seed/splice-old.png) with the earlier optimizer
+and [29-L](out/parallel-seed/splice-new.png) with the opt-in optimizer.
+Both required readers return the same text and level, and zxing-cpp
+returns exactly the same 829 bytes. The grid shrinks from 177 × 177
+to 133 × 133, saving **43.54%** of its area before the quiet zone.
 
-The unpadded price drops from 22,497 to **12,617 bits**. The saving
-is 9,880 bits. This earlier route misses 39-L by one bit. The new
-route has 431 bits free in 29-L, but 28-L holds just 12,248 bits.
-The exact per-input bound rules out another 369-bit reduction on
-this instance under the stated decoder contract.
+The unpadded price drops from 22,520 to **12,605 bits**, a saving of
+9,915 bits. The earlier route exceeds 39-L by 24 bits. The new route
+has 443 bits free in 29-L. Version 28-L holds just 12,248 bits.
+The exact per-input lower bound rules out saving the remaining 357
+bits on this input under the stated decoder contract.
 
 | Fixed input | Earlier minimum | Marked Byte | Marked Kanji | Local JS lower bound |
 |---|---:|---:|---:|---:|
@@ -22,6 +22,7 @@ this instance under the stated decoder contract.
 | [680 scalars](out/parallel-seed/trim-input.txt) | 22,515 | 12,687 | 12,680 | 12,589 |
 | [687 scalars, 831 bytes](out/parallel-seed/merged-input.txt) | 22,536 | 12,628 | 12,621 | 12,516 |
 | [678 scalars, 823 bytes](out/parallel-seed/lift-input.txt) | 22,497 | 12,624 | 12,617 | 12,515 |
+| [685 scalars, 829 bytes](out/parallel-seed/splice-input.txt) | 22,520 | 12,612 | 12,605 | 12,500 |
 
 These are synthetic inputs. Each row fixes the text, bytes and level
 for every encoder. The first two rows happen to have **identical raw bytes**.
@@ -44,7 +45,7 @@ to share a mode or assignment. After joining the two sides to the
 49-scalar core, replacing two neighboring words by an alternative
 spelling gave the second input.
 
-For the final five cases, the alternative spelling of the core occupies
+For the final six cases, the alternative spelling of the core occupies
 91 bytes, down from 94 in the first two cases. The suffix search varied
 the spellings of the same 49 characters, including more two-byte options,
 then selected matching prefix and suffix paths. The fourth row starts with ط.
@@ -56,18 +57,45 @@ price by 32 bits, to 12,319, so a different suffix costing just
 6,800 bits can now keep the earlier route above 39-L. This gives
 the fifth case.
 
-The last two cases come from allowing a pair of adjacent bytes on the
+The last three cases come from allowing a pair of adjacent bytes on the
 earlier path to change together during the suffix search. The sixth
-case combines a 5,864-bit prefix with 6,757 remaining bits. The last
-one spends less on the prefix and more on the suffix. The construction
+case combines a 5,864-bit prefix with 6,757 remaining bits. The seventh
+spends less on the prefix and more on the suffix. The construction
 search is heuristic. Each comparison uses the same input throughout.
+
+## Reproducing the final prefix change
+
+The last row improves on the sixth by 16 bits on each route. It
+keeps the 49-scalar core and the whole suffix. Replacing two adjacent
+branches across three generations shortens the prefix from 369 bytes
+to 367. The search tracks the byte positions of both spellings at
+every branch. The alternative has the same unmatched 94 bytes after
+the prefix, which permits reusing the suffix without modification.
+
+Apply all replacements simultaneously at zero-based offsets of the
+[831-byte source](out/parallel-seed/merged-input.txt). The right
+endpoint is excluded.
+
+| Sequence | Interval | Original | Replacement |
+|---|---|---|---|
+| Text | [62,64) | Ýą | Ũš |
+| Text | [102,107) | ЧџГќў | ×źÝą |
+| Text | [168,170) | Сћ | ў |
+| Bytes | [104,107) | C3 9D A2 | DD B9 |
+| Bytes | [168,170) | D1 9E | A2 |
+
+The [checker](parallel_seed.py) verifies the edit and re-prices the
+complete symbols. The competing prefix prices are now 12,159 and
+5,848 bits. Adding the same 6,757-bit suffix gives 12,605. Compared
+with the seventh row this is 12 bits less on a different input.
+The grid remains 29-L.
 
 The [price check](parallel_seed.py) is exhaustive per fixed input
 under the [reader model and three event classes](PARALLEL_TEN.md).
 It excludes an undeclared stream and prices all three count widths
-independently. The two directions agree on [all 63 prices](out/replay-parallel-seed.txt).
+independently. The two directions agree on [all 72 prices](out/replay-parallel-seed.txt).
 The [earlier 31 weights](parallel_extended.json) certify the first
-five rows. On each of the final two rows they fall seven bits short.
+five rows. On each of the final three rows they fall seven bits short.
 
 ## A sharp increase in the required weight
 
@@ -80,8 +108,8 @@ cost on the relaxed graph gives a lower bound.
 
 Give Cyrillic е (U+0435) weight −7, preserving every other weight.
 The [new certificate](parallel_merged.json) now gives the exact
-wide price on all 49 fixed pairs. For example the last unweighted
-bound of 12,515 rises first to 12,610 and then to 12,617.
+wide price on all 50 fixed pairs. For example the last unweighted
+bound of 12,500 rises first to 12,598 and then to 12,605.
 The total absolute weight is **191**, up from 184 on the original
 [42 inputs](PARALLEL_LIMIT.md).
 
@@ -98,8 +126,8 @@ The [independent replay](out/replay-parallel-merged.txt) uses integer
 arithmetic and needs no optimization library. Historical priority is
 unverified.
 
-Both required readers passed all 35 images. Six out of eight tested
-reader versions passed the 21 selected comparisons. Java ZXing 2.3.0
+Both required readers passed all 40 images. Six out of eight tested
+reader versions passed the 24 selected comparisons. Java ZXing 2.3.0
 and 3.5.3 returned FormatException even for the earlier images.
 The [compatibility log](out/replay-reader-seed.txt) covers rendered
 matrices. Camera performance is unmeasured.

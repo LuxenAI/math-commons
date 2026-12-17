@@ -18,6 +18,7 @@ TARGETS = {
     'trim': (680,819,22515,12687,12680),
     'merged': (687,831,22536,12628,12621),
     'lift': (678,823,22497,12624,12617),
+    'splice': (685,829,22520,12612,12605),
 }
 
 
@@ -36,7 +37,21 @@ def prefix_bits(label,route,size):
     raise AssertionError('Prefix exceeds the route')
 
 
+def verify_splice():
+    # All coordinates refer to the original 831-byte example.
+    t,r = example('merged','parallel_seed.json')
+    assert (t[62:64],t[102:107],t[168:170])==('Ýą','ЧџГќў','Сћ')
+    assert r[104:107].hex()=='c39da2' and r[168:170].hex()=='d19e'
+    u = t[:62]+'Ũš'+t[64:102]+'×źÝą'+t[107:168]+'ў'+t[170:]
+    q = r[:104]+bytes.fromhex('ddb9')+r[107:168]+bytes.fromhex('a2')+r[170:]
+    assert (u,q)==example('splice','parallel_seed.json')
+    assert (u[367:],q[367:])==(t[369:],r[369:])
+    assert TARGETS['splice'][2]==TARGETS['merged'][2]-16
+    assert TARGETS['splice'][-1]==TARGETS['merged'][-1]-16
+
+
 def verify():
+    verify_splice()
     OUT.mkdir(parents=True,exist_ok=True)
     data = {k:check(k,TARGETS,29,OUT,'parallel_seed.json') for k in TARGETS}
     (OUT/'prices.json').write_text(json.dumps(data,indent=2)+'\n')
@@ -55,26 +70,29 @@ def verify():
     assert TARGETS['merged'][-1]-capacity(28,'L')==373
     assert TARGETS['lift'][2]==capacity(39,'L')+1
     assert TARGETS['lift'][-1]-capacity(28,'L')==369
+    assert TARGETS['splice'][-1]-capacity(28,'L')==357
     new_weights = {**weights,chr(0x435):-7}
     for label in TARGETS:
         text,r = example(label,'parallel_seed.json')
-        assert text[0]==('ط' if label in ('long','trim','merged','lift') else 'ظ')
+        assert text[0]==('ط' if label in ('long','trim','merged','lift','splice') else 'ظ')
         blocks = eci_blocks(text,r,live_scalar_graph(text,r))
         edges = graph(text,r,blocks)
         goal = len(r),len(text)
         price = minimum(edges,goal,weights)
-        # The earlier 31 weights leave a seven-bit gap on both new cases.
-        assert TARGETS[label][-1]-price==(7 if label in ('merged','lift') else 0)
+        # The earlier 31 weights leave a seven-bit gap on the last three cases.
+        assert TARGETS[label][-1]-price==(7 if label in ('merged','lift','splice') else 0)
         stronger = minimum(edges,goal,new_weights)
         assert stronger==TARGETS[label][-1]
         print(label,'local JS',minimum(edges,goal,{}),'original',price,'with U+0435',stronger)
-    for tag,prior,total in [('long',12287,12684),('trim',12319,12680),('merged',12175,12621)]:
-        source = json.loads(Path(__file__).with_name('parallel_seed.json').read_text())
-        n = len(bytes.fromhex(source['cases'][tag]['left']))
-        assert n==(369 if tag=='merged' else 371) and prefix_bits(tag,'without',n+94)==prior
+    prefixes = [('long',371,12287,5880),('trim',371,12319,5880),
+                ('merged',369,12175,5864),('splice',367,12159,5848)]
+    source = json.loads(Path(__file__).with_name('parallel_seed.json').read_text())
+    for tag,n,prior,expected in prefixes:
+        assert len(bytes.fromhex(source['cases'][tag]['left']))==n
+        assert prefix_bits(tag,'without',n+94)==prior
         cost = prefix_bits(tag,'kanji',n)
-        assert cost==(5864 if tag=='merged' else 5880)
-        print(tag,'earlier prefix',prior,'new split',cost,total-cost)
+        assert cost==expected
+        print(tag,'earlier prefix',prior,'new split',cost,TARGETS[tag][-1]-cost)
     backward(OUT)
 
 

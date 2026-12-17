@@ -28,7 +28,7 @@ The area comparison counts the symbol grid without the quiet zone.
 | H | [66](out/core-double/66.txt) | [17-H](out/core-double/66-H-0.png) | [16-H](out/core-double/66-H-3.png) | 2,038 → 2,020 | 9.19% |
 
 The comparison constrains the two ∥ spellings. The opt-in encoder
-already allows the Kanji spelling. No improvement over the 12,617-bit
+already allows the Kanji spelling. No improvement over the 12,605-bit
 large-input result is implied.
 
 ## Exact prices of the six fixed inputs
