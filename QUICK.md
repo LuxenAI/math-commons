@@ -51,9 +51,15 @@ bound using the same header widths. False means the corresponding
 question is unresolved. The proof code excludes U+FEFF.
 
 The lower bound counts six character classes and also prices every
-aligned segment using fractional bits until the segment closes. For
+aligned segment using fractional bits until the segment closes. It checks
+each inferred Byte encoding locally and across the full message. For
 the default route it allows differing reader boundaries under the
 lab model. No historical priority is claimed.
+
+In the synthetic repair-L example, placing one Kanji character inside
+the preceding Byte segment is enough to make both readers recognize
+Shift JIS. This takes 27-L instead of 36-L for the best aligned encoding
+without inferred Shift JIS. The bytes in the two PNGs differ.
 
 Run `python3 -m unittest -v test_text_qr` for short regressions and
 `python3 check_guess_state.py` for the guessed-encoding checks.

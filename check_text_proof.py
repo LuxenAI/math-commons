@@ -5,6 +5,7 @@ from random import Random
 from tempfile import TemporaryDirectory
 
 import free_floor
+import guess_floor
 import text_proof
 from check_text_qr import CASES, EXAMPLES
 from text_qr import first
@@ -21,7 +22,7 @@ def check_alignments():
     for text in texts:
         implicit,declared = free_floor.aligned(text)
         for band in range(3):
-            e,d = text_proof.aligned(text,band)
+            e,d = guess_floor.aligned(text,band)
             assert e=={page:price[band] for page,price in implicit.items()}
             assert d==declared[band]
     print('Fractional vs complete segment prices',len(texts)*3,flush=True)
@@ -54,11 +55,11 @@ def verify():
     print('Record H',qr.version,qr.plan.bits,'version and bits proved',flush=True)
 
     with TemporaryDirectory() as tmp:
-        for text,e,v_proved in [('£aaaaaa','H',False),('ｶ'+'a'*10,'Q',True)]:
+        for text,e,bits in [('£aaaaaa','H',76),('ｶ'+'a'*10,'Q',112)]:
             qr = first(text,e)
             doc = text_proof.record(text,e,False,qr)
-            assert doc['version_proved']==v_proved and not doc['bits_proved_in_band']
-            print('Relaxation gap',repr(text),'version proved',v_proved,'bits unresolved')
+            assert doc['version_proved'] and doc['bits_proved_in_band'] and doc['bits']==bits
+            print('Guess gap closed',repr(text),'version',qr.version,'bits',bits)
         path = Path(tmp)/'report.json'
         png = path.with_suffix('.png')
         for changed in (True,False):

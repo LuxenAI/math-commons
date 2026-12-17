@@ -9,7 +9,7 @@ from zipfile import ZipFile, ZIP_DEFLATED
 
 FILES = """
 QUICK.md requirements.txt package-lock.json package.json read.js
-text_qr.py text_classes.py text_bounds.py text_proof.py free_floor.py
+text_qr.py text_classes.py text_bounds.py text_proof.py free_floor.py guess_floor.py
 emit.py guess.py guess_state.py mappings.py optimize.py
 test_text_qr.py utf8_floor.py check_guess_state.py
 """.split()
@@ -29,6 +29,8 @@ def build(dst):
                 z.write(item,'examples/'+item.name)
         for name in ('thai.png','thai.json','thai-utf8.png'):
             z.write(ROOT/'out/record-counts'/name,'examples/'+name)
+        for name in ('L.png','L.json','L-control.png'):
+            z.write(ROOT/'out/shift-repair'/name,'examples/repair-'+name)
         for label in ('station','url','hello','address','museum'):
             name = label+'-utf8.png'
             z.write(ROOT/'out/text-qr'/name,'examples/'+name)

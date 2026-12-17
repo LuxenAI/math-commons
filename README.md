@@ -1,5 +1,8 @@
 # QR optimization lab
 
+The [guess-sensitive proof](GUESS_REPAIR.md) certifies up to nine
+versions of savings from inferring Shift JIS at the right boundary.
+
 An original [Thai book-exchange notice](out/record-counts/thai.png)
 fills 20-H exactly, down from 39-H. The [classification](RECORD_COUNTS.md)
 shows which 380–382 character strings can achieve this drop.
@@ -7,6 +10,7 @@ shows which 380–382 character strings can achieve this drop.
 Start with the [quick guide](QUICK.md) and [size certificate](TEXT_PROOF.md).
 After generating the [proof examples](check_text_proof.py) and
 [declared comparisons](declared_text.py), follow the [record replay](RECORD_COUNTS.md) and run
+`python3 -B shift_repair.py` before
 `python3 -B package_text.py qr-text.zip` to build and verify the
 compact distribution. See the [extraction test](out/replay-package-text.txt).
 

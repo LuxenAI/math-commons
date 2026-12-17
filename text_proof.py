@@ -5,32 +5,10 @@ import json
 from pathlib import Path
 
 import emit
-from free_floor import INF, ROOTS, SET, WIDTH, body_floor, choices
+from free_floor import body_floor
+from guess_floor import price
 from optimize import band_of, capacity
 from text_classes import classes, minimum
-
-
-def aligned(text,band):
-    """Whole-segment minimum with rounding postponed until the segment closes."""
-    pages = (0,)+tuple(sorted(SET))
-    # Fractional costs in sixths of a bit, exact for every packing group.
-    header = {m:6*(4+4*(m==13)+w[band]) for m,w in WIDTH.items()}
-    rate = {1:20,2:33,4:48,8:78,13:78}
-    opened = {}
-    closed = dict.fromkeys(ROOTS+(0,),0)
-    switch = 12
-    for c in text:
-        nxt = {}
-        ends = {}
-        for p in ROOTS+pages:
-            enter = min(closed.get(p,INF),switch if p>0 else INF)
-            for m,n in choices(c,p).items():
-                price = min(opened.get((p,m),6*INF),6*enter+header[m])+n*rate[m]
-                nxt[p,m] = price
-                ends[p] = min(ends.get(p,INF),(price+5)//6)
-        opened,closed = nxt,ends
-        switch = 12+min(closed.get(p,INF) for p in pages)
-    return {e:closed.get(e,INF) for e in ROOTS},min(closed.get(p,INF) for p in SET)
 
 
 def floors(text,declared=False):
@@ -42,13 +20,12 @@ def floors(text,declared=False):
     payload = sum(map(body_floor,text)) if diverge else None
     rows = []
     for band in range(3):
-        implicit,explicit = aligned(text,band)
-        base = min(explicit,implicit[-3] if declared else min(implicit.values()))
+        base = price(text,band,declared)
         differing = payload+14*(12+(12,14,16)[band]) if diverge else None
         simple = minimum(counts,band,declared)[0]
         low = max(simple,min(base,differing) if diverge else base)
         rows.append({'versions':('1-9','10-26','27-40')[band],
-                     'count_floor':simple,'aligned_floor':base if base<INF else None,
+                     'count_floor':simple,'aligned_floor':base,
                      'different_boundaries_floor':differing,'lower_bits':low})
     return rows
 
