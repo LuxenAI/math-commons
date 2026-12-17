@@ -5,7 +5,9 @@ block consisting of `81 61` while C++ has completed one more scalar
 than JS. Impose one further condition. Across the entire core, the
 maximum completed lead must equal **three**. There is no length limit.
 The [minimum length](CORE_TRIPLE_LENGTH.md) is 78 scalars.
-These price bounds minimize over every admissible text and byte pair.
+At this length the [minimum price](CORE_TRIPLE_PRICE.md) rises to
+2,554 bits at middle widths. This raises the H minimum to 19-H.
+The table minimizes over every admissible text and byte pair of any length.
 
 | Count widths | Exact minimum at peak two | Exact minimum at peak three | Extra bits |
 |---|---:|---:|---:|

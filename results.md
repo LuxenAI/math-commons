@@ -12,6 +12,8 @@ At [peak lead exactly three](CORE_THREE.md), the minimum versions
 are **11-L, 13-M, 16-Q and 18-H**. One witness attains all four
 bounds and the exact band minima of **2,283, 2,419 and 2,499 bits**.
 The [shortest text](CORE_TRIPLE_LENGTH.md) has 78 scalars.
+At this length the [minimum price](CORE_TRIPLE_PRICE.md) rises to
+2,554 bits at middle widths. This raises the H minimum to 19-H.
 A different witness fills 11-L exactly and saves one version at both
 L and Q with one isolated Kanji switch.
 

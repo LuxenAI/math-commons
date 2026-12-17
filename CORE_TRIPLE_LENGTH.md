@@ -21,8 +21,8 @@ It makes no claim about larger peaks or historical priority.
 
 Both witnesses have the required event at zero-based position eight.
 Each price is the unpadded cost of the indicated segmentation.
-These examples establish attainment of the length bound. They do not
-give an exact bit minimum at that length.
+The [separate bit proof](CORE_TRIPLE_PRICE.md) shows that the compact
+spelling also attains both the middle and wide bit minima at this length.
 
 The [peak-three price bounds](CORE_THREE.md) exclude every smaller
 version at the following three correction levels, even with unrestricted
@@ -34,7 +34,8 @@ length. One 78-scalar input attains all three version minima as well.
 | M | 2,320 | [13-M](out/core-triple-length/compact-M.png) | 2,672 | 118 |
 | Q | 2,360 | [16-Q](out/core-triple-length/compact-Q.png) | 2,600 | 46 |
 
-Whether 18-H also suffices at 78 scalars remains open here.
+The [price calculation at 78 scalars](CORE_TRIPLE_PRICE.md) shows
+that 18-H falls 50 bits short and 19-H suffices.
 
 ## Splitting at the isolated event
 
