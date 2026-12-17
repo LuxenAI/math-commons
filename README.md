@@ -4,8 +4,8 @@ An [824-byte synthetic input](out/parallel-limit/fill-input.txt)
 moves from [40-L](out/parallel-limit/fill-old.png) to
 [29-L](out/parallel-limit/fill-new.png), saving **43.54%** of grid
 area. It meets the [sharp 9,449-bit threshold](PARALLEL_LIMIT.md)
-with both text and raw bytes fixed. A separate [829-byte example](PARALLEL_SEED.md)
-takes 12,684 bits, 436 above 28-L. Both pinned readers pass, while
+with both text and raw bytes fixed. A separate [819-byte example](PARALLEL_SEED.md)
+takes 12,680 bits, 432 above 28-L. Both pinned readers pass, while
 two Java versions reject both encodings.
 
 The [ordered queue proof](CORE_ORDER.md) shows that the isolated
@@ -27,8 +27,8 @@ Two Java ZXing versions return a different character on this family.
 The [prefix proof](CORE_JAVA.md) rules out fixing that mismatch through
 segmentation alone under the tested settings.
 
-The [shared certificate](PARALLEL_ELEVEN.md) plus the four new inputs verify
-46 exact prices. Use the [replay instructions](PARALLEL_LIMIT.md#replay).
+The [shared certificate](PARALLEL_ELEVEN.md) plus the five new inputs verify
+47 exact prices. Use the [replay instructions](PARALLEL_LIMIT.md#replay).
 
 **[Ten versions smaller with fixed text and bytes](PARALLEL_TEN.md)**
 
