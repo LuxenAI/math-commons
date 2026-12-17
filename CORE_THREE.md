@@ -7,6 +7,8 @@ maximum completed lead must equal **three**. There is no length limit.
 The [minimum length](CORE_TRIPLE_LENGTH.md) is 78 scalars.
 At this length the [minimum price](CORE_TRIPLE_PRICE.md) rises to
 2,554 bits at middle widths. This raises the H minimum to 19-H.
+The [first 18-H fit](CORE_TRIPLE_CURVE.md) is at 84 scalars.
+At 83 scalars the lower bound exceeds capacity by six bits.
 The table minimizes over every admissible text and byte pair of any length.
 
 | Count widths | Exact minimum at peak two | Exact minimum at peak three | Extra bits |

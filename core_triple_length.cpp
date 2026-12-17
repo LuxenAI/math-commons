@@ -74,15 +74,15 @@ struct Graph {
         return out;
     }
 
-    template<class F> void next(U64 state, bool reverse, F offer) {
+    template<class F> void next(U64 state, bool reverse, F offer, bool loops=false) {
         U64 q = state & QUEUE;
         U16 p = prefix(state);
         int n = width(q);
-        if (!p && n>1) {
+        if (!p && (n>1 || (loops && n))) {
             int b = 16*(n-1);
             U64 r = reverse ? (q>>b) | ((q & ((U64(1)<<b)-1))<<16)
                             : (q>>16) | (U64(U16(q))<<b);
-            if (q!=r)
+            if (loops || q!=r)
                 offer(r);
         }
         if (!reverse) {
@@ -160,6 +160,8 @@ struct Search {
     int best = INF;
     std::unordered_set<U64> meetings[2];
     U64 target = 0, suffix = 0;
+    // Optional collection of every compatible cut for exact-length pricing.
+    std::unordered_set<U64>* contacts = nullptr;
 
     Search(int lg, Supply f, const U32* data, int n)
         : front(lg), back(lg), g(f,data,n) {}
@@ -188,6 +190,8 @@ struct Search {
             if (!((key | b) & FLAG))
                 continue;
             int n = back.cost(b);
+            if (contacts && n<INF)
+                contacts[bool(b & FLAG)].insert(key);
             if (n+d<best) {
                 target = key;
                 suffix = b;

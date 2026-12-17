@@ -37,6 +37,8 @@ all four of the following bounds.
 
 These bounds concern this core model and the pinned readers.
 Historical priority is unverified.
+The [first 18-H fit](CORE_TRIPLE_CURVE.md) is at 84 scalars.
+At 83 scalars the lower bound exceeds capacity by six bits.
 
 ## Enumerating all shortest routes
 
