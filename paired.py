@@ -36,12 +36,15 @@ def declared(text,raw,band):
     return _search(text,raw,band)
 
 
-def _search(text,raw,band,starts=None):
+def _search(text,raw,band,starts=None,*,spellings=None):
     """Search from the original root or from completed undeclared prefixes."""
     if not text or not isinstance(raw,bytes) or not all(map(clean,text)) or '\ufffd' in text:
         raise ValueError('Expected clean, nonempty Unicode without U+FFFD and prescribed bytes')
     if band not in range(3):
         raise ValueError
+
+    if spellings is None:
+        spellings = js_options
 
     @cache
     def pages(q,i):
@@ -77,7 +80,7 @@ def _search(text,raw,band,starts=None):
             row[j,j,j,0,0,0] = starts[j]
         nxt = {}
         leaders = {}
-        byte,universal = js_options(c)
+        byte,universal = spellings(c)
         limit = len(raw)-len(text)+j+1
         for (p,q,i,prev,last,r),(cost,link) in row.items():
             if p == q:
@@ -184,7 +187,7 @@ def first(text,raw,level):
     return _first(text,raw,level)
 
 
-def _first(text,raw,level,alternative=None):
+def _first(text,raw,level,alternative=None,*,extra_plans=None):
     rejected = None
     for band,(lo,hi) in enumerate(((1,9),(10,26),(27,40))):
         base = solve(text,raw,band)
@@ -197,6 +200,10 @@ def _first(text,raw,level,alternative=None):
             extra = alternative(text,raw,band,ceiling)
             if extra is not None:
                 choices.append(extra)
+        if extra_plans is not None:
+            for plan in extra_plans(text,raw,band):
+                if plan is not None and plan not in choices:
+                    choices.append(plan)
         for plan in sorted(choices,key=lambda p:p.bits):
             if plan.bits>capacity(hi,level):
                 continue

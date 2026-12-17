@@ -1,4 +1,4 @@
-"""Decoder controls on 60 saved QR images. Public downloads are a separate step."""
+"""Decoder controls for saved QR images. Public downloads are a separate step."""
 from base64 import b64decode
 from hashlib import sha256
 from pathlib import Path
@@ -60,6 +60,12 @@ def text_cases():
 
 
 def cases():
+    if 'parallel' in sys.argv[1:]:
+        base = Path('out/parallel-word')
+        t,r = (base/'input.txt').read_text().split('\n')[:2]
+        for tag in ('old','new'):
+            yield base/(tag+'.png'),t,bytes.fromhex(r),'L'
+        return
     if 'declared' in sys.argv[1:]:
         for stem in ('thai-utf8','thai'):
             path = Path('out/record-counts')/(stem+'.png')
@@ -107,6 +113,8 @@ def cases():
 
 
 def image_count():
+    if 'parallel' in sys.argv[1:]:
+        return 2
     if 'declared' in sys.argv[1:]:
         return 29
     return 17 if 'text' in sys.argv[1:] else 60
@@ -138,8 +146,10 @@ const {BitMatrix, Decoder} = require(process.argv[1]);
 for (const line of require('node:fs').readFileSync(0,'utf8').trim().split('\n')) {
   const n=Math.sqrt(line.length), bits=new BitMatrix(n);
   for (let i=0;i<line.length;i++) if (line[i]==='1') bits.set(i%n,Math.floor(i/n));
-  const result=new Decoder().decode(bits);
-  console.log(result.level+' '+Buffer.from(result.content).toString('base64'));
+  try {
+    const result=new Decoder().decode(bits);
+    console.log(result.level+' '+Buffer.from(result.content).toString('base64'));
+  } catch (err) { console.log(err.name); }
 }
 """
 
@@ -160,6 +170,12 @@ def grids():
         lines = check_output(cmd,input=data).splitlines()
         bad = []
         for (path,t,_,level),line in zip(images,lines,strict=True):
+            if 'parallel' in sys.argv[1:] and name.startswith('java-'):
+                assert line==b'FormatException',(name,line[:80])
+            if len(line.split())==1:
+                bad.append(path.stem)
+                print(name,path.name,line.decode(),flush=True)
+                continue
             e,value = line.split()
             if e.decode()!=level or b64decode(value).decode()!=t:
                 bad.append(path.stem)
@@ -168,6 +184,8 @@ def grids():
         if 'text' in sys.argv[1:] and name.startswith('@nuintun'):
             expected = ['museum','8-L','9-M','12-Q','14-H','26-H','L-short','M-short',
                         'Q-short','H-short','hole-19','hole-20','hole-21']
+        if 'parallel' in sys.argv[1:] and name.startswith('java-'):
+            expected = ['old','new']
         assert bad==expected,(name,bad)
         print(name,len(lines)-len(bad),'of',len(images),'text and level',flush=True)
     for name in ('java-2.3.0.jar','java-3.5.3.jar'):
@@ -185,8 +203,10 @@ if __name__=='__main__':
         raise RuntimeError('Enable assertions')
     fetch = sys.argv[1:]==['fetch']
     packages(fetch)
-    if sys.argv[1:] in ([],['text'],['declared']):
-        if 'text' in sys.argv[1:]:
+    if sys.argv[1:] in ([],['text'],['declared'],['parallel']):
+        if 'parallel' in sys.argv[1:]:
+            print('Testing the two fixed-byte parallel-sign symbols',flush=True)
+        elif 'text' in sys.argv[1:]:
             print('Testing ten text-only results, four area records and three lengths',flush=True)
         elif 'declared' in sys.argv[1:]:
             print('Testing 17 declared encodings, five maximum-saving pairs and a Thai notice pair',flush=True)

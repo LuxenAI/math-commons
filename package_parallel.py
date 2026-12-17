@@ -1,0 +1,56 @@
+"""Build and verify the fixed-payload parallel-sign distribution."""
+from hashlib import sha256
+import os
+from pathlib import Path
+from subprocess import check_output
+import sys
+from tempfile import TemporaryDirectory
+from zipfile import ZipFile, ZIP_DEFLATED
+
+ROOT = Path(__file__).resolve().parent
+FILES = """
+parallel_example.py parallel_bound.py parallel_connector.py parallel_case.json
+parallel_word.py parallel_reference.py test_parallel_word.py
+emit.py optimize.py paired.py prefixed.py projection.py mappings.py
+length_bound.py free_floor.py source_eci.py guess.py reader_prior.py ReaderCheck.java
+package.json package-lock.json requirements.txt read.js TEXT_QR.md
+""".split()
+
+
+def build(target):
+    files = [ROOT/name for name in FILES]
+    files.extend(p for p in (ROOT/'out/parallel-word').rglob('*') if p.is_file())
+    files.extend((ROOT/'out').glob('replay-*parallel*.txt'))
+    with ZipFile(target,'w',compression=ZIP_DEFLATED,compresslevel=9) as z:
+        z.write(ROOT/'PARALLEL_WORD.md','README.md')
+        for p in files:
+            z.write(p,p.relative_to(ROOT))
+    with TemporaryDirectory() as tmp, ZipFile(target) as z:
+        assert z.testzip() is None
+        z.extractall(tmp)
+        folder = Path(tmp)
+        env = dict(os.environ,PYTHONPATH=str(ROOT/'.deps'),NODE_PATH=str(ROOT/'node_modules'))
+        def run(*args):
+            return check_output([sys.executable,'-B',*args],cwd=tmp,env=env,text=True)
+        source = ROOT/'.tmp/zxing.tar.gz'
+        if source.exists():
+            (folder/'.tmp').mkdir()
+            (folder/'.tmp/zxing.tar.gz').write_bytes(source.read_bytes())
+        run('-m','unittest','test_parallel_word')
+        for name,label in [('parallel_example.py','word'),('parallel_connector.py','connector')]:
+            log = run(name)
+            assert log==(ROOT/f'out/replay-parallel-{label}.txt').read_text()
+        for name in z.namelist():
+            if name.startswith('out/parallel-word/'):
+                assert (folder/name).read_bytes()==z.read(name)
+        run('parallel_word.py','out/parallel-word/input.txt','result.png','--level','L')
+        assert (folder/'result.png').read_bytes()==z.read('out/parallel-word/new.png')
+        assert '[22512, 15258]' in run('parallel_bound.py','out/parallel-word/input.txt')
+    print('Extracted distribution passed both examples, image replay, CLI and price bounds')
+    print(target.name,target.stat().st_size,sha256(target.read_bytes()).hexdigest())
+
+
+if __name__=='__main__':
+    if not __debug__:
+        raise RuntimeError('Enable assertions')
+    build(Path(sys.argv[1]))

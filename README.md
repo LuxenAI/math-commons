@@ -1,5 +1,16 @@
 # QR optimization lab
 
+**[Eight versions smaller with fixed text and bytes](PARALLEL_WORD.md)**
+
+The new opt-in encoder reduces a synthetic 780-byte test from
+[40-L](out/parallel-word/old.png) to [32-L](out/parallel-word/new.png).
+The proved minimum of 15,258 bits saves 32.89% of the grid area
+over the previous fixed-payload optimizer. Six of eight tested
+reader versions passed both images. Both Java versions rejected
+both images. Use `python3 -B parallel_example.py` after setup,
+then `python3 -B package_parallel.py qr-fixed.zip` to build the
+[verified distribution](out/replay-package-fixed.txt).
+
 The [guess-sensitive proof](GUESS_REPAIR.md) certifies up to nine
 versions of savings from inferring Shift JIS at the right boundary.
 
