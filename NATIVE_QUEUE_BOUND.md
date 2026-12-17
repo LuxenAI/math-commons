@@ -1,4 +1,7 @@
-# A three-bit exclusion with no reader lead cap
+# An initial three-bit exclusion with no reader lead cap
+
+The [context-sensitive bound](NATIVE_CONTEXT.md) now raises the
+40-L price floor to 9,797 bits and excludes 24-L.
 
 **An aligned input requiring 40-L cannot fit 22-L**, even if the
 readers can get arbitrarily far apart. For the full set of 13,977
@@ -29,7 +32,7 @@ parity as the cell count. Any competing plan costs at least this much.
 At Y = 8,050 the inequality forces X ≤ 22,497 because
 463 × 8,050 − 143 × 22,498 = 509,936. This leaves odd X and even Y,
 which is impossible. The resulting lower bound is **8,051 bits**.
-Version 22-L holds 8,048 bits. Attainment remains open.
+Version 22-L holds 8,048 bits. The stronger proof also excludes 8,051.
 
 For each parity, the smallest admissible X gives the weakest bound
 on Y. The verifier tries the two consecutive X values starting at

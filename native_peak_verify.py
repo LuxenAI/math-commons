@@ -12,7 +12,10 @@ from pathlib import Path
 
 
 def cases():
-    for tag in ('native-odd','native-tuned','native-tuned-short','native-even','native-four-short'):
+    from native_boundary import cases as boundaries
+    for tag,text,raw,*_ in boundaries():
+        yield tag+'-boundary',text,raw
+    for tag in ('native-five','native-five-middle','native-odd','native-tuned','native-tuned-short','native-even','native-four-short'):
         text,h = (Path(__file__).resolve().parent/'out'/tag/'input.txt').read_text(encoding='utf8').splitlines()
         yield tag,text,bytes.fromhex(h)
     for length,count in [(18,24),(78,4)]:

@@ -15,10 +15,10 @@ from segno.encoder import prepare_data
 ROOT = Path(__file__).resolve().parent
 
 
-def check():
+def check(inputs=('native-tuned/input','native-tuned-short/input')):
     assert segno.__version__=='1.6.6'
-    for folder in ('native-tuned','native-tuned-short'):
-        t,h = (ROOT/'out'/folder/'input.txt').read_text(encoding='utf8').splitlines()
+    for source in inputs:
+        t,h = (ROOT/'out'/(source+'.txt')).read_text(encoding='utf8').splitlines()
         r = bytes.fromhex(h)
         auto,declared = plans(t,r)
         v,plan = choose(auto,'L')

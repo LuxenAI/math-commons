@@ -1,11 +1,21 @@
 # Smaller QR symbols
 
-[Short research update](QR_PROGRESS.md) · [Compare 70 reductions](out/qr-reductions.html) · [Nine-bit cases](out/qr-comparison.html)
+[Short research update](QR_PROGRESS.md) · [Compare 74 reductions](out/qr-reductions.html) · [Nine-bit cases](out/qr-comparison.html)
+
+The [new unrestricted proof](NATIVE_CONTEXT.md) settles one
+starting version. A declared aligned 39-L input cannot fit 24-L
+and a [505-cell input](NATIVE_BOUNDARY.md) reaches **25-L**.
+A 40-L input needs at least 9,797 bits, leaving 25-L or 26-L
+as the minimum across the alphabet.
+
+The new [40-L to 29-L](NATIVE_FIVE.md) and [37-L to 26-L](NATIVE_FIVE_MIDDLE.md)
+readings reach a lead of five. Both Java builds change · to ・.
+Excluding ·, [split charges](NATIVE_COSTCUTS.md) and [integral
+prices](NATIVE_RUN_GRID.md) leave 19 possible six-version drops.
 
 With a [four-character reader lead](NATIVE_CAPS.md), maximum
 grid savings are **54.26%, 52.07%, 48.74% and 44.40%** at L, M, Q
-and H. [Without a lead cap](NATIVE_QUEUE_BOUND.md), a 40-L aligned
-input still needs at least 8,051 bits, three more than 22-L holds.
+and H.
 
 The [40-L to 32-L construction](NATIVE_CLOSE.md) saves 6,992 bits.
 It realizes a [sharp periodic rate](NATIVE_PARITY.md) with a lead

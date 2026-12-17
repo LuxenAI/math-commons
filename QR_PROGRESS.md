@@ -1,29 +1,28 @@
-# How small can the grid get?
+# A sharp QR size limit from 39-L
 
-For 13,977 native Kanji and Hanzi cells, including ·, the [four-character
-lead proof](NATIVE_CAPS.md) now rules out all 2,044 version pairs
-that could beat these examples in area or version drop.
+**25-L is the smallest possible destination from 39-L** in the
+[declared native model](NATIVE_CONTEXT.md), with no limit on how
+far apart the readers get. The new bound requires 9,453 bits.
+Version 24-L holds 9,392. The first example below reaches 25-L.
 
-| Level | Smallest aligned → shifted | Grid area saved |
-|---|---:|---:|
-| L | 39 → 25 | 54.26% |
-| M | 38 → 25 | 52.07% |
-| Q | 38 → 26 | 48.74% |
-| H | 39 → 28 | 44.40% |
+| Input | Versions | Bits | Grid saved |
+|---|---|---|---:|
+| [505 cells](NATIVE_BOUNDARY.md) | [39-L](out/native-boundary/L-39-aligned.png) → [25-L](out/native-boundary/L-39-best.png) | 21,617 → 10,145 | 54.26% |
+| [525 cells](NATIVE_BOUNDARY.md) | [40-L](out/native-boundary/L-40-aligned.png) → [26-L](out/native-boundary/L-40-best.png) | 22,497 → 10,651 | 53.27% |
 
-Within each pair, both plans declare character sets and preserve the
-same Unicode text, C++ bytes and correction level. The baseline readers
-agree at each boundary. C++ can finish up to four characters ahead of
-JavaScript in the competitor. Grid areas exclude quiet zones.
+For 40-L the minimum is now **25-L or 26-L**. Tracking whether
+each reader last emitted · raises the lower bound to 9,797 bits.
 
-Even [without a lead cap](NATIVE_QUEUE_BOUND.md), a 40-L baseline
-requires at least **8,051 bits** after optimization. Version 22-L
-holds 8,048. Whether the bound is tight remains open.
+Each pair fixes text, raw C++ bytes and correction level. Both
+plans declare character sets. The baseline agrees at each boundary.
+These synthetic examples pass both pinned readers. Both Java builds
+change · to ・. [Automatic controls](NATIVE_BOUNDARY.md#separate-automatic-controls)
+use a different declaration rule.
 
-A [new synthetic example](NATIVE_CLOSE.md) saves **6,992 bits**
-from 40-L to [32-L](out/native-odd/best.png). Both pinned readers pass.
-Both Java builds change · to ・ in these examples.
+Two new shifts reach a lead of five at [29-L](NATIVE_FIVE.md)
+and [26-L](NATIVE_FIVE_MIDDLE.md). Excluding · leaves
+[19 candidates](NATIVE_RUN_GRID.md) for a six-version drop.
 
-[Compare 70 reductions](out/qr-reductions.html) · [Fixed lead](NATIVE_PARITY.md) · [Variable lead](NATIVE_RUNS.md) · [First possible lead of five](NATIVE_FIVE_MIN.md)
+[Compare 74 reductions](out/qr-reductions.html) · [Integer replay](native_context.py) · [Independent audit](native_context_audit.py)
 
-The replay checks are reproducible. Historical priority remains unverified.
+Historical priority remains unverified.

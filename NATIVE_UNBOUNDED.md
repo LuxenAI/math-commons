@@ -3,7 +3,9 @@
 For the **13,976 strict native cells**, no declared QR Model 2 plan
 can beat the aligned version by more than **six versions**, however
 far apart the readers get. The [earlier example](out/native-peak/L-drop.txt)
-attains five. Whether six can be reached remains open.
+attains five. Whether six can be reached remains open. The
+[stronger run proof](NATIVE_RUN_GRID.md) narrows the search to
+19 six-version pairs.
 
 Use the [strict native contract](NATIVE_LIFT.md). Each cell specifies
 a character and its two raw bytes. Every Kanji admits page 20 and
