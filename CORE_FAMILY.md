@@ -30,7 +30,7 @@ At this length the [minimum price](CORE_TRIPLE_PRICE.md) rises to
 The [first 18-H fit](CORE_TRIPLE_CURVE.md) is at 84 scalars.
 At 83 scalars the lower bound exceeds capacity by six bits.
 [One 84-scalar text](CORE_TRIPLE_FILL.md) gives exact fills at all
-four levels and saves one version in 36 comparisons. The 35 inputs
+four levels and saves one version in [36 comparisons](out/qr-comparison.html). The 35 inputs
 have distinct byte contents, fixed within each comparison.
 For this text [108 distinct 165-byte strings](CORE_THREE_RAW.md)
 fit 18-H, including 54 exact fills.

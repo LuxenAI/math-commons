@@ -1,5 +1,8 @@
 # One 84-scalar text fills all four minimum QR versions
 
+Open the [offline comparison](out/qr-comparison.html) in a modern
+browser to select a level and a spare bit count.
+
 The same [84-scalar text](out/core-triple-fill/H-0.txt) admits
 a one-version reduction at each correction level. All inputs are
 168 bytes. **Within each comparison the text, exact bytes and level
@@ -72,6 +75,7 @@ Use the [pinned environment](CORE_ORDER.md#replay) and run
 
 ```sh
 PYTHONPATH=.deps:. python3 -B core_triple_fill.py
+PYTHONPATH=.deps:. python3 -B core_triple_gallery.py
 ```
 
 Both zxing-cpp 2.3.0 Plain and @zxing/library 0.23.0 under Node
