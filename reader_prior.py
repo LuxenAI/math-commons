@@ -47,7 +47,34 @@ def packages(fetch):
             print('Verified',name,flush=True)
 
 
+def text_cases():
+    for folder,record in (('text-qr',(
+        ('url','L'),('hello','Q'),('station','Q'),('address','H'),('museum','M'),
+        ('8-L','L'),('9-M','M'),('12-Q','Q'),('14-H','H'),('26-H','H'))),
+        ('utf8-floor',[(e+'-short',e) for e in 'LMQH']+
+                      [(f'hole-{i}','H') for i in (19,20,21)])):
+        for name,level in record:
+            path = Path('out')/folder/(name+'.png')
+            text,raw = path.with_suffix('.txt').read_text().splitlines()[:2]
+            yield path,text,bytes.fromhex(raw),level
+
+
 def cases():
+    if 'declared' in sys.argv[1:]:
+        for src,t,_,e in text_cases():
+            path = Path('out/declared-text')/src.name
+            t1,r = path.with_suffix('.txt').read_text().splitlines()[:2]
+            assert t==t1
+            yield path,t,bytes.fromhex(r),e
+        for e,tag in [('Q','both')]+[(e,'max') for e in 'LMQH']:
+            for suffix in ('utf8','short'):
+                path = Path(f'out/declared-text/{e}-{tag}-{suffix}.png')
+                t,r = path.with_suffix('.txt').read_text().splitlines()[:2]
+                yield path,t,bytes.fromhex(r),e
+        return
+    if 'text' in sys.argv[1:]:
+        yield from text_cases()
+        return
     for folder,count in (('gap-multi',18),('first-two',1),('two-lengths',6)):
         pairs = sorted((Path('out')/folder).glob('*-paired.png'))
         if folder=='two-lengths':
@@ -75,6 +102,12 @@ def cases():
             yield image,t,bytes.fromhex(r),previous.name.split('-')[1]
 
 
+def image_count():
+    if 'declared' in sys.argv[1:]:
+        return 27
+    return 17 if 'text' in sys.argv[1:] else 60
+
+
 def cpp(wheel):
     # Run each native extension in a fresh interpreter on CPython 3.12 x86-64 Linux.
     with TemporaryDirectory(dir=TMP) as tmp, ZipFile(wheel) as archive:
@@ -92,7 +125,7 @@ def cpp(wheel):
                                  text_mode=z.TextMode.Plain,is_pure=True)
             assert out and out.valid and (out.text,out.bytes,out.ec_level)==(t,r,level),path
             hits += 1
-        assert hits==60
+        assert hits==image_count()
         print(wheel.name,hits,'text, level and bytes',flush=True)
 
 
@@ -117,14 +150,22 @@ def modules(path):
 
 def grids():
     images = list(cases())
-    assert len(images)==60
+    assert len(images)==image_count()
     data = ''.join(modules(p)+'\n' for p,_,_,_ in images).encode()
     def check(name,cmd):
         lines = check_output(cmd,input=data).splitlines()
+        bad = []
         for (path,t,_,level),line in zip(images,lines,strict=True):
             e,value = line.split()
-            assert e.decode()==level and b64decode(value).decode()==t,path
-        print(name,len(lines),'text and level',flush=True)
+            if e.decode()!=level or b64decode(value).decode()!=t:
+                bad.append(path.stem)
+                print(name,path.name,'text mismatch',flush=True)
+        expected = []
+        if 'text' in sys.argv[1:] and name.startswith('@nuintun'):
+            expected = ['museum','8-L','9-M','12-Q','14-H','26-H','L-short','M-short',
+                        'Q-short','H-short','hole-19','hole-20','hole-21']
+        assert bad==expected,(name,bad)
+        print(name,len(lines)-len(bad),'of',len(images),'text and level',flush=True)
     for name in ('java-2.3.0.jar','java-3.5.3.jar'):
         check(name,['java','-Xmx128m','-cp',TMP/name,'ReaderCheck.java'])
     with TemporaryDirectory(dir=TMP) as tmp, tarfile.open(TMP/'qrcode-5.1.0.tgz') as archive:
@@ -140,13 +181,18 @@ if __name__=='__main__':
         raise RuntimeError('Enable assertions')
     fetch = sys.argv[1:]==['fetch']
     packages(fetch)
-    if len(sys.argv)==1:
-        print('Testing 18 lead pairs, seven two-version pairs and five prefix pairs',flush=True)
+    if sys.argv[1:] in ([],['text'],['declared']):
+        if 'text' in sys.argv[1:]:
+            print('Testing ten text-only results, four area records and three lengths',flush=True)
+        elif 'declared' in sys.argv[1:]:
+            print('Testing 17 declared encodings and five maximum-saving pairs',flush=True)
+        else:
+            print('Testing 18 lead pairs, seven two-version pairs and five prefix pairs',flush=True)
         grids()
         for name in PACKAGES:
             if name.endswith('.whl'):
-                run([sys.executable,'-B',__file__,name],check=True)
+                run([sys.executable,'-B',__file__,*sys.argv[1:],name],check=True)
     elif not fetch:
-        name, = sys.argv[1:]
+        name = sys.argv[-1]
         assert name in PACKAGES and name.endswith('.whl')
         cpp(TMP/name)

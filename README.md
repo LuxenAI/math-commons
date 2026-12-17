@@ -1,9 +1,19 @@
-# Exact-payload QR lab
+# QR optimization lab
+
+Use [text_qr.py](TEXT_QR.md) for Unicode text. The `--declared`
+option passed all eight tested readers, including a [39-H to 20-H
+reduction](out/declared-text/H-max-short.png) with 68.56% less area.
+
+The [UTF-8 length theorem](UTF8_FLOOR.md) gives an exact lower
+bound and identifies one impossible length below the maximum at
+every capacity. See [all 160 source minima](out/utf8-floor/destinations.csv).
+
+## Prescribed payloads
 
 The [prefix area proof](PREFIX_AREA.md) gives the largest possible
 area reduction from this option, 14.524742% at 9-L → 8-L.
 
-For the latest optimizer use [prefixed.first](PREFIXED.md). A
+For prescribed bytes use [prefixed.first](PREFIXED.md). A
 verified high-correction example goes from 28-H to 26-H. The
 extension keeps both older routes and can save up to two versions.
 

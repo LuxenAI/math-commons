@@ -1,4 +1,25 @@
-# Smaller QR symbols with fixed bytes
+# Smaller QR symbols
+
+**[Same text with flexible payload bytes](TEXT_QR.md)**
+
+A [mixed-language URL](out/declared-text/url.png) fits a 25 × 25
+grid instead of 29 × 29. A Thai greeting fits [21 × 21](out/declared-text/hello.png)
+instead of 29 × 29 at Q. Both keep their exact Unicode characters.
+The new declared mode passed 27 images across all eight readers.
+One extra reader misread 13 of 17 examples with automatic detection.
+
+**[The missing UTF-8 length](UTF8_FLOOR.md)**
+
+If the ordinary Byte limit is m, some text of every UTF-8 length
+through 3m fits, with exactly one exception at 3m−1. Independent
+dynamic programming matched all 26,580 prices. A repeated-character
+example at H shrinks from [173 × 173](out/declared-text/H-max-utf8.png)
+to [97 × 97](out/declared-text/H-max-short.png), saving 68.56% of
+grid area. This is the largest reduction relative to the minimum
+grid requiring canonical UTF-8 in the stated model. The bounds
+have no established historical priority.
+
+## Fixed bytes
 
 **[14.524742% is the largest grid saving from the prefix option](PREFIX_AREA.md)**
 
