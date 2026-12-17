@@ -6,7 +6,8 @@ excursion between simultaneous alignments, require the isolated
 exactly one completed scalar of lead just before it. **At least 94 raw
 bytes are necessary even if the lead elsewhere is unbounded.** The
 49-scalar witness in [core_floor.py](core_floor.py) attains this bound.
-The 1,685-bit minimum there still has the one-scalar hypothesis.
+The separate [bit proof](CORE_BITS.md) removes the lead limit for
+this isolated block and covers all three version bands.
 
 Run the [byte checker](core_bytes.py) from the project root in the same
 pinned environment. The earlier checker verifies the witness.

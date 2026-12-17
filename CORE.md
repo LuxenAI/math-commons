@@ -19,8 +19,10 @@ standalone unpadded bits at version 27–40 widths**. One witness meets
 all three and contains the specified block. For the specified isolated block,
 [the 94-byte result](CORE_BYTES.md) also holds without a lead limit.
 The [ordered proof](CORE_ORDER.md) gives uniqueness at either minimum
-and a sharp penalty for a higher lead. The bit result retains the
-one-scalar limit. These bounds concern this type of core,
+and a sharp penalty for a higher lead. For that same isolated block the
+[bit proof](CORE_BITS.md) also removes the lead limit and gives
+minima of 1,517, 1,617 and 1,685 bits in the three bands. The broader
+uncopyable-word bit result retains the one-scalar limit. These bounds concern this type of core,
 without any optimality claim for outer payloads or priority claim.
 
 ## Model and replay
