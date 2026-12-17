@@ -1,8 +1,8 @@
 # Ten versions smaller with fixed text and bytes
 
-The [character-count proof](PARALLEL_COUNTS.md) certifies 23 exact
-prices with one set of weights. The latest [820-byte example](out/parallel-low/best-input.txt)
-uses 13,353 bits on a [30-L grid](out/parallel-low/best-new.png).
+The [character-count proof](PARALLEL_COUNTS.md) certifies 25 exact
+prices with one set of weights. The latest [821-byte example](out/parallel-low/triple-input.txt)
+uses 13,317 bits on a [30-L grid](out/parallel-low/triple-new.png).
 
 A synthetic [810-byte input](out/parallel-ten/fill-input.txt) goes from
 [40-L](out/parallel-ten/fill-old.png) to [30-L](out/parallel-ten/fill-new.png).

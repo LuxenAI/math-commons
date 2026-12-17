@@ -53,8 +53,8 @@ def build(target):
             assert log==(ROOT/f'out/replay-parallel-{label}.txt').read_text()
         run('parallel_word.py','out/parallel-ten/fill-input.txt','best.png','--level','L')
         assert (folder/'best.png').read_bytes()==z.read('out/parallel-ten/fill-new.png')
-        run('parallel_word.py','out/parallel-low/best-input.txt','small.png','--level','L')
-        assert (folder/'small.png').read_bytes()==z.read('out/parallel-low/best-new.png')
+        run('parallel_word.py','out/parallel-low/triple-input.txt','small.png','--level','L')
+        assert (folder/'small.png').read_bytes()==z.read('out/parallel-low/triple-new.png')
         for name in z.namelist():
             if name.startswith('out/parallel-'):
                 assert (folder/name).read_bytes()==z.read(name)

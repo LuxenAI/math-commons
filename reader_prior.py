@@ -127,7 +127,7 @@ def cases():
 
 def image_count():
     if sys.argv[1:2] in (['nine'],['ten'],['low']):
-        return 21 if sys.argv[1]=='low' else 24
+        return 27 if sys.argv[1]=='low' else 24
     if 'parallel' in sys.argv[1:]:
         return 2
     if 'declared' in sys.argv[1:]:

@@ -143,11 +143,11 @@ def verify():
                 deficit += scale*(goal-cost)
                 for c,n in diff.items():
                     pressure[c] += scale*n
-    assert not cuts and count==23 and len(cert['paths'])==25
+    assert not cuts and count==25 and len(cert['paths'])==25
     bound = max(map(abs,pressure.values()))
     assert (deficit,bound)==(2958,17)
     assert bound*norm==deficit
-    print('All 23 exact wide prices. Total absolute weight',norm)
+    print('All 25 exact wide prices. Total absolute weight',norm)
     print('25 paths give',deficit,'<=',bound,'times any successful L1 norm')
 
 

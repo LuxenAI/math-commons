@@ -1,12 +1,12 @@
 # Exact QR prices from two readers' character counts
 
-An [820-byte test](out/parallel-low/best-input.txt) shrinks from
-[40-L](out/parallel-low/best-old.png) to [30-L](out/parallel-low/best-new.png).
-The earlier fixed-payload optimizer needs 22,511 bits. The experimental
-encoder needs **13,353 bits**, leaving 527 bits free at 30-L. Both
+An [821-byte test](out/parallel-low/triple-input.txt) shrinks from
+[40-L](out/parallel-low/triple-old.png) to [30-L](out/parallel-low/triple-new.png).
+The earlier fixed-payload optimizer needs 22,558 bits. The experimental
+encoder needs **13,317 bits**, leaving 563 bits free at 30-L. Both
 readers recover the same 672 Unicode scalars and level L. C++ returns
 the exact prescribed bytes. Version 29-L has 13,048 bits, a shortfall
-of **305**. The grid is still 137 × 137, down 40.09% in area from
+of **269**. The grid is still 137 × 137, down 40.09% in area from
 177 × 177, excluding the quiet zone.
 
 This is a new synthetic stress test. The improvement comes from
@@ -18,7 +18,7 @@ constraints.
 ## A lower bound without the second reader's position
 
 A single table of **30 integer weights** proves the exact minimum
-unpadded bit count in the widest header band for **23 fixed inputs**.
+unpadded bit count in the widest header band for **25 fixed inputs**.
 The total of their absolute values is 174, the least possible even
 among real weights for this relaxation. The number 174 measures the
 weights. It is separate from the number of QR bits.
@@ -38,11 +38,13 @@ fixes its own complete text, raw C++ bytes and level L.
 | 813 | 22,498 | 12,994 | 13,372 | 13,463 |
 | 818 | 22,559 | 12,880 | 13,272 | 13,369 |
 | 814 | 22,624 | 12,936 | 13,276 | 13,373 |
-| 820 | 22,511 | 12,870 | 13,256 | **13,353** |
+| 820 | 22,511 | 12,870 | 13,256 | 13,353 |
+| [821](out/parallel-low/short-input.txt) | 22,526 | 12,781 | 13,220 | **13,317** |
+| [821](out/parallel-low/triple-input.txt) | 22,558 | 12,793 | 13,220 | **13,317** |
 
 A C++ interval alone already excludes 29-L on the first three rows.
-The remaining four need a stronger test. The last column matches
-rendered witnesses in every row. See [all 23 checks](out/replay-parallel-counts.txt)
+The remaining six need a stronger test. The last column matches
+rendered witnesses in every row. See [all 25 checks](out/replay-parallel-counts.txt)
 and the [new images and prices](out/parallel-low/prices.json).
 
 ### Construction and proof
@@ -75,7 +77,7 @@ and the [new images and prices](out/parallel-low/prices.json).
 5. The [checker](parallel_counts.py) replays the same table on all
    inputs. Each bound equals the verified optimum. The [full forward
    and reverse checks](out/replay-parallel-low.txt) also agree on the
-   63 prices across seven new inputs, three routes and three widths.
+   81 prices across nine new inputs, three routes and three widths.
 
 The general method is Lagrangian relaxation of equality constraints.
 The particular graph, weights and finite optimality certificate are
@@ -110,11 +112,12 @@ To find the table, repeatedly solve for minimum absolute weight
 subject to the paths seen so far, then add the cheapest violating
 paths. The table first fitted to 19 examples missed the 818-byte
 case by three bits. Refitting on 21 kept the same total absolute
-weight. The 814-byte and 820-byte cases then passed without further
-changes. Only integer arithmetic is needed for replay.
+weight. The 814-byte, 820-byte and both 821-byte cases then passed without
+further changes. Only integer arithmetic is needed for replay.
 
-The 820-byte input came from changing adjacent groups of alternate
-spellings together. This allows a single old spelling to consume
+The last two inputs came from changing three groups of alternate
+spellings together while keeping the exterior bytes fixed. One
+uses a one-byte insert and the other needs no insert. This allows a single old spelling to consume
 multiple bytes. It leaves the [49-scalar middle](PARALLEL_WORD.md)
 and the equality of the two raw streams intact. Saving more bits
 on a different input does not lower a proven minimum on an earlier one.
@@ -132,7 +135,7 @@ export PYTHONPATH="$PWD/.deps"
 python3 -B -m unittest test_parallel_word
 python3 -B parallel_counts.py
 python3 -B parallel_low.py
-python3 -B parallel_word.py out/parallel-low/best-input.txt result.png --level L
+python3 -B parallel_word.py out/parallel-low/triple-input.txt result.png --level L
 ```
 
 For all earlier images run the [ten-version replay](PARALLEL_TEN.md).
@@ -140,9 +143,10 @@ On Linux x86-64 with a JDK, run `python3 -B reader_prior.py fetch`
 and `python3 -B reader_prior.py low` for the [additional readers](out/replay-reader-low.txt).
 Six of eight tested reader versions recovered the text and correction
 level. All four C++ versions preserved every byte. Java ZXing 2.3.0
-and 3.5.3 rejected all 21 tested earlier, Byte and optimized matrices.
+and 3.5.3 rejected all 27 tested earlier, Byte and optimized matrices.
 Use only with tested readers. Camera performance is unknown.
 
 The [prior implementation review](PRIOR.md) covers existing segmentation
 and ECI work. Neither that review nor the exact certificate establishes
-historical priority.
+historical priority. A further Crossref lookup returned HTTP 403,
+so it contributed no evidence about the literature.

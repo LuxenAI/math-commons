@@ -1,4 +1,4 @@
-"""Seven more fixed payloads targeting a smaller price within 30-L."""
+"""Nine more fixed payloads targeting a smaller price within 30-L."""
 import json
 from pathlib import Path
 
@@ -14,6 +14,8 @@ TARGETS = {
     'joint':  (673,818,22559,13376,13369),
     'other':  (670,814,22624,13380,13373),
     'best':   (672,820,22511,13360,13353),
+    'short':  (672,821,22526,13324,13317),
+    'triple': (672,821,22558,13324,13317),
 }
 
 
