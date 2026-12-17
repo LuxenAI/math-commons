@@ -16,6 +16,8 @@ TARGETS = {
     'narrow': (669,814,22497,12698,12691),
     'long': (687,829,22521,12691,12684),
     'trim': (680,819,22515,12687,12680),
+    'merged': (687,831,22536,12628,12621),
+    'lift': (678,823,22497,12624,12617),
 }
 
 
@@ -50,21 +52,29 @@ def verify():
     assert TARGETS['narrow'][-1]-capacity(28,'L')==443
     assert TARGETS['long'][-1]-capacity(28,'L')==436
     assert TARGETS['trim'][-1]-capacity(28,'L')==432
+    assert TARGETS['merged'][-1]-capacity(28,'L')==373
+    assert TARGETS['lift'][2]==capacity(39,'L')+1
+    assert TARGETS['lift'][-1]-capacity(28,'L')==369
+    new_weights = {**weights,chr(0x435):-7}
     for label in TARGETS:
         text,r = example(label,'parallel_seed.json')
-        assert text[0]==('ط' if label in ('long','trim') else 'ظ')
+        assert text[0]==('ط' if label in ('long','trim','merged','lift') else 'ظ')
         blocks = eci_blocks(text,r,live_scalar_graph(text,r))
         edges = graph(text,r,blocks)
         goal = len(r),len(text)
         price = minimum(edges,goal,weights)
-        assert price==TARGETS[label][-1]
-        print(label,'local JS',minimum(edges,goal,{}),'weighted',price)
-    for tag,prior,total in [('long',12287,12684),('trim',12319,12680)]:
+        # The earlier 31 weights leave a seven-bit gap on both new cases.
+        assert TARGETS[label][-1]-price==(7 if label in ('merged','lift') else 0)
+        stronger = minimum(edges,goal,new_weights)
+        assert stronger==TARGETS[label][-1]
+        print(label,'local JS',minimum(edges,goal,{}),'original',price,'with U+0435',stronger)
+    for tag,prior,total in [('long',12287,12684),('trim',12319,12680),('merged',12175,12621)]:
         source = json.loads(Path(__file__).with_name('parallel_seed.json').read_text())
         n = len(bytes.fromhex(source['cases'][tag]['left']))
-        assert n==371 and prefix_bits(tag,'without',n+94)==prior
-        assert prefix_bits(tag,'kanji',n)==5880
-        print(tag,'earlier prefix',prior,'new split',5880,total-5880)
+        assert n==(369 if tag=='merged' else 371) and prefix_bits(tag,'without',n+94)==prior
+        cost = prefix_bits(tag,'kanji',n)
+        assert cost==(5864 if tag=='merged' else 5880)
+        print(tag,'earlier prefix',prior,'new split',cost,total-cost)
     backward(OUT)
 
 

@@ -105,21 +105,29 @@ def follow(edges,finish,path):
     return total,diff
 
 
-def verify(extended=False):
+def verify(extended=False,merged=False):
     families = dict(FILES)
-    if extended:
+    if extended or merged:
         from parallel_eleven import TARGETS
         families['eleven'] = TARGETS
         from parallel_limit import TARGETS as LIMIT
         families['limit'] = LIMIT
         filename = 'parallel_extended.json'
         expected = (31,184,42,27,5520,30)
+        if merged:
+            from parallel_seed import TARGETS as SEED
+            families['seed'] = SEED
+            filename = 'parallel_merged.json'
+            expected = (32,191,49,30,84231,441)
     else:
         filename = 'parallel_counts.json'
         expected = (30,174,25,25,2958,17)
     cert = json.loads(Path(__file__).with_name(filename).read_text(encoding='utf8'))
     weights = cert['weights']
     assert all(len(c)==1 and type(w) is int for c,w in weights.items())
+    if merged:
+        old = json.loads(Path(__file__).with_name('parallel_extended.json').read_text())['weights']
+        assert weights=={**old,chr(0x435):-7}
     norm = sum(map(abs,weights.values()))
     assert (len(weights),norm)==expected[:2]
     cuts = defaultdict(list)
@@ -168,4 +176,6 @@ if __name__=='__main__':
     from argparse import ArgumentParser
     parser = ArgumentParser(description=__doc__)
     parser.add_argument('--extended',action='store_true',help='Include the 29-L cases')
-    verify(parser.parse_args().extended)
+    parser.add_argument('--merged',action='store_true',help='Verify all 49 fixed examples and the sharper norm')
+    args = parser.parse_args()
+    verify(args.extended,args.merged)
