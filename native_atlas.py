@@ -81,16 +81,45 @@ def uri(data,mime):
     return 'data:'+mime+';base64,'+b64encode(data).decode()
 
 
+def records(rows):
+    result = {}
+    with (OUT/'native-records.csv').open(encoding='ascii') as f:
+        for r in DictReader(f):
+            key = r['level'],int(r['aligned_version'])
+            assert key not in result
+            u,y = rows[key][2:4]
+            assert u==int(r['attained_version']) and y==int(r['attained_bits'])
+            a = int(r['version_floor'])
+            z = r['bit_floor_if_version_settled']
+            assert 1<=a<=u and bool(z)==(a==u)
+            assert not z or 0<int(z)<=y
+            result[key] = a,int(z) if z else None
+    assert result.keys()==rows.keys()
+    return result
+
+
+def proof_line(a,u,low,y,e):
+    if a<u:
+        return 'open',f'Minimum version between {a}-{e} and {u}-{e}'
+    if low<y:
+        return 'grid',f'Proved minimum version {u}-{e} · {low:,} to {y:,} bits'
+    return 'bits',f'Proved minimum {u}-{e} · {y:,} bits'
+
+
 def build():
     rows = load()
+    limits = records(rows)
+    grids = sum(a==rows[key][2] for key,(a,z) in limits.items())
+    exact = sum(z==rows[key][3] for key,(a,z) in limits.items())
     with DATA.open('w',encoding='ascii',newline='') as file:
         out = writer(file,lineterminator='\n')
         out.writerow(('level','aligned_version','input_cells','aligned_bits','minimum_version',
-                      'minimum_bits','versions_saved','area_saved_percent','spare_bits'))
+                      'minimum_bits','versions_saved','area_saved_percent','spare_bits',
+                      'unrestricted_version_floor','unrestricted_bit_floor_if_version_settled'))
         for e in 'LMQH':
             for v in range(1,41):
                 n,x,u,y,a = rows[e,v]
-                out.writerow((e,v,n,x,u,y,v-u,f'{100*float(a):.6f}',capacity(u,e)-y))
+                out.writerow((e,v,n,x,u,y,v-u,f'{100*float(a):.6f}',capacity(u,e)-y,*limits[e,v]))
     cards,styles,groups = [],[],[]
     sheets = []
     with ZipFile(ARCHIVE) as z:
@@ -102,19 +131,21 @@ def build():
         count = 0
         for v in range(1,41):
             n,x,u,y,area = rows[e,v]
+            floor,low = limits[e,v]
+            state,summary = proof_line(floor,u,low,y,e)
             key = f'{e}-{v}'
             count += u<v
             band = (v-u+3)//4
             delta = '−'+str(v-u) if v>u else '·'
             checked = ' checked' if key=='L-26' else ''
-            buttons.append(f'<label class="q{band}"><input type="radio" name="pick" id="{key}"'
-                           f' aria-label="{v}-{e} to {u}-{e}, {y} bits"{checked}>{v}<span>{delta}</span></label>')
+            buttons.append(f'<label class="q{band} {state}" title="{summary}"><input type="radio" name="pick" id="{key}"'
+                           f' aria-label="{v}-{e} to {u}-{e}, {y} bits. {summary}"{checked}>{v}<span>{delta}</span></label>')
             styles.append(f'main:has(#{key}:checked) .pick-{key}'+'{display:grid}')
             name = key+'.txt'
             blob = uri(sources[name],'text/plain;charset=utf-8')
             detail = f'<a download="{name}" href="{blob}">Save text and bytes</a>'
             pair = []
-            for label,title,k in [('aligned','Aligned',v),('best','Minimum',u)]:
+            for label,title,k in [('aligned','Aligned',v),('best','Optimized',u)]:
                 pic = f'{key}-{label}.png'
                 source = uri(sources[pic],"image/png")
                 # Both previews use the same two screen pixels per module.
@@ -127,9 +158,10 @@ def build():
             sheets.append(f'<div class="pair pick-{key}">{"".join(pair)}</div>')
             cards.append(f"""<article class="pick-{key}">
 <div><small>QR version</small><b>{v}-{e} → {u}-{e}</b><span>Side {4*v+17} → {4*u+17} modules</span></div>
-<div><small>Aligned → minimum bits</small><b>{x:,} → {y:,}</b><span>{capacity(u,e)-y:,} spare bits in {u}-{e}</span></div>
+<div><small>Aligned → optimized bits</small><b>{x:,} → {y:,}</b><span>{capacity(u,e)-y:,} spare bits in {u}-{e}</span></div>
 <div><small>Grid area saved</small><b>{100*float(area):.2f}%</b><span>{x-y:,} fewer bits</span></div>
-<div><small>Witness</small><b>{n} cells</b><span>{detail}</span></div></article>""")
+<div><small>Witness</small><b>{n} cells</b><span>{detail}</span></div>
+<div class="proof {state}"><strong>No lead limit</strong> {summary}</div></article>""")
         groups.append(f'<section><h2>Correction {e}<small>{count} reductions</small></h2>'
                       f'<div class="cells">{"".join(buttons)}</div></section>')
     assert downloads==320
@@ -141,14 +173,19 @@ def build():
 <p>Pick a starting version. Each tile shows the number of versions saved at that correction level.
 A dot means the version stays the same. Darker tiles save more versions.
 Select an image below the table to save it.</p>
+<p><strong>With no limit on reader lead</strong>, {grids} of 160 minimum versions and {exact} minimum bit counts
+are proved. An <span class="key">orange underline</span> marks an open version.
+The selected pair shows an encoding that works.</p>
 <div class="deck">{''.join(cards)}</div><div class="grids">{''.join(groups)}</div>
 {''.join(sheets)}
-<footer><p><b>Scope.</b> These are minimum prices over eligible inputs at each starting version.
+<footer><p><b>Scope.</b> The grid and bit savings compare two actual images. The optimized price is
+the minimum over eligible inputs at each starting version with up to four characters of reader lead.
+The proof line bounds the minimum over those inputs at unrestricted lead.
 The aligned bit count and length describe one input that attains the minimum.
 Both plans use character-set declarations, preserve the same Unicode text and raw C++ bytes,
 and keep the correction level fixed.</p>
-<p>The two readers agree after each character in the aligned plan. The competing plan lets
-C++ finish up to four characters ahead of JavaScript before both agree at the end.
+<p>The two readers agree after each character in the aligned plan. Reader lead counts completed
+characters by which C++ is ahead of JavaScript before both agree at the end.
 Prices exclude padding. Areas exclude the quiet zone. The synthetic examples use
 zxing-cpp 2.3.0 Plain and @zxing/library 0.23.0. Both Java controls change · to ・ on
 the four highlighted area records. Other readers may disagree.</p></footer></main></html>"""

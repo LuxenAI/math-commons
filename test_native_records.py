@@ -1,0 +1,87 @@
+"""Check the forward bit floors independently by solving for X from a Y budget."""
+from contextlib import redirect_stdout
+from io import StringIO
+from unittest import TestCase
+
+from native_atlas import PAGE,proof_line,records
+from native_bias import split
+from native_bands import thresholds
+from native_records import MIDDLE,WIDE,MINIMUM,RUNS,analyze,capacity,load,price
+
+
+def maximum_aligned(y,wide,start):
+    upper = -1
+    # The largest y of each residue class dominates its smaller prices.
+    step = 4 if wide and start>=28 else 2
+    for candidate in range(y,y-step,-1):
+        m = candidate-(2*RUNS if wide else 0)
+        cells = (m-26*RUNS)//13
+        cells -= (cells-candidate)%step
+        if cells<MINIMUM:
+            continue
+        x = min(45*cells,(5*m-MIDDLE)//2)
+        if wide:
+            x = min(x,(27*candidate-WIDE)//11)
+        x -= (x-cells)%step
+        if start<=27:
+            # Increase X by two. The required run count can rise by at most one.
+            x -= 2*max(1,(x-13*cells+31)//32)
+        upper = max(upper,x)
+    return upper
+
+
+class TestRecords(TestCase):
+    def test_all_price_residues(self):
+        for wide,scale,unit in [(False,4440,5),(True,4671,27)]:
+            for r in range(unit):
+                score = unit*1217-r
+                right,b,trim,bound = split(score,500,wide,True)
+                self.assertEqual((right,b,trim,bound),(717,scale,r*(scale//unit),score))
+        with redirect_stdout(StringIO()):
+            for r in range(43):
+                right,flags = thresholds(43*1217-r,500,255)
+                self.assertEqual(right,717)
+                self.assertEqual([f for f in flags if 'TRIM_RIGHT' in f],
+                                 [f'-DTRIM_RIGHT={148*r}'] if r else [])
+
+    def test_inverse(self):
+        for e in 'LMQH':
+            for v in range(10,41):
+                for wide in (False,True):
+                    p = price(v,e,wide)
+                    self.assertLessEqual(maximum_aligned(p-1,wide,v),capacity(v-1,e))
+                    self.assertGreater(maximum_aligned(p,wide,v),capacity(v-1,e))
+
+    def test_all_destinations(self):
+        with redirect_stdout(StringIO()):
+            rows = load()
+            answers = analyze(rows)
+        self.assertEqual(len(answers),160)
+        total = left = 0
+        for e,v,a,u,low,y in answers:
+            self.assertEqual((u,y),rows[e,v][2:4])
+            for d in range(1,v):
+                total += 1
+                possible = d>=10 and maximum_aligned(capacity(d,e),d>=27,v)>capacity(v-1,e)
+                self.assertEqual(possible,d>=a,(e,v,d))
+                left += possible
+        self.assertEqual((total,left),(3120,734))
+
+    def test_selector_proof_lines(self):
+        with redirect_stdout(StringIO()):
+            rows = load()
+            bounds = analyze(rows)
+        limits = records(rows)
+        page = PAGE.read_text(encoding='utf8')
+        self.assertEqual(len(limits),160)
+        for e,v,a,u,low,y in bounds:
+            self.assertEqual(limits[e,v],(a,low))
+            state,line = proof_line(a,u,low,y,e)
+            self.assertEqual(state,'open' if a<u else 'bits' if low==y else 'grid')
+            self.assertIn(f'title="{line}"><input type="radio" name="pick" id="{e}-{v}"',page)
+            self.assertIn(f'<strong>No lead limit</strong> {line}</div>',page)
+
+    def test_critical_exclusions(self):
+        for e,v,d,miss in [('L',40,25,203),('M',40,26,7),('Q',37,25,1),
+                           ('H',37,26,17),('H',38,27,1)]:
+            self.assertEqual(price(v,e,d>=27),capacity(d,e)+miss)

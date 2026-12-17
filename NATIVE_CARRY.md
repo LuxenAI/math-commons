@@ -1,5 +1,8 @@
 # The largest declared L reduction is 54.26% at any reader lead
 
+The [subsequent unrestricted proof](NATIVE_RECORDS.md) settles all four
+area and version-drop records and strengthens the bounds below.
+
 The smallest possible destination from **40-L is 26-L**.
 Version 25-L misses the necessary price by 65 bits. Across every
 starting version at L, a [39-L input](out/native-boundary/L-39.txt)

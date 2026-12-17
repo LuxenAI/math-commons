@@ -63,8 +63,12 @@ def trim(rows):
             return edges
 
 
-def audit(rows,data,wide=False):
-    if wide:
+def audit(rows,data,wide=False,bias_path=None,trim_right=0,*,both=False,clip=100,flag_price=False):
+    adj = 2 if both else 0
+    if both:
+        assert not wide
+        name,a0,b0,shrink,terminal = 'middle',2664,6364,2,-23327
+    elif wide:
         name,a0,b0,shrink,terminal = 'wide',1903,4671,0,29198
     else:
         name,a0,b0,shrink,terminal = 'weights',1776,4440,2,-2542
@@ -85,14 +89,14 @@ def audit(rows,data,wide=False):
         y = 12*(e==k)
         if e==k and (v==20)==(w==20):
             y += (16 if w==20 else 20)-shrink
-        return score(x,y)
+        return score(x-adj if x else 0,y)
 
 
     @cache
     def extend(prev,k):
         e,w = k
         new = (e,prev[1]) if w==31 and prev and prev[1] in (29,30) else k
-        alone = score(41,41-shrink) if w==20 else score(45,45-shrink)
+        alone = score(41-adj,41-shrink) if w==20 else score(45-adj,45-shrink)
         return new,alone-join(prev,k)
 
 
@@ -117,7 +121,7 @@ def audit(rows,data,wide=False):
 
     assert len(DUAL)==113 and ord('”') in DUAL
     assert flag(0,ord('”'))==0 and flag(0,177)==0
-    assert score(45,45-shrink)+adjustment(False,START)==0
+    assert score(45-adj,45-shrink)+adjustment(False,START)==0
     assert adjustment(True,END)==terminal
     source = iter(data.splitlines())
     def record():
@@ -213,11 +217,32 @@ def audit(rows,data,wide=False):
                 return False
         return True
 
+    extra = []
+    if bias_path is not None:
+        extra.append(bias_path)
+        with bias_path.open(encoding='ascii') as inp:
+            den = int(next(inp))
+            values_by_id = dict(tuple(map(int,line.split())) for line in inp)
+
+    def bias(p,q,i):
+        if bias_path is None:
+            return 0
+        if flag_price:
+            j = i
+            z = 0
+            for c in q:
+                z += values_by_id.get(1476+2*c+j,0)
+                j = flag(j,c)
+            z += values_by_id.get(4*p+2*i+j,0)
+        else:
+            z = values_by_id.get(-p,0)+sum(values_by_id.get(c,0) for c in q)
+        return max(-clip*b0,min(clip*b0,z//den))
+
     cut = set()
     report = []
     for rev in (False,True):
         start = END if rev else START
-        limit = b0*(RIGHT if rev else LEFT)
+        limit = b0*RIGHT-trim_right if rev else b0*LEFT
         price = adjustment(True,start) if rev else 0
         dist = {start:price}
         todo = [(price,start)]
@@ -235,13 +260,17 @@ def audit(rows,data,wide=False):
                 v = r,new,after,j
                 w = bits+adjustment(rev,v)-adjustment(rev,u)
                 assert w>=0
-                if rev and cost+w>=limit:
+                move = bias(r,new,j)
+                window = limit-move if rev else limit+move
+                if rev:
+                    assert w+move>=bias(p,q,i)
+                if rev and cost+w>=window:
                     continue
                 if not admissible(rev,(r,new,j)):
                     continue
-                if cost+w>=limit:
+                if cost+w>=window:
                     cut.add((r,new))
-                elif cost+w<dist.get(v,limit):
+                elif cost+w<dist.get(v,window):
                     dist[v] = cost+w
                     heappush(todo,(cost+w,v))
         name = 'Reverse' if rev else 'Forward'
@@ -251,9 +280,16 @@ def audit(rows,data,wide=False):
             report.append(f'Crossing fingerprints {len(cut)}')
     with TemporaryDirectory() as tmp:
         exe = Path(tmp)/'carry'
-        run(['g++','-std=c++17','-O2',f'-DPRICE_SCALE={b0}',
+        assert 0<=trim_right<b0
+        options = [f'-DTRIM_RIGHT={trim_right}'] if trim_right else []
+        if flag_price:
+            assert clip==255 and bias_path is not None
+            options.append('-DFLAG_PRICE')
+        elif clip!=100:
+            options.append(f'-DCUT_RADIUS={clip}')
+        run(['g++','-std=c++17','-O2',f'-DPRICE_SCALE={b0}',*options,
              ROOT/'native_carry.cpp','-o',exe],check=True)
-        result = check_output([exe,str(LEFT),str(RIGHT)],text=True,input=data)
+        result = check_output([exe,str(LEFT),str(RIGHT),*extra],text=True,input=data)
     assert report==result.splitlines(),(report,result)
     print('Small cuts agree, using full residuals in Python')
     print(result,end='')

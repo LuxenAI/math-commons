@@ -2,9 +2,9 @@
 
 [Explore all 160 starts](out/native-prices.html) · [320 PNGs and their inputs](out/native-examples.zip) · [Table](out/native-prices.csv) · [Compare 89 reductions](out/qr-reductions.html)
 
-**The maximum version drop is now proved at three of the four
-correction levels, with no bound on reader lead.** It is 14 at L,
-12 at Q and 11 at H. At M, 13 is attainable and 14 remains open.
+**All four maximum area savings and version drops are now proved**
+in the model below, even when one reader can get arbitrarily far ahead.
+The [proof](NATIVE_RECORDS.md) checks 3,120 smaller destinations.
 
 | Fixed input | Aligned → optimized | Bits | Less grid area |
 |---|---:|---:|---:|
@@ -13,11 +13,16 @@ correction levels, with no bound on reader lead.** It is 14 at L,
 | [277 cells](out/native-short/Q-loop.txt) | [38-Q](out/native-short/Q-loop-aligned.png) → [26-Q](out/native-short/Q-loop-best.png) | 11,409 → 6,029 | 48.74% |
 | [228 cells](out/native-short/H-loop.txt) | [39-H](out/native-short/H-loop-aligned.png) → [28-H](out/native-short/H-loop-best.png) | 9,152 → 5,284 | 44.40% |
 
-Two one-bit exclusions matter. [39-M needs at least 8,001 bits](NATIVE_CARRY.md)
-to reach 25-M, which holds 8,000. [40-Q needs 6,465 bits](NATIVE_WIDE.md)
-to reach 27-Q, which holds 6,464. Only four moves could improve the
-area records above. They are 40-M → 26-M, 37-Q → 25-Q, 37-H → 26-H
-and 38-H → 27-H.
+The last two one-bit exclusions are **37-Q → 25-Q** and **38-H → 27-H**.
+The former needs 5,745 bits in a 5,744-bit grid. The latter needs
+5,025 in 5,024. At M, moving from 40 to 26 misses by at least seven
+bits, so the largest drop is 13 versions.
+
+The [unrestricted table](out/native-records.csv) proves the smallest
+version for **143 of 160** starts. Each remaining case spans just
+one version. It also proves **58** minimum bit prices. At 40-L,
+the best possible price is between 10,411 and 10,475 bits. Both
+ends require version 26.
 
 **When C++ can finish up to four characters ahead of JavaScript**,
 the two proofs for [versions 1–27](NATIVE_MIDDLE_FOUR.md) and
@@ -27,8 +32,11 @@ eligible inputs for all 160 starting version and level combinations.
 17-Q and 19-H. A [26-L example](out/native-middle/L-26.txt)
 shrinks from [10,212 bits](out/native-middle/L-26-aligned.png)
 to [5,750 bits at 18-L](out/native-middle/L-26-best.png).
-At 40-L, four characters of lead give a minimum of 10,475 bits.
-The unlimited-lead minimum lies between 10,273 and 10,475.
+
+The [one-pass solver](NATIVE_SPEED.md) matched all 1,014 reference
+plans on 338 inputs. It visited 101,373 states instead of 304,119.
+The [small-score study](NATIVE_SCORE.md) includes a 27-L to 19-L
+example and two families of repeatable shifts.
 
 The [19-H example](NATIVE_EXAMPLES.md) saves two bits and fills
 18-H exactly. A [new encoder shortcut](NATIVE_FAST.md) skipped 150 of 174 full

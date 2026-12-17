@@ -1,5 +1,9 @@
 # Two verifiable QR images for every starting version and level
 
+The selector now includes the [unrestricted bounds](NATIVE_RECORDS.md).
+An orange underline marks an unsettled minimum version. The images and
+the two earlier minimum columns in the CSV use the lead-four model.
+
 [Select a pair](out/native-prices.html) · [Download the 160 inputs, 320 PNGs and 320 segment lists](out/native-examples.zip) · [Read the price table](out/native-prices.csv)
 
 Each row answers a specific question. Among eligible inputs whose

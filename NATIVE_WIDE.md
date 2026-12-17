@@ -1,5 +1,8 @@
 # An unrestricted maximum of 12 versions at Q and 11 at H
 
+The [subsequent unrestricted proof](NATIVE_RECORDS.md) settles all four
+area and version-drop records and strengthens the bounds below.
+
 For the 13,977 [declared native cells](NATIVE_EXACT.md), the largest
 version drop at Q is **12**. At H it is **11**. The upper bounds apply
 even if the C++ reader can get arbitrarily many completed characters

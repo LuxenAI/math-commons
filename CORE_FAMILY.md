@@ -2,23 +2,23 @@
 
 ## Latest results in this kit
 
-The [interactive table](out/native-prices.html) includes [320 verified
-QR images and their inputs](NATIVE_EXAMPLES.md). It gives all **160**
-minimum bit counts for starting versions 1–40 across four correction
-levels. With a lead up to four completed characters, **102** allow
-a smaller grid. The first reductions are 12-L, 14-M, 17-Q and 19-H.
-See the proofs for [versions 1–27](NATIVE_MIDDLE_FOUR.md) and
-[versions 28–40](NATIVE_CUT_FOUR.md). The [wide bound](NATIVE_WIDE.md)
-proves maximum version drops of **12 at Q** and **11 at H** even
-without a lead limit.
+The [unrestricted proof](NATIVE_RECORDS.md) establishes the largest
+grid savings across all four correction levels. They are **54.26%
+at L, 52.07% at M, 48.74% at Q and 44.40% at H**. The corresponding
+maximum version drops are 14, 13, 12 and 11. The [table](out/native-prices.html)
+shows the bounds for all 160 starts and [320 verified images](NATIVE_EXAMPLES.md).
+Without any limit on reader lead, the proof settles 143 minimum
+versions and 58 exact prices. The 17 remaining grids each have
+two candidate versions.
 
-The [unrestricted proof](NATIVE_CARRY.md) rules out 39-M to 25-M by
-one bit. From 40-L it gives a floor of 10,273 bits, 65 above 25-L.
-A 39-L input reaches **25-L**, saving **54.26%** of grid area.
-That is the largest possible percentage at L. These results cover
-13,977 native cells, explicit declarations, fixed text and fixed
-C++ bytes in the two pinned readers. Both Java builds change · to ・
-on the area examples.
+With up to four completed characters of reader lead, [versions
+1–27](NATIVE_MIDDLE_FOUR.md) and [versions 28–40](NATIVE_CUT_FOUR.md)
+have exact prices for all 160 starts. Of these, 102 allow a smaller
+grid. The first reductions are 12-L, 14-M, 17-Q and 19-H.
+These results concern 13,977 native cells with explicit declarations,
+fixed text and fixed C++ bytes in the two pinned readers. Both Java
+controls change · to ・ on the area examples. The [one-pass solver](NATIVE_SPEED.md)
+matches all 1,014 original plans on 338 inputs.
 
 A [shortcut](NATIVE_FAST.md) skips 150 of 174 full searches in a
 targeted test. All 522 prices match. The [six cycle rates](NATIVE_NARROW.md)
