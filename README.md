@@ -1,5 +1,8 @@
 # Exact-payload QR lab
 
+The [1,449-bit threshold](TWO_PRICE.md) is sharp across all input
+lengths. A reverse search classifies all 316 inputs attaining it.
+
 The [shortest inputs by correction level](TWO_LENGTHS.md) save
 two versions using 51, 45, 49 or 53 scalars at L, M, Q or H.
 See [six additional reader checks](PRIOR.md#decoder-history-and-50-image-test).

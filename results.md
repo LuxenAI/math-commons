@@ -1,5 +1,13 @@
 # Smaller QR symbols with fixed bytes
 
+**[Exactly 316 inputs hit the 1,449-bit minimum](TWO_PRICE.md)**
+
+Through 1,448 bits a two-version drop is impossible. At 1,449 bits
+the minimum is attainable only at [11-M](out/two-price/core1-previous.png)
+→ [9-M](out/two-price/core1-paired.png), with 46 scalars and
+87 bytes. The reverse check tested 768 images, including 68 pairs
+that miss the two-version target. Both pinned readers passed.
+
 **[Shortest two-version savings at each level](TWO_LENGTHS.md)**
 
 The minimum scalar counts are 51, 45, 49 and 53 at L, M, Q and H.
