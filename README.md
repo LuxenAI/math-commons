@@ -22,6 +22,10 @@ choosing Kanji for both instead of Byte saves a version at M and H.
 The [direct encoder](core_encode.py) checks family membership and
 returns an optimal plan for any of these pairs.
 
+Two Java ZXing versions return a different character on this family.
+The [prefix proof](CORE_JAVA.md) rules out fixing that mismatch through
+segmentation alone under the tested settings.
+
 The [shared certificate](PARALLEL_ELEVEN.md) plus the four new inputs verify
 46 exact prices. Use the [replay instructions](PARALLEL_LIMIT.md#replay).
 

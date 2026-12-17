@@ -67,6 +67,12 @@ def fixed_family():
 
 
 def cases():
+    if 'cores' in sys.argv[1:]:
+        for folder,source in [('core-bits','core'),('core-family','core-family')]:
+            text,raw = (Path('out')/source/'input.txt').read_text(encoding='utf8').splitlines()
+            for path in sorted((Path('out')/folder).glob('*.png')):
+                yield path,text,bytes.fromhex(raw),path.stem[-1]
+        return
     if family:=fixed_family():
         base = family.OUT
         for tag in family.TARGETS:
@@ -127,6 +133,8 @@ def cases():
 
 
 def image_count():
+    if 'cores' in sys.argv[1:]:
+        return 12
     if family:=fixed_family():
         return 3*len(family.TARGETS)
     if 'parallel' in sys.argv[1:]:
@@ -189,10 +197,14 @@ def grids():
             if (sys.argv[1:]==['parallel'] or fixed_family()) and name.startswith('java-'):
                 assert line==b'FormatException',(name,line[:80])
             if len(line.split())==1:
+                assert 'cores' not in sys.argv[1:]
                 bad.append(path.stem)
                 print(name,path.name,line.decode(),flush=True)
                 continue
             e,value = line.split()
+            if 'cores' in sys.argv[1:] and name.startswith('java-'):
+                assert '∥' in t and e.decode()==level
+                assert b64decode(value).decode()==t.replace('∥','‖')
             if e.decode()!=level or b64decode(value).decode()!=t:
                 bad.append(path.stem)
                 print(name,path.name,'text mismatch',flush=True)
@@ -201,6 +213,8 @@ def grids():
             expected = ['museum','8-L','9-M','12-Q','14-H','26-H','L-short','M-short',
                         'Q-short','H-short','hole-19','hole-20','hole-21']
         if (sys.argv[1:]==['parallel'] or fixed_family()) and name.startswith('java-'):
+            expected = [p.stem for p,_,_,_ in images]
+        if 'cores' in sys.argv[1:] and name.startswith('java-'):
             expected = [p.stem for p,_,_,_ in images]
         assert bad==expected,(name,bad)
         print(name,len(lines)-len(bad),'of',len(images),'text and level',flush=True)
@@ -219,9 +233,11 @@ if __name__=='__main__':
         raise RuntimeError('Enable assertions')
     fetch = sys.argv[1:]==['fetch']
     packages(fetch)
-    if sys.argv[1:] in ([],['text'],['declared'],['parallel'],['nine'],['ten'],['low'],['eleven'],['limit'],['seed']):
+    if sys.argv[1:] in ([],['cores'],['text'],['declared'],['parallel'],['nine'],['ten'],['low'],['eleven'],['limit'],['seed']):
         if sys.argv[1:2] in (['nine'],['ten'],['low'],['eleven'],['limit'],['seed']):
             print('Testing fixed inputs for',sys.argv[1],flush=True)
+        elif 'cores' in sys.argv[1:]:
+            print('Testing 12 isolated block examples',flush=True)
         elif 'parallel' in sys.argv[1:]:
             print('Testing the two fixed-byte parallel-sign symbols',flush=True)
         elif 'text' in sys.argv[1:]:
