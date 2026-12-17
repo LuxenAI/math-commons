@@ -1,13 +1,21 @@
 # QR optimization lab
 
-[Short research update](QR_PROGRESS.md) · [Compare 23 reductions](out/qr-reductions.html) · [Nine-bit cases](out/qr-comparison.html)
+[Short research update](QR_PROGRESS.md) · [Compare 39 reductions](out/qr-reductions.html) · [Nine-bit cases](out/qr-comparison.html)
 
-The [new area proof](CORE_CYCLE.md) gives **39-L to 20-L** on a
+The [Hanzi price proof](HANZI.md) gives **28-L to 13-L** at fixed
+text and raw bytes, saving **71.39%** of grid area in a synthetic
+comparison with required ECI declarations. Two Java readers change the
+middle dot. A [second sharp bound](NATIVE_PAIR.md) gives **5-Q to 3-Q**
+with five repetitions of 漢汉. Both images passed eight reader builds.
+See also the [bounds with shared byte boundaries](CORE_SHARED_RATE.md)
+and the [alignment proof](CORE_AUTO_ALIGN.md).
+
+The [earlier area proof](CORE_CYCLE.md) gives **39-L to 20-L** on a
 [984-byte synthetic input](out/core-cycle/L-411.txt), saving 68.56%
 of the grid. This compares the best plan with explicit character-set
 declarations to the best plan allowing automatic detection under the
 [two pinned readers](CORE_IMPLICIT.md). Other readers disagree.
-The [new suffix bound](CORE_SUFFIX.md) also gives 37-M to 19-M,
+The [suffix bound](CORE_SUFFIX.md) also gives 37-M to 19-M,
 38-Q to 20-Q and 39-H to 21-H.
 See [ten sharp bit bounds](CORE_WORD_BOUNDS.md), [the 83-scalar proof](CORE_EURO_SHORT.md),
 [native mode costs](CORE_NATIVE.md) and the [28-L obstruction](PARALLEL_SHAPE.md).

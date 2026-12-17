@@ -2,6 +2,14 @@
 
 ## Latest results in this kit
 
+The [Hanzi price proof](HANZI.md) gives **28-L to 13-L** at fixed
+text and raw bytes, saving **71.39%** of grid area in a synthetic
+comparison with required ECI declarations. Two Java readers change the
+middle dot. A [second sharp bound](NATIVE_PAIR.md) gives **5-Q to 3-Q**
+with five repetitions of 漢汉. Both images passed eight reader builds.
+See also the [bounds with shared byte boundaries](CORE_SHARED_RATE.md)
+and the [alignment proof](CORE_AUTO_ALIGN.md).
+
 The [area proof](CORE_CYCLE.md) gives the sharp 39-L to 20-L example
 and a direct encoder command. A [different suffix](CORE_SUFFIX.md)
 improves the M, Q and H savings. See the [shortest euro inputs](CORE_EURO_SHORT.md),

@@ -14,6 +14,25 @@ PAGE = OUT/'qr-reductions.html'
 
 
 def cases():
+    for key,e,v,u,a,b,description in [
+        ('L-261','L',28,13,11745,3411,'261 characters alternating · and 汉. The declared plan misses 27-L by one bit.'),
+        ('name','H',3,1,135,68,'达·芬奇 fits 1-H with four bits to spare.'),
+        ('city','Q',2,1,149,81,'中国·北京 fits in one automatic Hanzi segment.'),
+        ('M-201','M',28,13,9045,2631,'201 characters alternating · and 汉.'),
+        ('Q-144','Q',28,13,6480,1890,'144 characters alternating · and 汉.'),
+        ('H-204','H',39,19,9180,2670,'204 characters alternating · and 汉.'),
+        ('L-500','L',40,20,22500,6518,'500 characters alternating · and 汉.'),
+        ('M-394','M',40,20,17730,5140,'394 characters alternating · and 汉.'),
+        ('Q-282','Q',40,20,12690,3684,'282 characters alternating · and 汉.'),
+        ('H-218','H',40,20,9810,2852,'218 characters alternating · and 汉.')]:
+        note = ' Explicit declarations force switches that automatic mode avoids. Both Java readers change the middle dot in both images.'
+        yield f'hanzi/{key}','','-old','-new',v,u,e,a,b,description+note
+    yield 'hanzi/wish','','-old','-new',2,1,'H',80,68,'一路平安 keeps the same eight bytes. Removing a single declaration saves one version. Both images passed all eight reader builds.'
+    for key,v,u,a,b in [('Q-10',5,3,385,270),('L-325',31,24,13913,9391),('M-237',30,23,10193,6875),
+                        ('H-142',31,24,6078,4104),('Q-302',40,33,12986,9362)]:
+        note = 'Five repetitions of 漢汉 miss 4-Q by one bit with explicit declarations.' if key=='Q-10' else 'The two forms 漢 and 汉 alternate between Kanji and Hanzi runs.'
+        yield f'native-pair/{key}','','-old','-new',v,u,key[0],a,b,note+' Automatic mode removes each character-set switch. Both images passed all eight reader builds.'
+
     for e,n,v,a,b in [('L',411,39,21637,6881),('H',118,37,8452,3072),
                       ('M',285,38,15967,5243),('Q',171,37,10837,3761)]:
         yield (f'core-cycle/{e}-{n}','','-old','-new',v,20,e,a,b,
@@ -41,10 +60,10 @@ def build():
     for i,(stem,inp,old,new,v,u,e,a,b,desc) in enumerate(cases()):
         text,h = (OUT/(stem+inp+'.txt')).read_text(encoding='utf8').split('\n')[:2]
         raw = bytes.fromhex(h)
-        assert capacity(v-1,e)<a<=capacity(v,e) and capacity(u-1,e)<b<=capacity(u,e)
+        assert capacity(v-1,e)<a<=capacity(v,e) and (u==1 or capacity(u-1,e)<b) and b<=capacity(u,e)
         sides = (17+4*v,17+4*u)
         saving = 100*(1-(sides[1]/sides[0])**2)
-        scale = 2 if v>=27 else 3
+        scale = min(9,370//(sides[0]+2*BORDER))
         figures = []
         for label,ext,k,d in [('Before',old,v,a),('Optimized',new,u,b)]:
             path = OUT/(stem+ext+'.png')
@@ -59,8 +78,10 @@ def build():
                            f'<figcaption><b>{k}-{e} · {side} × {side}</b>{d:,} bits · '
                            f'<a href="{uri}" download="{path.name}">Save PNG</a></figcaption></figure>')
         checked = ' checked' if not i else ''
+        tag = {0:'Sharp Hanzi bounds',1:'达·芬奇',2:'中国·北京',10:'一路平安',11:'漢汉 × 5'}.get(i,'')
+        lead = tag+' · ' if tag else ''
         buttons.append(f'<label><input type="radio" id="case{i}" name="case"{checked}>'
-                       f'<span>{v} → {u} {e} · {a-b:,} bits</span></label>')
+                       f'<span>{lead}{v} → {u} {e} · {a-b:,} bits</span></label>')
         styles.append(f'main:has(#case{i}:checked) .case{i}'+'{display:block}')
         first = ' H0' if i==0 else ''
         items.append(f"""<article class="case{i}{first}">
@@ -69,24 +90,28 @@ def build():
 <details><summary>Inspect the shared input · {len(text)} Unicode scalars and {len(raw)} bytes</summary>
 Text<code dir="auto">{escape(text)}</code>Raw bytes in hexadecimal<code>{h}</code>
 SHA-256 of the bytes<code>{sha256(raw).hexdigest()}</code></details></article>""")
-    assert len(items)==23
+    assert len(items)==39
+    groups = ''.join('<fieldset><legend>'+title+'</legend>'+''.join(buttons[i:j])+'</fieldset>'
+                     for i,j,title in [(0,10,'Hanzi · Java changes the middle dot'),
+                                       (10,16,'All eight reader builds agree')])
+    groups += '<details><summary>23 earlier comparisons</summary><fieldset>'+''.join(buttons[16:])+'</fieldset></details>'
     head = HEAD.replace('Nine bits for one version','Fixed-input reductions').replace('303px','370px')
     PAGE.write_text(head+'\n'.join(styles)+"""
 }
 label span{width:auto;padding:0 11px;font-size:14px}
-fieldset{margin:0}.cards figure{min-width:0}.frame{width:min(100%,370px)}
+form{display:block}fieldset{margin:10px 0}form details{padding:6px 0 12px}.cards figure{min-width:0}.frame{width:min(100%,370px)}
 </style></head><body><main>
 <header><small>QR Model 2 &nbsp; / &nbsp; Verified pairs</small>
-<h1>How many bits save a version?</h1>
+<h1>Smaller QR codes with the same bytes</h1>
 <p>Choose a pair to compare two encodings of the same input at the same error correction level.
-Each button shows the version change, correction level and bits saved.</p></header>
-<form><fieldset><legend>Twenty-three synthetic examples</legend>"""+''.join(buttons)+
-        '</fieldset></form>'+''.join(items)+"""
+Each button shows the version change, correction level and bits saved. The first 16 pairs compare required declarations with automatic mode.</p></header>
+<form>"""+groups+
+        '</form>'+''.join(items)+"""
 <footer>Both images in each pair passed zxing-cpp 2.3.0 Plain with exact bytes and
 @zxing/library 0.23.0 on Node 24.22.3. Other readers may disagree.
 Area excludes the white quiet zone. Open this file in a current browser to switch examples.</footer>
 </main></body></html>""",encoding='utf8')
-    print('Verified all 46 images',sha256(PAGE.read_bytes()).hexdigest())
+    print('Verified all 78 images',sha256(PAGE.read_bytes()).hexdigest())
 
 
 if __name__=='__main__':

@@ -1,0 +1,41 @@
+"""Check each pair against three more C++ wheels, two Java builds and JS."""
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+from native_readers import readers
+from reader_prior import packages
+
+
+def images():
+    for group in ('hanzi','native-pair'):
+        root = Path('out')/group
+        for path in sorted(root.glob('*.png')):
+            key = path.stem.rsplit('-',1)[0]
+            level = {'name':'H','city':'Q','wish':'H'}.get(key,key[0])
+            text,h = (root/f'{key}.txt').read_text(encoding='utf8').splitlines()
+            yield level,path,text,bytes.fromhex(h)
+
+
+def check():
+    packages(False)
+    inputs = list(images())
+    assert len(inputs)==32 and sum('·' in t for _,_,t,_ in inputs)==20
+    with TemporaryDirectory() as tmp:
+        for name,rows in readers(Path(tmp),inputs):
+            exact = 0
+            for (e,path,t,r),(s,h,level) in zip(inputs,rows,strict=True):
+                expected = t.replace('·','・') if name.startswith('java-') else t
+                assert (s,level)==(expected,e),(name,path,s[:10])
+                if h is not None:
+                    assert bytes.fromhex(h)==r
+                exact += t==s
+            print(name,exact,'of',len(inputs),'exact texts, all levels correct',
+                  'and bytes matched' if name.endswith('.whl') else '')
+    print('Every reader passed both 一路平安 images and all ten mixed native images.')
+    print('Both Java readers returned U+30FB for U+00B7 on the other 20 images.')
+
+
+if __name__=='__main__':
+    if not __debug__:
+        raise RuntimeError('Enable assertions')
+    check()

@@ -1,40 +1,26 @@
-# 39-L to 20-L with identical text and bytes
+# A one-bit overflow, two ways to save space
 
-[Compare 23 verified pairs offline](out/qr-reductions.html)
+[Compare 39 pairs offline](out/qr-reductions.html) · [Hanzi proof](HANZI.md) · [Mixed native proof](NATIVE_PAIR.md)
 
-The same [984-byte synthetic input](out/core-cycle/L-411.txt) at
-level L shrinks from [173 × 173](out/core-cycle/L-411-old.png) to
-[97 × 97](out/core-cycle/L-411-new.png). That saves **68.56% of grid
-area** before the quiet zone. The best encoding requiring a character-set
-declaration needs 21,637 bits. Automatic detection takes 6,881, leaving
-seven bits in 20-L. Both pinned readers recovered the text and C++
-returned all 984 bytes.
+Each comparison keeps the same text, raw bytes and correction level.
+The larger symbol requires an explicit character-set declaration.
+The smaller one allows automatic decoding. Grid areas exclude quiet zones.
 
-A repeated sequence forces frequent switches with explicit declarations.
-Automatic detection lets the same characters share one Hanzi segment.
-The [area proof](CORE_CYCLE.md) bounds every qualifying prefix over a
-7,115-character alphabet. A [new 80-character ending](CORE_SUFFIX.md)
-improves three levels. Each row below is sharp for its family and uses
-a separate input.
+| Input | Level | Bits | Grid side | Area saved |
+|---|---|---:|---:|---:|
+| [261 alternating · and 汉](out/hanzi/L-261.txt) | L | 11,745 → 3,411 | 129 → 69 | **71.39%** |
+| 达·芬奇 | H | 135 → 68 | 29 → 21 | 47.56% |
+| [Five repetitions of 漢汉](out/native-pair/Q-10.txt) | Q | 385 → 270 | 37 → 29 | **38.57%** |
+| 一路平安 | H | 80 → 68 | 25 → 21 | 29.44% |
 
-| Level | Best version change | Area saved |
-|---|---|---:|
-| L | 39 → 20 | 68.56% |
-| M | 37 → 19 | 68.23% |
-| Q | 38 → 20 | 67.06% |
-| H | 39 → 21 | 65.92% |
+In both synthetic cases the declared price misses the preceding version
+by one bit. The first saving is sharp across the shared Hanzi alphabet
+at L. The third is sharp across strict native Kanji and Hanzi at Q.
 
-Separately, only [ten character and byte disagreements](CORE_WORD_BOUNDS.md)
-fit 20-H in the declared core model with at most two characters of
-lead. Three fit 19-H.
+All eight reader builds passed the last two pairs. Both Java ZXing
+versions changed · to ・ in both encodings of the first two. The two
+pinned readers passed every pair and C++ recovered the exact bytes.
 
-The comparison measures the benefit of allowing automatic detection.
-[A reader check](CORE_IMPLICIT.md) found text differences in both
-Java releases and @nuintun/qrcode. Camera reliability and
-[historical priority](PRIOR.md) remain open.
-
-## Reproduce the main image
-
-After the [pinned setup](CORE_ORDER.md#replay) run
-
-    PYTHONPATH=.deps:. python3 -B core_encode.py out/core-cycle/L-411.txt result.png --level L
+The [existing solver](optimize.py) already found the smaller Hanzi
+plans. The new results are exact lower bounds and direct encoders.
+Historical priority remains unverified.
