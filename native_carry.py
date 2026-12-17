@@ -15,7 +15,7 @@ from optimize import capacity
 ROOT = Path(__file__).resolve().parent
 FLAGS = tuple(product((0,1),repeat=2))
 DOT = ord('·')
-LEFT, RIGHT = 554,675
+LEFT, RIGHT = 576,697
 
 
 def certificate(name,xb,yb):
@@ -39,7 +39,7 @@ def certificate(name,xb,yb):
                 for c in group:
                     assert c not in chars
                     chars[c] = first,second
-    assert (len(chars),len(pre),len(labels))==(10404,369,119)
+    assert (len(chars),len(pre),len(labels))==(10404,369,119 if xb else 162)
     assert labels[(15,31),0,0]+chars[177][0]==b*(41+2*yb)-a*(41+2*xb)
     if name=='weights':
         assert (a,b,xb,yb)==(1776,4440,2,1)
@@ -105,21 +105,12 @@ def trim(rows):
     return rows
 
 
-def prepare(local,name='weights',xb=2,yb=1):
-    a,b,V,L,P = certificate(name,xb,yb)
-    join,extend = prices(a,b,xb,yb)
+def changes(local,V,P,idx):
+    """Group local rules by update of the two flags and largest queue change."""
     dual = {c for p,c,r,z,e,m,w in local if c and len(pages(m,w))>1}
     assert len(dual)==113 and ord('”') in dual and DOT not in dual
-    labels = sorted({s for s,_,_ in L})
-    idx = {s:i for i,s in enumerate([None]+labels)}
-    assert len(idx)==57
-
     def flag(c,i):
         return i if not c or c in dual else int(c==DOT)
-
-    @cache
-    def H(s,i,o):
-        return min(v-join(j,s) for (j,x,y),v in L.items() if (x,y)==(i,o))
 
     # Recover the character which a zero-head rule emits and consumes.
     special = {(p,r,e,m,w):c for p,c,r,z,e,m,w in local if p and c and c==z}
@@ -127,6 +118,7 @@ def prepare(local,name='weights',xb=2,yb=1):
     assert len(special)==len(empty)==15 and set(empty)==special.keys()
     assert [special[p,r,e,m,w] for p,r,e,m,w in empty if not r]==[ord('亥')]
     assert not flag(ord('亥'),1)
+    assert all(r or z or not c for _,c,r,z,*_ in local)
     largest = {}
     rows = []
     for p,c,r,z,e,m,w in local:
@@ -153,7 +145,21 @@ def prepare(local,name='weights',xb=2,yb=1):
                 key = k,i,o,u,v
                 largest[key] = max(largest.get(key,d),d)
         rows.append((p,c,r,x,y,idx[k],2 if act in dual else int(act==DOT),*vals))
+    return dual,largest,rows
 
+
+def prepare(local,name='weights',xb=2,yb=1,*,export=False):
+    a,b,V,L,P = certificate(name,xb,yb)
+    join,extend = prices(a,b,xb,yb)
+    labels = sorted({s for s,_,_ in L})
+    idx = {s:i for i,s in enumerate([None]+labels)}
+    assert len(idx)==57
+
+    @cache
+    def H(s,i,o):
+        return min(v-join(j,s) for (j,x,y),v in L.items() if (x,y)==(i,o))
+
+    dual,largest,rows = changes(local,V,P,idx)
     print('Bands',xb,yb,'slope',Fraction(a,b),'weights',a,b,'terminal',H(None,0,0))
     for rev in (False,True):
         low = 1<<62
@@ -169,7 +175,7 @@ def prepare(local,name='weights',xb=2,yb=1):
         assert (len(largest),count,low)==(329,18753 if rev else 9681,0)
         print('Reverse' if rev else 'Forward','classes',len(largest),'checks',count,'minimum',low)
     assert loop(xb,yb)==Fraction(a,b)
-    if name!='weights':
+    if name!='weights' and not export:
         return
     data = StringIO()
     print(idx[15,31],H(None,0,0),len(dual),*sorted(dual),file=data)
@@ -193,7 +199,7 @@ def loop(xb,yb):
     assert all(m==13 for c,e,m,w in cycle)
     turns = sum(u[1]!=v[1] for u,v in zip(cycle,cycle[1:]+cycle[:1]))
     assert turns==2
-    x = 13*12+12*(28+2*xb)
+    x = 13*12+12*(28+2*xb)-6*(xb==0)
     y = 13*12+turns*(28+2*yb)
     print('Matched loop X Y',x,y)
     return Fraction(y,x)
@@ -206,7 +212,7 @@ def grid():
         for v in range(2,41):
             x = capacity(v-1,level)+1
             earlier = paired_floor(x,391,1000,1000000)
-            need = paired_floor(x,2,5,6145)
+            need = paired_floor(x,2,5,6365)
             assert need>=earlier
             for u in range(1,v):
                 y = capacity(u,level)
@@ -223,12 +229,12 @@ def grid():
               'area ceiling',area,'at',v,'to',u,'larger savings excluded',len(larger))
         if level=='L':
             assert (v,u,drop,len(larger))==(39,25,14,481)
-            assert min(larger,key=lambda q:q[-1])[1:]==(40,25,21)
-    assert (old,new)==(903,799)
+            assert min(larger,key=lambda q:q[-1])[1:]==(40,25,65)
+    assert (old,new)==(903,789)
     print('Previous and new counts',old,new)
-    for v,u,expected in ((39,24,9877),(40,25,10229)):
+    for v,u,expected in ((39,24,9921),(40,25,10273)):
         x = capacity(v-1,'L')+1
-        need = paired_floor(x,2,5,6145)
+        need = paired_floor(x,2,5,6365)
         assert need==expected
         print(v,'L needs X >=',x,'Y >=',need,'above',u,'L by',need-capacity(u,'L'))
 
@@ -243,7 +249,7 @@ def verify():
         run(['g++','-O3','-std=c++17','-Wall','-Wextra',ROOT/'native_carry.cpp','-o',exe],check=True)
         result = check_output([exe,str(LEFT),str(RIGHT)],input=data,text=True)
     print(result,end='')
-    assert (LEFT+RIGHT)*5==6145
+    assert (LEFT+RIGHT)*5==6365
     print('Disjoint residuals. 5 Y - 2 X >=',5*(LEFT+RIGHT))
     grid()
 

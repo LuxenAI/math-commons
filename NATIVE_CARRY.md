@@ -1,10 +1,12 @@
 # The largest declared L reduction is 54.26% at any reader lead
 
 The smallest possible destination from **40-L is 26-L**.
-Version 25-L misses the necessary price by 21 bits. Across every
+Version 25-L misses the necessary price by 65 bits. Across every
 starting version at L, a [39-L input](out/native-boundary/L-39.txt)
 reaches **25-L**, saving 16,240 of 29,929 modules and 14 versions.
 Both savings are optimal. No limit on the reader lead is needed.
+The [wide proof](NATIVE_WIDE.md) adds optimal version drops of
+12 at Q and 11 at H.
 
 ## Scope
 
@@ -24,7 +26,7 @@ X is the minimum aligned price at wide widths, used at versions
 10–26. Prices count bits before the terminator and padding. A version
 reduction under this contract implies
 
-    5Y − 2X ≥ 6,145.
+    5Y − 2X ≥ 6,365.
 
 As in the [previous bound](NATIVE_CONTEXT.md), we may convert Byte
 runs to native mode, coalesce compatible segments and use the
@@ -37,28 +39,31 @@ parity because all headers and ECI charges are even and every cell
 contributes 13 payload bits.
 
 At 40-L, X ≥ 22,497 because 39-L holds 22,496 bits. Hence
-Y ≥ ceil((44,994 + 6,145)/5) = 10,228. At X = 22,497 parity
-forces at least 10,229. At X ≥ 22,498 the inequality alone
-forces at least **10,229**. Version 25-L holds
+Y ≥ ceil((44,994 + 6,365)/5) = 10,272. At X = 22,497 parity
+forces at least 10,273. At X ≥ 22,498 the inequality alone
+forces at least **10,273**. Version 25-L holds
 10,208. A [523-cell witness](out/native-cut/L-40-best.png)
 fits 26-L at [10,475 bits](NATIVE_CUT.md). The unrestricted price lies
-in the interval [10,229, 10,475].
-At 39-L the same test gives 9,877, above 24-L by 485 bits.
+in the interval [10,273, 10,475].
+At 39-L the same test gives 9,921, above 24-L by 529 bits.
 
 The [checker](native_carry.py) enumerates all 3,120 smaller
 destinations, starting each parity at its least possible X above
-the preceding capacity. This removes 104 more proposals, leaving
-799. At 39-Q the price is at least 6,037, five above 26-Q.
-At 34-H to 24-H and 35-H to 25-H the deficits are at least one
-bit each. It excludes all 481 L pairs with larger relative savings.
+the preceding capacity. This removes 114 more proposals, leaving
+789. At 39-M, X ≥ 16,817 implies 5Y ≥ 39,999. The first possible
+Y is 8,000, but it requires an even X of at least 16,818. That
+would give 5Y ≥ 40,001. This excludes 25-M by **one bit**.
+The [width refinement](NATIVE_FAST.md) rules out eight more pairs
+without changing these ceilings. The L result excludes all 481
+pairs with larger relative savings.
 Grid area omits the white quiet zone.
 
 | Level | Attained saving | Ceiling | Largest possible drop, upper bound | Pairs still possible |
 |---|---:|---:|---:|---:|
 | L | 54.26% | 54.26% | 14 | 237 |
-| M | 52.07% | 54.26% | 14 | 218 |
-| Q | 48.74% | 50.13% | 13 | 185 |
-| H | 44.40% | 48.74% | 12 | 159 |
+| M | 52.07% | 53.27% | 14 | 216 |
+| Q | 48.74% | 50.13% | 13 | 182 |
+| H | 44.40% | 47.79% | 12 | 154 |
 
 ## Remember a dot across ambiguous spellings
 
@@ -132,7 +137,8 @@ returns to the queue ·←. Between successive turns the aligned
 reading changes page twelve times and the competitor twice. The
 same labels and flags recur after a turn. These rates are sharp for
 repeatable walks with the stated widths, ignoring symbol length and
-count overflow. Only the first row is used for the finite grid proof.
+count overflow. The [remaining three width pairs](NATIVE_NARROW.md)
+have matching cycles too. Only the first row is used for this grid proof.
 
 ## From a cycle rate to a finite-symbol bound
 
@@ -143,7 +149,7 @@ to stability. Induction on real prefixes and suffixes keeps every
 rule on a complete shift. This leaves 128,960 rules.
 
 The [C++ search](native_carry.cpp) computes minimum F below
-2,459,760 and minimum G below 2,997,000. The terminal G is −2,542, so
+2,557,440 and minimum G below 3,094,680. The terminal G is −2,542, so
 the reverse search stores distance from that initial value. Exact
 integer buckets include zero-price edges. The open-addressed
 table compares the entire queue, pending prefix, boundary label
@@ -162,12 +168,12 @@ may retain extra paths. Neither can discard a complete shift.
 Stored queues have an asserted capacity of 127. Exceeding it fails
 verification. No branch is pruned for exceeding a lead bound.
 
-The [full replay](out/replay-native-carry.txt) visits 64,249,013
-forward labels and 59,712,353 reverse labels. The largest stored
+The [full replay](out/replay-native-carry.txt) visits 137,209,643
+forward labels and 121,052,931 reverse labels. The largest stored
 leads are 12 and 13. No retained prefix reaches the terminal.
 For each forward edge reaching or exceeding the threshold, store
 a fingerprint of the resulting prefix and queue. None of the
-77,348,550 distinct fingerprints occurs in the reverse set. Dropping
+163,323,134 distinct fingerprints occurs in the reverse set. Dropping
 boundary information and hashing can introduce extra matches.
 Equal residuals necessarily have equal fingerprints, so an empty
 intersection is conclusive even if collisions occur.
@@ -176,12 +182,12 @@ Suppose a complete shift had W below the sum of the thresholds.
 Follow it to the first state absent from the forward table. Its
 predecessor is retained and its minimum plus the edge cost reaches
 the threshold, so the crossing was recorded. Its actual F is at
-least 2,459,760. The join inequality forces the suffix G below
-2,997,000. By monotonicity every shorter suffix is within that
+least 2,557,440. The join inequality forces the suffix G below
+3,094,680. By monotonicity every shorter suffix is within that
 threshold as well. The reverse search must therefore match the
 crossing, a contradiction. Thus
 
-    4,440Y − 1,776X ≥ 5,456,760 = 888 × 6,145.
+    4,440Y − 1,776X ≥ 5,652,120 = 888 × 6,365.
 
 A version saving requires at least one shift. The competing
 assignments 15 and 26 at the two ends cannot merge with adjacent

@@ -8,8 +8,8 @@ reaches 25-L, so this is the smallest possible destination from
 
 For 40-L this argument gives **9,797 bits**, 405 above 24-L.
 The [subsequent proof](NATIVE_CARRY.md) carries information past
-ambiguous spellings, raising that floor to 10,229 and settling
-26-L as optimal. It also sharpens the floor from 39-L to 9,877.
+ambiguous spellings, raising that floor to 10,273 and settling
+26-L as optimal. It also sharpens the floor from 39-L to 9,921.
 
 ## Domain and result
 

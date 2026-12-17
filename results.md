@@ -1,18 +1,27 @@
 # Smaller QR symbols
 
-[Short research update](QR_PROGRESS.md) · [Compare 84 reductions](out/qr-reductions.html) · [Nine-bit cases](out/qr-comparison.html)
+[Short research update](QR_PROGRESS.md) · [Compare 89 reductions](out/qr-reductions.html) · [Nine-bit cases](out/qr-comparison.html)
 
-The [unrestricted proof](NATIVE_CARRY.md) settles the largest
-area saving at L for 13,977 declared native cells. A 39-L input
-reaches **25-L**, saving **54.26%** of grid area. A 40-L input
-needs at least 10,229 bits. That misses 25-L by 21 bits, making
-**26-L** optimal. Both readings preserve text and raw C++ bytes
-in the two pinned readers. Both Java builds change · to ・ on
-these synthetic examples.
+The [interactive table](out/native-prices.html) gives all **160**
+minimum bit counts for starting versions 1–40 across four correction
+levels. With a lead up to four completed characters, **102** allow
+a smaller grid. The first reductions are 12-L, 14-M, 17-Q and 19-H.
+See the proofs for [versions 1–27](NATIVE_MIDDLE_FOUR.md) and
+[versions 28–40](NATIVE_CUT_FOUR.md). The [wide bound](NATIVE_WIDE.md)
+proves maximum version drops of **12 at Q** and **11 at H** even
+without a lead limit.
 
-The [three-character proof](NATIVE_CUT.md) settles 52 bit minima
-and an exact overflow. It improves 12 prices from the [earlier
-search](NATIVE_RESIDUE.md). Excluding · leaves [16 candidates
+The [unrestricted proof](NATIVE_CARRY.md) rules out 39-M to 25-M by
+one bit. From 40-L it gives a floor of 10,273 bits, 65 above 25-L.
+A 39-L input reaches **25-L**, saving **54.26%** of grid area.
+That is the largest possible percentage at L. These results cover
+13,977 native cells, explicit declarations, fixed text and fixed
+C++ bytes in the two pinned readers. Both Java builds change · to ・
+on the area examples.
+
+A [shortcut](NATIVE_FAST.md) skips 150 of 174 full searches in a
+targeted test. All 522 prices match. The [six cycle rates](NATIVE_NARROW.md)
+hold without limiting reader lead. Excluding · leaves [16 candidates
 for a six-version drop](NATIVE_STRICT.md).
 
 With a [four-character reader lead](NATIVE_CAPS.md), maximum

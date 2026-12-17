@@ -12,6 +12,13 @@ from pathlib import Path
 
 
 def cases():
+    from native_fast import full
+    from native_middle import RENDER as MIDDLE, OUT as MIDDLE_OUT
+    yield 'L-9-fast',*full()
+    for v,level,exact in MIDDLE:
+        tag = f'{level}-{v}'
+        text,h = (MIDDLE_OUT/f'{tag}.txt').read_text(encoding='utf8').splitlines()
+        yield tag+'-middle',text,bytes.fromhex(h)
     from native_cut import RENDER as CUT, OUT as CUT_OUTPUT
     for v,level,exact in CUT:
         tag = f'{level}-{v}'+('-one' if exact else '')

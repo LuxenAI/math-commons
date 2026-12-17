@@ -9,6 +9,8 @@ cheaper feasible route. With `--declared` it uses only the second.
 
 The [linear formulas](NATIVE_PAIR.md) suffice unless the text contains
 ”± with a later 亥. The [Hanzi proof](HANZI.md) also handles pure Hanzi.
+A [further test](NATIVE_FAST.md) skips the full search when no
+possible shift can tie an aligned plan in any width band.
 In the remaining cases a [dynamic program](native_exact.py) allows
 every possible C++ lead. The new algorithm returns the exact minimum or
 reports that the branch cannot encode the given text and bytes.

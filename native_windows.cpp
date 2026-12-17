@@ -17,8 +17,8 @@ constexpr bool four=QUEUE_LIMIT==4;
 #include <deque>
 using namespace std;
 using U=uint64_t;
-// W = beta * Y - alpha * X. X is always priced at wide widths.
-int alphaX, betaY, shrink, opener;
+// W = beta * Y - alpha * X. Subtract 2 from wide headers for middle widths.
+int alphaX, betaY, shrink, opener, aligned_shrink=0;
 
 // Four 14-bit symbols, or three such symbols and a pending UTF-8 prefix.
 // Pending flag at bit 56, page and aligned label in bits 57..63.
@@ -46,7 +46,7 @@ U tags(int a,int e){return U(a)<<62|U(e)<<57;}
 int merge(int a,int e,int b,int g){
  if(!e||!g)return 0;
  bool mode=(a!=0)==(b!=0);
- int x=mode&&(a==b||a==3||b==3)?(a?32:28):0;
+ int x=mode&&(a==b||a==3||b==3)?(a?32:28)-aligned_shrink:0;
  int y=e==g?12+mode*((a?20:16)-shrink):0;
  return betaY*y-alphaX*x;
 }
@@ -83,7 +83,7 @@ template<class Fun> void visit(const T& rules,U u,bool rev,Fun fn){
   int next=z.a;
   if(e&&next==3&&a)next=a;
   int isolated=z.a?45:41;
-  int cost=betaY*(isolated-shrink)-alphaX*isolated-merge(a,e,z.a,z.e);
+  int cost=betaY*(isolated-shrink)-alphaX*(isolated-aligned_shrink)-merge(a,e,z.a,z.e);
   U v0=words(z.out);
   U v=rev?tail<<14|v0:tail|(v0<<(14*len(tail)));
   // A full queue with a pending prefix is impossible. Starting one
@@ -140,7 +140,7 @@ void potential(){
   visit(G,u,false,[&](U v,int w){assert(h.at(v)<=z+w);});
  }
  cout<<"potential "<<low<<" "<<h.size()<<endl;
- assert(low==(shrink?441:2512) && h.at(root)==opener && h.size()==(four?718503:33117));
+ assert(low==(aligned_shrink?3775:(shrink?441:2512)) && h.at(root)==opener && h.size()==(four?718503:33117));
 }
 
 // Exact frontier. Hash collisions are resolved by full-key comparison.

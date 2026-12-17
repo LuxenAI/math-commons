@@ -112,17 +112,20 @@ void test(int l,int r) {
 }
 
 int main(int argc,char**argv) {
-    assert(argc==2&&(string(argv[1])=="1"||string(argv[1])=="2"));
+    assert(argc==2&&(string(argv[1])=="1"||string(argv[1])=="2"||string(argv[1])=="middle"));
     bool wide=string(argv[1])=="2";
+    bool middle=string(argv[1])=="middle";
     read();
     start=initial_tags|code(177);
     for(int i=1;i<65536;i++)if(dense[i])inv[dense[i]]=i;
     assert(!inv[0]);
-    alphaX=wide?11:2;
-    betaY=wide?27:5;
+    alphaX=middle?18:(wide?11:2);
+    betaY=middle?43:(wide?27:5);
     shrink=wide?0:2;
-    opener=betaY*(45-shrink)-alphaX*45;
+    aligned_shrink=middle?2:0;
+    opener=betaY*(45-shrink)-alphaX*(45-aligned_shrink);
     potential();
-    if(wide)test(16200,26230);
+    if(middle)test(24100,39900);
+    else if(wide)test(16200,26230);
     else test(2850,4640);
 }

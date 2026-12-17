@@ -20,11 +20,38 @@ def cells(text,raw):
             raise ValueError(f'Unknown native spelling at character {i+1}')
 
 
+# See NATIVE_FAST.md. The cut applies to a shift even when it cannot
+# improve the version. The length bound also covers unaligned cells.
+MIN_SHIFT = 67
+SHIFT_FLOOR = 6365
+
+
+def needs_search(start,span,segments):
+    """Can a shift inside this interval tie or beat any aligned price?"""
+    # Clip a wide aligned spelling to the possible shift interval. Keeping
+    # redundant Hanzi splits only increases both comparison scores.
+    runs = modes = pos = last = 0
+    wide = 13*span
+    for _,mode,raw in segments:
+        end = pos+len(raw)//2
+        if pos>=start+span:
+            break
+        if end>start:
+            runs += 1
+            modes += mode!=last
+            wide += 12+HEADER[mode][2]
+            last = mode
+        pos = end
+    return (3*wide-10*modes>=SHIFT_FLOOR or
+            32*wide-200*runs+45*(modes-1)-65*span>=9*SHIFT_FLOOR)
+
+
 def plans(text,raw):
     """Exact automatic and declared prices. See NATIVE_PAIR.md and NATIVE_EXACT.md."""
     data = list(cells(text,raw))
     start = text.find('”±')
-    shifted = start>=0 and text.rfind('亥')>start and any(m==8 for m,_,_ in data)
+    span = text.rfind('亥')-start+1
+    shifted = start>=0 and span>=MIN_SHIFT and any(m==8 for m,_,_ in data)
     prices = [[0]*3 for _ in range(2)]
     parts = [[[] for _ in range(3)] for _ in range(2)]
     possible = True
@@ -46,10 +73,13 @@ def plans(text,raw):
 
     def finish(i):
         return tuple(Plan(prices[i][b],tuple(parts[i][b])) for b in range(3))
+    auto = finish(0)
+    if shifted and possible:
+        shifted = needs_search(start,span,parts[1][2])
     if shifted:
         from native_exact import declared as search
-        return finish(0),search(text,data)
-    return finish(0),finish(1) if possible else None
+        return auto,search(text,data)
+    return auto,finish(1) if possible else None
 
 
 def encode(text,raw,level,*,declared=False):

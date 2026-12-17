@@ -21,8 +21,15 @@ def cases():
                     f'It uses {n} cells.' if key=='first' else
                     f'{n} repeats of a twelve-character loop give the largest area saving at {e} '
                     'for a lead of up to four characters with explicit declarations.')
+            if e=='L' and key=='loop':
+                text += ' At L the grid saving is optimal even without a lead cap.'
             yield (f'native-short/{e}-{key}','','-aligned','-best',v,u,e,x,y,
                    text+' Both Java builds change · to ・ in both images.')
+    from native_middle import RENDER as MIDDLE
+    for (v,e,exact),(u,x,y) in MIDDLE.items():
+        note = (f'All aligned {v}-{e} inputs need at least {y:,} bits with a lead of up to '
+                'three characters. Both Java builds change · to ・.')
+        yield (f'native-middle/{e}-{v}','','-aligned','-best',v,u,e,x,y,note)
     from native_cut import RENDER as CUT
     for (v,e,exact),(u,x,y) in CUT.items():
         note = (f'Among aligned {v}-{e} inputs this reaches the least bit count with a lead '
@@ -113,6 +120,10 @@ def cases():
         note = 'Five repetitions of 漢汉 miss 4-Q by one bit with explicit declarations.' if key=='Q-10' else 'The two forms 漢 and 汉 alternate between Kanji and Hanzi runs.'
         yield f'native-pair/{key}','','-old','-new',v,u,key[0],a,b,note+' Automatic mode removes each character-set switch. Both images passed all eight reader builds.'
 
+    yield ('native-fast/L-9','','-declared','-auto',9,8,'L',1856,1537,
+           'The declared plan fills 9-L exactly. No shift can improve it under the declared rules. '
+           'Allowing automatic detection saves a version. All eight reader builds agree on the text.')
+
     for e,n,v,a,b in [('L',411,39,21637,6881),('H',118,37,8452,3072),
                       ('M',285,38,15967,5243),('Q',171,37,10837,3761)]:
         yield (f'core-cycle/{e}-{n}','','-old','-new',v,20,e,a,b,
@@ -158,8 +169,8 @@ def build():
                            f'<figcaption><b>{k}-{e} · {side} × {side}</b>{d:,} bits · '
                            f'<a href="{uri}" download="{path.name}">Save PNG</a></figcaption></figure>')
         checked = ' checked' if not i else ''
-        tag = {37:'Exact fill',38:'Shortest',45:'Hanzi',46:'达·芬奇',47:'中国·北京',
-               55:'一路平安',56:'漢汉 × 5'}.get(i,'')
+        tag = {41:'Exact fill',42:'Shortest',49:'Hanzi',50:'达·芬奇',51:'中国·北京',
+               59:'一路平安',60:'漢汉 × 5'}.get(i,'')
         lead = tag+' · ' if tag else ''
         buttons.append(f'<label><input type="radio" id="case{i}" name="case"{checked}>'
                        f'<span>{lead}{v} → {u} {e} · {a-b:,} bits</span></label>')
@@ -171,23 +182,24 @@ def build():
 <details><summary>Inspect the shared input · {len(text)} Unicode scalars and {len(raw)} bytes</summary>
 Text<code dir="auto">{escape(text)}</code>Raw bytes in hexadecimal<code>{h}</code>
 SHA-256 of the bytes<code>{sha256(raw).hexdigest()}</code></details></article>""")
-    assert len(items)==84
+    assert len(items)==89
     def group(i,j,title):
         return '<fieldset><legend>'+title+'</legend>'+''.join(buttons[i:j])+'</fieldset>'
     groups = group(0,4,'Three characters ahead · Java changes the middle dot')
     groups += group(4,8,'Shortest reductions · Java changes the middle dot')
-    groups += group(8,13,'Minimum bits at a lead of three · Java changes the middle dot')
-    groups += group(13,18,'Sharp prices on 3,450 queue states · Java changes the middle dot')
-    groups += group(18,20,'One-bit overflows · Java changes the middle dot')
-    groups += group(20,23,'Peaks of five and four · Java changes the middle dot')
-    groups += group(23,28,'Fixed lead cycles · all eight reader builds agree')
-    groups += group(28,32,'Earlier twelve-cell loops · Java changes the middle dot')
-    groups += group(32,39,'Two characters ahead · all eight reader builds agree')
-    groups += ('<details><summary>45 earlier comparisons, including automatic decoding</summary>'+
-               group(39,45,'Explicit declarations in both images')+
-               group(45,55,'Hanzi · Java changes the middle dot')+
-               group(55,61,'Automatic mode · all eight reader builds agree')+
-               group(61,84,'Other fixed inputs')+'</details>')
+    groups += group(8,12,'Starting versions up to 27 · Java changes the middle dot')
+    groups += group(12,17,'Minimum bits at a lead of three · Java changes the middle dot')
+    groups += group(17,22,'Sharp prices on 3,450 queue states · Java changes the middle dot')
+    groups += group(22,24,'One-bit overflows · Java changes the middle dot')
+    groups += group(24,27,'Peaks of five and four · Java changes the middle dot')
+    groups += group(27,32,'Fixed lead cycles · all eight reader builds agree')
+    groups += group(32,36,'Earlier twelve-cell loops · Java changes the middle dot')
+    groups += group(36,43,'Two characters ahead · all eight reader builds agree')
+    groups += ('<details><summary>46 earlier comparisons, including automatic decoding</summary>'+
+               group(43,49,'Explicit declarations in both images')+
+               group(49,59,'Hanzi · Java changes the middle dot')+
+               group(59,66,'Automatic mode · all eight reader builds agree')+
+               group(66,89,'Other fixed inputs')+'</details>')
     head = HEAD.replace('Nine bits for one version','Fixed-input reductions').replace('303px','370px')
     PAGE.write_text(head+'\n'.join(styles)+"""
 }
@@ -197,14 +209,14 @@ form{display:block}fieldset{margin:10px 0}form details{padding:6px 0 12px}.cards
 <header><small>QR Model 2 &nbsp; / &nbsp; Verified pairs</small>
 <h1>Smaller QR codes with the same bytes</h1>
 <p>Choose a pair to compare two encodings of the same input at the same error correction level.
-Each button shows the version change, correction level and bits saved. The first 39 pairs keep explicit character-set declarations. In the smaller symbol the readers can reach character boundaries at different times.</p></header>
+Each button shows the version change, correction level and bits saved. The first 43 pairs keep explicit character-set declarations. In the smaller symbol the readers can reach character boundaries at different times.</p></header>
 <form>"""+groups+
         '</form>'+''.join(items)+"""
 <footer>Both images in each pair passed zxing-cpp 2.3.0 Plain with exact bytes and
 @zxing/library 0.23.0 on Node 24.22.3. Other readers may disagree.
 Area excludes the white quiet zone. Open this file in a current browser to switch examples.</footer>
 </main></body></html>""",encoding='utf8')
-    print('Verified all 168 images',sha256(PAGE.read_bytes()).hexdigest())
+    print('Verified all 178 images',sha256(PAGE.read_bytes()).hexdigest())
 
 
 if __name__=='__main__':

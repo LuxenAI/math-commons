@@ -41,15 +41,37 @@ class NativeCarry(unittest.TestCase):
     def test_grid(self):
         with redirect_stdout(StringIO()) as buf:
             grid()
-        self.assertIn('903 799',buf.getvalue())
-        self.assertEqual(5*(LEFT+RIGHT),6145)
+        self.assertIn('903 789',buf.getvalue())
+        self.assertEqual(5*(LEFT+RIGHT),6365)
         x = capacity(39,'L')+1
-        self.assertEqual(paired_floor(x,2,5,6145),capacity(25,'L')+21)
-        for v,u,e,margin in [(39,26,'Q',5),(34,24,'H',1),(35,25,'H',1)]:
-            low = paired_floor(capacity(v-1,e)+1,2,5,6145)
+        self.assertEqual(paired_floor(x,2,5,6365),capacity(25,'L')+65)
+        for v,u,e,margin in [(39,25,'M',1),(38,26,'H',13),(39,26,'Q',49)]:
+            low = paired_floor(capacity(v-1,e)+1,2,5,6365)
             self.assertEqual(low,capacity(u,e)+margin)
         self.assertEqual(paired_floor(x,2,5,6044),capacity(25,'L'))
         self.assertEqual(minimum(capacity(28,'Q')+1,43,29,13129),capacity(24,'Q')+1)
+
+    def test_wide_bound(self):
+        from native_wide import grid, BOUND
+        with redirect_stdout(StringIO()):
+            excluded,candidates = grid()
+        self.assertEqual(BOUND,35316)
+        self.assertEqual(len(candidates),4)
+        for e,v,u,gap in excluded:
+            x = capacity(v-1,e)+1
+            y = capacity(u,e)
+            self.assertLess(27*y-11*x,BOUND)
+            limit = paired_floor(x,11,27,BOUND)
+            self.assertEqual(limit,y+gap)
+            self.assertTrue(any(27*limit-11*t>=BOUND and (limit-t)%2==0
+                                for t in (x,x+1)))
+        for e,v,u in (('Q',38,26),('H',39,28)):
+            path = OUT.parent/'native-short'/f'{e}-loop'
+            text,raw = path.with_suffix('.txt').read_text(encoding='utf8').splitlines()
+            best,plan,png = encode(text,bytes.fromhex(raw),e,declared=True)
+            self.assertEqual(best,u)
+            self.assertEqual(png,path.with_name(path.name+'-best.png').read_bytes())
+            self.assertEqual(v-u,12 if e=='Q' else 11)
 
     def test_prices(self):
         with (OUT/'prices.csv').open() as inp:
@@ -63,7 +85,7 @@ class NativeCarry(unittest.TestCase):
             self.assertTrue(capacity(v-1,e)<x<=capacity(v,e))
             self.assertTrue(capacity(u-1,e)<y<=capacity(u,e))
             self.assertEqual((x-y)%2,0)
-            self.assertGreaterEqual(5*y-2*x,6145)
+            self.assertGreaterEqual(5*y-2*x,6365)
             if exact:
                 self.assertEqual(x,capacity(v-1,e)+1)
             cases[v,e,exact] = u,x,y

@@ -5,6 +5,10 @@ declared price at completed lead at most three is **10,475 bits**.
 That fits 26-L and misses 25-L by 267 bits. Requiring exactly one bit
 of overflow beyond 39-L raises the minimum to **10,497 bits**.
 
+These prices [remain sharp through a lead of four](NATIVE_CUT_FOUR.md).
+The [version explorer](out/native-prices.html) adds the [108 starts
+from versions 1–27](NATIVE_MIDDLE.md) to these results.
+
 The [complete table](out/native-cut/prices.csv) gives sharp prices for
 all 52 starting versions and levels from 28 through 40, plus that exact
 overflow. Removing the [earlier queue restriction](NATIVE_RESIDUE.md)

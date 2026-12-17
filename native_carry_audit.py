@@ -23,10 +23,10 @@ def flag(i,c):
     return i if c in DUAL else int(c==DOT)
 
 
-def read(path):
+def read(path,a0,b0):
     values,labels,prefixes = {},{},{0:0}
     with path.open() as file:
-        assert tuple(map(int,next(file).split()))==(1776,4440)
+        assert tuple(map(int,next(file).split()))==(a0,b0)
         for line in file:
             kind,*fields = line.split()
             a,b,*rest = map(int,fields)
@@ -63,34 +63,39 @@ def trim(rows):
             return edges
 
 
-def score(x,y):
-    return 4440*y-1776*x
+def audit(rows,data,wide=False):
+    if wide:
+        name,a0,b0,shrink,terminal = 'wide',1903,4671,0,29198
+    else:
+        name,a0,b0,shrink,terminal = 'weights',1776,4440,2,-2542
+    values,labels,pre = read(ROOT/f'native_carry_{name}.txt',a0,b0)
+
+    def score(x,y):
+        return b0*y-a0*x
 
 
-@cache
-def join(prev,cell):
-    if prev is None or cell is None:
-        return 0
-    e,v = prev
-    k,w = cell
-    pages = lambda s: {s} if s!=31 else {29,30}
-    x = 28 if v==w==20 else 32 if pages(v)&pages(w) else 0
-    y = 12*(e==k)
-    if e==k and (v==20)==(w==20):
-        y += 14 if w==20 else 18
-    return score(x,y)
+    @cache
+    def join(prev,cell):
+        if prev is None or cell is None:
+            return 0
+        e,v = prev
+        k,w = cell
+        pages = lambda s: {s} if s!=31 else {29,30}
+        x = 28 if v==w==20 else 32 if pages(v)&pages(w) else 0
+        y = 12*(e==k)
+        if e==k and (v==20)==(w==20):
+            y += (16 if w==20 else 20)-shrink
+        return score(x,y)
 
 
-@cache
-def extend(prev,k):
-    e,w = k
-    new = (e,prev[1]) if w==31 and prev and prev[1] in (29,30) else k
-    alone = score(41,39) if w==20 else score(45,43)
-    return new,alone-join(prev,k)
+    @cache
+    def extend(prev,k):
+        e,w = k
+        new = (e,prev[1]) if w==31 and prev and prev[1] in (29,30) else k
+        alone = score(41,41-shrink) if w==20 else score(45,45-shrink)
+        return new,alone-join(prev,k)
 
 
-def audit(rows,data):
-    values,labels,pre = read(ROOT/'native_carry_weights.txt')
     names = [None]+sorted({k for k,_,_ in labels})
     ids = {k:n for n,k in enumerate(names)}
 
@@ -112,8 +117,8 @@ def audit(rows,data):
 
     assert len(DUAL)==113 and ord('”') in DUAL
     assert flag(0,ord('”'))==0 and flag(0,177)==0
-    assert score(45,43)+adjustment(False,START)==0
-    assert adjustment(True,END)==-2542
+    assert score(45,45-shrink)+adjustment(False,START)==0
+    assert adjustment(True,END)==terminal
     source = iter(data.splitlines())
     def record():
         return tuple(map(int,next(source).split()))
@@ -212,7 +217,7 @@ def audit(rows,data):
     report = []
     for rev in (False,True):
         start = END if rev else START
-        limit = 4440*(RIGHT if rev else LEFT)
+        limit = b0*(RIGHT if rev else LEFT)
         price = adjustment(True,start) if rev else 0
         dist = {start:price}
         todo = [(price,start)]
@@ -246,7 +251,8 @@ def audit(rows,data):
             report.append(f'Crossing fingerprints {len(cut)}')
     with TemporaryDirectory() as tmp:
         exe = Path(tmp)/'carry'
-        run(['g++','-std=c++17','-O2',ROOT/'native_carry.cpp','-o',exe],check=True)
+        run(['g++','-std=c++17','-O2',f'-DPRICE_SCALE={b0}',
+             ROOT/'native_carry.cpp','-o',exe],check=True)
         result = check_output([exe,str(LEFT),str(RIGHT)],text=True,input=data)
     assert report==result.splitlines(),(report,result)
     print('Small cuts agree, using full residuals in Python')
