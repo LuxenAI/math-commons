@@ -21,11 +21,10 @@ def cells(text,raw):
 
 
 def plans(text,raw):
-    """Exact prices when a C++ shift can be excluded. See NATIVE_PAIR.md."""
+    """Exact automatic and declared prices. See NATIVE_PAIR.md and NATIVE_EXACT.md."""
     data = list(cells(text,raw))
     start = text.find('”±')
-    if start>=0 and text.rfind('亥')>start and any(m==8 for m,_,_ in data):
-        raise ValueError('Possible shifted C++ reading outside this certificate')
+    shifted = start>=0 and text.rfind('亥')>start and any(m==8 for m,_,_ in data)
     prices = [[0]*3 for _ in range(2)]
     parts = [[[] for _ in range(3)] for _ in range(2)]
     possible = True
@@ -47,11 +46,18 @@ def plans(text,raw):
 
     def finish(i):
         return tuple(Plan(prices[i][b],tuple(parts[i][b])) for b in range(3))
+    if shifted:
+        from native_exact import declared as search
+        return finish(0),search(text,data)
     return finish(0),finish(1) if possible else None
 
 
 def encode(text,raw,level,*,declared=False):
-    v,p = choose(plans(text,raw)[int(declared)],level)
+    auto,marked = plans(text,raw)
+    costs = marked if declared else auto
+    if marked and not declared:
+        costs = tuple(min(x,y,key=lambda p:p.bits) for x,y in zip(auto,marked,strict=True))
+    v,p = choose(costs,level)
     return v,p,render(text,raw,level,v,p.segments)
 
 

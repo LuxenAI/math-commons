@@ -222,8 +222,12 @@ def first(text,raw,level):
         if all(PLAIN.get(c)==raw[2*i:2*i+2] for i,c in enumerate(text)):
             from hanzi import encode
             return encode(text,level,raw=raw)
-        if '”±' not in text or text.rfind('亥')<text.find('”±'):
-            from native_pair import encode
+        from native_pair import cells, encode
+        try:
+            tuple(cells(text,raw))
+        except ValueError:
+            pass
+        else:
             return encode(text,raw,level)
     if 99<=len(text)<=534 and text.endswith('邯邯漯崖崖豈比亥'):
         from core_suffix import encode

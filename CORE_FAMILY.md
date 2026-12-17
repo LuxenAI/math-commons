@@ -2,6 +2,11 @@
 
 ## Latest results in this kit
 
+The [declared cycle proof](NATIVE_CYCLE.md) gives **37-L to 33-L**
+with explicit declarations required throughout. Both images passed eight
+reader builds. See the [full native solver](NATIVE_EXACT.md) and the
+[67-character boundary shift](CORE_NATIVE_SHIFT.md).
+
 The [Hanzi price proof](HANZI.md) gives **28-L to 13-L** at fixed
 text and raw bytes, saving **71.39%** of grid area in a synthetic
 comparison with required ECI declarations. Two Java readers change the

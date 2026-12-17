@@ -26,8 +26,8 @@ This definition uses the two pinned readers.
 2. For **all 13,989 shared cells**, the [direct encoder](native_pair.py)
    computes both exact prices provided the string does not contain
    adjacent ” and ± with a later 亥. The all-Hanzi proof handles that
-   case as well for pure Hanzi. The condition is sufficient. A rejected
-   mixed input may still have many valid encodings.
+   case as well for pure Hanzi. A separate [exact recurrence](NATIVE_EXACT.md)
+   now covers all remaining inputs, including actual [boundary shifts](CORE_NATIVE_SHIFT.md).
 
 | Level | Cells | Runs | Hanzi runs | Declared bits | Automatic bits | Versions | Area saved |
 |---|---:|---:|---:|---:|---:|---|---:|

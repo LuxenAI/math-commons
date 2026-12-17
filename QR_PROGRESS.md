@@ -1,26 +1,27 @@
-# A one-bit overflow, two ways to save space
+# Two ways to shrink a QR grid
 
-[Compare 39 pairs offline](out/qr-reductions.html) · [Hanzi proof](HANZI.md) · [Mixed native proof](NATIVE_PAIR.md)
+[Compare 45 verified pairs offline](out/qr-reductions.html)
 
-Each comparison keeps the same text, raw bytes and correction level.
-The larger symbol requires an explicit character-set declaration.
-The smaller one allows automatic decoding. Grid areas exclude quiet zones.
+**With explicit declarations required on both sides**, a synthetic
+[966-byte input](out/native-cycle/L-52.txt) went from 37-L to 33-L.
+That saves 2,968 bits and **18.45% of grid area**. The two readers
+finish some characters at different byte offsets. This lets a repeated
+eight-character pattern use two character-set switches per cycle
+instead of eight. A separate 1,110-byte case went from 40-L to 36-L.
+All eight tested reader builds passed both pairs.
 
-| Input | Level | Bits | Grid side | Area saved |
-|---|---|---:|---:|---:|
-| [261 alternating · and 汉](out/hanzi/L-261.txt) | L | 11,745 → 3,411 | 129 → 69 | **71.39%** |
-| 达·芬奇 | H | 135 → 68 | 29 → 21 | 47.56% |
-| [Five repetitions of 漢汉](out/native-pair/Q-10.txt) | Q | 385 → 270 | 37 → 29 | **38.57%** |
-| 一路平安 | H | 80 → 68 | 25 → 21 | 29.44% |
+The [lower bound](NATIVE_CYCLE.md) covers all 491 repetition counts
+that could fit across three patterns. It compares the best declared
+plan with matching intermediate character boundaries to the best
+declared plan requiring only final agreement.
 
-In both synthetic cases the declared price misses the preceding version
-by one bit. The first saving is sharp across the shared Hanzi alphabet
-at L. The third is sharp across strict native Kanji and Hanzi at Q.
+**Allowing automatic decoding** gave larger savings against the best
+declared plan. Five repetitions of 漢汉 saved [38.57% at Q](NATIVE_PAIR.md)
+across all eight builds. Alternating · and 汉 saved [71.39% at L](HANZI.md)
+in the pinned readers. Both Java builds changed · to ・ in both images.
 
-All eight reader builds passed the last two pairs. Both Java ZXing
-versions changed · to ・ in both encodings of the first two. The two
-pinned readers passed every pair and C++ recovered the exact bytes.
-
-The [existing solver](optimize.py) already found the smaller Hanzi
-plans. The new results are exact lower bounds and direct encoders.
-Historical priority remains unverified.
+Each comparison fixes text, C++ bytes and error correction. Areas
+exclude the quiet zone. Earlier searches already found the tested
+smaller plans. The [new exact solver](NATIVE_EXACT.md) certifies the
+minimum across all 13,989 shared native cells. Historical priority
+remains unverified.

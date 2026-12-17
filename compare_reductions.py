@@ -14,6 +14,14 @@ PAGE = OUT/'qr-reductions.html'
 
 
 def cases():
+    for key,v,u,a,b in [('L-52',37,33,19511,16543),('L-61',40,36,22607,18991),
+                        ('M-22',28,25,9191,7927),('M-47',40,36,17791,15183),
+                        ('Q-27',37,34,10911,9743),('H-22',39,36,9191,8383)]:
+        note = ('Both plans require explicit declarations. Letting C++ read ahead and catch up with JS '
+                'allows two character-set switches per eight-character cycle instead of eight. '
+                'All eight reader builds agree on both images.')
+        yield f'native-cycle/{key}','','-aligned','-best',v,u,key[0],a,b,note
+
     for key,e,v,u,a,b,description in [
         ('L-261','L',28,13,11745,3411,'261 characters alternating · and 汉. The declared plan misses 27-L by one bit.'),
         ('name','H',3,1,135,68,'达·芬奇 fits 1-H with four bits to spare.'),
@@ -78,7 +86,7 @@ def build():
                            f'<figcaption><b>{k}-{e} · {side} × {side}</b>{d:,} bits · '
                            f'<a href="{uri}" download="{path.name}">Save PNG</a></figcaption></figure>')
         checked = ' checked' if not i else ''
-        tag = {0:'Sharp Hanzi bounds',1:'达·芬奇',2:'中国·北京',10:'一路平安',11:'漢汉 × 5'}.get(i,'')
+        tag = {6:'Sharp Hanzi bounds',7:'达·芬奇',8:'中国·北京',16:'一路平安',17:'漢汉 × 5'}.get(i,'')
         lead = tag+' · ' if tag else ''
         buttons.append(f'<label><input type="radio" id="case{i}" name="case"{checked}>'
                        f'<span>{lead}{v} → {u} {e} · {a-b:,} bits</span></label>')
@@ -90,11 +98,12 @@ def build():
 <details><summary>Inspect the shared input · {len(text)} Unicode scalars and {len(raw)} bytes</summary>
 Text<code dir="auto">{escape(text)}</code>Raw bytes in hexadecimal<code>{h}</code>
 SHA-256 of the bytes<code>{sha256(raw).hexdigest()}</code></details></article>""")
-    assert len(items)==39
+    assert len(items)==45
     groups = ''.join('<fieldset><legend>'+title+'</legend>'+''.join(buttons[i:j])+'</fieldset>'
-                     for i,j,title in [(0,10,'Hanzi · Java changes the middle dot'),
-                                       (10,16,'All eight reader builds agree')])
-    groups += '<details><summary>23 earlier comparisons</summary><fieldset>'+''.join(buttons[16:])+'</fieldset></details>'
+                     for i,j,title in [(0,6,'Explicit declarations in both images · all eight builds agree'),
+                                       (6,16,'Hanzi · Java changes the middle dot'),
+                                       (16,22,'Automatic mode · all eight builds agree')])
+    groups += '<details><summary>23 earlier comparisons</summary><fieldset>'+''.join(buttons[22:])+'</fieldset></details>'
     head = HEAD.replace('Nine bits for one version','Fixed-input reductions').replace('303px','370px')
     PAGE.write_text(head+'\n'.join(styles)+"""
 }
@@ -104,14 +113,14 @@ form{display:block}fieldset{margin:10px 0}form details{padding:6px 0 12px}.cards
 <header><small>QR Model 2 &nbsp; / &nbsp; Verified pairs</small>
 <h1>Smaller QR codes with the same bytes</h1>
 <p>Choose a pair to compare two encodings of the same input at the same error correction level.
-Each button shows the version change, correction level and bits saved. The first 16 pairs compare required declarations with automatic mode.</p></header>
+Each button shows the version change, correction level and bits saved. The first six pairs keep explicit declarations. The next 16 allow automatic decoding in the smaller image.</p></header>
 <form>"""+groups+
         '</form>'+''.join(items)+"""
 <footer>Both images in each pair passed zxing-cpp 2.3.0 Plain with exact bytes and
 @zxing/library 0.23.0 on Node 24.22.3. Other readers may disagree.
 Area excludes the white quiet zone. Open this file in a current browser to switch examples.</footer>
 </main></body></html>""",encoding='utf8')
-    print('Verified all 78 images',sha256(PAGE.read_bytes()).hexdigest())
+    print('Verified all 90 images',sha256(PAGE.read_bytes()).hexdigest())
 
 
 if __name__=='__main__':
