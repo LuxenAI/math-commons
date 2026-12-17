@@ -4,8 +4,8 @@ An [824-byte synthetic input](out/parallel-limit/fill-input.txt)
 moves from [40-L](out/parallel-limit/fill-old.png) to
 [29-L](out/parallel-limit/fill-new.png), saving **43.54%** of grid
 area. It meets the [sharp 9,449-bit threshold](PARALLEL_LIMIT.md)
-with both text and raw bytes fixed. A separate [833-byte example](PARALLEL_SEED.md)
-takes 12,795 bits, 547 above 28-L. Both pinned readers pass, while
+with both text and raw bytes fixed. A separate [814-byte example](PARALLEL_SEED.md)
+takes 12,691 bits, 443 above 28-L. Both pinned readers pass, while
 two Java versions reject both encodings.
 
 The [ordered queue proof](CORE_ORDER.md) shows that the isolated
@@ -14,8 +14,8 @@ the declared word model. Its minimum rises from 49 to 64 scalars
 if one reader gets two characters ahead. At this minimum, the
 [smallest possible symbols](CORE_RATES.md) are 10-L, 11-M, 14-Q and
 16-H. The [length table](CORE_LENGTHS.md) covers 122 through 132 bytes.
-The [shared certificate](PARALLEL_ELEVEN.md) plus the new pair verify
-44 exact prices. Use the [replay instructions](PARALLEL_LIMIT.md#replay).
+The [shared certificate](PARALLEL_ELEVEN.md) plus the three new inputs verify
+45 exact prices. Use the [replay instructions](PARALLEL_LIMIT.md#replay).
 
 **[Ten versions smaller with fixed text and bytes](PARALLEL_TEN.md)**
 

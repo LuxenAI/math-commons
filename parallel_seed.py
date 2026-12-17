@@ -1,4 +1,4 @@
-"""Reproduce two 833-byte inputs starting with U+0638 and prove their prices."""
+"""Reproduce fixed inputs starting with U+0638 and prove their prices."""
 import json
 from pathlib import Path
 
@@ -12,6 +12,7 @@ OUT = Path('out/parallel-seed')
 TARGETS = {
     'pair': (686,833,22902,12809,12802),
     'short': (685,833,22895,12802,12795),
+    'narrow': (669,814,22497,12698,12691),
 }
 
 
@@ -27,7 +28,11 @@ def verify():
     assert r==s and t[329:331]=='–ж' and u==t[:329]+'匁'+t[331:]
     print('Same 833 bytes. Different text at scalar offset 329.')
     weights = json.loads(Path(__file__).with_name('parallel_extended.json').read_text())['weights']
-    for label,text in [('pair',t),('short',u)]:
+    assert TARGETS['narrow'][2]==capacity(39,'L')+1
+    assert TARGETS['narrow'][-1]-capacity(28,'L')==443
+    for label in TARGETS:
+        text,r = example(label,'parallel_seed.json')
+        assert text[0]=='ظ'
         blocks = eci_blocks(text,r,live_scalar_graph(text,r))
         edges = graph(text,r,blocks)
         goal = len(r),len(text)

@@ -1,21 +1,23 @@
-# A different starting character gives a 12,795-bit example
+# A different starting character gives a 12,691-bit example
 
-The [685-scalar example](out/parallel-seed/short-input.txt) requires
-[40-L](out/parallel-seed/short-old.png) with the earlier optimizer
-and [29-L](out/parallel-seed/short-new.png) with the opt-in optimizer.
+The [669-scalar example](out/parallel-seed/narrow-input.txt) requires
+[40-L](out/parallel-seed/narrow-old.png) with the earlier optimizer
+and [29-L](out/parallel-seed/narrow-new.png) with the opt-in optimizer.
 The grid shrinks from 177 × 177 to 133 × 133, saving 43.54% of
 its area. Both images return the same text on both pinned readers
-and the exact same 833 raw bytes in zxing-cpp. The new minimum
-is **12,795 bits**, leaving 253 free at 29-L. It exceeds the 28-L
-capacity of 12,248 by 547 bits.
+and the exact same 814 raw bytes in zxing-cpp. The new minimum
+is **12,691 bits**, leaving 357 free at 29-L. It exceeds the 28-L
+capacity of 12,248 by 443 bits. The earlier route misses 39-L by one bit. The
+saving on this input is 9,806 bits.
 
 | Fixed input | Earlier minimum | Marked Byte | Marked Kanji | Local JS lower bound |
 |---|---:|---:|---:|---:|
 | [686 scalars](out/parallel-seed/pair-input.txt) | 22,902 | 12,809 | 12,802 | 12,723 |
 | [685 scalars](out/parallel-seed/short-input.txt) | 22,895 | 12,802 | 12,795 | 12,716 |
+| [669 scalars](out/parallel-seed/narrow-input.txt) | 22,497 | 12,698 | 12,691 | 12,596 |
 
 These are synthetic inputs. Each row fixes the text, bytes and level
-for every encoder. Both rows happen to have **identical raw bytes**.
+for every encoder. The first two rows happen to have **identical raw bytes**.
 The second text replaces the two scalars –ж at zero-based offset 329
 with 匁. A raw-byte comparison alone would miss that difference.
 Neither row improves the price of the previous [822-byte example](PARALLEL_LIMIT.md).
@@ -31,20 +33,24 @@ longer spelling of the same character. Recombine derivations of the
 same target interval, retaining alternatives that allow adjacent words
 to share a mode or assignment. After joining the two sides to the
 49-scalar core, replacing two neighboring words by an alternative
-spelling gave the second input. The construction search is heuristic.
+spelling gave the second input. For the third case, the alternative spelling of the core occupies
+91 bytes, down from 94 in the first two cases. The suffix search varied
+the spellings of the same 49 characters, including more two-byte options,
+then selected matching prefix and suffix paths. The resulting input
+differs from the first two. The construction search is heuristic.
 
 The [price check](parallel_seed.py) is exhaustive per fixed input
 under the [reader model and three event classes](PARALLEL_TEN.md).
 It excludes an undeclared stream and prices all three count widths
-independently. The two directions agree on [all 18 prices](out/replay-parallel-seed.txt).
-Both inputs also pass the same 31-weight [certificate](parallel_extended.json).
-It now attains 44 wide prices in total, including the 42 from the
+independently. The two directions agree on [all 27 prices](out/replay-parallel-seed.txt).
+All three inputs also pass the same 31-weight [certificate](parallel_extended.json).
+It now attains 45 wide prices in total, including the 42 from the
 [earlier replay](out/replay-parallel-extended.txt). The existing
 27-path proof still forces minimum total absolute weight 184.
 No priority claim has been established.
 
-Both required readers passed all ten images. Six out of eight tested
-reader versions passed the six selected comparisons. Java ZXing 2.3.0
+Both required readers passed all 15 images. Six out of eight tested
+reader versions passed the nine selected comparisons. Java ZXing 2.3.0
 and 3.5.3 returned FormatException even for the earlier images.
 The [compatibility log](out/replay-reader-seed.txt) covers rendered
 matrices. Camera performance is unmeasured.
@@ -55,7 +61,7 @@ run the following commands.
 ```sh
 python3 -B parallel_seed.py
 python3 -B parallel_counts.py --extended
-python3 -B parallel_word.py out/parallel-seed/short-input.txt result.png --level L
+python3 -B parallel_word.py out/parallel-seed/narrow-input.txt result.png --level L
 ```
 
 The optional additional readers require `python3 -B reader_prior.py fetch`
