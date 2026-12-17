@@ -61,12 +61,25 @@ def text_cases():
 
 def fixed_family():
     from importlib import import_module
-    if sys.argv[1:2] in (['nine'],['ten'],['low'],['eleven'],['limit'],['seed']):
+    if sys.argv[1:2] in (['nine'],['ten'],['low'],['eleven'],['limit'],['seed'],['seam']):
         return import_module('parallel_'+sys.argv[1])
     return None
 
 
 def cases():
+    if 'raw' in sys.argv[1:]:
+        for folder in ('core-triple-151','core-triple-all','core-triple-caps'):
+            for path in sorted((Path('out')/folder).glob('*.png')):
+                fields = path.stem.split('-')
+                key = '-'.join(fields[:2]) if folder=='core-triple-all' else fields[0]
+                data = (path.parent/(key+'.txt')).read_text(encoding='utf8').splitlines()
+                if folder=='core-triple-151':
+                    words = [line.split() for line in data]
+                    t,h = ''.join(row[0] for row in words),''.join(row[3] for row in words)
+                else:
+                    t,h = data
+                yield path,t,bytes.fromhex(h),fields[1]
+        return
     if 'curve' in sys.argv[1:]:
         for folder in ('core-triple-curve','core-triple-fill'):
             for path in sorted((Path('out')/folder).glob('*.png')):
@@ -158,6 +171,8 @@ def cases():
 
 
 def image_count():
+    if 'raw' in sys.argv[1:]:
+        return 50
     if 'curve' in sys.argv[1:]:
         return 102
     if 'peaks' in sys.argv[1:]:
@@ -226,18 +241,20 @@ def grids():
             if (sys.argv[1:]==['parallel'] or fixed_family()) and name.startswith('java-'):
                 assert line==b'FormatException',(name,line[:80])
             if len(line.split())==1:
-                assert sys.argv[1:2] not in (['cores'],['peaks'],['curve'])
+                assert sys.argv[1:2] not in (['cores'],['peaks'],['curve'],['raw'])
                 bad.append(path.stem)
                 print(name,path.name,line.decode(),flush=True)
                 continue
             e,value = line.split()
-            if sys.argv[1:2] in (['cores'],['peaks'],['curve']) and name.startswith('java-'):
+            if sys.argv[1:2] in (['cores'],['peaks'],['curve'],['raw']) and name.startswith('java-'):
                 assert '∥' in t and e.decode()==level
                 expected_text = t.replace('∥','‖')
                 if sys.argv[1:2]==['curve']:
                     assert ('€¤' in t)==path.stem.startswith(('81-','82-'))
                     expected_text = expected_text.replace('€¤','�恪�')
-                assert b64decode(value).decode()==expected_text
+                if sys.argv[1:2]==['raw']:
+                    expected_text = expected_text.replace('€¤','�恪�')
+                assert b64decode(value).decode()==expected_text,path
             if e.decode()!=level or b64decode(value).decode()!=t:
                 bad.append(path.stem)
                 print(name,path.name,'text mismatch',flush=True)
@@ -247,7 +264,7 @@ def grids():
                         'Q-short','H-short','hole-19','hole-20','hole-21']
         if (sys.argv[1:]==['parallel'] or fixed_family()) and name.startswith('java-'):
             expected = [p.stem for p,_,_,_ in images]
-        if sys.argv[1:2] in (['cores'],['peaks'],['curve']) and name.startswith('java-'):
+        if sys.argv[1:2] in (['cores'],['peaks'],['curve'],['raw']) and name.startswith('java-'):
             expected = [p.stem for p,_,_,_ in images]
         assert bad==expected,(name,bad)
         print(name,len(lines)-len(bad),'of',len(images),'text and level',flush=True)
@@ -266,9 +283,11 @@ if __name__=='__main__':
         raise RuntimeError('Enable assertions')
     fetch = sys.argv[1:]==['fetch']
     packages(fetch)
-    if sys.argv[1:] in ([],['cores'],['peaks'],['curve'],['text'],['declared'],['parallel'],['nine'],['ten'],['low'],['eleven'],['limit'],['seed']):
-        if sys.argv[1:2] in (['nine'],['ten'],['low'],['eleven'],['limit'],['seed']):
+    if sys.argv[1:] in ([],['cores'],['peaks'],['curve'],['raw'],['text'],['declared'],['parallel'],['nine'],['ten'],['low'],['eleven'],['limit'],['seed'],['seam']):
+        if sys.argv[1:2] in (['nine'],['ten'],['low'],['eleven'],['limit'],['seed'],['seam']):
             print('Testing fixed inputs for',sys.argv[1],flush=True)
+        elif 'raw' in sys.argv[1:]:
+            print('Testing 50 peak-three images at raw byte limits',flush=True)
         elif 'curve' in sys.argv[1:]:
             print('Testing 30 length optima and 72 boundary images',flush=True)
         elif 'peaks' in sys.argv[1:]:

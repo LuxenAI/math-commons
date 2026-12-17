@@ -9,6 +9,8 @@ from zipfile import ZipFile, ZIP_DEFLATED
 
 ROOT = Path(__file__).resolve().parent
 FILES = """
+parallel_seam.py parallel_seam.json PARALLEL_SEAM.md
+parallel_weights.py parallel_weights.json PARALLEL_WEIGHTS.md
 parallel_example.py parallel_bound.py parallel_connector.py parallel_case.json
 parallel_word.py parallel_reference.py test_parallel_word.py
 parallel_limit.py parallel_limit.json PARALLEL_LIMIT.md
@@ -28,12 +30,12 @@ package.json package-lock.json requirements.txt read.js TEXT_QR.md
 
 def pack(target):
     files = [ROOT/name for name in FILES]
-    for subdir in ('parallel-word','parallel-nine','parallel-ten','parallel-low','parallel-eleven','parallel-limit','parallel-seed','core','parallel-full'):
+    for subdir in ('parallel-word','parallel-nine','parallel-ten','parallel-low','parallel-eleven','parallel-limit','parallel-seed','parallel-seam','core','parallel-full'):
         files.extend(p for p in (ROOT/'out'/subdir).rglob('*') if p.is_file())
-    files.extend(ROOT/f'out/replay-reader-{tag}.txt' for tag in ('nine','ten','low','eleven','limit','seed'))
+    files.extend(ROOT/f'out/replay-reader-{tag}.txt' for tag in ('nine','ten','low','eleven','limit','seed','seam'))
     files.extend((ROOT/'out').glob('replay-*parallel*.txt'))
     with ZipFile(target,'w',compression=ZIP_DEFLATED,compresslevel=9) as z:
-        z.write(ROOT/'PARALLEL_SEED.md','README.md')
+        z.write(ROOT/'PARALLEL_SEAM.md','README.md')
         for p in files:
             z.write(p,p.relative_to(ROOT))
 
@@ -56,7 +58,7 @@ def build(target):
             log = run(name)
             assert log==(ROOT/f'out/replay-parallel-{label}.txt').read_text()
         checks = [('full',('--base','--images','out/parallel-full'))]
-        checks.extend((name,()) for name in ('nine','ten','reverse','low','eleven','limit','seed','counts'))
+        checks.extend((name,()) for name in ('nine','ten','reverse','low','eleven','limit','seed','seam','weights','counts'))
         for label,args in checks:
             log = run(f'parallel_{label}.py',*args)
             assert log==(ROOT/f'out/replay-parallel-{label}.txt').read_text()
