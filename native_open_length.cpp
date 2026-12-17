@@ -1,7 +1,24 @@
 // Read a fully priced graph, derive integer bounds and minimize input length.
+#include <string>
 #include "native_length_search.hpp"
 
-int main(){
+// The first accepted length is already known. Every subsequent query
+// permits one additional cell and requires a strict bit improvement.
+void frontier(){
+    int x,first,y,end,floor;
+    while(cin>>x>>first>>y>>end>>floor){
+        assert(x>0&&first>0&&end>=first&&y>=floor&&floor>0);
+        for(int k=first+1;k<=end&&y>floor;++k){
+            long long visited=0;
+            if(!search(x,y-1,k,first,visited,&y))cout<<"0 "<<visited<<"\n";
+            assert(y>=floor);
+        }
+        assert(y==floor);
+    }
+    assert(cin.eof());
+}
+
+int main(int argc,char**argv){
     ios::sync_with_stdio(false);
     int n,m,t;
     assert(cin>>n>>m>>t);
@@ -21,5 +38,9 @@ int main(){
         potential(a,b,c);
     }
     assert(a==-1);
-    queries();
+    if(argc==1)queries();
+    else{
+        assert(argc==2&&string(argv[1])=="--frontier");
+        frontier();
+    }
 }

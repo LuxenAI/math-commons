@@ -1,5 +1,7 @@
 # Two required reader disagreements on 940,145 fixed inputs
 
+[Explore 659 length and price choices](out/native-frontier.html) · [How the two searches agree](NATIVE_FRONTIER.md) · [All 1,318 PNGs and inputs](out/native-frontier.zip)
+
 ## Latest results in this kit
 
 The [unrestricted proof](NATIVE_RECORDS.md) establishes the largest

@@ -66,20 +66,26 @@ def supports(i,j,ax,ay):
         yield a,b,max(0,h*b-18*a)
 
 
-def solve(exe,local,raw,rows,band):
+def problem(local,raw,band):
     i,j,ax,ay,floor = band
     net,ends = graph(local,raw,i,j)
     edges = sum(map(len,net))
-    tests = [(e,v,capacity(v-1,e)+1,capacity(u,e))
-             for (e,v),(_,_,u,_,_) in rows.items()
-             if v>u and (band_of(v-1),band_of(u))==(i,j)]
     coeffs = list(supports(i,j,ax,ay))
     src = f'{len(net)} {edges} {len(ends)}\n'+' '.join(map(str,ends))+'\n'
     src += ''.join(f'{u} {v} {e} {m} {int.from_bytes(w,"big")} {ord(ch)} {x} {y}\n'
                    for u,adj in enumerate(net) for v,x,y,(ch,e,m,w) in adj)
     src += ''.join(f'{a} {b} {d}\n' for a,b,d in coeffs)+'-1\n'
+    return src,coeffs,len(net),edges
+
+
+def solve(exe,local,raw,rows,band):
+    i,j,ax,ay,floor = band
+    src,coeffs,vertices,edges = problem(local,raw,band)
+    tests = [(e,v,capacity(v-1,e)+1,capacity(u,e))
+             for (e,v),(_,_,u,_,_) in rows.items()
+             if v>u and (band_of(v-1),band_of(u))==(i,j)]
     src += ''.join(f'{x} {y}\n' for e,v,x,y in tests)
-    print('Widths',i,j,'vertices',len(net),'edges',edges,'targets',len(tests),flush=True)
+    print('Widths',i,j,'vertices',vertices,'edges',edges,'targets',len(tests),flush=True)
     lines = iter(check_output([exe],text=True,input=src).splitlines())
     def nums():
         return tuple(map(int,next(lines).split()))

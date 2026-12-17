@@ -66,7 +66,7 @@ bool possible(int n,int x,int y,int u){
     return true;
 }
 
-bool search(int x,int y,int cap,int lower,long long&visited){
+bool search(int x,int y,int cap,int lower,long long&visited,int* cost=nullptr){
     vector<vector<Event>> current(vertices),next(vertices);
     vector<int> active{0},following;
     vector<Path> trace;
@@ -106,6 +106,7 @@ bool search(int x,int y,int cap,int lower,long long&visited){
     visited+=trace.size();
     if(winner<0)return false;
     assert(length==cap);
+    if(cost)*cost=by;
     cout<<x<<" "<<y<<" "<<lower<<" "<<length<<" "
         <<bx<<" "<<by<<" "<<visited<<"\n";
     vector<int> walk;

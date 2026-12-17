@@ -75,7 +75,7 @@ def solve(targets):
     return results
 
 
-def verify_input(e,v,u,walk,X,Y,archive,*,strict=True):
+def verify_input(e,v,u,walk,X,Y,archive,*,strict=True,key=None):
     text = ''.join(c for c,_,_,_ in walk)
     raw = b''.join(w for _,_,_,w in walk)
     data = list(cells(text,raw))
@@ -87,7 +87,7 @@ def verify_input(e,v,u,walk,X,Y,archive,*,strict=True):
     proposed = [(a,m,b''.join(t[3] for t in part))
                 for (a,m),part in groupby(walk,key=lambda t:t[1:3])]
     assert len(stream(u,proposed))==Y
-    stem = f'{e}-{v}'
+    stem = key or f'{e}-{v}'
     save(archive,stem+'.txt',text+'\n'+raw.hex()+'\n')
     for aligned,label,k in ((True,'aligned',v),(False,'best',u)):
         plans = [shortest(text,data,b,aligned=aligned) for b in range(3)]

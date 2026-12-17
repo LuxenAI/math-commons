@@ -4,6 +4,7 @@
 #include <cassert>
 #include <cstdint>
 #include <iostream>
+#include <string>
 #include <vector>
 #ifdef NDEBUG
 #error Assertions are required
@@ -17,7 +18,9 @@ using Bounds=array<uint16_t,P>;
 struct Edge {int to,d,e;};
 struct Case {int x,y,cap;};
 
-int main(){
+int main(int argc,char** argv){
+    bool curve=argc==2 && string(argv[1])=="--curve";
+    assert(argc==1 || curve);
     ios::sync_with_stdio(false);
     int n,t,m,h;
     assert(cin>>n>>t>>m>>h);
@@ -69,9 +72,14 @@ int main(){
     for(auto [x,y,limit]:cases){
         int result=0,price=0,first=0,floor=0;
         int64_t visits=0;
+        vector<pair<int,int>> points;
         for(int k=(x+h-1)/h;k<=min(limit,y/13);k++){
             // For exactly k cells, X = hk-2d and Y = 13k+2e.
-            int D=(h*k-x)/2,E=(y-13*k)/2;
+            // Once there is a feasible price, only a strict improvement
+            // can change the minimum over lengths up to the next limit.
+            int budget=price?price-1:y;
+            if(budget<13*k)break;
+            int D=(h*k-x)/2,E=(budget-13*k)/2;
             if(!possible(lb[k][0],D,E))continue;
             if(!first)first=k;
             // Fix the largest allowed d to get a lower bound for e
@@ -111,9 +119,17 @@ int main(){
                 best=min(best,int(cost[tag]));
             }
             result=k;price=13*k+2*best;
-            break;
+            assert(first<=result && floor<=price && price<=budget);
+            if(!curve)break;
+            points.push_back({result,price});
         }
-        assert(result>0 && first<=result && floor<=price && price<=y);
+        assert(result>0);
+        if(curve){
+            cout<<visits;
+            for(auto [k,p]:points)cout<<" "<<k<<" "<<p;
+            cout<<"\n";
+            continue;
+        }
         cout<<result<<" "<<price<<" "<<visits<<" "<<first<<" "<<floor<<"\n";
     }
 }

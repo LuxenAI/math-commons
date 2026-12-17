@@ -1,5 +1,7 @@
 # QR optimization lab
 
+[One-page update](QR_BRIEF.md) · [Explore 659 length and price choices](out/native-frontier.html) · [How the two searches agree](NATIVE_FRONTIER.md) · [All 1,318 PNGs and inputs](out/native-frontier.zip)
+
 [Short research update](QR_PROGRESS.md) · [Compare 89 reductions](out/qr-reductions.html) · [Nine-bit cases](out/qr-comparison.html)
 
 The [unrestricted proof](NATIVE_RECORDS.md) establishes the largest
