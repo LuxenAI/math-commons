@@ -16,8 +16,11 @@ treating an absent entry as empty. This is the precise meaning of
 *uncopyable* here. Even allowing any such word in place of the specified
 block, the separate minima are **49 scalars, 94 raw bytes and 1,685
 standalone unpadded bits at version 27–40 widths**. One witness meets
-all three and contains the specified block. The byte and bit results
-require the one-scalar limit. These bounds concern this type of core,
+all three and contains the specified block. For the specified isolated block,
+[the 94-byte result](CORE_BYTES.md) also holds without a lead limit.
+The [ordered proof](CORE_ORDER.md) gives uniqueness at either minimum
+and a sharp penalty for a higher lead. The bit result retains the
+one-scalar limit. These bounds concern this type of core,
 without any optimality claim for outer payloads or priority claim.
 
 ## Model and replay

@@ -8,9 +8,10 @@ with both text and raw bytes fixed. A separate [822-byte example](out/parallel-l
 takes 12,805 bits, 557 above 28-L. Both pinned readers pass, while
 two Java versions reject both encodings.
 
-The [central alignment bound](CORE.md) proves why the isolated
-parallel-sign change needs at least 49 Unicode scalars in the declared
-word model. The [shared certificate](PARALLEL_ELEVEN.md) now verifies
+The [ordered queue proof](CORE_ORDER.md) shows that the isolated
+parallel-sign change has a unique shortest text and byte pair in
+the declared word model. Its minimum rises from 49 to 64 scalars
+if one reader gets two characters ahead. The [shared certificate](PARALLEL_ELEVEN.md) now verifies
 42 exact prices. Use the [replay instructions](PARALLEL_LIMIT.md#replay).
 
 **[Ten versions smaller with fixed text and bytes](PARALLEL_TEN.md)**
