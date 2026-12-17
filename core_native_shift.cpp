@@ -132,6 +132,7 @@ void three() {
          << ", no marked meeting through 67\n";
 }
 
+#ifndef OMIT_SHIFT_MAIN
 int main() {
     Word p,c,r,t,mark;
     while (cin >> p >> c >> r >> t >> mark) {
@@ -145,3 +146,4 @@ int main() {
     two();
     three();
 }
+#endif

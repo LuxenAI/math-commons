@@ -9,6 +9,8 @@ from zipfile import ZipFile, ZIP_DEFLATED
 
 ROOT = Path(__file__).resolve().parent
 FILES = """
+NATIVE_DOT.md native_dot.py native_dot.txt NATIVE_LIMIT.md native_limit.cpp native_limit.py native_limit85.txt native_limit89.txt
+NATIVE_PEAK.md native_peak.cpp native_peak.py native_peak_verify.py core_native_peak_frame.txt test_native_peak.py
 CORE_NATIVE_SHIFT.md core_native_shift.py core_native_shift.cpp core_native_shift.txt parallel_full.py
 NATIVE_EXACT.md native_exact.py native_exact_check.py core_native_mark.txt
 NATIVE_CYCLE.md native_cycle.py
@@ -58,9 +60,9 @@ package.json package-lock.json requirements.txt read.js PROJECTION.md
 
 def pack(target):
     files = [ROOT/name for name in FILES]
-    for folder in ('core-native-shift','native-exact','native-cycle','hanzi','native-pair','core','core-gap','core-rates','core-lengths','core-family','core-bits','core-peak','core-scale','core-double','core-three','core-triple-length','core-triple-price','core-triple-curve','core-triple-fill','core-three-raw','core-triple-weight','core-triple-all','core-triple-151','core-triple-short','core-triple-caps','core-native','core-cycle','core-suffix','core-implicit','core-euro-short','core-word-examples','core-spine','core-spine-two','extra-words','core-byte-join','core-euro','core-four','core-four-price','core-four-all','core-four-curve','core-four-fits'):
+    for folder in ('native-peak','native-limit','native-dot','core-native-shift','native-exact','native-cycle','hanzi','native-pair','core','core-gap','core-rates','core-lengths','core-family','core-bits','core-peak','core-scale','core-double','core-three','core-triple-length','core-triple-price','core-triple-curve','core-triple-fill','core-three-raw','core-triple-weight','core-triple-all','core-triple-151','core-triple-short','core-triple-caps','core-native','core-cycle','core-suffix','core-implicit','core-euro-short','core-word-examples','core-spine','core-spine-two','extra-words','core-byte-join','core-euro','core-four','core-four-price','core-four-all','core-four-curve','core-four-fits'):
         files.extend(sorted((ROOT/'out'/folder).glob('*')))
-    for name in ('core-native-shift','native-exact','native-cycle','hanzi','hanzi-prior','hanzi-readers','native-bound','native-readers',
+    for name in ('native-peak','native-limit','native-dot','native-peak-verify','core-native-shift','native-exact','native-cycle','hanzi','hanzi-prior','hanzi-readers','native-bound','native-readers',
                  'core-auto-align','core-native-align','core-native-ascii','core-shared-rate','core','core-order','core-bytes','core-gap','core-rates','core-lengths','core-family','core-bits','core-peak','core-scale','core-double','core-three','core-three-middle','core-three-outer','core-three-example','core-triple-length','core-triple-price','core-triple-curve','core-triple-fill','core-three-raw','core-triple-weight','core-triple-all','core-triple-151','core-triple-short','core-triple-caps','core-triple-gallery','core-java','reader-cores','reader-peaks','reader-curve','reader-raw','reader-implicit','core-word-bounds','core-cycle','core-cycle-bound','core-cycle-prior','core-suffix','core-euro-all','core-triple-bytes','core-spine-bytes','core-native','core-implicit','core-euro-short','core-word-examples','core-spine','core-spine-two','extra-words','core-byte-join','core-euro','core-four','core-four-price','core-four-all','core-four-curve'):
         files.append(ROOT/f'out/replay-{name}.txt')
     assert len(set(files))==len(files)
@@ -106,12 +108,14 @@ def build(target):
             assert log==z.read(f'out/replay-{label}.txt')
             print('Replayed',label,flush=True)
         for name,label in [('hanzi_bound','hanzi'),('native_bound','native-bound'),
-                           ('native_exact_check','native-exact'),('native_cycle','native-cycle')]:
+                           ('native_exact_check','native-exact'),('native_cycle','native-cycle'),
+                           ('native_peak','native-peak'),('native_limit','native-limit'),
+                           ('native_dot','native-dot'),('native_peak_verify','native-peak-verify')]:
             log = check_output([sys.executable,'-B',name+'.py'],cwd=tmp,env=env)
             assert log==z.read(f'out/replay-{label}.txt')
         log = check_output([sys.executable,'-B','extra_words_check.py'],cwd=tmp,env=env)
         assert log==z.read('out/replay-extra-words.txt')
-        check_output([sys.executable,'-B','-m','unittest','test_hanzi','test_native_pair','test_core_implicit','test_extra_words','test_core_euro','test_core_byte_join','test_core_encode','test_core_double','test_core_triple','test_core_four'],cwd=tmp,env=env)
+        check_output([sys.executable,'-B','-m','unittest','test_native_peak','test_hanzi','test_native_pair','test_core_implicit','test_extra_words','test_core_euro','test_core_byte_join','test_core_encode','test_core_double','test_core_triple','test_core_four'],cwd=tmp,env=env)
         for name in z.namelist():
             if name.startswith(('out/hanzi','out/native-','out/core','out/extra-words')):
                 assert (work/name).read_bytes()==z.read(name)

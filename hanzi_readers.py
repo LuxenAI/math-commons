@@ -7,13 +7,15 @@ from reader_prior import packages
 
 
 def images():
-    for group in ('hanzi','native-pair','native-cycle','native-exact'):
+    for group in ('hanzi','native-pair','native-cycle','native-exact','native-peak','native-limit','native-dot'):
         root = Path('out')/group
         for path in sorted(root.glob('*.png')):
             key = path.stem.rsplit('-',1)[0]
             level = {'name':'H','city':'Q','wish':'H'}.get(key,key[0])
             if group=='native-exact':
                 key = 'input'
+            if group=='native-dot':
+                key += '-input'
             text,h = (root/f'{key}.txt').read_text(encoding='utf8').splitlines()
             yield level,path,text,bytes.fromhex(h)
 
@@ -21,7 +23,7 @@ def images():
 def check():
     packages(False)
     inputs = list(images())
-    assert len(inputs)==52 and sum('·' in t for _,_,t,_ in inputs)==20
+    assert len(inputs)==74 and sum('·' in t for _,_,t,_ in inputs)==28
     with TemporaryDirectory() as tmp:
         for name,rows in readers(Path(tmp),inputs):
             exact = 0
@@ -34,7 +36,8 @@ def check():
             print(name,exact,'of',len(inputs),'exact texts, all levels correct'+
                   (' and bytes matched' if name.endswith('.whl') else ''))
     print('Every reader passed both 一路平安 images and all ten mixed native and twelve declared cycle images.')
-    print('Both Java readers returned U+30FB for U+00B7 on 20 images.')
+    print('Every reader passed all twelve native-peak images and both 85-cell controls.')
+    print('Both Java readers returned U+30FB for U+00B7 on 28 images, including all eight native-dot images.')
     print('Both Java readers changed €膀 on all eight forced-shift images.')
 
 

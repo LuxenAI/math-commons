@@ -2,6 +2,13 @@
 
 ## Latest results in this kit
 
+The [two-character lead proof](NATIVE_PEAK.md) gives **28-L to 24-L**
+with explicit declarations. All eight tested builds agree. The
+[shortest such version saving](NATIVE_LIMIT.md) uses 85 cells. With a
+third character of lead, the [middle-dot loop](NATIVE_DOT.md) gives
+**39-L to 25-L** in the two pinned readers. Both Java builds change
+the middle dot.
+
 The [declared cycle proof](NATIVE_CYCLE.md) gives **37-L to 33-L**
 with explicit declarations required throughout. Both images passed eight
 reader builds. See the [full native solver](NATIVE_EXACT.md) and the

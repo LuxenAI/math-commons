@@ -1,27 +1,26 @@
-# Two ways to shrink a QR grid
+# A sharp QR limit and a larger reduction beyond it
 
-[Compare 45 verified pairs offline](out/qr-reductions.html)
+[Compare 56 verified pairs offline](out/qr-reductions.html)
 
-**With explicit declarations required on both sides**, a synthetic
-[966-byte input](out/native-cycle/L-52.txt) went from 37-L to 33-L.
-That saves 2,968 bits and **18.45% of grid area**. The two readers
-finish some characters at different byte offsets. This lets a repeated
-eight-character pattern use two character-set switches per cycle
-instead of eight. A separate 1,110-byte case went from 40-L to 36-L.
-All eight tested reader builds passed both pairs.
+Every comparison here keeps the Unicode text, C++ bytes, error correction
+and explicit character-set declarations. The baseline requires both
+readers to finish each character at the same byte. The smaller symbol
+allows C++ to read ahead before the readers agree again.
 
-The [lower bound](NATIVE_CYCLE.md) covers all 491 repetition counts
-that could fit across three patterns. It compares the best declared
-plan with matching intermediate character boundaries to the best
-declared plan requiring only final agreement.
+**Two characters ahead.** A [576-byte input](out/native-peak/L-area.txt)
+drops from 28-L to 24-L, saving **23.27%** of grid area. The
+[proof](NATIVE_PEAK.md) rules out larger L savings over all 13,977
+eligible native character and byte pairs at that limit. A separate
+case goes from 40-L to 35-L. The [shortest version saving](NATIVE_LIMIT.md)
+takes 85 cells. All three comparisons passed eight reader builds.
 
-**Allowing automatic decoding** gave larger savings against the best
-declared plan. Five repetitions of 漢汉 saved [38.57% at Q](NATIVE_PAIR.md)
-across all eight builds. Alternating · and 汉 saved [71.39% at L](HANZI.md)
-in the pinned readers. Both Java builds changed · to ・ in both images.
+**Three characters ahead.** A [1,012-byte input](out/native-dot/L-input.txt)
+drops from 39-L to 25-L, saving **54.26%**. Each twelve-character repeat
+needs two assignment changes instead of twelve. This result is sharp
+for the [two tested templates](NATIVE_DOT.md). Both Java builds change
+the middle dot in both symbols. The pinned C++ and JavaScript readers
+recover the exact text.
 
-Each comparison fixes text, C++ bytes and error correction. Areas
-exclude the quiet zone. Earlier searches already found the tested
-smaller plans. The [new exact solver](NATIVE_EXACT.md) certifies the
-minimum across all 13,989 shared native cells. Historical priority
-remains unverified.
+The lower bounds apply to synthetic inputs under the specified decoder
+contract. Area excludes quiet zones. Historical priority remains unverified.
+The [earlier automatic-mode comparison](HANZI.md) uses a different rule.

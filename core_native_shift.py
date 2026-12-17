@@ -21,7 +21,7 @@ OUT = ROOT/'out'/'core-native-shift'
 EXCEPTIONS = '—ⅰⅱⅲⅳⅴⅵⅶⅷⅸⅹ€'
 
 
-def graph(auto):
+def graph(auto,*,annotated=False):
     alphabet = {c for c,w in auto}
     assert all(0x80<=ord(c)<=0xffff for c in alphabet)
     assert all(w[0]>=128 and len(w)==2 for c,w in auto)
@@ -36,6 +36,12 @@ def graph(auto):
     prefixes = {c.encode()[:i] for c in alphabet for i in range(1,len(c.encode()))}
     assert len(prefixes)==369
     edges = set()
+    labels = defaultdict(set)
+    def add(p,c,r,t,e,w):
+        edges.add((p,c,r,t))
+        if annotated:
+            labels[p,c,r,t].add((e,w))
+
     start = set()
     for c,w in auto:
         has_copy = False
@@ -56,7 +62,7 @@ def graph(auto):
                     start.add((c,e,w,t[1:]))
             if t==c:
                 has_copy = True
-            edges.add((b'',c,r,t))
+            add(b'',c,r,t,e,w)
         assert has_copy==(c not in EXCEPTIONS)
     assert start=={('”',15,b'\xa1\xb1','±')}
 
@@ -71,10 +77,10 @@ def graph(auto):
     for d in alphabet:
         u = d.encode()
         for c,r in by_first[u[-1:]]:
-            edges.add((u[:-1],c,r,d))
+            add(u[:-1],c,r,d,26,u[-1:]+r)
         if len(u)==3:
             for c in by_word[u[1:]]:
-                edges.add((u[:1],c,b'',d))
+                add(u[:1],c,b'',d,26,u[1:])
 
     # At zero completed lead a pending prefix can survive or be closed.
     # The completed C++ character must be the current JS character.
@@ -87,6 +93,20 @@ def graph(auto):
     assert (len(edges),len(empty))==(163827,15)
     ids = {p:i for i,p in enumerate([b'']+sorted(prefixes))}
     table = StringIO()
+    if annotated:
+        from mappings import PLAIN
+        for p,c,r,t in sorted(edges):
+            if c in EXCEPTIONS:
+                continue
+            packed = sum(ord(d)<<(16*i) for i,d in enumerate(t))
+            for e,w in sorted(labels[p,c,r,t]):
+                assert (c,w) in auto
+                mode = 13 if PLAIN.get(c)==w else 8
+                page = 20 if mode==8 else 30 if c=='·' else 29
+                print(ids[p],ord(c),ids[r],packed,e,mode,page,file=table)
+                if p and t==c:
+                    print(ids[p],0,ids[r],0,e,mode,page,file=table)
+        return table.getvalue()
     for p,c,r,t in sorted(edges):
         packed = sum(ord(d)<<(16*i) for i,d in enumerate(t))
         print(ids[p],ord(c),ids[r],packed,int(c in EXCEPTIONS),file=table)

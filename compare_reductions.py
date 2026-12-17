@@ -14,6 +14,25 @@ PAGE = OUT/'qr-reductions.html'
 
 
 def cases():
+    for e,v,u,a,b in [('L',39,25,21722,10154),('M',38,25,16322,7994),
+                      ('Q',39,27,12028,6464),('H',40,29,9842,5558)]:
+        note = ('The readers can finish up to three characters apart before they agree again. '
+                'That reduces twelve assignment changes to two per repeat. Both Java ZXing builds '
+                'read · as ・ in both images. The two pinned readers recover the exact text.')
+        yield f'native-dot/{e}','-input','-aligned','-best',v,u,e,a,b,note
+    for key,v,u,a,b in [('L-area',28,24,11756,9380),('L-drop',40,35,22506,18438),
+                        ('M-area',29,25,9679,7831),('Q-area',36,32,10367,8819),
+                        ('H-area',38,34,8779,7591),('L-fill',30,26,13880,10960)]:
+        note = {'L-drop':'Five versions is the largest possible drop at L.',
+                'L-fill':'Both symbols fill their bit capacity exactly.'}.get(
+                    key,'This is the maximum area saving at this correction level.')
+        yield (f'native-peak/{key}','','-aligned','-best',v,u,key[0],a,b,
+               'Both images require declarations. C++ may finish up to two characters ahead of JS. '
+               +note+' The proof covers mixed native cells. All eight reader builds agree.')
+    yield ('native-limit/M-85','','-aligned','-best',15,14,'M',2927,2911,
+           'At 85 native cells this is the shortest version saving with declarations and a lead of at most two. '
+           'The 14-M capacity is 2,920 bits. All eight reader builds agree.')
+
     for key,v,u,a,b in [('L-52',37,33,19511,16543),('L-61',40,36,22607,18991),
                         ('M-22',28,25,9191,7927),('M-47',40,36,17791,15183),
                         ('Q-27',37,34,10911,9743),('H-22',39,36,9191,8383)]:
@@ -86,7 +105,8 @@ def build():
                            f'<figcaption><b>{k}-{e} · {side} × {side}</b>{d:,} bits · '
                            f'<a href="{uri}" download="{path.name}">Save PNG</a></figcaption></figure>')
         checked = ' checked' if not i else ''
-        tag = {6:'Sharp Hanzi bounds',7:'达·芬奇',8:'中国·北京',16:'一路平安',17:'漢汉 × 5'}.get(i,'')
+        tag = {9:'Exact fill',10:'Shortest',17:'Hanzi',18:'达·芬奇',19:'中国·北京',
+               27:'一路平安',28:'漢汉 × 5'}.get(i,'')
         lead = tag+' · ' if tag else ''
         buttons.append(f'<label><input type="radio" id="case{i}" name="case"{checked}>'
                        f'<span>{lead}{v} → {u} {e} · {a-b:,} bits</span></label>')
@@ -98,12 +118,16 @@ def build():
 <details><summary>Inspect the shared input · {len(text)} Unicode scalars and {len(raw)} bytes</summary>
 Text<code dir="auto">{escape(text)}</code>Raw bytes in hexadecimal<code>{h}</code>
 SHA-256 of the bytes<code>{sha256(raw).hexdigest()}</code></details></article>""")
-    assert len(items)==45
-    groups = ''.join('<fieldset><legend>'+title+'</legend>'+''.join(buttons[i:j])+'</fieldset>'
-                     for i,j,title in [(0,6,'Explicit declarations in both images · all eight builds agree'),
-                                       (6,16,'Hanzi · Java changes the middle dot'),
-                                       (16,22,'Automatic mode · all eight builds agree')])
-    groups += '<details><summary>23 earlier comparisons</summary><fieldset>'+''.join(buttons[22:])+'</fieldset></details>'
+    assert len(items)==56
+    def group(i,j,title):
+        return '<fieldset><legend>'+title+'</legend>'+''.join(buttons[i:j])+'</fieldset>'
+    groups = group(0,4,'Three characters ahead · Java changes the middle dot')
+    groups += group(4,11,'Two characters ahead · all eight reader builds agree')
+    groups += ('<details><summary>45 earlier comparisons, including automatic decoding</summary>'+
+               group(11,17,'Explicit declarations in both images')+
+               group(17,27,'Hanzi · Java changes the middle dot')+
+               group(27,33,'Automatic mode · all eight reader builds agree')+
+               group(33,56,'Other fixed inputs')+'</details>')
     head = HEAD.replace('Nine bits for one version','Fixed-input reductions').replace('303px','370px')
     PAGE.write_text(head+'\n'.join(styles)+"""
 }
@@ -113,14 +137,14 @@ form{display:block}fieldset{margin:10px 0}form details{padding:6px 0 12px}.cards
 <header><small>QR Model 2 &nbsp; / &nbsp; Verified pairs</small>
 <h1>Smaller QR codes with the same bytes</h1>
 <p>Choose a pair to compare two encodings of the same input at the same error correction level.
-Each button shows the version change, correction level and bits saved. The first six pairs keep explicit declarations. The next 16 allow automatic decoding in the smaller image.</p></header>
+Each button shows the version change, correction level and bits saved. The first eleven pairs keep explicit character-set declarations. In the smaller symbol the readers can reach character boundaries at different times.</p></header>
 <form>"""+groups+
         '</form>'+''.join(items)+"""
 <footer>Both images in each pair passed zxing-cpp 2.3.0 Plain with exact bytes and
 @zxing/library 0.23.0 on Node 24.22.3. Other readers may disagree.
 Area excludes the white quiet zone. Open this file in a current browser to switch examples.</footer>
 </main></body></html>""",encoding='utf8')
-    print('Verified all 90 images',sha256(PAGE.read_bytes()).hexdigest())
+    print('Verified all 112 images',sha256(PAGE.read_bytes()).hexdigest())
 
 
 if __name__=='__main__':

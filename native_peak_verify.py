@@ -1,0 +1,33 @@
+"""Cross-check the new optima at every raw offset and whole JS segment."""
+from parallel_full import eci_blocks, live_scalar_graph, lower, segments
+from native_dot import SAMPLES, rows
+from native_peak import EXAMPLES, frame
+from native_exact import shortest
+from native_pair import cells
+from native_limit import witness
+
+
+def cases():
+    for e,n,turn,*_ in SAMPLES:
+        data = rows(n,turn)
+        yield e+'-dot',''.join(c for c,_,_,_ in data),b''.join(w for *_,w in data)
+    for tag,e,n,adjust,v,u in EXAMPLES:
+        yield e+'-'+tag,*frame(n,adjust)
+    for n in (85,89):
+        yield f'M-{n}',*witness(n)
+
+
+def check():
+    for tag,t,r in cases():
+        blocks = eci_blocks(t,r,live_scalar_graph(t,r))
+        scores = lower(t,r,blocks,segments(r,blocks))
+        exact = tuple(map(min,zip(*(p for p,_ in scores.values()),strict=True)))
+        seq = list(cells(t,r))
+        assert exact==tuple(shortest(t,seq,b).bits for b in range(3))
+        print(tag,'confirmed',exact)
+
+
+if __name__=='__main__':
+    if not __debug__:
+        raise RuntimeError('Enable assertions')
+    check()
