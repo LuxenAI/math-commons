@@ -9,6 +9,7 @@ from zipfile import ZipFile, ZIP_DEFLATED
 
 ROOT = Path(__file__).resolve().parent
 FILES = """
+CORE_DOUBLE.md core_double.py test_core_double.py CORE_SCALE.md core_scale.py
 CORE_PEAK.md core_peak.py CORE_JAVA.md CorePrefix.java core_java.py reader_prior.py ReaderCheck.java
 CORE_FAMILY.md core_family.py core_encode.py core_template.txt test_core_encode.py
 parallel_reverse.py parallel_reverse.js parallel_word.py
@@ -24,9 +25,9 @@ package.json package-lock.json requirements.txt read.js PROJECTION.md
 
 def pack(target):
     files = [ROOT/name for name in FILES]
-    for folder in ('core','core-gap','core-rates','core-lengths','core-family','core-bits','core-peak'):
+    for folder in ('core','core-gap','core-rates','core-lengths','core-family','core-bits','core-peak','core-scale','core-double'):
         files.extend(sorted((ROOT/'out'/folder).glob('*')))
-    for name in ('core','core-order','core-bytes','core-gap','core-rates','core-lengths','core-family','core-bits','core-peak','core-java','reader-cores'):
+    for name in ('core','core-order','core-bytes','core-gap','core-rates','core-lengths','core-family','core-bits','core-peak','core-scale','core-double','core-java','reader-cores'):
         files.append(ROOT/f'out/replay-{name}.txt')
     with ZipFile(target,'w',compression=ZIP_DEFLATED,compresslevel=9) as z:
         z.write(ROOT/'CORE_FAMILY.md','README.md')
@@ -47,11 +48,11 @@ def build(target):
             (work/'.tmp/zxing.tar.gz').write_bytes(source.read_bytes())
         for script,label in [('order','core-order'),('gap','core-gap'),('rates','core-rates'),('lengths','core-lengths'),
                              ('bytes','core-bytes'),('floor','core'),('family','core-family'),('bits','core-bits'),
-                             ('peak','core-peak')]:
+                             ('peak','core-peak'),('scale','core-scale'),('double','core-double')]:
             log = check_output([sys.executable,'-B',f'core_{script}.py'],cwd=tmp,env=env)
             assert log==z.read(f'out/replay-{label}.txt')
             print('Replayed',label,flush=True)
-        check_output([sys.executable,'-B','-m','unittest','test_core_encode'],cwd=tmp,env=env)
+        check_output([sys.executable,'-B','-m','unittest','test_core_encode','test_core_double'],cwd=tmp,env=env)
         for name in z.namelist():
             if name.startswith('out/core'):
                 assert (work/name).read_bytes()==z.read(name)

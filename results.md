@@ -8,6 +8,12 @@ with both text and raw bytes fixed. A separate [823-byte example](PARALLEL_SEED.
 takes 12,617 bits, 369 above 28-L. Both pinned readers pass, while
 two Java versions reject both encodings.
 
+The [length formula](CORE_SCALE.md) gives exact peak-two prices and
+maximum scalar counts across all 160 capacities. [Six fixed inputs](CORE_DOUBLE.md)
+show one-version savings at all four correction levels by switching
+two isolated signs to Kanji. At 10-L the grid shrinks from 61 × 61
+to 57 × 57, a 12.68% reduction.
+
 The [ordered queue proof](CORE_ORDER.md) shows that the isolated
 parallel-sign change has a unique shortest text and byte pair in
 the declared word model. For that event, the [exact minimum prices](CORE_BITS.md)

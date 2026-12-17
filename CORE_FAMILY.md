@@ -21,6 +21,12 @@ modes. The [existing opt-in encoder](parallel_word.py) already allows both
 Kanji choices. The [direct encoder](core_encode.py) uses a small table
 to recognize this family and price each choice locally.
 
+The [length formula](CORE_SCALE.md) gives exact peak-two prices and
+maximum scalar counts across all 160 capacities. [Six fixed inputs](CORE_DOUBLE.md)
+show one-version savings at all four correction levels by switching
+two isolated signs to Kanji. At 10-L the grid shrinks from 61 × 61
+to 57 × 57, a 12.68% reduction.
+
 The [separate length proof](CORE_PEAK.md) shows why extending a
 shortest witness by one character costs at least 16 bits at peak
 lead two. The [Java prefix test](CORE_JAVA.md) explains why the
