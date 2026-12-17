@@ -1,5 +1,12 @@
 # Smaller QR symbols with fixed bytes
 
+**[14.524742% is the largest grid saving from the prefix option](PREFIX_AREA.md)**
+
+The [previous 9-L](out/prefixed/8-L-previous.png) and
+[new 8-L](out/prefixed/8-L-prefixed.png) use the same 100 bytes.
+The 49 × 49 grid saves 408 modules. The separate Q optimum remains
+between 11.26% and 12.02%.
+
 **[Two versions smaller with the same 293 bytes](PREFIXED.md)**
 
 On a synthetic H example, the new prefix option shrinks the grid

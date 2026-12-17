@@ -1,5 +1,8 @@
 # Exact-payload QR lab
 
+The [prefix area proof](PREFIX_AREA.md) gives the largest possible
+area reduction from this option, 14.524742% at 9-L → 8-L.
+
 For the latest optimizer use [prefixed.first](PREFIXED.md). A
 verified high-correction example goes from 28-H to 26-H. The
 extension keeps both older routes and can save up to two versions.

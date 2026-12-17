@@ -32,7 +32,8 @@ struct Node{ U begin,chain; W n,p; };
 struct Label{ U next; W d; B e,m; };
 struct Event{ U id,record; };
 static constexpr U NIL=~U(0);
-static int potential[65536]{};
+static int potential[65536+1131]{};
+static bool pressure=false;
 static bool openings=false,overhead=false,spread=false,deficit=false,joint=false;
 // The body values 3, 5 and 8 permit a one-byte spelling.
 // Otherwise charge two bytes, even for longer Byte words.
@@ -81,6 +82,12 @@ struct Search {
   ifstream file(folder+"/lead-actions.bin",ios::binary);
   ifstream cost(folder+"/lead-copy.bin",ios::binary);
   cost.read((char*)copy,sizeof(copy));assert(cost);
+  if(pressure){
+   // PREFIX_PRESSURE.md. Discount 5/2 times each widened header bit.
+   // Allocate the Byte discount to every word in a run as a relaxation.
+   headers[2]=8;headers[4]=0;headers[8]=7;headers[13]=11;
+   for(auto& b:copy)b=b>=16?8:0;
+  }
   // Include synthetic copies. The potential change of a rotation is zero.
   peak=12+max(headers[2]+1+6,headers[4]+32);
   for(B value:copy)assert(value<=16);
@@ -102,6 +109,14 @@ struct Search {
   Edge a;U count=0;
   while(file.read((char*)&a,sizeof a)){
    int change=potential[a.s]+potential[a.t]-potential[a.c];
+   if(pressure){
+    assert(a.p<=1130&&a.r<=1130);
+    change+=potential[65536+a.r]-potential[65536+a.p];
+    if(a.m==4){
+     assert(a.cost==8||a.cost==16);
+     a.cost-=8;
+    }
+   }
    int price=int(a.cost)+change;
    assert(price>=0 && price<=255);
    a.cost=(openings||overhead)?B(0):B(price);
@@ -227,6 +242,11 @@ struct Search {
     q[0]=u'豈';push(fee+headers[8]+headers[13]+3*body,26,8,0,1,q,false);
     q[0]=u'姣';push(fee+headers[8]+2*headers[13]+3*body,26,13,0,1,q,false);
    }else{q[0]=u'±';push(fee+headers[13]+body,15,13,0,1,q,false);}
+  }else if(pressure){
+   if(rev){
+    q[0]=u'豈';push(69-potential[q[0]],26,8,0,1,q,false);
+    q[0]=u'姣';push(80-potential[q[0]],26,13,0,1,q,false);
+   }else{q[0]=u'±';push(36+potential[q[0]],15,13,0,1,q,false);}
   }else if(rev) {
    q[0]=u'豈';push((openings||overhead)?fee+headers[8]+headers[13]:79+4*band-potential[q[0]],26,8,0,1,q,false);
    q[0]=u'姣';push((openings||overhead)?fee+headers[8]+2*headers[13]:95+6*band-potential[q[0]],26,13,0,1,q,false);
@@ -355,19 +375,25 @@ int main(int argc,char** argv){
   folder=argv[4];
  }
  bool weighted=argc==6 && !spread && !deficit && !joint;
+ pressure=weighted && string(argv[3])=="pressure";
  if(weighted){
   ifstream in(argv[4]);
   assert(in);
   int index,value,count=0;
   while(in>>index>>value){
-   assert(0<index && index<65536 && !potential[index] && value && abs(value)<=32);
+   assert(0<index && index<(pressure?65536+1131:65536) && index!=65536);
+   assert(!potential[index] && value && abs(value)<=(pressure?64:32));
    potential[index]=value;
    ++count;
   }
-  assert(in.eof() && count==1728);
+  assert(in.eof() && count==(pressure?6100:1728));
+  if(pressure){
+   assert(36+potential[u'±']>=0 && 36+potential[u'±']<=stoi(argv[1]));
+   assert(69-potential[u'豈']<=stoi(argv[2]) && 80-potential[u'姣']<=stoi(argv[2]));
+  }
   folder=argv[5];
  }
- int b=metric==Price ? stoi(argv[3]) : 0;
+ int b=metric==Price && !pressure ? stoi(argv[3]) : 0;
  assert(0<=b&&b<=2);
  Search r(true,stoi(argv[2]),b);
  r.run();
