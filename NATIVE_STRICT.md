@@ -26,8 +26,9 @@ Among 3,120 proposals, the number passing the necessary tests
 falls from 406 to **395**. Three six-version drops are excluded.
 Both 30-L to 24-L and 31-M to 25-M miss by at least 21 bits, and
 36-L to 30-L misses by at least 10. The table bounds relative grid
-area savings before the quiet zone. A six-version reduction remains
-open. Attainment of these ceilings and historical priority remain
+area savings before the quiet zone. A [stronger pair of charges](NATIVE_STRICT_GRID.md) later
+rules out four more six-version moves, including all remaining
+possibilities at H. Attainment of these ceilings and historical priority remain
 open.
 
 ## What a shift costs

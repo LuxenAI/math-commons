@@ -109,9 +109,15 @@ def proof_line(a,u,low,y,e):
 def build():
     rows = load()
     limits = records(rows)
+    selector(rows,limits)
+
+
+def selector(rows,limits,*,archive=ARCHIVE,data=DATA,page_path=PAGE,strict=False):
+    """Build an offline price table with the corresponding attained images."""
+    assert len(rows)==len(limits)==160
     grids = sum(a==rows[key][2] for key,(a,z) in limits.items())
     exact = sum(z==rows[key][3] for key,(a,z) in limits.items())
-    with DATA.open('w',encoding='ascii',newline='') as file:
+    with data.open('w',encoding='ascii',newline='') as file:
         out = writer(file,lineterminator='\n')
         out.writerow(('level','aligned_version','input_cells','aligned_bits','minimum_version',
                       'minimum_bits','versions_saved','area_saved_percent','spare_bits',
@@ -120,9 +126,14 @@ def build():
             for v in range(1,41):
                 n,x,u,y,a = rows[e,v]
                 out.writerow((e,v,n,x,u,y,v-u,f'{100*float(a):.6f}',capacity(u,e)-y,*limits[e,v]))
+    first = 'M-29' if strict else 'L-26'
+    heading = 'How small can a QR get without the middle dot?' if strict else 'How small can each QR version get?'
+    lead = 'two' if strict else 'four'
+    note = ('These 13,976 eligible native cells exclude the middle dot.' if strict else
+            'Both Java controls change · to ・ on\nthe four highlighted area records.')
     cards,styles,groups = [],[],[]
     sheets = []
-    with ZipFile(ARCHIVE) as z:
+    with ZipFile(archive) as z:
         sources = {name:z.read(name) for name in z.namelist()}
     assert len(sources)==800
     downloads = 0
@@ -135,9 +146,9 @@ def build():
             state,summary = proof_line(floor,u,low,y,e)
             key = f'{e}-{v}'
             count += u<v
-            band = (v-u+3)//4
+            band = min(4,v-u) if strict else (v-u+3)//4
             delta = '−'+str(v-u) if v>u else '·'
-            checked = ' checked' if key=='L-26' else ''
+            checked = ' checked' if key==first else ''
             buttons.append(f'<label class="q{band} {state}" title="{summary}"><input type="radio" name="pick" id="{key}"'
                            f' aria-label="{v}-{e} to {u}-{e}, {y} bits. {summary}"{checked}>{v}<span>{delta}</span></label>')
             styles.append(f'main:has(#{key}:checked) .pick-{key}'+'{display:grid}')
@@ -165,21 +176,24 @@ def build():
         groups.append(f'<section><h2>Correction {e}<small>{count} reductions</small></h2>'
                       f'<div class="cells">{"".join(buttons)}</div></section>')
     assert downloads==320
+    scope = ('<p><strong>Two-character limit</strong> · The optimized image has the smallest '
+             'bit count at the best version when C++ can finish up to two characters ahead of JavaScript. '
+             '97 starts admit a smaller grid.</p>\n' if strict else '')
     page = f"""<!doctype html><html lang="en"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>QR Model 2 · Minimum declared prices</title><style>{STYLE}{''.join(styles)}</style>
-<main><header><h1>How small can each QR version get?</h1>
-<a download="{DATA.name}" href="{uri(DATA.read_bytes(),'text/csv')}">Save all 160 rows</a></header>
+<main><header><h1>{heading}</h1>
+<a download="{data.name}" href="{uri(data.read_bytes(),'text/csv')}">Save all 160 rows</a></header>
 <p>Pick a starting version. Each tile shows the number of versions saved at that correction level.
 A dot means the version stays the same. Darker tiles save more versions.
 Select an image below the table to save it.</p>
-<p><strong>With no limit on reader lead</strong>, {grids} of 160 minimum versions and {exact} minimum bit counts
+{scope}<p><strong>With no limit on reader lead</strong>, {grids} of 160 minimum versions and {exact} minimum bit counts
 are proved. An <span class="key">orange underline</span> marks an open version.
 The selected pair shows an encoding that works.</p>
 <div class="deck">{''.join(cards)}</div><div class="grids">{''.join(groups)}</div>
 {''.join(sheets)}
 <footer><p><b>Scope.</b> The grid and bit savings compare two actual images. The optimized price is
-the minimum over eligible inputs at each starting version with up to four characters of reader lead.
+the minimum over eligible inputs at each starting version with up to {lead} characters of reader lead.
 The proof line bounds the minimum over those inputs at unrestricted lead.
 The aligned bit count and length describe one input that attains the minimum.
 Both plans use character-set declarations, preserve the same Unicode text and raw C++ bytes,
@@ -187,11 +201,10 @@ and keep the correction level fixed.</p>
 <p>The two readers agree after each character in the aligned plan. Reader lead counts completed
 characters by which C++ is ahead of JavaScript before both agree at the end.
 Prices exclude padding. Areas exclude the quiet zone. The synthetic examples use
-zxing-cpp 2.3.0 Plain and @zxing/library 0.23.0. Both Java controls change · to ・ on
-the four highlighted area records. Other readers may disagree.</p></footer></main></html>"""
-    PAGE.write_text(page,encoding='utf8')
+zxing-cpp 2.3.0 Plain and @zxing/library 0.23.0. {note} Other readers may disagree.</p></footer></main></html>"""
+    page_path.write_text(page,encoding='utf8')
     print('Verified',len(cards),'rows and',downloads,'embedded images',
-          sha256(PAGE.read_bytes()).hexdigest())
+          sha256(page_path.read_bytes()).hexdigest())
 
 
 if __name__=='__main__':

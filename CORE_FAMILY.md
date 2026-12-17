@@ -23,8 +23,18 @@ matches all 1,014 original plans on 338 inputs.
 
 A [shortcut](NATIVE_FAST.md) reduces full searches from 314 to 171
 on 565 targeted inputs. All 1,695 declared plans match. The [six cycle rates](NATIVE_NARROW.md)
-hold without limiting reader lead. Excluding · leaves [16 candidates
-for a six-version drop](NATIVE_STRICT.md).
+hold without limiting reader lead.
+
+## Results without the middle dot
+
+[Explore 160 strict comparisons](out/native-strict-prices.html) or
+[download the 320 images, segments and inputs](out/native-strict-peak.zip).
+All 320 images passed eight reader builds. With a two-character
+lead, [97 starting cases permit a reduction](NATIVE_STRICT_PEAK.md).
+Even with unlimited lead, [a six-version drop is impossible at H](NATIVE_STRICT_GRID.md).
+Twelve six-version candidates remain across L, M and Q.
+
+## Earlier constructions
 
 With a [four-character reader lead](NATIVE_CAPS.md), maximum
 grid savings are **54.26%, 52.07%, 48.74% and 44.40%** at L, M, Q

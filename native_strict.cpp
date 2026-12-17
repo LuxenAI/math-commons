@@ -85,7 +85,11 @@ int charge(C a,C b){
     // Bit 0 identifies Hanzi. Bits 1..5 give the page. The prefix
     // above them is stored exactly but plays no part in the charge.
     bool same=!((a^b)&1), change=(a^b)&62;
+#ifdef STRICT_WIDE
+    return 91*same+301*change+((a&1)?501:401)*(same&&change);
+#else
     return 91*same+258*change+((a&1)?387:301)*(same&&change);
+#endif
 }
 template<class Visit>
 void next(const Queue& u,bool rev,Visit f){
@@ -139,6 +143,18 @@ int value(const Queue& q) {
     for(int i=0;i<q.n;i++)z+=V[q.a[i]];
     return z;
 }
+#ifdef STRICT_WIDE
+// A nonempty prefix can only have arisen from a nonempty past.
+// Search at most seven cells for such a past, keeping undecided cases.
+bool past(const Queue& q,int k=0){
+    if(!q.prefix() || k==7 || q.n==Max)return true;
+    bool ok=false;
+    next(q,true,[&](const Queue& r){
+        if(!ok && past(r,k+1))ok=true;
+    });
+    return ok;
+}
+#endif
 void reach(bool reverse,int bound){
     bound*=scale;
     Layer layer;
@@ -166,6 +182,9 @@ void reach(bool reverse,int bound){
                     (reverse?delta+H[j]-H[k]:-delta+L[k]-L[j]);
                 assert(cost>=d);
                 if(cost<bound) {
+#ifdef STRICT_WIDE
+                    if(reverse && !past(v))return;
+#endif
                     I key=layer.relax(v,hashq(v),cost);
                     if(key)bucket[cost].push_back(key);
                 }else if(!reverse)cut.push_back(hashq(v));

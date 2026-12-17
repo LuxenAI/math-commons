@@ -48,9 +48,27 @@ from 314 to 171 on 565 inputs. All 1,695 declared plans matched.
 The same [12-cell cycle](NATIVE_NARROW.md) reaches all six formal
 rate bounds. Those bounds concern repeated walks before size limits.
 
+## Without the middle dot
+
+[Explore the strict results](out/native-strict-prices.html) · [Download
+the examples](out/native-strict-peak.zip) · [Lower bound](NATIVE_STRICT_GRID.md)
+
+All **320 strict images passed eight reader builds**, including both
+Java builds. All four C++ builds also recovered the prescribed bytes.
+With up to two characters of lead, **97 of 160** starts admit a
+smaller symbol. A 236-cell input achieves 29-M → 25-M at 7,742 bits.
+It uses 89 fewer bits than a different earlier example of that move.
+Within each pair the text and bytes are fixed.
+
+Even at unrestricted lead the strict alphabet rules out a six-version
+saving at H. Both 32-M → 26-M and 40-H → 34-H miss by one bit.
+Twelve six-version candidates remain at the other three levels.
+The strict table proves 68 minimum versions and 58 prices without
+limiting the lead.
+
 ## Scope
 
-The records cover 13,977 eligible Kanji and Hanzi cells in one QR
+The larger alphabet covers 13,977 eligible Kanji and Hanzi cells in one QR
 Model 2 symbol. Each pair requires explicit character-set declarations
 and preserves the Unicode text, raw C++ bytes and correction level.
 The aligned readers agree after each character. The competing readers
