@@ -251,6 +251,7 @@ void run(int l,int r,bool large=false){
     cout<<"No cheaper terminal or join, "<<betaY<<"Y - "<<alphaX<<"X >= "<<l+r<<endl;
 }
 
+#ifndef OMIT_WINDOWS_MAIN
 int main(int argc,char**argv){
     // No argument replays the earlier small tables at the selected lead.
     string band=argc==2?argv[1]:"";
@@ -274,3 +275,4 @@ int main(int argc,char**argv){
         else run(2720,4340);
     }
 }
+#endif

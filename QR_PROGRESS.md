@@ -1,28 +1,29 @@
-# A sharp QR size limit from 39-L
+# The sharp QR grid saving at L is 54.26%
 
-**25-L is the smallest possible destination from 39-L** in the
-[declared native model](NATIVE_CONTEXT.md), with no limit on how
-far apart the readers get. The new bound requires 9,453 bits.
-Version 24-L holds 9,392. The first example below reaches 25-L.
+**40-L cannot reach 25-L** in the [declared native model](NATIVE_CARRY.md).
+Even with unlimited reader lead it needs at least 10,209 bits.
+Version 25-L holds 10,208. A 26-L example proves the smallest
+destination. The largest area saving at level L comes from 39-L
+to 25-L, with a 173 × 173 grid shrinking to 117 × 117.
 
-| Input | Versions | Bits | Grid saved |
-|---|---|---|---:|
-| [505 cells](NATIVE_BOUNDARY.md) | [39-L](out/native-boundary/L-39-aligned.png) → [25-L](out/native-boundary/L-39-best.png) | 21,617 → 10,145 | 54.26% |
-| [525 cells](NATIVE_BOUNDARY.md) | [40-L](out/native-boundary/L-40-aligned.png) → [26-L](out/native-boundary/L-40-best.png) | 22,497 → 10,651 | 53.27% |
+| Shared input | Grid change | Bits | Area saved |
+|---|---|---:|---:|
+| [505 cells](out/native-boundary/L-39.txt) | [39-L](out/native-boundary/L-39-aligned.png) → [25-L](out/native-boundary/L-39-best.png) | 21,617 → 10,145 | 54.26% |
+| [523 cells](out/native-cut/L-40.txt) | [40-L](out/native-cut/L-40-aligned.png) → [26-L](out/native-cut/L-40-best.png) | 22,507 → 10,475 | 53.27% |
+| [377 cells](out/native-cut/M-38.txt) | [38-M](out/native-cut/M-38-aligned.png) → [25-M](out/native-cut/M-38-best.png) | 15,941 → 7,839 | 52.07% |
 
-For 40-L the minimum is now **25-L or 26-L**. Tracking whether
-each reader last emitted · raises the lower bound to 9,797 bits.
+The [three-character search](NATIVE_CUT.md) settles 52 minimum
+bit counts across levels L, M, Q and H when the readers stay
+within three completed characters. For 40-L this gives 10,475
+bits. The exact bit minimum across all leads remains open.
 
-Each pair fixes text, raw C++ bytes and correction level. Both
-plans declare character sets. The baseline agrees at each boundary.
-These synthetic examples pass both pinned readers. Both Java builds
-change · to ・. [Automatic controls](NATIVE_BOUNDARY.md#separate-automatic-controls)
-use a different declaration rule.
+Every comparison fixes Unicode text, two raw C++ bytes per
+character and correction level. Both encodings declare character
+sets. The baseline finishes each character at the same byte boundary
+in both readers. Both pinned readers returned the exact text and C++
+returned the exact bytes. Both Java builds changed · to ・ on these
+synthetic inputs. Area excludes the quiet zone.
 
-Two new shifts reach a lead of five at [29-L](NATIVE_FIVE.md)
-and [26-L](NATIVE_FIVE_MIDDLE.md). Excluding · leaves
-[19 candidates](NATIVE_RUN_GRID.md) for a six-version drop.
-
-[Compare 74 reductions](out/qr-reductions.html) · [Integer replay](native_context.py) · [Independent audit](native_context_audit.py)
+[Compare 84 reductions](out/qr-reductions.html) · [Proof](NATIVE_CARRY.md) · [Audit](native_carry_audit.py) · [All 52 prices](out/native-cut/prices.csv)
 
 Historical priority remains unverified.

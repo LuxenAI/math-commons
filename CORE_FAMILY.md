@@ -2,16 +2,18 @@
 
 ## Latest results in this kit
 
-The [new unrestricted proof](NATIVE_CONTEXT.md) settles one
-starting version. A declared aligned 39-L input cannot fit 24-L
-and a [505-cell input](NATIVE_BOUNDARY.md) reaches **25-L**.
-A 40-L input needs at least 9,797 bits, leaving 25-L or 26-L
-as the minimum across the alphabet.
+The [unrestricted proof](NATIVE_CARRY.md) settles the largest
+area saving at L for 13,977 declared native cells. A 39-L input
+reaches **25-L**, saving **54.26%** of grid area. A 40-L input
+needs at least 10,209 bits. That misses 25-L by one bit, making
+**26-L** optimal. Both readings preserve text and raw C++ bytes
+in the two pinned readers. Both Java builds change · to ・ on
+these synthetic examples.
 
-The new [40-L to 29-L](NATIVE_FIVE.md) and [37-L to 26-L](NATIVE_FIVE_MIDDLE.md)
-readings reach a lead of five. Both Java builds change · to ・.
-Excluding ·, [split charges](NATIVE_COSTCUTS.md) and [integral
-prices](NATIVE_RUN_GRID.md) leave 19 possible six-version drops.
+The [three-character proof](NATIVE_CUT.md) settles 52 bit minima
+and an exact overflow. It improves 12 prices from the [earlier
+search](NATIVE_RESIDUE.md). Excluding · leaves [16 candidates
+for a six-version drop](NATIVE_STRICT.md).
 
 With a [four-character reader lead](NATIVE_CAPS.md), maximum
 grid savings are **54.26%, 52.07%, 48.74% and 44.40%** at L, M, Q

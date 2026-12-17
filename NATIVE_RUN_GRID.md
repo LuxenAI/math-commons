@@ -12,6 +12,8 @@ The number of proposals surviving the necessary tests falls from
 The [area ceilings](NATIVE_COSTCUTS.md) stay the same. The
 [log](out/replay-native-run-grid.txt) lists the 18 additional
 exclusions and the remaining six-version candidates.
+A [stronger unrestricted bound](NATIVE_STRICT.md) subsequently
+removes another 11 proposals and leaves 16 six-version candidates.
 
 ## A second cost on each shift
 

@@ -31,7 +31,7 @@ def ceil(a,b):
 
 
 @cache
-def penalty(b,delta,d):
+def penalty(b,delta,d,bound=BOUND):
     """Least possible additional charge from declarations and splits."""
     outer = 1-delta
     best = 10**9
@@ -40,7 +40,7 @@ def penalty(b,delta,d):
             break
         for h in range(t+1):
             e = max(1+t,RUN_BOUND+outer-t,
-                    ceil(BOUND+258*outer-91*d-301*t-86*h,258))
+                    ceil(bound+258*outer-91*d-301*t-86*h,258))
             # A narrow Hanzi piece can have a one-bit Byte rebate.
             price = 12*e+(b-15)*t+(3 if b==27 else 4)*h
             best = min(best,price)
@@ -48,7 +48,7 @@ def penalty(b,delta,d):
 
 
 @cache
-def minimum(x,a,b):
+def minimum(x,a,b,bound=BOUND):
     """Minimize a relaxation of Y given that the aligned price is >= x."""
     low = 10**9
     for delta in (-1,0,1):
@@ -58,7 +58,7 @@ def minimum(x,a,b):
             r = max(1,ceil(x-2*delta-13*d,a))
             r += (r+delta)&1
             rebate = (r+delta)//2 if b==27 else 0
-            y = b*r+2*delta+13*d-rebate+penalty(b,delta,d)
+            y = b*r+2*delta+13*d-rebate+penalty(b,delta,d,bound)
             low = min(low,y)
     return low
 

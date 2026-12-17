@@ -14,10 +14,10 @@ agrees at the end and reaches a lead of three.
 
 The side lengths shrink from 173 to 117 modules and 177 to 121
 respectively, excluding quiet zones. The [unrestricted lower
-bound](NATIVE_CONTEXT.md) proves **25-L is optimal from 39-L**
-across this alphabet. The 40-L example is optimal for its specific
-input. A different 40-L input might reach 25-L if its reading
-gets [more than four characters ahead](NATIVE_CAPS.md).
+bound](NATIVE_CARRY.md) proves **25-L is optimal from 39-L**
+and **26-L from 40-L** across this alphabet. A [different input
+at the same 40-L overflow](NATIVE_CUT.md) lowers the competing price
+by 154 bits to 10,497.
 
 ## Constructing each overflow
 

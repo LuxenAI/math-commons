@@ -6,9 +6,10 @@ Version 24-L holds 9,392. A [505-cell example](NATIVE_BOUNDARY.md)
 reaches 25-L, so this is the smallest possible destination from
 39-L, even when the readers can get arbitrarily far apart.
 
-For 40-L the lower bound is **9,797 bits**, 405 above 24-L.
-We have a 26-L example. Whether a 40-L input can reach 25-L
-remains open beyond [a lead of four](NATIVE_CAPS.md).
+For 40-L this argument gives **9,797 bits**, 405 above 24-L.
+The [subsequent proof](NATIVE_CARRY.md) carries information past
+ambiguous spellings, raising that floor to 10,209 and settling
+26-L as optimal. It also sharpens the floor from 39-L to 9,857.
 
 ## Domain and result
 

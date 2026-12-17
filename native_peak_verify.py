@@ -12,6 +12,16 @@ from pathlib import Path
 
 
 def cases():
+    from native_cut import RENDER as CUT, OUT as CUT_OUTPUT
+    for v,level,exact in CUT:
+        tag = f'{level}-{v}'+('-one' if exact else '')
+        text,h = (CUT_OUTPUT/f'{tag}.txt').read_text(encoding='utf8').splitlines()
+        yield tag+'-cut',text,bytes.fromhex(h)
+    from native_residue import RENDER, OUT
+    for v,level,exact in RENDER:
+        tag = f'{level}-{v}'+('-one' if exact else '')
+        text,h = (OUT/f'{tag}.txt').read_text(encoding='utf8').splitlines()
+        yield tag+'-residue',text,bytes.fromhex(h)
     from native_boundary import cases as boundaries
     for tag,text,raw,*_ in boundaries():
         yield tag+'-boundary',text,raw
