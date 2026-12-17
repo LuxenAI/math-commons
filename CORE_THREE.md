@@ -4,12 +4,13 @@ In the [declared word model](CORE.md), require an isolated ECI 20
 block consisting of `81 61` while C++ has completed one more scalar
 than JS. Impose one further condition. Across the entire core, the
 maximum completed lead must equal **three**. There is no length limit.
+The [minimum length](CORE_TRIPLE_LENGTH.md) is 78 scalars.
 These price bounds minimize over every admissible text and byte pair.
 
 | Count widths | Exact minimum at peak two | Lower bound at peak three | Verified peak-three price |
 |---|---:|---:|---:|
 | 1–9 | 1,883 | 2,083 | 2,283 |
-| 10–26 | 1,994 | **2,361** | 2,419 |
+| 10–26 | 1,994 | **2,419** | 2,419 |
 | 27–40 | 2,072 | 2,272 | 2,499 |
 
 In every band, reaching exactly three therefore adds at least **200
@@ -19,8 +20,8 @@ actual examples use middle widths.
 
 ## Exact minimum versions
 
-The middle-width lower bound of 2,361 bits rules out 15-Q by just
-one bit. The same [87-scalar witness](out/core-three/low.txt) attains
+At middle widths the exact minimum is **2,419 bits**. This exceeds
+15-Q capacity by 59 bits. The same [87-scalar witness](out/core-three/low.txt) attains
 all four version bounds. Among all peak-three cores of any length the
 exact minimum versions are therefore as follows.
 
@@ -33,9 +34,7 @@ exact minimum versions are therefore as follows.
 
 The corresponding peak-two minima are 10-L, 11-M, 14-Q and 16-H.
 The [verified version table](out/replay-core-three-middle.txt) excludes
-each smaller version using the applicable widths. There is a 58-bit
-interval between the middle-width lower bound and the best construction
-here. The interval makes no difference to the four version minima.
+each smaller version using the applicable widths.
 
 ## An exact fill at 11-L
 
@@ -128,18 +127,26 @@ and a further header for equal labels. The [recorded run](out/replay-core-three.
 finds zero flagged contacts in all three rows. As a positive control
 it reproduces all three known peak-two suffix optima with the new code.
 
-## Strengthening the middle widths
+## Exact middle-width price
 
-The first search proves 2,194 bits in the middle band. To settle
-all four levels, [repeat the calculation](core_three_middle.py)
-with approach threshold 938 and limits 432 and 560. Again there is
-no flagged contact. Since 938 + 39 + 1,384 = 2,361, this covers an
-early peak. For the suffix increase T to 2,128. The limits 1,079
-and 1,103 sum to 2,128 + 56 − 2. The forward search reaches
-6,480,961 flagged or unflagged keys. The reverse search reaches
-4,807,637. There is no meeting where either flag is set. The lower
-bound is 194 + 39 + 2,128 = 2,361. Every capacity at widths 1–9
-is already below the first row of the price table.
+The first search proves 2,194 bits in the middle band. To reach the
+witness price, [repeat the calculation](core_three_middle.py)
+with approach threshold 996 and limits 455 and 595. Again there is
+no flagged approach contact. Since 996 + 39 + 1,384 = 2,419, this
+covers an early peak.
+
+Search the suffix through equality at 2,186 bits. Put T = 2,187
+so that a price strictly below T includes 2,186. The limits 1,099
+and 1,142 sum to 2,187 + 56 − 2. The forward search reaches
+7,552,381 flagged or unflagged keys. The reverse search reaches
+6,756,875. Nine pairs of flagged or unflagged keys meet with at
+least one flag set. After accounting for the declaration and mode
+rebate, the best joined price is 2,186. Different cuts can represent
+the same path. The lower bound is 194 + 39 + 2,186 = 2,419, and the
+verified witness attains it. The corresponding peak-two minimum is
+1,994, so the exact penalty for reaching three is **425 bits** at
+these widths. Every capacity at widths 1–9 is below the first row
+of the price table.
 
 ## Reader compatibility
 
