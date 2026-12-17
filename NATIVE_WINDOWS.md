@@ -104,8 +104,8 @@ W(P) − h(i) is therefore nondecreasing under continuation.
 
 The program scans each retained exact state again, checking every
 outgoing edge against the stored labels and threshold rules.
-The final join sorts both tables by the complete 57-bit residual,
-keeping all distinct boundary labels at a shared residual.
+The final join indexes cut labels by their complete residual and
+checks all matching pairs of boundary labels.
 
 For completeness, suppose a cheaper shift existed. Follow it from
 the opener, retaining the least prefix price at each state. Replacing

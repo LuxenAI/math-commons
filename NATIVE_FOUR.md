@@ -1,4 +1,7 @@
-# Version 25-L falls one bit short
+# An initial one-bit exclusion at version 25-L
+
+The [stronger bound](NATIVE_CAPS.md) increases the margin to 203
+bits and settles all four correction levels.
 
 Allow C++ to finish **up to four characters** ahead of JavaScript.
 On the 13,977 aligned native cells, the maximum area reduction at L
@@ -37,8 +40,8 @@ new version u use Y ≤ capacity(u) for u ≥ 10, since middle widths
 cost no more than wide ones. For u ≤ 9 add three bits per possible
 segment, allowing floor(capacity(u) / 25) segments. The [driver](native_four.py)
 compares exact integer area fractions. All 481 version pairs that
-would improve either L result are excluded. At other levels the
-surviving pairs remain open.
+would improve either L result are excluded. This check leaves twelve pairs at
+other levels. The [larger certificate](NATIVE_CAPS.md) excludes them all.
 
 | Level | Attained area reduction | Ceiling | Version drop ceiling | Better pairs left |
 |---|---:|---:|---:|---:|

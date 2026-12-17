@@ -1,28 +1,29 @@
-# How small can a declared QR code get?
+# How small can the grid get?
 
-[Compare 69 pairs offline](out/qr-reductions.html) · [Proofs and replay](CORE_FAMILY.md)
+For 13,977 native Kanji and Hanzi cells, including ·, the [four-character
+lead proof](NATIVE_CAPS.md) now rules out all 2,044 version pairs
+that could beat these examples in area or version drop.
 
-A [570-cell input](out/native-tuned/input.txt) went from **40-L to 35-L**.
-That cuts 22,502 bits to 18,262 and saves **21.32%** of grid area.
-All eight reader builds recovered the text. All tested C++ builds
-also matched the exact bytes. A [second input](NATIVE_TUNED.md)
-saves **21.99%** at 30-L to 26-L. These are synthetic examples.
+| Level | Smallest aligned → shifted | Grid area saved |
+|---|---:|---:|
+| L | 39 → 25 | 54.26% |
+| M | 38 → 25 | 52.07% |
+| Q | 38 → 26 | 48.74% |
+| H | 39 → 28 | 44.40% |
 
-Both plans declare character sets and keep the same correction
-level. The baseline makes both readers finish each character at
-the same byte offset. The smaller plan lets one reader get ahead,
-then requires agreement at the end.
+Within each pair, both plans declare character sets and preserve the
+same Unicode text, C++ bytes and correction level. The baseline readers
+agree at each boundary. C++ can finish up to four characters ahead of
+JavaScript in the competitor. Grid areas exclude quiet zones.
 
-* Across all 13,989 shared native cells, that [departure and return](NATIVE_MINIMUM.md)
-  first becomes possible at **67 cells**, with no lead cap.
-* On the 13,976 cells with standard aligned pages, the
-  [unrestricted ceiling](NATIVE_UNBOUNDED.md) is **six versions**.
-  Five are attained. Six remains open.
-* Including the middle dot and allowing a four-character lead, the
-  [first reductions](NATIVE_FOUR83.md) take **82, 84, 83 and 84 cells**
-  at L, M, Q and H. The [39-L to 25-L result](NATIVE_FOUR.md)
-  saves **54.26%**. A 40-L to 25-L reduction fails by at least one bit.
-  Both Java builds change the middle dot in these examples.
+Even [without a lead cap](NATIVE_QUEUE_BOUND.md), a 40-L baseline
+requires at least **8,051 bits** after optimization. Version 22-L
+holds 8,048. Whether the bound is tight remains open.
 
-[Three solvers](out/replay-native-peak-verify.txt) agreed on 78 prices.
-[Priority](NATIVE_TUNED.md#prior-implementation-check) remains unverified.
+A [new synthetic example](NATIVE_CLOSE.md) saves **6,992 bits**
+from 40-L to [32-L](out/native-odd/best.png). Both pinned readers pass.
+Both Java builds change · to ・ in these examples.
+
+[Compare 70 reductions](out/qr-reductions.html) · [Fixed lead](NATIVE_PARITY.md) · [Variable lead](NATIVE_RUNS.md) · [First possible lead of five](NATIVE_FIVE_MIN.md)
+
+The replay checks are reproducible. Historical priority remains unverified.

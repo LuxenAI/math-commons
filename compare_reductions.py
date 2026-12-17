@@ -20,9 +20,12 @@ def cases():
             text = (f'This is the shortest version saving at {e} with a lead of up to four characters. '
                     f'It uses {n} cells.' if key=='first' else
                     f'{n} repeats of a twelve-character loop give the largest area saving at {e} '
-                    'for a lead of up to three characters with explicit declarations.')
+                    'for a lead of up to four characters with explicit declarations.')
             yield (f'native-short/{e}-{key}','','-aligned','-best',v,u,e,x,y,
                    text+' Both Java builds change · to ・ in both images.')
+    yield ('native-odd/','input','aligned','best',40,32,'L',22545,15553,
+           'An 18-cell period attains the best cyclic ratio at a fixed lead of three. '
+           'The exit reaches four. Both Java builds change · to ・.')
     for k,v,u,x,y in [(18,40,36,22499,19335),(78,39,38,21984,21132)]:
         yield (f'native-period/{k}','','-aligned','-best',v,u,'L',x,y,
                f'The {k}-cell repeat keeps the C++ reader three characters ahead. '
@@ -128,8 +131,8 @@ def build():
                            f'<figcaption><b>{k}-{e} · {side} × {side}</b>{d:,} bits · '
                            f'<a href="{uri}" download="{path.name}">Save PNG</a></figcaption></figure>')
         checked = ' checked' if not i else ''
-        tag = {22:'Exact fill',23:'Shortest',30:'Hanzi',31:'达·芬奇',32:'中国·北京',
-               40:'一路平安',41:'漢汉 × 5'}.get(i,'')
+        tag = {23:'Exact fill',24:'Shortest',31:'Hanzi',32:'达·芬奇',33:'中国·北京',
+               41:'一路平安',42:'漢汉 × 5'}.get(i,'')
         lead = tag+' · ' if tag else ''
         buttons.append(f'<label><input type="radio" id="case{i}" name="case"{checked}>'
                        f'<span>{lead}{v} → {u} {e} · {a-b:,} bits</span></label>')
@@ -141,19 +144,20 @@ def build():
 <details><summary>Inspect the shared input · {len(text)} Unicode scalars and {len(raw)} bytes</summary>
 Text<code dir="auto">{escape(text)}</code>Raw bytes in hexadecimal<code>{h}</code>
 SHA-256 of the bytes<code>{sha256(raw).hexdigest()}</code></details></article>""")
-    assert len(items)==69
+    assert len(items)==70
     def group(i,j,title):
         return '<fieldset><legend>'+title+'</legend>'+''.join(buttons[i:j])+'</fieldset>'
     groups = group(0,4,'Three characters ahead · Java changes the middle dot')
     groups += group(4,8,'Shortest reductions · Java changes the middle dot')
-    groups += group(8,13,'Fixed lead cycles · all eight reader builds agree')
-    groups += group(13,17,'Earlier twelve-cell loops · Java changes the middle dot')
-    groups += group(17,24,'Two characters ahead · all eight reader builds agree')
+    groups += group(8,9,'An odd lead · Java changes the middle dot')
+    groups += group(9,14,'Fixed lead cycles · all eight reader builds agree')
+    groups += group(14,18,'Earlier twelve-cell loops · Java changes the middle dot')
+    groups += group(18,25,'Two characters ahead · all eight reader builds agree')
     groups += ('<details><summary>45 earlier comparisons, including automatic decoding</summary>'+
-               group(24,30,'Explicit declarations in both images')+
-               group(30,40,'Hanzi · Java changes the middle dot')+
-               group(40,46,'Automatic mode · all eight reader builds agree')+
-               group(46,69,'Other fixed inputs')+'</details>')
+               group(25,31,'Explicit declarations in both images')+
+               group(31,41,'Hanzi · Java changes the middle dot')+
+               group(41,47,'Automatic mode · all eight reader builds agree')+
+               group(47,70,'Other fixed inputs')+'</details>')
     head = HEAD.replace('Nine bits for one version','Fixed-input reductions').replace('303px','370px')
     PAGE.write_text(head+'\n'.join(styles)+"""
 }
@@ -163,14 +167,14 @@ form{display:block}fieldset{margin:10px 0}form details{padding:6px 0 12px}.cards
 <header><small>QR Model 2 &nbsp; / &nbsp; Verified pairs</small>
 <h1>Smaller QR codes with the same bytes</h1>
 <p>Choose a pair to compare two encodings of the same input at the same error correction level.
-Each button shows the version change, correction level and bits saved. The first 24 pairs keep explicit character-set declarations. In the smaller symbol the readers can reach character boundaries at different times.</p></header>
+Each button shows the version change, correction level and bits saved. The first 25 pairs keep explicit character-set declarations. In the smaller symbol the readers can reach character boundaries at different times.</p></header>
 <form>"""+groups+
         '</form>'+''.join(items)+"""
 <footer>Both images in each pair passed zxing-cpp 2.3.0 Plain with exact bytes and
 @zxing/library 0.23.0 on Node 24.22.3. Other readers may disagree.
 Area excludes the white quiet zone. Open this file in a current browser to switch examples.</footer>
 </main></body></html>""",encoding='utf8')
-    print('Verified all 138 images',sha256(PAGE.read_bytes()).hexdigest())
+    print('Verified all 140 images',sha256(PAGE.read_bytes()).hexdigest())
 
 
 if __name__=='__main__':

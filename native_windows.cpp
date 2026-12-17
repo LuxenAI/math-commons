@@ -1,4 +1,4 @@
-// Weighted exact windows. See NATIVE_WINDOWS.md and NATIVE_FOUR.md.
+// Weighted exact windows. See NATIVE_WINDOWS.md, NATIVE_FOUR.md and NATIVE_CAPS.md.
 #ifndef QUEUE_LIMIT
 #define QUEUE_LIMIT 3
 #endif
@@ -7,6 +7,7 @@ constexpr bool four=QUEUE_LIMIT==4;
 #include <tuple>
 #include <cstdint>
 #include <set>
+#include <string>
 #include <algorithm>
 #include <iostream>
 #include <unordered_map>
@@ -148,15 +149,20 @@ struct Prices {
     vector<U> keys;
     vector<int> weights;
     size_t count=0, mask;
-    explicit Prices(int lg):keys(1U<<lg),weights(keys.size(),inf),mask(keys.size()-1){}
-    size_t slot(U u) const {
-        U k=u;
+    const bool group;
+    explicit Prices(int lg,bool by_residual=false):keys(1U<<lg),weights(keys.size(),inf),
+        mask(keys.size()-1),group(by_residual){}
+    size_t first(U u) const {
+        U k=group ? (u&QSIZE) : u;
         k^=k>>30;
         k*=0xbf58476d1ce4e5b9ULL;
         k^=k>>27;
         k*=0x94d049bb133111ebULL;
         k^=k>>31;
-        size_t j=k&mask;
+        return k&mask;
+    }
+    size_t slot(U u) const {
+        size_t j=first(u);
         while(weights[j]!=inf && keys[j]!=u) j=(j+1)&mask;
         return j;
     }
@@ -172,25 +178,17 @@ struct Prices {
         weights[j]=w;
         return j;
     }
-    vector<pair<U,int>> ordered() const {
-        vector<pair<U,int>> result;
-        result.reserve(count);
-        for(size_t j=0;j<keys.size();++j)
-            if(weights[j]!=inf) result.emplace_back(keys[j],weights[j]);
-        sort(result.begin(),result.end(),[](auto a,auto b){
-            return (a.first&QSIZE)<(b.first&QSIZE);
-        });
-        return result;
-    }
 };
 
-void run(int l,int r){
-    Prices cut(four?24:22);
-    vector<pair<U,int>> suffix;
+void run(int l,int r,bool large=false){
+    bool disjoint=four&&!large;
+    Prices cut(large?27:(four?24:22),!disjoint);
+    size_t pairs=0;
+    int best=inf;
     for(int reverse=0;reverse<2;++reverse){
         U root=reverse?0:start;
         int initial=reverse?0:opener;
-        Prices d(four?(reverse?25:24):23);
+        Prices d(large?(reverse?28:27):(four?(reverse?25:24):23));
         deque<size_t> todo{d.relax(root,initial,false)};
         vector<bool> active(d.keys.size());
         auto process=[&](size_t i,bool checking){
@@ -202,7 +200,7 @@ void run(int l,int r){
                         return;
                     }
                     if(y-h.at(project(v))>=l){
-                        cut.relax(four?(v&QSIZE):v,y,checking);
+                        cut.relax(disjoint?(v&QSIZE):v,y,checking);
                         return;
                     }
                 }else if(y+H(project(v))>=r) return;
@@ -223,38 +221,44 @@ void run(int l,int r){
         for(size_t i=0;i<d.keys.size();++i) if(d.weights[i]!=inf) process(i,true);
         cout<<(reverse?"Suffix":"Prefix")<<" labels "<<d.count<<endl;
         if(!reverse) continue;
-        if(four){
-            // For this bound the cut queues and suffix queues are disjoint,
-            // even when we forget both boundary labels and all prices.
-            for(size_t i=0;i<d.keys.size();++i) if(d.weights[i]!=inf)
-                assert(cut.weights[cut.slot(d.keys[i]&QSIZE)]==inf);
-        }else suffix=d.ordered();
+        for(size_t i=0;i<d.keys.size();++i) if(d.weights[i]!=inf){
+            U v=d.keys[i];
+            if(disjoint){
+                assert(cut.weights[cut.slot(v&QSIZE)]==inf);
+                continue;
+            }
+            // Equal residuals start at the same hash position. Linear probing
+            // with no deletions puts every possible join before the first hole.
+            for(size_t j=cut.first(v);cut.weights[j]!=inf;j=(j+1)&cut.mask){
+                U u=cut.keys[j];
+                if((u&QSIZE)!=(v&QSIZE))continue;
+                ++pairs;
+                best=min(best,cut.weights[j]+d.weights[i]-merge(A(u),E(u),A(v),E(v)));
+            }
+        }
     }
     cout<<"Forward cut labels "<<cut.count<<endl;
-    if(four){
+    if(disjoint){
         cout<<"Disjoint exact cuts, 5Y - 2X >= "<<l+r<<endl;
         return;
     }
-    // Merge sorted lists on the exact prefix and the entire waiting queue.
-    size_t i=0;
-    int best=inf;
-    for(auto [u,x]:cut.ordered()){
-        U state=u&QSIZE;
-        while(i<suffix.size() && (suffix[i].first&QSIZE)<state) ++i;
-        for(size_t j=i;j<suffix.size() && (suffix[j].first&QSIZE)==state;++j){
-            auto [v,y]=suffix[j];
-            best=min(best,x+y-merge(A(u),E(u),A(v),E(v)));
-        }
+    if(large){
+        cout<<"Matched label pairs "<<pairs;
+        if(pairs)cout<<" minimum score "<<best;
+        cout<<endl;
     }
     assert(best>=l+r);
     cout<<"No cheaper terminal or join, "<<betaY<<"Y - "<<alphaX<<"X >= "<<l+r<<endl;
 }
 
-int main(){
+int main(int argc,char**argv){
+    // No argument replays the earlier small tables at the selected lead.
+    string band=argc==2?argv[1]:"";
+    assert(argc==1||(four&&argc==2&&(band=="1"||band=="2")));
     read();
     start=initial_tags|code(177);
     for(bool wide:{false,true}){
-        if(four && wide) break;
+        if(four && wide!=(band=="2")) continue;
         alphaX=wide?11:2;
         betaY=wide?27:5;
         shrink=wide?0:2;
@@ -263,7 +267,9 @@ int main(){
         cache.clear();
         at.clear();
         potential();
-        if(four) run(2210,3840);
+        if(band=="1") run(2695,4360,true);
+        else if(band=="2") run(15100,24090,true);
+        else if(four) run(2210,3840);
         else if(wide) run(15300,23900);
         else run(2720,4340);
     }

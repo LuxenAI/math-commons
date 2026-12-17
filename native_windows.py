@@ -30,12 +30,13 @@ def payload(lead=3):
     return result.getvalue()
 
 
-def check(lead=3):
+def check(lead=3,*,band=None):
+    args = [] if band is None else [str(band)]
     data = payload(lead)
     with TemporaryDirectory() as tmp:
         exe = Path(tmp)/'windows'
         run(['g++','-O3','-std=c++17',f'-DQUEUE_LIMIT={lead}',ROOT/'native_windows.cpp','-o',exe],check=True)
-        print(check_output([exe],text=True,input=data),end='')
+        print(check_output([exe,*args],text=True,input=data),end='')
 
 
 def ceilings():

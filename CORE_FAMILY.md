@@ -2,7 +2,19 @@
 
 ## Latest results in this kit
 
-The [new 40-L to 35-L example](NATIVE_TUNED.md) saves **4,240
+With a [four-character reader lead](NATIVE_CAPS.md), maximum
+grid savings are **54.26%, 52.07%, 48.74% and 44.40%** at L, M, Q
+and H. [Without a lead cap](NATIVE_QUEUE_BOUND.md), a 40-L aligned
+input still needs at least 8,051 bits, three more than 22-L holds.
+
+The [40-L to 32-L construction](NATIVE_CLOSE.md) saves 6,992 bits.
+It realizes a [sharp periodic rate](NATIVE_PARITY.md) with a lead
+of three during the loop. Both Java builds change the middle dot.
+Separate proofs cover [varying leads](NATIVE_RUNS.md) on the strict
+alphabet and the [75-cell threshold](NATIVE_FIVE_MIN.md) for reaching
+a lead of five.
+
+The [earlier 40-L to 35-L example](NATIVE_TUNED.md) saves **4,240
 bits** and passes eight reader builds. With both plans declaring
 character sets, standard aligned native pages permit at most a
 [six-version drop](NATIVE_UNBOUNDED.md) even with unrestricted
