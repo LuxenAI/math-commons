@@ -92,3 +92,21 @@ class CountCertificate(TestCase):
             follow(edges,c,[1])
         with self.assertRaises(AssertionError):
             follow(edges,c,[0])
+
+    def test_eleven_version_cases(self):
+        from parallel_nine import example
+        from parallel_eleven import TARGETS
+        from optimize import capacity
+
+        self.assertEqual(capacity(29,'L'),13048)
+        for tag,(n,size,old,byte,kanji) in TARGETS.items():
+            with self.subTest(tag=tag):
+                t,r = example(tag,'parallel_eleven.json')
+                self.assertEqual((len(t),len(r)),(n,size))
+                self.assertLess(capacity(39,'L'),old)
+                self.assertLessEqual(old,capacity(40,'L'))
+                self.assertLess(capacity(28,'L'),kanji)
+                self.assertLessEqual(kanji,capacity(29,'L'))
+                self.assertEqual(byte-kanji,7)
+        self.assertEqual(TARGETS['six'][3],capacity(29,'L')+1)
+        self.assertEqual(TARGETS['light'][4],capacity(29,'L')-30)

@@ -105,18 +105,27 @@ def follow(edges,finish,path):
     return total,diff
 
 
-def verify():
-    cert = json.loads(Path(__file__).with_suffix('.json').read_text(encoding='utf8'))
+def verify(extended=False):
+    families = dict(FILES)
+    if extended:
+        from parallel_eleven import TARGETS
+        families['eleven'] = TARGETS
+        filename = 'parallel_extended.json'
+        expected = (31,184,30,27,5520,30)
+    else:
+        filename = 'parallel_counts.json'
+        expected = (30,174,25,25,2958,17)
+    cert = json.loads(Path(__file__).with_name(filename).read_text(encoding='utf8'))
     weights = cert['weights']
     assert all(len(c)==1 and type(w) is int for c,w in weights.items())
     norm = sum(map(abs,weights.values()))
-    assert (len(weights),norm)==(30,174)
+    assert (len(weights),norm)==expected[:2]
     cuts = defaultdict(list)
     for witness in cert['paths']:
         cuts[witness['case']].append(witness)
     pressure = Counter()
     deficit = count = 0
-    for family,table in FILES.items():
+    for family,table in families.items():
         for label,(_,_,_,_,goal) in table.items():
             name = family+'/'+label
             text,raw = example(label,'parallel_'+family+'.json')
@@ -143,15 +152,18 @@ def verify():
                 deficit += scale*(goal-cost)
                 for c,n in diff.items():
                     pressure[c] += scale*n
-    assert not cuts and count==25 and len(cert['paths'])==25
+    assert not cuts and (count,len(cert['paths']))==expected[2:4]
     bound = max(map(abs,pressure.values()))
-    assert (deficit,bound)==(2958,17)
+    assert (deficit,bound)==expected[4:]
     assert bound*norm==deficit
-    print('All 25 exact wide prices. Total absolute weight',norm)
-    print('25 paths give',deficit,'<=',bound,'times any successful L1 norm')
+    print(f'All {count} exact wide prices. Total absolute weight',norm)
+    print(len(cert['paths']),'paths give',deficit,'<=',bound,'times any successful L1 norm')
 
 
 if __name__=='__main__':
     if not __debug__:
         raise RuntimeError('Enable assertions')
-    verify()
+    from argparse import ArgumentParser
+    parser = ArgumentParser(description=__doc__)
+    parser.add_argument('--extended',action='store_true',help='Include the 29-L cases')
+    verify(parser.parse_args().extended)

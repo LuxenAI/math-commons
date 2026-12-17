@@ -66,7 +66,7 @@ def check(label, targets=TARGETS, version=31, folder=OUT, filename='parallel_nin
         emit.verify(png,text,raw,'L',v)
         (folder/(label+('-new.png' if extended else '-old.png'))).write_bytes(png)
     if label=='fill':
-        assert earlier-kanji==capacity(39,'L')+1-capacity(version,'L')=={31:7753,30:8617}[version]
+        assert earlier-kanji==capacity(39,'L')+1-capacity(version,'L')=={31:7753,30:8617,29:9449}[version]
         assert kanji==capacity(version,'L')
     if label=='edge':
         assert earlier==capacity(39,'L')+1 and byte==capacity(version,'L')+1
