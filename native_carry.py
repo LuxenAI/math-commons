@@ -15,7 +15,7 @@ from optimize import capacity
 ROOT = Path(__file__).resolve().parent
 FLAGS = tuple(product((0,1),repeat=2))
 DOT = ord('·')
-LEFT, RIGHT = 552,658
+LEFT, RIGHT = 554,675
 
 
 def certificate(name,xb,yb):
@@ -42,7 +42,7 @@ def certificate(name,xb,yb):
     assert (len(chars),len(pre),len(labels))==(10404,369,119)
     assert labels[(15,31),0,0]+chars[177][0]==b*(41+2*yb)-a*(41+2*xb)
     if name=='weights':
-        assert (a,b,xb,yb)==(74,185,2,1)
+        assert (a,b,xb,yb)==(1776,4440,2,1)
     return a,b,chars,labels,pre
 
 
@@ -206,7 +206,7 @@ def grid():
         for v in range(2,41):
             x = capacity(v-1,level)+1
             earlier = paired_floor(x,391,1000,1000000)
-            need = paired_floor(x,2,5,6050)
+            need = paired_floor(x,2,5,6145)
             assert need>=earlier
             for u in range(1,v):
                 y = capacity(u,level)
@@ -223,12 +223,12 @@ def grid():
               'area ceiling',area,'at',v,'to',u,'larger savings excluded',len(larger))
         if level=='L':
             assert (v,u,drop,len(larger))==(39,25,14,481)
-            assert min(larger,key=lambda q:q[-1])[1:]==(40,25,1)
-    assert (old,new)==(903,808)
+            assert min(larger,key=lambda q:q[-1])[1:]==(40,25,21)
+    assert (old,new)==(903,799)
     print('Previous and new counts',old,new)
-    for v,u,expected in ((39,24,9857),(40,25,10209)):
+    for v,u,expected in ((39,24,9877),(40,25,10229)):
         x = capacity(v-1,'L')+1
-        need = paired_floor(x,2,5,6050)
+        need = paired_floor(x,2,5,6145)
         assert need==expected
         print(v,'L needs X >=',x,'Y >=',need,'above',u,'L by',need-capacity(u,'L'))
 
@@ -243,7 +243,7 @@ def verify():
         run(['g++','-O3','-std=c++17','-Wall','-Wextra',ROOT/'native_carry.cpp','-o',exe],check=True)
         result = check_output([exe,str(LEFT),str(RIGHT)],input=data,text=True)
     print(result,end='')
-    assert (LEFT+RIGHT)*5==6050
+    assert (LEFT+RIGHT)*5==6145
     print('Disjoint residuals. 5 Y - 2 X >=',5*(LEFT+RIGHT))
     grid()
 

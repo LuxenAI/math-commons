@@ -242,10 +242,10 @@ int main(int argc,char**argv){
         a.p=p;a.x=c;a.y=0;rules[1][key(r,x,y)].push_back(a);
     }
     assert(cin.eof() && count==128960);
-    reach(false,stoll(argv[1])*185);
+    reach(false,stoll(argv[1])*4440);
     sort(cut.begin(),cut.end());
     cut.erase(unique(cut.begin(),cut.end()),cut.end());
     for(U x:cut)possible[(x>>6)&(possible.size()-1)]|=1ULL<<(x&63);
     cout<<"Crossing fingerprints "<<cut.size()<<endl;
-    reach(true,stoll(argv[2])*185);
+    reach(true,stoll(argv[2])*4440);
 }

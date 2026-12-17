@@ -1,7 +1,7 @@
 # The largest declared L reduction is 54.26% at any reader lead
 
 The smallest possible destination from **40-L is 26-L**.
-Version 25-L misses the necessary price by one bit. Across every
+Version 25-L misses the necessary price by 21 bits. Across every
 starting version at L, a [39-L input](out/native-boundary/L-39.txt)
 reaches **25-L**, saving 16,240 of 29,929 modules and 14 versions.
 Both savings are optimal. No limit on the reader lead is needed.
@@ -24,7 +24,7 @@ X is the minimum aligned price at wide widths, used at versions
 10–26. Prices count bits before the terminator and padding. A version
 reduction under this contract implies
 
-    5Y − 2X ≥ 6,050.
+    5Y − 2X ≥ 6,145.
 
 As in the [previous bound](NATIVE_CONTEXT.md), we may convert Byte
 runs to native mode, coalesce compatible segments and use the
@@ -37,24 +37,28 @@ parity because all headers and ECI charges are even and every cell
 contributes 13 payload bits.
 
 At 40-L, X ≥ 22,497 because 39-L holds 22,496 bits. Hence
-Y ≥ ceil((44,994 + 6,050)/5) = **10,209**. Version 25-L holds
+Y ≥ ceil((44,994 + 6,145)/5) = 10,228. At X = 22,497 parity
+forces at least 10,229. At X ≥ 22,498 the inequality alone
+forces at least **10,229**. Version 25-L holds
 10,208. A [523-cell witness](out/native-cut/L-40-best.png)
-fits 26-L at [10,475 bits](NATIVE_CUT.md). The one-bit gap is a lower bound on
-the deficit. The unrestricted minimum bit count remains open.
-At 39-L the same test gives 9,857, above 24-L by 465 bits.
+fits 26-L at [10,475 bits](NATIVE_CUT.md). The unrestricted price lies
+in the interval [10,229, 10,475].
+At 39-L the same test gives 9,877, above 24-L by 485 bits.
 
 The [checker](native_carry.py) enumerates all 3,120 smaller
 destinations, starting each parity at its least possible X above
-the preceding capacity. This removes 95 more proposals, leaving
-808. It excludes all 481 L pairs with larger relative savings.
+the preceding capacity. This removes 104 more proposals, leaving
+799. At 39-Q the price is at least 6,037, five above 26-Q.
+At 34-H to 24-H and 35-H to 25-H the deficits are at least one
+bit each. It excludes all 481 L pairs with larger relative savings.
 Grid area omits the white quiet zone.
 
 | Level | Attained saving | Ceiling | Largest possible drop, upper bound | Pairs still possible |
 |---|---:|---:|---:|---:|
-| L | 54.26% | 54.26% | 14 | 239 |
-| M | 52.07% | 54.26% | 14 | 220 |
-| Q | 48.74% | 51.08% | 13 | 187 |
-| H | 44.40% | 48.74% | 12 | 162 |
+| L | 54.26% | 54.26% | 14 | 237 |
+| M | 52.07% | 54.26% | 14 | 218 |
+| Q | 48.74% | 50.13% | 13 | 185 |
+| H | 44.40% | 48.74% | 12 | 159 |
 
 ## Remember a dot across ambiguous spellings
 
@@ -117,7 +121,7 @@ and [middle](native_carry_middle.txt) certificates.
 
 | X widths | Y widths | a | b | Minimum cycle Y/X | Matching cycle X, Y |
 |---|---|---:|---:|---:|---:|
-| Wide | Middle | 74 | 185 | 2/5 | 540, 216 |
+| Wide | Middle | 1,776 | 4,440 | 2/5 | 540, 216 |
 | Wide | Wide | 1,903 | 4,671 | 11/27 | 540, 220 |
 | Middle | Middle | 2,664 | 6,364 | 18/43 | 516, 216 |
 
@@ -139,7 +143,7 @@ to stability. Induction on real prefixes and suffixes keeps every
 rule on a complete shift. This leaves 128,960 rules.
 
 The [C++ search](native_carry.cpp) computes minimum F below
-102,120 and minimum G below 121,730. The terminal G is −666, so
+2,459,760 and minimum G below 2,997,000. The terminal G is −2,542, so
 the reverse search stores distance from that initial value. Exact
 integer buckets include zero-price edges. The open-addressed
 table compares the entire queue, pending prefix, boundary label
@@ -158,12 +162,12 @@ may retain extra paths. Neither can discard a complete shift.
 Stored queues have an asserted capacity of 127. Exceeding it fails
 verification. No branch is pruned for exceeding a lead bound.
 
-The [full replay](out/replay-native-carry.txt) visits 48,369,801
-forward labels and 63,022,082 reverse labels. The largest stored
+The [full replay](out/replay-native-carry.txt) visits 64,249,013
+forward labels and 59,712,353 reverse labels. The largest stored
 leads are 12 and 13. No retained prefix reaches the terminal.
 For each forward edge reaching or exceeding the threshold, store
 a fingerprint of the resulting prefix and queue. None of the
-60,356,036 distinct fingerprints occurs in the reverse set. Dropping
+77,348,550 distinct fingerprints occurs in the reverse set. Dropping
 boundary information and hashing can introduce extra matches.
 Equal residuals necessarily have equal fingerprints, so an empty
 intersection is conclusive even if collisions occur.
@@ -172,12 +176,12 @@ Suppose a complete shift had W below the sum of the thresholds.
 Follow it to the first state absent from the forward table. Its
 predecessor is retained and its minimum plus the edge cost reaches
 the threshold, so the crossing was recorded. Its actual F is at
-least 102,120. The join inequality forces the suffix G below
-121,730. By monotonicity every shorter suffix is within that
+least 2,459,760. The join inequality forces the suffix G below
+2,997,000. By monotonicity every shorter suffix is within that
 threshold as well. The reverse search must therefore match the
 crossing, a contradiction. Thus
 
-    185Y − 74X ≥ 223,850 = 37 × 6,050.
+    4,440Y − 1,776X ≥ 5,456,760 = 888 × 6,145.
 
 A version saving requires at least one shift. The competing
 assignments 15 and 26 at the two ends cannot merge with adjacent
@@ -196,10 +200,13 @@ With the [pinned dependencies](CORE_ORDER.md#replay) and C++17 run
 The [independent audit](native_carry_audit.py) recomputes
 1,007,310 full queue changes and compares a Python heap search
 with the compiled implementation at smaller thresholds. It checks
-7,468 forward states, 7,764 crossings and 4,118 reverse states.
+9,292 forward states, 9,403 crossings and 2,796 reverse states.
 The full proof is the second command and needs several GB of RAM.
 A linear program suggested the weights after splitting scalar
-classes with unbalanced individual flows. Replay uses no linear
-programming or floating-point decisions. The [implementation
-controls](NATIVE_RESIDUE.md) test reproducibility. Historical
+classes with unbalanced individual flows. With the rate fixed
+at 2/5, a second program used observed symbol counts in smaller
+searches. It favored decreasing the potential on frequent forward
+queues and increasing it on frequent reverse queues. Those counts
+only guided discovery. Replay uses no linear programming or
+floating-point decisions. The [implementation controls](NATIVE_RESIDUE.md) test reproducibility. Historical
 priority remains unverified.

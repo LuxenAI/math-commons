@@ -1,10 +1,10 @@
 # The sharp QR grid saving at L is 54.26%
 
 **40-L cannot reach 25-L** in the [declared native model](NATIVE_CARRY.md).
-Even with unlimited reader lead it needs at least 10,209 bits.
-Version 25-L holds 10,208. A 26-L example proves the smallest
-destination. The largest area saving at level L comes from 39-L
-to 25-L, with a 173 × 173 grid shrinking to 117 × 117.
+Even with unlimited reader lead it needs at least 10,229 bits.
+Version 25-L holds 10,208. A 26-L example closes the version
+question. The largest area saving at level L comes from 39-L to
+25-L, with a 173 × 173 grid shrinking to 117 × 117.
 
 | Shared input | Grid change | Bits | Area saved |
 |---|---|---:|---:|
@@ -15,7 +15,8 @@ to 25-L, with a 173 × 173 grid shrinking to 117 × 117.
 The [three-character search](NATIVE_CUT.md) settles 52 minimum
 bit counts across levels L, M, Q and H when the readers stay
 within three completed characters. For 40-L this gives 10,475
-bits. The exact bit minimum across all leads remains open.
+bits. Across all leads the minimum lies between 10,229 and 10,475,
+a remaining gap of 246 bits.
 
 Every comparison fixes Unicode text, two raw C++ bytes per
 character and correction level. Both encodings declare character

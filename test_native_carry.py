@@ -41,10 +41,13 @@ class NativeCarry(unittest.TestCase):
     def test_grid(self):
         with redirect_stdout(StringIO()) as buf:
             grid()
-        self.assertIn('903 808',buf.getvalue())
-        self.assertEqual(5*(LEFT+RIGHT),6050)
+        self.assertIn('903 799',buf.getvalue())
+        self.assertEqual(5*(LEFT+RIGHT),6145)
         x = capacity(39,'L')+1
-        self.assertEqual(paired_floor(x,2,5,6050),capacity(25,'L')+1)
+        self.assertEqual(paired_floor(x,2,5,6145),capacity(25,'L')+21)
+        for v,u,e,margin in [(39,26,'Q',5),(34,24,'H',1),(35,25,'H',1)]:
+            low = paired_floor(capacity(v-1,e)+1,2,5,6145)
+            self.assertEqual(low,capacity(u,e)+margin)
         self.assertEqual(paired_floor(x,2,5,6044),capacity(25,'L'))
         self.assertEqual(minimum(capacity(28,'Q')+1,43,29,13129),capacity(24,'Q')+1)
 
@@ -60,7 +63,7 @@ class NativeCarry(unittest.TestCase):
             self.assertTrue(capacity(v-1,e)<x<=capacity(v,e))
             self.assertTrue(capacity(u-1,e)<y<=capacity(u,e))
             self.assertEqual((x-y)%2,0)
-            self.assertGreaterEqual(5*y-2*x,6050)
+            self.assertGreaterEqual(5*y-2*x,6145)
             if exact:
                 self.assertEqual(x,capacity(v-1,e)+1)
             cases[v,e,exact] = u,x,y

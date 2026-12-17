@@ -26,7 +26,7 @@ def flag(i,c):
 def read(path):
     values,labels,prefixes = {},{},{0:0}
     with path.open() as file:
-        assert tuple(map(int,next(file).split()))==(74,185)
+        assert tuple(map(int,next(file).split()))==(1776,4440)
         for line in file:
             kind,*fields = line.split()
             a,b,*rest = map(int,fields)
@@ -64,7 +64,7 @@ def trim(rows):
 
 
 def score(x,y):
-    return 185*y-74*x
+    return 4440*y-1776*x
 
 
 @cache
@@ -113,7 +113,7 @@ def audit(rows,data):
     assert len(DUAL)==113 and ord('”') in DUAL
     assert flag(0,ord('”'))==0 and flag(0,177)==0
     assert score(45,43)+adjustment(False,START)==0
-    assert adjustment(True,END)==-666
+    assert adjustment(True,END)==-2542
     source = iter(data.splitlines())
     def record():
         return tuple(map(int,next(source).split()))
@@ -212,7 +212,7 @@ def audit(rows,data):
     report = []
     for rev in (False,True):
         start = END if rev else START
-        limit = 185*(RIGHT if rev else LEFT)
+        limit = 4440*(RIGHT if rev else LEFT)
         price = adjustment(True,start) if rev else 0
         dist = {start:price}
         todo = [(price,start)]

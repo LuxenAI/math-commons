@@ -5,7 +5,7 @@
 The [unrestricted proof](NATIVE_CARRY.md) settles the largest
 area saving at L for 13,977 declared native cells. A 39-L input
 reaches **25-L**, saving **54.26%** of grid area. A 40-L input
-needs at least 10,209 bits. That misses 25-L by one bit, making
+needs at least 10,229 bits. That misses 25-L by 21 bits, making
 **26-L** optimal. Both readings preserve text and raw C++ bytes
 in the two pinned readers. Both Java builds change · to ・ on
 these synthetic examples.
