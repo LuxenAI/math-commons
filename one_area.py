@@ -26,7 +26,7 @@ def ratio(a,b):
     return Fraction(17+4*b,17+4*a)**2
 
 
-def normalized(i,j,cap):
+def normalized(i,j,cap,*,lengths=False,words=False):
     """A product state adds a normalized row of minimum aligned costs."""
     y,arcs,_ = graph(j,cap)
     x,start = copy(((0,0,0),),'”',bytes.fromhex('a1b1'),i)
@@ -46,7 +46,12 @@ def normalized(i,j,cap):
                 if dest not in index:
                     index[dest] = len(index)
                     work.append(dest)
-                out.append((index[dest],dx,dy))
+                step = (index[dest],dx,dy)
+                if words:
+                    step += (c,raw)
+                elif lengths:
+                    step += (len(raw),)
+                out.append(step)
         rows.append((v==END,out))
     return x,y,rows
 

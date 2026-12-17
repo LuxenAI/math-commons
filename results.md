@@ -1,5 +1,14 @@
 # Smaller QR symbols with fixed bytes
 
+**[Shortest two-version savings at each level](TWO_LENGTHS.md)**
+
+The minimum scalar counts are 51, 45, 49 and 53 at L, M, Q and H.
+The independent byte minima are 97, 87, 95 and 101. For example,
+the 53-scalar H pair goes from [18-H](out/two-lengths/53-H-previous.png)
+to [16-H](out/two-lengths/53-H-paired.png), saving 264 bits.
+[Six further decoder versions](PRIOR.md#decoder-history-and-50-image-test)
+read all 50 symbols in the extended test.
+
 **[When can a two-character lead save bits?](GAP_MULTI.md)**
 
 A lead of two requires at least 45 more bytes than Unicode scalars.

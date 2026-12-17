@@ -1,5 +1,9 @@
 # Exact-payload QR lab
 
+The [shortest inputs by correction level](TWO_LENGTHS.md) save
+two versions using 51, 45, 49 or 53 scalars at L, M, Q or H.
+See [six additional reader checks](PRIOR.md#decoder-history-and-50-image-test).
+
 The [bound through 50 excess bytes](GAP_MULTI.md) determines
 when a reader lead of two can save bits. The optimizer uses the
 proved limits to skip searches that cannot fit.

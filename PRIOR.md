@@ -309,3 +309,35 @@ was blocked with HTTP 403. The comparisons above establish no priority
 for the bounds in [GAP_SAVINGS.md](GAP_SAVINGS.md) or
 [GAP_TWO.md](GAP_TWO.md). These proofs depend on the two named
 reader versions, their spelling tables and the specified grammars.
+
+## Decoder history and 50-image test
+
+The decoder behavior underlying these constructions has public
+precedents. In [ZXing Java core 2.3.0](https://repo.maven.apache.org/maven2/com/google/zxing/core/2.3.0/core-2.3.0-sources.jar)
+(2013), see `qrcode/decoder/DecodedBitStreamParser.java`, lines
+89–113 and 135–231. An explicit assignment selects the Byte
+character set. Hanzi and Kanji use their own character sets.
+In [zxing-cpp 2.1.0](https://pypi.org/project/zxing-cpp/2.1.0/#files),
+`core/src/qrcode/QRDecoder.cpp` lines 58–108 and 276–297
+request separate mode encodings. But `core/src/Content.cpp`
+lines 26–60 clear earlier implicit markers at the first explicit
+assignment and ignore later implicit changes. This permits a
+single decoding block to cross a mode boundary.
+
+The [reader replay](reader_prior.py) uses both images from each
+of 18 [lead comparisons](GAP_MULTI.md) and seven
+[two-version comparisons](TWO_LENGTHS.md). All 50 symbols gave
+the intended Unicode and correction level in ZXing Java 2.3.0
+and 3.5.3, @nuintun/qrcode 5.1.0 and zxing-cpp 2.2.0, 3.0.0 and
+3.2.2. The three C++ versions also returned the exact raw bytes.
+Java and JavaScript receive sampled module grids. The C++ checks
+use the PNGs in pure-symbol mode. These are clean decoding tests
+and leave camera performance, other readers and mathematical
+priority open.
+
+Use CPython 3.12 on x86-64 Linux with Java 17, Node and the
+[lab dependencies](README.md). After generating the test images,
+run `PYTHONPATH=.deps:. python3 -B reader_prior.py fetch` to
+download the six hash-pinned packages. Run the same command
+without `fetch` for the [offline replay](out/replay-reader-prior.txt).
+No symbol data leaves the machine.
