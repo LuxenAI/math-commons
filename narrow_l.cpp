@@ -957,11 +957,26 @@ struct Tight {
         return false;
 #endif
     }
+#ifdef QR_HGHSC
+    // Conditional on the full-price residue in the current single-price driver.
+    bool hghsc() const {
+        return !reverse && lim.headers==108 && lim.minimum>1 && lim.ascii<=1 && !lim.full &&
+               lim.t && lim.d<20 && lim.words<87 &&
+               108+13*lim.cells+8*(lim.words+lim.t+lim.ascii)==QR_REVERSE82 &&
+               lim.words>2*lim.t+2*(lim.d/2)+lim.u+1;
+    }
+#endif
     bool seen(const string& r, State s) {
         uint64_t key=hash<string>{}(r) ^ (uint64_t(s.mask) +
             (uint64_t(s.headers+128*(s.page+32*(s.pairs+32*s.mode)))<<32))*11400714819323198485ull;
         auto& v=cache[(key^(key>>32))&(cache.size()-1)];
         auto& a=v.s;
+#ifdef QR_HGHSC
+        if (hghsc() && s.t!=a.t) {
+            v={r,s};
+            return false;
+        }
+#endif
 #ifdef QR_MIDDLE
         // Kanji words may lower the middle price. Smaller k does not
         // dominate larger k once the terminal checks this price.
@@ -1212,7 +1227,11 @@ struct Tight {
         noRotation=noRotation || (byteASCII104(lim) && lim.words+lim.ascii<=32);
 #endif
         return !reverse && lim.headers==104 && !lim.t && noRotation &&
+#ifdef QR_HKS24
+               lim.cells<=24 && lim.words<=32 && lim.d<=8 &&
+#else
                lim.cells<=23 && lim.words<=32 && lim.d<=7 &&
+#endif
                s.headers==52 && s.page==20 && s.mode==8 && !s.marked;
     }
 #endif
@@ -1229,8 +1248,13 @@ struct Tight {
 #endif
 #if defined(QR_NATIVE_ROOM) || defined(QR_QUEUE_WORDS)
     static int nativeLimit(int m,bool high) {
+#ifdef QR_NATIVE40
+        static constexpr int mixed[]={0,1,2,2,3,4,4,4,5,5,6,6,6,7,7,8,8,9,9,9,10,11,12,12,13,14,14,14,15,15,16,17};
+        static constexpr int onlyHigh[]={0,1,2,2,2,2,3,3,3,3,4,4,5,5,5,6,6,7,7,7,8,8,9,9,10,10,10,11,11,11,12,12};
+#else
         static constexpr int mixed[]={0,1,2,2,3,4,4,4,5,5,6,6,6,7,7,8,8};
         static constexpr int onlyHigh[]={0,1,2,2,2,2,3,3,3,3,4,4,5,5,5,6,6};
+#endif
         return (high ? onlyHigh:mixed)[m-9];
     }
 #endif
@@ -1272,6 +1296,26 @@ struct Tight {
 #include "queue_words.inc"
 #endif
     void follow(const string& r, State s) {
+#ifdef QR_HGHSC
+        if (hghsc()) {
+            int h=s.headers, n=s.pairs, left=lim.cells-n;
+            if (h==28) {
+                if (s.page!=29 || left<7) return;
+            } else if (h==40) {
+                if (s.page!=29 || s.mode!=4 || left<7 || n+lim.cells-lim.minimum<6) return;
+            } else if (h==56) {
+                if (s.page!=29 || s.t!=lim.t || !left) return;
+            } else if (h==84) {
+                if (s.page!=30 || s.t!=lim.t) return;
+            } else if (h!=108 || !s.marked || s.t!=lim.t ||
+                       (s.page>=25 || s.page==20)) return;
+            if (h<108 && s.d+3>lim.d) return;
+            if (!s.marked) {
+                int spare=lim.d-s.d-3, cells=left+lim.t-s.t;
+                if (!cells || !finalPage->needsDot(r,cells,spare)) return;
+            }
+        }
+#endif
         // FULL128.md. The observed eligible count at T=0 is n-d-|r|.
         // Reserve one d and one ineligible word for the terminal.
         if (!reverse && full128() && !lim.t) {
@@ -1911,6 +1955,13 @@ struct Tight {
             int d=s.d+e.d, k=s.k+e.k;
             int n=s.pairs+(!e.byte), m=s.count+e.byte;
             if (d>lim.d || k>lim.k || n>lim.cells || m>lim.words) return;
+#ifdef QR_HGHSC
+            if (hghsc()) {
+                if (j==40 && (extra==1 || extra==lim.t) && nativeRow(e.y)) return;
+                if (j==108 && (e.page>=25 || e.page==20 || !marked ||
+                            extra!=lim.t)) return;
+            }
+#endif
 #if QR_FORWARD_M == 550 || (QR_REVERSE82 == 663 && QR_NARROW == 1857)
             // A single missing opening with no excess. See ASCII6.md.
             if (!reverse && lim.full==6 && j==104 && !lim.t && lim.ascii==1 &&

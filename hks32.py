@@ -134,7 +134,8 @@ def entrances(pages):
     return out
 
 
-def reverse(starts,pages,queues):
+def reverse(starts,pages,queues,*,cells=CELLS,excess=EXCESS,
+            states_ks=55269,states_h=202220):
     H,K,S=pages
     H={y:[r for r in row if 0xa1<=min(r.x)<=max(r.x)<=0xfe]
        for y,row in H.items()}
@@ -158,41 +159,41 @@ def reverse(starts,pages,queues):
     assert Counter(d for q,d,p in frontier)=={3:34,4:4207}
     seen=set()
     openings=defaultdict(set)
-    for n in range(CELLS):
+    for n in range(cells):
         new=set()
         for q,d,p in frontier:
             if p>=2:
                 dot=q.endswith(DOT)
                 if not dot or p==3:
-                    for z,left in undo(S,q,EXCESS-d):
-                        if len(z)+n+1>CELLS or not possible(z,2):
+                    for z,left in undo(S,q,excess-d):
+                        if len(z)+n+1>cells or not possible(z,2):
                             continue
                         if dot:
-                            new.add((z,EXCESS-left,2))
+                            new.add((z,excess-left,2))
                         if p==2 or DOT in z or z.startswith(DOT[1:]):
-                            new.add((z,EXCESS-left,p))
+                            new.add((z,excess-left,p))
             if p<=2:
-                for z,left in undo(K,q,EXCESS-d):
-                    if len(z)+n+1>CELLS:
+                for z,left in undo(K,q,excess-d):
+                    if len(z)+n+1>cells:
                         continue
                     if possible(z,0) and 0xa1<=min(z)<=max(z)<=0xfe:
-                        openings[n+1].add((z,EXCESS-left))
+                        openings[n+1].add((z,excess-left))
                     if possible(z,1):
-                        new.add((z,EXCESS-left,1))
+                        new.add((z,excess-left,1))
         seen.update(frontier)
         frontier=new-seen
-    assert not frontier and len(seen)==55269
+    assert not frontier and len(seen)==states_ks
     print('C entrances after pair check 4241. Reverse K and S states',len(seen))
     seen=set()
-    for n in range(1,CELLS):
+    for n in range(1,cells):
         current=openings[n]-seen
         seen.update(current)
         for q,d in current:
             assert q not in starts
-            for z,left in undo(H,q,EXCESS-d):
-                if len(z)+n+1<=CELLS and possible(z,0):
-                    openings[n+1].add((z,EXCESS-left))
-    assert len(seen)==202220
+            for z,left in undo(H,q,excess-d):
+                if len(z)+n+1<=cells and possible(z,0):
+                    openings[n+1].add((z,excess-left))
+    assert len(seen)==states_h
     print('Reverse H states',len(seen),'no matching starter')
 
 

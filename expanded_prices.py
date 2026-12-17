@@ -211,6 +211,8 @@ def flags_for(level,y):
         flags.append('-DQR_ASCII104')
     if (level,y) in (('Q',451),('L',664)):
         flags.extend(['-DQR_DIRECT31',f'-DQR_TURN112={y}','-DQR_RETAINED76'])
+    if (level,y)==("L",664):
+        flags.extend(["-DQR_NATIVE40","-DQR_HGHSC","-DQR_HKS24"])
     return flags
 
 
