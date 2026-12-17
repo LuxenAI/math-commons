@@ -47,7 +47,9 @@ allow exactly the same future updates. Add their counts and keep
 one representative, preferring fewer changed words. There are
 46,754,766 payloads of length 168 at 356 different prices on this
 fixed route. The [distribution](out/core-triple-fill/distribution.csv)
-counts prices under these restrictions only.
+counts prices under these restrictions. An [independent fixed-text
+calculation](CORE_THREE_RAW.md) derives the unique route without
+assuming it. The two counts agree at all 356 prices.
 
 ## Checking the fixed pairs independently
 

@@ -32,6 +32,8 @@ At 83 scalars the lower bound exceeds capacity by six bits.
 [One 84-scalar text](CORE_TRIPLE_FILL.md) gives exact fills at all
 four levels and saves one version in 36 comparisons. The 35 inputs
 have distinct byte contents, fixed within each comparison.
+For this text [108 distinct 165-byte strings](CORE_THREE_RAW.md)
+fit 18-H, including 54 exact fills.
 
 The [length formula](CORE_SCALE.md) gives exact peak-two prices and
 maximum scalar counts across all 160 capacities. [Six fixed inputs](CORE_DOUBLE.md)

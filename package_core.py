@@ -9,6 +9,7 @@ from zipfile import ZipFile, ZIP_DEFLATED
 
 ROOT = Path(__file__).resolve().parent
 FILES = """
+CORE_THREE_RAW.md core_three_raw.py test_core_triple.py
 CORE_TRIPLE_FILL.md core_triple_fill.py
 CORE_TRIPLE_CURVE.md core_triple_curve.py core_triple_curve.cpp core_three_84.txt
 CORE_TRIPLE_PRICE.md core_triple_price.py core_triple_price.cpp
@@ -30,9 +31,9 @@ package.json package-lock.json requirements.txt read.js PROJECTION.md
 
 def pack(target):
     files = [ROOT/name for name in FILES]
-    for folder in ('core','core-gap','core-rates','core-lengths','core-family','core-bits','core-peak','core-scale','core-double','core-three','core-triple-length','core-triple-price','core-triple-curve','core-triple-fill'):
+    for folder in ('core','core-gap','core-rates','core-lengths','core-family','core-bits','core-peak','core-scale','core-double','core-three','core-triple-length','core-triple-price','core-triple-curve','core-triple-fill','core-three-raw'):
         files.extend(sorted((ROOT/'out'/folder).glob('*')))
-    for name in ('core','core-order','core-bytes','core-gap','core-rates','core-lengths','core-family','core-bits','core-peak','core-scale','core-double','core-three','core-three-middle','core-three-outer','core-three-example','core-triple-length','core-triple-price','core-triple-curve','core-triple-fill','core-java','reader-cores','reader-peaks','reader-curve'):
+    for name in ('core','core-order','core-bytes','core-gap','core-rates','core-lengths','core-family','core-bits','core-peak','core-scale','core-double','core-three','core-three-middle','core-three-outer','core-three-example','core-triple-length','core-triple-price','core-triple-curve','core-triple-fill','core-three-raw','core-java','reader-cores','reader-peaks','reader-curve'):
         files.append(ROOT/f'out/replay-{name}.txt')
     with ZipFile(target,'w',compression=ZIP_DEFLATED,compresslevel=9) as z:
         z.write(ROOT/'CORE_FAMILY.md','README.md')
@@ -58,11 +59,11 @@ def build(target):
                              ('three_outer','core-three-outer'),
                              ('three_example','core-three-example'),('triple_length','core-triple-length'),
                              ('triple_price','core-triple-price'),('triple_curve','core-triple-curve'),
-                             ('triple_fill','core-triple-fill')]:
+                             ('triple_fill','core-triple-fill'),('three_raw','core-three-raw')]:
             log = check_output([sys.executable,'-B',f'core_{script}.py'],cwd=tmp,env=env)
             assert log==z.read(f'out/replay-{label}.txt')
             print('Replayed',label,flush=True)
-        check_output([sys.executable,'-B','-m','unittest','test_core_encode','test_core_double'],cwd=tmp,env=env)
+        check_output([sys.executable,'-B','-m','unittest','test_core_encode','test_core_double','test_core_triple'],cwd=tmp,env=env)
         for name in z.namelist():
             if name.startswith('out/core'):
                 assert (work/name).read_bytes()==z.read(name)
