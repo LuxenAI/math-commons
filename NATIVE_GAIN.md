@@ -6,8 +6,8 @@ For an input of n cells with at least one shift, the greatest
 possible saving at middle widths is bounded above by **25n − 1,967
 bits**. At 89 cells this gives 258 bits, and an input attains that
 saving. No assumption about the maximum lead is needed. The constant
-is sharp for this inequality. Equality at every n is a separate
-question. Historical priority is unverified.
+is sharp for this inequality. The [length formula](NATIVE_SAVING_PERIOD.md) identifies every
+length attaining equality. Historical priority is unverified.
 
 Use the [declared native comparison](NATIVE_CARRY.md) on the 13,977
 aligned native cells. Each comparison fixes Unicode text, raw C++

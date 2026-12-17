@@ -120,7 +120,7 @@ def verify(left,right):
     if int(parts[2]):
         assert int(parts[6])==score and int(parts[4])>0
         score=min(score,int(parts[4]))
-    if (left,right)==(512,863):
+    if (left,right) in ((512,863),(539,934)):
         assert int(parts[2])==0 and 'Cheaper joins covered 0\n' in result
     print('Positive minimum score floor',score)
     print('All shifted scores are at least',score)

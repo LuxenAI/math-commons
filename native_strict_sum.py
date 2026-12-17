@@ -65,13 +65,14 @@ def graph(rows,allowed):
             new=(e,m)!=(last_e,last_m)
             wide=13+12*(last_e!=e)+new*(16+4*(m==13))
             edges.append((u,idx[key],1+(last_m==m),wide,cell))
-    assert len(ends)==1 and len(states)==399 and len(edges)==1051
+    assert len(ends)==1
     assert len({(u,cell) for u,v,c,y,cell in edges})==len(edges)
     return len(states),ends[0],edges
 
 
 def tight_graph(rows,allowed):
     size,end,edges=graph(rows,allowed)
+    assert (size,len(edges))==(399,1051)
     f,_=distances(size,0,edges,lambda t:t[2],False)
     b,_=distances(size,end,edges,lambda t:t[2],True)
     assert f[end]==b[0]==101

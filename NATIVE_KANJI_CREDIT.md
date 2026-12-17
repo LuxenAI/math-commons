@@ -14,7 +14,7 @@ aligned Kanji runs. Put
     C = B − 14k
     W = 4,440 C + 5n.
 
-The [integer search](native_kanji_credit.py) proves W ≥ 4,440 × 1,375
+The [integer search](native_kanji_credit.py) proves W ≥ 4,440 × 1,473
 for any shift and any reader lead. A shift runs from first departure
 to first full return. The same lower bound holds for any plan that
 contains a shift. Competing declarations cannot merge at the ends of
@@ -22,10 +22,10 @@ shifts. Aligned pricing can merge pieces and the number of Kanji
 runs is subadditive. Thus W is superadditive. On an aligned interval
 B is at least 25 per cell and k at most one per cell.
 
-For n ≤ 887 the correction 5n is strictly below 4,440, so C ≥ 1,375
+For n ≤ 887 the correction 5n is strictly below 4,440, so C ≥ 1,473
 by integrality. In particular, an input with a shift must satisfy
 
-    M ≥ P − 25n + 14k + 1,375.
+    M ≥ P − 25n + 14k + 1,473.
 
 ## A direct calculation under a character limit
 
@@ -39,20 +39,20 @@ gives an identity
 
     112M + 2,709n − 105Z = 110B + 2C.
 
-The right side is at least 110 × 2,074 + 2 × 1,375. For an odd n add 110
+The right side is at least 110 × 2,074 + 2 × 1,473. For an odd n add 110
 because B has the parity of n. To bound the left side from above take
 M at most y rounded down to match n modulo two. Take Z at least x rounded
 up to match n modulo four. It suffices to test n = N. Reducing n by one
 loses 2,709 on the left while the two roundings can regain at most
 112 + 3 × 105, and the parity correction can relax by only 110.
 
-For example, try to improve the 6,562-bit result at 292 cells for
-33-M → 23-M. The budget is 6,561, the required aligned price at least
-12,329. At N = 292 the two rounding tests give M ≤ 6,560 and Z ≥ 12,332.
-The left side is at most 230,888. The right side is at least 230,890.
-That two-unit discrepancy proves the result at any lead. At 30-L → 20-L
-and N = 306, a budget of 6,888 gives at most 230,160 on the left.
-Thus the minimum length is 307 cells.
+For 37-Q → 26-Q, 256 cells attain 6,032 bits, filling the destination.
+To improve this, the budget would be 6,031, with the aligned price
+at least 10,833. At N = 256 the two rounding tests give M ≤ 6,030
+and Z ≥ 10,836. The left side is at most 231,084. The right side is
+at least 231,086. That two-unit discrepancy proves the result at any
+lead. The same test at 33-M → 23-M with 292 cells and a budget of
+6,561 gives at most 230,888, so the 6,562-bit witness is optimal.
 
 The [count checks](native_frontier_counts.py) can also test W directly
 at fixed counts before admitting any integer tuple. At fixed n, P and k,
@@ -82,7 +82,7 @@ correction. Every retained price is exact. At a first missed prefix
 the join argument places the actual suffix below its adjusted
 threshold. Its shorter suffixes also fit. A complete shift below the
 cutoff therefore requires a meeting. The [replay](out/replay-native-kanji-credit.txt)
-visits 10,101,386 forward and 6,974,808 reverse labels. It reports
+visits 25,978,541 forward and 36,254,714 reverse labels. It reports
 no long fingerprint matches and no short comparisons.
 Any long match would stop verification.
 
@@ -101,4 +101,4 @@ unverified.
 With the [pinned dependencies](CORE_ORDER.md#replay) and C++17 run
 
     PYTHONPATH=.deps:. python3 -B -m unittest test_native_kanji_credit
-    PYTHONPATH=.deps:. python3 -B native_kanji_credit.py 512 863
+    PYTHONPATH=.deps:. python3 -B native_kanji_credit.py 539 934

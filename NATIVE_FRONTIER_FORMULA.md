@@ -32,7 +32,7 @@ modulo four. Round the B cutoff up to the parity of n to get g.
 * At v ≥ 28 take z₀ = x and round x up to n modulo four to get z.
   Require z ≤ 45n − 276 by the wide deficit. For u ≤ 26 the
   [Kanji credit identity](NATIVE_KANJI_CREDIT.md) gives
-  112M ≥ 105z + 110g + 2,750 − 2,709n. Divide by 112 and round up
+  112M ≥ 105z + 110g + 2,946 − 2,709n. Divide by 112 and round up
   to the parity of n.
 * At u ≥ 27 keep z₀, z and the wide deficit test from the second case.
   If s is the competing segment count, a the extra Kanji segments and
@@ -71,7 +71,7 @@ Take the maximum with every applicable ceiling below.
   t ≥ 3 and n ≥ ⌈(x + 4 − 30t)/13⌉. Also require
   n ≥ ⌈(x + 270)/43⌉ and n ≥ ⌈(x + G − y)/25⌉.
 * If v ≥ 28, require 5y ≥ 7,482 + 2x and n ≥ ⌈(x + 276)/45⌉.
-  At u ≤ 26 include ⌈(105x + 110G + 2,750 − 112y)/2,709⌉.
+  At u ≤ 26 include ⌈(105x + 110G + 2,946 − 112y)/2,709⌉.
   At u ≥ 27 include ⌈(16G + 12 + 15(x − y))/400⌉.
 
 Failure of a condition independent of n excludes the whole range.

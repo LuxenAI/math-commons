@@ -1,4 +1,4 @@
-"""Check whether reaching five completed characters can attain n+d <= 101."""
+"""Check whether reaching five completed characters can attain n+d <= 103."""
 from pathlib import Path
 from subprocess import run
 from tempfile import TemporaryDirectory

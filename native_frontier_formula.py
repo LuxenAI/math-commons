@@ -34,7 +34,7 @@ def floor(e,v,u,n,gain=GAIN):
         if z>45*n-276:
             return float('inf')
         if u<=26:
-            price=round_up(ceil(105*z+110*g+2750-2709*n,112),n,2)
+            price=round_up(ceil(105*z+110*g+2946-2709*n,112),n,2)
         else:
             price=round_up(z+ceil(16*(g-25*n)+12,15),n,4)
     return max(price,ceil(7482+2*z0,5))
@@ -54,7 +54,7 @@ def length(e,v,u,y,gain=GAIN):
             return 888
         n=max(67,ceil(x+276,45))
         if u<=26:
-            n=max(n,ceil(105*x+110*gain+2750-112*y,2709))
+            n=max(n,ceil(105*x+110*gain+2946-112*y,2709))
         else:
             n=max(n,ceil(16*gain+12+15*(x-y),400))
     if n>887:

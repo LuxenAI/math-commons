@@ -73,7 +73,7 @@ def inverse(level,v,u,limit,budget):
             lo = max(3,(z-p+4+31)//32,(63663-43*high+18*z+35)//36)
             lo = max(lo,(z+270-43*n+1)//2)
             hi = min(n-2,(z-p+2)//30,(high+8*z-1373)//373)
-            hi = min(hi,(2*high-2750-41*n+5*z)//220)
+            hi = min(hi,(2*high-2946-41*n+5*z)//220)
             if v<=27:
                 hi = min(hi,(z-x)//2)
             # When z increases by four, hi can increase by at most two.
@@ -88,7 +88,7 @@ def inverse(level,v,u,limit,budget):
                 # target is wide. A fixed (n,z,r,m) fixes the objective.
                 low = max(2200,373*r+1373-8*z,(63663+18*aligned+42)//43,
                           (7482+2*z+4)//5,p+14*k+18*max(2,k-1)+372,
-                          answer+1-25*n+aligned,1375-25*n+aligned+14*k)
+                          answer+1-25*n+aligned,1473-25*n+aligned+14*k)
                 for m in range(high,low-1,-2):
                     if possible(n,r,k,z,m,w):
                         answer = 25*n+m-aligned
@@ -110,7 +110,7 @@ def verify():
         print(kind,'checks',len(values),'largest B',max(values),
               'exact',sum(t<0 for t in values),'with proved B cutoff 2074',sum(t<2074 for t in values))
     print('Proposal scores SHA256',digest.hexdigest())
-    assert digest.hexdigest()=='a361fcf5c32aa0c2b6defabb4e4d83d0d68fa116924b4afdd0b4d13b780885dc'
+    assert digest.hexdigest()=='a08460629451cba29c8d801fcf9e6f4bd1548c4c6c75193bad19d724af3597c6'
 
 
 if __name__=='__main__':

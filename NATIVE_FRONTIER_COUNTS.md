@@ -3,7 +3,7 @@
 [Bounds for 845 questions](out/native-frontier-bounds.csv) · [Forward calculation](out/replay-native-frontier-counts.txt) · [Examples](out/native-frontier.zip)
 
 With **no limit on reader lead**, the integer tests below prove
-**651 of 743** minimum bit counts and **64 of 102** shortest lengths.
+**652 of 743** minimum bit counts and **64 of 102** shortest lengths.
 In 68 reductions every price at the listed limits is exact. 60 of
 these also have a proved first feasible length. For example, reaching
 28-H from 39-H takes at least 227 characters. At that limit it costs
@@ -20,13 +20,13 @@ the fewest cells that reach the minimum destination.
 | Reduction | Cell limit | Lower bound in bits | Attained bits |
 |---|---:|---:|---:|
 | 12-L → 11-L | 82 | 2,574 | 2,574 |
-| 34-L → 23-L | 379 | 8,431 | 8,745 |
+| 34-L → 23-L | 379 | 8,433 | 8,745 |
 | 39-L → 25-L | 498 | 10,196 | 10,196 |
 | 39-L → 25-L | 503 | 10,125 | 10,125 |
 | 39-L → 25-L | 504 | 10,124 | 10,124 |
 
 The attained values come from the [lead-three frontier](NATIVE_FRONTIER.md).
-A gap leaves an open question. In particular, the 314-bit gap at
+A gap leaves an open question. In particular, the 312-bit gap at
 34-L is an upper bound on any further saving at that limit. Historical
 priority for this derivation is unverified.
 
@@ -117,12 +117,12 @@ the minimum header bill.
 The [Kanji run bound](NATIVE_KANJI_CREDIT.md) gives one additional
 test on both sweeps. Every limit here is below 888, so
 
-    25n + M − P − 14k = 12n + M − 30r − 10k ≥ 1,375.
+    25n + M − P − 14k = 12n + M − 30r − 10k ≥ 1,473.
 
 The left side increases with M. In the forward sweep this gives an
 upper bound on k and a final check at the largest feasible M. The
 inverse sweep substitutes 4k = 13n + 32r − Z and gets the run ceiling
-220r ≤ 2M + 5Z − 41n − 2,750. This ceiling grows by at most one
+220r ≤ 2M + 5Z − 41n − 2,946. This ceiling grows by at most one
 when Z increases by four. Both sweeps apply the inequality with or
 without the B coverage cutoff.
 
@@ -137,11 +137,11 @@ The [unrestricted B search](NATIVE_GAIN.md) proved every shift below
 improvement needs B ≥ 2,074 for the whole plan. This gives the
 reported bounds. At 39-L the exact prices from 498 through 504 cells
 are 10,196, 10,183, 10,170, 10,157, 10,157, 10,125 and 10,124 bits.
-At 40-L the interval for 512 cells is 10,772–10,888 bits.
+At 40-L the interval for 512 cells is 10,774–10,888 bits.
 
 The [baseline](out/replay-native-frontier-baseline.txt) uses only D,
 A and E for coverage. It proves 269 prices and six lengths. Adding
-B reduces the sum of the 743 interval widths from 52,493 to 4,629
+B reduces the sum of the 743 interval widths from 52,493 to 4,543
 bits. Each interval is a separate optimization. The sum measures
 remaining uncertainty across the table.
 

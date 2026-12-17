@@ -8,12 +8,18 @@ from native_winners import FILES
 from reader_prior import packages
 
 
-def verify(ties=False,length=False,frontier=False,deeper=False,equality=False):
+def verify(ties=False,length=False,frontier=False,deeper=False,equality=False,levels=False,period=False):
     if not __debug__:
         raise RuntimeError('Enable assertions')
     packages(False)
     archive = FILES.with_name('native-ties.zip') if ties else FILES
     expected = 466 if ties else 16
+    if period:
+        assert not (levels or equality or deeper or frontier or length or ties)
+        archive,expected = FILES.with_name('native-saving-period.zip'),96
+    if levels:
+        assert not (equality or deeper or frontier or length or ties)
+        archive,expected = FILES.with_name('native-strict-levels.zip'),20
     if equality:
         assert not (deeper or frontier or length or ties)
         archive,expected = FILES.with_name('native-strict-sum.zip'),58
@@ -34,14 +40,14 @@ def verify(ties=False,length=False,frontier=False,deeper=False,equality=False):
                 dest = folder/name
                 dest.write_bytes(z.read(name))
                 text,h = z.read(name.rsplit('-',1)[0]+'.txt').decode('utf8').splitlines()
-                assert (frontier or length or deeper or equality or '·' in text) and '・' not in text
+                assert (frontier or length or deeper or equality or levels or period or '·' in text) and '・' not in text
                 images.append((name[0],dest,text,bytes.fromhex(h)))
         assert len(images)==expected
         dots = sum(t.count('·') for _,_,t,_ in images)
-        if deeper or equality:
+        if deeper or equality or levels:
             assert dots==0
         else:
-            assert frontier or length or ties or dots==1762
+            assert frontier or length or ties or period or dots==1762
         seen = set()
         for name,results in readers(folder,images):
             changes = byte_checks = 0
@@ -63,6 +69,8 @@ if __name__=='__main__':
     from argparse import ArgumentParser
     parser = ArgumentParser(description=__doc__)
     group = parser.add_mutually_exclusive_group()
+    group.add_argument('--period',action='store_true',help='Check all twelve savings classes at four levels')
+    group.add_argument('--levels',action='store_true',help='Check the ten strict reductions')
     group.add_argument('--equality',action='store_true',help='Check every strict equality pair')
     group.add_argument('--deeper',action='store_true',help='Check the five strict price pairs')
     group.add_argument('--frontier',action='store_true',help='Check all nondominated plans')

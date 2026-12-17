@@ -27,9 +27,19 @@ The [sharp saving bound](NATIVE_GAIN.md) gives at most **25n − 1,967
 bits** saved at middle widths on a shifted input of n cells. A search
 over 561,139,971 labels shows the shortest version savings at L, M,
 Q and H take 82, 84, 83 and 84 cells respectively at any reader lead.
-It also [settles 651 of 743 prices](NATIVE_FRONTIER_COUNTS.md) and 64
+It also [settles 652 of 743 prices](NATIVE_FRONTIER_COUNTS.md) and 64
 shortest lengths without a lead restriction. For the stricter alphabet
 [77 length minima](NATIVE_STRICT_DEEPER.md) are proved through lead three.
+
+The [exact saving formula](NATIVE_SAVING_PERIOD.md) gives every
+middle-width maximum from 83 cells onward, with formal prices
+beyond capacity. [All 48 boundary cases](out/native-saving-period.zip)
+are real symbols.
+
+For the stricter alphabet, [all four minimum length-plus-repeat
+counts](NATIVE_STRICT_LEVELS.md) are exact at every lead. A shift
+whose peak lead is exactly four [costs at least 345 extra bits](NATIVE_STRICT_FOUR86.md)
+through 86 cells.
 
 The [coverage search](NATIVE_FLAG.md) checked 484,010,715 labels and
 closed the final 17 gaps. At 39-L the minimum is **10,124 bits** at
@@ -77,6 +87,9 @@ The same [12-cell cycle](NATIVE_NARROW.md) reaches all six formal
 rate bounds. Those bounds concern repeated walks before size limits.
 
 ## Without the middle dot
+
+The [count through 104](NATIVE_STRICT_LEVELS.md) finds 1,801,702,146
+winning inputs. Each saves exactly one version at one correction level.
 
 The [equality census](NATIVE_STRICT_SUM.md) finds exactly 29 minimal
 examples that shrink a grid at the sharp bound of 101 characters plus

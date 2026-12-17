@@ -22,7 +22,7 @@ class Inverse(TestCase):
             conditional[kind] += score<2074
         self.assertEqual(total,{'length':102,'price':743})
         self.assertEqual(plain,{'length':6,'price':269})
-        self.assertEqual(conditional,{'length':64,'price':651})
+        self.assertEqual(conditional,{'length':64,'price':652})
 
     def test_boundaries(self):
         for threshold in (0,2074):

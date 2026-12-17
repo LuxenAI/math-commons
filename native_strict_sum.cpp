@@ -59,6 +59,7 @@ void tour(Labels& seen,bool reverse,int cap){
     }
 }
 
+#ifndef SUM_TOUR_ONLY
 using Lengths=bitset<102>;
 unordered_map<Key,Lengths> prefix_memo,suffix_memo;
 // Traverse all tight predecessors, starting from each minimizing split.
@@ -138,3 +139,4 @@ int main(int argc,char**argv){
     }
     f.close();assert(f);
 }
+#endif

@@ -122,7 +122,9 @@ S bfs(int limit,int peak,bool forward){
  return seen;
 }
 
-#ifdef EXTEND_TO_83
+#if defined(STRICT_TO_86)
+constexpr int pcut=40,rcut=45;
+#elif defined(EXTEND_TO_83)
 constexpr int pcut=36,rcut=46;
 #else
 constexpr int pcut=35,rcut=45;
@@ -164,7 +166,7 @@ set<Q> neighbors(const set<Q>& layer,bool inverse){
  return result;
 }
 // Filter concrete candidate queues against all products whose depth
-// could support this path. The 81-cell minimum permits two cells of slack.
+// could support this path. The 81-cell minimum determines the slack.
 template<class T> void trace(const T&groups,int limit,bool inverse,int cut){
  vector<vector<const Q*>> layers(limit+1);
  for(auto &[k,L]:groups)for(auto &[q,d]:L)layers[d].push_back(&q);
@@ -255,7 +257,11 @@ void Join(S&f,S&b){
  while(!b.empty()){auto [q,d]=*b.begin();B[q[4]*5+length(q)].push_back({q,d});b.erase(b.begin());}
  f.clear();b.clear();
  for(auto &[k,v]:F)cross(v,B[k],k%5);
+#ifdef STRICT_TO_86
+ assert(joinpoints.size()==36);
+#else
  assert(joinpoints.size()==(slack ? 13 : 2));
+#endif
  cout<<"Exact meetings "<<joinpoints.size()<<" after "<<pcut<<" + "<<rcut
      <<" steps, indexed candidates "<<tests<<endl;
  trace(F,pcut,true,pcut);

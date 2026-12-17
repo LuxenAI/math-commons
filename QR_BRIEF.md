@@ -32,14 +32,20 @@ that save a version are 82 characters at L, 84 at M, 83 at Q and
 
 Two searches agree on all 743 tested character limits when the
 reader lead is at most three completed characters. The
-[unrestricted proof](NATIVE_FRONTIER_COUNTS.md) settles 651 of
+[unrestricted proof](NATIVE_FRONTIER_COUNTS.md) settles 652 of
 those prices and 64 of the 102 shortest lengths. The other
 lengths are within six characters of the known inputs. At 40-L
 the shortest input reaching 26-L is between 507 and 512 characters.
 
 A [direct formula](NATIVE_FRONTIER_FORMULA.md) reproduces all 845
 lower endpoints. It uses a [bound on Kanji runs](NATIVE_KANJI_CREDIT.md)
-that settles 33-M → 23-M at 292 characters and 6,562 bits.
+that proves 37-Q → 26-Q at 256 characters fills all 6,032 bits.
+
+At each length from 83 onward, the [middle-width saving](NATIVE_SAVING_PERIOD.md)
+has a twelve-character pattern. The formal maximum increases by
+300 bits every twelve cells. A 275-cell example saves 4,874 bits,
+from 10,895 at 26-L to 6,021 at 19-L. [All 48 pairs](out/native-saving-period.zip)
+are checked at the last length for their remainder and correction level.
 
 ## Without the middle dot
 
@@ -49,6 +55,11 @@ plus the number of adjacent pairs in the same native mode must be at
 least 101 for a shift. Exactly 29 of 447,676,416 texts attaining 101
 allow a smaller symbol. All go from 19-Q to 18-Q, saving six bits
 and 8.42% of grid area. [Download all 29 pairs](out/native-strict-sum.zip).
+
+The [first grid reductions](NATIVE_STRICT_LEVELS.md) occur at
+character-plus-repeat totals of 104 for L, 103 for M, 101 for Q and
+103 for H. Through 104 the two counting methods agree on all
+1,801,702,146 winning text and byte pairs.
 
 At lead three the [price search](NATIVE_STRICT_DEEPER.md) now proves
 77 of 97 shortest lengths. A 230-character example attains two lower
