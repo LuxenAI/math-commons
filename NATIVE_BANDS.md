@@ -9,7 +9,11 @@ Y at the count widths of versions 10–26. For a single shift set
 
     D = 43Y − 18X.
 
-The [replay](native_bands.py) checks two strict cutoffs. At **62,823**
+The [completed search](NATIVE_FLAG.md#exact-unrestricted-middle-score)
+proves that every shift with D < 63,663 stays in the proposed graph
+at any lead. The minimum D is **62,129**. Here D denotes the score
+called A in the [combined proof](NATIVE_RECORDS.md). The [arithmetic
+replay](native_bands.py) checks two strict cutoffs. At **62,823**
 it suffices to establish every minimum destination version for the
 108 starting version and correction level pairs through version 27.
 At **63,663** it suffices to establish all their exact bit minima.
@@ -89,7 +93,15 @@ also runs the full coverage code at a small cutoff.
     PYTHONPATH=.deps:. python3 -B native_bands_audit.py
     PYTHONPATH=.deps:. python3 -B native_bands.py --target 42140 --left 445
 
-The two larger tests need substantially more time and memory.
+The [completed run](out/replay-native-coverage-bands.txt) uses
+the same thresholds with the [flag-dependent correction](native_flag_middle.txt).
+The preceding dot flag allows the adjustment to distinguish adjacent
+cells without changing the crossing proof.
+
+    PYTHONPATH=.deps:. python3 -B native_flag.py --both 63663 646
+
+The following alternative tests use the original correction and
+need substantially more time and memory.
 The second cutoff also suffices for the version result.
 
     PYTHONPATH=.deps:. python3 -B native_bands.py --target 62823 --left 637

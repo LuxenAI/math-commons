@@ -6,7 +6,7 @@ from unittest import TestCase
 from native_atlas import PAGE,proof_line,records
 from native_bias import split
 from native_bands import thresholds
-from native_records import COVER,WIDE_COVER,MINIMUM,OVERHEAD,SEGMENTS,analyze,capacity,load,price
+from native_records import EXACT,SHIFT_OVERHEAD,band_floor,COVER,WIDE_COVER,MINIMUM,OVERHEAD,SEGMENTS,analyze,capacity,load,price
 
 
 def maximum_aligned(y,wide,start):
@@ -30,7 +30,28 @@ def maximum_aligned(y,wide,start):
     return upper
 
 
+def middle_budget(x,y,v):
+    if v<=27:
+        return 43*y-18*x
+    # Sweep every possible X. At fixed X use the largest Y of equal
+    # parity. Both the r upper bound and score increase with Y.
+    return max(43*b-18*u+36*((b+8*u-18-SHIFT_OVERHEAD)//373)
+               for u in range(x,capacity(40,'L')+1) for b in [y-(y-u)%2])
+
+
 class TestRecords(TestCase):
+    def test_band_floor(self):
+        for e in 'LMQH':
+            for v in range(10,41):
+                x = capacity(v-1,e)+1
+                first = price(v,e,False)
+                b = band_floor(v,e,first)
+                if b>first:
+                    self.assertLess(middle_budget(x,b-1,v),EXACT,(e,v))
+                if b<=capacity(26,e):
+                    self.assertGreaterEqual(middle_budget(x,b,v),EXACT,(e,v))
+
+
     def test_all_price_residues(self):
         for wide,scale,unit in [(False,4440,5),(True,4671,27)]:
             for r in range(unit):
@@ -63,9 +84,14 @@ class TestRecords(TestCase):
             for d in range(1,v):
                 total += 1
                 possible = d>=u or (d>=10 and maximum_aligned(capacity(d,e),d>=27,v)>capacity(v-1,e))
+                if possible and d<u and d<=26:
+                    possible = middle_budget(capacity(v-1,e)+1,capacity(d,e),v)>=EXACT
                 self.assertEqual(possible,d>=a,(e,v,d))
                 left += possible
-        self.assertEqual((total,left),(3120,727))
+            self.assertEqual(a,u)
+            if v<=27 or u>=27:
+                self.assertEqual(low,y)
+        self.assertEqual((total,left),(3120,717))
 
     def test_selector_proof_lines(self):
         with redirect_stdout(StringIO()):
@@ -74,6 +100,10 @@ class TestRecords(TestCase):
         limits = records(rows)
         page = PAGE.read_text(encoding='utf8')
         self.assertEqual(len(limits),160)
+        self.assertNotIn('orange underline',page)
+        self.assertIn('violet underline',page)
+        self.assertEqual(page.count('<div class="proof grid">'),17)
+        self.assertEqual(page.count('<div class="proof bits">'),143)
         for e,v,a,u,low,y in bounds:
             self.assertEqual(limits[e,v],(a,low))
             state,line = proof_line(a,u,low,y,e)

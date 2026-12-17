@@ -5,12 +5,15 @@ from functools import cache
 from pathlib import Path
 
 from native_atlas import load
+from native_bands import EXACT
+from native_transfer import middle as transfer
 from native_run_floor import DECLARATIONS as RUNS,SEGMENTS
 from native_queue_bound import paired_floor
 from optimize import capacity
 
 OVERHEAD = 12*RUNS+14*SEGMENTS+8
 MINIMUM = 67
+SHIFT_OVERHEAD = 1355
 MIDDLE = 7263  # Sharp for a single shift at any lead.
 COVER = 7301  # All cheaper shifts stay in the previously optimized graph.
 WIDE = 41360
@@ -51,6 +54,20 @@ def price(v,e,wide,middle_bound=COVER,wide_bound=WIDE_COVER):
     raise AssertionError('No lower bound in range')
 
 
+def band_floor(v,e,first):
+    """Refine a necessary middle price using the middle/middle coverage proof."""
+    x = capacity(v-1,e)+1
+    limit = capacity(26,e)
+    if v<=27:
+        return max(first,(EXACT+18*x+42)//43)
+    # An improvement at a middle destination cannot exceed the last
+    # middle capacity. Examine every smaller budget, including both parities.
+    for b in range(first,limit+1):
+        if transfer(x,b,overhead=SHIFT_OVERHEAD)[1]>=EXACT:
+            return b
+    return max(first,limit+1)
+
+
 def analyze(rows,middle_bound=COVER,wide_bound=WIDE_COVER):
     solved = exact = left = total = 0
     answers = []
@@ -65,6 +82,7 @@ def analyze(rows,middle_bound=COVER,wide_bound=WIDE_COVER):
             else:
                 p,q = (price(v,e,w,middle_bound,wide_bound) for w in (False,True))
                 assert p<=q
+                p = band_floor(v,e,p)
                 possible = [d for d in range(10,v)
                             if d>=u or (p if d<=26 else q)<=capacity(d,e)]
                 left += len(possible)
@@ -88,11 +106,15 @@ def analyze(rows,middle_bound=COVER,wide_bound=WIDE_COVER):
               'version drop ceiling',max(v-a for _,v,a in ceilings))
     assert len(answers)==160 and total==3120
     if (middle_bound,wide_bound)==(COVER,WIDE_COVER):
-        assert (left,solved,exact)==(727,150,66)
-        assert all(0<=u-a<=1 for _,_,a,u,*_ in answers)
+        assert (left,solved,exact)==(717,160,143)
+        assert all(u==a for _,_,a,u,*_ in answers)
     print('Surviving smaller destinations',left,'of',total)
     print('Exact versions',solved,'exact prices',exact)
-    print('Unresolved',[(e,v,a,u) for e,v,a,u,*_ in answers if a<u])
+    remaining = [(v,e,low,y) for e,v,a,u,low,y in answers if low!=y]
+    print('Remaining bit intervals',remaining)
+    if (middle_bound,wide_bound)==(COVER,WIDE_COVER):
+        assert len(remaining)==17 and max(y-low for _,_,low,y in remaining)==13
+        assert all(v>=28 for v,e,low,y in remaining)
     return answers
 
 
@@ -100,7 +122,8 @@ def verify():
     from native_score import LIMIT
     assert (RUNS,SEGMENTS,OVERHEAD)==(31,32,828)
     assert LIMIT==COVER and COVER>MIDDLE
-    print('Threshold for a strict improvement',COVER)
+    assert (EXACT,SHIFT_OVERHEAD)==(63663,1355)
+    print('Thresholds for strict improvements D A E',COVER,EXACT,WIDE_COVER)
     print('Lower bounds on declarations, segments and middle overhead',RUNS,SEGMENTS,OVERHEAD)
     rows = load()
     answers = analyze(rows)

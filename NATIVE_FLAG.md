@@ -123,3 +123,21 @@ to improve the seven wide-destination prices and even all ties
 in [four of the seven](NATIVE_WINNERS.md).
 
     PYTHONPATH=.deps:. python3 -B native_flag.py --wide 42113 672
+
+## Exact unrestricted middle score
+
+The [middle search](out/replay-native-coverage-bands.txt) splits
+148 × 63,663 at 4,111,144 and 5,310,980. It visits 337,461,177
+forward and 167,197,783 reverse labels. The largest completed leads
+seen were 13 and 11. No reverse residual matches any of 407,835,718
+long exit fingerprints. Of 361 short comparisons, 35 are below the
+cutoff and all 35 pass the history test. The least joined cost is
+9,195,092 = 148 × 62,129.
+
+Thus 43Ymid − 18Xmid ≥ 62,129 for an isolated shift at any lead.
+The [candidate graph](NATIVE_BANDS.md) attains that floor. Exactly
+413 residuals occur on shifts below 63,663. This proves the [price
+table](NATIVE_RECORDS.md) through version 27 and gives further
+restrictions on the higher starts.
+
+    PYTHONPATH=.deps:. python3 -B native_flag.py --both 63663 646

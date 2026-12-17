@@ -2,7 +2,7 @@
 
 [Explore all 160 starts](out/native-prices.html) · [320 PNGs and their inputs](out/native-examples.zip) · [Table](out/native-prices.csv) · [Compare 89 reductions](out/qr-reductions.html)
 
-**All four maximum area savings and version drops are now proved**
+**All 160 minimum versions and 143 minimum bit counts are proved**
 in the model below, even when one reader can get arbitrarily far ahead.
 The [proof](NATIVE_RECORDS.md) checks 3,120 smaller destinations.
 
@@ -13,15 +13,17 @@ The [proof](NATIVE_RECORDS.md) checks 3,120 smaller destinations.
 | [277 cells](out/native-short/Q-loop.txt) | [38-Q](out/native-short/Q-loop-aligned.png) → [26-Q](out/native-short/Q-loop-best.png) | 11,409 → 6,029 | 48.74% |
 | [228 cells](out/native-short/H-loop.txt) | [39-H](out/native-short/H-loop-aligned.png) → [28-H](out/native-short/H-loop-best.png) | 9,152 → 5,284 | 44.40% |
 
-A [new bound](NATIVE_FLAG.md) rules out **29-L → 19-L** by
-one bit. It would need at least 6,361 bits and 19-L holds 6,360.
-All 52 starting cases from versions 28 through 40 now have
-proved minimum versions.
+The [middle-width proof](NATIVE_BANDS.md) settles all 108 starting
+cases through version 27. The [combined proof](NATIVE_RECORDS.md)
+settles every higher grid too. Exactly 102 of the 160 starts allow
+a smaller grid. A 40-L start can reach 26-L and the lowest possible
+price there is **10,475 bits**.
 
-The [unrestricted table](out/native-records.csv) settles **150 of
-160** minimum versions. Each remaining case spans just one version.
-It also proves **66** minimum bit prices. At 40-L, the best possible
-price is between 10,459 and 10,475 bits. Both ends require version 26.
+The [unrestricted table](out/native-records.csv) leaves 17 price
+gaps, all between 1 and 13 bits. At 39-L the table has a different
+504-cell example reaching 25-L in 10,124 bits. The lower bound is
+10,123. The 505-cell example above shows the same grid reduction.
+The [explorer](out/native-prices.html) marks open prices in violet.
 
 For [four starting cases](NATIVE_WINNERS.md) the winning inputs
 can be counted exactly. At 40-M only one input reaches 8,774 bits

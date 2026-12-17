@@ -27,7 +27,7 @@ Both Java controls change the middle dot on these examples. The
 examples are synthetic. Area excludes the quiet zone. No claim of
 priority or optimality over general QR input is implied.
 
-## Two unrestricted bounds
+## Three unrestricted bounds
 
 Use prices before padding. X is the best aligned wide price. M and W
 are canonical competing prices for the same sequence of choices at
@@ -42,18 +42,20 @@ For every isolated shift the following bounds are sharp at any lead.
 
     D = 5M − 2X ≥ 7,263
     E = 27W − 11X ≥ 41,360
+    A = 43M − 18Xmid ≥ 62,129
 
-The [coverage proofs](NATIVE_FLAG.md) put every shift with D < 7,301
-or E < 42,113 inside a graph with at most three queued characters.
-The same [two walks](NATIVE_SCORE.md) attain both score minima.
+Here Xmid is the aligned price at middle widths.
+The [coverage proofs](NATIVE_FLAG.md) put every shift with D < 7,301,
+E < 42,113 or A < 63,663 inside a graph with at most three queued characters.
+The same [two walks](NATIVE_SCORE.md) attain the D and E score minima.
 
 A stronger test applies to **any strict improvement** over the
 best version or the price at that version from the lead-four tables.
-Such a proposal requires D ≥ 7,301 and E ≥ 42,113. Indeed the
+Such a proposal requires D ≥ 7,301, E ≥ 42,113 and A ≥ 63,663. Indeed the
 [carry argument](NATIVE_CARRY.md) adds scores across shifts and
 intervening aligned intervals. Their scores are nonnegative. The
 ends prevent merging competing segments and pricing aligned pieces
-separately can only overestimate X. If either score were smaller
+separately can only overestimate X. If any score were smaller
 than its respective cutoff, every shift would stay in the covered
 graph. The whole plan would be among those already optimized for
 [low starts](NATIVE_MIDDLE_FOUR.md) and [high starts](NATIVE_CUT_FOUR.md).
@@ -118,31 +120,59 @@ A version at or above an attained one is always allowed.
 | 38-H → 27-H | 8,769 | 5,133 | 5,024 | 109 |
 | 29-L → 19-L | 12,249 | 6,361 | 6,360 | 1 |
 
-Of the 3,120 possible moves, 727 survive these necessary conditions.
-For each level maximize 1 − ((17 + 4u)/(17 + 4v))² and v − u over
-surviving moves to version u. Both ceilings match the witnesses.
-The smallest attainable version is certified for **150 of 160**
-starts, including every version from 28 on. Each remaining interval
-spans one version. Where the version is proved, the smaller of the
-strict-improvement floor and attained price gives a valid unrestricted
-floor. This proves **66 bit minima**, including 3,705 bits at 23-H
-from 30-H and all seven cases with a wide destination. For four
-of these seven, the [number of winning inputs](NATIVE_WINNERS.md)
-is also exact. At 40-L the floor is 10,459 and the witness uses
-10,475 bits. All minima here are over eligible inputs with the
-specified starting version and correction level.
+## Settling all 160 minimum versions
+
+The first two scores leave 727 smaller destinations out of 3,120.
+Apply the third score A to attempts at a middle destination. For
+starts through version 27 we have Xmid ≥ x. Thus A ≤ 43y − 18x.
+Even at one bit below the best known price the largest possible
+score is 63,662. This is one below the strict cutoff. Including
+the [narrow argument](NATIVE_BANDS.md), all 108 minimum versions
+and prices through 27 are proved.
+
+For starts 28–40 write r for the number of aligned segments and
+use the [shift overhead proof](NATIVE_TRANSFER.md). It gives
+
+    Xmid = X − 2r
+    r ≤ floor((M + 8X − 18 − 1,355) / 373)
+    A = 43M − 18X + 36r.
+
+A middle destination cannot cost more than the capacity of version
+26 at its level. Scan the remaining budgets through this limit.
+At each budget maximize the upper bound on A using the [four
+trials](native_transfer.py). The [independent check](test_native_records.py)
+scans every integer X from x to 23,648 instead. For each X it uses
+the largest M of the same parity within budget, since both the
+bound on r and the score are nondecreasing in M. Both methods give
+the same exclusions.
+
+This leaves **717** possible smaller destinations. For each of the
+160 starts, the lowest surviving version equals the attained one.
+The best area and version reductions at each correction level
+therefore follow by comparing the table rows. Of the higher starts,
+28 of 45 prices at middle destinations and all seven at wide
+destinations are proved optimal. For four wide destinations, the
+[number of winning inputs](NATIVE_WINNERS.md) is exact too.
+
+The [table](out/native-records.csv) now has **143 exact bit minima**.
+The 17 other prices lie within 1 to 13 bits of their lower bounds.
+These are minima over eligible inputs at the specified starting
+version and correction level. At 40-L, 10,475 bits at 26-L is
+optimal. At 39-L, only 10,123 and 10,124 bits remain at 25-L.
 
 ## Replay
 
 Use the [pinned setup](CORE_ORDER.md#replay) and C++17. The first
-three commands establish the bounds used by the table. The first
-two are large searches.
+three commands are large searches. Reproduce the [lead-four
+tables for low](NATIVE_MIDDLE_FOUR.md) and [high](NATIVE_CUT_FOUR.md)
+starts for the input prices. The last command checks the generated
+selector as well as the arithmetic.
 
     PYTHONPATH=.deps:. python3 -B native_flag.py 7301 623
     PYTHONPATH=.deps:. python3 -B native_flag.py --wide 42113 672
+    PYTHONPATH=.deps:. python3 -B native_flag.py --both 63663 646
+    PYTHONPATH=.deps:. python3 -B native_transfer_runs.py
     PYTHONPATH=.deps:. python3 -B native_run_floor.py
     PYTHONPATH=.deps:. python3 -B native_records.py
+    PYTHONPATH=.deps:. python3 -B native_atlas.py
     PYTHONPATH=.deps:. python3 -B -m unittest test_native_records
-
-The [width transfer proof](NATIVE_TRANSFER.md) gives sufficient
-cutoffs for the remaining high-start price gaps.

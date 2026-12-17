@@ -62,6 +62,10 @@ label:has(:focus-visible){outline:3px dashed #cb5500}label:hover{box-shadow:inse
 input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
 .q0{background:#eff1f1;color:#505e5e}.q1{background:#d2efe6}.q2{background:#91dbc6}
 .q3{background:#3aa88f;color:#052926}.q4{background:#006759;color:white}
+label.open,.key{box-shadow:inset 0 -4px #ef8f29}
+label.grid,.gap{box-shadow:inset 0 -4px #8c7cff}
+.proof{grid-column:1/-1;border-top:1px solid #3d6465;padding-top:8px}
+.proof strong{color:#a4ded1;margin-right:8px}
 .pair{display:none;grid-template-columns:1fr 1fr;gap:12px;padding-top:16px}
 figure{margin:0;text-align:center;border:1px solid #d3dfd9;background:white;border-radius:16px;padding:10px}
 figcaption{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;color:#365a57}
@@ -179,6 +183,9 @@ def selector(rows,limits,*,archive=ARCHIVE,data=DATA,page_path=PAGE,strict=False
     scope = ('<p><strong>Two-character limit</strong> · The optimized image has the smallest '
              'bit count at the best version when C++ can finish up to two characters ahead of JavaScript. '
              '97 starts admit a smaller grid.</p>\n' if strict else '')
+    legend = ('An <span class="key">orange underline</span> marks an open version. ' if grids<160 else '')
+    if grids>exact:
+        legend += 'A <span class="gap">violet underline</span> marks a proved version with an open bit count.'
     page = f"""<!doctype html><html lang="en"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>QR Model 2 · Minimum declared prices</title><style>{STYLE}{''.join(styles)}</style>
@@ -188,7 +195,7 @@ def selector(rows,limits,*,archive=ARCHIVE,data=DATA,page_path=PAGE,strict=False
 A dot means the version stays the same. Darker tiles save more versions.
 Select an image below the table to save it.</p>
 {scope}<p><strong>With no limit on reader lead</strong>, {grids} of 160 minimum versions and {exact} minimum bit counts
-are proved. An <span class="key">orange underline</span> marks an open version.
+are proved. {legend}
 The selected pair shows an encoding that works.</p>
 <div class="deck">{''.join(cards)}</div><div class="grids">{''.join(groups)}</div>
 {''.join(sheets)}

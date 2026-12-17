@@ -7,9 +7,10 @@ grid savings across all four correction levels. They are **54.26%
 at L, 52.07% at M, 48.74% at Q and 44.40% at H**. The corresponding
 maximum version drops are 14, 13, 12 and 11. The [table](out/native-prices.html)
 shows the bounds for all 160 starts and [320 verified images](NATIVE_EXAMPLES.md).
-Without any limit on reader lead, the proof settles 150 minimum
-versions and 66 exact prices. The 10 remaining grids each have
-two candidate versions. For [four starting cases](NATIVE_WINNERS.md)
+Without any limit on reader lead, **all 160 minimum versions**
+and **143 minimum bit counts** are proved. Each remaining price
+is within 13 bits of its lower bound. The [middle-width proof](NATIVE_BANDS.md)
+settles every price for starts 1–27. For [four starting cases](NATIVE_WINNERS.md)
 there are exactly eight winning inputs in total. The [cheapest shift](NATIVE_ABSOLUTE.md)
 requires 2,200 bits in an actual symbol, eight more than 10-L holds.
 

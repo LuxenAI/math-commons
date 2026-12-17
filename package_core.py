@@ -136,6 +136,7 @@ NATIVE_CHECKS = {
     'native-absolute-small':'native_absolute --small',
     'native-absolute':'native_absolute',
     'native-flag-wide':'native_flag --wide 32157 495',
+    'native-coverage-bands':'native_flag --both 63663 646',
     'native-coverage-wide':'native_flag --wide 42113 672',
     'native-records':'native_records',
     'native-winners':'native_winners',
