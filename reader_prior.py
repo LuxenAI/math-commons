@@ -61,6 +61,10 @@ def text_cases():
 
 def cases():
     if 'declared' in sys.argv[1:]:
+        for stem in ('thai-utf8','thai'):
+            path = Path('out/record-counts')/(stem+'.png')
+            t,r = path.with_suffix('.txt').read_text().splitlines()[:2]
+            yield path,t,bytes.fromhex(r),'H'
         for src,t,_,e in text_cases():
             path = Path('out/declared-text')/src.name
             t1,r = path.with_suffix('.txt').read_text().splitlines()[:2]
@@ -104,7 +108,7 @@ def cases():
 
 def image_count():
     if 'declared' in sys.argv[1:]:
-        return 27
+        return 29
     return 17 if 'text' in sys.argv[1:] else 60
 
 
@@ -185,7 +189,7 @@ if __name__=='__main__':
         if 'text' in sys.argv[1:]:
             print('Testing ten text-only results, four area records and three lengths',flush=True)
         elif 'declared' in sys.argv[1:]:
-            print('Testing 17 declared encodings and five maximum-saving pairs',flush=True)
+            print('Testing 17 declared encodings, five maximum-saving pairs and a Thai notice pair',flush=True)
         else:
             print('Testing 18 lead pairs, seven two-version pairs and five prefix pairs',flush=True)
         grids()

@@ -21,7 +21,7 @@ python3 text_proof.py url.json url.png
 Start with `--declared`. It labels non-Latin-1 Byte data to reduce
 guessing by scanners. Omitting it permits smaller symbols in some
 cases. One of the extra readers misread 13 of 17 test images with
-automatic detection. All eight readers passed 27 images in the
+automatic detection. All eight readers passed 29 images in the
 declared test. These were clean image tests. Try the actual devices
 you expect to use.
 
@@ -32,10 +32,12 @@ you expect to use.
 | https://example.com/café/東京駅 | L | 29 × 29 → 25 × 25 | 25.68% |
 | 新宿駅南口集合 | Q | 29 × 29 → 21 × 21 | 47.56% |
 | สวัสดีครับ | Q | 29 × 29 → 21 × 21 | 47.56% |
+| Thai book-exchange notice | H | 173 × 173 → 97 × 97 | 68.56% |
 | 380 copies of halfwidth ｶ | H | 173 × 173 → 97 × 97 | 68.56% |
 
-The last row is a synthetic limit case. The H symbol shrinks from
-version 39 to 20 and uses 3,072 of 3,080 bits. The 68.56% area
+The included Thai notice is an original 381-character example.
+It fills all 3,080 bits of 20-H. Its UTF-8 control requires 39-H.
+The last row is a synthetic limit case using 3,072 bits. The 68.56% area
 saving is sharp within the tested model against the smallest
 version requiring canonical UTF-8. Area excludes the quiet zone.
 

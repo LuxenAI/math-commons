@@ -27,6 +27,8 @@ def build(dst):
             for extension in ['json','png']:
                 item = EXAMPLES/(name+'.'+extension)
                 z.write(item,'examples/'+item.name)
+        for name in ('thai.png','thai.json','thai-utf8.png'):
+            z.write(ROOT/'out/record-counts'/name,'examples/'+name)
         for label in ('station','url','hello','address','museum'):
             name = label+'-utf8.png'
             z.write(ROOT/'out/text-qr'/name,'examples/'+name)

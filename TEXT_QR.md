@@ -124,8 +124,8 @@ Two Java versions and three additional C++ versions passed all
 17 default images. @nuintun/qrcode 5.1.0 recovered four of 17.
 It misread unmarked Byte data in the others. With the declared
 setting all six additional decoders and both pinned readers
-passed the 17 re-encodings and ten images from five maximum-saving
-pairs. The comparison uses clean images and sampled matrices.
+passed the 17 re-encodings, ten images from five maximum-saving
+pairs and the [two Thai notice images](RECORD_COUNTS.md). The comparison uses clean images and sampled matrices.
 Arbitrary readers and camera conditions remain untested.
 
 ## Replay
@@ -139,6 +139,9 @@ python3 -B free_floor.py
 python3 -B check_text_qr.py
 python3 -B utf8_floor.py --boundaries
 python3 -B declared_text.py
+python3 -B record_counts.py
+python3 -B record_independent.py out/record-counts/independent.csv
+python3 -B record_examples.py
 python3 -B reader_prior.py fetch
 python3 -B reader_prior.py text
 python3 -B reader_prior.py declared

@@ -1,11 +1,21 @@
 # Smaller QR symbols
 
+**[Which texts shrink by 19 versions?](RECORD_COUNTS.md)**
+
+The 381-character Thai notice in this example fills 20-H exactly.
+It shrinks from [173 × 173](out/record-counts/thai-utf8.png) to
+[97 × 97](out/record-counts/thai.png), saving 68.56% of the grid.
+All eight readers recovered the same text and correction level.
+The raw bytes changed from UTF-8 to ISO 8859-11. The sharp lower
+bound is 380 characters. Two independent programs matched the
+[counts](out/record-counts/counts.csv) for all nine length pairs.
+
 **[Same text with flexible payload bytes](TEXT_QR.md)**
 
 A [mixed-language URL](out/declared-text/url.png) fits a 25 × 25
 grid instead of 29 × 29. A Thai greeting fits [21 × 21](out/declared-text/hello.png)
 instead of 29 × 29 at Q. Both keep their exact Unicode characters.
-The new declared mode passed 27 images across all eight readers.
+The new declared mode passed 29 images across all eight readers.
 One extra reader misread 13 of 17 examples with automatic detection.
 
 **[How character counts set the smallest grid](TEXT_BOUNDS.md)**
