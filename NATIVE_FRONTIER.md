@@ -2,6 +2,8 @@
 
 [Interactive chart](out/native-frontier.html) · [Price curves](out/native-frontier.csv) · [659 paired examples](out/native-frontier.zip) · [Search log](out/replay-native-frontier.txt)
 
+[Unrestricted lower bounds](NATIVE_FRONTIER_COUNTS.md) · [Download 845 intervals](out/native-frontier-bounds.csv)
+
 In the [declared native model](NATIVE_RECORDS.md), 102 starting
 version and correction-level pairs admit a smaller grid. Fix each
 pair and its smallest reachable destination. For every character

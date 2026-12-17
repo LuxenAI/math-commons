@@ -20,6 +20,8 @@ and minimum-bit examples. They agree on 659 distinct choices. These
 length comparisons allow the C++ reader to get three completed
 characters ahead of JavaScript. The grid and bit minima above hold
 even with unlimited lead.
+A separate [counting proof](NATIVE_FRONTIER_COUNTS.md) settles 269
+of the 743 prices and six shortest lengths with unlimited lead.
 
 The proof covers one Model 2 symbol, explicit character-set
 declarations and 13,977 eligible native cells. It does not establish
