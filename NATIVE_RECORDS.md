@@ -38,26 +38,23 @@ ignores count overflow. No actual fit reaches its first overflowing
 count. An improvement requires a shift, an interval from the first
 departure through the first full return of both readers.
 
-For every isolated shift the following sharp middle bound and
-[wide bound](NATIVE_BIAS.md) hold at arbitrary lead.
+For every isolated shift the following bounds are sharp at any lead.
 
     D = 5M − 2X ≥ 7,263
-    E = 27W − 11X ≥ 39,204
+    E = 27W − 11X ≥ 41,360
 
-The [coverage proof](NATIVE_FLAG.md) puts every shift with
-D < 7,301 inside a graph with at most three queued characters.
-Its [minimum](NATIVE_SCORE.md) is attained twice. For E the
-[wide run](out/replay-native-bias-wide.txt) has disjoint cuts with
-73,172,161 forward and 77,532,605 reverse labels. Its thresholds
-sum to (636 + 816) × 4,671 = 173 × 39,204.
+The [coverage proofs](NATIVE_FLAG.md) put every shift with D < 7,301
+or E < 42,113 inside a graph with at most three queued characters.
+The same [two walks](NATIVE_SCORE.md) attain both score minima.
 
 A stronger test applies to **any strict improvement** over the
 best version or the price at that version from the lead-four tables.
-Such a proposal requires D ≥ 7,301. Indeed the [carry argument](NATIVE_CARRY.md)
-adds scores across shifts and intervening aligned intervals. Their
-scores are nonnegative. The ends prevent merging competing segments
-and pricing aligned pieces separately can only overestimate X.
-If the total D were smaller, every shift would stay in the covered
+Such a proposal requires D ≥ 7,301 and E ≥ 42,113. Indeed the
+[carry argument](NATIVE_CARRY.md) adds scores across shifts and
+intervening aligned intervals. Their scores are nonnegative. The
+ends prevent merging competing segments and pricing aligned pieces
+separately can only overestimate X. If either score were smaller
+than its respective cutoff, every shift would stay in the covered
 graph. The whole plan would be among those already optimized for
 [low starts](NATIVE_MIDDLE_FOUR.md) and [high starts](NATIVE_CUT_FOUR.md).
 
@@ -101,7 +98,7 @@ Replace k by k + 2r, using this lower bound on r. Reject r > n. Larger n can
 only relax these tests. Always reject k > 45n. Finally require
 
     5m − 2k ≥ 7,301
-    27y − 11k ≥ 39,204   for a wide destination.
+    27y − 11k ≥ 42,113   for a wide destination.
 
 The [independent inverse test](test_native_records.py) starts with the
 capacity of each proposed destination, bounds X from above, subtracts
@@ -118,7 +115,7 @@ A version at or above an attained one is always allowed.
 | 40-M → 26-M | 17,729 | 8,553 | 8,496 | 57 |
 | 37-Q → 25-Q | 10,833 | 5,794 | 5,744 | 50 |
 | 37-H → 26-H | 8,433 | 4,834 | 4,768 | 66 |
-| 38-H → 27-H | 8,769 | 5,033 | 5,024 | 9 |
+| 38-H → 27-H | 8,769 | 5,133 | 5,024 | 109 |
 | 29-L → 19-L | 12,249 | 6,361 | 6,360 | 1 |
 
 Of the 3,120 possible moves, 727 survive these necessary conditions.
@@ -128,8 +125,10 @@ The smallest attainable version is certified for **150 of 160**
 starts, including every version from 28 on. Each remaining interval
 spans one version. Where the version is proved, the smaller of the
 strict-improvement floor and attained price gives a valid unrestricted
-floor. This proves **59 bit minima**, including 3,705 bits at 23-H
-from 30-H. At 40-L the floor is 10,459 and the witness uses
+floor. This proves **66 bit minima**, including 3,705 bits at 23-H
+from 30-H and all seven cases with a wide destination. For four
+of these seven, the [number of winning inputs](NATIVE_WINNERS.md)
+is also exact. At 40-L the floor is 10,459 and the witness uses
 10,475 bits. All minima here are over eligible inputs with the
 specified starting version and correction level.
 
@@ -137,10 +136,10 @@ specified starting version and correction level.
 
 Use the [pinned setup](CORE_ORDER.md#replay) and C++17. The first
 three commands establish the bounds used by the table. The first
-two are large searches. The second rounds up to a multiple of 27.
+two are large searches.
 
     PYTHONPATH=.deps:. python3 -B native_flag.py 7301 623
-    PYTHONPATH=.deps:. python3 -B native_bias.py --wide --target 39190 --left 636
+    PYTHONPATH=.deps:. python3 -B native_flag.py --wide 42113 672
     PYTHONPATH=.deps:. python3 -B native_run_floor.py
     PYTHONPATH=.deps:. python3 -B native_records.py
     PYTHONPATH=.deps:. python3 -B -m unittest test_native_records

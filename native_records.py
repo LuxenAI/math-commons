@@ -13,12 +13,13 @@ OVERHEAD = 12*RUNS+14*SEGMENTS+8
 MINIMUM = 67
 MIDDLE = 7263  # Sharp for a single shift at any lead.
 COVER = 7301  # All cheaper shifts stay in the previously optimized graph.
-WIDE = 39204
+WIDE = 41360
+WIDE_COVER = 42113
 OUT = Path(__file__).resolve().parent/'out/native-records.csv'
 
 
 @cache
-def price(v,e,wide,middle_bound=COVER,wide_bound=WIDE):
+def price(v,e,wide,middle_bound=COVER,wide_bound=WIDE_COVER):
     """First possible Y for a strict improvement over the lead-four table."""
     assert 10<=v<=40
     x = capacity(v-1,e)+1
@@ -50,7 +51,7 @@ def price(v,e,wide,middle_bound=COVER,wide_bound=WIDE):
     raise AssertionError('No lower bound in range')
 
 
-def analyze(rows,middle_bound=COVER,wide_bound=WIDE):
+def analyze(rows,middle_bound=COVER,wide_bound=WIDE_COVER):
     solved = exact = left = total = 0
     answers = []
     for e in 'LMQH':
@@ -86,8 +87,8 @@ def analyze(rows,middle_bound=COVER,wide_bound=WIDE):
         print(e,'area ceiling',max(ceilings),'attained',best,
               'version drop ceiling',max(v-a for _,v,a in ceilings))
     assert len(answers)==160 and total==3120
-    if (middle_bound,wide_bound)==(COVER,WIDE):
-        assert (left,solved,exact)==(727,150,59)
+    if (middle_bound,wide_bound)==(COVER,WIDE_COVER):
+        assert (left,solved,exact)==(727,150,66)
         assert all(0<=u-a<=1 for _,_,a,u,*_ in answers)
     print('Surviving smaller destinations',left,'of',total)
     print('Exact versions',solved,'exact prices',exact)

@@ -333,10 +333,36 @@ void check_contact(const Q& q,D suffix){
     }
 }
 vector<U> cut;
+#ifdef INDEX_CUT
+vector<U> possible(1<<24);
+// The bit filter can only reject missing hashes. Check hits exactly
+// in the sorted interval with the same high bits.
+constexpr int Bits=22;
+vector<I> offsets;
+void index_cut(){
+    assert(cut.size()<(1ULL<<32));
+    offsets.resize((1U<<Bits)+1);
+    I pos=0;
+    for(I j=0;j<(1U<<Bits);++j){
+        offsets[j]=pos;
+        while(pos<cut.size() && cut[pos]>>(64-Bits)==j)++pos;
+    }
+    offsets.back()=pos;
+    assert(pos==cut.size());
+}
+bool overlap(U h){
+    if(!(possible[(h>>6)&(possible.size()-1)]&(1ULL<<(h&63))))return false;
+    I high=h>>(64-Bits);
+    auto lo=cut.begin()+offsets[high];
+    auto hi=cut.begin()+offsets[high+1];
+    return binary_search(lo,hi,h);
+}
+#else
 vector<U> possible(1<<22);
 bool overlap(U h){
     return (possible[(h>>6)&(possible.size()-1)]&(1ULL<<(h&63))) && binary_search(cut.begin(),cut.end(),h);
 }
+#endif
 void reach(bool rev,D threshold){
     Store store;
     D limit=threshold-(rev?last_cost:0);
@@ -351,6 +377,11 @@ void reach(bool rev,D threshold){
     int peak=0;
     U processed=0;
     for(I z=0;z<bucket.size();++z){
+#ifdef CUT_PROGRESS
+        if(z%131072==0)
+            cerr<<(rev?"R":"F")<<" price "<<z<<" visits "<<processed
+                <<" labels "<<store.count<<" cut "<<cut.size()<<endl;
+#endif
         auto& row=bucket[z];
         for(size_t j=0;j<row.size();j++){
             auto t=store.record(row[j]);
@@ -452,6 +483,9 @@ int main(int argc,char**argv){
     sort(cut.begin(),cut.end());
     cut.erase(unique(cut.begin(),cut.end()),cut.end());
     for(U x:cut)possible[(x>>6)&(possible.size()-1)]|=1ULL<<(x&63);
+#ifdef INDEX_CUT
+    index_cut();
+#endif
     cout<<"Crossing fingerprints "<<cut.size()<<endl;
 #ifdef TRIM_RIGHT
     reach(true,stoll(argv[2])*PRICE_SCALE-TRIM_RIGHT);

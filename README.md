@@ -8,8 +8,9 @@ at L, 52.07% at M, 48.74% at Q and 44.40% at H**. The corresponding
 maximum version drops are 14, 13, 12 and 11. The [table](out/native-prices.html)
 shows the bounds for all 160 starts and [320 verified images](NATIVE_EXAMPLES.md).
 Without any limit on reader lead, the proof settles 150 minimum
-versions and 59 exact prices. The 10 remaining grids each have
-two candidate versions. The [cheapest shift](NATIVE_ABSOLUTE.md)
+versions and 66 exact prices. The 10 remaining grids each have
+two candidate versions. For [four starting cases](NATIVE_WINNERS.md)
+there are exactly eight winning inputs in total. The [cheapest shift](NATIVE_ABSOLUTE.md)
 requires 2,200 bits in an actual symbol, eight more than 10-L holds.
 
 With up to four completed characters of reader lead, [versions
@@ -26,6 +27,13 @@ on 565 targeted inputs. All 1,695 declared plans match. The [six cycle rates](NA
 hold without limiting reader lead.
 
 ## Results without the middle dot
+
+A [544-character example](NATIVE_STRICT_FIVE.md) goes from **39-L
+to 34-L**, saving 4,188 bits and 21.78% of the grid. A second
+example reaches 34-L in 535 characters, the [shortest possible
+in the searched graph](NATIVE_STRICT_NEARBY.md). All 24 images
+in the [new collection](out/native-strict-five.zip) passed eight
+reader builds.
 
 [Explore 160 strict comparisons](out/native-strict-prices.html) or
 [download the 320 images, segments and inputs](out/native-strict-peak.zip).

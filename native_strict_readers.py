@@ -8,22 +8,24 @@ from native_strict_atlas import ARCHIVE
 from reader_prior import packages
 
 
-def verify():
+def verify(five=False):
     if not __debug__:
         raise RuntimeError('Enable assertions')
     packages(False)
-    with TemporaryDirectory() as tmp, ZipFile(ARCHIVE) as z:
+    archive = ARCHIVE.with_name('native-strict-five.zip') if five else ARCHIVE
+    size = 24 if five else 320
+    with TemporaryDirectory() as tmp, ZipFile(archive) as z:
         folder = Path(tmp)
         samples = []
-        for e in 'LMQH':
-            for v in range(1,41):
-                stem = f'{e}-{v}'
+        for name in sorted(z.namelist()):
+            if name.endswith('.png'):
+                stem = name.rsplit('-',1)[0]
                 text,h = z.read(stem+'.txt').decode('utf8').splitlines()
                 assert '·' not in text
-                for label in ('aligned','best'):
-                    image = folder/f'{stem}-{label}.png'
-                    image.write_bytes(z.read(image.name))
-                    samples.append((e,image,text,bytes.fromhex(h)))
+                image = folder/name
+                image.write_bytes(z.read(name))
+                samples.append((stem[0],image,text,bytes.fromhex(h)))
+        assert len(samples)==size
         builds = 0
         for name,results in readers(folder,samples):
             count = raw = 0
@@ -40,11 +42,14 @@ def verify():
             print(name,count,'of',len(samples),'texts, all levels matched, raw checks',raw)
             if misses:
                 print('Text differences',*misses)
-            assert raw==(320 if name.endswith('.whl') else 0)
-            assert count==320
+            assert raw==(size if name.endswith('.whl') else 0)
+            assert count==size
             builds += 1
         assert builds==6
 
 
 if __name__=='__main__':
-    verify()
+    from argparse import ArgumentParser
+    parser = ArgumentParser(description=__doc__)
+    parser.add_argument('--five',action='store_true',help='Check the twelve strict lead-four pairs')
+    verify(**vars(parser.parse_args()))

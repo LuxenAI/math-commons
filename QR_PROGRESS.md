@@ -20,8 +20,14 @@ proved minimum versions.
 
 The [unrestricted table](out/native-records.csv) settles **150 of
 160** minimum versions. Each remaining case spans just one version.
-It also proves **59** minimum bit prices. At 40-L, the best possible
+It also proves **66** minimum bit prices. At 40-L, the best possible
 price is between 10,459 and 10,475 bits. Both ends require version 26.
+
+For [four starting cases](NATIVE_WINNERS.md) the winning inputs
+can be counted exactly. At 40-M only one input reaches 8,774 bits
+at 27-M. It contains 179 middle dots. At 40-H the unique winner
+contains 90. Both Java controls replace every one of these dots.
+[Download all eight winning inputs](out/native-winners.zip).
 
 A [separate proof](NATIVE_ABSOLUTE.md) gives the cheapest possible
 shift at all three count widths. The first actual fit needs **2,200
@@ -50,7 +56,17 @@ rate bounds. Those bounds concern repeated walks before size limits.
 
 ## Without the middle dot
 
-[Explore the strict results](out/native-strict-prices.html) · [Download
+[39-L](out/native-strict-five/L-39-aligned.png) →
+[34-L](out/native-strict-five/L-39-best.png) cuts **21,624 bits to
+17,436** on the same 544 characters and 1,088 bytes. That saves
+**21.78% of the grid**. The readers can temporarily differ by four
+completed characters. A [second input](out/native-strict-five/L-39-short.txt)
+makes the same move in 535 characters. The [lower bound](NATIVE_STRICT_NEARBY.md)
+proves 535 is the minimum in the specified graph. Each input has an
+exact price under the full strict model. All 24 images in the
+[twelve new pairs](NATIVE_STRICT_FIVE.md) passed eight reader builds.
+
+[Download the 12 pairs](out/native-strict-five.zip) · [Explore the strict results](out/native-strict-prices.html) · [Download
 the examples](out/native-strict-peak.zip) · [Lower bound](NATIVE_STRICT_GRID.md)
 
 All **320 strict images passed eight reader builds**, including both

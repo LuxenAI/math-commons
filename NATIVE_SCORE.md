@@ -41,8 +41,8 @@ Following only edges with unchanged sum from the opener gives exactly
 two complete paths and no reachable cycle. Both have 83 cells and
 X = 2,531. They differ at positions 47, 50 and 53. The same two paths
 also minimize the separate wide score 27Ywide − 11X on this graph,
-giving 41,360 at Ywide = 2,563. This wide result uses its own lead
-restriction.
+giving 41,360 at Ywide = 2,563. The [wide coverage run](NATIVE_FLAG.md)
+proves the same result over all leads.
 
 Now keep sums strictly below 7,301. Stop at a terminal or the first
 repeated pair of vertex and sum. The [checker](native_score.py)

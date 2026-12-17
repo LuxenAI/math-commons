@@ -108,7 +108,7 @@ Different equally priced aligned spellings may use different segments.
 ## A stricter test before the full search
 
 The [verified score bounds](NATIVE_RECORDS.md) now give 5Y₁ − 2X₂ ≥ 7,263
-and 27Y₂ − 11X₂ ≥ 39,204 on every shift. The [run proof](NATIVE_RUN_FLOOR.md)
+and 27Y₂ − 11X₂ ≥ 41,360 on every shift. The [run proof](NATIVE_RUN_FLOOR.md)
 gives e ≥ 31 and s ≥ 32. Its final two cells on page 26 are 比 and 亥,
 with raw bytes 94 E4 and BA A5. The immediately preceding prefix is
 E6 AF, so those two bytes must be the preceding native word. The
@@ -146,7 +146,7 @@ X₁ ≤ X − 2r and the narrow row uses Y₁ ≤ X − 4r + g.
 
 | Widths | Header test | Score tests |
 |---|---|---|
-| Wide | P ≥ 380 + 16S | 3X − 10S ≥ 7,263 and 16X ≥ 39,204 |
+| Wide | P ≥ 380 + 16S | 3X − 10S ≥ 7,263 and 16X ≥ 41,360 |
 | Middle | P − 2r ≥ 380 + 14S | 3X − 10r ≥ 7,263 |
 | Narrow | P − 4r ≥ 380 + 12S | 3X − 20r + 5g ≥ 7,263 |
 
@@ -209,7 +209,7 @@ The [replay](out/replay-native-fast.txt) compares both guards with the
 full solver. Every one of the 1,695 declared plans agrees, including
 segment choices. Five warm passes with the earlier 7,055 floor took median
 elapsed times of 1.158 and 0.912 seconds over the combined corpus on one
-cloud machine. The 7,263 floor gives the same decisions on these inputs. The
+cloud machine. The 7,263 and 41,360 floors give the same decisions on these inputs. The
 timed portion includes planning the automatic and declared branches,
 with alternating execution order. It excludes generating controls and
 rendering. Small groups varied, with some slower after the extra

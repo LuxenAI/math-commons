@@ -6,7 +6,7 @@ from unittest import TestCase
 from native_atlas import PAGE,proof_line,records
 from native_bias import split
 from native_bands import thresholds
-from native_records import COVER,WIDE,MINIMUM,OVERHEAD,SEGMENTS,analyze,capacity,load,price
+from native_records import COVER,WIDE_COVER,MINIMUM,OVERHEAD,SEGMENTS,analyze,capacity,load,price
 
 
 def maximum_aligned(y,wide,start):
@@ -21,7 +21,7 @@ def maximum_aligned(y,wide,start):
             continue
         x = min(45*cells,(5*m-COVER)//2)
         if wide:
-            x = min(x,(27*candidate-WIDE)//11)
+            x = min(x,(27*candidate-WIDE_COVER)//11)
         x -= (x-cells)%step
         if start<=27:
             # Increase X by two. The required run count can rise by at most one.
@@ -83,5 +83,5 @@ class TestRecords(TestCase):
 
     def test_critical_exclusions(self):
         for e,v,d,miss in [('L',40,25,251),('M',40,26,57),('Q',37,25,50),
-                           ('H',37,26,66),('H',38,27,9),('L',29,19,1)]:
+                           ('H',37,26,66),('H',38,27,109),('L',29,19,1)]:
             self.assertEqual(price(v,e,d>=27),capacity(d,e)+miss)

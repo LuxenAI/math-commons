@@ -13,6 +13,7 @@ from tempfile import TemporaryDirectory
 ROOT = Path(__file__).resolve().parent
 SPLIT = ROOT/'native_flag.txt'
 BOTH = ROOT/'native_flag_middle.txt'
+WIDE = ROOT/'native_flag_wide.txt'
 BASE = 4*369
 
 
@@ -74,21 +75,27 @@ def check(data,path):
     print('Flag changes',seen,'classes',len(maximum),'checks',len(slack),'minimum slack',min(slack))
 
 
-def verify(target,left,*,both=False):
+def verify(target,left,*,both=False,wide=False):
+    assert not (wide and both)
     local = list(table())
-    best = prices(local,False,both=both)
+    best = prices(local,wide,both=both)
     if both:
         data = prepare(local,'middle',1,1,export=True)
         path = BOTH
+    elif wide:
+        data = prepare(local,'wide',2,2,export=True)
+        path = WIDE
     else:
         data = prepare(local)
         path = SPLIT
     check(data,path)
-    check_joins(data,False,both=both)
+    check_joins(data,wide,both=both)
     if both:
         right,flags = native_bands.thresholds(target,left,255)
     else:
-        right,flags = thresholds(target,left,False)
+        right,flags = thresholds(target,left,wide)
+    if wide:
+        flags.extend(['-DINDEX_CUT','-DCUT_PROGRESS'])
     with TemporaryDirectory() as tmp:
         exe = Path(tmp)/'flag'
         run(['g++','-O3','-std=c++17','-DFLAG_PRICE',*flags,ROOT/'native_carry.cpp','-o',exe],check=True)
@@ -97,7 +104,7 @@ def verify(target,left,*,both=False):
         return native_bands.finish(result,best,target)
     assert result.startswith('Candidate residuals 629\n') and 'Cheaper joins covered ' in result
     print(result,end='')
-    return finish(target,False,best)
+    return finish(target,wide,best)
 
 
 if __name__=='__main__':
@@ -106,5 +113,7 @@ if __name__=='__main__':
     parser = ArgumentParser(description=__doc__)
     parser.add_argument('target',type=int)
     parser.add_argument('left',type=int)
-    parser.add_argument('--both',action='store_true',help='Use middle widths on both sides')
+    widths = parser.add_mutually_exclusive_group()
+    widths.add_argument('--wide',action='store_true',help='Use wide widths on both sides')
+    widths.add_argument('--both',action='store_true',help='Use middle widths on both sides')
     verify(**vars(parser.parse_args()))

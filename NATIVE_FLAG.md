@@ -25,7 +25,8 @@ index 4p + 2i + o and V has index 1476 + 2c + flag. Missing entries
 are zero. Use [d = 52,800](native_flag.txt) with b = 4,440 for wide
 aligned and middle competing widths. For [middle widths on both
 sides](NATIVE_BANDS.md) use [d = 86,000](native_flag_middle.txt)
-and b = 6,364.
+and b = 6,364. For two wide prices use [d = 21,500](native_flag_wide.txt)
+and b = 4,671.
 
 Removing the head c changes i to the flag just after c. Every scalar
 already in the remaining tail keeps its previous input flag, so all
@@ -50,7 +51,8 @@ monotonicity and initial labels required by the moving cut.
 
 For discovery, sample one quarter of the labels by hash within 27
 price units of a smaller split, ignoring saturated cases. The sample
-splits used 495 and 647, or 490 and 655 for two middle prices. Start
+splits used 495 and 647, 490 and 655 for two middle prices, or
+506 and 685 for two wide prices. Start
 with the unconditioned weights and optimize the difference of the
 mean adjustments between the samples, allowing changes up to 12b per
 coefficient in normalized units. Scale the correction by 0.9999 and
@@ -70,12 +72,14 @@ match C++17. The larger controls include the history bit.
 |---|---:|---:|---:|
 | Wide and middle | 5,710 | 1,267,995 | 1,173,096 |
 | Middle and middle | 49,235 | 1,111,858 | 1,893,349 |
+| Wide and wide | 32,157 | 968,621 | 838,424 |
 
 Use the [pinned setup](CORE_ORDER.md#replay).
 
     PYTHONPATH=.deps:. python3 -B native_flag_audit.py
     PYTHONPATH=.deps:. python3 -B native_flag.py 5710 476
     PYTHONPATH=.deps:. python3 -B native_flag.py --both 49235 475
+    PYTHONPATH=.deps:. python3 -B native_flag.py --wide 32157 495
 
 ## Exact unrestricted middle score
 
@@ -97,3 +101,25 @@ aligned starts at versions 28 through 40 when combined with the
 wide inequality.
 
     PYTHONPATH=.deps:. python3 -B native_flag.py 7301 623
+
+## Exact unrestricted wide score
+
+The [wide proof](out/replay-native-coverage-wide.txt) splits
+173 × 42,113 at 3,138,912 and 4,146,637. It visits 235,435,760
+forward and 118,725,024 reverse labels. The observed peak leads
+are 13 and 11. The 280,234,771 long crossing fingerprints are
+disjoint from the suffixes. The search uses a bit filter followed
+by an exact binary search of the sorted fingerprint interval with
+the same 22 high bits. The [pilot](out/replay-native-flag-wide.txt)
+matches the unindexed result.
+
+There are 238 exact short comparisons, 15 below the threshold.
+Both history bits are clear at each such comparison. The minimum
+joined score is 7,155,280 = 173 × 41,360. Exactly 310 residuals
+are attained below the cutoff. Thus every shift satisfies
+27Ywide − 11Xwide ≥ 41,360, and every shift scoring less than
+42,113 stays inside the candidate set. This covers all attempts
+to improve the seven wide-destination prices and even all ties
+in [four of the seven](NATIVE_WINNERS.md).
+
+    PYTHONPATH=.deps:. python3 -B native_flag.py --wide 42113 672
