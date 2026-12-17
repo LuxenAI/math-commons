@@ -4,6 +4,9 @@ Use [text_qr.py](TEXT_QR.md) for Unicode text. The `--declared`
 option passed all eight tested readers, including a [39-H to 20-H
 reduction](out/declared-text/H-max-short.png) with 68.56% less area.
 
+The [six character counts](TEXT_BOUNDS.md) give a sharper price
+floor before search, including the effect of a failed reader guess.
+
 The [UTF-8 length theorem](UTF8_FLOOR.md) gives an exact lower
 bound and identifies one impossible length below the maximum at
 every capacity. See [all 160 source minima](out/utf8-floor/destinations.csv).

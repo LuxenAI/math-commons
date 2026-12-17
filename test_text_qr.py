@@ -43,6 +43,17 @@ class TextSearch(TestCase):
             with self.assertRaises(ValueError):
                 first('ｶ'*2952+'aa','L')
 
+    def test_six_classes(self):
+        from text_classes import classes, minimum
+        for t,z in [('0'*10,48),('A'*10,68),('a'*10,92),
+                    ('ｶ'+'a'*9,92),('漢'+'a'*10,108)]:
+            self.assertEqual(minimum(classes(t),0)[0],z)
+            self.assertEqual(next(plans(t,0)).bits,z)
+        # The raw UTF-8 length alone would permit a fit at 40-L.
+        with patch('text_qr.route',side_effect=AssertionError):
+            with self.assertRaises(ValueError):
+                first('a'*2954,'L')
+
     def test_input(self):
         for text in ('','\n','\ufffd','\ud800'):
             with self.assertRaises(ValueError):

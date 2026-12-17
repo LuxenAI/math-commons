@@ -8,7 +8,7 @@ from subprocess import CalledProcessError
 import emit
 from guess import admissible, agrees
 from mappings import clean
-from utf8_floor import floor_bits
+from text_classes import classes, minimum
 from optimize import HEADER, Plan, capacity, offers, pack, switches
 
 
@@ -133,10 +133,10 @@ def first(text,level,*,declared=False):
         raise ValueError('Expected one of L, M, Q, H')
     if not text or not all(map(clean,text)) or '\ufffd' in text:
         raise ValueError('Expected clean nonempty Unicode without U+FFFD')
-    length = len(text.encode())
+    counts = classes(text)
     rejected = None
     for band,(lo,hi) in enumerate(((1,9),(10,26),(27,40))):
-        if floor_bits(length,band)>capacity(hi,level):
+        if minimum(counts,band,declared)[0]>capacity(hi,level):
             continue
         for plan in plans(text,band,declared=declared):
             if plan.bits>capacity(hi,level):

@@ -8,6 +8,13 @@ instead of 29 × 29 at Q. Both keep their exact Unicode characters.
 The new declared mode passed 27 images across all eight readers.
 One extra reader misread 13 of 17 examples with automatic detection.
 
+**[How character counts set the smallest grid](TEXT_BOUNDS.md)**
+
+The six-count formula matched 111,378 independent price checks.
+It rules out a 1-Q fit for any string of ten lowercase ASCII letters
+and one three-byte character. The cheapest spelling takes 108 bits,
+four over capacity. One fewer ASCII letter brings it down to 92.
+
 **[The missing UTF-8 length](UTF8_FLOOR.md)**
 
 If the ordinary Byte limit is m, some text of every UTF-8 length
