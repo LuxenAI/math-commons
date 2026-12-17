@@ -60,6 +60,17 @@ def text_cases():
 
 
 def cases():
+    if sys.argv[1:2] in (['nine'],['ten']):
+        base = Path('out/parallel-'+sys.argv[1])
+        if sys.argv[1]=='nine':
+            from parallel_nine import TARGETS
+        else:
+            from parallel_ten import TARGETS
+        for tag in TARGETS:
+            t,r = (base/(tag+'-input.txt')).read_text().split('\n')[:2]
+            for choice in ('old','byte','new'):
+                yield base/(tag+'-'+choice+'.png'),t,bytes.fromhex(r),'L'
+        return
     if 'parallel' in sys.argv[1:]:
         base = Path('out/parallel-word')
         t,r = (base/'input.txt').read_text().split('\n')[:2]
@@ -113,6 +124,8 @@ def cases():
 
 
 def image_count():
+    if sys.argv[1:2] in (['nine'],['ten']):
+        return 24
     if 'parallel' in sys.argv[1:]:
         return 2
     if 'declared' in sys.argv[1:]:
@@ -170,7 +183,7 @@ def grids():
         lines = check_output(cmd,input=data).splitlines()
         bad = []
         for (path,t,_,level),line in zip(images,lines,strict=True):
-            if 'parallel' in sys.argv[1:] and name.startswith('java-'):
+            if sys.argv[1:] in (['parallel'],['nine'],['ten']) and name.startswith('java-'):
                 assert line==b'FormatException',(name,line[:80])
             if len(line.split())==1:
                 bad.append(path.stem)
@@ -184,8 +197,8 @@ def grids():
         if 'text' in sys.argv[1:] and name.startswith('@nuintun'):
             expected = ['museum','8-L','9-M','12-Q','14-H','26-H','L-short','M-short',
                         'Q-short','H-short','hole-19','hole-20','hole-21']
-        if 'parallel' in sys.argv[1:] and name.startswith('java-'):
-            expected = ['old','new']
+        if sys.argv[1:] in (['parallel'],['nine'],['ten']) and name.startswith('java-'):
+            expected = [p.stem for p,_,_,_ in images]
         assert bad==expected,(name,bad)
         print(name,len(lines)-len(bad),'of',len(images),'text and level',flush=True)
     for name in ('java-2.3.0.jar','java-3.5.3.jar'):
@@ -203,8 +216,10 @@ if __name__=='__main__':
         raise RuntimeError('Enable assertions')
     fetch = sys.argv[1:]==['fetch']
     packages(fetch)
-    if sys.argv[1:] in ([],['text'],['declared'],['parallel']):
-        if 'parallel' in sys.argv[1:]:
+    if sys.argv[1:] in ([],['text'],['declared'],['parallel'],['nine'],['ten']):
+        if sys.argv[1:2] in (['nine'],['ten']):
+            print(f'Testing eight fixed inputs at the {sys.argv[1]}-version boundary',flush=True)
+        elif 'parallel' in sys.argv[1:]:
             print('Testing the two fixed-byte parallel-sign symbols',flush=True)
         elif 'text' in sys.argv[1:]:
             print('Testing ten text-only results, four area records and three lengths',flush=True)

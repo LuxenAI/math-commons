@@ -1,5 +1,16 @@
 # Smaller QR symbols
 
+**[Ten versions smaller with fixed text and bytes](PARALLEL_TEN.md)**
+
+On a synthetic 810-byte input the opt-in encoder moves from
+[40-L](out/parallel-ten/fill-old.png) to [30-L](out/parallel-ten/fill-new.png),
+saving 40.09% of the grid. The earlier minimum of 22,497 bits and
+the new minimum of 13,880 attain the smallest possible difference
+for this jump. The two proof programs agree on [all 144 bounds](out/replay-parallel-reverse.txt).
+Six of eight reader versions passed. Both Java releases rejected
+the original and optimized images. Replay with
+`python3 -B parallel_ten.py` after setup.
+
 **[Eight versions smaller with fixed text and bytes](PARALLEL_WORD.md)**
 
 The new opt-in encoder reduces a synthetic 780-byte test from

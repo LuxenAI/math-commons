@@ -38,3 +38,39 @@ class ParallelWord(TestCase):
         t,raw = example('base')
         with patch('paired.switches',return_value=None):
             self.assertEqual(next(parallel_word.extra(t,raw,2)).bits,14738)
+
+
+class WholeBlockBounds(TestCase):
+    def test_price_window(self):
+        from parallel_nine import TARGETS as nine,example
+        from parallel_ten import TARGETS as ten
+        from optimize import capacity
+
+        for v,stem,table in [(31,'nine',nine),(30,'ten',ten)]:
+            cap = capacity(v,'L')
+            slack = set()
+            for tag,(count,n,old,byte,kanji) in table.items():
+                t,r = example(tag,f'parallel_{stem}.json')
+                self.assertEqual((len(t),len(r)),(count,n))
+                self.assertEqual((t.count('∥'),r.count(b'\x81a')),(1,1))
+                self.assertGreater(old,capacity(39,'L'))
+                self.assertEqual(byte-kanji,7)
+                if tag=='first':
+                    self.assertLessEqual(byte,cap)
+                else:
+                    self.assertEqual(old,capacity(39,'L')+1)
+                    self.assertGreater(byte,cap)
+                    slack.add(cap-kanji)
+            self.assertEqual(slack,set(range(7)))
+
+    def test_block_assumptions(self):
+        from parallel_full import live_scalar_graph
+        for t,r in [('A',b'A'),('ط�',b'\xd8\xb7?'),('ط',b'\xd8\xb7\xfe\xff')]:
+            with self.assertRaises(AssertionError):
+                live_scalar_graph(t,r)
+
+    def test_native_range(self):
+        from parallel_full import cpp_native
+        for mode,valid,bad in [(8,'8161','817f'),(13,'a1fc','abfc')]:
+            self.assertTrue(cpp_native(mode,bytes.fromhex(valid)))
+            self.assertFalse(cpp_native(mode,bytes.fromhex(bad)))

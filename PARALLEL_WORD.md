@@ -1,5 +1,8 @@
 # Eight versions smaller while preserving every byte
 
+The [broader proof and new 40-L to 30-L examples](PARALLEL_TEN.md)
+also confirm 32-L is minimal for the 780-byte example below.
+
 **40-L → 32-L**, from [177 × 177](out/parallel-word/old.png)
 to [145 × 145](out/parallel-word/new.png), saves **32.89%** of the
 grid area excluding the quiet zone. The input is a synthetic
