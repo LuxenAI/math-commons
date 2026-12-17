@@ -8,6 +8,7 @@ from pathlib import Path
 from subprocess import check_output
 from tempfile import TemporaryDirectory
 from unittest import TestCase
+from zipfile import ZipFile
 
 import native_atlas
 import native_cut_four
@@ -24,6 +25,7 @@ class Selector(HTMLParser):
         self.checked = []
         self.cards = []
         self.files = []
+        self.images = []
 
     def handle_starttag(self,tag,attrs):
         attrs = dict(attrs)
@@ -34,6 +36,8 @@ class Selector(HTMLParser):
                 self.checked.append(attrs['id'])
         if tag=='article':
             self.cards.append(attrs['class'])
+        if tag=='img':
+            self.images.append(b64decode(attrs['src'].split(',')[1],validate=True))
         if tag=='a':
             name = attrs['download']
             self.files.append((name,b64decode(attrs['href'].split(',')[1],validate=True)))
@@ -73,14 +77,15 @@ class FourPrices(TestCase):
         self.assertEqual(a.cards,['pick-'+k for k in ids])
         for k in ids:
             self.assertIn('main:has(#'+k+':checked) .pick-'+k+'{display:grid}',page)
-        self.assertEqual(len(a.files),19)
-        self.assertEqual(len(dict(a.files)),19)
-        for name,blob in a.files:
-            path = native_atlas.DATA
-            if name!=path.name:
-                folder = 'native-cut' if int(name.split('-')[1])>27 else 'native-middle'
-                path = path.parent/folder/name
-            self.assertEqual(blob,path.read_bytes())
+        self.assertEqual(len(a.files),481)
+        files = dict(a.files)
+        self.assertEqual(len(files),481)
+        self.assertEqual(files.pop(native_atlas.DATA.name),native_atlas.DATA.read_bytes())
+        with ZipFile(native_atlas.ARCHIVE) as z:
+            expected = {n:z.read(n) for n in z.namelist() if n.endswith(('.png','.txt'))}
+            self.assertEqual(files,expected)
+        self.assertEqual(a.images,[blob for name,blob in a.files if name.endswith('.png')])
+        self.assertEqual(len(a.images),320)
 
     def test_exact_key_packing(self):
         with TemporaryDirectory() as tmp:

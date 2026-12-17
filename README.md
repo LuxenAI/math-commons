@@ -2,7 +2,8 @@
 
 [Short research update](QR_PROGRESS.md) · [Compare 89 reductions](out/qr-reductions.html) · [Nine-bit cases](out/qr-comparison.html)
 
-The [interactive table](out/native-prices.html) gives all **160**
+The [interactive table](out/native-prices.html) includes [320 verified
+QR images and their inputs](NATIVE_EXAMPLES.md). It gives all **160**
 minimum bit counts for starting versions 1–40 across four correction
 levels. With a lead up to four completed characters, **102** allow
 a smaller grid. The first reductions are 12-L, 14-M, 17-Q and 19-H.

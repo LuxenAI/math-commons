@@ -1,6 +1,6 @@
 # How small can the same QR input get?
 
-[Explore all 160 starts](out/native-prices.html) · [Save the table](out/native-prices.csv) · [Compare 89 reductions](out/qr-reductions.html)
+[Explore all 160 starts](out/native-prices.html) · [320 PNGs and their inputs](out/native-examples.zip) · [Table](out/native-prices.csv) · [Compare 89 reductions](out/qr-reductions.html)
 
 **The maximum version drop is now proved at three of the four
 correction levels, with no bound on reader lead.** It is 14 at L,
@@ -30,7 +30,8 @@ to [5,750 bits at 18-L](out/native-middle/L-26-best.png).
 At 40-L, four characters of lead give a minimum of 10,475 bits.
 The unlimited-lead minimum lies between 10,273 and 10,475.
 
-A [new encoder shortcut](NATIVE_FAST.md) skipped 150 of 174 full
+The [19-H example](NATIVE_EXAMPLES.md) saves two bits and fills
+18-H exactly. A [new encoder shortcut](NATIVE_FAST.md) skipped 150 of 174 full
 searches in targeted tests. All 522 width-specific prices matched.
 The same [12-cell cycle](NATIVE_NARROW.md) reaches all six formal
 rate bounds. Those bounds concern repeated walks before size limits.
