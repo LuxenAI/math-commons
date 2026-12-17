@@ -33,7 +33,9 @@ NATIVE = {m:native(m) for m in (8,13)}
 
 
 def prefix(t,r):
-    assert t[0]=='ط' and r[:2]==b'\xd8\xb7'
+    assert t[0] in 'طظ' and r[:2]==t[0].encode()
+    if t[0]=='ظ':
+        assert r[2]!=0xb7
     if r[2]!=0xb7:
         # No short C++ contradiction is assumed for the unpumped inputs.
         from projection import js

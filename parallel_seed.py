@@ -1,0 +1,43 @@
+"""Reproduce two 833-byte inputs starting with U+0638 and prove their prices."""
+import json
+from pathlib import Path
+
+from optimize import capacity
+from parallel_counts import graph, minimum
+from parallel_full import eci_blocks, live_scalar_graph
+from parallel_nine import check, example
+from parallel_reverse import verify as backward
+
+OUT = Path('out/parallel-seed')
+TARGETS = {
+    'pair': (686,833,22902,12809,12802),
+    'short': (685,833,22895,12802,12795),
+}
+
+
+def verify():
+    OUT.mkdir(parents=True,exist_ok=True)
+    data = {k:check(k,TARGETS,29,OUT,'parallel_seed.json') for k in TARGETS}
+    (OUT/'prices.json').write_text(json.dumps(data,indent=2)+'\n')
+    assert all(row['versions']==[40,29,29] for row in data.values())
+    assert TARGETS['short'][-1]-capacity(28,'L')==547
+    t,r = example('pair','parallel_seed.json')
+    u,s = example('short','parallel_seed.json')
+    assert t[0]==u[0]=='ظ' and t!=u
+    assert r==s and t[329:331]=='–ж' and u==t[:329]+'匁'+t[331:]
+    print('Same 833 bytes. Different text at scalar offset 329.')
+    weights = json.loads(Path(__file__).with_name('parallel_extended.json').read_text())['weights']
+    for label,text in [('pair',t),('short',u)]:
+        blocks = eci_blocks(text,r,live_scalar_graph(text,r))
+        edges = graph(text,r,blocks)
+        goal = len(r),len(text)
+        price = minimum(edges,goal,weights)
+        assert price==TARGETS[label][-1]
+        print(label,'local JS',minimum(edges,goal,{}),'weighted',price)
+    backward(OUT)
+
+
+if __name__=='__main__':
+    if not __debug__:
+        raise RuntimeError('Enable assertions')
+    verify()

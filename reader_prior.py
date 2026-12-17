@@ -61,7 +61,7 @@ def text_cases():
 
 def fixed_family():
     from importlib import import_module
-    if sys.argv[1:2] in (['nine'],['ten'],['low'],['eleven'],['limit']):
+    if sys.argv[1:2] in (['nine'],['ten'],['low'],['eleven'],['limit'],['seed']):
         return import_module('parallel_'+sys.argv[1])
     return None
 
@@ -219,8 +219,8 @@ if __name__=='__main__':
         raise RuntimeError('Enable assertions')
     fetch = sys.argv[1:]==['fetch']
     packages(fetch)
-    if sys.argv[1:] in ([],['text'],['declared'],['parallel'],['nine'],['ten'],['low'],['eleven'],['limit']):
-        if sys.argv[1:2] in (['nine'],['ten'],['low'],['eleven'],['limit']):
+    if sys.argv[1:] in ([],['text'],['declared'],['parallel'],['nine'],['ten'],['low'],['eleven'],['limit'],['seed']):
+        if sys.argv[1:2] in (['nine'],['ten'],['low'],['eleven'],['limit'],['seed']):
             print('Testing fixed inputs for',sys.argv[1],flush=True)
         elif 'parallel' in sys.argv[1:]:
             print('Testing the two fixed-byte parallel-sign symbols',flush=True)

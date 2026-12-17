@@ -36,7 +36,9 @@ def example(label, filename='parallel_nine.json'):
     assert len(core)==49 and core[8:10]=='∥‖'
     assert len(a)==94 and a[16:18]==bytes.fromhex('8161')
     assert len(connector)==len(body) and (not body or body[-1]==0xb7)
-    assert start[0]=='ط' and left[:2]==b'\xd8\xb7'
+    assert start[0] in 'طظ' and left[:2]==start[0].encode()
+    if start[0]=='ظ':
+        assert not connector and not body
     text = start[0]+connector+start[1:]+core+tail+digits
     raw = left[:2]+body+left[2:]+a+b+right+digits.encode()
     return text,raw
