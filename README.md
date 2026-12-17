@@ -16,8 +16,9 @@ At this length the [minimum price](CORE_TRIPLE_PRICE.md) rises to
 2,554 bits at middle widths. This raises the H minimum to 19-H.
 The [first 18-H fit](CORE_TRIPLE_CURVE.md) is at 84 scalars.
 At 83 scalars the lower bound exceeds capacity by six bits.
-A different witness fills 11-L exactly and saves one version at both
-L and Q with one isolated Kanji switch.
+[One 84-scalar text](CORE_TRIPLE_FILL.md) gives exact fills at all
+four levels and saves one version in 36 comparisons. The 35 inputs
+have distinct byte contents, fixed within each comparison.
 
 The [length formula](CORE_SCALE.md) gives exact peak-two prices and
 maximum scalar counts across all 160 capacities. [Six fixed inputs](CORE_DOUBLE.md)

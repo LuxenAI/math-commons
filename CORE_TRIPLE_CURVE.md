@@ -28,6 +28,8 @@ At 83 scalars the lower bound misses the 2,504-bit capacity by six.
 The [84-scalar witness](core_three_84.txt) leaves 75 bits free.
 Its 2,429-bit segmentation also fits 11-L, 13-M and 16-Q. Thus
 84 is the first length attaining **all four** minimum versions.
+The [fixed-input examples](CORE_TRIPLE_FILL.md) reach every price
+within eight bits below each of those four capacities.
 The 87-scalar row attains the proven minima over all lengths.
 Every row fits the same three version minima at L, M and Q.
 

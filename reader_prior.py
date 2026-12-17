@@ -67,6 +67,18 @@ def fixed_family():
 
 
 def cases():
+    if 'curve' in sys.argv[1:]:
+        for folder in ('core-triple-curve','core-triple-fill'):
+            for path in sorted((Path('out')/folder).glob('*.png')):
+                if folder=='core-triple-fill':
+                    level = path.stem[0]
+                    txt = path.with_name(path.stem.rsplit('-',1)[0]+'.txt')
+                else:
+                    level = 'H'
+                    txt = path.with_suffix('.txt')
+                t,h = txt.read_text(encoding='utf8').splitlines()[:2]
+                yield path,t,bytes.fromhex(h),level
+        return
     if 'peaks' in sys.argv[1:]:
         for folder in ('core-scale','core-double','core-three'):
             for path in sorted((Path('out')/folder).glob('*.png')):
@@ -146,6 +158,8 @@ def cases():
 
 
 def image_count():
+    if 'curve' in sys.argv[1:]:
+        return 102
     if 'peaks' in sys.argv[1:]:
         return 62
     if 'cores' in sys.argv[1:]:
@@ -212,14 +226,18 @@ def grids():
             if (sys.argv[1:]==['parallel'] or fixed_family()) and name.startswith('java-'):
                 assert line==b'FormatException',(name,line[:80])
             if len(line.split())==1:
-                assert sys.argv[1:2] not in (['cores'],['peaks'])
+                assert sys.argv[1:2] not in (['cores'],['peaks'],['curve'])
                 bad.append(path.stem)
                 print(name,path.name,line.decode(),flush=True)
                 continue
             e,value = line.split()
-            if sys.argv[1:2] in (['cores'],['peaks']) and name.startswith('java-'):
+            if sys.argv[1:2] in (['cores'],['peaks'],['curve']) and name.startswith('java-'):
                 assert '∥' in t and e.decode()==level
-                assert b64decode(value).decode()==t.replace('∥','‖')
+                expected_text = t.replace('∥','‖')
+                if sys.argv[1:2]==['curve']:
+                    assert ('€¤' in t)==path.stem.startswith(('81-','82-'))
+                    expected_text = expected_text.replace('€¤','�恪�')
+                assert b64decode(value).decode()==expected_text
             if e.decode()!=level or b64decode(value).decode()!=t:
                 bad.append(path.stem)
                 print(name,path.name,'text mismatch',flush=True)
@@ -229,7 +247,7 @@ def grids():
                         'Q-short','H-short','hole-19','hole-20','hole-21']
         if (sys.argv[1:]==['parallel'] or fixed_family()) and name.startswith('java-'):
             expected = [p.stem for p,_,_,_ in images]
-        if sys.argv[1:2] in (['cores'],['peaks']) and name.startswith('java-'):
+        if sys.argv[1:2] in (['cores'],['peaks'],['curve']) and name.startswith('java-'):
             expected = [p.stem for p,_,_,_ in images]
         assert bad==expected,(name,bad)
         print(name,len(lines)-len(bad),'of',len(images),'text and level',flush=True)
@@ -248,9 +266,11 @@ if __name__=='__main__':
         raise RuntimeError('Enable assertions')
     fetch = sys.argv[1:]==['fetch']
     packages(fetch)
-    if sys.argv[1:] in ([],['cores'],['peaks'],['text'],['declared'],['parallel'],['nine'],['ten'],['low'],['eleven'],['limit'],['seed']):
+    if sys.argv[1:] in ([],['cores'],['peaks'],['curve'],['text'],['declared'],['parallel'],['nine'],['ten'],['low'],['eleven'],['limit'],['seed']):
         if sys.argv[1:2] in (['nine'],['ten'],['low'],['eleven'],['limit'],['seed']):
             print('Testing fixed inputs for',sys.argv[1],flush=True)
+        elif 'curve' in sys.argv[1:]:
+            print('Testing 30 length optima and 72 boundary images',flush=True)
         elif 'peaks' in sys.argv[1:]:
             print('Testing 62 peak-two and peak-three images',flush=True)
         elif 'cores' in sys.argv[1:]:
