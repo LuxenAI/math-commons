@@ -6,6 +6,8 @@ exactly three, with the single ∥ at lead one in its own ECI 20 block
 `81 61`. Vary the raw bytes and all word choices. Version 18-H holds
 2,504 data bits. The shortest fitting raw string has **165 bytes**
 with Kanji at ∥ and **166 bytes** with Byte there.
+The [weighted lower bound](CORE_TRIPLE_WEIGHT.md) proves these
+minimum byte counts even when the text and its length can vary.
 
 Three single-byte replacements for ” at zero-based positions 19, 23 and
 30 reduce the [168-byte example](core_three_84.txt) to
@@ -135,13 +137,34 @@ Of the 108 shortest-fitting strings with Kanji, 9 cost 2,498 bits,
 lengths, 2,217 strings fill the capacity exactly with Kanji.
 These counts apply only to the specified text and declared core model.
 
+## Direct encoding
+
+The [encoder](core_encode.py) accepts a text line and a second line
+of hexadecimal bytes. It returns a plan of minimum price within this
+marked peak-three model. It never changes the supplied payload.
+At each variable word the encoder matches the raw alternative
+together with its forced successor. This resolves the prefix shared
+by A1, A1 A8 and A1 B1. Then it picks the cheapest label at the
+applicable count width, including both adjacent header charges.
+
+The replay independently builds the possible choices, compares each
+one to the [encoder table](core_template84.txt) and checks the
+minimum local cost for every raw alternative at all three widths.
+The isolated positions have fixed neighbors, so these checks certify
+the entire product family. The separate full-segment check covers
+the three listed examples. The [regression suite](test_core_triple.py)
+also checks the direct encoder against the general word optimizer on
+39 distinct inputs at all three count widths.
+
 ## Replay
 
 Use the [pinned environment](CORE_ORDER.md#replay) and run from the
-project root.
+project root. The example input for the encoder ships in the proof
+kit and is also produced by the weighted replay.
 
 ```sh
 PYTHONPATH=.deps:. python3 -B core_three_raw.py
+PYTHONPATH=.deps:. python3 -B core_encode.py out/core-triple-weight/165.txt result.png --level H
 ```
 
 The [recorded run](out/replay-core-three-raw.txt) includes the table

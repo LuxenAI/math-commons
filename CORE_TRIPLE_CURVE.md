@@ -30,6 +30,8 @@ Its 2,429-bit segmentation also fits 11-L, 13-M and 16-Q. Thus
 84 is the first length attaining **all four** minimum versions.
 The [fixed-input examples](CORE_TRIPLE_FILL.md) reach every price
 within eight bits below each of those four capacities.
+The [byte-limit calculation](CORE_TRIPLE_WEIGHT.md) proves that
+165 raw bytes suffice and are necessary at 18-H.
 The 87-scalar row attains the proven minima over all lengths.
 Every row fits the same three version minima at L, M and Q.
 

@@ -6,6 +6,7 @@ from itertools import groupby
 from math import prod
 from pathlib import Path
 
+import core_encode
 from core_double import prices
 from core_floor import js
 from core_scale import plan
@@ -184,6 +185,10 @@ def convolve(slots,band):
         table = {w:min((local(x)-local(b),x) for x in v if x[2]==w) for _,_,w in sorted(v)}
         # A one-byte spelling can be a prefix of another spelling. Append
         # the forced next word before testing unique decodability.
+        row = core_encode.layout(TEXT)
+        selected = core_encode.choices(row[i-1][0],row[i],row[i+1][0],band)
+        assert {w:local((e,m,w))-local(b) for c,e,m,w in selected}=={
+            w:delta for w,(delta,x) in table.items()}
         words = [w+z[2] for w in table]
         assert all(not x.startswith(y) for x in words for y in words if x!=y)
         sizes[i] = len(words)
@@ -250,6 +255,8 @@ def fixed_inputs(samples):
     valid = prepare(cases)
     for name,(t,r,b) in cases.items():
         bounds = prices(t,r,b,valid)
+        for band,d in enumerate(bounds[1]):
+            assert core_encode.solve(t,r,band).bits==d
         for mask,word in enumerate((BYTE,MARK)):
             path = paths[name].copy()
             path[PIVOT] = ('∥',*word)
@@ -269,6 +276,10 @@ def verify():
     OUT.mkdir(exist_ok=True,parents=True)
     states,slots = support()
     print('Unique lead sequence',''.join(str(s[2]-i) for i,s in enumerate(states)))
+    rows = core_encode.layout(TEXT)
+    assert rows is not None and len(rows)==len(slots)
+    for c,source,actual in zip(TEXT,slots,rows,strict=True):
+        assert tuple((c,*word) for word in sorted(source))==actual
     check_runs(states,slots)
     fixed_inputs(summary(slots))
 

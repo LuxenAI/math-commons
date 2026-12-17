@@ -28,7 +28,8 @@ OPEN = (0,b'','±')
 TARGET = (0,b'','∥')
 
 
-def bridges(g):
+def bridges(g,extra=0):
+    assert extra in (0,1)
     rows = defaultdict(set)
     Report = ct.CFUNCTYPE(None,*([ct.c_uint32]*8))
     errors = []
@@ -49,33 +50,35 @@ def bridges(g):
         lib.callback.restype = None
         lib.callback(report)
         assert search(lib,g,24,22,22,True) is None
-        path = search(SimpleNamespace(length=lib.curve),g,LEFT,RIGHT,25,False)
+        path = search(SimpleNamespace(length=lib.curve),g,LEFT,RIGHT+extra,25+extra,False)
     if errors:
         raise errors[0]
-    assert len(path)==67 and len(rows[1,0])==475
+    assert len(path)==67 and len(rows[1,0])==(475,659)[extra]
     print('Compatible cuts',len(rows[1,0]),'layered edges including cuts',sum(map(len,rows.values())))
     return rows
 
 
-def approaches(g):
-    # At most 87 - 1 opening - 1 event - 66 bridge - 3 ending = 16.
+def approaches(g,extra=0):
+    assert extra in (0,1)
+    # One opening, one event, at least 66 bridge words and the last three.
+    limit = 16+extra
     distance = {TARGET:0}
     layer = {TARGET}
-    for d in range(1,17):
+    for d in range(1,limit+1):
         parents = {decode(k) for s in layer for k,_,_ in g.adjacent(key(*s),True)}
         layer = {s for s in parents if len(s[2])<=2 and s not in distance}
         distance.update(dict.fromkeys(layer,d))
     assert distance[OPEN]==7
     layer = {OPEN}
     rows = []
-    for d in range(1,17):
+    for d in range(1,limit+1):
         edges = set()
         for s in layer:
             # moves includes rotations on queues of at least two entries.
             nxt = {t for _,t in moves(g.graph,s,False,True)}
             if not s[1] and len(s[2])==1:
                 nxt.add(s)
-            edges.update((s,t) for t in nxt if distance.get(t,17)<=16-d)
+            edges.update((s,t) for t in nxt if distance.get(t,limit+1)<=limit-d)
         rows.append(edges)
         layer = {t for s,t in edges}
     return rows
@@ -123,17 +126,20 @@ class Programs:
             row = nxt
         return row
 
+    def select(self,values):
+        return min(values)
+
     def prefix(self,rows):
         current = {OPEN:self.fixed({0:(0,())},[FIRST])}
         out = {}
         for i,edges in enumerate(rows,1):
             current = self.advance(current,edges)
             if TARGET in current:
-                out[i] = min(current[TARGET].values())
-        assert set(out)==set(range(7,17))
+                out[i] = self.select(current[TARGET].values())
+        assert set(out)==set(range(7,len(rows)+1))
         return out
 
-    def suffix(self,rows):
+    def suffix(self,rows,extra=0):
         # The isolated declaration requires a fresh declaration and
         # header at the start of the suffix, even for the same ECI.
         current = {START:{0:(0,())}}
@@ -147,7 +153,7 @@ class Programs:
                     if label not in cut[t] or value<cut[t][label]:
                         cut[t][label] = value
         out = {}
-        for j in range(66-LEFT,RIGHT+1):
+        for j in range(66-LEFT,RIGHT+extra+1):
             current = cut
             for i in range(j):
                 current = self.advance(current,rows[j,i])
@@ -157,7 +163,7 @@ class Programs:
                 ending = [(c,26,8 if c=='豈' else 13,b'\xe6\xaf'),
                           ('比',26,8,b'\x94\xe4'),('亥',26,13,b'\xba\xa5')]
                 candidates.extend(self.fixed(row,ending).values())
-            out[LEFT+j] = min(candidates)
+            out[LEFT+j] = self.select(candidates)
         return out
 
     def prices(self,approach,bridge):

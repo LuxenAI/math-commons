@@ -9,7 +9,8 @@ from zipfile import ZipFile, ZIP_DEFLATED
 
 ROOT = Path(__file__).resolve().parent
 FILES = """
-CORE_THREE_RAW.md core_three_raw.py test_core_triple.py
+CORE_THREE_RAW.md core_three_raw.py test_core_triple.py core_template84.txt
+CORE_TRIPLE_WEIGHT.md core_triple_weight.py core_triple_weight.cpp
 CORE_TRIPLE_FILL.md core_triple_fill.py core_triple_gallery.py out/qr-comparison.html
 CORE_TRIPLE_CURVE.md core_triple_curve.py core_triple_curve.cpp core_three_84.txt
 CORE_TRIPLE_PRICE.md core_triple_price.py core_triple_price.cpp
@@ -31,9 +32,9 @@ package.json package-lock.json requirements.txt read.js PROJECTION.md
 
 def pack(target):
     files = [ROOT/name for name in FILES]
-    for folder in ('core','core-gap','core-rates','core-lengths','core-family','core-bits','core-peak','core-scale','core-double','core-three','core-triple-length','core-triple-price','core-triple-curve','core-triple-fill','core-three-raw'):
+    for folder in ('core','core-gap','core-rates','core-lengths','core-family','core-bits','core-peak','core-scale','core-double','core-three','core-triple-length','core-triple-price','core-triple-curve','core-triple-fill','core-three-raw','core-triple-weight'):
         files.extend(sorted((ROOT/'out'/folder).glob('*')))
-    for name in ('core','core-order','core-bytes','core-gap','core-rates','core-lengths','core-family','core-bits','core-peak','core-scale','core-double','core-three','core-three-middle','core-three-outer','core-three-example','core-triple-length','core-triple-price','core-triple-curve','core-triple-fill','core-three-raw','core-triple-gallery','core-java','reader-cores','reader-peaks','reader-curve'):
+    for name in ('core','core-order','core-bytes','core-gap','core-rates','core-lengths','core-family','core-bits','core-peak','core-scale','core-double','core-three','core-three-middle','core-three-outer','core-three-example','core-triple-length','core-triple-price','core-triple-curve','core-triple-fill','core-three-raw','core-triple-weight','core-triple-gallery','core-java','reader-cores','reader-peaks','reader-curve'):
         files.append(ROOT/f'out/replay-{name}.txt')
     with ZipFile(target,'w',compression=ZIP_DEFLATED,compresslevel=9) as z:
         z.write(ROOT/'CORE_FAMILY.md','README.md')
@@ -60,7 +61,7 @@ def build(target):
                              ('three_example','core-three-example'),('triple_length','core-triple-length'),
                              ('triple_price','core-triple-price'),('triple_curve','core-triple-curve'),
                              ('triple_fill','core-triple-fill'),('three_raw','core-three-raw'),
-                             ('triple_gallery','core-triple-gallery')]:
+                             ('triple_gallery','core-triple-gallery'),('triple_weight','core-triple-weight')]:
             log = check_output([sys.executable,'-B',f'core_{script}.py'],cwd=tmp,env=env)
             assert log==z.read(f'out/replay-{label}.txt')
             print('Replayed',label,flush=True)

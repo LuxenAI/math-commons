@@ -21,19 +21,24 @@ modes. The [existing opt-in encoder](parallel_word.py) already allows both
 Kanji choices. The [direct encoder](core_encode.py) uses a small table
 to recognize this family and price each choice locally.
 
-At [peak lead exactly three](CORE_THREE.md), the minimum versions
-are **11-L, 13-M, 16-Q and 18-H**. One witness attains all four
-bounds and the exact band minima of **2,283, 2,419 and 2,499 bits**.
-The [shortest text](CORE_TRIPLE_LENGTH.md) has 78 scalars.
-At this length the [minimum price](CORE_TRIPLE_PRICE.md) rises to
-2,554 bits at middle widths. This raises the H minimum to 19-H.
-The [first 18-H fit](CORE_TRIPLE_CURVE.md) is at 84 scalars.
-At 83 scalars the lower bound exceeds capacity by six bits.
+For a [declared core](CORE.md) with the isolated ∥ event and a peak
+lead of exactly three, **18-H needs at least 84 scalars and 165
+raw bytes**. The [same example](out/core-three-raw/least-kanji.png)
+attains both. It costs 2,498 bits with Kanji and 2,507 with Byte,
+enough to reduce [19-H](out/core-three-raw/least-byte.png) to 18-H
+with the text and bytes fixed. The [weighted bound](CORE_TRIPLE_WEIGHT.md)
+proves the exact tradeoff between byte limits and bits through the
+absolute minimum of 2,419 bits.
+
+The [shortest text](CORE_TRIPLE_LENGTH.md) has 78 scalars and needs
+[2,554 bits](CORE_TRIPLE_PRICE.md) at middle widths. The [first 18-H
+fit](CORE_TRIPLE_CURVE.md) comes six scalars later. The [minimum
+versions](CORE_THREE.md) are 11-L, 13-M, 16-Q and 18-H.
 [One 84-scalar text](CORE_TRIPLE_FILL.md) gives exact fills at all
-four levels and saves one version in [36 comparisons](out/qr-comparison.html). The 35 inputs
-have distinct byte contents, fixed within each comparison.
-For this text [108 distinct 165-byte strings](CORE_THREE_RAW.md)
-fit 18-H, including 54 exact fills.
+four levels and saves one version in [36 comparisons](out/qr-comparison.html).
+[The direct encoder](CORE_THREE_RAW.md) covers all 257,298,363 raw
+strings for that text in the declared model. Of these, 108 strings
+of length 165 fit 18-H, including 54 exact fills.
 
 The [length formula](CORE_SCALE.md) gives exact peak-two prices and
 maximum scalar counts across all 160 capacities. [Six fixed inputs](CORE_DOUBLE.md)

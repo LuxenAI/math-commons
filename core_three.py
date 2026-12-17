@@ -10,11 +10,16 @@ from optimize import HEADER, capacity
 
 def explore(lib,g,band,peak,extra,shift):
     cap = peak
-    errors = []
     h = {m:HEADER[m][band] for m in HEADER}
     total = (1658,1761,1831)[band]+extra
     left = (830,882,919)[band]+shift
     largest = 12+max(h[4]+24,h[8]+13,h[13]+13,h[2]+3)
+    return run_search(lib,g,band,cap,peak,total,left,largest)
+
+
+def run_search(lib,g,band,cap,peak,total,left,largest,rate=0,approach=False):
+    errors = []
+    h = {m:HEADER[m][band] for m in HEADER}
     right = total+largest-2-left
 
     @Supply
@@ -40,6 +45,10 @@ def explore(lib,g,band,peak,extra,shift):
             assert len(options)<=512
             for i,(b,r,s,l,d) in enumerate(options):
                 assert len(s)<=(1 if back else 2) and '\0' not in s and len(r)<=2
+                if rate:
+                    # Merged packing has one raw byte per scalar.
+                    assert d in (3,8,13,16,24)
+                    d += rate*(0 if d<=8 else 2 if d==24 else 1)
                 assert 3<=d and 12+h[l%16]+d<=largest
                 z = (b<<16)+int.from_bytes(r,'big')
                 assert unpack(z)==(b,r)
@@ -50,11 +59,14 @@ def explore(lib,g,band,peak,extra,shift):
             return 0
 
     assert END==set(map(chr,(0x8c48,0x59e3))) and chr(0x2016)=='‖'
-    lib.join.argtypes = [ct.c_int]*4+[PH,Supply]
-    lib.join.restype = ct.c_int
+    join = lib.weighted if rate else lib.join
+    extra = [rate,int(approach)] if rate else []
+    assert rate or not approach
+    join.argtypes = [ct.c_int]*4+[PH,Supply]+[ct.c_int]*len(extra)
+    join.restype = ct.c_int
     headers = (H*16)(*(h.get(i,0) for i in range(16)))
     print('Band',band,'target',total,'peak',peak,'cap',cap,flush=True)
-    best = lib.join(left,right,cap,peak,headers,supply)
+    best = join(left,right,cap,peak,headers,supply,*extra)
     if errors:
         raise errors[0]
     print('Best join',best if best<30000 else None,flush=True)
