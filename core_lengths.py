@@ -35,7 +35,8 @@ def reverse_price(rows,band):
         yield n,item
 
 
-def by_length():
+def layouts():
+    """All shortest ordered routes, grouped by the spelling of each JS word."""
     same = defaultdict(set)
     data = labels(same)
     boundaries(*data)
@@ -68,7 +69,6 @@ def by_length():
         assert choices
         return tuple(sorted(choices))
 
-    best = {}
     paths = set(bridges(g))
     assert len(paths)==1287
     for route in sorted(paths):
@@ -78,6 +78,12 @@ def by_length():
         rows = [(w,) for w in head]
         rows += [options(a,b) for a,b in zip(route,route[1:])]
         rows += [(w,) for w in terminal]
+        yield tuple(rows)
+
+
+def by_length():
+    best = {}
+    for rows in layouts():
         for band in range(3):
             for n,item in reverse_price(rows,band):
                 if (n,band) not in best or item<best[n,band]:

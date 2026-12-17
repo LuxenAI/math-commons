@@ -19,6 +19,11 @@ No such constraint applies to general 64-character texts.
 | Q | 1,952 | 1,994 | 2,088 | [14-Q](out/core-rates/best-Q.png) |
 | H | 1,784 | 1,994 | 2,024 | [16-H](out/core-rates/best-H.png) |
 
+The [classification of all 940,145 fixed pairs](CORE_FAMILY.md) extends
+the price check to arbitrary segment boundaries and implicit encodings
+for those inputs. It also gives a direct encoder and verifies exactly
+when changing the mode at the two isolated blocks saves a version.
+
 Across this class the [exact byte-length table](CORE_LENGTHS.md)
 covers 122 through 132 bytes. Run `python3 -B core_lengths.py`
 after the three checks below to regenerate it.

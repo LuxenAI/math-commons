@@ -10,10 +10,18 @@ two Java versions reject both encodings.
 
 The [ordered queue proof](CORE_ORDER.md) shows that the isolated
 parallel-sign change has a unique shortest text and byte pair in
-the declared word model. Its minimum rises from 49 to 64 scalars
+the declared word model. For that event, the [exact minimum prices](CORE_BITS.md)
+are 1,517, 1,617 and 1,685 bits with no limit on lead elsewhere.
+The minimum length rises from 49 to 64 scalars
 if one reader gets two characters ahead. At this minimum, the
 [smallest possible symbols](CORE_RATES.md) are 10-L, 11-M, 14-Q and
 16-H. The [length table](CORE_LENGTHS.md) covers 122 through 132 bytes.
+All [940,145 fixed pairs](CORE_FAMILY.md) force two isolated blocks,
+even allowing arbitrary segment boundaries. On one 126-byte input,
+choosing Kanji for both instead of Byte saves a version at M and H.
+The [direct encoder](core_encode.py) checks family membership and
+returns an optimal plan for any of these pairs.
+
 The [shared certificate](PARALLEL_ELEVEN.md) plus the three new inputs verify
 45 exact prices. Use the [replay instructions](PARALLEL_LIMIT.md#replay).
 
