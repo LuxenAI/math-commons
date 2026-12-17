@@ -139,16 +139,17 @@ def divergent_possible(text,raw,band,ceiling):
 
 
 # Sharp maxima for X - Y by K = bytes minus scalars, starting at K = 38.
-# Keep this table small and check it independently in gap_savings.py.
-SAVINGS = ((32,70,94,123,147,176,200),
-           (32,74,100,132,158,190,216),
-           (20,64,92,126,154,188,216))
+# Independently checked by gap_savings.py and gap_multi.py.
+SAVINGS = ((32,70,94,123,147,176,200,222,234,246,258,270,281),
+           (32,74,100,132,158,190,216,240,252,264,276,288,300),
+           (20,64,92,126,154,188,216,240,252,264,276,288,300))
 
 
 def can_improve(text,raw,band,base,ceiling):
     """Can a fitting declared plan still beat the expanded solution?
 
-    See EARLIEST.md, SHORTEST.md, JOINT_LENGTHS.md and GAP_SAVINGS.md.
+    See EARLIEST.md, SHORTEST.md, JOINT_LENGTHS.md, GAP_SAVINGS.md
+    and GAP_MULTI.md.
     The direct declared() API still prices non-improving paths as well.
     """
     if not divergent_possible(text,raw,band,ceiling):
@@ -158,7 +159,7 @@ def can_improve(text,raw,band,base,ceiling):
     k = len(raw)-len(text)
     if k<38 or len(text)<42 or len(raw)<80 or ceiling<(1329,1457,1513)[band]:
         return False
-    if k<=44:
+    if k-38<len(SAVINGS[band]):
         # A declared aligned copy always exists at these gaps.
         return base is not None and base.bits-SAVINGS[band][k-38]<=ceiling
     return True

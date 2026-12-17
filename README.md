@@ -1,5 +1,9 @@
 # Exact-payload QR lab
 
+The [bound through 50 excess bytes](GAP_MULTI.md) determines
+when a reader lead of two can save bits. The optimizer uses the
+proved limits to skip searches that cannot fit.
+
 The [shortest two-version drop](FIRST_TWO.md) takes **45 scalars
 and 87 bytes** at 11-M → 9-M. Its proof checks three inequalities
 on every edge of a finite graph.

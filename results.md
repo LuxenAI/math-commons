@@ -1,5 +1,14 @@
 # Smaller QR symbols with fixed bytes
 
+**[When can a two-character lead save bits?](GAP_MULTI.md)**
+
+A lead of two requires at least 45 more bytes than Unicode scalars.
+Saving any bits with that lead takes at least 46. A 110-byte
+example goes from [16-Q](out/gap-multi/k46-b1-previous.png)
+to [15-Q](out/gap-multi/k46-b1-paired.png), saving 32 bits.
+The optimizer now checks exact limits through 50 excess bytes.
+All 36 images passed both pinned readers.
+
 **[The first two-version reduction](FIRST_TWO.md)**
 
 Across all levels a two-version reduction needs at least 45
