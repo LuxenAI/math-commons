@@ -38,44 +38,37 @@ ignores count overflow. No actual fit reaches its first overflowing
 count. An improvement requires a shift, an interval from the first
 departure through the first full return of both readers.
 
-For every such improvement the [moving cut](NATIVE_BIAS.md) gives
+For every isolated shift the following sharp middle bound and
+[wide bound](NATIVE_BIAS.md) hold at arbitrary lead.
 
-    5M − 2X ≥ 7,055
-    27W − 11X ≥ 39,204.
+    D = 5M − 2X ≥ 7,263
+    E = 27W − 11X ≥ 39,204
 
-For the first inequality the [middle run](out/replay-native-bias.txt)
-splits the scaled score at 616 and 795 units of 4,440. Its total
-threshold is 6,264,840, or 888 times 7,055. Long crossing fingerprints
-must be disjoint. Among 111,499,388 forward and 135,731,612 reverse
-labels there were three short comparisons. Using the exact pending
-prefix, queued scalars, carried flags and boundary prices, the least
-joined score was 6,455,760, above the threshold.
-The [wide run](out/replay-native-bias-wide.txt) has disjoint cuts
-with 73,172,161 forward and 77,532,605 reverse labels. Its thresholds
-sum to (636 + 816) × 4,671 = 173 × 39,204. A hash collision could
-fail a disjointness test but cannot hide an actual common residual.
-The [carry argument](NATIVE_CARRY.md) adds the bounds across shifts.
-The ends preclude savings from merging competing segments. Pricing
-aligned pieces separately can only overestimate X.
+The [coverage proof](NATIVE_FLAG.md) puts every shift with
+D < 7,301 inside a graph with at most three queued characters.
+Its [minimum](NATIVE_SCORE.md) is attained twice. For E the
+[wide run](out/replay-native-bias-wide.txt) has disjoint cuts with
+73,172,161 forward and 77,532,605 reverse labels. Its thresholds
+sum to (636 + 816) × 4,671 = 173 × 39,204.
+
+A stronger test applies to **any strict improvement** over the
+best version or the price at that version from the lead-four tables.
+Such a proposal requires D ≥ 7,301. Indeed the [carry argument](NATIVE_CARRY.md)
+adds scores across shifts and intervening aligned intervals. Their
+scores are nonnegative. The ends prevent merging competing segments
+and pricing aligned pieces separately can only overestimate X.
+If the total D were smaller, every shift would stay in the covered
+graph. The whole plan would be among those already optimized for
+[low starts](NATIVE_MIDDLE_FOUR.md) and [high starts](NATIVE_CUT_FOUR.md).
 
 ## Counting declarations without a lead limit
 
-Every shift contains at least **24 ECI runs**. Use all 167,895 local
-rules including the middle dot and the 15 matched continuations.
-Charge the opener one, then charge one exactly when the assignment
-changes. On a reverse path charge only changes internal to the suffix.
-Dropping the possible change between the two pieces is conservative.
-
-The [independent heap search](native_unbounded.py) closes every
-forward label of price below 12 and records its outgoing crossings.
-It checks that no terminal has been reached. There are 227,914 labels
-and 272,253 distinct crossing residuals. The reverse search below 12
-gives 1,730,195 labels. No crossing residual occurs among them. If a
-complete path cost at most 23, the first position whose forward label
-is absent would be a crossing of price at least 12. The remaining
-suffix would have price at most 11. That would give a common residual.
-The largest queues observed were 12 and 20 respectively. Neither
-queue length was imposed as a cap.
+Each shift needs [at least 31 ECI declarations and 32 data segments](NATIVE_RUN_FLOOR.md).
+The forced ending 比亥 switches mode on assignment 26. The opener
+and closer require two separate Hanzi segments, adding four header
+bits each over the Kanji charge. Thus the overhead at middle widths
+is at least 12 × 31 + 14 × 32 + 8 = 828 bits. The [absolute price
+proof](NATIVE_ABSOLUTE.md) also rules out all narrow destinations.
 
 ## From a bit floor to a grid
 
@@ -85,14 +78,13 @@ out a shifted improvement into them. For v ≥ 10 we have X ≥ x.
 For v ≤ 27 even the aligned middle price is at least x. At v = 10
 this follows by repricing a hypothetical middle fit at narrow widths.
 
-Let y be a proposed shifted bit count at the destination widths. For
-a middle destination put m = y. For a wide destination put m = y − 48.
-In both cases M ≤ m because all 24 competing assignment runs require
-a segment, each two bits cheaper at middle widths. At middle widths
-each declaration and first header cost at least 26 bits together.
-For n cells we have
+Let y be the canonical unpadded price of a proposed strict
+improvement at the destination widths. For a middle destination
+put m = y. For a wide destination put m = y − 64. In both cases
+M ≤ m because at least 32 headers each drop two bits on repricing
+from wide to middle. For n cells we have
 
-    67 ≤ n ≤ floor((m − 26 × 24)/13).
+    67 ≤ n ≤ floor((m − 828)/13).
 
 The [minimum length proof](NATIVE_MINIMUM.md) gives the left inequality.
 Prices X, M and W have the parity of n. At wide widths X and W
@@ -108,7 +100,7 @@ r ≥ max(1, ceil((k − 13n)/30)). The wide price is at least k + 2r.
 Replace k by k + 2r, using this lower bound on r. Reject r > n. Larger n can
 only relax these tests. Always reject k > 45n. Finally require
 
-    5m − 2k ≥ 7,055
+    5m − 2k ≥ 7,301
     27y − 11k ≥ 39,204   for a wide destination.
 
 The [independent inverse test](test_native_records.py) starts with the
@@ -117,38 +109,41 @@ the unavoidable extra aligned width charges as appropriate and compares
 with x. It agrees on all 3,120 smaller destinations and at every
 one-bit boundary of the relaxation.
 
-| Proposed move | x | Shifted bits needed at least | Capacity | Miss |
-|---|---:|---:|---:|---:|
-| 40-L → 25-L | 22,497 | 10,411 | 10,208 | 203 |
-| 40-M → 26-M | 17,729 | 8,503 | 8,496 | 7 |
-| 37-Q → 25-Q | 10,833 | 5,745 | 5,744 | 1 |
-| 37-H → 26-H | 8,433 | 4,785 | 4,768 | 17 |
-| 38-H → 27-H | 8,769 | 5,025 | 5,024 | 1 |
+These floors apply to attempts to beat the attained versions.
+A version at or above an attained one is always allowed.
 
-Of the 3,120 possible moves, 734 survive these necessary conditions.
+| Proposed move | x | Bit floor for improvement | Capacity | Miss |
+|---|---:|---:|---:|---:|
+| 40-L → 25-L | 22,497 | 10,459 | 10,208 | 251 |
+| 40-M → 26-M | 17,729 | 8,553 | 8,496 | 57 |
+| 37-Q → 25-Q | 10,833 | 5,794 | 5,744 | 50 |
+| 37-H → 26-H | 8,433 | 4,834 | 4,768 | 66 |
+| 38-H → 27-H | 8,769 | 5,033 | 5,024 | 9 |
+| 29-L → 19-L | 12,249 | 6,361 | 6,360 | 1 |
+
+Of the 3,120 possible moves, 727 survive these necessary conditions.
 For each level maximize 1 − ((17 + 4u)/(17 + 4v))² and v − u over
 surviving moves to version u. Both ceilings match the witnesses.
-The smallest attainable version is certified for **143 of 160**
-starts. Each remaining interval spans one version. Where the version
-is proved, compare the shifted floor to the [lead-four minimum](NATIVE_CUT_FOUR.md)
-and its [middle counterpart](NATIVE_MIDDLE_FOUR.md). Every aligned
-competitor is already included in those minima. Taking the lesser
-price gives a valid unrestricted floor. **58 bit minima** are exact
-by this test. At 40-L the floor is 10,411 and the witness uses
+The smallest attainable version is certified for **150 of 160**
+starts, including every version from 28 on. Each remaining interval
+spans one version. Where the version is proved, the smaller of the
+strict-improvement floor and attained price gives a valid unrestricted
+floor. This proves **59 bit minima**, including 3,705 bits at 23-H
+from 30-H. At 40-L the floor is 10,459 and the witness uses
 10,475 bits. All minima here are over eligible inputs with the
 specified starting version and correction level.
 
 ## Replay
 
-Use the [pinned setup](CORE_ORDER.md#replay) and C++17. Run both
-large checks first. The table script applies their two bounds and
-independently runs the declaration proof.
+Use the [pinned setup](CORE_ORDER.md#replay) and C++17. The first
+three commands establish the bounds used by the table. The first
+two are large searches. The second rounds up to a multiple of 27.
 
-    PYTHONPATH=.deps:. python3 -B native_bias.py --target 7055 --left 616 --joins
+    PYTHONPATH=.deps:. python3 -B native_flag.py 7301 623
     PYTHONPATH=.deps:. python3 -B native_bias.py --wide --target 39190 --left 636
+    PYTHONPATH=.deps:. python3 -B native_run_floor.py
     PYTHONPATH=.deps:. python3 -B native_records.py
     PYTHONPATH=.deps:. python3 -B -m unittest test_native_records
 
-The second command rounds its score up to the next multiple of 27.
-For smaller checks see the [threshold audits](NATIVE_BIAS.md) and
-[the two-flag variant](NATIVE_FLAG.md).
+The [width transfer proof](NATIVE_TRANSFER.md) gives sufficient
+cutoffs for the remaining high-start price gaps.

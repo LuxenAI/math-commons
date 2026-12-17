@@ -13,16 +13,20 @@ The [proof](NATIVE_RECORDS.md) checks 3,120 smaller destinations.
 | [277 cells](out/native-short/Q-loop.txt) | [38-Q](out/native-short/Q-loop-aligned.png) → [26-Q](out/native-short/Q-loop-best.png) | 11,409 → 6,029 | 48.74% |
 | [228 cells](out/native-short/H-loop.txt) | [39-H](out/native-short/H-loop-aligned.png) → [28-H](out/native-short/H-loop-best.png) | 9,152 → 5,284 | 44.40% |
 
-The last two one-bit exclusions are **37-Q → 25-Q** and **38-H → 27-H**.
-The former needs 5,745 bits in a 5,744-bit grid. The latter needs
-5,025 in 5,024. At M, moving from 40 to 26 misses by at least seven
-bits, so the largest drop is 13 versions.
+A [new bound](NATIVE_FLAG.md) rules out **29-L → 19-L** by
+one bit. It would need at least 6,361 bits and 19-L holds 6,360.
+All 52 starting cases from versions 28 through 40 now have
+proved minimum versions.
 
-The [unrestricted table](out/native-records.csv) proves the smallest
-version for **143 of 160** starts. Each remaining case spans just
-one version. It also proves **58** minimum bit prices. At 40-L,
-the best possible price is between 10,411 and 10,475 bits. Both
-ends require version 26.
+The [unrestricted table](out/native-records.csv) settles **150 of
+160** minimum versions. Each remaining case spans just one version.
+It also proves **59** minimum bit prices. At 40-L, the best possible
+price is between 10,459 and 10,475 bits. Both ends require version 26.
+
+A [separate proof](NATIVE_ABSOLUTE.md) gives the cheapest possible
+shift at all three count widths. The first actual fit needs **2,200
+bits**, eight more than 10-L holds. A [68-cell example](out/native-absolute/68-L.png)
+fits 11-L. Staying aligned on that input is cheaper.
 
 **When C++ can finish up to four characters ahead of JavaScript**,
 the two proofs for [versions 1–27](NATIVE_MIDDLE_FOUR.md) and
@@ -39,8 +43,8 @@ The [small-score study](NATIVE_SCORE.md) includes a 27-L to 19-L
 example and two families of repeatable shifts.
 
 The [19-H example](NATIVE_EXAMPLES.md) saves two bits and fills
-18-H exactly. A [new encoder shortcut](NATIVE_FAST.md) skipped 150 of 174 full
-searches in targeted tests. All 522 width-specific prices matched.
+18-H exactly. A [new encoder shortcut](NATIVE_FAST.md) cut full searches
+from 314 to 171 on 565 inputs. All 1,695 declared plans matched.
 The same [12-cell cycle](NATIVE_NARROW.md) reaches all six formal
 rate bounds. Those bounds concern repeated walks before size limits.
 

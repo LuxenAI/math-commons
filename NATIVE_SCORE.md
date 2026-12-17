@@ -5,10 +5,9 @@ longer**. The first bit saving comes at score **7,270**. It saves 58
 bits but leaves 11-L unchanged. Saving a whole version first becomes
 possible at **7,280** at L and Q and **7,287** at M and H.
 
-These statements apply to the [629-pair graph](native_cover.txt) and
-hence to [completed lead up to four](NATIVE_CUT_FOUR.md). They extend
-to larger leads only where a separate [coverage proof](NATIVE_COVER.md)
-checks the required cutoff. Fix the [13,977-cell declared model](NATIVE_CARRY.md),
+These middle score statements hold at **arbitrary completed lead**.
+The [coverage proof](NATIVE_FLAG.md) places every shift with score
+below 7,301 inside the [629-pair graph](native_cover.txt). Fix the [13,977-cell declared model](NATIVE_CARRY.md),
 Unicode text, C++ bytes and correction level. Each example uses the
 two pinned readers. Java controls can change the middle dot.
 

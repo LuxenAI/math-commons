@@ -76,3 +76,24 @@ Use the [pinned setup](CORE_ORDER.md#replay).
     PYTHONPATH=.deps:. python3 -B native_flag_audit.py
     PYTHONPATH=.deps:. python3 -B native_flag.py 5710 476
     PYTHONPATH=.deps:. python3 -B native_flag.py --both 49235 475
+
+## Exact unrestricted middle score
+
+The [full run](out/replay-native-coverage.txt) splits 888 × 7,301
+at 2,766,120 and 3,717,168. It visits 160,292,929 forward and
+124,402,109 reverse labels with peak completed leads 12 and 11.
+These are observations. Neither is a search limit. None of the
+187,029,476 long crossing fingerprints matches. Of 52 short
+comparisons, four join below the cutoff, each with both histories
+inside the candidate set. The minimum joined score is 6,449,544,
+equal to 888 × 7,263.
+
+By the [history argument](NATIVE_COVER.md) every shift with
+5Ymid − 2Xwide below 7,301 stays inside the 629 residuals.
+Exactly 155 residuals occur on such paths. This proves the
+[minimum and classification](NATIVE_SCORE.md) at any lead.
+It also [excludes all smaller grids](NATIVE_RECORDS.md) for
+aligned starts at versions 28 through 40 when combined with the
+wide inequality.
+
+    PYTHONPATH=.deps:. python3 -B native_flag.py 7301 623

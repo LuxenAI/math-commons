@@ -6,7 +6,7 @@ from unittest import TestCase
 from native_atlas import PAGE,proof_line,records
 from native_bias import split
 from native_bands import thresholds
-from native_records import MIDDLE,WIDE,MINIMUM,RUNS,analyze,capacity,load,price
+from native_records import COVER,WIDE,MINIMUM,OVERHEAD,SEGMENTS,analyze,capacity,load,price
 
 
 def maximum_aligned(y,wide,start):
@@ -14,12 +14,12 @@ def maximum_aligned(y,wide,start):
     # The largest y of each residue class dominates its smaller prices.
     step = 4 if wide and start>=28 else 2
     for candidate in range(y,y-step,-1):
-        m = candidate-(2*RUNS if wide else 0)
-        cells = (m-26*RUNS)//13
+        m = candidate-(2*SEGMENTS if wide else 0)
+        cells = (m-OVERHEAD)//13
         cells -= (cells-candidate)%step
         if cells<MINIMUM:
             continue
-        x = min(45*cells,(5*m-MIDDLE)//2)
+        x = min(45*cells,(5*m-COVER)//2)
         if wide:
             x = min(x,(27*candidate-WIDE)//11)
         x -= (x-cells)%step
@@ -62,10 +62,10 @@ class TestRecords(TestCase):
             self.assertEqual((u,y),rows[e,v][2:4])
             for d in range(1,v):
                 total += 1
-                possible = d>=10 and maximum_aligned(capacity(d,e),d>=27,v)>capacity(v-1,e)
+                possible = d>=u or (d>=10 and maximum_aligned(capacity(d,e),d>=27,v)>capacity(v-1,e))
                 self.assertEqual(possible,d>=a,(e,v,d))
                 left += possible
-        self.assertEqual((total,left),(3120,734))
+        self.assertEqual((total,left),(3120,727))
 
     def test_selector_proof_lines(self):
         with redirect_stdout(StringIO()):
@@ -82,6 +82,6 @@ class TestRecords(TestCase):
             self.assertIn(f'<strong>No lead limit</strong> {line}</div>',page)
 
     def test_critical_exclusions(self):
-        for e,v,d,miss in [('L',40,25,203),('M',40,26,7),('Q',37,25,1),
-                           ('H',37,26,17),('H',38,27,1)]:
+        for e,v,d,miss in [('L',40,25,251),('M',40,26,57),('Q',37,25,50),
+                           ('H',37,26,66),('H',38,27,9),('L',29,19,1)]:
             self.assertEqual(price(v,e,d>=27),capacity(d,e)+miss)

@@ -105,6 +105,70 @@ can return the direct plan in all three bands. Otherwise it keeps
 the [full search](native_exact.py), including on possible ties.
 Different equally priced aligned spellings may use different segments.
 
+## A stricter test before the full search
+
+The [verified score bounds](NATIVE_RECORDS.md) now give 5Y₁ − 2X₂ ≥ 7,263
+and 27Y₂ − 11X₂ ≥ 39,204 on every shift. The [run proof](NATIVE_RUN_FLOOR.md)
+gives e ≥ 31 and s ≥ 32. Its final two cells on page 26 are 比 and 亥,
+with raw bytes 94 E4 and BA A5. The immediately preceding prefix is
+E6 AF, so those two bytes must be the preceding native word. The
+opener ” uses A1 B1. The encoder narrows its interval to the first
+possible A1 B1 through the last possible E6 AF 94 E4 BA A5, testing
+only even byte offsets. Multiple intervening openings and closings
+remain permitted.
+
+Write X = X₂, P = X − 13n and S = max(32,m). Both the Hanzi opener
+on 15 and Hanzi closer on 26 must remain in native mode. Their two
+headers each cost four more bits than a Kanji header. Let b count
+the narrow singleton discounts. We have b ≤ h − 2. For the canonical
+narrow competitor put U = Y₀ − 13n. Then
+
+    U = 12(e + s) + 4h − b ≥ 12(e + s) + 3b + 8
+    Y₁ − Y₀ = 2s + b.
+
+Using 2b ≤ e + s − 4 and s − e ≤ m − 1 yields
+
+    9(Y₁ − Y₀ − m + 1) ≤ 9(e + s + b) ≤ U − 20
+    27(Y₁ − Y₀) ≤ 5U − 64 − 54e.
+
+For the second inequality, subtract 27(2s + b) from five times the
+lower bound on U. The result is 60e + 6s − 12b + 40 ≥ 54e + 64.
+
+On a narrow tie or improvement U ≤ u = P − 4r. Consequently the
+middle price increases by at most
+
+    g = min(floor((u − 20)/9) + m − 1, floor((5u − 64)/27) − 62).
+
+The following are necessary tests for a shift to tie or win. Each
+row charges at least 12 × 31 + 8 = 380 bits beyond the base headers
+and payload. The wide row uses Y₁ ≤ Y₂ − 2S, the middle row uses
+X₁ ≤ X − 2r and the narrow row uses Y₁ ≤ X − 4r + g.
+
+| Widths | Header test | Score tests |
+|---|---|---|
+| Wide | P ≥ 380 + 16S | 3X − 10S ≥ 7,263 and 16X ≥ 39,204 |
+| Middle | P − 2r ≥ 380 + 14S | 3X − 10r ≥ 7,263 |
+| Narrow | P − 4r ≥ 380 + 12S | 3X − 20r + 5g ≥ 7,263 |
+
+These tests still hold with the clipped wide price and segment count.
+Surplus aligned splits add at least 28 bits each to X and P. Extending
+a boundary adds 13 bits per cell and at least 28 for any new run. A
+new mode run increases S by at most one and requires a new segment.
+Thus g and all test margins are nondecreasing. Failure in all three
+rows rules out any optimal shift inside the interval.
+
+The original test still runs first, preserving its decisions on ties.
+If the new test alone would bypass the solver, one more check preserves
+the exact output. Between forced pages 29 and 30 a flexible stretch
+may be attached to either side. The direct algorithm attaches it to
+30. If either edge of a page-30 segment contains a flexible cell the
+solver keeps its previous tie order. Other flexible stretches are fixed
+by their neighbors, except for entire flexible Hanzi blocks. For these
+the direct algorithm selects 29. The full solver also encounters 29
+before 30 on each aligned transition and keeps the first equal price.
+Narrow Byte singletons strictly favor 29. Thus a newly skipped search
+keeps the previous assignment, mode and segment boundaries.
+
 ## Eight more exclusions in the version table
 
 The narrow theorem eliminates 10-L to 9-L, the last surviving
@@ -136,14 +200,33 @@ specific to these interfaces and establish no historical priority.
 Use the [pinned setup](CORE_ORDER.md#replay). The last command also
 needs [Segno 1.6.6](NATIVE_TUNED.md#prior-implementation-check).
 
-    PYTHONPATH=.deps:. python3 -B native_fast.py
+    PYTHONPATH=.deps:. python3 -B native_fast.py --benchmark 5
     PYTHONPATH=.deps:. python3 -B -m unittest test_native_fast
     PYTHONPATH=.deps:. python3 -B native_middle.py
     PYTHONPATH=.deps:. python3 -B native_middle_prior.py
 
-The [driver](native_fast.py) compares 174 fixed inputs at every
-width with the original full solver. All 522 prices agree. The new
-path skips 150 searches on this targeted set, including the exact
-9-L fill. The sample includes real shifts, short apparent shifts
-and repeated possible endpoints. Its skip rate need not generalize
-to other input distributions.
+The [replay](out/replay-native-fast.txt) compares both guards with the
+full solver. Every one of the 1,695 declared plans agrees, including
+segment choices. Five warm passes with the earlier 7,055 floor took median
+elapsed times of 1.158 and 0.912 seconds over the combined corpus on one
+cloud machine. The 7,263 floor gives the same decisions on these inputs. The
+timed portion includes planning the automatic and declared branches,
+with alternating execution order. It excludes generating controls and
+rendering. Small groups varied, with some slower after the extra
+checks. The distribution is deliberately targeted.
+
+| Inputs | Cases | Full searches before | Full searches after |
+|---|---:|---:|---:|
+| Original controls | 174 | 24 | 0 |
+| Extra cells inside both true endpoints | 178 | 135 | 30 |
+| Flexible Hanzi boundary controls | 49 | 49 | 35 |
+| Version examples | 160 | 102 | 102 |
+| Forced shifts | 4 | 4 | 4 |
+| Total | 565 | 314 | 171 |
+
+The first group includes the exact 9-L fill and apparent later closers.
+The second inserts Hanzi blocks or alternating modes inside the original
+67-cell witness. Its endpoints still pass the byte checks. The third
+exercises competing boundary choices. The fourth and fifth retain every
+previous search. The earlier 789-to-781 width calculation above remains
+a separate replay of the original bound.

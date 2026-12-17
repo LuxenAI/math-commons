@@ -7,9 +7,10 @@ grid savings across all four correction levels. They are **54.26%
 at L, 52.07% at M, 48.74% at Q and 44.40% at H**. The corresponding
 maximum version drops are 14, 13, 12 and 11. The [table](out/native-prices.html)
 shows the bounds for all 160 starts and [320 verified images](NATIVE_EXAMPLES.md).
-Without any limit on reader lead, the proof settles 143 minimum
-versions and 58 exact prices. The 17 remaining grids each have
-two candidate versions.
+Without any limit on reader lead, the proof settles 150 minimum
+versions and 59 exact prices. The 10 remaining grids each have
+two candidate versions. The [cheapest shift](NATIVE_ABSOLUTE.md)
+requires 2,200 bits in an actual symbol, eight more than 10-L holds.
 
 With up to four completed characters of reader lead, [versions
 1–27](NATIVE_MIDDLE_FOUR.md) and [versions 28–40](NATIVE_CUT_FOUR.md)
@@ -20,8 +21,8 @@ fixed text and fixed C++ bytes in the two pinned readers. Both Java
 controls change · to ・ on the area examples. The [one-pass solver](NATIVE_SPEED.md)
 matches all 1,014 original plans on 338 inputs.
 
-A [shortcut](NATIVE_FAST.md) skips 150 of 174 full searches in a
-targeted test. All 522 prices match. The [six cycle rates](NATIVE_NARROW.md)
+A [shortcut](NATIVE_FAST.md) reduces full searches from 314 to 171
+on 565 targeted inputs. All 1,695 declared plans match. The [six cycle rates](NATIVE_NARROW.md)
 hold without limiting reader lead. Excluding · leaves [16 candidates
 for a six-version drop](NATIVE_STRICT.md).
 
