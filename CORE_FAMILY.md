@@ -21,6 +21,11 @@ modes. The [existing opt-in encoder](parallel_word.py) already allows both
 Kanji choices. The [direct encoder](core_encode.py) uses a small table
 to recognize this family and price each choice locally.
 
+The [separate length proof](CORE_PEAK.md) shows why extending a
+shortest witness by one character costs at least 16 bits at peak
+lead two. The [Java prefix test](CORE_JAVA.md) explains why the
+same fixed pairs cannot meet a third reader requirement.
+
 ## Scope of the lower bound
 
 Start with the [64-scalar equality cases](CORE_RATES.md) in the clean

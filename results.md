@@ -15,7 +15,8 @@ are 1,517, 1,617 and 1,685 bits with no limit on lead elsewhere.
 The minimum length rises from 49 to 64 scalars
 if one reader gets two characters ahead. At this minimum, the
 [smallest possible symbols](CORE_RATES.md) are 10-L, 11-M, 14-Q and
-16-H. The [length table](CORE_LENGTHS.md) covers 122 through 132 bytes.
+16-H. At peak lead exactly two, [raising the minimum length to 65](CORE_PEAK.md)
+adds exactly 16 bits in every band. The [length table](CORE_LENGTHS.md) covers 122 through 132 bytes.
 All [940,145 fixed pairs](CORE_FAMILY.md) force two isolated blocks,
 even allowing arbitrary segment boundaries. On one 126-byte input,
 choosing Kanji for both instead of Byte saves a version at M and H.

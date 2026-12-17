@@ -9,6 +9,7 @@ from zipfile import ZipFile, ZIP_DEFLATED
 
 ROOT = Path(__file__).resolve().parent
 FILES = """
+CORE_PEAK.md core_peak.py CORE_JAVA.md CorePrefix.java core_java.py reader_prior.py ReaderCheck.java
 CORE_FAMILY.md core_family.py core_encode.py core_template.txt test_core_encode.py
 parallel_reverse.py parallel_reverse.js parallel_word.py
 CORE_BITS.md core_bits.py core_bits.cpp
@@ -21,16 +22,20 @@ package.json package-lock.json requirements.txt read.js PROJECTION.md
 """.split()
 
 
-def build(target):
+def pack(target):
     files = [ROOT/name for name in FILES]
-    for folder in ('core','core-gap','core-rates','core-lengths','core-family','core-bits'):
+    for folder in ('core','core-gap','core-rates','core-lengths','core-family','core-bits','core-peak'):
         files.extend(sorted((ROOT/'out'/folder).glob('*')))
-    for name in ('core','core-order','core-bytes','core-gap','core-rates','core-lengths','core-family','core-bits'):
+    for name in ('core','core-order','core-bytes','core-gap','core-rates','core-lengths','core-family','core-bits','core-peak','core-java','reader-cores'):
         files.append(ROOT/f'out/replay-{name}.txt')
     with ZipFile(target,'w',compression=ZIP_DEFLATED,compresslevel=9) as z:
         z.write(ROOT/'CORE_FAMILY.md','README.md')
         for p in files:
             z.write(p,p.relative_to(ROOT))
+
+
+def build(target):
+    pack(target)
     with TemporaryDirectory() as tmp, ZipFile(target) as z:
         assert z.testzip() is None
         z.extractall(tmp)
@@ -41,7 +46,8 @@ def build(target):
             (work/'.tmp').mkdir()
             (work/'.tmp/zxing.tar.gz').write_bytes(source.read_bytes())
         for script,label in [('order','core-order'),('gap','core-gap'),('rates','core-rates'),('lengths','core-lengths'),
-                             ('bytes','core-bytes'),('floor','core'),('family','core-family'),('bits','core-bits')]:
+                             ('bytes','core-bytes'),('floor','core'),('family','core-family'),('bits','core-bits'),
+                             ('peak','core-peak')]:
             log = check_output([sys.executable,'-B',f'core_{script}.py'],cwd=tmp,env=env)
             assert log==z.read(f'out/replay-{label}.txt')
             print('Replayed',label,flush=True)
