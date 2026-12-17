@@ -171,8 +171,19 @@ if __name__=='__main__':
     cli.add_argument('--level',choices='LMQH',default='M')
     cli.add_argument('--declared',action='store_true',
                      help='Require an ECI for Byte encodings other than Latin-1')
+    cli.add_argument('--proof',type=Path,help='Write a JSON size certificate, excluding U+FEFF')
     args = cli.parse_args()
+    if args.proof and args.png.resolve()==args.proof.resolve():
+        cli.error('Use distinct output files')
+    if args.proof and '\ufeff' in args.text:
+        cli.error('The certificate excludes U+FEFF')
     qr = first(args.text,args.level,declared=args.declared)
     args.png.write_bytes(qr.png)
     print('Version',qr.version,args.level,'bits',qr.plan.bits,'both readers passed')
     print('Raw payload',qr.raw.hex())
+    if args.proof:
+        from text_proof import record,save
+        doc = record(args.text,args.level,args.declared,qr)
+        save(args.proof,doc)
+        print('Minimum version proved',doc['version_proved'])
+        print('Minimum bits proved in this band',doc['bits_proved_in_band'])

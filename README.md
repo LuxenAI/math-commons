@@ -1,5 +1,11 @@
 # QR optimization lab
 
+Start with the [quick guide](QUICK.md) and [size certificate](TEXT_PROOF.md).
+After generating the [proof examples](check_text_proof.py) and
+[declared comparisons](declared_text.py), run
+`python3 -B package_text.py qr-text.zip` to build and verify the
+compact distribution. See the [extraction test](out/replay-package-text.txt).
+
 Use [text_qr.py](TEXT_QR.md) for Unicode text. The `--declared`
 option passed all eight tested readers, including a [39-H to 20-H
 reduction](out/declared-text/H-max-short.png) with 68.56% less area.

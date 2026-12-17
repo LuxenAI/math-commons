@@ -6,8 +6,9 @@ The divergence bound uses the earlier fourteen-block theorem.
 """
 from functools import cache
 
-from mappings import HANZI, PLAIN, SHARED, clean, units
-from projection import SET
+from mappings import HANZI, PLAIN, SHARED, SINGLE, clean, units
+
+SET = {2,3,*SINGLE,20,25,26,27,28,29,30}
 
 AN = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ $%*+-./:'
 WIDTH = {1:(10,12,14), 2:(9,11,13), 4:(8,16,16), 8:(8,10,12), 13:(8,10,12)}

@@ -19,6 +19,9 @@ It requires an explicit character-set assignment for Byte data
 outside Latin-1. Native Kanji and Hanzi remain available without
 a declaration. Test on the intended devices before printing.
 
+For a [replayable size certificate](TEXT_PROOF.md) append
+`--proof output.json`. The proof file contains the original text.
+
 ## Examples
 
 In each row the first version is the smallest found by the
