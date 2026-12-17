@@ -63,7 +63,12 @@ def band_floor(v,e,first):
     # An improvement at a middle destination cannot exceed the last
     # middle capacity. Examine every smaller budget, including both parities.
     for b in range(first,limit+1):
-        if transfer(x,b,overhead=SHIFT_OVERHEAD)[1]>=EXACT:
+        top = transfer(x,b,overhead=SHIFT_OVERHEAD)[1]
+        # A record requires a shift outside the covered graph. Below
+        # another aligned cell's charge the shift takes the entire input.
+        if top<EXACT+25*39:
+            top = transfer(x,b,overhead=SHIFT_OVERHEAD+12)[1]
+        if top>=EXACT:
             return b
     return max(first,limit+1)
 

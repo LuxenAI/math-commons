@@ -1,25 +1,28 @@
-# Six-version reductions at H are impossible without the middle dot
+# Six-version reductions at Q and H are impossible without the middle dot
 
-[Strict explorer](out/native-strict-prices.html) · [All 160 bounds](out/native-strict-prices.csv) · [Search log](out/replay-native-strict-grid.txt)
+[Strict explorer](out/native-strict-prices.html) · [All 160 bounds](out/native-strict-prices.csv) · [Grid arithmetic](out/replay-native-strict-grid.txt) · [New cut](NATIVE_STRICT_MOVE.md)
 
-At correction level H a strict native QR symbol can save **at most
-five versions**, even with no limit on reader lead. A four-version
-saving is [attained](NATIVE_STRICT_PEAK.md). Whether five can be
-attained at H remains open. Across all levels the number of possible
-six-version moves drops from 16 to 12.
+A strict QR symbol at Q or H can save **at most five versions**,
+even with no limit on reader lead. A four-version saving is
+[attained at both levels](NATIVE_STRICT_PEAK.md). Whether five
+can be attained at either level remains open. The only remaining
+six-version candidates are 31, 32 and 38–40 at L and 38–40 at M.
+The proposed destination in each case is six versions lower.
 
 | Move ruled out | Shifted bit floor | Capacity | Miss |
 |---|---:|---:|---:|
-| 32-M → 26-M | 8,497 | 8,496 | 1 |
-| 37-M → 31-M | 11,677 | 11,640 | 37 |
-| 39-H → 33-H | 7,225 | 7,208 | 17 |
-| 40-H → 34-H | 7,689 | 7,688 | 1 |
+| 32-M → 26-M | 8,552 | 8,496 | 56 |
+| 37-M → 31-M | 11,761 | 11,640 | 121 |
+| 39-H → 33-H | 7,309 | 7,208 | 101 |
+| 40-H → 34-H | 7,772 | 7,688 | 84 |
+| 37-L → 31-L | 14,761 | 14,744 | 17 |
+| 38-Q → 32-Q | 8,949 | 8,920 | 29 |
+| 39-Q → 33-Q | 9,385 | 9,368 | 17 |
+| 40-Q → 34-Q | 9,849 | 9,848 | 1 |
 
-The floors are necessary prices. Their attainment is unknown.
-The maximum possible M area saving drops from 30.36% to **28.60%**
-at 28-M → 23-M. The only remaining six-version starts are 31, 32
-and 37–40 at L and 38–40 at M and Q. At each level the proposed
-destination is six versions lower.
+The last four exclusions use the stronger W bound. The floors
+are necessary prices. Their attainment is unknown. The maximum
+possible M area saving is **28.60%** at 28-M → 23-M.
 
 ## Comparison
 
@@ -42,7 +45,7 @@ opener. Let t count assignment changes inside a mode run and h the
 number of those changes in Hanzi. For any shift in a single symbol,
 
     D = 91d + 258e + 301t + 86h ≥ 13,839
-    W = 91d + 301e + 401t + 100h ≥ 15,972.
+    W = 91d + 301e + 401t + 100h ≥ 18,072.
 
 D is the [earlier charge](NATIVE_STRICT.md) with a larger search.
 For W, every extra declaration costs 301 units and a split inside
@@ -61,7 +64,7 @@ and c for its offset, the exact split always satisfies
 
     F + G ≤ 100 S − c + n − 1.
 
-The search uses the 128,358 strict transitions remaining after
+The [original two searches](out/replay-native-strict-grid-cuts.txt) use the 128,358 strict transitions remaining after
 the occurrence trim. On the W reverse side it also tests whether
 a pending UTF-8 prefix can have a predecessor. Keep the residual
 if the prefix can clear within seven backward steps or any path
@@ -81,7 +84,12 @@ fingerprint tests only the queue and pending prefix. Neither
 crossing set intersects the corresponding reverse set. A collision
 could only reject the test. So G must reach the reverse cutoff.
 The largest data capacity gives n ≤ floor(23,648 / 13) = 1,819.
-Substitution and rounding upwards give both claimed bounds.
+Substitution and rounding upwards give D ≥ 13,839 and W ≥ 15,972.
+
+The [new proof](NATIVE_STRICT_MOVE.md) changes the position of the
+cut according to the pending characters. Its verified local bounds
+give 100W + n − 1 ≥ 1,808,973. With n ≤ 1,819 this yields
+W ≥ 18,072. The rest of the calculation uses this stronger floor.
 
 ## Turning both charges into bits
 
@@ -119,14 +127,14 @@ and on all 3,120 moves.
 
 ## Combining the two alphabets
 
-The [strict arithmetic](out/native-strict-grid.csv) leaves 381
-possible smaller destinations. The strict alphabet is a subset of
-the [larger alphabet](NATIVE_RECORDS.md). Its unrestricted version
-floor therefore also applies, removing 13-M → 12-M, 16-Q → 15-Q
-and 18-H → 17-H. Of 3,120 proposals, **378 remain**.
+The [strict arithmetic](out/native-strict-grid.csv) leaves **360**
+possible smaller destinations out of 3,120. The strict alphabet is
+a subset of the [larger alphabet](NATIVE_RECORDS.md), so the larger
+alphabet's unrestricted version floor also applies. It eliminates
+no additional destinations after the new cut.
 
 Compare the maximum of both floors with each attained [lead-two
-version](NATIVE_STRICT_PEAK.md). This settles 68 versions. At a
+version](NATIVE_STRICT_PEAK.md). This settles 74 versions. At a
 settled version the price must exceed the preceding capacity. For
 a drop it must also pay the strict shifted floor. The larger
 alphabet's bit floor applies whenever it proves the very same
@@ -141,6 +149,8 @@ the linked declaration, absolute, run and larger-alphabet checks
 for the imported bounds. The last command needs the strict price
 archive and the larger-alphabet records.
 
+    PYTHONPATH=.deps:. python3 -B native_strict_grid.py --cuts
+    PYTHONPATH=.deps:. python3 -B native_strict_move.py 6950 10830
     PYTHONPATH=.deps:. python3 -B native_strict_grid.py
     PYTHONPATH=.deps:. python3 -B -m unittest test_native_strict_grid
     PYTHONPATH=.deps:. python3 -B native_strict_peak.py

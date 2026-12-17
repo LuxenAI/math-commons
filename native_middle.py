@@ -41,7 +41,8 @@ def extract():
     log,states = result.split('States\n')
     print(log,end='',flush=True)
     queues = set(map(int,states.split()))
-    assert len(queues)==584
+    from native_cover import candidate
+    assert len(queues)==584 and queues<=candidate()
     raw = transitions(list(table()),states=queues)
     assert sum(map(len,raw.values()))==1273
     return raw

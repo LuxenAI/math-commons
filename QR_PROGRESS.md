@@ -25,8 +25,12 @@ gaps, all between 1 and 13 bits. At 39-L the table has a different
 10,123. The 505-cell example above shows the same grid reduction.
 The [explorer](out/native-prices.html) marks open prices in violet.
 
-For [four starting cases](NATIVE_WINNERS.md) the winning inputs
-can be counted exactly. At 40-M only one input reaches 8,774 bits
+At 39-M the [new floor](NATIVE_TRANSFER_COUNTS.md) is **8,205 bits**,
+one bit short of the example. [Counting ties](NATIVE_TIES.md) proves
+exactly how many inputs win in 79 of the 102 reductions without a
+lead limit. At 35-Q and 35-H the shortest winner saves two characters
+at the same minimum price. [Get all 233 entries](out/native-ties.zip)
+including 23 cases with a lead limit. At 40-M only one input reaches 8,774 bits
 at 27-M. It contains 179 middle dots. At 40-H the unique winner
 contains 90. Both Java controls replace every one of these dots.
 [Download all eight winning inputs](out/native-winners.zip).
@@ -78,11 +82,18 @@ smaller symbol. A 236-cell input achieves 29-M → 25-M at 7,742 bits.
 It uses 89 fewer bits than a different earlier example of that move.
 Within each pair the text and bytes are fixed.
 
-Even at unrestricted lead the strict alphabet rules out a six-version
-saving at H. Both 32-M → 26-M and 40-H → 34-H miss by one bit.
-Twelve six-version candidates remain at the other three levels.
-The strict table proves 68 minimum versions and 58 prices without
-limiting the lead.
+[Compare the shortest and cheapest examples](out/native-lengths.html)
+for each of the 97 reductions. At lead two a five-version drop
+[requires 536 characters](NATIVE_STRICT_LENGTH.md). The 40-L → 35-L
+example uses 48 fewer characters than the minimum-bit example and
+has eight bits to spare. All [194 new images](out/native-strict-length.zip)
+passed eight reader builds.
+
+At unrestricted lead a [stronger lower bound](NATIVE_STRICT_MOVE.md)
+rules out six-version savings at Q and H. At 40-Q the 34-Q capacity
+is 9,848 bits and the floor is **9,849**. Only eight six-version
+candidates remain, all at L or M. The strict table proves 74 minimum
+versions and 58 prices without limiting the lead.
 
 ## Scope
 

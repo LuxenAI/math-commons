@@ -36,7 +36,8 @@ def check():
             values = set(map(int,states.split()))
             assert len(values)=={1:629,2:459}[band]
             queues.update(values)
-    assert len(queues)==629
+    from native_cover import candidate
+    assert len(queues)==629 and queues==candidate()
     raw = transitions(list(table()),states=queues)
     assert sum(map(len,raw.values()))==1379
     thresholds(raw,RENDER,OUT,(1398,3310),CUTOFFS)

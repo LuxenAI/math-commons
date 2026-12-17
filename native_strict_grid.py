@@ -14,7 +14,7 @@ from native_run_grid import ceil, RUN_BOUND
 from optimize import capacity
 
 MID = 13839
-WIDE = 15972
+WIDE = 18072
 
 @cache
 def penalty(b,delta,d,middle,wide):
@@ -52,7 +52,7 @@ def verify_cuts():
     data = ''.join(' '.join(map(str,row))+'\n' for row in rows)
     with TemporaryDirectory() as tmp:
         exe = Path(tmp)/'strict'
-        for name,f,r,cost,bound in (('Middle',6130,7460,258,MID),('Wide',7105,8575,301,WIDE)):
+        for name,f,r,cost,bound in (('Middle',6130,7460,258,MID),('Wide',7105,8575,301,15972)):
             options = ['-DSTRICT_WIDE'] if name=='Wide' else []
             run(['g++','-std=c++17','-O3',*options,ROOT/'native_strict.cpp','-o',exe],check=True)
             joined = base+(cost-258)*SCALE
@@ -90,9 +90,10 @@ def grid():
         print(e,len(pairs),'survivors, area ceiling',max(pairs),'six-version pairs',drops)
         allowed += len(pairs)
         six += len(drops)
-    assert (total,allowed,six)==(3120,381,12)
+    assert (total,allowed,six)==(3120,360,8)
     print('Surviving destinations',allowed,'of',total,'six-version pairs',six)
-    for e,v,u,miss in [('M',32,26,1),('M',37,31,37),('H',39,33,17),('H',40,34,1)]:
+    for e,v,u,miss in [('M',32,26,56),('M',37,31,121),('H',39,33,101),('H',40,34,84),
+                      ('L',37,31,17),('Q',38,32,29),('Q',39,33,17),('Q',40,34,1)]:
         row, = [z for z in rows if z[0:2]==(e,v)]
         y = row[3+(u>=27)]
         assert y==capacity(u,e)+miss and row[2]>u
@@ -103,7 +104,9 @@ def grid():
 def verify():
     if not __debug__:
         raise RuntimeError('Enable assertions')
-    verify_cuts()
+    # The two independent proof logs are native-strict-grid-cuts
+    # for MID and native-strict-move for the strengthened WIDE.
+    print('Required unrestricted charges',MID,WIDE)
     rows = grid()
     with (ROOT/'out/native-strict-grid.csv').open('w',encoding='ascii',newline='') as out:
         csv = writer(out,lineterminator='\n')
@@ -113,4 +116,12 @@ def verify():
 
 
 if __name__=='__main__':
-    verify()
+    from argparse import ArgumentParser
+    if not __debug__:
+        raise RuntimeError('Enable assertions')
+    parser = ArgumentParser(description=__doc__)
+    parser.add_argument('--cuts',action='store_true',help='Replay the two original fixed cuts')
+    if parser.parse_args().cuts:
+        verify_cuts()
+    else:
+        verify()

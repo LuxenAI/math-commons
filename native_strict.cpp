@@ -1,5 +1,6 @@
 // Search the two ends of a strict native shift by exact integer charge.
 #include <algorithm>
+#include <array>
 #include <string>
 #include <cassert>
 #include <cstdint>
@@ -155,16 +156,24 @@ bool past(const Queue& q,int k=0){
     return ok;
 }
 #endif
+#ifdef STRICT_MOVE
+#include "native_strict_move.hpp"
+#endif
 void reach(bool reverse,int bound){
     bound*=scale;
     Layer layer;
-    vector<vector<I>> bucket(bound);
+    int capacity=bound;
+#ifdef STRICT_MOVE
+    assert(bound>Radius);
+    capacity+=Radius;
+#endif
+    vector<vector<I>> bucket(capacity);
     Queue u{};u.n=!reverse;u.a[0]=177;u.tag=reverse?0:31;
     int start=0;
     bucket[start].push_back(layer.relax(u,hashq(u),start));
     int largest=0;
     size_t processed=0;
-    for(int d=start;d<bound;d++){
+    for(int d=start;d<capacity;d++){
         auto& t=bucket[d];
         for(size_t i=0;i<t.size();i++){
             I id=t[i];if(layer.data[id].d<d)continue;
@@ -181,7 +190,11 @@ void reach(bool reverse,int bound){
                 int cost=d+charge(q.tag,v.tag)*scale+extra+
                     (reverse?delta+H[j]-H[k]:-delta+L[k]-L[j]);
                 assert(cost>=d);
+#ifdef STRICT_MOVE
+                if(accept(v,reverse,bound-cost)) {
+#else
                 if(cost<bound) {
+#endif
 #ifdef STRICT_WIDE
                     if(reverse && !past(v))return;
 #endif
@@ -205,7 +218,12 @@ int main(int argc,char**argv){
         forward_rules[rulekey(p,c)].push_back({x,y,C(r*64+s)});
         reverse_rules[rulekey(r,x,y)].push_back({c,0,C(p*64+s)});
     }
-    assert(count==128358 && cin.eof() && argc==4);
+    assert(count==128358 && cin.eof());
+#ifdef STRICT_MOVE
+    assert(argc==6);
+#else
+    assert(argc==4);
+#endif
     int a=stoi(argv[1]),b=stoi(argv[2]);
     assert(a>0 && b>0 && max(a,b)<65535);
     ifstream weights(argv[3]);
@@ -227,6 +245,9 @@ int main(int argc,char**argv){
         H[k]=v;
     }
     assert(258*scale-V[177]-L[31]==26673);
+#ifdef STRICT_MOVE
+    setup(argv[4],argv[5]);
+#endif
     reach(false,a);
     sort(cut.begin(),cut.end());
     cut.erase(unique(cut.begin(),cut.end()),cut.end());

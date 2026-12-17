@@ -146,13 +146,23 @@ the largest M of the same parity within budget, since both the
 bound on r and the score are nondecreasing in M. Both methods give
 the same exclusions.
 
+For prices with A bounded strictly below 63,663 + 975 we can
+[isolate the shift](NATIVE_TRANSFER_COUNTS.md). An improvement
+requires a shift outside the covered graph, costing at least 63,663.
+Even one aligned cell outside costs at least 25 × 39 = 975 more.
+Another shift costs at least 62,129. The whole input must therefore
+be a single shift with Hanzi at both ends. This replaces 18 in the
+bound on r by 30. For 39-M it raises the bit floor from 8,204 to
+8,205. The [separate count check](out/replay-native-transfer-counts.txt)
+finds the same exclusion.
+
 This leaves **717** possible smaller destinations. For each of the
 160 starts, the lowest surviving version equals the attained one.
 The best area and version reductions at each correction level
 therefore follow by comparing the table rows. Of the higher starts,
 28 of 45 prices at middle destinations and all seven at wide
-destinations are proved optimal. For four wide destinations, the
-[number of winning inputs](NATIVE_WINNERS.md) is exact too.
+destinations are proved optimal. The [winning input count](NATIVE_TIES.md)
+is also exact without a lead limit in 79 of the 102 reductions.
 
 The [table](out/native-records.csv) now has **143 exact bit minima**.
 The 17 other prices lie within 1 to 13 bits of their lower bounds.

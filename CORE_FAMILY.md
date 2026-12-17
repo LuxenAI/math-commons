@@ -10,8 +10,8 @@ shows the bounds for all 160 starts and [320 verified images](NATIVE_EXAMPLES.md
 Without any limit on reader lead, **all 160 minimum versions**
 and **143 minimum bit counts** are proved. Each remaining price
 is within 13 bits of its lower bound. The [middle-width proof](NATIVE_BANDS.md)
-settles every price for starts 1–27. For [four starting cases](NATIVE_WINNERS.md)
-there are exactly eight winning inputs in total. The [cheapest shift](NATIVE_ABSOLUTE.md)
+settles every price for starts 1–27. [Winning inputs](NATIVE_TIES.md)
+are counted at unrestricted lead for 79 of 102 reductions. The [cheapest shift](NATIVE_ABSOLUTE.md)
 requires 2,200 bits in an actual symbol, eight more than 10-L holds.
 
 With up to four completed characters of reader lead, [versions
@@ -40,8 +40,12 @@ reader builds.
 [download the 320 images, segments and inputs](out/native-strict-peak.zip).
 All 320 images passed eight reader builds. With a two-character
 lead, [97 starting cases permit a reduction](NATIVE_STRICT_PEAK.md).
-Even with unlimited lead, [a six-version drop is impossible at H](NATIVE_STRICT_GRID.md).
-Twelve six-version candidates remain across L, M and Q.
+[Compare the shortest and cheapest inputs](out/native-lengths.html)
+for all 97. The [length proof](NATIVE_STRICT_LENGTH.md) gives 536
+characters for a five-version drop at this lead. All 194 new images
+passed eight reader builds. Even with unlimited lead, [a six-version
+drop is impossible at Q and H](NATIVE_STRICT_GRID.md). Eight
+six-version candidates remain at L and M.
 
 ## Earlier constructions
 

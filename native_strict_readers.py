@@ -8,12 +8,15 @@ from native_strict_atlas import ARCHIVE
 from reader_prior import packages
 
 
-def verify(five=False):
+def verify(five=False,length=False):
     if not __debug__:
         raise RuntimeError('Enable assertions')
     packages(False)
     archive = ARCHIVE.with_name('native-strict-five.zip') if five else ARCHIVE
     size = 24 if five else 320
+    if length:
+        archive = ARCHIVE.with_name('native-strict-length.zip')
+        size = 194
     with TemporaryDirectory() as tmp, ZipFile(archive) as z:
         folder = Path(tmp)
         samples = []
@@ -51,5 +54,7 @@ def verify(five=False):
 if __name__=='__main__':
     from argparse import ArgumentParser
     parser = ArgumentParser(description=__doc__)
-    parser.add_argument('--five',action='store_true',help='Check the twelve strict lead-four pairs')
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument('--length',action='store_true',help='Check all shortest strict inputs')
+    group.add_argument('--five',action='store_true',help='Check the twelve strict lead-four pairs')
     verify(**vars(parser.parse_args()))

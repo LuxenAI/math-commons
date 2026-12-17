@@ -35,8 +35,11 @@ def middle_budget(x,y,v):
         return 43*y-18*x
     # Sweep every possible X. At fixed X use the largest Y of equal
     # parity. Both the r upper bound and score increase with Y.
-    return max(43*b-18*u+36*((b+8*u-18-SHIFT_OVERHEAD)//373)
-               for u in range(x,capacity(40,'L')+1) for b in [y-(y-u)%2])
+    def upper(base):
+        return max(43*b-18*u+36*((b+8*u-base-SHIFT_OVERHEAD)//373)
+                   for u in range(x,capacity(40,'L')+1) for b in [y-(y-u)%2])
+    top = upper(18)
+    return upper(30) if top<EXACT+975 else top
 
 
 class TestRecords(TestCase):
@@ -51,6 +54,11 @@ class TestRecords(TestCase):
                 if b<=capacity(26,e):
                     self.assertGreaterEqual(middle_budget(x,b,v),EXACT,(e,v))
 
+
+    def test_isolation(self):
+        self.assertEqual(band_floor(39,'M',price(39,'M',False)),8205)
+        self.assertEqual(8204+8*16818-373*379-30,1351)
+        self.assertLess(1351,SHIFT_OVERHEAD)
 
     def test_all_price_residues(self):
         for wide,scale,unit in [(False,4440,5),(True,4671,27)]:

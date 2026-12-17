@@ -62,9 +62,10 @@ class StrictGrid(TestCase):
                 possible = j>=10 and invert(capacity(j,e),a,29 if j<27 else 31)>=x
                 self.assertEqual(possible,j>=u,(e,v,j))
                 survivors += possible
-        self.assertEqual((total,survivors),(3120,381))
+        self.assertEqual((total,survivors),(3120,360))
 
     def test_boundary_cases(self):
-        for e,v,u,gap in [('M',32,26,1),('M',37,31,37),('H',39,33,17),('H',40,34,1)]:
+        for e,v,u,gap in [('M',32,26,56),('M',37,31,121),('H',39,33,101),('H',40,34,84),
+                      ('L',37,31,17),('Q',38,32,29),('Q',39,33,17),('Q',40,34,1)]:
             y = strict_minimum(capacity(v-1,e)+1,43,29 if u<27 else 31)
             self.assertEqual(y-capacity(u,e),gap)

@@ -56,5 +56,5 @@ class StrictAtlas(TestCase):
             state,summary = proof_line(a,u,low,y,e)
             self.assertIn(f'title="{summary}"><input type="radio" name="pick" id="{e}-{v}"',page)
             self.assertIn(f'main:has(#{e}-{v}:checked) .pick-{e}-{v}'+'{display:grid}',page)
-        self.assertEqual(sum(limits[k][0]==r[2] for k,r in rows.items()),68)
+        self.assertEqual(sum(limits[k][0]==r[2] for k,r in rows.items()),74)
         self.assertEqual(sum(limits[k][1]==r[3] for k,r in rows.items()),58)

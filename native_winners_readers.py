@@ -1,4 +1,4 @@
-"""Check the eight wide winners on six additional reader builds."""
+"""Check the wide winners or the complete collection on six more reader builds."""
 from tempfile import TemporaryDirectory
 from pathlib import Path
 from zipfile import ZipFile
@@ -8,11 +8,13 @@ from native_winners import FILES
 from reader_prior import packages
 
 
-def verify():
+def verify(ties=False):
     if not __debug__:
         raise RuntimeError('Enable assertions')
     packages(False)
-    with TemporaryDirectory() as tmp, ZipFile(FILES) as z:
+    archive = FILES.with_name('native-ties.zip') if ties else FILES
+    expected = 466 if ties else 16
+    with TemporaryDirectory() as tmp, ZipFile(archive) as z:
         folder = Path(tmp)
         images = []
         for name in sorted(z.namelist()):
@@ -22,7 +24,9 @@ def verify():
                 text,h = z.read(name.rsplit('-',1)[0]+'.txt').decode('utf8').splitlines()
                 assert '·' in text and '・' not in text
                 images.append((name[0],dest,text,bytes.fromhex(h)))
-        assert len(images)==16
+        assert len(images)==expected
+        dots = sum(t.count('·') for _,_,t,_ in images)
+        assert ties or dots==1762
         seen = set()
         for name,results in readers(folder,images):
             changes = byte_checks = 0
@@ -33,12 +37,15 @@ def verify():
                 if h is not None:
                     assert bytes.fromhex(h)==raw
                     byte_checks += 1
-            assert changes==(1762 if name.startswith('java-') else 0)
-            assert byte_checks==(16 if name.endswith('.whl') else 0)
+            assert changes==(dots if name.startswith('java-') else 0)
+            assert byte_checks==(expected if name.endswith('.whl') else 0)
             print(name,'images',len(images),'middle-dot replacements',changes,'raw checks',byte_checks)
             seen.add(name)
         assert len(seen)==6
 
 
 if __name__=='__main__':
-    verify()
+    from argparse import ArgumentParser
+    parser = ArgumentParser(description=__doc__)
+    parser.add_argument('--ties',action='store_true',help='Replay all 102 reduced starts')
+    verify(**vars(parser.parse_args()))
