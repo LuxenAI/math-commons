@@ -7,16 +7,16 @@ maximum completed lead must equal **three**. There is no length limit.
 The [minimum length](CORE_TRIPLE_LENGTH.md) is 78 scalars.
 These price bounds minimize over every admissible text and byte pair.
 
-| Count widths | Exact minimum at peak two | Lower bound at peak three | Verified peak-three price |
+| Count widths | Exact minimum at peak two | Exact minimum at peak three | Extra bits |
 |---|---:|---:|---:|
-| 1–9 | 1,883 | 2,083 | 2,283 |
-| 10–26 | 1,994 | **2,419** | 2,419 |
-| 27–40 | 2,072 | 2,272 | 2,499 |
+| 1–9 | 1,883 | 2,283 | 400 |
+| 10–26 | 1,994 | **2,419** | 425 |
+| 27–40 | 2,072 | 2,499 | 427 |
 
-In every band, reaching exactly three therefore adds at least **200
-bits** to the [peak-two minimum](CORE_PEAK.md). The new narrow and
-wide bounds concern the price function at those count widths. The
-actual examples use middle widths.
+Requiring a peak of three adds at least **400 bits** to the
+[peak-two minimum](CORE_PEAK.md) in every band. The outer bands
+price the same segments using different header widths. Only the
+middle band is needed to realize the four version minima.
 
 ## Exact minimum versions
 
@@ -127,26 +127,28 @@ and a further header for equal labels. The [recorded run](out/replay-core-three.
 finds zero flagged contacts in all three rows. As a positive control
 it reproduces all three known peak-two suffix optima with the new code.
 
-## Exact middle-width price
+## Tightening the bounds through equality
 
-The first search proves 2,194 bits in the middle band. To reach the
-witness price, [repeat the calculation](core_three_middle.py)
-with approach threshold 996 and limits 455 and 595. Again there is
-no flagged approach contact. Since 996 + 39 + 1,384 = 2,419, this
-covers an early peak.
+For a witness price P, set the approach threshold to P − E − U.
+The [middle search](core_three_middle.py) and the [two outer
+searches](core_three_outer.py) find no approach reaching even lead
+two strictly below this threshold. This excludes a cheaper core that
+reaches three before the event. For the suffix use T = P − A − E + 1,
+including equality in the search. The two cuts in each row use the
+same isolated-word limit W as in the first search.
 
-Search the suffix through equality at 2,186 bits. Put T = 2,187
-so that a price strictly below T includes 2,186. The limits 1,099
-and 1,142 sum to 2,187 + 56 − 2. The forward search reaches
-7,552,381 flagged or unflagged keys. The reverse search reaches
-6,756,875. Nine pairs of flagged or unflagged keys meet with at
-least one flag set. After accounting for the declaration and mode
-rebate, the best joined price is 2,186. Different cuts can represent
-the same path. The lower bound is 194 + 39 + 2,186 = 2,419, and the
-verified witness attains it. The corresponding peak-two minimum is
-1,994, so the exact penalty for reaching three is **425 bits** at
-these widths. Every capacity at widths 1–9 is below the first row
-of the price table.
+| Widths | Approach threshold | Approach limits | T | Suffix limits | Flagged contacts | Best suffix |
+|---|---:|---|---:|---|---:|---:|
+| 1–9 | 954 | 438 + 562 | 2,059 | 1,034 + 1,071 | 4 | 2,058 |
+| 10–26 | 996 | 455 + 595 | 2,187 | 1,099 + 1,142 | 9 | 2,186 |
+| 27–40 | 1,014 | 463 + 605 | 2,259 | 1,136 + 1,177 | 7 | 2,258 |
+
+Each flagged contact has at least one flag set. Different cuts can
+represent the same path. In each row the best join after header
+rebates costs T − 1. Adding A and E gives exactly the witnessed
+price. See the [outer logs](out/replay-core-three-outer.txt) and
+[middle log](out/replay-core-three-middle.txt). The middle calculation
+visits 7,552,381 forward keys and 6,756,875 reverse keys.
 
 ## Reader compatibility
 
@@ -170,6 +172,7 @@ floors from `core_bits.py`. It compiles the helper in a temporary folder.
 PYTHONPATH=.deps:. python3 -B core_bits.py
 PYTHONPATH=.deps:. python3 -B core_three.py
 PYTHONPATH=.deps:. python3 -B core_three_middle.py
+PYTHONPATH=.deps:. python3 -B core_three_outer.py
 PYTHONPATH=.deps:. python3 -B core_three_example.py
 ```
 

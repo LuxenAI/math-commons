@@ -10,7 +10,7 @@ from zipfile import ZipFile, ZIP_DEFLATED
 ROOT = Path(__file__).resolve().parent
 FILES = """
 CORE_TRIPLE_LENGTH.md core_triple_length.py core_triple_length.cpp core_triple_length.txt
-CORE_THREE.md core_three.cpp core_three.py core_three_middle.py core_three_example.py core_three_fill.txt core_three_low.txt
+CORE_THREE.md core_three.cpp core_three.py core_three_middle.py core_three_outer.py core_three_example.py core_three_fill.txt core_three_low.txt
 CORE_DOUBLE.md core_double.py test_core_double.py CORE_SCALE.md core_scale.py
 CORE_PEAK.md core_peak.py CORE_JAVA.md CorePrefix.java core_java.py reader_prior.py ReaderCheck.java
 CORE_FAMILY.md core_family.py core_encode.py core_template.txt test_core_encode.py
@@ -29,7 +29,7 @@ def pack(target):
     files = [ROOT/name for name in FILES]
     for folder in ('core','core-gap','core-rates','core-lengths','core-family','core-bits','core-peak','core-scale','core-double','core-three','core-triple-length'):
         files.extend(sorted((ROOT/'out'/folder).glob('*')))
-    for name in ('core','core-order','core-bytes','core-gap','core-rates','core-lengths','core-family','core-bits','core-peak','core-scale','core-double','core-three','core-three-middle','core-three-example','core-triple-length','core-java','reader-cores','reader-peaks'):
+    for name in ('core','core-order','core-bytes','core-gap','core-rates','core-lengths','core-family','core-bits','core-peak','core-scale','core-double','core-three','core-three-middle','core-three-outer','core-three-example','core-triple-length','core-java','reader-cores','reader-peaks'):
         files.append(ROOT/f'out/replay-{name}.txt')
     with ZipFile(target,'w',compression=ZIP_DEFLATED,compresslevel=9) as z:
         z.write(ROOT/'CORE_FAMILY.md','README.md')
@@ -52,6 +52,7 @@ def build(target):
                              ('bytes','core-bytes'),('floor','core'),('family','core-family'),('bits','core-bits'),
                              ('peak','core-peak'),('scale','core-scale'),('double','core-double'),
                              ('three','core-three'),('three_middle','core-three-middle'),
+                             ('three_outer','core-three-outer'),
                              ('three_example','core-three-example'),('triple_length','core-triple-length')]:
             log = check_output([sys.executable,'-B',f'core_{script}.py'],cwd=tmp,env=env)
             assert log==z.read(f'out/replay-{label}.txt')
