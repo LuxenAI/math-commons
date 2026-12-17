@@ -58,7 +58,7 @@ rate bounds. Those bounds concern repeated walks before size limits.
 
 [39-L](out/native-strict-five/L-39-aligned.png) →
 [34-L](out/native-strict-five/L-39-best.png) cuts **21,624 bits to
-17,436** on the same 544 characters and 1,088 bytes. That saves
+17,424** on the same 544 characters and 1,088 bytes. That saves
 **21.78% of the grid**. The readers can temporarily differ by four
 completed characters. A [second input](out/native-strict-five/L-39-short.txt)
 makes the same move in 535 characters. The [lower bound](NATIVE_STRICT_NEARBY.md)

@@ -29,7 +29,7 @@ hold without limiting reader lead.
 ## Results without the middle dot
 
 A [544-character example](NATIVE_STRICT_FIVE.md) goes from **39-L
-to 34-L**, saving 4,188 bits and 21.78% of the grid. A second
+to 34-L**, saving 4,200 bits and 21.78% of the grid. A second
 example reaches 34-L in 535 characters, the [shortest possible
 in the searched graph](NATIVE_STRICT_NEARBY.md). All 24 images
 in the [new collection](out/native-strict-five.zip) passed eight

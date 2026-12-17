@@ -69,7 +69,18 @@ def neighborhood():
     allowed = left&right
     print('Forward',len(left),'backward',len(right),'common',len(allowed))
     assert (len(left),len(right),len(allowed))==(477866,386446,3902)
-    assert {177,0}<=allowed
+    # Also admit each residual along any displayed route, taking all
+    # transitions among the resulting vertices, even across routes.
+    for _,_,_,_,rows in inputs():
+        assert rows[0]==('”',15,13,b'\xa1\xb1')
+        u = 177
+        for row in rows[1:]:
+            assert u
+            u, = {v for v,label in successors(u) if label==row}
+            allowed.add(u)
+        assert u==0
+    print('Expanded',len(allowed))
+    assert len(allowed)==3972 and {177,0}<=allowed
     adj = {-1:[(177,('”',15,13,b'\xa1\xb1'))]}
     seen = {-1}
     todo = [-1]
@@ -90,7 +101,7 @@ def neighborhood():
                 live.add(u)
                 todo.append(u)
     graph = {u:[(v,l) for v,l in adj[u] if v in live] for u in live}
-    assert len(graph)==3679 and sum(map(len,graph.values()))==10585
+    assert len(graph)==3760 and sum(map(len,graph.values()))==10731
     return graph
 
 
@@ -133,7 +144,7 @@ def priced(graph):
             y = 13+12*(a!=e)+h*((a,b)!=(e,m))
             adj.append((index[state],x,y))
         edges.append(adj)
-    assert (len(edges),sum(map(len,edges)),len(ends))==(10590,30789,3)
+    assert (len(edges),sum(map(len,edges)),len(ends))==(10736,31077,3)
     return edges,set(ends)
 
 
@@ -210,14 +221,20 @@ def verify():
         costs[level,v].append((n,y))
         print('Covered',key,'cells',n,'wide prices',x,y)
     assert len(EXAMPLES)==12 and len(costs)==11
-    for bonus,b,bound,starts in [(0,23,42800,sorted(costs)),(20,38,52498,[('L',39)])]:
+    for bonus,b,bound,starts in [(0,23,42484,sorted(costs)),(20,38,52022,[('L',39)])]:
         f = potential(edges,ends,bonus,b)
         assert f[0]==bound
         print('Bonus',bonus,'potential at source',bound)
         for level,v in starts:
             minimum = min(y+bonus*n for n,y in costs[level,v])
             exclude(edges,ends,bonus,b,f,capacity(v-1,level)+1,minimum-1)
-    assert capacity(34,'L')+20*534==28208<minimum==28211
+    assert capacity(34,'L')+20*533==28188<minimum==28199
+    # At length 534 the aligned price must jump to at least 21,642.
+    possible = [13*534+30*r+2*d for r in range(1,535)
+                for d in (-1,0,1) if (r+d)%2==0]
+    assert min(x for x in possible if x>capacity(38,'L'))==21642
+    exclude(edges,ends,20,38,f,21642,capacity(34,'L')+20*534)
+    assert EXAMPLES['L-39-short'][:3]==(535,21627,17499)
     print('39-L to 34-L needs at least 535 cells in this graph')
 
 

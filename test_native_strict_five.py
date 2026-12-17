@@ -22,7 +22,7 @@ class StrictFour(TestCase):
                 n,x,y,i,k,v,u = EXAMPLES[key]
                 self.assertEqual(z.read(key+'.txt'),f'{text}\n{raw.hex()}\n'.encode('utf8'))
                 self.assertEqual(len(data),n)
-                self.assertEqual(check_cycle(rows,i,k),'隱隹猊褶')
+                self.assertEqual(check_cycle(rows,i,k),text[i:i+4])
                 self.assertLess(y,limits[key[0],v])
                 for label,ver,price,peak in [('aligned',v,x,0),('best',u,y,4)]:
                     stem = key+'-'+label
@@ -47,4 +47,4 @@ class StrictFour(TestCase):
                 self.assertEqual(shortest(text,data,2,aligned=True).bits,x+1488*(t-k))
                 self.assertEqual(declared(text,data)[2].bits,y+1104*(t-k),(key,t))
                 checked += 1
-        self.assertEqual(checked,115)
+        self.assertEqual(checked,112)
