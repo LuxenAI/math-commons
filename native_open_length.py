@@ -52,7 +52,8 @@ def graph(local,raw,i,j):
                 states.append(key)
             adj.append((ids[key],x,y,cell))
         net.append(adj)
-    assert len(ends)==10 and len(net)==17010 and sum(map(len,net))==48371
+    expected = {5826:(17010,48371),715:(1648,4063)}
+    assert len(ends)==10 and (len(net),sum(map(len,net)))==expected[len(raw)]
     return net,ends
 
 

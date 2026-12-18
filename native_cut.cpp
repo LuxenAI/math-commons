@@ -94,7 +94,8 @@ void test(int l,int r) {
     const int lg=l+r==2074?25:27;
     Prices f(lg,true),b(lg,true);
 #else
-    Prices f(24,true),b(24,true);
+    const int lg=l+r==7533?25:24;
+    Prices f(lg,true),b(lg,true);
 #endif
     window(f,false,l);
     window(b,true,r);
@@ -120,7 +121,7 @@ int main(int argc,char**argv) {
 #ifdef LENGTH_CUT
     assert(argc==2&&(string(argv[1])=="2074"||string(argv[1])=="2444"));
 #else
-    assert(argc==2&&(string(argv[1])=="1"||string(argv[1])=="2"||string(argv[1])=="middle"));
+    assert(argc==2&&(string(argv[1])=="1"||string(argv[1])=="2"||string(argv[1])=="middle"||string(argv[1])=="saving"));
     bool wide=string(argv[1])=="2";
     bool middle=string(argv[1])=="middle";
 #endif
@@ -144,6 +145,7 @@ int main(int argc,char**argv) {
     potential();
     if(middle)test(24100,39900);
     else if(wide)test(16200,26230);
+    else if(string(argv[1])=="saving")test(2875,4658);
     else test(2850,4640);
 #endif
 }

@@ -141,6 +141,9 @@ def verify(left,right):
         run(['g++','-std=c++17','-O3',*flags,ROOT/'native_carry.cpp','-o',exe],check=True)
         result=check_output([exe,str(left),str(right),BIAS,'joins'],text=True,input=text)
     assert result.startswith('Mark any lead above three\n') and 'Cheaper joins covered ' in result
+    if (left,right)==(537,780):
+        assert b*(left+right)==1106280
+        assert 'Cheaper joins covered 0' in result.splitlines()
     print(result,end='')
     if b*(left+right)>target:
         print('Any 13-L tie stays at lead three or less')
