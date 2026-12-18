@@ -92,6 +92,14 @@ duplicate crossing fingerprints whenever the buffer fills. The final
 sorted set is the same. At cutoff 4,799 and split 435 the new driver
 and `native_flag.py` both report 329,834 fingerprints and no join.
 
+## No effect on the length and price frontier
+
+The [frontier relaxation](NATIVE_FRONTIER_COUNTS.md) also uses the D
+cutoff. Replacing 7,482 by 7,533 there changes nothing. It still
+proves 64 of 102 lengths and 652 of 743 prices, with the same 4,543
+bits of total price gap. Those bounds are limited by the B cutoff of
+[2,074](NATIVE_GAIN.md), which needs its own larger search.
+
 ## Limits of this result
 
 * It relies on the earlier proofs in this lab. These are the history
