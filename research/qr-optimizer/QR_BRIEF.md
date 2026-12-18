@@ -7,7 +7,8 @@
 The largest saving is **12,708 unpadded bits**. At 40-L a
 547-character input drops from 23,647 to 10,939 bits and fits 26-L.
 The bit and grid objectives agree at 50 of the 102 starts with a
-smaller grid. They conflict at 51. Only 38-H is unresolved.
+smaller grid. They conflict at 52. The [last case](NATIVE_SAVING_COVER.md),
+38-H, loses exactly four bits of saving on its smallest grid.
 
 **39-L → 25-L saves 54.26% of grid area**, from 173 to 117 modules
 per side before the quiet zone. That is the largest reduction in

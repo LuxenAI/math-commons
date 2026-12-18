@@ -81,7 +81,10 @@ class Savings(TestCase):
         self.assertEqual(wide_bound(37,27,3460,3472),7513)
         self.assertEqual(wide_bound(38,28,3836,3852),7528)
         data = records(DATA)
-        self.assertEqual(sum(int(r['exact']) for r in data.values()),157)
+        self.assertEqual(sum(int(r['exact']) for r in data.values()),160)
+        grid = records(PAIRS.with_suffix('.csv'),102)
+        self.assertEqual(sum(int(r['exact']) for r in grid.values()),102)
+        self.assertEqual((grid['H',38]['saving'],grid['H',38]['comparison']),('3836','tradeoff'))
         self.assertEqual(sum(int(r['saving'])>0 for r in data.values()),105)
         for (e,v),row in data.items():
             self.assertEqual(int(row['aligned_bits'])-int(row['optimized_bits']),int(row['saving']))

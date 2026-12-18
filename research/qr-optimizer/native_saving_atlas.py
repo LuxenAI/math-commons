@@ -52,7 +52,7 @@ def rows():
                 assert (status=='equal')==(a['h']==b['g'] or
                             capacity(v,e)-b['g']<=capacity(b['u'],e))
             values[f'{e}-{v}'] = dict(a=a,b=b,status=status)
-    assert Counter(r['status'] for r in values.values())==dict(equal=50,tradeoff=51,open=1,single=58)
+    assert Counter(r['status'] for r in values.values())==dict(equal=50,tradeoff=52,single=58)
     return values,assets
 
 
@@ -90,10 +90,10 @@ Each pair preserves its own text, bytes and correction level. The two examples m
 <button data-key="L-40">40-L · biggest saving</button>
 <button data-key="M-36">36-M · tradeoff</button>
 <button data-key="Q-21">21-Q · tie</button>
-<button data-key="H-38">38-H · open</button></nav>
+<button data-key="H-38">38-H · four bits apart</button></nav>
 <div id="status" role="status"></div>
 <section>@@CARDS@@</section>
-<footer>Prices exclude terminator and padding. Areas exclude the quiet zone. A range starts at a verified saving and ends at a proved ceiling.
+<footer>Prices exclude terminator and padding. Areas exclude the quiet zone. Every saving shown is the proved maximum.
 These constructed examples use explicit ECI and 13,977 eligible native cells.
 Both zxing-cpp 2.3.0 Plain and @zxing/library 0.23.0 recover the text. C++ also returns the exact bytes.
 The tested Java readers replace the middle dot. Download either original PNG to scan it.</footer>
@@ -126,8 +126,7 @@ function show(id,p,key,v,e){
 function update(){
  const v=Number(versions.value),e=levels.value,key=e+'-'+v,row=rows[key];
  for(const b of buttons)b.setAttribute('aria-pressed',String(b.dataset.key===key));
- const msg={open:'The two examples differ by four bits. Whether the best savings coincide is open.',
- equal:'The largest saving is attainable on the smallest grid.',
+ const msg={equal:'The largest saving is attainable on the smallest grid.',
  tradeoff:'Reaching the smallest grid costs at least '+num(row.b?row.a.g-row.b.h:0)+' bits of potential savings.',
  single:row.a.g?'The bitstream can shrink. The grid must stay the same size.':'This start allows no bit or grid reduction.'};
  el('status').textContent=v+'-'+e+' · '+msg[row.status];

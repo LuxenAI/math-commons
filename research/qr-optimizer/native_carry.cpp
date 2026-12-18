@@ -338,6 +338,21 @@ void check_contact(const Q& q,D suffix){
     }
 }
 vector<U> cut;
+#ifdef COMPACT_CUT
+// Optional memory saving. Removing duplicate fingerprints early leaves
+// the sorted set built after the forward search unchanged.
+void push_cut(U h){
+    if(cut.empty())cut.reserve(1<<26);
+    if(cut.size()==cut.capacity()){
+        sort(cut.begin(),cut.end());
+        cut.erase(unique(cut.begin(),cut.end()),cut.end());
+        if(cut.size()*10>cut.capacity()*7)cut.reserve(cut.capacity()/2*3);
+    }
+    cut.push_back(h);
+}
+#else
+void push_cut(U h){cut.push_back(h);}
+#endif
 #ifdef INDEX_CUT
 vector<U> possible(1<<24);
 // The bit filter can only reject missing hashes. Check hits exactly
@@ -464,7 +479,7 @@ void reach(bool rev,D threshold){
 #else
                         contact.push_back({short_key(v),I(v.k),I(cost)});
 #endif
-                    }else cut.push_back(h);
+                    }else push_cut(h);
                 }
             });
         }

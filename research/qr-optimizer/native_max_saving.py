@@ -14,6 +14,7 @@ from native_open_length import graph,OUT
 from native_pair import cells
 from native_residue import transitions
 from native_saving_bounds import middle,wide,DISCOUNT
+from native_saving_cover import covered
 from native_saving_states import expanded
 from native_strict_length import verify_input
 from native_ties import BANDS
@@ -25,6 +26,7 @@ DATA = OUT/'native-max-saving.csv'
 LEVELS = 'LMQH'
 LIMIT = 23648
 COVER = {(1,1):63663,(2,1):7482,(2,2):42157}
+# Ceilings from the 7,482 cutoff alone. The 7,533 run closes all three.
 OPEN = {('L',25):4452,('H',38):3852,('H',40):4484}
 
 
@@ -97,9 +99,14 @@ def search():
     upper['L',25] = 4452
     assert middle(21,'Q',best['Q',21][0])<COVER[2,1]
     upper['Q',21] = best['Q',21][0]
-    assert middle(25,'L',best['L',25][0])<7533
+    # A missed gain needs a shift with D >= 7533 or lies in the graph.
+    # Both arithmetic tests exclude the first case at any reader lead.
+    cutoff = covered()
+    assert middle(25,'L',best['L',25][0])<cutoff
     for v in (38,40):
-        assert wide(v,'H',best['H',v][0])<DISCOUNT
+        assert wide(v,'H',best['H',v][0],cutoff)<DISCOUNT
+    for key in OPEN:
+        upper[key] = best[key][0]
     return best,upper
 
 
@@ -151,7 +158,7 @@ def verify():
                     u,y,stem = v,x,''
                 g = x-y
                 hi = upper.get(key,0)
-                assert 0<=g<=hi and (g<hi)==(key in OPEN)
+                assert 0<=g==hi
                 csv.writerow((e,v,n,x,u,y,g,hi,int(g==hi),stem))
                 rows.append((g,v,n,x,u,y))
             maxima.append(max(rows))
@@ -160,7 +167,7 @@ def verify():
         assert len(z.namelist())==525
     assert maxima==[(12708,40,547,23647,26,10939),(9508,40,439,18667,28,9159),
                     (6340,40,319,13327,29,6987),(4476,40,250,10202,30,5726)]
-    print('Checked 160 starts, 157 exact, 105 positive examples and 210 images')
+    print('Checked 160 starts, 160 exact, 105 positive examples and 210 images')
 
 
 if __name__=='__main__':

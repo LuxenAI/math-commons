@@ -10,6 +10,7 @@ from native_max_saving import BANDS,COVER,DATA as PRIOR,OUT,SOURCE,example,queri
 from native_records import OUT as RECORDS
 from native_residue import transitions
 from native_saving_bounds import CUTOFF,DISCOUNT,ceil
+from native_saving_cover import covered
 from native_saving_states import expanded
 from optimize import band_of,capacity
 
@@ -67,8 +68,10 @@ def search(dest):
     assert missing=={('L',25):4454,('H',37):3472,('H',38):3852}
     for v,d in [(37,7513),(38,7528)]:
         key = 'H',v
-        assert wide_bound(v,dest[key],best[key][0],upper[key])==d<CUTOFF
+        assert wide_bound(v,dest[key],best[key][0],upper[key])==d<CUTOFF==covered()
         print('At minimum grid H',v,'missed gains require D at most',d)
+        # Every such plan lies in the 715-residual graph at any lead.
+        upper[key] = best[key][0]
     return best,upper
 
 
@@ -111,10 +114,11 @@ def verify():
         assert len(z.namelist())==510
     same = sum(t=='equal' for *_,t in gaps)
     different = sum(t=='tradeoff' for *_,t in gaps)
-    print('Matched 102 minimum grids and 204 images, 99 exact bit savings')
+    assert all(upper[k]==best[k][0] for k in best)
+    print('Matched 102 minimum grids and 204 images, 102 exact bit savings')
     print('Proven equal',same,'proven tradeoffs',different,'undecided',102-same-different)
     print('Most additional bits in unconstrained examples',max(gaps))
-    assert sum(g>0 for g,*_ in gaps)==52 and (same,different)==(50,51)
+    assert sum(g>0 for g,*_ in gaps)==52 and (same,different)==(50,52)
     assert best['L',39][:3]==(11634,21819,10185)
 
 
