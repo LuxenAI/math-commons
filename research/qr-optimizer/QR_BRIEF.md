@@ -40,10 +40,11 @@ that save a version are 82 characters at L, 84 at M, 83 at Q and
 
 Two searches agree on all 743 tested character limits when the
 reader lead is at most three completed characters. The
-[unrestricted proof](NATIVE_FRONTIER_COUNTS.md) settles 652 of
-those prices and 64 of the 102 shortest lengths. The other
-lengths are within six characters of the known inputs. At 40-L
-the shortest input reaching 26-L is between 507 and 512 characters.
+[unrestricted proof](NATIVE_FRONTIER_COUNTS.md) settles 724 of
+those prices and 88 of the 102 shortest lengths, using a
+[disk-backed search](NATIVE_DISK.md). The other lengths are within
+five characters of the known inputs. At 40-L the shortest input
+reaching 26-L is between 508 and 512 characters.
 
 A [direct formula](NATIVE_FRONTIER_FORMULA.md) reproduces all 845
 lower endpoints. It uses a [bound on Kanji runs](NATIVE_KANJI_CREDIT.md)

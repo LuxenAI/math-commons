@@ -10,7 +10,7 @@ from native_frontier_counts_audit import inverse,possible,proposals
 
 class Inverse(TestCase):
     def test_scores(self):
-        total,plain,conditional = Counter(),Counter(),Counter()
+        total,plain,conditional,earlier = Counter(),Counter(),Counter(),Counter()
         for e,v,u,n,y,known,kind in proposals():
             args = e,v,u,n,y
             score = inverse(*args)
@@ -19,13 +19,15 @@ class Inverse(TestCase):
                 self.assertEqual(score,-1,args)
             total[kind] += 1
             plain[kind] += score<0
-            conditional[kind] += score<2074
+            conditional[kind] += score<2150
+            earlier[kind] += score<2074
         self.assertEqual(total,{'length':102,'price':743})
         self.assertEqual(plain,{'length':6,'price':269})
-        self.assertEqual(conditional,{'length':64,'price':652})
+        self.assertEqual(earlier,{'length':64,'price':652})
+        self.assertEqual(conditional,{'length':88,'price':724})
 
     def test_boundaries(self):
-        for threshold in (0,2074):
+        for threshold in (0,2074,2150):
             for kind,e,v,u,size,low,high,score in bounds(threshold):
                 n,y = (low,capacity(u,e)) if kind=='length' else (size,low)
                 below = (n-1,y) if kind=='length' else (n,y-1)
@@ -48,8 +50,10 @@ class Inverse(TestCase):
                     self.assertGreater(length(e,v,u,p-1),n)
                     self.assertLessEqual(length(e,v,u,p),n)
                 previous = p
-        self.assertEqual(length('M',14,13,2672),84)
-        self.assertEqual(floor('M',14,13,83),2673)
+        self.assertEqual(length('M',14,13,2672,2074),84)
+        self.assertEqual(floor('M',14,13,83,2074),2673)
+        self.assertEqual(length('M',14,13,2672),87)
+        self.assertEqual(floor('M',14,13,83),2749)
         self.assertEqual(length('M',14,13,0),888)
 
     def test_elimination(self):

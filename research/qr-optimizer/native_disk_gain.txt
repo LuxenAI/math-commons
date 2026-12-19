@@ -1,0 +1,13 @@
+Strict B target 2150 left 855 right 1295
+Mark any lead above three
+Forward 3796200 labels 605057399 visits 605057399 maximum lead 13
+Expansions 1558103837 in sweeps
+Short crossings 2011760 retained 1485507
+Crossing fingerprints 735083645
+Reverse 5749800 labels 684766457 visits 684766457 maximum lead 12
+Expansions 1298783563 in sweeps
+Short comparisons 1454 minimum 8733480 threshold 9546000
+Cheaper joins covered 1073
+Marked joins below threshold 0
+Long matches 0
+Certified strict cutoff 9546000

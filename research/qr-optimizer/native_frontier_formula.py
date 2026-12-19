@@ -7,7 +7,8 @@ import optimize
 from optimize import capacity
 
 DATA=Path(optimize.__file__).resolve().parent/'out/native-frontier.csv'
-GAIN=2074
+# Strict B cutoff certified by native_disk.py, recorded in native_disk_gain.txt.
+GAIN=2150
 
 
 def ceil(x,y):

@@ -20,7 +20,9 @@ capacity at v − 1.
 
 First take an actual length n. A strict improvement over the
 [lead-three frontier](NATIVE_FRONTIER.md) must have B = 25n + M − P
-at least 2,074 by the [coverage proof](NATIVE_GAIN.md). Here P and
+at least the certified cutoff. That is 2,150 by the [disk-backed
+search](NATIVE_DISK.md). The worked numbers below use the earlier
+2,074 of the [coverage proof](NATIVE_GAIN.md) and remain valid bounds. Here P and
 M are the aligned and competing middle prices. Write Z and Y for
 their wide prices. P, M and B have the parity of n. Z and Y are n
 modulo four. Round the B cutoff up to the parity of n to get g.
@@ -63,7 +65,7 @@ deficit and price tests or use the attained length if it comes first.
 ## Inverting the price test with one rounding check
 
 For a bit budget y the first cell limit passing the test also has a
-direct expression. Use G = 2,074 before adjusting parity. Start with
+direct expression. Use the cutoff G before adjusting parity. Start with
 a lower bound of 67 by the [minimum shift proof](NATIVE_MINIMUM.md).
 Take the maximum with every applicable ceiling below.
 

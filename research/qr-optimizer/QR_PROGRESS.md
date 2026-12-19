@@ -35,7 +35,8 @@ The [sharp saving bound](NATIVE_GAIN.md) gives at most **25n − 1,967
 bits** saved at middle widths on a shifted input of n cells. A search
 over 561,139,971 labels shows the shortest version savings at L, M,
 Q and H take 82, 84, 83 and 84 cells respectively at any reader lead.
-It also [settles 652 of 743 prices](NATIVE_FRONTIER_COUNTS.md) and 64
+A [disk-backed search](NATIVE_DISK.md) raises the cutoff to 2,150. It
+[settles 724 of 743 prices](NATIVE_FRONTIER_COUNTS.md) and 88
 shortest lengths without a lead restriction. For the stricter alphabet
 [77 length minima](NATIVE_STRICT_DEEPER.md) are proved through lead three.
 
