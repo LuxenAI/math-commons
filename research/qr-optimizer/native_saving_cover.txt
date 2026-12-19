@@ -1,0 +1,8 @@
+Strict cutoff 7533 scaled thresholds 2837160 3852144
+Candidate residuals 715
+Forward 2837160 labels 270613789 visits 270613789 maximum lead 12
+Short crossings 1875838 retained 1424323
+Crossing fingerprints 314842587
+Reverse 3852144 labels 285560316 visits 285560316 maximum lead 12
+Short comparisons 601 minimum 6449544 threshold 6689304
+Cheaper joins covered 101

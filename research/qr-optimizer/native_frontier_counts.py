@@ -4,6 +4,7 @@ from csv import DictReader,writer
 from functools import cache
 from hashlib import sha256
 from io import StringIO
+from pathlib import Path
 
 from native_atlas import OUT
 from native_records import COVER,EXACT,WIDE_COVER,SHIFT_OVERHEAD,SEGMENTS,OVERHEAD
@@ -11,6 +12,22 @@ from optimize import capacity
 
 DATA = OUT/'native-frontier.csv'
 BOUNDS = OUT/'native-frontier-bounds.csv'
+RECORD = Path(__file__).with_name('native_disk_gain.txt')
+EXACT_COUNTS = {0:(6,269,15,6),2074:(64,652,68,60),2150:(88,724,92,86)}
+
+
+def proved_gain():
+    """Strict B cutoff of the recorded disk search. Rerun native_disk.py to check it."""
+    lines = RECORD.read_text(encoding='ascii').splitlines()
+    assert lines[0]=='Strict B target 2150 left 855 right 1295'
+    assert lines[1]=='Mark any lead above three'
+    assert lines[-3:]==['Marked joins below threshold 0','Long matches 0',
+                        'Certified strict cutoff 9546000']
+    assert 9546000==4440*2150
+    return 2150
+
+
+GAIN = proved_gain()
 
 
 def ceil(x,y):
@@ -112,7 +129,7 @@ def bounds(gain,deficit=True):
                 yield 'bits',e,v,u,size,low,price,joint(e,v,u,size,price-1,deficit)
 
 
-def verify(gain=2074):
+def verify(gain=GAIN):
     if not __debug__:
         raise RuntimeError('Enable assertions')
     assert gain>=0 and (COVER,EXACT,WIDE_COVER,SHIFT_OVERHEAD)==(7482,63663,42113,1355)
@@ -147,14 +164,12 @@ def verify(gain=2074):
     print('Floors raised by the aligned deficit, total cells',sum(bool(q) for q in raised),sum(raised))
     data = buf.getvalue().encode('ascii')
     print('SHA256',sha256(data).hexdigest())
-    if not gain:
-        assert exact==(6,269,15,6)
-    elif gain==2074:
-        assert exact==(64,652,68,60)
+    assert exact==EXACT_COUNTS[gain]
+    if gain==GAIN:
         BOUNDS.write_bytes(data)
 
 
 if __name__=='__main__':
     parser = ArgumentParser(description=__doc__)
-    parser.add_argument('--gain',type=int,default=2074,choices=(0,2074),help='Use 0 to reproduce the previous bound')
+    parser.add_argument('--gain',type=int,default=GAIN,choices=sorted(EXACT_COUNTS),help='Use 0 or 2074 to reproduce an earlier bound')
     verify(**vars(parser.parse_args()))

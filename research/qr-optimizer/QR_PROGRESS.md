@@ -5,7 +5,8 @@
 The largest saving is **12,708 unpadded bits**. At 40-L a
 547-character input drops from 23,647 to 10,939 bits and fits 26-L.
 The bit and grid objectives agree at 50 of the 102 starts with a
-smaller grid. They conflict at 51. Only 38-H is unresolved.
+smaller grid. They conflict at 52. The [last case](NATIVE_SAVING_COVER.md),
+38-H, loses exactly four bits of saving on its smallest grid.
 
 [One-page update](QR_BRIEF.md) · [Explore 659 length and price choices](out/native-frontier.html) · [How the two searches agree](NATIVE_FRONTIER.md) · [All 1,318 PNGs and inputs](out/native-frontier.zip)
 
@@ -34,7 +35,8 @@ The [sharp saving bound](NATIVE_GAIN.md) gives at most **25n − 1,967
 bits** saved at middle widths on a shifted input of n cells. A search
 over 561,139,971 labels shows the shortest version savings at L, M,
 Q and H take 82, 84, 83 and 84 cells respectively at any reader lead.
-It also [settles 652 of 743 prices](NATIVE_FRONTIER_COUNTS.md) and 64
+A [disk-backed search](NATIVE_DISK.md) raises the cutoff to 2,150. It
+[settles 724 of 743 prices](NATIVE_FRONTIER_COUNTS.md) and 88
 shortest lengths without a lead restriction. For the stricter alphabet
 [77 length minima](NATIVE_STRICT_DEEPER.md) are proved through lead three.
 

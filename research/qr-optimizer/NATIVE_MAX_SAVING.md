@@ -12,7 +12,7 @@ the quiet zone. No input in the declared model can save more bits.
 | L | 547 | 40 → 26 | 23,647 | 10,939 | 12,708 | 12,708 |
 | M | 439 | 40 → 28 | 18,667 | 9,159 | 9,508 | 9,508 |
 | Q | 319 | 40 → 29 | 13,327 | 6,987 | 6,340 | 6,340 |
-| H | 250 | 40 → 30 | 10,202 | 5,726 | 4,476 | 4,484 |
+| H | 250 | 40 → 30 | 10,202 | 5,726 | 4,476 | 4,476 |
 
 Use one QR Model 2 symbol, mandatory ECI and the [13,977 eligible
 cells](NATIVE_EXACT.md). Each comparison fixes Unicode text,
@@ -45,31 +45,34 @@ saving to the lower endpoint of the second proves this even where
 an optimum is open.
 
 Of the 102 starts with a grid reduction, **50** can attain the two
-objectives together and **51** require a tradeoff. For equality, a
+objectives together and **52** require a tradeoff. For equality, a
 witness at the minimum grid may reach the unconstrained upper bound.
 Alternatively, if the start capacity minus an exhibited grid saving
 fits the minimum destination, every maximizer already fits it. This
 second argument covers 25-L since 10,208 − 4,446 = 5,762 ≤ 5,768.
 For a tradeoff the first achieved saving exceeds the second ceiling.
 
-The one unresolved choice is 38-H. One input uses 9,129 → 5,289 bits,
+The last case settled is 38-H. One input uses 9,129 → 5,289 bits,
 one bit too many for 28-H. A second uses 9,122 → 5,286 and fits 28-H.
-The 4-bit difference between these examples could change.
+Both savings are now [proved maximal](NATIVE_SAVING_COVER.md), so
+insisting on 28-H costs exactly four bits of saving.
 
 ## What is proved at arbitrary lead
 
-The [first search](native_max_saving.py) has matching bounds on 157 of
+The [first search](native_max_saving.py) has matching bounds on all
 160 starts. It finds 105 positive gains, including three starts with no
 possible grid reduction. The [second search](native_grid_saving.py)
-fixes the minimum destination and has matching bounds on 99 of 102.
-These are all remaining intervals in bits.
+fixes the minimum destination and has matching bounds on all 102.
+The three price comparisons below leave four starts with an interval.
+The [coverage run at 7,533](NATIVE_SAVING_COVER.md) closes each one
+at its lower end.
 
 | Start | Any destination | Smallest destination only |
 |---|---:|---:|
-| 25-L | 4,446–4,452 | 4,446–4,452 |
-| 37-H | 3,644 | 3,460–3,472 |
-| 38-H | 3,840–3,852 | 3,836–3,852 |
-| 40-H | 4,476–4,484 | 4,348 |
+| 25-L | 4,446 (was 4,446–4,452) | 4,446 (was 4,446–4,452) |
+| 37-H | 3,644 | 3,460 (was 3,460–3,472) |
+| 38-H | 3,840 (was 3,840–3,852) | 3,836 (was 3,836–3,852) |
+| 40-H | 4,476 (was 4,476–4,484) | 4,348 |
 
 ### Three price comparisons
 
@@ -117,7 +120,8 @@ uses windows of 2,875 and 4,658 on the [lead-three graph](NATIVE_CUT.md).
 Their sum is 7,533. It visits 7,547,747 prefix and 9,083,225 suffix
 labels. Closing the 143 and 140 meeting labels gives 715 residuals.
 This extraction covers D < 7,533 at completed lead through three.
-Unrestricted coverage at that threshold remains to be tested.
+The [unrestricted run](NATIVE_SAVING_COVER.md) confirms that no shift
+with D < 7,533 leaves these 715 residuals at any lead.
 
 Retain all local transitions between these residuals. At agreement,
 allow the five ordinary classes and the forced shift opener. As in the
@@ -163,6 +167,7 @@ replace U+00B7 with U+30FB, including in the [grid examples](out/replay-native-g
 Use the [pinned setup](CORE_ORDER.md#replay) and run in this order.
 
     python3 -B native_saving_states.py
+    python3 -B native_saving_cover.py
     python3 -B native_saving_bounds.py
     python3 -B native_max_saving_audit.py --expanded
     python3 -B native_max_saving.py

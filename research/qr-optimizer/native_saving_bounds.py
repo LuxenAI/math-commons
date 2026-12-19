@@ -20,7 +20,8 @@ def middle(v,e,best):
     return upper
 
 
-def wide(v,e,best):
+def wide(v,e,best,cutoff=CUTOFF):
+    assert cutoff==CUTOFF
     U=capacity(v,e)
     G=best+4
     J=(G-12)//32

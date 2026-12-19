@@ -47,7 +47,7 @@ Then D = 3P − 5g − 4r ≤ 3U − 5G − 4R.
 The 21-Q ceiling is below the already verified cutoff of 7,482,
 so its 898-bit record is exact. At 25-L testing G = 4,454 gives
 P₀ = 10,208, N = 281 and R = 219. Thus D ≤ 7,478, excluding this
-gain. The current upper endpoint is 4,452.
+gain. That left 4,452 as the upper endpoint before the 7,533 run.
 
 ## Wide widths at both ends
 
@@ -80,6 +80,7 @@ n ≥ 276, lowering the T ceiling to 1,101,816. Thus an improvement
 requires D below 7,533 in each case.
 
 The [arithmetic verifier](native_saving_bounds.py) checks the four
-rows directly. Once unrestricted coverage of D below 7,533 and the
-corresponding lead-three graph calculation are verified, any such
-improvement would already be represented in that graph.
+rows directly. The [unrestricted coverage run](NATIVE_SAVING_COVER.md)
+puts every shift with D below 7,533 inside the 715 residuals, so any
+such improvement is already represented in that graph. The graph
+maxima are therefore exact at 25-L, 38-H and 40-H.
